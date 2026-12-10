@@ -6,11 +6,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# `pages` and `id-token` are needed by docgen-action, which deploys only on push events.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # A new push to a pull request cancels the run it supersedes. Runs on `main` are never cancelled.
 concurrency:
@@ -32,7 +29,7 @@ jobs:
         run: tools/check_layers.sh
 
   build:
-    name: Build, check, document
+    name: Build and check
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -82,12 +79,6 @@ jobs:
           name: sorry-report
           path: sorry-report/
           if-no-files-found: ignore
-
-      # API documentation on GitHub Pages (push events only). Settings > Pages > Source must be
-      # "GitHub Actions". `blueprint: true` and a homepage can be added later.
-      - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c # main, 2026-12
-        with:
-          build-page: false
 
   # The one check that the branch ruleset requires (`.github/rulesets/main.json`). It fails when
   # any job above failed, was cancelled or was skipped, so a Lean compile error, a failed
