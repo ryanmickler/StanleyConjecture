@@ -1,0 +1,15 @@
+The claim has two parts, for every permutation $\sigma$ of $\{0, \dots, 5\}$ and its permutation matrix $P_\sigma$, $(P_\sigma)_{ij} = [\sigma i = j]$ (\texttt{permMatrix\_apply}). Write $J(m) = \{J_0(m) < J_1(m) < J_2(m)\}$ for the $3$-subset of the coordinate $m$, $\varepsilon_m \in \{\pm 1\}$ for its sign, $\Delta_J(v)$ for the minor in the rows $J$ of the $6 \times 3$ matrix with the columns $v_0, v_1, v_2$ (\texttt{wedge3}), $\sigma_* m$ for the coordinate with $J(\sigma_* m) = \sigma(J(m))$ (\texttt{permE}, \texttt{plSet\_permE}), and $\pi_\sigma(J) \in \{\pm 1\}$ for the sign with $\Delta_J(v \circ \sigma) = \pi_\sigma(J)\, \Delta_{\sigma J}(v)$ for every $v$, where $(v_b \circ \sigma)_k = (v_b)_{\sigma k}$ (\texttt{permSign}, \texttt{wedge3\_comp\_perm}). The first part is that $\Lambda^3 P_\sigma$, with $\Lambda^3$ as in \ref{UnionCorr.S6.gTwPt}, is the signed permutation $(\Lambda^3 P_\sigma\, z)_m = c_\sigma(m)\, z_{\sigma_* m}$ with $c_\sigma(m) = \varepsilon_m\, \pi_\sigma(J(m))\, \varepsilon_{\sigma_* m}$ (\texttt{sT} with \texttt{permE} $\sigma$ and \texttt{permC} $\sigma$). The second part is $P_\sigma \operatorname{diag}(s) = \operatorname{diag}(s \circ \sigma)\, P_\sigma$ for $s \in \mathbb{C}^6$.
+
+\emph{Step 1: the minors of $P_\sigma$} (\texttt{minorG\_perm}). The minor of $P_\sigma$ in the rows $J(m)$ and the columns $J(m')$ is $\pi_\sigma(J(m))$ if $m' = \sigma_* m$ and $0$ otherwise.
+\begin{itemize}
+\item If $m' \neq \sigma_* m$, some $J_b(m')$ is not in $\sigma(J(m))$ (\texttt{exists\_plT\_not\_mem}). Then $(P_\sigma)_{J_a(m), J_b(m')} = [\sigma J_a(m) = J_b(m')] = 0$ for every $a$, so the column $b$ of the minor is zero.
+\item If $m' = \sigma_* m$, let $e = (e_{J_0(m')}, e_{J_1(m')}, e_{J_2(m')})$ be the triple of basis vectors of $m'$ (\texttt{eT}). Since $(e_{J_b(m')})_{\sigma k} = [\sigma k = J_b(m')] = (P_\sigma)_{k, J_b(m')}$, the minor is
+\[
+\Delta_{J(m)}(e \circ \sigma) = \pi_\sigma(J(m))\, \Delta_{\sigma J(m)}(e) = \pi_\sigma(J(m))\, \Delta_{J(m')}(e) = \pi_\sigma(J(m)),
+\]
+by \texttt{wedge3\_comp\_perm} and $\Delta_{J(m'')}(e) = [m'' = m']$ (\texttt{wedge3\_eT}, which is \texttt{minorG\_diagonal} at $s = (1, \dots, 1)$, Step 1 of \ref{UnionCorr.S6.torusWeights}).
+\end{itemize}
+
+\emph{Step 2: the first part.} By Step 1, only the term $m' = \sigma_* m$ of $(\Lambda^3 P_\sigma\, z)_m = \varepsilon_m \sum_{m'} \operatorname{minor}_{P_\sigma}(J(m), J(m'))\, \varepsilon_{m'} z_{m'}$ is nonzero, and it is $\varepsilon_m\, \pi_\sigma(J(m))\, \varepsilon_{\sigma_* m}\, z_{\sigma_* m} = c_\sigma(m)\, z_{\sigma_* m}$.
+
+\emph{Step 3: the second part.} The entry $(i, j)$ of $P_\sigma \operatorname{diag}(s)$ is $[\sigma i = j]\, s_j$, and that of $\operatorname{diag}(s \circ \sigma)\, P_\sigma$ is $s_{\sigma i}\, [\sigma i = j]$. They agree if $\sigma i = j$, and both are $0$ otherwise.

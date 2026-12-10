@@ -1,0 +1,13 @@
+Write $f(x_1, \dots, x_N)$ for the image of $f$ under \texttt{toPoly N}. Since $f - g$ is homogeneous of degree $n$ and $(f - g)(x_1, \dots, x_N) = 0$, it suffices to show that a homogeneous $f$ of degree $n \le N$ with $f(x_1, \dots, x_N) = 0$ is $0$ (\texttt{toPoly\_eq\_zero\_of\_homogeneous}).
+
+Let $e_k \in F[p_1, p_2, \dots]$ be defined by $e_0 = 1$ and Newton's identity $k\, e_k = (-1)^{k+1} \sum_{a + b = k,\ a < k} (-1)^a e_a p_b$ (\texttt{eFun}), and let $\Psi \colon F[E_1, \dots, E_N] \to F[p_1, p_2, \dots]$ be the algebra map with $\Psi(E_i) = e_i$ (\texttt{eAlgHom}).
+\begin{enumerate}
+\item $e_k(x_1, \dots, x_N)$ is the elementary symmetric polynomial $e_k$ in $N$ variables (\texttt{toPoly\_eFun}), by strong induction on $k$ and Newton's identity in $N$ variables. Hence evaluation into $N$ variables composed with $\Psi$ is the map $E_i \mapsto e_i(x_1, \dots, x_N)$ (\texttt{toPoly\_comp\_eAlgHom}), which is injective by the fundamental theorem of symmetric polynomials (Mathlib's \texttt{esymmAlgHom\_injective}).
+\item For $1 \le k \le N$, $p_k$ lies in the image of $\Psi$ (\texttt{pNat\_mem\_range}), by strong induction on $k$: Newton's identity gives
+\[
+  p_k = (-1)^{k+1} k\, e_k - \sum_{0 < a < k} (-1)^a e_a\, p_{k-a},
+\]
+and $e_a$ for $a \le N$ and $p_{k-a}$ lie in the image.
+\item A homogeneous $f$ of degree $n \le N$ is a linear combination of power sums $p_\rho$ with $|\rho| = n$, whose parts are at most $n \le N$. By (2), $f$ lies in the image of $\Psi$ (\texttt{mem\_range\_of\_homogeneous}).
+\end{enumerate}
+Write $f = \Psi(h)$. The image of $h$ under $E_i \mapsto e_i(x_1, \dots, x_N)$ is $f(x_1, \dots, x_N) = 0$, so $h = 0$ by (1), and $f = 0$.

@@ -1,0 +1,7 @@
+Let $R = \mathbb{Q}[q,t]$ and let $\mathrm{ev} \colon R \to \mathbb{Q}(q,t)$ be the ring homomorphism $p \mapsto p(q^{-1}, t^{-1})$ (\texttt{QQt.ev}). If $\mathrm{ev}$ is injective, it extends to the fraction field $\mathbb{Q}(q,t)$ of $R$ (\texttt{IsFractionRing.lift}), and the extension $\iota$ has $\iota(q) = \mathrm{ev}(q) = q^{-1}$ and $\iota(t) = \mathrm{ev}(t) = t^{-1}$.
+
+Injectivity (\texttt{QQt.ev\_inv\_injective}). Let $p(q^{-1}, t^{-1}) = 0$, let $p_m$ be the coefficient of $q^{m_0} t^{m_1}$ in $p$, and let $D$ be the total degree of $p$, so that every exponent $m = (m_0, m_1)$ of $p$ has $m_0, m_1 \le D$. Then $(qt)^D\, p(q^{-1}, t^{-1})$ is the image in $\mathbb{Q}(q,t)$ of
+\[
+  \tilde p = \sum_m p_m\, q^{D - m_0}\, t^{D - m_1} \in R ,
+\]
+so $\tilde p = 0$. The map $m \mapsto (D - m_0, D - m_1)$ is injective on the exponents of $p$, so every $p_m$ is a coefficient of $\tilde p$. Hence every $p_m$ is $0$, and $p = 0$.

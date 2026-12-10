@@ -1,0 +1,17 @@
+The argument of \ref{UnionCorr.statementFIffBasis}, with the normalizations $n_\lambda$ (\texttt{normK}). Write $J_\lambda$ for Macdonald's integral form, $E_\lambda$ for \texttt{eulerK} $\lambda$, $K^\vee_T$ for \texttt{corrRestrK} $\mu\,\nu\,\lambda$, and
+\[
+c_T = q^{n(\mu') + n(\nu') - n(\lambda')}\,(t/q)^{|\lambda|}\,K^\vee_T / E_\lambda
+\]
+for the coefficient of $J_\lambda$ in form (ii) (\texttt{FKProofs.coefK}). $E_\lambda \neq 0$ by \ref{UnionCorr.eulerK_eq} and $n_\lambda \neq 0$. For $|\lambda| = |\mu| + |\nu|$, $n_\lambda = n_\mu\,n_\nu\,q^{n(\mu') + n(\nu') - n(\lambda')}$ (\texttt{FKProofs.normK\_eq\_mul}), and $K^\vee_T = 0$ for the other $\lambda$.
+
+\emph{Statement F$_K$ implies (ii)} (\texttt{FKProofs.union\_correspondence\_k\_product\_eq\_macdonald\_j\_product\_on\_fixed\_points\_of\_union\_correspondence\_k\_product\_eq\_macdonald\_j\_product}). Apply Statement F$_K$ to $\delta_\mu$, $\delta_\nu$, the functions with the value $E_\mu$ at $\mu$, respectively $E_\nu$ at $\nu$, and $0$ elsewhere. Then $\iota(\delta_\mu) = n_\mu J_\mu$ (\texttt{FKProofs.toSymK\_fixedClassK}) and $(\delta_\mu \star \delta_\nu)(\lambda) = (t/q)^{|\lambda|} K^\vee_T$ (\texttt{FKProofs.corrProdK\_fixedClassK}), so
+\[
+n_\mu n_\nu\, J_\mu J_\nu = \sum_\lambda \frac{(t/q)^{|\lambda|} K^\vee_T}{E_\lambda}\, n_\lambda\, J_\lambda .
+\]
+Divide by $n_\mu n_\nu$. For $|\lambda| = |\mu| + |\nu|$ the coefficient becomes $c_T$ by the formula for $n_\lambda$, and for the other $\lambda$ both are $0$.
+
+\emph{(ii) implies Statement F$_K$} (\texttt{FKProofs.union\_correspondence\_k\_product\_eq\_macdonald\_j\_product\_of\_on\_fixed\_points}). As in \ref{UnionCorr.statementFIffBasis}, write $\iota(a)$, $\iota(b)$ and $\iota(a \star b)$ as finite sums (\texttt{FKProofs.toSymK\_eq\_sum}, \texttt{FKProofs.corrProdK\_eq\_sum}), expand $\iota(a)\,\iota(b)$, and replace each $J_\mu J_\nu$ by form (ii), a finite sum over the partitions of size at most $N$ (\texttt{FKProofs.finsum\_coefK\_eq\_sum}). The coefficient of $J_\lambda$ from the pair $(\mu, \nu)$ is
+\[
+\frac{a(\mu)}{E_\mu}n_\mu\cdot\frac{b(\nu)}{E_\nu}n_\nu\cdot c_T = \frac{(t/q)^{|\lambda|}K^\vee_T\,a(\mu)\,b(\nu)}{E_\mu E_\nu}\cdot\frac{n_\lambda}{E_\lambda}
+\]
+by the formula for $n_\lambda$ when $|\lambda| = |\mu| + |\nu|$, and both sides are $0$ otherwise. Exchanging the order of summation gives $\iota(a \star b)$.

@@ -1,0 +1,5 @@
+Let $P_\mu$, $P_\nu$, $P_\lambda$ be the three predicates. The cells in state $U$ are those that satisfy the predicate, so the numbers of cells of $\mu$, $\nu$, $\lambda$ in state $U$ are $\#\{c \in \mu : P_\mu(c)\}$, $\#\{c \in \nu : P_\nu(c)\}$ and $\#\{c \in \lambda : P_\lambda(c)\}$ (\texttt{numU\_ite}). On each partition $\sigma$ the number of cells in state $U$ plus the number of cells in state $L$ is $|\sigma|$ (\texttt{numU\_add\_numL}). Hence
+\[
+  \mathrm{wt}(D) = \bigl(|\mu| - \#\{c \in \mu : P_\mu(c)\}\bigr) + \bigl(|\nu| - \#\{c \in \nu : P_\nu(c)\}\bigr) - \bigl(|\lambda| - \#\{c \in \lambda : P_\lambda(c)\}\bigr),
+\]
+which is the claim.

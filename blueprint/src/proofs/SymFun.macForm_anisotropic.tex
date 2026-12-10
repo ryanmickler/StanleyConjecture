@@ -1,0 +1,10 @@
+Let $S$ be the finite set of $\rho$ with $f_\rho \ne 0$, where $f_\rho$ is the coefficient of the power sum $p_\rho$ in $f$, and let $R = \mathbb{Q}[q,t]$. Choose $b \in R$, $b \ne 0$, with $b f_\rho = h_\rho \in R$ for every $\rho \in S$ (\texttt{IsLocalization.exist\_integer\_multiples\_of\_finset}). Put
+\[
+  Q_\rho = \prod_k (1 - q^k)^{\rho(k)}, \qquad T_\rho = \prod_k (1 - t^k)^{\rho(k)}, \qquad
+  T = \prod_{\rho \in S} T_\rho, \qquad W_\rho = z_\rho\, Q_\rho \prod_{\rho' \in S,\ \rho' \ne \rho} T_{\rho'}
+\]
+(\texttt{polyQ}, \texttt{polyT}). The weight of the form is $w_\rho = z_\rho \prod_k \bigl((1 - q^k)/(1 - t^k)\bigr)^{\rho(k)}$, and $T_\rho w_\rho = z_\rho Q_\rho$ (\texttt{polyT\_mul\_macWeight}), so $T w_\rho = W_\rho$ and
+\[
+  b^2\, T\, \langle f, f \rangle_{q,t} = \sum_{\rho \in S} h_\rho^2\, W_\rho .
+\]
+The left side is $0$, so $\sum_{\rho \in S} h_\rho^2 W_\rho = 0$ in $R$. At a point $x \in (0,1)^2$ with rational coordinates every $W_\rho(x)$ is positive, because $z_\rho > 0$ and every factor $1 - x_i^k$ is positive. A vanishing sum of nonnegative terms has every term $0$, so $h_\rho(x) = 0$ at every such point. Since $(0,1) \cap \mathbb{Q}$ is infinite, $h_\rho = 0$ (\texttt{MvPolynomial.eq\_zero\_of\_eval\_zero\_on\_pi}, by induction on the number of variables). Hence $b f_\rho = 0$ with $b \ne 0$, so $f_\rho = 0$ for every $\rho \in S$. The set $S$ is therefore empty, and $f = 0$.

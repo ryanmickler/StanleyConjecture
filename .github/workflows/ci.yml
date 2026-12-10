@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# `pages` and `id-token` are needed by docgen-action, which deploys only on push events.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A new push to a pull request cancels the run it supersedes. Runs on `main` are never cancelled.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  audit:
+    name: Audit (axioms, sorry inventory, local paths, layering)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Axioms, sorry inventory, local paths
+        run: scripts/audit.sh
+
+      - name: Layering of the (2, 1^k) files
+        run: tools/check_layers.sh
+
+  build:
+    name: Build, check, document
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      # `lake exe cache get`, `lake build`, then the kernel re-check and the axiom allowlist.
+      # `sorryAx` is allowed because the library keeps cited and in-progress results as `sorry`;
+      # `scripts/audit.sh` reports where. `native_decide` occurs only inside `example`s at the
+      # time of writing, which add no declaration, so `Lean.ofReduceBool` is not allowed.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        env:
+          LEAN_NUM_THREADS: "2"
+        with:
+          leanchecker: "true"
+          leanchecker-args: "StanleyConj"
+          axiom-audit: "true"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound,sorryAx"
+          # Enable once the repository is public and has two stars.
+          # check-reservoir-eligibility: "true"
+
+      # The list of declarations with `sorry`, from the compiler's warnings (a cached `lake build`
+      # replays them). `--strict` fails if a declaration has no docstring marker, so that no
+      # `sorry` is left unclassified. The report is kept as an artifact and in the job summary.
+      - name: Sorry report
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 scripts/sorry_report.py --strict
+
+      # The status of every highlighted result (HIGHLIGHTS.md) is recomputed from the compiled
+      # library and compared with scripts/highlights.expected.
+      - name: Highlights
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env lean scripts/Highlights.lean > highlights.out
+          diff -u scripts/highlights.expected highlights.out
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: sorry-report
+          path: sorry-report/
+          if-no-files-found: ignore
+
+      # API documentation on GitHub Pages (push events only). Settings > Pages > Source must be
+      # "GitHub Actions". `blueprint: true` and a homepage can be added later.
+      - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c # main, 2026-12
+        with:
+          build-page: false
+
+  # The one check that the branch ruleset requires (`.github/rulesets/main.json`). It fails when
+  # any job above failed, was cancelled or was skipped, so a Lean compile error, a failed
+  # `leanchecker` or `axiom-audit`, a new axiom or a local path blocks the merge.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [audit, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to have succeeded
+        run: |
+          echo "audit: ${{ needs.audit.result }}, build: ${{ needs.build.result }}"
+          test "${{ needs.audit.result }}" = success
+          test "${{ needs.build.result }}" = success

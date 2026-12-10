@@ -1,0 +1,9 @@
+Set $u = q$ and $v = 1/t$ in $\mathbb{Q}(q, t)$. For integers $a$, $b$ not both $0$, $q^a t^{-b} \neq 1$ (\texttt{macQ\_zpow\_mul\_ne\_one}): otherwise $q^{a^+} t^{b^-} = q^{a^-} t^{b^+}$ as monomials, where $a^\pm$, $b^\pm$ are the positive and negative parts, which forces $a = b = 0$. So \ref{UnionCorr.StairTC.stair_kTC} applies:
+\[
+\mathcal{K}(TC_T)(q, t^{-1}) = \mathcal{K}(V_T)(q, t^{-1})\cdot\sum_\gamma \mathcal{K}(\mathcal{P})_\gamma\, q^{\cdots} t^{-\cdots}\cdot(1-q)\prod_{k=1}^{n-2}(1 - t^{-k}).
+\]
+Conjecture 2 (\ref{UnionCorr.UnionMac}) applies at $T_n$, since $|\delta_n| = |\delta_{n-1}| + |(2, 1^{n-2})|$ (\texttt{stair\_size\_eq}) and $I_{T_n} \in \mathfrak{L}$ (\ref{UnionCorr.StairTC.onUnion_stair}). It gives
+\[
+G_T\cdot \mathcal{K}(V_T)(q, t^{-1}) = (-1)^{|\delta_n|}\,\texttt{macMono}\cdot\mathcal{K}(TC_T)(q, t^{-1}),
+\]
+where $G_T = \langle J_{\delta_{n-1}} J_{(2,1^{n-2})}, J_{\delta_n}\rangle_{q,t}$ is \texttt{macPair} for the Macdonald integral forms $J$ and \texttt{macMono} is the monomial of Claim K. Moreover $\mathcal{K}(V_T)(q, t^{-1}) \neq 0$: evaluating the cited \ref{UnionCorr.tangentSpaceKPoly} (\texttt{kEval\_altSumM}, \texttt{kEval\_delta0}) gives $\mathcal{K}(V_T)(q, t^{-1})\cdot\prod_{V_T}(\cdots) = \prod_{v \in A_T}(1 - q^{a_v} t^{-b_v})$, where $(a_v, b_v)$ are the coefficients of the weight of $v$. These are not both $0$ (\texttt{wT\_ne\_zero}, \texttt{wT\_deg}), so every factor on the right is nonzero. Substitute the first display into the second and cancel $\mathcal{K}(V_T)(q, t^{-1})$.

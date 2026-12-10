@@ -1,0 +1,9 @@
+The four coordinates $B_{ji}$ of \texttt{coordsB2} have the weights $\beta - t_{ij}$, and $\texttt{hookLp}\ 2 = t_{00} + t_{11} - \beta$ (\texttt{hookLp\_two}). For $n = 2$,
+\[
+\mathfrak{g}^J_2 = \frac{(t_{00} - \beta)(t_{10} - \beta)}{t_{00}\, t_{10}} \cdot \frac{\mathrm{col}_0 - \mathrm{col}_1 + \beta}{\mathrm{col}_0 - \mathrm{col}_1} + \frac{(t_{01} - \beta)(t_{11} - \beta)}{t_{01}\, t_{11}} \cdot \frac{\mathrm{col}_1 - \mathrm{col}_0 + \beta}{\mathrm{col}_1 - \mathrm{col}_0} ,
+\]
+and the claim is the identity of rational functions
+\[
+t_{00}\, t_{01}\, t_{10}\, t_{11} \bigl((t_{00} + t_{11} - \beta)\, \mathfrak{g}^J_2 - (t_{00} + t_{11} - \beta) + \beta\bigr) = \prod_{i,j} (\beta - t_{ij}) \cdot (t_{00} + t_{11}) .
+\]
+The denominators $t_{ij} = \mathrm{row}_i + \mathrm{col}_j$ and $\mathrm{col}_0 - \mathrm{col}_1$ are nonzero, and the identity follows by clearing them and expanding (\texttt{field\_simp}, \texttt{ring}).

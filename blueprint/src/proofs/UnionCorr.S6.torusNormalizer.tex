@@ -1,0 +1,11 @@
+The claim is that an invertible $6 \times 6$ complex matrix $g$ that normalizes the diagonal torus, in the sense that for every $s \in \mathbb{C}^6$ with nonzero entries there is $s'$ with $g \operatorname{diag}(s) = \operatorname{diag}(s')\, g$, is $\operatorname{diag}(d)\, P_\sigma$ for a permutation $\sigma$ of $\{0, \dots, 5\}$ and $d \in \mathbb{C}^6$ with nonzero entries, where $(P_\sigma)_{kl} = [\sigma k = l]$.
+
+The proof uses one element of the torus, $s_l = l + 1$, whose entries are nonzero and pairwise different. Let $s'$ be such that $g \operatorname{diag}(s) = \operatorname{diag}(s')\, g$, so that $g_{kl}\, s_l = s'_k\, g_{kl}$ for all $k$, $l$.
+\begin{itemize}
+\item Every row $k$ of $g$ has a nonzero entry, since otherwise $\det g = 0$. Choose $\sigma(k)$ with $g_{k \sigma(k)} \neq 0$.
+\item If $g_{kl} \neq 0$, then $s_l = s'_k = s_{\sigma(k)}$, and $l = \sigma(k)$ because the $s_l$ are pairwise different. So $g_{kl} = 0$ for $l \neq \sigma(k)$.
+\item $\sigma$ is surjective: if the column $c$ is not of the form $\sigma(k)$, then the column $c$ of $g$ is zero by the previous item, and $\det g = 0$. A surjective map from $\{0, \dots, 5\}$ to itself is a permutation.
+\end{itemize}
+Let $d_k = g_{k \sigma(k)}$, which is nonzero. The entry $(k, l)$ of $\operatorname{diag}(d)\, P_\sigma$ is $g_{k \sigma(k)}\, [\sigma k = l]$. It is $g_{kl}$ for $l = \sigma(k)$, and it is $0 = g_{kl}$ for $l \neq \sigma(k)$.
+
+The notes show instead that $k \mapsto \sigma(k)$ is injective.

@@ -1,0 +1,126 @@
+% The content of the blueprint. The sections after the introduction are generated from the Lean
+% library by tools/DepGraph.lean, which writes generated.tex.
+
+\section*{About this blueprint}
+
+Each environment below is a declaration of the Lean library \texttt{lean/stanley}, with its
+docstring as the text and its Lean name in the margin. The sections are the groups of
+\texttt{tools/DepGraph.lean}, and each begins with the docstrings of the Lean files of the group.
+An arrow in the dependency graph from one node to another means that the second declaration uses
+the first in Lean, directly or through declarations that are not shown.
+
+The environments have these kinds.
+\begin{itemize}
+\item A theorem whose proof is marked as done is proved in Lean. Its proof says whether a
+\texttt{sorry} lies below it, and which cited results that \texttt{sorry} belongs to.
+\item A theorem marked ``cited'' is a result of another paper, stated in Lean with its citation
+and left as \texttt{sorry}, by the rule of 6 December 2026.
+\item A theorem marked ``statement'' is a conjecture, or a result of our notes not yet proved in
+Lean, stated as a proposition.
+\item A theorem marked ``assumed'' is a statement used as a hypothesis of other theorems.
+\item A definition is a Lean definition, with no \texttt{sorry}.
+\end{itemize}
+
+To rebuild, run \texttt{lake env lean tools/DepGraph.lean} in \texttt{lean/stanley}, then
+\texttt{plastex -c plastex.cfg web.tex} in \texttt{blueprint/src} with \texttt{plastex} (installed with \texttt{leanblueprint}).
+
+\section*{Overview: Stanley's Conjecture 8.3 for $\nu=(2,1^k)$}
+
+Let $k\ge 0$, let $\mu$ and $\lambda$ be partitions, let $\nu=(2,1^k)$ and let $T=(\mu,\nu;\lambda)$.
+The coefficient $g_T=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha$, where $J_\mu$ are the Jack
+symmetric functions of parameter $\alpha$, is a polynomial in $\alpha$ with coefficients in
+$\mathbb N$. This is Stanley's Conjecture 8.3 (Stanley, Adv. Math.~77, 1989) for $\nu=(2,1^k)$. In Lean it
+is the theorem
+\texttt{UnionCorr.Zeta.stanley1989\_conj\_8\_3\_nonnegativity\_for\_nu\_eq\_2\_1k\_holds}
+(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds}). A
+vertical $r$-strip $\lambda/\mu$ is a skew shape of $r$ boxes with at most one box in each row. The
+proof has three parts.
+
+\begin{enumerate}
+\item \emph{The double Pieri rule.} The theorem \texttt{Hook21.jackPair\_hook21}
+(\ref{UnionCorr.Hook21.jackPair_hook21}) gives
+$g_T=c_\mu c_\nu c'_\lambda\,g^P_T$, where $c_\mu$, $c_\nu$ and $c'_\lambda$ are products of Jack
+hooks $l+(a+1)\alpha$ and $l+1+a\alpha$ with $a,l\in\mathbb N$, and
+\[
+g^P_T=\sum_\rho \psi'_{\rho/\mu}\,\psi'_{\lambda/\rho}\;-\;c_k\,\psi'_{\lambda/\mu}.
+\]
+The sum is over the partitions $\rho$ with $\rho/\mu$ a vertical $(k+1)$-strip and $\lambda/\rho$ one
+box. The number $\psi'_{\sigma/\tau}$ is the coefficient of $P_\sigma$ in $P_\tau e_r$ in the
+vertical Pieri rule, $c_k=\psi'_{(1^{k+2})/(1^{k+1})}$, and the last term is present only when
+$\lambda/\mu$ is a vertical strip. The vertical Pieri rule is proved in Lean
+(\texttt{knop\_sahi1996\_thm\_6\_3\_jack\_vertical\_pieri\_holds},
+\ref{knop_sahi1996_thm_6_3_jack_vertical_pieri_holds}) as the residue at $q=1+\alpha\varepsilon$, $t=1+\varepsilon$,
+$\varepsilon\to 0$ of Macdonald's vertical Pieri rule VI (6.24)(iv).
+
+\item \emph{The shape of $\lambda/\mu$.} Five cases remain.
+\begin{itemize}
+\item $\lambda/\mu$ is a vertical $(k+2)$-strip in one column. The sum has one term, equal to
+$c_k\,\psi'_{\lambda/\mu}$, so $g^P_T=0$ (\texttt{Hook21.gP\_oneCol}, \ref{UnionCorr.Hook21.gP_oneCol}).
+\item $\lambda/\mu$ is a vertical $(k+2)$-strip in two columns. Then $g^P_T=\psi'_{\lambda/\mu}F$, with
+$F$ an explicit rational function of $\alpha$ and four integers (\texttt{Hook21.gP\_twoCol}, \ref{UnionCorr.Hook21.gP_twoCol}). The
+five factors of its denominator are hooks that occur in $c_\nu$ and in the hook-product form of
+$c_\mu c'_\lambda\psi'_{\lambda/\mu}$, so $g_T$ is a product of Jack hooks and lies in
+$\mathbb N[\alpha]$ (\texttt{Hook21.natPoly\_twoCol}, \ref{UnionCorr.Hook21.natPoly_twoCol}).
+\item $\lambda/\mu$ has $k+2$ boxes, two in one row and at most one in every other row. There is one
+partition $\rho$, the correction term is $0$, and $g_T$ is a product of Jack hooks, chosen row by
+row (\texttt{Hook21.natPoly\_domino}, \ref{UnionCorr.Hook21.natPoly_domino}).
+\item $\lambda/\mu$ has any other shape. There is no $\rho$ and no correction term, so $g^P_T=0$
+(\texttt{Hook21.gP\_eq\_zero}, \ref{UnionCorr.Hook21.gP_eq_zero}).
+\item $\lambda/\mu$ is a vertical $(k+2)$-strip in $n\ge 3$ columns, an L-shaped triple. This is the
+theorem
+\texttt{UnionCorr.Zeta.stanley1989\_conj\_8\_3\_nonnegativity\_at\_l\_shaped\_triples\_holds}
+(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds}), and part 3
+proves it.
+\end{itemize}
+
+\item \emph{L-shaped triples.} The proof is geometric. Let $N=|\lambda|$, and let $TC_T$ be the
+tangent cone, at the fixed point $I_T$, of the union correspondence in
+$H_{|\mu|}\times H_{|\nu|}\times H_{|\lambda|}$, a product of Hilbert schemes of points of the plane. Let $V_T$ be the tangent space of the chart at
+$I_T$. Every class below is an equivariant class at $\varepsilon_1=\alpha$, $\varepsilon_2=-1$.
+\begin{itemize}
+\item \texttt{unionJack} (\ref{UnionCorr.unionJack}): $[TC_T]=(-1)^N g_T\,[V_T]$, and
+$[V_T]\ne 0$ (\texttt{tangentSpaceNonzero}, \ref{UnionCorr.tangentSpaceNonzero}).
+\item \texttt{classStrip\_of} (\ref{UnionCorr.Zeta.classStrip_of}):
+$[TC_T]=[V_T]\,[\mathcal P]\big|_{\mathrm{strip}_T}\prod_w w$. Here $\mathcal P$ is the closure of
+the set of $(A,B,b)$ with $A,B$ square matrices of size $n$, $\operatorname{rank}B=n-1$, $b\ne 0$
+and $A=\operatorname{adj}(B)/b$, the characters $\mathrm{strip}_T$ are defined from the strip
+$\lambda/\mu$, and $w$ runs over the weights of the hooks of two factors $F_T$ and $O$, the
+exterior and the observer factor. The proof uses three equivariant isomorphisms of tangent cones,
+\texttt{windowGermTCw} (\ref{UnionCorr.WGA.windowGermTCw}), \texttt{hookModel}
+(\ref{UnionCorr.KTT.hookModel}) and \texttt{schurTCw} (\ref{UnionCorr.Zeta.schurTCw}), the class of
+the tangent cone at $0$ of the variety $Y_n$ (\texttt{tcYClass}, \ref{UnionCorr.Zeta.tcYClass}), and
+the identity of characters \texttt{charBalance} (\ref{UnionCorr.Zeta.Balance.charBalance}).
+\item \texttt{jackLink\_of\_classStrip} (\ref{UnionCorr.Zeta.Assembly.jackLink_of_classStrip}):
+$g_T=F^J_T\,O^J\,P_C(T)$ (\texttt{JackLink}, \ref{UnionCorr.Zeta.JackLink}). The factors $F^J_T$
+and $O^J$ are the Jack values of $F_T$ and $O$, and each is a product of $\alpha$ and of Jack hooks
+(\texttt{isNat\_extProdJ}, \texttt{isNat\_obsJ}). The theorem \texttt{extSign}
+(\ref{UnionCorr.Zeta.extSign}) identifies $(-1)^N\varepsilon\prod_w w$ with $F^J_T\,O^J$. The
+polynomial $P_C(T)$ is $\varepsilon\,\mathcal C(\mathcal P)$ at the zeta characters $\zeta_T$ of
+$T$, where $\mathcal C(\mathcal P)$ is the multidegree of $\mathcal P$ and $\varepsilon=\pm1$.
+Since $\zeta_T=\mathrm{strip}_T\circ\rho^*$ and the reversal-transposition $\rho^*$ fixes
+$[\mathcal P]$ (\texttt{classPReversal}, \ref{UnionCorr.Zeta.classPReversal}), $P_C(T)$ is also
+$\varepsilon\,\mathcal C(\mathcal P)$ at $\mathrm{strip}_T$.
+\item \texttt{Geo.PC\_nonneg} (\ref{Geo.PC_nonneg}): for $n\ge 2$, $P_C$ is a combination, with coefficients
+in $\mathbb N$, of products of lattice hooks. It is proved by a degeneration argument, from
+$\dim\mathcal P=n^2$ and bounds on the dimensions of the intersections of $\mathcal P$ with the
+coordinate subspaces of positive and of negative weight.
+\item \texttt{gapNonneg} (\ref{UnionCorr.Zeta.gapNonneg}): each lattice hook, evaluated at the
+characters $\mathrm{strip}_T$, lies in $\mathbb N[\alpha]$.
+\end{itemize}
+Hence $P_C(T)$, $F^J_T$ and $O^J$ lie in $\mathbb N[\alpha]$, and so does their product $g_T$.
+\end{enumerate}
+
+\emph{What is cited.} No Jack or Stanley result is cited. The results left as \texttt{sorry}, listed
+exactly by \texttt{\#sorry\_deps} on the main theorem, are of two kinds. Two statements,
+\texttt{costello\_grojnowski\_math\_0310189v1\_thm\_6\_1\_2\_product\_of\_stratum\_classes\_holds}
+(\ref{UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds};
+published without proof, with its form in the classes of the strata closures and its proof ours) and
+\texttt{nakajima\_1401\_6782v1\_thm\_3\_18\_jack\_fixed\_point\_class\_via\_psi\_holds}
+(\ref{UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds}; Nakajima's
+theorem through our dictionary), are left as \texttt{sorry} and are
+used for \texttt{unionJack}. The published results are Fogarty's dimension bound, several lemmas
+of the Stacks project, an irreducibility result of Gangopadhyay, Rasul and Sebastian, the symbolic
+powers of ideals of minors (De Concini, Eisenbud and Procesi, and Bruns and Conca), the multidegree
+results of Knutson and Miller, and the Krull dimension facts of \texttt{GeoExternal.lean}.
+
+\input{generated}

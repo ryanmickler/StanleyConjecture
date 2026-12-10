@@ -1,0 +1,13 @@
+Write $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$, $A=\lambda_a-\lambda_b-1$, $B=b-a$ and $u=q^At^B$, so that the shared hook is $h=1-u$. Rows are numbered from $0$, and $p^\circ_k(q^\lambda)=\sum_i t^{-ki}(q^{k\lambda_i}-1)$ lies in $R$ (\texttt{shiftedPowerSumAt\_mem}).
+
+\emph{Step 1: the power sums} (\texttt{pivot\_powerSum\_cong}). The sums for $\lambda$ and $\lambda'$ differ only in the rows $a$ and $b$ (\texttt{PivotMove.sum\_sub}). With $r=\lambda_b$ one has $\lambda_a=r+A+1$, $\lambda'_a=r+A$, $\lambda'_b=r+1$, and $t^{-ka}=t^{-kb}t^{kB}$, so
+\[
+p^\circ_k(q^{\lambda'})-p^\circ_k(q^{\lambda})
+=t^{-kb}q^{kr}(q^k-1)(1-u^k)
+=h\,(q^k-1)\,q^{kr}\,t^{-kb}\sum_{j<k}u^j .
+\]
+The factor after $h$ lies in $R$, so $p^\circ_k(q^\lambda)\equiv p^\circ_k(q^{\lambda'})\pmod h$ for every $k\ge1$.
+
+\emph{Step 2: polynomials in the power sums} (\texttt{aeval\_cong}). $F(q^\lambda)$ is the value of the polynomial $F$ at the point $(p^\circ_k(q^\lambda))_{k\ge1}$ of $R$. Congruences modulo $h$ between elements of $R$ are preserved by sums, products and powers, and by multiplication with elements of $R$ (\texttt{LaurentCong.sum}, \texttt{LaurentCong.prod}, \texttt{LaurentCong.pow}, \texttt{LaurentCong.mul\_left}). The coefficients of $F$ lie in $R$, so Step 1, applied monomial by monomial, gives $F(q^\lambda)\equiv F(q^{\lambda'})\pmod h$.
+
+The paper compares the shifted coordinates $Y_a$ and $Y_b$ after exchanging the rows $a$ and $b$ and then uses the symmetry in the $Y_i$. The Lean proof computes the difference of the power sums $p^\circ_k$ directly, as in Step 1.

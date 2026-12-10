@@ -1,0 +1,10 @@
+Let $n = \ell(\lambda)$, and let $\lambda_i$ be the length of row $i$, with rows and columns numbered from $0$. The Leibniz expansion of the determinant gives
+\[
+  s_\lambda = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{j=0}^{n-1} h_{k_\sigma(j)},
+  \qquad k_\sigma(j) = \lambda_{\sigma(j)} - \sigma(j) + j ,
+\]
+so it suffices that each product is homogeneous of degree $|\lambda|$. If $k_\sigma(i) < 0$ for some $i$, the product has the factor $h_{k_\sigma(i)} = 0$ and is $0$. Otherwise every factor $h_{k_\sigma(j)}$ is homogeneous of degree $k_\sigma(j)$ (\texttt{isHomogeneous\_hFun}, proved by strong induction on $k$ from Newton's identity $k\,h_k = \sum_{r=1}^{k} p_r h_{k-r}$, in which $p_r$ has degree $r$). The product is then homogeneous of degree
+\[
+  \sum_{j=0}^{n-1} \bigl(\lambda_{\sigma(j)} - \sigma(j) + j\bigr) = \sum_{j=0}^{n-1} \lambda_j = |\lambda| ,
+\]
+since $\sigma$ permutes $\{0, \dots, n-1\}$ (\texttt{size\_eq\_sum\_rowLen}).

@@ -1,0 +1,15 @@
+Write $n = |\lambda|$, write $\mu < \lambda$ when $\mu \le \lambda$ in dominance order and $\mu \ne \lambda$ (dominance includes $|\mu| = |\lambda|$), and write $[m_\mu]f$ for the coefficient of $m_\mu$ in $f$ read in $n$ variables (\texttt{monCoeff}). The measure $\mathtt{domMeasure}(\mu) = \sum_{k \le |\mu|} (\mu_0 + \dots + \mu_{k-1})$ strictly increases along $<$ (\texttt{domMeasure\_lt}). The proof is by induction on $k$, for all $f$ at once.
+
+For $k = 0$ no partition has $\mathtt{domMeasure}(\mu) < 0$, so every $[m_\mu]f$ vanishes, and $f = 0$ by \texttt{eq\_zero\_of\_monCoeff} (\ref{SymFun.eq_zero_of_monCoeff}).
+
+For the step from $k$ to $k + 1$, let $A$ be the finite set (\texttt{finite\_monSupport}, \ref{SymFun.finite_monSupport}) of partitions $\nu$ of length at most $n$ with $[m_\nu]f \ne 0$ and $\mathtt{domMeasure}(\nu) = k$. By hypothesis every $\nu \in A$ has $\nu < \lambda$, in particular $|\nu| = n$. Put
+\[
+  f' = f - \sum_{\nu \in A} [m_\nu]f \cdot P_\nu ,
+\]
+which is homogeneous of degree $n$ and has $[m_\mu]f' = [m_\mu]f - \sum_{\nu \in A} [m_\nu]f\, [m_\mu]P_\nu$. Let $\mu$ be a partition of length at most $n$ with $[m_\mu]f' \ne 0$.
+\begin{itemize}
+\item The case $\mu \in A$ does not occur. For $\nu \in A$ with $\nu \ne \mu$ and $[m_\mu]P_\nu \ne 0$, triangularity would give $\mu < \nu$, hence $\mathtt{domMeasure}(\mu) < \mathtt{domMeasure}(\nu)$, while both equal $k$. So the only term of the sum is $\nu = \mu$, and $[m_\mu]P_\mu = 1$ gives $[m_\mu]f' = 0$.
+\item If $\mu \notin A$ and $[m_\mu]f \ne 0$, the hypothesis gives $\mu < \lambda$ and $\mathtt{domMeasure}(\mu) < k + 1$, and $\mathtt{domMeasure}(\mu) \ne k$ because $\mu \notin A$.
+\item If $\mu \notin A$ and $[m_\mu]f = 0$, some $\nu \in A$ has $[m_\mu]P_\nu \ne 0$. Triangularity gives $\mu \le \nu$, and $\mu \ne \nu$, so $\mathtt{domMeasure}(\mu) < \mathtt{domMeasure}(\nu) = k$. Also $\mu \le \nu < \lambda$, and $\mu \ne \lambda$ since $\mathtt{domMeasure}(\mu) < \mathtt{domMeasure}(\nu) < \mathtt{domMeasure}(\lambda)$.
+\end{itemize}
+In both remaining cases $\mu < \lambda$ and $\mathtt{domMeasure}(\mu) < k$. By the induction hypothesis $f'$ lies in the span of the $P_\mu$ with $\mu < \lambda$, and so does $f = f' + \sum_{\nu \in A} [m_\nu]f \cdot P_\nu$.

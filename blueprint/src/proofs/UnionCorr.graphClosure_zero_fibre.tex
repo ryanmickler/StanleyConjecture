@@ -1,0 +1,11 @@
+Write $p = (\zeta, z, w)$ for the point of the closure of $\Gamma^*$, with $\zeta = 0$, and $w_i$ for the weight of the coordinate $x_i$. The closure is the zero set of the vanishing ideal of $\Gamma^*$, so every polynomial that vanishes on $\Gamma^*$ vanishes at $p$. On $\Gamma^*$ the second point is $\xi(\zeta)z$, so the polynomials
+\[
+q^{+}_i = x_i(w) - \zeta^{w_i} x_i(z) \quad (w_i \ge 0), \qquad q^{-}_i = x_i(z) - \zeta^{-w_i} x_i(w) \quad (w_i < 0)
+\]
+vanish on $\Gamma^*$ (\texttt{Step3.qPos\_mem}, \texttt{Step3.qNeg\_mem}), the second because $x_i(w) = \zeta^{w_i}x_i(z)$ with $\zeta \neq 0$. At $\zeta = 0$:
+\begin{itemize}
+\item For $w_i > 0$, $q^{+}_i(p) = x_i(w)$, so $x_i(w) = 0$.
+\item For $w_i < 0$, $q^{-}_i(p) = x_i(z)$, so $x_i(z) = 0$.
+\item For $w_i = 0$, $q^{+}_i(p) = x_i(w) - x_i(z)$, so $x_i(z) = x_i(w)$.
+\end{itemize}
+For the last statement, let $f$ vanish on $S$. The polynomial $f(z)$ in the coordinates of the first point vanishes on $\Gamma^*$, since the first point of a point of $\Gamma^*$ lies in $S$. So $f(z) = 0$ at $p$, and $z$ lies in the zero set of the vanishing ideal of $S$.

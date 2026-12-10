@@ -1,0 +1,6 @@
+Here $n(\mu,\nu,\lambda)=n(\mu)+n(\nu)+n(\lambda)$, $h=1-q^At^B$ with $A=\lambda_a-\lambda_b-1$ and $B=b-a$, and congruences are in $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$. Put $E=n(\mu,\nu,\lambda)$ and $E'=n(\mu,\nu,\lambda')$, so $E'=E+B$ (\texttt{nPart\_pivot}).
+
+By \ref{MacCongruence.mickler_2606_17822v3_prop_5_mac_output_pivot}, $u_\lambda g^\lambda_{\mu\nu}\equiv u_{\lambda'}g^{\lambda'}_{\mu\nu}\pmod h$. The passage to the factors $t^{-E}$ is \texttt{cong\_normalize}. By \ref{MacCongruence.mickler_2606_17822v3_eq_11_u_factor_pivot}, $u_{\lambda'}=u_\lambda q^{-A}t^{-2B}$, and $q^{-A}t^{-2B}\equiv t^{-B}\pmod h$ because $q^{-A}t^{-2B}-t^{-B}=h\,q^{-A}t^{-2B}$ (\texttt{uRatio\_cong}). Multiply the congruence by the unit $t^{-E}u_\lambda^{-1}$ and use $g^{\lambda'}_{\mu\nu}\in R$ (\ref{MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent}):
+\[
+t^{-E}g^\lambda_{\mu\nu}\equiv t^{-E}q^{-A}t^{-2B}g^{\lambda'}_{\mu\nu}\equiv t^{-E-B}g^{\lambda'}_{\mu\nu}=t^{-E'}g^{\lambda'}_{\mu\nu}\pmod h .
+\]

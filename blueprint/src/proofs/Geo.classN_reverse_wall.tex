@@ -1,0 +1,16 @@
+Let $m \ge 2$, let $\rho = \texttt{projW}\ (t_{ac} - \beta)\ \mathrm{col}_c$ be the homomorphism $x \mapsto x - x_{\mathrm{col}_c}\,(t_{ac} - \beta)$ of $\Gamma$, let $\iota = \texttt{rename}\,(\texttt{skipVar}\ a\ c)$, and let $s$ be the cross of $(a, c)$, which has $2m + 1$ boxes (\texttt{card\_cross}). Let $\mathcal{K}_k$ be the $K$-polynomial of $\mathcal{N}_k$, $\mu^{(k)}_j$ its $j$-th moment, and $g = \texttt{kPush}\,(\rho \circ \texttt{skipW}\ a\ c)\,\mathcal{K}_m$, that is $g(\delta) = \sum_{\rho(\texttt{skipW}\,\gamma) = \delta} (\mathcal{K}_m)_\gamma$, where \texttt{skipW} embeds the weight lattice of size $m$ into that of size $m + 1$. It has finite support (\texttt{kPush\_support\_finite}).
+
+\emph{Step 1.} The reverse wall (KW4) \ref{Geo.kwall_N_reverse} reads $\sum_\gamma (\mathcal{K}_{m+1})_\gamma\, e^{\rho\gamma} = \prod_{b \in s} (1 - e^{\rho t_b}) \cdot \sum_\delta g(\delta)\, e^\delta$ (with \texttt{KWReverse.kSumAt\_eq}). By \texttt{kPush\_eq\_altSum\_of\_kSumAt} (see Step 1 of the proof of \ref{Geo.kMoment_P}), $\texttt{kPush}\,\rho\,\mathcal{K}_{m+1} = \texttt{altSum}\ (\rho t)\ s\ g$.
+
+\emph{Step 2.} The moments of $g$ are $\mathrm{mom}\,g\,j = \texttt{linMap}\,\rho\,(\iota(\mu^{(m)}_j))$, by \texttt{mom\_push} and $\texttt{linMap}\,(\rho \circ \texttt{skipW}\ a\ c) = \texttt{linMap}\,\rho \circ \iota$ (\texttt{linMap\_comp\_skipW}). By \ref{Geo.kMoment_N} for $m$, they vanish for $j < m^2$.
+
+\emph{Step 3.} By \ref{Geo.mom_altSum} with $a = m^2$ and $|s| = 2m + 1$, Step 1 and \texttt{mom\_push} for $\mathcal{K}_{m+1}$, with $N = m^2$ and $k = 2m + 1$, so that $N + k = (m+1)^2$,
+\[
+\texttt{linMap}\,\rho\,(\mu^{(m+1)}_{N+k}) = (-1)^k\, \frac{(N+k)!}{N!} \prod_{b \in s} \mathrm{lin}(\rho t_b) \cdot \texttt{linMap}\,\rho\,(\iota(\mu^{(m)}_N)).
+\]
+
+\emph{Step 4.} By \ref{Geo.kMoment_N} for $m$ and $m + 1$ and \texttt{mdeg\_eq\_of\_moments}, $\mathcal{C}(\mathcal{N}_{m+1}) = \frac{(-1)^{N+k}}{(N+k)!}\, \mu^{(m+1)}_{N+k}$ and $\mathcal{C}(\mathcal{N}_m) = \frac{(-1)^N}{N!}\, \mu^{(m)}_N$. Since $\frac{(-1)^{N+k}}{(N+k)!} \cdot (-1)^k \frac{(N+k)!}{N!} = \frac{(-1)^N}{N!}$ (\texttt{scalar\_id}) and $\mathrm{lin}(\rho t_b) = \texttt{linMap}\,\rho\,(t_b)$,
+\[
+\texttt{linMap}\,\rho\,\bigl(\mathcal{C}(\mathcal{N}_{m+1})\bigr) = \texttt{linMap}\,\rho\,\Bigl(\prod_{b \in s} t_b \cdot \iota\bigl(\mathcal{C}(\mathcal{N}_m)\bigr)\Bigr).
+\]
+So the difference lies in $(t_{ac} - \beta)$ (\texttt{linMap\_projW\_mem\_span}).

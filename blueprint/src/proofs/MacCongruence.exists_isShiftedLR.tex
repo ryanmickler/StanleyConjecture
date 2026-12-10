@@ -1,0 +1,5 @@
+Let $V_N$ be the space of shifted symmetric functions of degree at most $N$, and $J^\#_\lambda$ the given integral shifted Macdonald functions. Fix $\mu,\nu$ and put $N=|\mu|+|\nu|$. The product $J^\#_\mu J^\#_\nu$ has degree at most $N$ (\texttt{degLE\_mul}). The $J^\#_\lambda$ with $|\lambda|\le N$ lie in $V_N$, and they are linearly independent (\texttt{isShiftedMacJ\_linearIndependent}): in a vanishing combination, evaluate at $q^\kappa$ for a $\kappa$ of least size with nonzero coefficient, and by the vanishing property the value is $c_\kappa u_\kappa j_\kappa=0$. Their number is $\dim V_N$ (\texttt{finrank\_degSub}, from the proof of \ref{MacCongruence.exists_isShiftedMacJ}). So they form a basis of $V_N$ (\texttt{isShiftedMacJ\_span}), and
+\[
+J^\#_\mu J^\#_\nu=\sum_{|\lambda|\le N}c_{\mu\nu}(\lambda)\,J^\#_\lambda .
+\]
+Put $d^\lambda_{\mu\nu}=c_{\mu\nu}(\lambda)$ for $|\lambda|\le N$ and $d^\lambda_{\mu\nu}=0$ for $|\lambda|>N$. Both conditions of \ref{MacCongruence.IsShiftedLR} hold.

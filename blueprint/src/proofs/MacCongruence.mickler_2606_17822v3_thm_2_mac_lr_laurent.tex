@@ -1,0 +1,9 @@
+Write $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$ and $k=|\lambda|$.
+
+\emph{(1)} $J^\#_\kappa$ is Laurent for every $\kappa$ (\texttt{shiftedMacJ\_isLaurent}), by \ref{MacCongruence.macJ_isLaurent} and Theorem 3, \ref{MacCongruence.mickler_2606_17822v3_thm_3_laurent_shift_iff}, for the single term $J_\kappa$.
+
+\emph{(2)} $F^{(k)}_{\mu\nu}=\sum_{|\rho|=k,\ |\rho|\le|\mu|+|\nu|}d^\rho_{\mu\nu}J^\#_\rho$ is Laurent (\texttt{outputF\_isLaurent}). Indeed $J^\#_\mu J^\#_\nu=\sum_\rho d^\rho_{\mu\nu}J^\#_\rho$ is Laurent by (1). By Theorem 3, $\sum_\rho d^\rho_{\mu\nu}J_\rho$ is Laurent. Its terms with $|\rho|=k$ form its homogeneous component of degree $k$, since $J_\rho$ is homogeneous of degree $|\rho|$, so they form a Laurent element (\texttt{isLaurent\_filter\_size}). Theorem 3 again gives $F^{(k)}_{\mu\nu}$.
+
+\emph{(3)} $F^{(k)}_{\mu\nu}(q^\lambda)=u_\lambda g^\lambda_{\mu\nu}$ (\texttt{outputF\_eval}). By the vanishing property only $\rho=\lambda$ contributes, with $J^\#_\lambda(q^\lambda)=u_\lambda j_\lambda$ and $g^\lambda_{\mu\nu}=j_\lambda d^\lambda_{\mu\nu}$. If $|\lambda|>|\mu|+|\nu|$, both sides are $0$.
+
+\emph{(4)} $F^{(k)}_{\mu\nu}(q^\lambda)\in R$ (\texttt{shiftedEval\_mem\_laurent}), and $u_\lambda$ is a unit of $R$ (\texttt{uFactor\_inv\_mem}). So $g^\lambda_{\mu\nu}=u_\lambda^{-1}F^{(k)}_{\mu\nu}(q^\lambda)\in R$.

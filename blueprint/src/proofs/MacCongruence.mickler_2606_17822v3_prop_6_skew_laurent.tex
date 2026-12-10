@@ -1,0 +1,13 @@
+Notation. $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$, $\Lambda_L^\vee$, $\sigma$ and $\varpi$ as in \ref{MacCongruence.varpi_dual_eq}, $\kappa'$ the conjugate of a partition $\kappa$, $e_\tau=q^{-n(\tau)-|\tau|}t^{-n(\tau')-|\tau|}$, $j_\tau=c_\tau c'_\tau$, and $\Psi^{(m)}_{\lambda/\mu}=\sum_{|\tau|=m}(g^\lambda_{\mu\tau}/j_\tau)J_\tau$.
+
+\emph{(1)} $J^\#_{\mu'}$ is Laurent: $J_{\mu'}$ is Laurent (\ref{MacCongruence.macJ_isLaurent}), and Theorem 3, \ref{MacCongruence.mickler_2606_17822v3_thm_3_laurent_shift_iff}, applies to the single term $\rho=\mu'$.
+
+\emph{(2)} By \ref{MacCongruence.mickler_2606_17822v3_lem_8_skew_sum_dual_laurent} for the pair $(\mu',\lambda')$, with the norm formula \ref{MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds}, $\Psi^{(m)}_{\lambda'/\mu'}\in\Lambda_L^\vee$. So $\varpi\bigl(\Psi^{(m)}_{\lambda'/\mu'}\bigr)$ is Laurent (\texttt{isLaurentSF\_varpi\_iff}).
+
+\emph{(3)} $\varpi\bigl(\Psi^{(m)}_{\lambda'/\mu'}\bigr)=C\,\Psi^{(m)}_{\lambda/\mu}$ with
+\[
+C=\frac{\sigma(j_{\lambda'})\,e_{\mu'}}{e_{\lambda'}\,j_\lambda}\,(qt)^{-m}
+\]
+(\texttt{varpi\_skewSum}, \texttt{skewConst}). Apply $\varpi$ term by term with $\varpi(J_\tau)=e_\tau J_{\tau'}$ (\ref{MacCongruence.varpi_macJ}), reindex $\tau\mapsto\tau'$, and use three identities: $\sigma(d^\kappa_{\mu\nu})e_\kappa=e_\mu e_\nu d^{\kappa'}_{\mu'\nu'}$ (\texttt{dualAut\_shiftedLR}, from $\varpi$ applied to $J^\#_\mu J^\#_\nu=\sum_\kappa d^\kappa_{\mu\nu}J^\#_\kappa$ and $\varpi(J^\#_\tau)=e_\tau J^\#_{\tau'}$), $\sigma(j_\tau)=q^{-2n(\tau)-|\tau|}t^{-2n(\tau')-|\tau|}j_{\tau'}$ (\texttt{dualAut\_macNorm}), and $e_{\tau'}^2q^{2n(\tau')+|\tau|}t^{2n(\tau)+|\tau|}=(qt)^{-|\tau|}$ (\texttt{dualFactor\_transpose\_sq}). By the second identity $C$ is a Laurent monomial, so $C^{-1}\in R$ (\texttt{skewConst\_inv\_mem}), and $\Psi^{(m)}_{\lambda/\mu}=C^{-1}\varpi\bigl(\Psi^{(m)}_{\lambda'/\mu'}\bigr)$ is Laurent.
+
+This is the paper's proof of Proposition 6, except that $J_{\mu'}\in\Lambda_{[q^{\pm},t^{\pm}]}$ is \ref{MacCongruence.macJ_isLaurent} instead of a citation of Knop.

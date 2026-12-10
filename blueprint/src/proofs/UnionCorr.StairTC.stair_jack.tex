@@ -1,0 +1,5 @@
+Write $T = T_n$, $N = |\delta_n|$, and $g_T = \langle J_{\delta_{n-1}} J_{(2,1^{n-2})}, J_{\delta_n}\rangle_\alpha$. Since $N = |\delta_{n-1}| + |(2, 1^{n-2})|$ (\texttt{stair\_size\_eq}), the Jack equality \ref{UnionCorr.unionJack} gives $[TC_T] = (-1)^N g_T\,[V_T]$ at $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$. The evaluation \texttt{evalJack} is the restriction to $\mathbb{T}$ followed by $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$ (\texttt{evalJack\_eq\_projT}), so \ref{UnionCorr.StairTC.stair_classTC} gives
+\[
+[TC_T] = [V_T]\cdot[\mathcal{P}]\cdot\alpha\prod_{k=1}^{n-2}(-k)
+\]
+at $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$ (\texttt{evalJack\_stairEq}), with $[\mathcal{P}]$ specialized through \texttt{stairHom} $n$. Equate the two, cancel $[V_T] \neq 0$ (the cited \ref{UnionCorr.tangentSpaceNonzero}), and multiply by $(-1)^N$, using $((-1)^N)^2 = 1$.

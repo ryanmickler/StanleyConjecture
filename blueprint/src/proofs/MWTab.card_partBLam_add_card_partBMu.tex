@@ -1,0 +1,10 @@
+Let $\mathrm{len}\,L$ be the number of columns with $L$ entries, and for $a < \mathrm{len}\,L$ let $s_{L,a}$ be the number of classes of the block of length $L$ with more than $a$ columns. Let $\mathrm{BI} = \mathrm{BlamI} \sqcup \mathrm{BmuI}$ and $\mathrm{NI}$ be the index sets of the proof of \ref{MWTab.partB_prod_div_eq_psiBlocks}. By the three bijections there (\texttt{card\_BlamI}, \texttt{card\_BmuI}, \texttt{card\_NI\_cells}), the number of cells of $\lambda$ named by Part B plus the number of cells of $\mu$ put back by Part B is $\#\mathrm{BI}$, and the number of cells of $\nu$ named by Part B is $\#\mathrm{NI}$. By (B2) (\texttt{sum\_BI}, \texttt{sum\_NI}),
+\[
+  \#\mathrm{BI} = \sum_L \sum_{a < \mathrm{len}\,L} \max(0, s_{L,a} - 1), \qquad
+  \#\mathrm{NI} = \sum_L \#\{a < \mathrm{len}\,L : s_{L,a} = 0\} .
+\]
+For each $L$, $\max(0, s_{L,a} - 1) + 1 = s_{L,a} + [s_{L,a} = 0]$, and $\sum_{a < \mathrm{len}\,L} s_{L,a} = \mathrm{len}\,L$ by (B4) (\texttt{sum\_length\_bigClasses}: both sides count the pairs of a class and an $a$ less than its number of columns). Summing over $a < \mathrm{len}\,L$ gives
+\[
+  \sum_{a < \mathrm{len}\,L} \max(0, s_{L,a} - 1) + \mathrm{len}\,L = \mathrm{len}\,L + \#\{a < \mathrm{len}\,L : s_{L,a} = 0\},
+\]
+and the claim follows.

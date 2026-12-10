@@ -1,0 +1,9 @@
+For rows $x$, $z$ write $N(x, z)$ for the number of columns that contain $z$ and not $x$, and $\chi_x$ for the number of columns that contain $x$. The claim is the case $x = j$, $y = k + 1$, $z = k$ of the following inequality (\texttt{N\_le\_N\_add\_chi\_sub}), which applies since $j < k$ gives $k \ne j$ and $k \ne k + 1$: under the column condition, for rows $x$, $y$, $z$ with $z \ne x$ and $z \ne y$,
+\[
+  N(x, z) \le N(y, z) + \max(0, \chi_y - \chi_x) .
+\]
+Counting the columns that contain $x$ or $y$ gives $\chi_y + N(y, x) = \chi_x + N(x, y)$ (\texttt{chi\_add\_N}). Column by column, $N(x, z) \le N(y, z) + N(x, y)$, since a column that contains $z$ and not $x$ either does not contain $y$ or contains $y$ and not $x$. This gives the inequality if $N(x, y) = 0$ or $N(y, x) = 0$. Otherwise there are a column $D_0$ that contains $y$ and not $x$, and a column $C_0$ that contains $x$ and not $y$. By the exchange lemma (\texttt{eq\_insert\_erase\_of\_colCond}), every column that contains $y$ and not $x$ is $C_0$ with $x$ replaced by $y$, so it contains $z$ exactly when $C_0$ does. Every column $C$ that contains $x$ and not $y$ satisfies the same, since $D_0$ is $C$ with $x$ replaced by $y$.
+\begin{itemize}
+\item If $z \in C_0$, every column that contains $x$ and not $y$ contains $z$. Column by column, $N(x, z) + N(y, x) \le N(y, z) + N(x, y)$, which gives the inequality since $N(x, y) - N(y, x) = \chi_y - \chi_x$.
+\item If $z \notin C_0$, no column that contains $y$ and not $x$ contains $z$. Column by column, $N(x, z) \le N(y, z)$.
+\end{itemize}

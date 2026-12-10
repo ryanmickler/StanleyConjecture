@@ -1,0 +1,5 @@
+The proof is that of \ref{Geo.classN_lattice_wall} for $\mathcal{P}$. Let $n \ge 2$, $\rho = \texttt{projW}\ t_{ac}\ \mathrm{col}_c$ and $s = \texttt{elimP}\ a\ c$, with $|s| = n^2 + 1$. By \ref{Geo.kMoment_P}, the lattice wall (KW2) \ref{Geo.kwall_P_lattice} and \texttt{ClassWalls.linMap\_mdeg\_of\_wall},
+\[
+\texttt{linMap}\,\rho\,\bigl(\mathcal{C}(\mathcal{P})\bigr) = \texttt{linMap}\,\rho\,\Bigl(\prod_{m \in s} \mathrm{lin}(w_m)\Bigr).
+\]
+Besides the coordinates indexed by the boxes, $s$ contains $B_p$, whose weight is $-h_p$ with $h_p = \texttt{hookLp}\,n$ (\texttt{prod\_elimP}). So $\prod_{m \in s} \mathrm{lin}(w_m) = -h_p \prod_{(i,j) \notin \mathrm{cross}} t_{ij} \prod_{(i,j) \in \mathrm{cross}} (\beta - t_{ij})$ (\texttt{prod\_lin\_boxP}). Hence $\texttt{linMap}\,\rho$ sends $\mathcal{C}(\mathcal{P}) + h_p \prod_{(i,j) \notin \mathrm{cross}} t_{ij} \prod_{(i,j) \in \mathrm{cross}} (\beta - t_{ij})$ to $0$, and this element lies in $(t_{ac})$ (\texttt{linMap\_projW\_mem\_span}).

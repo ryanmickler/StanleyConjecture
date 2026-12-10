@@ -1,0 +1,1349 @@
+wall_main_statement_check.sage   PERTURB=''  MAXN_A=10  MAXN_B=14
+No random choices are made (no seed).
+
+== Part 0: conventions ==
+0.1 Sage P is unitriangular (dominance) and macForm-orthogonal, degree 1         PASS 
+0.1 Sage P is unitriangular (dominance) and macForm-orthogonal, degree 2         PASS 
+0.1 Sage P is unitriangular (dominance) and macForm-orthogonal, degree 3         PASS 
+0.1 Sage P is unitriangular (dominance) and macForm-orthogonal, degree 4         PASS 
+0.2 macForm(J_mu J_nu, J_lam) = c_mu c_nu c'_lam [P_lam]P_mu P_nu, 691 triples, |lam|<=6 PASS 
+0.3 Pieri VI (6.24)(iv) agrees with Sage's P basis, 795 coefficients, |mu|+r<=7  PASS 
+
+== Target 1: Uall * gMac (GeoPolynomials.lean) ==
+1a n=1: reduced denominator of Uall*gMac is a monomial (den = 1)                 PASS 
+1b n=1 box (0,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff ZERO) PASS 
+   [n=1 done in 0.0s]
+1a n=2: reduced denominator of Uall*gMac is a monomial (den = 1)                 PASS 
+1b n=2 box (0,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=2 box (0,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=2 box (1,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=2 box (1,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+   [n=2 done in 0.0s]
+1a n=3: reduced denominator of Uall*gMac is a monomial (den = 1)                 PASS 
+1b n=3 box (0,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (0,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (0,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (1,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (1,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (1,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (2,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (2,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=3 box (2,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+   [n=3 done in 0.1s]
+1a n=4: reduced denominator of Uall*gMac is a monomial (den = 1)                 PASS 
+1b n=4 box (0,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (0,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (0,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (0,3): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (1,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (1,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (1,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (1,3): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (2,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (2,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (2,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (2,3): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (3,0): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (3,1): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (3,2): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+1b n=4 box (3,3): (1 - M_kl) | Uall*gMac - prod F_e, Laurent quotient (diff nonzero) PASS 
+   [n=4 done in 6.1s]
+
+== (2a) extProdMac at E_3 = ((3,2,2,1),(2,1,1,1);(4,3,3,1,1,1)) ==
+   components (c_a, f_a, l_a): [(0, 4, 5), (2, 1, 2), (3, 0, 0)]
+   number of exterior boxes in the Lean definition: 14
+   extProdMac(E_3) = (q + 1) * (t + 1)^2 * (q - 1)^4 * (t - 1)^5 * (q*t - 1) * (t^2 + t + 1)^2 * (q^2*t - 1) * (q^2*t^2 + q*t + 1) * (q*t^3 - 1)^2 * (q^3*t^2 - 1) / 1
+2a extProdMac(E_3) = F_{E_3} as printed in ex:E3core (14 hooks)                  PASS 
+
+== (2b) macPair = extProdMac * obsMac * PMacF on L-shaped triples ==
+   [|lam|=3: 0 L-shaped triples, 0 pass, 0 with route A, 0.0s]
+   [|lam|=4: 0 L-shaped triples, 0 pass, 0 with route A, 0.0s]
+   [|lam|=5: 0 L-shaped triples, 0 pass, 0 with route A, 0.0s]
+2b |lam|=6 mu=(2, 1) nu=(2, 1) lam=(3, 2, 1) n=3 [LHS A,B]                       PASS 
+   [|lam|=6: 1 L-shaped triples, 1 pass, 1 with route A, 0.8s]
+2b |lam|=7 mu=(3, 1) nu=(2, 1) lam=(4, 2, 1) n=3 [LHS A,B]                       PASS 
+2b |lam|=7 mu=(2, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=7 mu=(2, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+   [|lam|=7: 3 L-shaped triples, 3 pass, 3 with route A, 3.4s]
+2b |lam|=8 mu=(4, 1) nu=(2, 1) lam=(5, 2, 1) n=3 [LHS A,B]                       PASS 
+2b |lam|=8 mu=(3, 2) nu=(2, 1) lam=(4, 3, 1) n=3 [LHS A,B]                       PASS 
+2b |lam|=8 mu=(3, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=8 mu=(3, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=8 mu=(2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1) n=3 [LHS A,B]              PASS 
+2b |lam|=8 mu=(2, 2, 1) nu=(2, 1) lam=(3, 2, 2, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=8 mu=(2, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=8 mu=(2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=8 mu=(2, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+   [|lam|=8: 9 L-shaped triples, 9 pass, 9 with route A, 48.4s]
+2b |lam|=9 mu=(5, 1) nu=(2, 1) lam=(6, 2, 1) n=3 [LHS A,B]                       PASS 
+2b |lam|=9 mu=(4, 2) nu=(2, 1) lam=(5, 3, 1) n=3 [LHS A,B]                       PASS 
+2b |lam|=9 mu=(4, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(4, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(3, 2, 1) nu=(2, 1) lam=(4, 3, 2) n=3 [LHS A,B]                    PASS 
+2b |lam|=9 mu=(3, 2) nu=(2, 1, 1) lam=(4, 3, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(3, 2, 1) nu=(2, 1) lam=(4, 3, 1, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(3, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1) n=3 [LHS A,B]              PASS 
+2b |lam|=9 mu=(3, 2, 1) nu=(2, 1) lam=(4, 2, 2, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(3, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=9 mu=(3, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=9 mu=(3, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=9 mu=(2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1) n=3 [LHS A,B]              PASS 
+2b |lam|=9 mu=(3, 2, 1) nu=(2, 1) lam=(3, 3, 2, 1) n=3 [LHS A,B]                 PASS 
+2b |lam|=9 mu=(2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1) n=3 [LHS A,B]        PASS 
+2b |lam|=9 mu=(2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1) n=3 [LHS A,B]        PASS 
+2b |lam|=9 mu=(2, 2, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=9 mu=(2, 2, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1) n=3 [LHS A,B]           PASS 
+2b |lam|=9 mu=(2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1) n=3 [LHS A,B]     PASS 
+2b |lam|=9 mu=(2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1) n=3 [LHS A,B]     PASS 
+2b |lam|=9 mu=(2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1) n=3 [LHS A,B]     PASS 
+2b |lam|=9 mu=(2, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1) n=3 [LHS A,B]     PASS 
+   [|lam|=9: 22 L-shaped triples, 22 pass, 22 with route A, 249.9s]
+2b |lam|=10 mu=(6, 1) nu=(2, 1) lam=(7, 2, 1) n=3 [LHS A,B]                      PASS 
+2b |lam|=10 mu=(5, 2) nu=(2, 1) lam=(6, 3, 1) n=3 [LHS A,B]                      PASS 
+2b |lam|=10 mu=(5, 1) nu=(2, 1, 1) lam=(6, 2, 1, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(5, 1, 1) nu=(2, 1) lam=(6, 2, 1, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(4, 3) nu=(2, 1) lam=(5, 4, 1) n=3 [LHS A,B]                      PASS 
+2b |lam|=10 mu=(4, 2, 1) nu=(2, 1) lam=(5, 3, 2) n=3 [LHS A,B]                   PASS 
+2b |lam|=10 mu=(4, 2) nu=(2, 1, 1) lam=(5, 3, 1, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(4, 2, 1) nu=(2, 1) lam=(5, 3, 1, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(4, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1) n=3 [LHS A,B]             PASS 
+2b |lam|=10 mu=(4, 2, 1) nu=(2, 1) lam=(5, 2, 2, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(4, 1) nu=(2, 1, 1, 1) lam=(5, 2, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(4, 1, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(4, 1, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1) n=4 [LHS A,B]             PASS 
+2b |lam|=10 mu=(3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1) n=3 [LHS A,B]             PASS 
+2b |lam|=10 mu=(3, 2, 2) nu=(2, 1) lam=(4, 3, 2, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(3, 3, 1) nu=(2, 1) lam=(4, 3, 2, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(4, 2, 1) nu=(2, 1) lam=(4, 3, 2, 1) n=3 [LHS A,B]                PASS 
+2b |lam|=10 mu=(3, 2) nu=(2, 1, 1, 1) lam=(4, 3, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 1, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1) n=3 [LHS A,B]       PASS 
+2b |lam|=10 mu=(3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1) n=3 [LHS A,B]       PASS 
+2b |lam|=10 mu=(3, 2, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 2, 1, 1) nu=(2, 1) lam=(4, 2, 2, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(3, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1) n=3 [LHS A,B]       PASS 
+2b |lam|=10 mu=(2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1) n=3 [LHS A,B]       PASS 
+2b |lam|=10 mu=(3, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(3, 2, 1, 1) nu=(2, 1) lam=(3, 3, 2, 1, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1) n=3 [LHS A,B]       PASS 
+2b |lam|=10 mu=(2, 2, 2, 1) nu=(2, 1) lam=(3, 2, 2, 2, 1) n=3 [LHS A,B]          PASS 
+2b |lam|=10 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(2, 2, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1, 1) n=3 [LHS A,B]    PASS 
+2b |lam|=10 mu=(2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1) n=3 [LHS A,B] PASS 
+2b |lam|=10 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1, 1) n=3 [LHS A,B] PASS 
+   [|lam|=10: 47 L-shaped triples, 47 pass, 47 with route A, 1268.1s]
+2b |lam|=11 mu=(7, 1) nu=(2, 1) lam=(8, 2, 1) n=3 [LHS B]                        PASS 
+2b |lam|=11 mu=(6, 2) nu=(2, 1) lam=(7, 3, 1) n=3 [LHS B]                        PASS 
+2b |lam|=11 mu=(6, 1) nu=(2, 1, 1) lam=(7, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(6, 1, 1) nu=(2, 1) lam=(7, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(5, 3) nu=(2, 1) lam=(6, 4, 1) n=3 [LHS B]                        PASS 
+2b |lam|=11 mu=(5, 2, 1) nu=(2, 1) lam=(6, 3, 2) n=3 [LHS B]                     PASS 
+2b |lam|=11 mu=(5, 2) nu=(2, 1, 1) lam=(6, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(5, 2, 1) nu=(2, 1) lam=(6, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(5, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=11 mu=(5, 2, 1) nu=(2, 1) lam=(6, 2, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(5, 1) nu=(2, 1, 1, 1) lam=(6, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(5, 1, 1) nu=(2, 1, 1) lam=(6, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(5, 1, 1, 1) nu=(2, 1) lam=(6, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 3, 1) nu=(2, 1) lam=(5, 4, 2) n=3 [LHS B]                     PASS 
+2b |lam|=11 mu=(4, 3) nu=(2, 1, 1) lam=(5, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(4, 3, 1) nu=(2, 1) lam=(5, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(4, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=11 mu=(4, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=11 mu=(4, 2, 2) nu=(2, 1) lam=(5, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(4, 3, 1) nu=(2, 1) lam=(5, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(5, 2, 1) nu=(2, 1) lam=(5, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(4, 2) nu=(2, 1, 1, 1) lam=(5, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 2, 1) nu=(2, 1, 1) lam=(5, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 2, 1, 1) nu=(2, 1) lam=(5, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(4, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(4, 2, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 2, 1, 1) nu=(2, 1) lam=(5, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(4, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(4, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(4, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 3, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=11 mu=(4, 3, 1) nu=(2, 1) lam=(4, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(3, 2, 2) nu=(2, 1, 1) lam=(4, 3, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=11 mu=(3, 3, 2) nu=(2, 1) lam=(4, 3, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=11 mu=(3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 2) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 3, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 3, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(4, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 2) nu=(2, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 2, 1) nu=(2, 1) lam=(4, 2, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=11 mu=(3, 2, 2, 1) nu=(2, 1) lam=(3, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=11 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(3, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(3, 2, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=11 mu=(2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(2, 2, 2, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=11 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=11 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+   [|lam|=11: 95 L-shaped triples, 95 pass, 0 with route A, 5.4s]
+2b |lam|=12 mu=(8, 1) nu=(2, 1) lam=(9, 2, 1) n=3 [LHS B]                        PASS 
+2b |lam|=12 mu=(7, 2) nu=(2, 1) lam=(8, 3, 1) n=3 [LHS B]                        PASS 
+2b |lam|=12 mu=(7, 1) nu=(2, 1, 1) lam=(8, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(7, 1, 1) nu=(2, 1) lam=(8, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(6, 3) nu=(2, 1) lam=(7, 4, 1) n=3 [LHS B]                        PASS 
+2b |lam|=12 mu=(6, 2, 1) nu=(2, 1) lam=(7, 3, 2) n=3 [LHS B]                     PASS 
+2b |lam|=12 mu=(6, 2) nu=(2, 1, 1) lam=(7, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(6, 2, 1) nu=(2, 1) lam=(7, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(6, 1, 1) nu=(2, 1, 1) lam=(7, 2, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(6, 2, 1) nu=(2, 1) lam=(7, 2, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(6, 1) nu=(2, 1, 1, 1) lam=(7, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(6, 1, 1) nu=(2, 1, 1) lam=(7, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(6, 1, 1, 1) nu=(2, 1) lam=(7, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 4) nu=(2, 1) lam=(6, 5, 1) n=3 [LHS B]                        PASS 
+2b |lam|=12 mu=(5, 3, 1) nu=(2, 1) lam=(6, 4, 2) n=3 [LHS B]                     PASS 
+2b |lam|=12 mu=(5, 3) nu=(2, 1, 1) lam=(6, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(5, 3, 1) nu=(2, 1) lam=(6, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(5, 2, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=12 mu=(5, 2, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(5, 2, 2) nu=(2, 1) lam=(6, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(5, 3, 1) nu=(2, 1) lam=(6, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(6, 2, 1) nu=(2, 1) lam=(6, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(5, 2) nu=(2, 1, 1, 1) lam=(6, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 2, 1) nu=(2, 1, 1) lam=(6, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 2, 1, 1) nu=(2, 1) lam=(6, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(5, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(5, 2, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 2, 1, 1) nu=(2, 1) lam=(6, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(5, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(5, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(5, 1, 1, 1, 1) nu=(2, 1) lam=(6, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 3, 2) nu=(2, 1) lam=(5, 4, 3) n=3 [LHS B]                     PASS 
+2b |lam|=12 mu=(4, 3, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=12 mu=(4, 3, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(4, 3, 2) nu=(2, 1) lam=(5, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(4, 4, 1) nu=(2, 1) lam=(5, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(5, 3, 1) nu=(2, 1) lam=(5, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(4, 3) nu=(2, 1, 1, 1) lam=(5, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 3, 1) nu=(2, 1, 1) lam=(5, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 3, 1, 1) nu=(2, 1) lam=(5, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 2, 2) nu=(2, 1, 1) lam=(5, 3, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(4, 3, 2) nu=(2, 1) lam=(5, 3, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 2, 2, 1) nu=(2, 1) lam=(5, 3, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(4, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 2, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 2, 2) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 2, 2, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 3, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 3, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(5, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 2) nu=(2, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1, 1) nu=(2, 1) lam=(5, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 2, 2, 1) nu=(2, 1) lam=(5, 2, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(4, 2, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1, 1) nu=(2, 1) lam=(5, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 3, 2) nu=(2, 1, 1) lam=(4, 4, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(4, 3, 2) nu=(2, 1) lam=(4, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=12 mu=(3, 3, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 3, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 3, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 3, 1, 1) nu=(2, 1) lam=(4, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 3, 2, 1) nu=(2, 1) lam=(4, 3, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=12 mu=(3, 2, 2) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 3, 2) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 3, 2, 1) nu=(2, 1) lam=(4, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 2, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 2, 2, 2) nu=(2, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 3, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 3, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(4, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 2) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 3, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 3, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 3, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(4, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1, 1) nu=(2, 1) lam=(4, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=12 mu=(3, 3, 2, 1) nu=(2, 1) lam=(3, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=12 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(3, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(3, 2, 2, 1, 1) nu=(2, 1) lam=(3, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=12 mu=(2, 2, 2, 2, 1) nu=(2, 1) lam=(3, 2, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=12 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=12 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+   [|lam|=12: 181 L-shaped triples, 181 pass, 0 with route A, 12.8s]
+2b |lam|=13 mu=(9, 1) nu=(2, 1) lam=(10, 2, 1) n=3 [LHS B]                       PASS 
+2b |lam|=13 mu=(8, 2) nu=(2, 1) lam=(9, 3, 1) n=3 [LHS B]                        PASS 
+2b |lam|=13 mu=(8, 1) nu=(2, 1, 1) lam=(9, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(8, 1, 1) nu=(2, 1) lam=(9, 2, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(7, 3) nu=(2, 1) lam=(8, 4, 1) n=3 [LHS B]                        PASS 
+2b |lam|=13 mu=(7, 2, 1) nu=(2, 1) lam=(8, 3, 2) n=3 [LHS B]                     PASS 
+2b |lam|=13 mu=(7, 2) nu=(2, 1, 1) lam=(8, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(7, 2, 1) nu=(2, 1) lam=(8, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(7, 1, 1) nu=(2, 1, 1) lam=(8, 2, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(7, 2, 1) nu=(2, 1) lam=(8, 2, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(7, 1) nu=(2, 1, 1, 1) lam=(8, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(7, 1, 1) nu=(2, 1, 1) lam=(8, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(7, 1, 1, 1) nu=(2, 1) lam=(8, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 4) nu=(2, 1) lam=(7, 5, 1) n=3 [LHS B]                        PASS 
+2b |lam|=13 mu=(6, 3, 1) nu=(2, 1) lam=(7, 4, 2) n=3 [LHS B]                     PASS 
+2b |lam|=13 mu=(6, 3) nu=(2, 1, 1) lam=(7, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(6, 3, 1) nu=(2, 1) lam=(7, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(6, 2, 1) nu=(2, 1, 1) lam=(7, 3, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=13 mu=(6, 2, 1, 1) nu=(2, 1) lam=(7, 3, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(6, 2, 2) nu=(2, 1) lam=(7, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(6, 3, 1) nu=(2, 1) lam=(7, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(7, 2, 1) nu=(2, 1) lam=(7, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(6, 2) nu=(2, 1, 1, 1) lam=(7, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 2, 1) nu=(2, 1, 1) lam=(7, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 2, 1, 1) nu=(2, 1) lam=(7, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 1, 1) nu=(2, 1, 1, 1) lam=(7, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(6, 1, 1, 1) nu=(2, 1, 1) lam=(7, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(6, 2, 1) nu=(2, 1, 1) lam=(7, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 2, 1, 1) nu=(2, 1) lam=(7, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 1) nu=(2, 1, 1, 1, 1) lam=(7, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(6, 1, 1) nu=(2, 1, 1, 1) lam=(7, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(6, 1, 1, 1) nu=(2, 1, 1) lam=(7, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(6, 1, 1, 1, 1) nu=(2, 1) lam=(7, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 4, 1) nu=(2, 1) lam=(6, 5, 2) n=3 [LHS B]                     PASS 
+2b |lam|=13 mu=(5, 4) nu=(2, 1, 1) lam=(6, 5, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 4, 1) nu=(2, 1) lam=(6, 5, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 3, 2) nu=(2, 1) lam=(6, 4, 3) n=3 [LHS B]                     PASS 
+2b |lam|=13 mu=(5, 3, 1) nu=(2, 1, 1) lam=(6, 4, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=13 mu=(5, 3, 1, 1) nu=(2, 1) lam=(6, 4, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(5, 3, 2) nu=(2, 1) lam=(6, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 4, 1) nu=(2, 1) lam=(6, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(6, 3, 1) nu=(2, 1) lam=(6, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 3) nu=(2, 1, 1, 1) lam=(6, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1) nu=(2, 1, 1) lam=(6, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1, 1) nu=(2, 1) lam=(6, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 2, 2) nu=(2, 1, 1) lam=(6, 3, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(5, 3, 2) nu=(2, 1) lam=(6, 3, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 2, 2, 1) nu=(2, 1) lam=(6, 3, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(5, 2, 1) nu=(2, 1, 1, 1) lam=(6, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(5, 2, 1, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(5, 2, 2) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 2, 2, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 2, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(6, 2, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 2) nu=(2, 1, 1, 1, 1) lam=(6, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1) nu=(2, 1, 1, 1) lam=(6, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(6, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1, 1) nu=(2, 1) lam=(6, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(5, 2, 2, 1) nu=(2, 1) lam=(6, 2, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 1, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(5, 1, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(5, 2, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1, 1) nu=(2, 1) lam=(6, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 1) nu=(2, 1, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(5, 1, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(5, 1, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(5, 1, 1, 1, 1, 1) nu=(2, 1) lam=(6, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 4, 1) nu=(2, 1, 1) lam=(5, 5, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(5, 4, 1) nu=(2, 1) lam=(5, 5, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(4, 3, 2) nu=(2, 1, 1) lam=(5, 4, 3, 1) n=4 [LHS B]               PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 4, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(4, 3, 3) nu=(2, 1) lam=(5, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(4, 4, 2) nu=(2, 1) lam=(5, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(5, 3, 2) nu=(2, 1) lam=(5, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 4, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(4, 3, 1) nu=(2, 1, 1, 1) lam=(5, 4, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 1, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 4, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 4, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 3, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3) nu=(2, 1, 1, 1, 1) lam=(5, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1) nu=(2, 1, 1, 1) lam=(5, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(5, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1, 1) nu=(2, 1) lam=(5, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 3, 2) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 3, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(4, 2, 2) nu=(2, 1, 1, 1) lam=(5, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2) nu=(2, 1, 1) lam=(5, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 2, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 2, 2, 2) nu=(2, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(5, 2, 2, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 2) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(5, 2, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2) nu=(2, 1, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1, 1) nu=(2, 1) lam=(5, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 3, 2) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(4, 4, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=13 mu=(3, 3, 2) nu=(2, 1, 1, 1) lam=(4, 4, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2) nu=(2, 1, 1) lam=(4, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(4, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(4, 4, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(3, 3, 1) nu=(2, 1, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 3, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 3, 1, 1, 1) nu=(2, 1) lam=(4, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 2, 2) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=13 mu=(3, 3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(3, 3, 2, 2) nu=(2, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(3, 3, 3, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(4, 3, 2, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=13 mu=(3, 2, 2) nu=(2, 1, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 2) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 2) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 2) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 2) n=3 [LHS B]         PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 2) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(4, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(4, 2, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 3, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 3, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 2, 1) nu=(2, 1) lam=(4, 2, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 3, 2, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(3, 3, 2, 1, 1) nu=(2, 1) lam=(3, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=13 mu=(3, 2, 2, 2, 1) nu=(2, 1) lam=(3, 3, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=13 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 2, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=13 mu=(2, 1, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+   [|lam|=13: 328 L-shaped triples, 328 pass, 0 with route A, 43.4s]
+2b |lam|=14 mu=(10, 1) nu=(2, 1) lam=(11, 2, 1) n=3 [LHS B]                      PASS 
+2b |lam|=14 mu=(9, 2) nu=(2, 1) lam=(10, 3, 1) n=3 [LHS B]                       PASS 
+2b |lam|=14 mu=(9, 1) nu=(2, 1, 1) lam=(10, 2, 1, 1) n=3 [LHS B]                 PASS 
+2b |lam|=14 mu=(9, 1, 1) nu=(2, 1) lam=(10, 2, 1, 1) n=3 [LHS B]                 PASS 
+2b |lam|=14 mu=(8, 3) nu=(2, 1) lam=(9, 4, 1) n=3 [LHS B]                        PASS 
+2b |lam|=14 mu=(8, 2, 1) nu=(2, 1) lam=(9, 3, 2) n=3 [LHS B]                     PASS 
+2b |lam|=14 mu=(8, 2) nu=(2, 1, 1) lam=(9, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(8, 2, 1) nu=(2, 1) lam=(9, 3, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(8, 1, 1) nu=(2, 1, 1) lam=(9, 2, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(8, 2, 1) nu=(2, 1) lam=(9, 2, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(8, 1) nu=(2, 1, 1, 1) lam=(9, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(8, 1, 1) nu=(2, 1, 1) lam=(9, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(8, 1, 1, 1) nu=(2, 1) lam=(9, 2, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 4) nu=(2, 1) lam=(8, 5, 1) n=3 [LHS B]                        PASS 
+2b |lam|=14 mu=(7, 3, 1) nu=(2, 1) lam=(8, 4, 2) n=3 [LHS B]                     PASS 
+2b |lam|=14 mu=(7, 3) nu=(2, 1, 1) lam=(8, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(7, 3, 1) nu=(2, 1) lam=(8, 4, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(7, 2, 1) nu=(2, 1, 1) lam=(8, 3, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=14 mu=(7, 2, 1, 1) nu=(2, 1) lam=(8, 3, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(7, 2, 2) nu=(2, 1) lam=(8, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(7, 3, 1) nu=(2, 1) lam=(8, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(8, 2, 1) nu=(2, 1) lam=(8, 3, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(7, 2) nu=(2, 1, 1, 1) lam=(8, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 2, 1) nu=(2, 1, 1) lam=(8, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 2, 1, 1) nu=(2, 1) lam=(8, 3, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 1, 1) nu=(2, 1, 1, 1) lam=(8, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(7, 1, 1, 1) nu=(2, 1, 1) lam=(8, 2, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(7, 2, 1) nu=(2, 1, 1) lam=(8, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 2, 1, 1) nu=(2, 1) lam=(8, 2, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 1) nu=(2, 1, 1, 1, 1) lam=(8, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(7, 1, 1) nu=(2, 1, 1, 1) lam=(8, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(7, 1, 1, 1) nu=(2, 1, 1) lam=(8, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(7, 1, 1, 1, 1) nu=(2, 1) lam=(8, 2, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 5) nu=(2, 1) lam=(7, 6, 1) n=3 [LHS B]                        PASS 
+2b |lam|=14 mu=(6, 4, 1) nu=(2, 1) lam=(7, 5, 2) n=3 [LHS B]                     PASS 
+2b |lam|=14 mu=(6, 4) nu=(2, 1, 1) lam=(7, 5, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 4, 1) nu=(2, 1) lam=(7, 5, 1, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 3, 2) nu=(2, 1) lam=(7, 4, 3) n=3 [LHS B]                     PASS 
+2b |lam|=14 mu=(6, 3, 1) nu=(2, 1, 1) lam=(7, 4, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=14 mu=(6, 3, 1, 1) nu=(2, 1) lam=(7, 4, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(6, 3, 2) nu=(2, 1) lam=(7, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 4, 1) nu=(2, 1) lam=(7, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(7, 3, 1) nu=(2, 1) lam=(7, 4, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 3) nu=(2, 1, 1, 1) lam=(7, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1) nu=(2, 1, 1) lam=(7, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1, 1) nu=(2, 1) lam=(7, 4, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 2, 2) nu=(2, 1, 1) lam=(7, 3, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(6, 3, 2) nu=(2, 1) lam=(7, 3, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(7, 3, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 2, 2, 1) nu=(2, 1) lam=(7, 3, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(6, 2, 1) nu=(2, 1, 1, 1) lam=(7, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(7, 3, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(6, 2, 1, 1, 1) nu=(2, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(6, 2, 2) nu=(2, 1, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 2, 2, 1) nu=(2, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1) nu=(2, 1, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1, 1) nu=(2, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 2, 1) nu=(2, 1, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(7, 2, 1, 1) nu=(2, 1) lam=(7, 3, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 2) nu=(2, 1, 1, 1, 1) lam=(7, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1) nu=(2, 1, 1, 1) lam=(7, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(7, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1, 1) nu=(2, 1) lam=(7, 3, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 1, 1, 1) nu=(2, 1, 1, 1) lam=(7, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(7, 2, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(6, 2, 2, 1) nu=(2, 1) lam=(7, 2, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 1, 1) nu=(2, 1, 1, 1, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(6, 1, 1, 1) nu=(2, 1, 1, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(6, 1, 1, 1, 1) nu=(2, 1, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(6, 2, 1) nu=(2, 1, 1, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1, 1) nu=(2, 1) lam=(7, 2, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 1) nu=(2, 1, 1, 1, 1, 1) lam=(7, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(6, 1, 1) nu=(2, 1, 1, 1, 1) lam=(7, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(6, 1, 1, 1) nu=(2, 1, 1, 1) lam=(7, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(6, 1, 1, 1, 1) nu=(2, 1, 1) lam=(7, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(6, 1, 1, 1, 1, 1) nu=(2, 1) lam=(7, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 4, 2) nu=(2, 1) lam=(6, 5, 3) n=3 [LHS B]                     PASS 
+2b |lam|=14 mu=(5, 4, 1) nu=(2, 1, 1) lam=(6, 5, 2, 1) n=4 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 4, 1, 1) nu=(2, 1) lam=(6, 5, 2, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 4, 2) nu=(2, 1) lam=(6, 5, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(5, 5, 1) nu=(2, 1) lam=(6, 5, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 4, 1) nu=(2, 1) lam=(6, 5, 2, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(5, 4) nu=(2, 1, 1, 1) lam=(6, 5, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 4, 1) nu=(2, 1, 1) lam=(6, 5, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 4, 1, 1) nu=(2, 1) lam=(6, 5, 1, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2) nu=(2, 1, 1) lam=(6, 4, 3, 1) n=4 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 4, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 3, 3) nu=(2, 1) lam=(6, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(5, 4, 2) nu=(2, 1) lam=(6, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(6, 3, 2) nu=(2, 1) lam=(6, 4, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(6, 4, 2, 2) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 4, 2, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 3, 1) nu=(2, 1, 1, 1) lam=(6, 4, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(6, 4, 2, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 1, 1, 1) nu=(2, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 2) nu=(2, 1, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 4, 1) nu=(2, 1, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 4, 1, 1) nu=(2, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1) nu=(2, 1, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 3, 1, 1) nu=(2, 1) lam=(6, 4, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3) nu=(2, 1, 1, 1, 1) lam=(6, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1) nu=(2, 1, 1, 1) lam=(6, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(6, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1, 1) nu=(2, 1) lam=(6, 4, 1, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(6, 3, 3, 2) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 3, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 2, 2) nu=(2, 1, 1, 1) lam=(6, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(6, 3, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 2) nu=(2, 1, 1) lam=(6, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 3, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(6, 3, 2, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(6, 3, 2, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 2, 2, 1, 1) nu=(2, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 2, 2, 2) nu=(2, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(6, 2, 2, 1) nu=(2, 1) lam=(6, 3, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 2, 1) nu=(2, 1, 1, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 2) nu=(2, 1, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1) nu=(2, 1, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1) nu=(2, 1, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1) nu=(2, 1, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(6, 2, 1, 1, 1) nu=(2, 1) lam=(6, 3, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2) nu=(2, 1, 1, 1, 1, 1) lam=(6, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1) nu=(2, 1, 1, 1, 1) lam=(6, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(6, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(6, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1, 1) nu=(2, 1) lam=(6, 3, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1, 1) nu=(2, 1) lam=(6, 2, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1, 1) nu=(2, 1) lam=(6, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(6, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 4, 2) nu=(2, 1, 1) lam=(5, 5, 3, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 4, 2) nu=(2, 1) lam=(5, 5, 3, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(4, 4, 1) nu=(2, 1, 1, 1) lam=(5, 5, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 4, 1, 1) nu=(2, 1, 1) lam=(5, 5, 2, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 4, 1) nu=(2, 1, 1) lam=(5, 5, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 4, 1, 1) nu=(2, 1) lam=(5, 5, 2, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 3) nu=(2, 1, 1) lam=(5, 4, 4, 1) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(4, 4, 3) nu=(2, 1) lam=(5, 4, 4, 1) n=3 [LHS B]                  PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 4, 3, 2) n=4 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 2, 2) nu=(2, 1) lam=(5, 4, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(4, 3, 3, 1) nu=(2, 1) lam=(5, 4, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(4, 4, 2, 1) nu=(2, 1) lam=(5, 4, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(5, 4, 3, 2) n=3 [LHS B]               PASS 
+2b |lam|=14 mu=(4, 3, 2) nu=(2, 1, 1, 1) lam=(5, 4, 3, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 4, 3, 1, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 3) nu=(2, 1, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 3, 1) nu=(2, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 4, 2) nu=(2, 1, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 4, 2, 1) nu=(2, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2) nu=(2, 1, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(5, 4, 3, 1, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(5, 4, 2, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 4, 2, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 2) nu=(2, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 4, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 4, 2, 1) nu=(2, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(5, 4, 2, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 1) nu=(2, 1, 1, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2) nu=(2, 1, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 4, 1) nu=(2, 1, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 4, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 4, 1, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1) nu=(2, 1, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1) nu=(2, 1, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 3, 1, 1, 1) nu=(2, 1) lam=(5, 4, 2, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3) nu=(2, 1, 1, 1, 1, 1) lam=(5, 4, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1) nu=(2, 1, 1, 1, 1) lam=(5, 4, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(5, 4, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(5, 4, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1, 1) nu=(2, 1) lam=(5, 4, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 3, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 2, 2) nu=(2, 1, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 3, 3, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 2) nu=(2, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 3, 1) nu=(2, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(5, 3, 2, 1) nu=(2, 1) lam=(5, 3, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 2, 2) nu=(2, 1, 1, 1, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2) nu=(2, 1, 1, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 3, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 2) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 2) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 2, 2, 1) nu=(2, 1) lam=(5, 3, 2, 2, 2) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 2) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 2, 2, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(5, 2, 2, 1) nu=(2, 1, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(5, 2, 2, 1, 1) nu=(2, 1) lam=(5, 3, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(5, 2, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2) nu=(2, 1, 1, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 3, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 2, 1) nu=(2, 1) lam=(5, 2, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1, 1) nu=(2, 1) lam=(5, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(5, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 4, 3, 2, 1) n=4 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 2) nu=(2, 1, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(3, 3, 3, 1) nu=(2, 1, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 3, 2, 1) n=4 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(4, 3, 2, 2) nu=(2, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 3, 3, 1) nu=(2, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(4, 4, 2, 1) nu=(2, 1) lam=(4, 4, 3, 2, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(3, 3, 2) nu=(2, 1, 1, 1, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2) nu=(2, 1, 1, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(4, 4, 3, 1, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(4, 4, 2, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1) nu=(2, 1, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1) nu=(2, 1, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1) nu=(2, 1, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 3, 1, 1, 1, 1) nu=(2, 1) lam=(4, 4, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2) nu=(2, 1, 1, 1) lam=(4, 3, 3, 3, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 2) nu=(2, 1, 1) lam=(4, 3, 3, 3, 1) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(3, 3, 3, 2) nu=(2, 1) lam=(4, 3, 3, 3, 1) n=3 [LHS B]            PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 2) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 2) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 2) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 2, 1) nu=(2, 1) lam=(4, 3, 3, 2, 2) n=3 [LHS B]         PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 2) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 2, 2, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 3, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 3, 1, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 3, 2, 1, 1) nu=(2, 1) lam=(4, 3, 3, 2, 1, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 2, 2) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2) nu=(2, 1, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 3, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=4 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 2) nu=(2, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(4, 2, 2, 2, 1) nu=(2, 1) lam=(4, 3, 2, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 2, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=4 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(4, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 3, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1, 1) nu=(2, 1) lam=(4, 2, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 1, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(4, 2, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B]   PASS 
+2b |lam|=14 mu=(3, 3, 2, 2, 1) nu=(2, 1) lam=(3, 3, 3, 2, 2, 1) n=3 [LHS B]      PASS 
+2b |lam|=14 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 3, 2, 1, 1, 1) nu=(2, 1) lam=(3, 3, 3, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 2, 1, 1) nu=(2, 1) lam=(3, 3, 2, 2, 2, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 2, 1, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 2, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(3, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 3, 2, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 2, 1) nu=(2, 1) lam=(3, 2, 2, 2, 2, 2, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 2, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 2, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 2, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 2, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 2, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+2b |lam|=14 mu=(2, 1, 1, 1, 1, 1, 1, 1, 1, 1) nu=(2, 1) lam=(3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) n=3 [LHS B] PASS 
+   [|lam|=14: 571 L-shaped triples, 571 pass, 0 with route A, 61.1s]
+
+== (2b) extra cases: E_3 and staircases ==
+2b extra mu=(3, 2, 2, 1) nu=(2, 1, 1, 1) lam=(4, 3, 3, 1, 1, 1) n=3 |lam|=13 [LHS B] PASS (0.2s)
+2b extra mu=(2, 1) nu=(2, 1) lam=(3, 2, 1) n=3 |lam|=6 [LHS B]                   PASS (0.1s)
+2b extra mu=(3, 2, 1) nu=(2, 1, 1) lam=(4, 3, 2, 1) n=4 |lam|=10 [LHS B]         PASS (0.0s)
+2b extra mu=(4, 3, 2, 1) nu=(2, 1, 1, 1) lam=(5, 4, 3, 2, 1) n=5 |lam|=15 [LHS B] PASS (0.0s)
+
+== summary ==
+   |lam| =  3 :    0 L-shaped triples,    0 pass,    0 also by route A
+   |lam| =  4 :    0 L-shaped triples,    0 pass,    0 also by route A
+   |lam| =  5 :    0 L-shaped triples,    0 pass,    0 also by route A
+   |lam| =  6 :    1 L-shaped triples,    1 pass,    1 also by route A
+   |lam| =  7 :    3 L-shaped triples,    3 pass,    3 also by route A
+   |lam| =  8 :    9 L-shaped triples,    9 pass,    9 also by route A
+   |lam| =  9 :   22 L-shaped triples,   22 pass,   22 also by route A
+   |lam| = 10 :   47 L-shaped triples,   47 pass,   47 also by route A
+   |lam| = 11 :   95 L-shaped triples,   95 pass,    0 also by route A
+   |lam| = 12 :  181 L-shaped triples,  181 pass,    0 also by route A
+   |lam| = 13 :  328 L-shaped triples,  328 pass,    0 also by route A
+   |lam| = 14 :  571 L-shaped triples,  571 pass,    0 also by route A
+PASS: 1302   FAIL: 0   total time 1948.8s
+ALL PASS

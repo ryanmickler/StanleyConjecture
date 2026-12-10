@@ -1,0 +1,13 @@
+Let $c_0 > c_1 > \dots > c_{n-1}$ be the columns of the strip in decreasing order (\texttt{stripCol}, \texttt{stripCol\_anti}), and $\mu'_c$, $\lambda'_c$ the column lengths, so that $\mu'_{c_i} < \lambda'_{c_i}$. The evaluation (\texttt{evalJack}) sends $a\varepsilon_1 + b\varepsilon_2$ to $a\alpha - b$, which is the polynomial $a\alpha + (-b)$ with coefficients in $\mathbb{N}$ when $a \ge 0$ and $b \le 0$ (\texttt{exists\_poly}). So it suffices to check these two signs for the image of every hook under \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}), which is
+\[
+t_{ij} \longmapsto a_{ij}\varepsilon_1 + b_{ij}\varepsilon_2, \qquad a_{ij} = c_j - c_i + 1, \quad b_{ij} = \mu'_{c_j} - \lambda'_{c_i} + 1
+\]
+(\texttt{stripHom\_tt}), with $\beta \mapsto \varepsilon_1 + \varepsilon_2$. By \ref{UnionCorr.KTT.stripOrder}, $\lambda'_{c_i} \le \mu'_{c_j}$ for $i < j$, since then $c_j < c_i$.
+\begin{itemize}
+\item $A_{ij}$ with $j \le i$, hook $t_{ij}$: $a_{ij} \ge 1$, since $c_i \le c_j$. For $j = i$, $b_{ii} = \mu'_{c_i} - \lambda'_{c_i} + 1 \le 0$. For $j < i$, $\mu'_{c_j} < \lambda'_{c_j} \le \mu'_{c_i} < \lambda'_{c_i}$, so $b_{ij} \le -1$.
+\item $A_{ij}$ with $i < j$, hook $-t_{ij}$: $-a_{ij} = c_i - c_j - 1 \ge 0$ and $-b_{ij} = \lambda'_{c_i} - \mu'_{c_j} - 1 \le -1$.
+\item $B_{ji}$ with $j \le i$, hook $t_{ij} - \beta$: $a_{ij} - 1 \ge 0$ and $b_{ij} - 1 \le -1$, as for $A_{ij}$.
+\item $B_{ji}$ with $i < j$, hook $\beta - t_{ij}$: $1 - a_{ij} = c_i - c_j \ge 1$ and $1 - b_{ij} = \lambda'_{c_i} - \mu'_{c_j} \le 0$.
+\item $B_p$, hook $h_p$: by \ref{UnionCorr.KTT.stripHookLp} its image is $\varepsilon_1 + (1 - s)\varepsilon_2$ with $s = |\lambda| - |\mu| = k + 2 \ge 1$.
+\end{itemize}
+Of the hypothesis that the triple is L-shaped, only the vertical strip and $|\lambda| = |\mu| + k + 2$ are used.

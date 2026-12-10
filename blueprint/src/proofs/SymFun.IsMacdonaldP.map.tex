@@ -1,0 +1,6 @@
+Write $\varphi(f)$ for $f$ with $\varphi$ applied to its coefficients.
+\begin{itemize}
+\item Homogeneity: the monomials of $\varphi(f)$ are among those of $f$ (\texttt{isHomogeneous\_map}).
+\item Condition (a): evaluation into $N$ variables commutes with $\varphi$ (\texttt{toPoly\_map}, checked on constants, sums and the generators $p_k$), so the coefficient of $m_\mu$ in $\varphi(P_\lambda)$ is $\varphi$ of the coefficient of $m_\mu$ in $P_\lambda$ (\texttt{monCoeff\_map}). At $\mu = \lambda$ it is $\varphi(1) = 1$. When it is nonzero, the coefficient in $P_\lambda$ is nonzero, so $\mu \le \lambda$.
+\item Condition (b): $\varphi$ sends the weights of $\langle\ ,\ \rangle_{q,t}$ to those of $\langle\ ,\ \rangle_{\varphi(q),\varphi(t)}$ (\texttt{macWeight\_map}), and, being injective, does not change the support of a polynomial. Hence, for $\lambda \ne \mu$, $\langle \varphi(P_\lambda), \varphi(P_\mu) \rangle_{\varphi(q),\varphi(t)} = \varphi\bigl(\langle P_\lambda, P_\mu \rangle_{q,t}\bigr) = \varphi(0) = 0$ (\texttt{macForm\_map}).
+\end{itemize}

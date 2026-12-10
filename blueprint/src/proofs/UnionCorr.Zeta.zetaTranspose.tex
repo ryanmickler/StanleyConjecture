@@ -1,0 +1,5 @@
+Let $c_a$, $f_a = \mu'_{c_a}$ and $\ell_a = \lambda'_{c_a} - 1$ be the column and the first and last rows of the component $a$, numbered by increasing column, with $\mu'_c$, $\lambda'_c$ the column lengths, and let $a' := n - 1 - a$. The columns of \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}) are numbered by decreasing column, so its column $a'$ is $c_a$. Hence \texttt{stripHom} sends $\mathrm{row}_{b'} \mapsto -(c_b\varepsilon_1 + (\lambda'_{c_b} - 1)\varepsilon_2)$ and $\mathrm{col}_{a'} \mapsto (c_a + 1)\varepsilon_1 + \mu'_{c_a}\varepsilon_2$, and
+\[
+t_{b'a'} = \mathrm{row}_{b'} + \mathrm{col}_{a'} \longmapsto (c_a - c_b + 1)\varepsilon_1 + (f_a - \ell_b)\varepsilon_2 ,
+\]
+which is the value of the zeta characters at $t_{ab}$ by \ref{UnionCorr.Zeta.zetaTt}.

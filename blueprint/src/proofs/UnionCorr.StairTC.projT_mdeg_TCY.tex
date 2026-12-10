@@ -1,0 +1,13 @@
+Write $c = n^2 + 1$, $s = (-1)^c/c!$, and $\mathrm{mom}_c(K)$ for the $c$-th moment of a function $K$ on the weight lattice. Three gradings of $V'_n \oplus \mathbb{C}$ enter: $w_Y$ by the torus of rank $2n$ (\texttt{wY}), $w_{YR}$ by that torus and the total degree (\texttt{wYR}), and $w_{YT}$ by $\mathbb{T}$ through \texttt{stairHom} $n$ and the total degree (\texttt{wYT}). Let $\rho$ be the map of lattices that is \texttt{stairHom} $n$ on the torus of rank $2n$ and sends the total degree to $\deg$ (\texttt{rhoHom}), and $\pi$ the map that forgets the total degree (\texttt{forgetHom}). All three gradings are positive for $n \ge 3$ (\texttt{wY\_positive}, \texttt{wYR\_positive}, \texttt{wYT\_positive}).
+
+\emph{Step 1.} The moments of $\mathcal{K}(\mathcal{P})$ vanish below $c$ and the $c$-th is nonzero (\texttt{kMoment\_P}), so $[\mathcal{P}] = s\,\mathrm{mom}_c\,\mathcal{K}(\mathcal{P}) \neq 0$ (\texttt{mdeg\_eq\_of\_moments}).
+
+\emph{Step 2.} For $w_Y$, $TC_0 Y_n$ has the Hilbert function of $Y_n$ (\texttt{hilb\_tangentConeIdeal}), so by Prop.~3.1 (\ref{UnionCorr.YnClassEq}) its $K$-polynomial is $\mathcal{K}(\mathcal{P})$ (\texttt{kPoly\_TCY}) and its multidegree is $[\mathcal{P}]$. This is nonzero and homogeneous of degree $c$ (\texttt{classP\_isHomogeneous}), and the ideal of $TC_0 Y_n$ is proper (\texttt{TCY\_ne\_top}), so $TC_0 Y_n$ has codimension $c$ (\texttt{codim\_of\_mdeg}).
+
+\emph{Step 3.} Hence for $w_{YT}$, $[TC_0 Y_n] = s\,\mathrm{mom}_c\,\mathcal{K}_{w_{YT}}(TC_0 Y_n)$ (\texttt{mdeg\_eq\_of\_codim}). Steps 2 and 3 use the cited additivity and positivity of multidegrees (\texttt{Geo.mdeg\_eq\_sum\_top\_minimalPrimes}, \texttt{Geo.mdeg\_prime\_nonneg}).
+
+\emph{Step 4.} Since $w_{YT} = \rho \circ w_{YR}$ and $w_Y = \pi \circ w_{YR}$, the $K$-polynomials for $w_{YT}$ and $w_Y$ are the images of $K = \mathcal{K}_{w_{YR}}(TC_0 Y_n)$ under $\rho$ and $\pi$ (\texttt{kPoly\_wYT}, \texttt{kPoly\_wY\_push}, from \texttt{kPoly\_comp}). Moments commute with these images: $\mathrm{mom}_c(\rho_* K) = \mathrm{linMap}\,\rho\,(\mathrm{mom}_c K)$ (\texttt{mom\_push}). After restriction to $\mathbb{T}$ (\texttt{projT}, which sends $\deg$ to $0$), $\mathrm{linMap}\,\rho$ agrees with $\mathrm{linMap}(\texttt{stairHom}\ n) \circ \mathrm{linMap}\,\pi$ (\texttt{projT\_linMap\_rhoHom}), as both send the generator of the total degree to $0$. So
+\[
+\mathrm{projT}\,[TC_0 Y_n] = s\,\mathrm{projT}\,\mathrm{linMap}(\texttt{stairHom}\ n)\,\mathrm{mom}_c(\pi_* K) = s\,\mathrm{projT}\,\mathrm{linMap}(\texttt{stairHom}\ n)\,\mathrm{mom}_c\,\mathcal{K}(\mathcal{P}),
+\]
+which is $\mathrm{projT}\,\mathrm{linMap}(\texttt{stairHom}\ n)[\mathcal{P}]$ by Step 1.

@@ -1,0 +1,20 @@
+The degree is the one with $\deg p^\circ_k=k$. Let $f$ have degree at most $d$ and vanish at $q^\lambda$ for every partition $\lambda$ with $|\lambda|\le d$.
+
+\emph{Step 1: reduction to $d+1$ variables.} Let $S_d$ be the substitution $p^\circ_k\mapsto t^{-kd}\bigl(p_k-\sum_{j=0}^{d}t^{kj}\bigr)$ (\texttt{shiftSubst}). It preserves degree at most $d$ (\texttt{degLE\_shiftSubst}), and it is injective, since $p_k\mapsto t^{kd}p_k+\sum_{j=0}^{d}t^{kj}$ is its inverse (\texttt{eq\_zero\_of\_shiftSubst\_eq\_zero}). Let $\varphi_{d+1}$ send $p_k$ to $x_0^k+\dots+x_d^k$ (\texttt{toPoly}) and put $G=\varphi_{d+1}(S_df)$. Then $G$ is symmetric (\texttt{isSymmetric\_toPoly}) of total degree at most $d$ (\texttt{totalDegree\_toPoly\_le}), and for $\ell(\lambda)\le d+1$
+\[
+f(q^\lambda)=G\bigl(q^{\lambda_d}t^{0},\,q^{\lambda_{d-1}}t^{1},\,\dots,\,q^{\lambda_0}t^{d}\bigr)
+\]
+(\texttt{shiftedEval\_eq}). For a weakly increasing $a\in\mathbb{N}^{d+1}$ with $\sum_ja_j\le d$, the partition with rows $\lambda_i=a_{d-i}$ (\texttt{ydOfAntitone}) has $|\lambda|\le d$. So $G$ vanishes at the point $(q^{a_j}t^{j})_{j\le d}$ for every such $a$.
+
+\emph{Step 2: the vanishing lemma in $n$ variables} (\texttt{eq\_zero\_of\_eval\_interpPoint}). Let $q,t\ne0$ with $q^at^j\ne1$ for $a\ge1$, which holds in $\mathbb{Q}(q,t)$ (\texttt{macQ\_pow\_mul\_macT\_pow\_ne\_one}). A symmetric polynomial $G$ in $n$ variables of total degree at most $d$ that vanishes at $(q^{a_j}t^j)_{j<n}$ for every weakly increasing $a$ with $\sum_ja_j\le d$ is $0$. The proof is by induction on $n$, and for $n+1$ variables by strong induction on $d$. For $n=0$, $G$ is a constant and equals its value at the empty point. For $n+1$ variables put $H(z)=G(z+1)$, symmetric of total degree at most $d$.
+\begin{itemize}
+\item The polynomial $H(0,tw_0-1,\dots,tw_{n-1}-1)$ in $n$ variables $w$ is symmetric of total degree at most $d$, and at $w=(q^{b_k}t^k)_{k<n}$ it is the value of $G$ at the point of $(0,b)$. By induction on $n$ it is $0$. Hence $H(0,z_1,\dots,z_n)=0$, so $z_0$ divides $H$ (\texttt{X\_zero\_dvd\_of\_aeval\_cons\_zero}), and by symmetry every $z_i$ divides $H$.
+\item So $H=z_0\cdots z_nH_1$ with $H_1$ symmetric and every monomial of $H_1$ of degree at most $d-(n+1)$ (\texttt{eq\_monomial\_mul\_divMonomial}). If $d<n+1$, then $H_1=0$.
+\item Otherwise $G_2(w)=H_1(qw-1)$ is symmetric of total degree at most $d-(n+1)$. For a weakly increasing $b$ with $\sum_jb_j\le d-(n+1)$ and $x=(q^{b_j}t^j)_j$, $G$ vanishes at the point $qx$ of $b+1$, so
+\[
+0=G(qx)=H(qx-1)=\prod_j\bigl(q^{b_j+1}t^j-1\bigr)\,G_2(x),
+\]
+and the product is nonzero. By induction on $d$, $G_2=0$. As $q\ne0$, $H_1=0$ (\texttt{eq\_zero\_of\_affineSubst\_eq\_zero}), and so $G=0$.
+\end{itemize}
+
+\emph{Step 3.} Steps 1 and 2 with $n=d+1$ give $\varphi_{d+1}(S_df)=0$. On degree at most $d\le d+1$ the map $\varphi_{d+1}$ is injective (\texttt{toPoly\_eq\_zero\_of\_degLE}): such an element is a polynomial in $p_1,\dots,p_{d+1}$, hence in $e_1,\dots,e_{d+1}$ (\texttt{mem\_range\_eAlgHom\_of\_degLE}, \texttt{SymFun.pNat\_mem\_range}), and by the fundamental theorem of symmetric polynomials $e_1,\dots,e_{d+1}$ are algebraically independent in $d+1$ variables. So $S_df=0$, and $f=0$.

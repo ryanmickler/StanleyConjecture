@@ -1,0 +1,5 @@
+Assume \ref{UnionCorr.TangentSpaceKNonzero}. If $I_T \notin \mathfrak{L}$, some $f$ in the ideal of $\mathfrak{L}$ has a nonzero constant term. Its form of lowest degree is that constant (\texttt{FKProofs.lowForm\_of\_constantCoeff\_ne\_zero}), so the ideal of $TC_T$ contains a unit and is the whole ring (\texttt{FKProofs.tangentConeIdeal\_eq\_top\_of\_not\_onUnion}), and $\mathcal{K}(TC_T) = 0$ (\texttt{Window.kPoly\_top}, \texttt{FKProofs.kEval\_kTC\_of\_not\_onUnion}).
+
+\emph{Claim K at every triple implies the two statements.} \ref{UnionCorr.UnionMac} is the restriction to the triples with $I_T \in \mathfrak{L}$. At a triple with $I_T \notin \mathfrak{L}$, Claim K reads $G_T\,\mathcal{K}(V_T) = 0$, and $\mathcal{K}(V_T) \neq 0$ gives $G_T = 0$.
+
+\emph{The converse.} At a triple with $I_T \in \mathfrak{L}$, Claim K is \ref{UnionCorr.UnionMac}. At a triple with $I_T \notin \mathfrak{L}$, both sides of Claim K are $0$, since $G_T = 0$ and $\mathcal{K}(TC_T) = 0$.

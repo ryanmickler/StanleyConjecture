@@ -1,0 +1,9 @@
+The norm formula holds (\ref{MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds}), so the statements of \texttt{MacSkewDuality.lean} with the norm formula as hypothesis apply, here \texttt{macJ\_isLaurent\_of\_normFormula}. Notation: $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$, $\Lambda_L^\vee$ and $\varpi$ as in \ref{MacCongruence.varpi_dual_eq}, $\lambda'$ the conjugate partition, and $e_\tau=q^{-n(\tau)-|\tau|}t^{-n(\tau')-|\tau|}$. Let $J^\#$ and $d$ be families of integral shifted Macdonald functions and their coefficients (\ref{MacCongruence.exists_isShiftedMacJ}, \ref{MacCongruence.exists_isShiftedLR}).
+
+\emph{(1)} $J^\#_\emptyset=1$ (\texttt{shiftedMacJ\_bot}): it has degree $0$ and value $u_\emptyset j_\emptyset=1$. So $J^\#_\emptyset$ is Laurent, and $d^\kappa_{\emptyset\tau}=\delta_{\kappa\tau}$ by the linear independence of the $J^\#$ (\texttt{shiftedLR\_bot}). Hence $\Psi^{(|\lambda|)}_{\lambda/\emptyset}=J_\lambda$ (\texttt{skewSum\_bot}).
+
+\emph{(2)} By \ref{MacCongruence.mickler_2606_17822v3_lem_8_skew_sum_dual_laurent} with $\mu=\emptyset$, $J_\lambda\in\Lambda_L^\vee$ for every $\lambda$ (\texttt{macJ\_isDualLaurent}). Apply this to $\lambda'$.
+
+\emph{(3)} $\varpi$ maps $\Lambda_L^\vee$ into $\Lambda_L$ (\texttt{isLaurentSF\_varpi\_iff}), so $\varpi(J_{\lambda'})=e_{\lambda'}J_\lambda$ (\ref{MacCongruence.varpi_macJ}) is Laurent. As $e_{\lambda'}^{-1}\in R$ (\texttt{dualFactor\_inv\_mem}), $J_\lambda$ is Laurent.
+
+congruences.tex cites $J_\lambda\in\Lambda_{[q^{\pm},t^{\pm}]}$ to Knop (Crelle), Theorems 6.1 and 6.2. The Lean proof derives it from Step 6 with $\mu=\emptyset$ and Okounkov's duality.

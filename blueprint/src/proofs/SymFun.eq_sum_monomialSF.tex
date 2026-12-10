@@ -1,0 +1,9 @@
+Write $[m_\mu]f$ for the coefficient of $m_\mu$ in $f$ read in $n$ variables (\texttt{monCoeff}), and let $S$ be the finite set of partitions $\mu$ of length at most $n$ with $[m_\mu]f \ne 0$. Each $\mu \in S$ has $|\mu| = n$ (\texttt{size\_eq\_of\_monCoeff\_ne\_zero}), because $f(x_1, \dots, x_n)$ is homogeneous of degree $n$ (\texttt{isHomogeneous\_toPoly}) and $x_1^{\mu_0} \cdots x_n^{\mu_{n-1}}$ has degree $|\mu|$. Hence
+\[
+  g = f - \sum_{\mu \in S} [m_\mu]f \cdot m_\mu
+\]
+is homogeneous of degree $n$. For a partition $\nu$ of length at most $n$, \texttt{monCoeff\_monomialSF} (\ref{SymFun.monCoeff_monomialSF}), read in $|\mu| = n$ variables, gives
+\[
+  [m_\nu]g = [m_\nu]f - \sum_{\mu \in S} [m_\mu]f\, \delta_{\nu\mu} .
+\]
+If $\nu \in S$ the sum is $[m_\nu]f$, and if $\nu \notin S$ then $[m_\nu]f = 0$ and the sum is $0$. In both cases $[m_\nu]g = 0$, and $g = 0$ by \texttt{eq\_zero\_of\_monCoeff} (\ref{SymFun.eq_zero_of_monCoeff}).

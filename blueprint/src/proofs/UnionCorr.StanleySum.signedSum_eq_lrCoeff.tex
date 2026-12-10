@@ -1,0 +1,13 @@
+Write $g_T = \langle J_\mu J_\nu, J_\lambda\rangle_\alpha$ and $N = |\lambda|$.
+
+\emph{Step 1} (\texttt{Aux.jackPair\_eq\_sum}). $g_T = \sum_A (-1)^{|D(A)|} c_A\,[D(A)]$. Evaluate the degeneration formula $[TC_T] = [V_T]\sum_A c_A\prod_{b \in A}(U_b + \sigma)\prod_{b \notin A}(-L_b + \sigma)$ at $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$, $\sigma = 0$ (\texttt{evalJack}, which does not see the total degree $\sigma$, \texttt{Aux.evalJack\_lin\_addDeg}). The Jack equality \ref{UnionCorr.unionJack} replaces the left side by $(-1)^N g_T\,[V_T]$. Cancel $[V_T] \neq 0$ (the cited \ref{UnionCorr.tangentSpaceNonzero}) and multiply by $(-1)^N$:
+\[
+g_T = \sum_A (-1)^N c_A\prod_{b \in A} h^U_b\prod_{b \notin A}(-h^L_b) = \sum_A (-1)^N(-1)^{|A^c|} c_A\,[D(A)],
+\]
+by \ref{UnionCorr.StanleySum.dictValue}. Finally $(-1)^{|D(A)|} = (-1)^N(-1)^{|A^c|}$, since $|D(A)| = |A^c| - N$ (\ref{UnionCorr.StanleySum.dictWeight}, \texttt{Aux.neg\_one\_pow\_weight}).
+
+\emph{Step 2.} Let $p \in \mathbb{Q}[X]$ be the sum of Step 1 with the hooks replaced by the polynomials $(a+1)X + l$ and $aX + l + 1$ (\texttt{Aux.polyU}, \texttt{Aux.polyL}). Its image in $\mathbb{Q}(\alpha)$ is $g_T$ (\texttt{Aux.value\_diagOf\_eq\_algebraMap}). By the hypothesis \ref{UnionCorr.StanleySum.JackAtOne}, $p(1) = c^\lambda_{\mu\nu} H_\mu H_\nu H_\lambda$, with $H$ the products of the hook lengths. At $X = 1$ both polynomial hooks of a box equal its hook length $a + l + 1$, so
+\[
+p(1) = \Bigl(\sum_A (-1)^{|D(A)|} c_A\Bigr)\prod_b (a_b + l_b + 1) = \Bigl(\sum_A (-1)^{|D(A)|} c_A\Bigr) H_\mu H_\nu H_\lambda
+\]
+(\texttt{Aux.prod\_hook}). Cancel the nonzero product of hook lengths.

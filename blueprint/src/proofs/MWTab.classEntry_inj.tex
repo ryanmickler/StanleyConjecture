@@ -1,0 +1,7 @@
+Suppose $i \ne i'$, and write $A = S_i$, $B = S_{i+1}$, $C = S_{i'}$, $E = S_{i'+1}$. Since the members of $S$ are pairwise different, $A \ne C$ and $B \ne E$. From $p \in A \setminus B$ and $p \in C \setminus E$ also $A \ne B$, $B \ne C$, $C \ne E$ and $A \ne E$, so each of the differences below has exactly one element, and $A \setminus B = C \setminus E = \{p\}$. Let $u$ be the element of $B \setminus A$ and $w$ the element of $B \setminus C$.
+\begin{itemize}
+\item $w \ne u$. Otherwise $A = C$: an element $z \ne p$ of $A$ lies in $B$, since $A \setminus B = \{p\}$, and then in $C$, since $B \setminus C = \{w\} = \{u\}$ and $u \notin A$. Together with $p \in C$ this gives $A \subseteq C$. The same argument with $A$ and $C$ exchanged, using $C \setminus B = \{p\}$ and $B \setminus A = \{u\}$, gives $C \subseteq A$.
+\item $w \in A$, since otherwise $w \in B \setminus A = \{u\}$.
+\item $w \in E$, since otherwise $w \in A \setminus E = \{p\}$, while $w \in B$ and $p \notin B$.
+\item $E = B$, contrary to $B \ne E$. Let $z \in B$. If $z \in C$, then $z \in E$, since otherwise $z \in C \setminus E = \{p\}$ and $p \notin B$. If $z \notin C$, then $z \in B \setminus C = \{w\}$ and $w \in E$. Conversely let $z \in E$. If $z \in C$, then $z \in B$, since otherwise $z \in C \setminus B = \{p\}$ and $p \notin E$. If $z \notin C$, then $z$ is the element of $E \setminus C$, which is $w$ because $w \in E \setminus C$, and $w \in B$.
+\end{itemize}

@@ -1,0 +1,16 @@
+The claim is that $\Lambda^3$ is an action: $\Lambda^3 1$ is the identity and $\Lambda^3(gh) = \Lambda^3 g \circ \Lambda^3 h$ for all $6 \times 6$ complex matrices $g$, $h$. Here $(\Lambda^3 g\, z)_m = \varepsilon_m \sum_{m'} \operatorname{minor}_g(J(m), J(m'))\, \varepsilon_{m'} z_{m'}$ as in \ref{UnionCorr.S6.gTwPt}, with $J(m)$ the $3$-subset of the coordinate $m$, $\varepsilon_m \in \{\pm 1\}$ its sign and $\operatorname{minor}_g(J, K)$ the minor of $g$ in the rows $J$ and the columns $K$.
+
+\emph{$\Lambda^3 1 = 1$.} This is \ref{UnionCorr.S6.torusWeights} at $s = (1, \dots, 1)$, since $\operatorname{diag}(1, \dots, 1) = 1$ and $\prod_{k \in J(m)} 1 = 1$.
+
+\emph{$\Lambda^3(gh) = \Lambda^3 g \circ \Lambda^3 h$.} The minors of a product are (\texttt{minorG\_mul})
+\[
+\operatorname{minor}_{gh}\bigl(J(m), J(m')\bigr) = \sum_{m''} \operatorname{minor}_g\bigl(J(m), J(m'')\bigr)\, \operatorname{minor}_h\bigl(J(m''), J(m')\bigr),
+\]
+by Cauchy--Binet (\texttt{cb3}, Step 1 of \ref{UnionCorr.S6.gTwPt}) with $A$ the rows $J(m)$ of $g$ and $v_b$ the column $J_b(m')$ of $h$. Hence
+\[
+(\Lambda^3(gh)\, z)_m = \varepsilon_m \sum_{m'} \sum_{m''} \operatorname{minor}_g\bigl(J(m), J(m'')\bigr)\, \operatorname{minor}_h\bigl(J(m''), J(m')\bigr)\, \varepsilon_{m'} z_{m'} .
+\]
+Exchanging the two sums and inserting $\varepsilon_{m''} \cdot \varepsilon_{m''} = 1$ (\texttt{eps\_sq}) gives
+\[
+\varepsilon_m \sum_{m''} \operatorname{minor}_g\bigl(J(m), J(m'')\bigr)\, \varepsilon_{m''} \cdot \varepsilon_{m''} \sum_{m'} \operatorname{minor}_h\bigl(J(m''), J(m')\bigr)\, \varepsilon_{m'} z_{m'} = \bigl(\Lambda^3 g\, (\Lambda^3 h\, z)\bigr)_m .
+\]

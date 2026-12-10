@@ -1,0 +1,11 @@
+Rows are numbered from $0$, $\delta = (n-1, \dots, 1, 0)$, and $\langle \alpha, \pi\rangle = \sum_i \alpha_i \pi_i$. For partitions $\pi, \rho \in T$, $m_\rho(u_\pi) = \sum_{\alpha} q^{\langle \alpha, \pi\rangle} t^{\langle \alpha, \delta\rangle}$, the sum over the distinct rearrangements $\alpha$ of $\rho$ (\texttt{Mp}, \texttt{eval\_uPt\_msymmPoly}), and $\langle \alpha, \delta\rangle = \sum_{k<n} (\alpha_0 + \dots + \alpha_{k-1})$ (\texttt{ipDelta\_eq}). By the Leibniz formula,
+\[
+\det\bigl(m_\rho(u_\pi)\bigr) = \sum_{w} \operatorname{sign}(w) \sum_{(\alpha_\rho)} q^{\sum_\rho \langle \alpha_\rho, w\rho\rangle}\, t^{\sum_\rho \langle \alpha_\rho, \delta\rangle},
+\]
+over the permutations $w$ of $T$ and the families $(\alpha_\rho)_{\rho \in T}$ with $\alpha_\rho$ a rearrangement of $\rho$ (\texttt{hprod}). Let $E = \sum_\rho \langle \rho, \rho\rangle$ and $D = \sum_\rho \langle \rho, \delta\rangle$.
+
+\begin{itemize}
+\item For a rearrangement $\alpha$ of $\rho$, $\langle \alpha, \delta\rangle \le \langle \rho, \delta\rangle$, with equality only for $\alpha = \rho$ (\texttt{ipDelta\_le}): every partial sum $\alpha_0 + \dots + \alpha_{k-1}$ is at most $\rho_0 + \dots + \rho_{k-1}$ (\texttt{isDom\_of\_mem\_orbit}), and equal partial sums force $\alpha = \rho$ (\texttt{eq\_of\_sum\_initSeg\_eq}). So the power $t^D$ occurs only for $\alpha_\rho = \rho$ for every $\rho$ (\texttt{hfD}).
+\item For $\alpha_\rho = \rho$, $\sum_\rho \langle \rho, w\rho\rangle = E$ only for $w = 1$ (\texttt{perm\_eq\_one\_of\_ipRow}), because $2E - 2 \sum_\rho \langle \rho, w\rho\rangle = \sum_\rho \lVert \rho - w\rho\rVert^2$, and two partitions of length at most $n$ with the same rows $0, \dots, n-1$ are equal.
+\end{itemize}
+Hence the coefficient of $q^E t^D$ in the term of $w$ is $1$ for $w = 1$ and $0$ otherwise (\texttt{hcoef}), so the coefficient of $q^E t^D$ in the determinant is $1$, and the determinant is not $0$. The book states (6.8) for the $P_\nu$ and reduces it to the $m_\nu$. Here the statement is for the $m_\nu$ and any finite set $T$.

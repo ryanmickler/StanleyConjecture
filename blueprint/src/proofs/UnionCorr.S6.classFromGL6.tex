@@ -1,0 +1,23 @@
+Let $\theta$ be the injective homomorphism of \ref{UnionCorr.S6.torusIdentification}, with $\theta(w_{J(m)}) = 3\, w_Y(m)$ for the weights $w_J$ of the torus of $GL_6$ (\texttt{plWt}) and the papers' weights $w_Y$. For a function $f$ on a lattice write $M_k(f) = \sum_\gamma f(\gamma)\, \gamma^k$ for its $k$-th moment (\texttt{mom}), $\gamma^k$ being the $k$-th power of the linear form of $\gamma$, and write $\mathcal{K}(w)$ for the $K$-polynomial (\ref{Geo.kPoly}) of \texttt{Yideal}~$3$ (\ref{UnionCorr.Yideal}) for the weights $w$. For a homomorphism $\rho$ of lattices, $\rho_\sharp$ (\texttt{linMap}) is the algebra map that sends the linear form of $\gamma$ to that of $\rho(\gamma)$. The multidegree (\ref{Geo.mdeg}) is $\frac{(-1)^c}{c!} M_c(\mathcal{K}(w))$ for the least $c$ with $M_c(\mathcal{K}(w)) \neq 0$, and $0$ if there is none (\texttt{mdeg\_eq\_mdegF}, \texttt{mdegF}). The claim (\texttt{classFromGL6'}) is that the multidegree for $w_Y$ is the image of \texttt{classG} (\ref{UnionCorr.S6.classG}), the multidegree for $w_J$, under the substitution $\Psi \colon \hat x_k \mapsto \frac13\, \theta(e_k)$.
+
+\emph{Step 1: regrading by an injective homomorphism.} Let $f$ be an injective homomorphism of lattices. Then $\mathcal{K}(f \circ w)(f\gamma) = \mathcal{K}(w)(\gamma)$, and $\mathcal{K}(f \circ w)$ vanishes off the image of $f$ (\texttt{KWReverse.kPoly\_comp\_inj}, \texttt{KWReverse.kPoly\_comp\_not\_range}). So $\mathcal{K}(f \circ w)$ is the push-forward of $\mathcal{K}(w)$ along $f$ (\texttt{kPoly\_push\_inj}), and its support lies in the image of the support of $\mathcal{K}(w)$ (\texttt{support\_kPoly\_comp\_inj}). If $\mathcal{K}(w)$ has finite support, then $M_k(\mathcal{K}(f \circ w)) = f_\sharp\, M_k(\mathcal{K}(w))$ for every $k$ (\texttt{mom\_comp\_inj}, from \texttt{mom\_push}).
+
+\emph{Step 2: finite supports.} $\mathcal{K}(w_Y)$ has finite support by \ref{Geo.kPoly_support_finite}, since $w_Y$ is a positive grading (\texttt{StairTC.wY\_positive}) and \texttt{Yideal}~$3$ is homogeneous (\texttt{StairTC.Yideal\_homogeneous}). Let $f_3$ be the multiplication by $3$ on the papers' lattice, which is injective (\texttt{f3\_injective}). By \ref{UnionCorr.S6.torusIdentification}, $\theta \circ w_J = f_3 \circ w_Y$ (\texttt{theta\_plWt\_eq}). By Step 1 for $f_3$, $\mathcal{K}(\theta \circ w_J) = \mathcal{K}(f_3 \circ w_Y)$ has finite support, and since $\mathcal{K}(\theta \circ w_J)(\theta\gamma) = \mathcal{K}(w_J)(\gamma)$ with $\theta$ injective, $\mathcal{K}(w_J)$ has finite support (\texttt{kPoly\_plWt\_finite}).
+
+\emph{Step 3: the moments} (\texttt{mom\_wY\_plWt}). For every $k$,
+\[
+3^k\, M_k(\mathcal{K}(w_Y)) = \theta_\sharp\, M_k(\mathcal{K}(w_J)) .
+\]
+By Step 1 for $\theta$ and for $f_3$, $\theta_\sharp M_k(\mathcal{K}(w_J)) = M_k(\mathcal{K}(\theta \circ w_J)) = M_k(\mathcal{K}(f_3 \circ w_Y)) = (f_3)_\sharp M_k(\mathcal{K}(w_Y))$. The map $(f_3)_\sharp$ multiplies a homogeneous polynomial of degree $k$ by $3^k$ (\texttt{linMap\_f3}, from \texttt{aeval\_scale}), and $M_k$ is homogeneous of degree $k$ (\texttt{mom\_isHomogeneous}).
+
+\emph{Step 4: $\theta_\sharp$ is injective} (\texttt{linMap\_theta\_injective}). With $a = \hat x_0 + \hat x_1 + \hat x_2$ and $b = \hat x_3 + \hat x_4 + \hat x_5$, the algebra map $\mathrm{row}_i \mapsto \frac{a}{3} + \frac{b}{9} - \frac{\hat x_i}{3}$, $\mathrm{col}_j \mapsto \frac{\hat x_{3+j}}{3} - \frac{b}{9}$, $\beta \mapsto \frac{a + b}{3}$ (\texttt{thetaInv}) is a left inverse of $\theta_\sharp$. This is checked on the six generators $\hat x_k$ (\texttt{thetaInv\_linMap}).
+
+\emph{Step 5: conclusion.} By \texttt{aeval\_scale}, $\Psi(q) = 3^{-k}\, \theta_\sharp(q)$ for $q$ homogeneous of degree $k$, so by Step 3
+\[
+\Psi\bigl(M_k(\mathcal{K}(w_J))\bigr) = 3^{-k}\, \theta_\sharp\, M_k(\mathcal{K}(w_J)) = M_k(\mathcal{K}(w_Y))
+\]
+for every $k$, and by Step 4, $\Psi(M_k(\mathcal{K}(w_J))) = 0$ implies $M_k(\mathcal{K}(w_J)) = 0$. An algebra map with these two properties sends the multidegree of the first function to that of the second (\texttt{mdegF\_map}): if some moment of $\mathcal{K}(w_J)$ is nonzero and $c$ is the least such index, then $c$ is also the least index of a nonzero moment of $\mathcal{K}(w_Y)$, and by \texttt{mdegF\_eq\_of\_least}
+\[
+\frac{(-1)^c}{c!}\, M_c(\mathcal{K}(w_Y)) = \Psi\Bigl(\frac{(-1)^c}{c!}\, M_c(\mathcal{K}(w_J))\Bigr) .
+\]
+If no moment of $\mathcal{K}(w_J)$ is nonzero, then no moment of $\mathcal{K}(w_Y)$ is, and both multidegrees are $0$. The proof does not use the value $c = 10$, the codimension of $Y_3$.

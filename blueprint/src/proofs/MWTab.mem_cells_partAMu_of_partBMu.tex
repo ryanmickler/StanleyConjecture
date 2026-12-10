@@ -1,0 +1,5 @@
+Rows are numbered from $0$. Let $\lambda_r$, $\mu_r$ be the row lengths, $N(j, k)$ the number of columns that contain $k$ and not $j$, and $\chi_j$ the number of columns that contain $j$. A cell put back by Part B is $c = (p, \mu_p - 1 - a)$, where $p \in S \setminus R$ for a pair $(S, R)$ of consecutive classes of a block with more than $a$ columns, and $\lambda_p - \lambda_{p+1} \le a$. By (B6) (\texttt{lt\_N\_of\_BmuI}, see the proof of \ref{MWTab.partB_prod_div_eq_psiBlocks}), $a < N(p, p+1)$, and the row gap $\mu_{p+1} + N(p, p+1) \le \mu_p$ gives $\mu_{p+1} \le \mu_p - 1 - a$. From $\lambda_p - \lambda_{p+1} \le a$, $\lambda_r = \mu_r + \chi_r$ and $\chi_{p+1} + N(p+1, p) = \chi_p + N(p, p+1)$ (\texttt{chi\_add\_N}),
+\[
+  \mu_p - \mu_{p+1} \le a + N(p, p+1) - N(p+1, p) \le a + N(p, p+1),
+\]
+so $\mu_p - 1 - a < \mu_{p+1} + N(p, p+1)$. Hence \texttt{partAMu\_of\_gap} (\ref{MWTab.partAMu_of_gap}) applies to $c$, and $c$ is a cell of $\mu$ in Part A.

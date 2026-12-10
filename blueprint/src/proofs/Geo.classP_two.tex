@@ -1,0 +1,7 @@
+Let $v = t_{00} + t_{11}$, let $\delta_0$ be the indicator function of $0 \in \Gamma$, and let $s$ be the set of the four coordinates $B_{ji}$ of $\mathbb{V}'$ (\texttt{coordsB2}), of weights $\beta - t_{ij}$. By \texttt{kPoly\_Pideal\_two} (\texttt{GeoTwo.lean}), the $K$-polynomial of $\mathcal{P}_2$ is $\texttt{altSum}\ w\ s\ f$ with $f = \delta_0 - \delta_v = D_v\,\delta_0$ (\texttt{kStep5}), where $D_v$ is the difference operator.
+
+The moments of $\delta_0$ are $1$ in degree $0$ and $0$ otherwise (\texttt{mom\_delta}). By \texttt{mom\_dOp} (Step 2 of the proof of \ref{Geo.mom_altSum}) with $a = 0$, the moments of $f$ vanish below $1$ and $\mathrm{mom}\,f\,1 = -\mathrm{lin}(v)$. By \ref{Geo.mom_altSum} with $a = 1$ and $|s| = 4$, the moments $\mu_k = \sum_\gamma \mathcal{K}_\gamma\, \mathrm{lin}(\gamma)^k$ of the $K$-polynomial $\mathcal{K}$ of $\mathcal{P}_2$ vanish below $5$, and
+\[
+\mu_5 = (-1)^4\, \frac{5!}{1!} \prod_{m \in s} \mathrm{lin}(w_m) \cdot \bigl(-\mathrm{lin}(v)\bigr) = -120 \prod_{i,j} (\beta - t_{ij}) \cdot (t_{00} + t_{11}).
+\]
+This is nonzero: each $\beta - t_{ij}$ has $\beta$-coefficient $1$, and $v \neq 0$ (\texttt{zero\_ne\_tt\_two}). By \texttt{mdeg\_eq\_of\_moments}, $\mathcal{C}(\mathcal{P}_2) = \frac{(-1)^5}{5!}\, \mu_5 = \prod_{i,j} (\beta - t_{ij}) \cdot (t_{00} + t_{11})$.

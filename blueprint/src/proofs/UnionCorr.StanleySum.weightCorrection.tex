@@ -1,0 +1,15 @@
+Let $b_1$, $b_2$, $b_3$ be boxes with (arm, leg) equal to $(1,0)$, $(0,1)$, $(0,0)$. They are distinct, since their (arm, leg) differ. Let $D_1 = D(\{b_3\})$ and $D_2 = D(\{b_1, b_2\})$.
+
+\emph{Step 1} (\texttt{Aux.value\_three}). $[D_1] = [D_2]$. By \ref{UnionCorr.StanleySum.dictValue}, both are products over all boxes of upper or lower hooks, and the factors agree outside $\{b_1, b_2, b_3\}$, where both are the lower hook. On the three boxes,
+\[
+[D_1]:\ (1 + \alpha)\cdot 2\cdot\alpha, \qquad [D_2]:\ 2\alpha\cdot(1 + \alpha)\cdot 1 ,
+\]
+where the upper and lower hooks of $b_1$ are $2\alpha$ and $1 + \alpha$, of $b_2$ are $1 + \alpha$ and $2$, and of $b_3$ are $\alpha$ and $1$.
+
+\emph{Step 2} (\texttt{Aux.weight\_three}). $|D_1| = |D_2| + 1$, by \ref{UnionCorr.StanleySum.dictWeight}: the complement of $\{b_3\}$ has one box more than the complement of $\{b_1, b_2\}$.
+
+\emph{Step 3.} Given $c$ with $\sum_D c_D [D] = g_T$, let $s = \sum_D c_D\,|D|$ and
+\[
+c'_D = c_D - s\,(\delta_{D, D_1} - \delta_{D, D_2}).
+\]
+Then $\sum_D c'_D [D] = g_T - s([D_1] - [D_2]) = g_T$ by Step 1, $\sum_D c'_D\,|D| = s - s(|D_1| - |D_2|) = 0$ by Step 2, and $\sum_D c'_D = \sum_D c_D - s(1 - 1) = \sum_D c_D$.

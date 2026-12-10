@@ -1,0 +1,13 @@
+Here $\Phi_{\nu,\chi}(\beta) = \sum_\kappa d(\nu; \kappa)\, W_{\chi,\kappa}(\beta)$ (\texttt{PairForm.Phi}) and $R_{\mathcal{Y}}(\beta)$ (\texttt{MWTab.R}) are the functions of $\beta \in \mathbb{Z}^n$ of Definitions 6.2 and 7.1 of the note, and a block of a multiset of columns is the set of its columns with a given number of entries. By strong induction on the number $k$ of blocks: for every multiset $\mathcal{Z}$ of nonempty columns with entries less than $n$ and the column condition, every shape $\nu'$ of $\mathcal{Z}$ and every $\beta$, $\Phi_{\nu', \chi(\mathcal{Z})}(\beta) = R_{\mathcal{Z}}(\beta)$, with $\chi(\mathcal{Z})$ the content of $\mathcal{Z}$.
+
+\begin{itemize}
+\item $k = 0$. Then $\mathcal{Z}$ has no columns, so every column has one element, and Lemma 8.1 (\texttt{Phi\_eq\_R\_oneRow}) gives the identity.
+\item $k = 1$. All columns have the same number of elements, and Proposition 11.1 (\texttt{Phi\_eq\_R\_rect}) gives the identity.
+\item $k \ge 2$. Let $\mathcal{Z}^1$ (\texttt{topBlock}) be the block of the columns of the largest size $h_1$, with $m_1$ columns, and $\mathcal{Z}^0$ (\texttt{lowBlocks}) the multiset of the other columns, with a shape $\nu^0$ (\texttt{exists\_hasShape}) and the content $\chi^0$. Both satisfy the column condition and have nonempty columns with entries less than $n$. The multiset $\mathcal{Z}^0$ has $k - 1$ blocks (\texttt{card\_lengths\_lowBlocks}), and $\mathcal{Z}^1$ has the shape $(m_1^{h_1})$ (\texttt{hasShape\_rect}). By the induction hypothesis, $\Phi_{\nu^0, \chi^0}(\beta) = R_{\mathcal{Z}^0}(\beta)$. By Proposition 11.1, $\Phi_{(m_1^{h_1}), \chi(\mathcal{Z}^1)}(\beta + \chi^0) = R_{\mathcal{Z}^1}(\beta + \chi^0)$. Lemma 12.4 (\texttt{Phi\_blocks}) and Lemma 12.1 (\texttt{R\_blocks}) give
+\begin{align*}
+\Phi_{\nu', \chi(\mathcal{Z})}(\beta) &= \Phi_{\nu^0, \chi^0}(\beta)\, \Phi_{(m_1^{h_1}), \chi(\mathcal{Z}^1)}(\beta + \chi^0), \\
+R_{\mathcal{Z}}(\beta) &= R_{\mathcal{Z}^0}(\beta)\, R_{\mathcal{Z}^1}(\beta + \chi^0),
+\end{align*}
+and the two right sides agree.
+\end{itemize}
+The note's proof differs in two places: for no columns it computes $\Phi_{\emptyset, 0} = 1 = R_{\mathcal{Z}}$ directly, and for $\mathcal{Z}^1$ it uses the induction hypothesis instead of Proposition 11.1.

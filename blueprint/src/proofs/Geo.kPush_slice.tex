@@ -1,0 +1,24 @@
+Write $S_\gamma$ for the degree-$\gamma$ piece of $\mathbb{C}[z]$, $\pi$ for the substitution $z_m \mapsto 1$ (\texttt{sliceMap}), $I_m = \pi(I)$ for the slice ideal in the polynomial ring of the coordinates $x \neq m$, graded by $\rho \circ w$, and $\operatorname{hilb}$ for Hilbert functions. Fix $\chi$ positive on every weight and put $c = \chi(w_m) > 0$.
+
+\emph{Step 1, the class sum} (\texttt{KTheory.slice\_class\_sum}). For every class $\delta'$,
+\[
+\sum_{\rho\gamma = \delta'} \operatorname{hilb}(I + (z_m))(\gamma) = \operatorname{hilb}(I_m)(\delta') ,
+\]
+with finitely many nonzero terms. There are finitely many monomials $z^{d'}$ in the coordinates $x \neq m$ of $\rho$-degree $\delta'$, since $\rho \circ w$ is positive. Choose $K_0$ at least $\chi$ of the $w$-degree of each of them (\texttt{exists\_lift\_bound}), and put $K = K_0 + c$. For an integer $N$, the homogenization at level $N$ (\texttt{liftN}) sends $z^{d'}$ to $z^{d'} z_m^k$ with $k$ the largest exponent for which the $\chi$-degree is at most $N$. It is a right inverse of $\pi$ (\texttt{sliceMap\_liftN}). Let $U_N$ be the span of the monomials of $\rho$-degree $\delta'$ and $\chi$-degree in $(N - c, N]$ (\texttt{winSub}, \texttt{winE}).
+\begin{enumerate}
+\item (\texttt{mem\_of\_sliceMap\_mem}) An element $f$ of $U_N$ with $\pi(f) \in I_m$ lies in $I$. Write $\pi(f) = \pi(g)$ with $g \in I$, and choose $t$ with $N + t c$ at least the $\chi$-degree of every homogeneous component $g_\gamma$ of $g$. The homogenization at level $N + tc$ of $\pi(g_\gamma)$ is a power of $z_m$ times $g_\gamma$ (\texttt{liftN\_sliceMap\_of\_mem}), so the homogenization of $\pi(g)$ lies in $I$. Since the monomials of $f$ have $\chi$-degree in $(N - c, N]$, the homogenization of $\pi(f) = \pi(g)$ at level $N + tc$ is $z_m^t f$. So $z_m^t f \in I$, and $f \in I$ because $z_m$ is a nonzerodivisor on $\mathbb{C}[z]/I$.
+\item (\texttt{window\_eq}) For $N \geq K_0$, $\sum_{\gamma \in \text{window}} \operatorname{hilb}(I)(\gamma) = \operatorname{hilb}(I_m)(\delta')$, the sum over the $\gamma$ with $\rho\gamma = \delta'$ and $N - c < \chi\gamma \leq N$. The left side is $\dim U_N/(I \cap U_N)$ (\texttt{finrank\_winSub\_quot}). The map $U_N \to (\text{slice ring})_{\delta'}/I_m$ induced by $\pi$ is onto, since the homogenization at level $N$ of an element of degree $\delta'$ lies in $U_N$ (\texttt{liftN\_mem\_winSub}), and by (1) its kernel is $I \cap U_N$.
+\item (\texttt{hilb\_sup\_X\_eq\_zero}) If $\rho\gamma = \delta'$ and $\chi\gamma \geq K$, every $p \in S_\gamma$ lies in $I + (z_m)$. Let $u$ be the homogenization of $\pi(p)$ at level $\chi\gamma - c \geq K_0$, so $u \in U_{\chi\gamma - c}$. Then $z_m u \in U_{\chi\gamma}$ (\texttt{X\_mul\_mem\_winSub}), $p - z_m u \in U_{\chi\gamma}$ and $\pi(p - z_m u) = 0$, so $p - z_m u \in I$ by (1).
+\item Since $z_m$ is a nonzerodivisor, $\operatorname{hilb}(I + (z_m))(\gamma) = \operatorname{hilb}(I)(\gamma) - \operatorname{hilb}(I)(\gamma - w_m)$ (\texttt{hilb\_sup\_span}: multiplication by $z_m$ maps $S_{\gamma - w_m}$ onto $((I + (z_m)) \cap S_\gamma)/(I \cap S_\gamma)$ with kernel $I \cap S_{\gamma - w_m}$). By (3) the class sum runs over $\chi\gamma \leq K$, where only finitely many $\gamma$ have $\operatorname{hilb} \neq 0$ (\texttt{finite\_hilb\_ne\_zero}). Shifting $\gamma \mapsto \gamma + w_m$ in the second term, which does not change $\rho\gamma$ because $\rho(w_m) = 0$, the sum telescopes to the window sum for $N = K$, and (2) applies.
+\end{enumerate}
+
+\emph{Step 2.} For the nonzerodivisor $z_m$, step (4) gives (\texttt{KTheory.kPoly\_eq\_sum\_erase})
+\[
+\mathcal{K}(I)(\gamma) = \sum_{T \subseteq \sigma \setminus \{m\}} (-1)^{|T|} \operatorname{hilb}(I + (z_m))\Bigl(\gamma - \sum_{x \in T} w_x\Bigr) .
+\]
+
+\emph{Step 3.} Sum step 2 over the $\gamma$ with $\rho\gamma = \delta'$ and exchange the sums, which is allowed because each class sum has finitely many nonzero terms. By step 1 with $\delta' - \sum_{x \in T} \rho(w_x)$ in place of $\delta'$, the image of $\mathcal{K}(I)$ under $\rho$ at $\delta'$ is
+\[
+\sum_{T \subseteq \sigma \setminus \{m\}} (-1)^{|T|} \operatorname{hilb}(I_m)\Bigl(\delta' - \sum_{x \in T} \rho(w_x)\Bigr) ,
+\]
+which is the $K$-polynomial of $I_m$ for the grading $\rho \circ w$ at $\delta'$. The finiteness of the support of $\mathcal{K}(I)$ is not used.

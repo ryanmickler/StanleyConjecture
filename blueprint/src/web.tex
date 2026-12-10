@@ -1,0 +1,25 @@
+% The web version of the blueprint of the Lean library lean/stanley.
+% Build from blueprint/src with
+%   plastex -c plastex.cfg web.tex
+% The output is in blueprint/web/.
+
+\documentclass{article}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+% There are no doc-gen4 pages for this library, so the links of the Lean names lead nowhere
+% (by default they would point to the Mathlib documentation, which does not have them).
+\dochome{\#}
+
+\title{The Lean library lean/stanley: blueprint}
+\author{Ryan Mickler}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

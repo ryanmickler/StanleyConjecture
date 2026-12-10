@@ -1,0 +1,9 @@
+Let $\lambda$, $\mu$, $\nu$ run over the finite set $s$ of the partitions of $d$ (\texttt{exists\_finset\_partitions}), write $E = \texttt{macE}\ q\ t\ d$, and let $c_{\lambda\mu}$ be the coefficient of $x^\mu$ in $D_d^1 m_\lambda(x_1, \dots, x_d)$.
+
+\begin{enumerate}
+\item $E g_\mu = \sum_\lambda c_{\lambda\mu}\, g_\lambda$ (\texttt{hEg}). Both sides are homogeneous of degree $d$, and their images in $d$ variables agree by \texttt{toPoly\_macE} and \texttt{macdonald1995_vi_eq_3_12_kernel_identity_d1 q t d}, so they are equal (\ref{SymFun.toPoly_injective_of_homogeneous}).
+\item $\langle E g_\mu, m_\nu\rangle_{q,t} = \langle g_\mu, E m_\nu\rangle_{q,t}$ (\texttt{hbasis}). By step 1 and Macdonald VI (2.11) (\ref{SymFun.macdonald1995_vi_eq_2_11_g_dual_to_monomial}), the left side is $\sum_\lambda c_{\lambda\mu}\, \delta_{\lambda\nu} = c_{\nu\mu}$. By \texttt{macForm\_gProd\_eq\_monCoeff}, the right side is the coefficient of $x^\mu$ in $(E m_\nu)(x_1, \dots, x_d) = D_d^1 m_\nu(x_1, \dots, x_d)$ (\texttt{monCoeff\_macE\_monomialSF}), which is $c_{\nu\mu}$.
+\item $\langle E g_\mu, y\rangle_{q,t} = \langle g_\mu, E y\rangle_{q,t}$ for $y$ homogeneous of degree $d$ (\texttt{hleft}): expand $y = \sum_\nu [m_\nu] y \cdot m_\nu$ (\ref{SymFun.eq_sum_monomialSF}) and use step 2 and linearity.
+\item The $g_\mu$ span the homogeneous elements of degree $d$ (\texttt{eq\_sum\_macForm\_smul\_gProd}, Macdonald VI (2.12)): for $f$ of degree $d$, $h = f - \sum_\mu \langle f, m_\mu\rangle_{q,t}\, g_\mu$ satisfies $\langle h, m_\nu\rangle_{q,t} = 0$ for every $\nu$ by VI (2.11), hence $\langle h, y\rangle_{q,t} = 0$ for every $y$ of degree $d$, and then $h = 0$ because $z_\rho(q,t) \neq 0$ for every $\rho$ (\texttt{eq\_zero\_of\_macForm\_eq\_zero}, \texttt{macWeight\_ne\_zero}).
+\end{enumerate}
+Expanding $f = \sum_\mu \langle f, m_\mu\rangle_{q,t}\, g_\mu$ by step 4 and applying step 3 to each term with $y = g$ gives the identity.

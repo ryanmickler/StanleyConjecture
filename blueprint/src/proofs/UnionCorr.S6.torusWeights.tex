@@ -1,0 +1,9 @@
+The claim is that for $s \in \mathbb{C}^6$ the diagonal matrix $\operatorname{diag}(s)$ acts on the coordinate $m$ by $\prod_{k \in J(m)} s_k$: $(\Lambda^3 \operatorname{diag}(s)\, z)_m = \prod_{k \in J(m)} s_k \cdot z_m$. Here $J(m) = \{J_0(m) < J_1(m) < J_2(m)\}$ is the $3$-subset of the coordinate $m$, $\varepsilon_m \in \{\pm 1\}$ its sign, and $\Lambda^3$ acts by $(\Lambda^3 g\, z)_m = \varepsilon_m \sum_{m'} \operatorname{minor}_g(J(m), J(m'))\, \varepsilon_{m'} z_{m'}$ as in \ref{UnionCorr.S6.gTwPt}.
+
+\emph{Step 1: the minors of $\operatorname{diag}(s)$} (\texttt{minorG\_diagonal}). The minor of $\operatorname{diag}(s)$ in the rows $J(m)$ and the columns $J(m')$ is $\prod_{k \in J(m)} s_k$ if $m = m'$ and $0$ otherwise.
+\begin{itemize}
+\item If $m \neq m'$, then $J(m) \neq J(m')$ (\texttt{plSet\_injective}), and since both have three elements, some $J_a(m)$ is not in $J(m')$ (\texttt{exists\_plT\_not\_mem}). The row $a$ of the minor is zero, so the minor is $0$.
+\item If $m = m'$, the minor is the determinant of the diagonal matrix with the entries $s_{J_0(m)}, s_{J_1(m)}, s_{J_2(m)}$, because $a \mapsto J_a(m)$ is injective. So it is $\prod_{k \in J(m)} s_k$ (\texttt{prod\_plSet}).
+\end{itemize}
+
+\emph{Step 2: the coordinate $m$.} By Step 1, only the term $m' = m$ of the sum $\varepsilon_m \sum_{m'} \operatorname{minor}(J(m), J(m'))\, \varepsilon_{m'} z_{m'}$ is nonzero, and it is $\varepsilon_m^2 \prod_{k \in J(m)} s_k\, z_m = \prod_{k \in J(m)} s_k\, z_m$ (\texttt{eps\_sq}).

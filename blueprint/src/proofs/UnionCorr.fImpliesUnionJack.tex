@@ -1,0 +1,9 @@
+Let $P$ be a Jack family, $J_\lambda$ its integral form, $j_\lambda = \prod_{b \in \lambda} hU_b\, hL_b$ the Jack norm (\texttt{jackNorm}), $e_\lambda$ the Euler class \texttt{eulerJ} $\lambda$, and let $\mu$, $\nu$, $\lambda$ be partitions with $|\lambda| = |\mu| + |\nu|$. Statement F gives its form on the fixed points (\texttt{statementF\_imp\_basis}, see \ref{UnionCorr.statementFIffBasis}),
+\[
+J_\mu J_\nu = \sum_{|\kappa| = |\mu|+|\nu|} \frac{[\mathfrak{L}]|_{(\mu,\nu,\kappa)}}{e_\kappa}\, J_\kappa ,
+\]
+the sum being finite because $[\mathfrak{L}]|_{(\mu,\nu,\kappa)} = 0$ for $|\kappa| \neq |\mu|+|\nu|$ (\texttt{finsum\_corr\_eq\_sum}). Pair with $J_\lambda$. The $J_\kappa$ are pairwise orthogonal (\texttt{jackForm\_J\_J\_of\_ne}) and $\langle J_\lambda, J_\lambda\rangle_\alpha = j_\lambda$ by the Jack norm formula \ref{SymFun.jackForm_jackJ_self}, so (\texttt{jackForm\_sum\_J})
+\[
+\langle J_\mu J_\nu, J_\lambda\rangle_\alpha = \frac{[\mathfrak{L}]|_{(\mu,\nu,\lambda)}}{e_\lambda}\, j_\lambda .
+\]
+Substitute $e_\lambda = (-1)^{|\lambda|} j_\lambda$ (\texttt{GrojProofs.eulerJ\_eq}, from $hU_b \cdot (-hL_b) = -hU_b\,hL_b$) and $[\mathfrak{L}]|_{(\mu,\nu,\lambda)} = [TC_T]/[V_T]$ (the definition of \texttt{corrRestr} for $|\lambda| = |\mu|+|\nu|$). Since $[V_T] \neq 0$ by \ref{UnionCorr.TangentSpaceNonzero} and $j_\lambda \neq 0$ (\texttt{GrojProofs.jackNorm\_ne\_zero}), clearing denominators in the two cases $(-1)^{|\lambda|} = \pm 1$ gives $[TC_T] = (-1)^{|\lambda|}\langle J_\mu J_\nu, J_\lambda\rangle_\alpha\,[V_T]$, which is Conjecture 1.

@@ -1,0 +1,15 @@
+Let $D = \sum_{\pi} \operatorname{sgn}(\pi) \prod_i X_{(\pi(i), i)}$ be the determinant (\texttt{genDet\_eq}), where $X_{(j,i)}$ is the entry in row $j$ and column $i$. Three facts about $D$ are used.
+\begin{enumerate}
+\item $D$ has degree at most $1$ in each variable (\texttt{degreeOf\_genDet\_le}): each term of the expansion has exactly one factor from each column.
+\item Every variable $X_v$, $v = (j, i)$, occurs in $D$ (\texttt{mem\_vars\_genDet}). The value of $D$ at the permutation matrix of the transposition $\tau = (j\ i)$ is $\operatorname{sgn}(\tau) \neq 0$. In that matrix the only nonzero entry of row $j$ is the entry $v$. With this entry set to $0$, row $j$ is zero and the value of $D$ is $0$. If $X_v$ did not occur in $D$, the two values would agree.
+\item If $v$ and $w$ lie in one row or in one column, then $\partial_w \partial_v D = 0$ (\texttt{pderiv\_pderiv\_genDet}). In the term of $\pi$, $X_v$ occurs only if $v = (\pi(c), c)$ for some $c$, and the other factors have no variable in column $c$ or in row $\pi(c)$.
+\end{enumerate}
+By (2), $D \neq 0$. $D$ is not a unit: if $D u = 1$, then degrees in the variable $v_0 = (0,0)$ add (\texttt{degreeOf\_mul\_eq}, viewing a polynomial over $\mathbb{C}$ as a polynomial in $X_{v_0}$), so $\deg_{v_0} D = 0$, contrary to (2).
+
+Let $D = f g$, so $f, g \neq 0$. By additivity of degrees in each variable and (1), no variable occurs in both $f$ and $g$. Let $a$ occur in $f$ and $b$ in $g$, in one row or one column. Then $\partial_a g = 0$, and $\partial_b \partial_a f = 0$ because $b$ does not occur in $\partial_a f$ (\texttt{not\_mem\_vars\_pderiv}). By (3) and the Leibniz rule,
+\[
+0 = \partial_b \partial_a (f g) = \partial_a f \cdot \partial_b g .
+\]
+Over $\mathbb{C}$ the partial derivative in a variable that occurs is nonzero (\texttt{pderiv\_ne\_zero\_of\_mem\_vars}), a contradiction. So no such pair $a$, $b$ exists.
+
+If $f$ has no variables, it is a nonzero constant, hence a unit (\texttt{isUnit\_of\_vars\_eq\_empty}), and the same holds for $g$. Otherwise pick a variable $v$ of $f$ and a variable $w$ of $g$. By (2) the variable $(v_1, w_2)$ occurs in $D = f g$, hence in $f$ or in $g$. If it occurs in $f$, it lies in the column of $w$, which occurs in $g$. If it occurs in $g$, it lies in the row of $v$, which occurs in $f$. Both cases contradict the previous paragraph.

@@ -1,0 +1,13 @@
+Notation. $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$, $j_\tau=c_\tau c'_\tau$, $g^\lambda_{\mu\tau}=j_\lambda d^\lambda_{\mu\tau}$, and $\Psi=\Psi^{(m)}_{\lambda/\mu}=\sum_{|\tau|=m}(g^\lambda_{\mu\tau}/j_\tau)J_\tau$ (\texttt{skewSum}). $f\in\Lambda_L^\vee$ means $[p_\rho]f\cdot w_\rho\in R$ for every $\rho$, where $w_\rho=\langle p_\rho,p_\rho\rangle_{q,t}$. The hypotheses are the norm formula and $J^\#_\mu\in\Lambda^*_L$.
+
+Fix $\rho$. If $|\rho|\ne m$, then $[p_\rho]\Psi=0$, since $\Psi$ is homogeneous of degree $m$ (\texttt{isHomogeneous\_skewSum}). Let $|\rho|=m$. Then $[p_\rho]\Psi\cdot w_\rho=\langle\Psi,p_\rho\rangle_{q,t}$ (\texttt{macForm\_pMon\_right}).
+
+\emph{(1)} Write $p_\rho=\sum_{|\tau|=m}a_\tau J_\tau$, with $a_\tau$ the coordinates in the basis $\{J_\tau\}$ (\texttt{jBasis}, \texttt{eq\_sum\_macJ\_of\_isHomogeneous}). By orthogonality $\langle J_\tau,p_\rho\rangle_{q,t}=a_\tau\langle J_\tau,J_\tau\rangle_{q,t}$ (\texttt{macForm\_macJ\_eq\_repr}), and $\langle J_\tau,J_\tau\rangle_{q,t}=j_\tau$ by the norm formula (\texttt{macForm\_macJ\_self}). So
+\[
+\langle\Psi,p_\rho\rangle_{q,t}=j_\lambda\sum_{|\tau|=m}d^\lambda_{\mu\tau}a_\tau=j_\lambda b_\lambda
+\]
+(\texttt{macForm\_skewSum\_pMon}), where $b_\kappa=\sum_\tau a_\tau d^\kappa_{\mu\tau}$ (\texttt{outputCoeff}).
+
+\emph{(2)} $p_\rho$ is Laurent, so $\sum_\tau a_\tau J^\#_\tau$ is Laurent by Theorem 3, \ref{MacCongruence.mickler_2606_17822v3_thm_3_laurent_shift_iff}. Multiplying by $J^\#_\mu$ gives the Laurent element $J^\#_\mu\sum_\tau a_\tau J^\#_\tau=\sum_{|\kappa|\le|\mu|+m}b_\kappa J^\#_\kappa$ (\texttt{shiftedMacJ\_mul\_shift\_pMon}). By Theorem 3, $\sum_\kappa b_\kappa J_\kappa$ is Laurent, hence so is its homogeneous component $\sum_{|\kappa|=|\lambda|}b_\kappa J_\kappa$ of degree $|\lambda|$, and by Theorem 3 again $F_\rho=\sum_{|\kappa|=|\lambda|}b_\kappa J^\#_\kappa$ is Laurent.
+
+\emph{(3)} $F_\rho(q^\lambda)=u_\lambda j_\lambda b_\lambda$ (\texttt{shiftedEval\_outputF}). By the vanishing property only $\kappa=\lambda$ contributes, and if $|\lambda|>|\mu|+m$ then $\lambda$ is not in the sum and $b_\lambda=0$. So $j_\lambda b_\lambda=u_\lambda^{-1}F_\rho(q^\lambda)$, which lies in $R$ (\texttt{shiftedEval\_mem\_laurent}, \texttt{uFactor\_inv\_mem}).

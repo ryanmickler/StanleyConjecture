@@ -1,0 +1,9 @@
+Write $\mu_r$, $\lambda_r$ for the row lengths and $\mu'_c$, $\lambda'_c$ for the column lengths. The components $0, \dots, m$ of the strip lie in the columns $c_0 < c_1 < \dots < c_m$, and the component $a$ has the first row $f_a = \mu'_{c_a}$ and the last row $\ell_a = \lambda'_{c_a} - 1$. A column $c$ meets the strip exactly when $\mu'_c < \lambda'_c$ (\texttt{mem\_stripCols\_iff}).
+
+(1) Since $c_a$ meets the strip, $f_a = \mu'_{c_a} \le \lambda'_{c_a} - 1 = \ell_a$.
+
+(2) For any columns $c' < c$ of a vertical strip, $\lambda'_c \le \mu'_{c'}$, by the argument of \ref{UnionCorr.KTT.stripOrder} (\texttt{colLen\_le\_of\_lt}). With $c' = c_j < c = c_{j+1}$ this is $\ell_{j+1} + 1 \le f_j$.
+
+(3) Let $\ell_{j+1} < r < f_j$ and suppose $\mu_r \neq \lambda_r$. Since $\mu \subseteq \lambda$, $\mu_r < \lambda_r$, so the box $(r, \mu_r)$ lies in $\lambda/\mu$, and its column $c := \mu_r$ is $c_i$ for some $i$, with $\mu'_{c_i} \le r < \lambda'_{c_i}$. If $i \le j$, then $c_i \le c_j$ and $\mu'_{c_i} \ge \mu'_{c_j} = f_j > r$, a contradiction. If $i \ge j + 1$, then $\lambda'_{c_i} \le \lambda'_{c_{j+1}} = \ell_{j+1} + 1 \le r$, a contradiction. So $j < i < j + 1$, which is impossible.
+
+(4) If $c$ does not meet the strip, then $\mu'_c \not< \lambda'_c$, and $\mu'_c \le \lambda'_c$ since $\mu \subseteq \lambda$. So $\mu'_c = \lambda'_c$.

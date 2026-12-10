@@ -1,0 +1,12 @@
+Let $W'$ be the refined weights \texttt{wAg} of $T'$ for $g = \mathrm{lowerI}_i$, $I'$ the ideal of $TC_{a_{T'}}\mathcal{A}_n$, $\rho$ the map $\theta \mapsto k\,\varepsilon_2$ (\texttt{specTh}), and $\mathrm{mom}_c$ the $c$-th moment. $I'$ is homogeneous for $W'$ (\ref{UnionCorr.Window.aidealHomogeneous}), and $W'$ and $\rho \circ W'$ are positive gradings. By \ref{UnionCorr.Window.window_rows_kA} and \texttt{kPoly\_comp}, $\mathcal{K}(TC_{a_T}\mathcal{A}_n) = \rho_*\mathcal{K}_{W'}(I') = \mathcal{K}_{\rho \circ W'}(I')$, and moments commute with $\rho_*$ (\texttt{mom\_push}):
+\[
+\mathrm{mom}_c\,\mathcal{K}(TC_{a_T}\mathcal{A}_n) = \mathrm{linMap}\,\rho\,(\mathrm{mom}_c\,\mathcal{K}_{W'}(I')) .
+\]
+
+\emph{Case 1: some moment of $\mathcal{K}_{W'}(I')$ is nonzero.} Let $c$ be the least such and $s = (-1)^c/c!$. Then $P = [I']_{W'} = s\,\mathrm{mom}_c\,\mathcal{K}_{W'}(I')$ (\texttt{mdeg\_eq\_of\_moments}). $I'$ is proper, since the $K$-polynomial of the whole ring is $0$ (\texttt{kPoly\_top}). $P$ is nonzero and homogeneous of degree $c$ (\texttt{mom\_isHomogeneous}), so $I'$ has codimension $c$ (\texttt{codim\_of\_mdeg}). The codimension does not depend on the grading, so for $\rho \circ W'$ (\texttt{mdeg\_eq\_of\_codim})
+\[
+[I']_{\rho \circ W'} = s\,\mathrm{mom}_c\,\mathcal{K}_{\rho \circ W'}(I') = s\,\mathrm{linMap}\,\rho\,(\mathrm{mom}_c\,\mathcal{K}_{W'}(I')) = \mathrm{linMap}\,\rho\,(P).
+\]
+This route through the codimension is needed because $\mathrm{linMap}\,\rho$ may send the $c$-th moment to $0$. The steps \texttt{codim\_of\_mdeg} and \texttt{mdeg\_eq\_of\_codim} use the cited additivity and positivity of multidegrees.
+
+\emph{Case 2: all moments of $\mathcal{K}_{W'}(I')$ vanish.} Then $P = 0$ by the definition of the multidegree (\texttt{mdegF}), and by the display all moments of $\mathcal{K}(TC_{a_T}\mathcal{A}_n)$ vanish, so its multidegree is $0 = \mathrm{linMap}\,\rho\,(0)$.

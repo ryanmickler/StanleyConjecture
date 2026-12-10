@@ -1,0 +1,13 @@
+Let $P$ be a family with \texttt{IsMacdonaldP}, and let $Y$, $\mu$, $\nu$, $\lambda$ be as in \ref{matveev_wei_2301_06500v1_thm_1_4_pair_form}. Write $c_\sigma = \prod_{s \in \sigma} (1 - q^{a(s)} t^{l(s)+1})$ (\texttt{macC}) and $c'_\sigma = \prod_{s \in \sigma} (1 - q^{a(s)+1} t^{l(s)})$ for the products of the lower and upper hooks, with $a(s)$ and $l(s)$ the arm and the leg of the cell $s$, and $J_\sigma = c_\sigma P_\sigma$ (\ref{SymFun.macJ}).
+
+\begin{enumerate}
+\item By \ref{matveev_wei_2301_06500v1_thm_1_4_psi_monomial_coeff}, $\texttt{macPCoeff}(P_\mu P_\nu, \lambda) = \psi_Y \cdot \texttt{mwProd}\ Y\ \mu$. By \ref{MWPsiBlocks}, $\psi_Y = \texttt{psiBlocks macB}$. By (L6) (\texttt{MWTab.mwProd\_eq\_pairProd}), $\texttt{mwProd}\ Y\ \mu = \texttt{pairProd}\ \mu\ \lambda\ \texttt{macB}$.
+\item Every factor of $c_\lambda$ and of $c'_\lambda$ has the form $1 - q^i t^j$ with $(i, j) \neq (0, 0)$, so $c_\lambda \neq 0$ and $c'_\lambda \neq 0$ (\texttt{one\_sub\_macQ\_pow\_mul\_macT\_pow\_ne\_zero}). By \ref{macdonald1995_vi_eq_6_19_norm_formula}, $\langle P_\lambda, P_\lambda\rangle_{q,t} = c'_\lambda / c_\lambda \neq 0$.
+\item By the definition of \texttt{macPCoeff}, $\langle P_\mu P_\nu, P_\lambda\rangle_{q,t} = \texttt{macPCoeff}(P_\mu P_\nu, \lambda) \cdot \langle P_\lambda, P_\lambda\rangle_{q,t}$.
+\item By bilinearity (\texttt{macForm\_smul\_left}, \texttt{macForm\_smul\_right}), $\langle J_\mu J_\nu, J_\lambda\rangle_{q,t} = c_\mu c_\nu c_\lambda \langle P_\mu P_\nu, P_\lambda\rangle_{q,t}$.
+\end{enumerate}
+Combining the four steps,
+\[
+\langle J_\mu J_\nu, J_\lambda\rangle_{q,t} = c_\mu c_\nu c_\lambda \cdot \texttt{psiBlocks macB} \cdot \texttt{pairProd}\ \mu\ \lambda\ \texttt{macB} \cdot \frac{c'_\lambda}{c_\lambda} ,
+\]
+which is the right side of \ref{matveev_wei_2301_06500v1_thm_1_4_pair_form}. The row gaps are not used.

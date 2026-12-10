@@ -1,0 +1,24 @@
+Write $B = t/q$, and for a cell $c$ of a partition $\sigma$ write $M_\sigma(c) = q^{a(c)+1} t^{l(c)}$, with $a(c)$, $l(c)$ the arm and leg of $c$ in $\sigma$. Then $h^U_\sigma(c) = 1 - M_\sigma(c)$ and $h^L_\sigma(c) = 1 - B\, M_\sigma(c)$.
+\begin{enumerate}
+\item For one cell, with $M = M_\sigma(c)$: $\iota(h^U_\sigma(c)) = 1 - M^{-1} = -M^{-1} h^U_\sigma(c)$ and $\iota(h^L_\sigma(c))\, B = B - M^{-1} = -M^{-1} h^L_\sigma(c)$ (\texttt{macHook\_map\_inversion}).
+\item For states $s(c)$ on the cells of $\sigma$, of which $\#L(s)$ are $L$, the product of (1) over the cells is
+\[
+  \iota\Bigl(\prod_{c} h^{s(c)}_\sigma(c)\Bigr)\, B^{\#L(s)} = \prod_{c} \bigl(-M_\sigma(c)^{-1}\bigr) \prod_{c} h^{s(c)}_\sigma(c)
+\]
+(\texttt{prod\_macHook\_map\_inversion}).
+\item Since $\sum_c a(c) = n(\sigma')$ and $\sum_c l(c) = n(\sigma)$,
+\[
+  \prod_{c \in \sigma} \bigl(-M_\sigma(c)^{-1}\bigr) = (-1)^{|\sigma|} q^{-n(\sigma') - |\sigma|} t^{-n(\sigma)} = \kappa_\sigma B^{|\sigma|}
+\]
+(\texttt{prod\_neg\_inv\_monomial}).
+\item Let $\#L(\mu)$, $\#L(\nu)$, $\#L(\lambda)$ and $\#U(\lambda)$ be the numbers of cells of $\mu$, $\nu$, $\lambda$ in state $L$, and of $\lambda$ in state $U$, under $D$. The value $[D]$ is the product of three products as in (2): over $\mu$ and $\nu$ with the states of $D$, and over $\lambda$ with the opposite states, of which $\#U(\lambda)$ are $L$ (\texttt{numL\_flip}). With $N = \#L(\mu) + \#L(\nu) + \#U(\lambda)$, (2) and (3) give
+\[
+  \iota([D])\, B^{N} = \kappa_\mu \kappa_\nu \kappa_\lambda\, B^{|\mu| + |\nu| + |\lambda|}\, [D]
+\]
+(\texttt{value\_macHook\_map\_inversion\_mul}).
+\end{enumerate}
+Since $\#U(\lambda) + \#L(\lambda) = |\lambda|$ (\texttt{numU\_add\_numL}), $\mathrm{wt}(D) = \#L(\mu) + \#L(\nu) - \#L(\lambda)$ and $|\mu| + |\nu| = |\lambda|$,
+\[
+  |\lambda| - \mathrm{wt}(D) + N = 2\,|\lambda| = |\mu| + |\nu| + |\lambda| .
+\]
+Dividing (4) by $B^N \ne 0$ gives $\iota([D]) = B^{|\lambda|} \kappa_\mu \kappa_\nu \kappa_\lambda\, B^{-\mathrm{wt}(D)} [D]$.

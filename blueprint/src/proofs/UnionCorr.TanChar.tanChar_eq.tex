@@ -1,0 +1,35 @@
+Write $u = e^{\varepsilon_1}$, $v = e^{\varepsilon_2}$, $\overline{\chi}$ for a character $\chi$ with $u$ and $v$ inverted (\texttt{conj}), $\kappa = (1 - u)(1 - v)$, and $\rho_r$, $\rho'_c$ for the row and column lengths of the partition $\rho$. The claim is $\operatorname{ch}(T_\rho) = \overline{Q_\rho} + uv\,Q_\rho - \kappa\, Q_\rho \overline{Q_\rho}$, with $Q_\rho = \sum_{(r,c) \in \rho} u^c v^r$ (\texttt{qChar}) and $\operatorname{ch}(T_\rho) = \sum_{b \in \rho} (u^{a+1} v^{-l} + u^{-a} v^{l+1})$, where $a$ and $l$ are the arm and the leg of $b$ (\texttt{tanChar}).
+
+\emph{Setting.} For $t \ge 0$ let $\rho^{(t)} = (\rho_t, \rho_{t+1}, \dots)$, whose columns are $\rho'_c - t$ for $c < \rho_t$. Its box $(r - t, c)$ has the arm and the leg of the box $(r, c)$ of $\rho$. Put
+\[
+Q_t := \sum_{c < \rho_t} u^c \sum_{j < \rho'_c - t} v^j, \qquad T_t := \sum_{r \ge t}\, \sum_{c < \rho_r} \bigl(u^{a+1} v^{-l} + u^{-a} v^{l+1}\bigr)
+\]
+(\texttt{Qt}, \texttt{Tt}), and $\overline{Q_t}$ (\texttt{cQt}). Summing over the boxes by columns and by rows (\texttt{sum\_cells\_cols}, \texttt{sum\_cells\_rows}) gives $Q_\rho = Q_0$, $\overline{Q_\rho} = \overline{Q_0}$ and $\operatorname{ch}(T_\rho) = T_0$. So the claim is the case $t = 0$ of
+\[
+T_t = \overline{Q_t} + uv\,Q_t - \kappa\, Q_t \overline{Q_t},
+\]
+which is proved by descending induction on $t$, from the number $\ell$ of rows of $\rho$ down to $0$ (\texttt{Tt\_eq}, an induction on $\ell - t$). For $t = \ell$ both sides are $0$, since $\rho_\ell = 0$.
+
+\emph{The induction step.} Let $t < \ell$, let $R := \sum_{c < \rho_t} u^c$ (\texttt{Rr}), and let $l_c = \rho'_c - t - 1$ be the leg of the box $(t, c)$, whose arm is $\rho_t - c - 1$.
+\begin{enumerate}
+\item Separating $j = 0$ (\texttt{Qt\_eq}, \texttt{cQt\_eq}),
+\[
+Q_t = R + A_t, \qquad \overline{Q_t} = \overline{R} + \overline{A_t}, \qquad A_t := \sum_{c < \rho_t} \sum_{j < l_c} u^c v^{j+1} .
+\]
+Since $l_c = \rho'_c - (t + 1)$, and $l_c = 0$ for $\rho_{t+1} \le c < \rho_t$, $A_t = v\,Q_{t+1}$ and $\overline{A_t} = v^{-1}\, \overline{Q_{t+1}}$ (\texttt{At\_eq}, \texttt{Bt\_eq}, \texttt{leg\_eq\_zero}).
+\item By the finite geometric sums $(1 - v) \sum_{j < l} u^c v^{j+1} = u^c v - u^c v^{l+1}$ and $(1 - v) \sum_{j < l} u^{-c} v^{-(j+1)} = u^{-c} v^{-l} - u^{-c}$ (\texttt{geom\_v}, \texttt{geom\_vinv}), the tangent weights of the row $t$ are (\texttt{rowT\_eq})
+\[
+\sum_{c < \rho_t} \bigl(u^{\rho_t - c} v^{-l_c} + u^{c + 1 - \rho_t} v^{l_c + 1}\bigr) = u^{\rho_t} \bigl((1 - v)\, \overline{A_t} + \overline{R}\bigr) + u^{1 - \rho_t} \bigl(vR - (1 - v)\, A_t\bigr) .
+\]
+\item $T_t$ is the sum of the weights of the row $t$ and $T_{t+1}$, and $T_{t+1}$ is given by the induction hypothesis. With (1), (2), $v v^{-1} = 1$, $(1 - u) R = 1 - u^{\rho_t}$ and $(1 - u) \overline{R} = u^{1 - \rho_t} - u$ (\texttt{geom\_u}, \texttt{geom\_uinv}), the claim for $t$ is an identity in a commutative ring (\texttt{step\_alg}):
+\begin{align*}
+&\overline{Q_t} + uv\,Q_t - \kappa\, Q_t \overline{Q_t} - \bigl(\overline{Q_{t+1}} + uv\,Q_{t+1} - \kappa\, Q_{t+1} \overline{Q_{t+1}}\bigr) \\
+&= \overline{R} + uvR - (1 - v)(1 - u^{\rho_t})\, \overline{R} + (1 - v)\, v^{-1} u^{\rho_t}\, \overline{Q_{t+1}} - (1 - v)\, v\, u^{1 - \rho_t}\, Q_{t+1},
+\end{align*}
+and this minus the weights of the row $t$ is
+\[
+v (1 - u^{\rho_t})\, \overline{R} - vR\, (u^{1 - \rho_t} - u) = v (1 - u) R \overline{R} - v (1 - u) R \overline{R} = 0 .
+\]
+\end{enumerate}
+
+Appendix A of \texttt{window\_germ\_algebraic.tex} proves the identity by adding one box at a time, while the proof here removes the first row, since Mathlib has no induction on the boxes of a Young diagram.

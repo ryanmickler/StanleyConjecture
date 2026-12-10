@@ -1,0 +1,7 @@
+Let $e$ be the $\mathbb{T}$-equivariant isomorphism of the staircase theorem (\ref{UnionCorr.GermStaircase}) between the coordinate ring of $\mathfrak{L}$ in the chart at $I_{T_n}$ and the coordinate ring of $Y_n \times \mathbb{C}^{n-1}$ in $W = V'_n \oplus \mathbb{C} \oplus \mathbb{C}^{n-1}$. The weights of both sides are nonzero and have no total degree part, and the ideal of $Y_n \times \mathbb{C}^{n-1}$ is homogeneous (\texttt{YLideal\_homogeneous}). By \ref{UnionCorr.hilb_tangentCone_eq_of_equiv}, $TC_T$ and the tangent cone of $Y_n \times \mathbb{C}^{n-1}$ have the same Hilbert function $H$ for the refined gradings.
+
+The tangent cone of $Y_n \times \mathbb{C}^{n-1}$ is $TC_0 Y_n \times \mathbb{C}^{n-1}$ (\texttt{tangentConeIdeal\_map\_rename\_inl}). The refined grading of $W$ is positive, since every refined weight has total degree $1$, so the $K$-polynomial of $TC_0 Y_n \times \mathbb{C}^{n-1}$ in $W$ is the $K$-polynomial $\mathcal{K}(TC_0 Y_n)$ in $V'_n \oplus \mathbb{C}$ (\texttt{kPoly\_map\_rename\_inl}). A $K$-polynomial is the alternating sum of the Hilbert function over the subsets of coordinates (\texttt{kPoly\_eq\_altSum}, \texttt{altSum\_eq\_altSumM}), so
+\[
+\mathcal{K}(TC_T) = \prod_{v \in M_A}(1 - e^v)\, H, \qquad \mathcal{K}(TC_0 Y_n) = \prod_{v \in M_W}(1 - e^v)\, H.
+\]
+Applying $\prod_{M_W}(1 - e^v)$ to the first identity and $\prod_{M_A}(1 - e^v)$ to the second gives the statement, since these operators commute (\texttt{altSumM\_add}).

@@ -1,0 +1,10 @@
+Let $c_0 > c_1 > \dots > c_{n-1}$ be the columns of the strip in decreasing order (\texttt{stripCol}), $r_i := \mu'_{c_i}$, and $k_i := \lambda'_{c_i} - \mu'_{c_i}$ the number of boxes of $\lambda/\mu$ in the column $c_i$, where $\mu'_c$, $\lambda'_c$ are the column lengths. The characters \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}) send $\mathrm{row}_i \mapsto -(c_i\varepsilon_1 + (r_i + k_i - 1)\varepsilon_2)$, $\mathrm{col}_j \mapsto (c_j + 1)\varepsilon_1 + r_j\varepsilon_2$ and $\beta \mapsto \varepsilon_1 + \varepsilon_2$, so
+\[
+t_{ii} = \mathrm{row}_i + \mathrm{col}_i \longmapsto \varepsilon_1 + (1 - k_i)\varepsilon_2 .
+\]
+The lower hook of the pivot is $h_p = \sum_i t_{ii} - (n - 1)\beta$ (\texttt{hookLp}), so its image is
+\[
+n\varepsilon_1 + \Bigl(n - \sum_i k_i\Bigr)\varepsilon_2 - (n - 1)(\varepsilon_1 + \varepsilon_2)
+= \varepsilon_1 + \Bigl(1 - \sum_i k_i\Bigr)\varepsilon_2 .
+\]
+Since $\mu \subseteq \lambda$, $|\lambda| - |\mu|$ is the number of boxes of $\lambda/\mu$. That number is $\sum_c (\lambda'_c - \mu'_c)$ over the columns $c$ of the strip (\texttt{card\_skew\_eq\_sum}), which is $\sum_i k_i$ (\texttt{sum\_stripCol}). So the image of $h_p$ is $\varepsilon_1 + (1 - (|\lambda| - |\mu|))\varepsilon_2$. Of the hypothesis that $\lambda/\mu$ is a vertical strip, only $\mu \subseteq \lambda$ is used.

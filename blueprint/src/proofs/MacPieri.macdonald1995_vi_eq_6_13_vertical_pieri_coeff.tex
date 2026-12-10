@@ -1,0 +1,12 @@
+Let $\nu = \mu + \varepsilon_I$, with $\varepsilon_I$ the indicator vector of $I$, $N(\lambda) = u_0(P_\lambda)$ and $B_I = A_I(u_\mu)$ (\texttt{Aco}), and let
+\[
+N_f(\lambda) = \prod_{i<j<n} t^{\lambda_j}\, \frac{(t^{j-i+1}; q)_{\lambda_i - \lambda_j}}{(t^{j-i}; q)_{\lambda_i - \lambda_j}}
+\]
+be the right side of VI (6.11) (\texttt{Nf}). Then $N(\nu) \neq 0$ by \ref{MacPieri.macdonald1995_vi_eq_6_6_symmetry}, and the claim is $N(\mu) B_I = \psi'_{\nu/\mu} N(\nu)$.
+
+\begin{enumerate}
+\item VI (6.11), $N(\lambda) = N_f(\lambda)$ for $\ell(\lambda) \le n$ (\texttt{Nv\_eq\_Nf}), by induction on $|\lambda|$. For $\lambda = \emptyset$ both sides are $1$. Otherwise $\lambda = \sigma + (1^r)$ with $r \ge 1$ the length of the last column (\texttt{exists\_decomp}). By VI (6.10) (\texttt{Nv\_addStrip\_initSeg}), $N(\sigma + (1^r)) = N(\sigma)\, B_{\{0, \dots, r-1\}}$: compare the coefficients of $x^{\sigma + (1^r)}$ in VI (6.7) (\ref{MacPieri.macdonald1995_vi_eq_6_7_pieri_formula_e}), which is $1$ in $e_r P_\sigma$ (\texttt{coeff\_esymm\_mul\_self}) and $0$ in every $P_{\sigma + \varepsilon_J}$ with $J \neq \{0, \dots, r-1\}$. Then use the induction hypothesis for $\sigma$, step 2, and $\Psi_{\{0, \dots, r-1\}} = 1$ (\texttt{PsiSet\_initSeg}). The book removes the first column instead of the last.
+\item $B_I\, N_f(\mu) = \Psi_I(X(\mu))\, N_f(\nu)$ (\texttt{Aco\_mul\_Nf}), with $\Psi_I$ the product of Definition 6.2 of the note. Both sides are products over the pairs of rows $i < j$, and the identity holds for each pair (\texttt{pair\_identity}): with $a = \mu_i - \mu_j$, $d = j - i$, the four cases of $(i \in I, j \in I)$ are checked directly. The book compares the two sides with the additive map $L$ of VI (6.12).
+\item $\Psi_I(X(\mu)) = \psi'_{\nu/\mu}$, the coefficient VI (6.13) (\texttt{PairForm.PsiSet\_rowVec\_eq}).
+\end{enumerate}
+With steps 1 to 3, $N(\mu) B_I = N_f(\mu) B_I = \psi'_{\nu/\mu} N_f(\nu) = \psi'_{\nu/\mu} N(\nu)$.

@@ -1,0 +1,6 @@
+Write \texttt{Claim}$(\mu)$, $N(\mu) = u_0(P_\mu)$ and $\varepsilon_I$ as in the proof of \ref{MacPieri.step}. The proof is by strong induction on $|\mu|$, and for fixed $|\mu|$ by strong induction on $\mathrm{dm}(\mu) = \sum_k (\mu_0 + \dots + \mu_{k-1})$ (\texttt{domMeasure}), which strictly increases along strict dominance (\texttt{domMeasure\_lt}). For $\mu = \emptyset$, $P_\emptyset = 1$ (\texttt{toPoly\_P\_bot}), so $N(\emptyset) = 1$ and both sides of the identity are $1$ (\texttt{claim\_bot}). Otherwise let $r \ge 1$ be the length of the last column of $\mu$. Then $\mu = \sigma + (1^r)$ for a partition $\sigma$ of length at most $n$ (\texttt{exists\_decomp}), and \ref{MacPieri.step} gives \texttt{Claim}$(\mu)$ from:
+\begin{itemize}
+\item \texttt{Claim}$(\sigma)$, by the induction on the size, since $|\sigma| = |\mu| - r < |\mu|$.
+\item \texttt{Claim}$(\sigma + \varepsilon_I)$ for $I \neq \{0, \dots, r-1\}$ with $\sigma + \varepsilon_I$ a partition. Here $\sigma + \varepsilon_I \le \mu$ (\texttt{addStrip\_domLE}) and $\sigma + \varepsilon_I \neq \mu$ (\texttt{addStrip\_inj}), with the same size, so $\mathrm{dm}$ is smaller.
+\item \texttt{Claim}$(\pi)$ for $\pi < \mu$ of length at most $n$, again because $\mathrm{dm}(\pi) < \mathrm{dm}(\mu)$.
+\end{itemize}

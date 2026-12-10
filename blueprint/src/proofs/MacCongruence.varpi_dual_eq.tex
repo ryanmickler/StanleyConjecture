@@ -1,0 +1,7 @@
+Notation. $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$, $w_\rho=\langle p_\rho,p_\rho\rangle_{q,t}=z_\rho\prod_i(1-q^{\rho_i})/(1-t^{\rho_i})$, $\gamma_\rho=\prod_i\gamma_{\rho_i}$ with $\gamma_k=(1-t^{-k})/(1-q^k)$, $\sigma$ the automorphism $q\mapsto t^{-1}$, $t\mapsto q^{-1}$ of $\mathbb{Q}(q,t)$, and $\varpi$ the $\sigma$-semilinear ring automorphism with $\varpi(p_k)=\gamma_kp_k$.
+
+$\gamma_\rho=\sigma(w_\rho)\,U_\rho$ with $U_\rho=z_\rho^{-1}\prod_i(-q^{-\rho_i})$ (\texttt{prod\_gammaK\_eq}), and $U_\rho$ is a unit of $R$ (\texttt{weightUnit\_mem}, \texttt{weightUnit\_inv\_mem}). Hence
+\[
+[p_\rho]\varpi(f)=\gamma_\rho\,\sigma\bigl([p_\rho]f\bigr)=\sigma\bigl([p_\rho]f\cdot w_\rho\bigr)\,U_\rho
+\]
+(\texttt{coeff\_varpi\_eq}). Since $\sigma$ maps $R$ onto itself (\texttt{dualAut\_mem\_iff}), $\varpi(f)\in\Lambda_L$ if and only if $f\in\Lambda_L^\vee$ (\texttt{isLaurentSF\_varpi\_iff}). So $\varpi(\Lambda_L^\vee)\subseteq\Lambda_L$. Conversely, $\varpi$ is an involution (\texttt{varpi\_varpi}), so every $g\in\Lambda_L$ is $\varpi(\varpi g)$, and $\varpi g\in\Lambda_L^\vee$ because $\varpi(\varpi g)=g\in\Lambda_L$.

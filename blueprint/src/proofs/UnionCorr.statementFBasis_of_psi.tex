@@ -1,0 +1,11 @@
+Let $P$ be a Jack family, $J_\lambda$ its integral form, $e_\lambda$ the Euler class \texttt{eulerJ} $\lambda$, $\varsigma$ the algebra automorphism $p_k \mapsto \alpha\, p_k$ (\texttt{sigmaA}), and $J'_\lambda = (-1)^{|\lambda|}\varsigma(J_\lambda)$. Let $\mu$, $\nu$ be partitions and $d = |\mu| + |\nu|$.
+
+$J_\mu J_\nu$ is homogeneous of degree $d$, so by \texttt{GrojProofs.eq\_sum\_J} there are coefficients $g_\kappa$ with
+\[
+J_\mu J_\nu = \sum_{|\kappa| = d} g_\kappa\, J_\kappa .
+\]
+Apply the algebra homomorphism $\varsigma$ and multiply by $(-1)^{|\mu|+|\nu|} = (-1)^{|\kappa|}$: $J'_\mu J'_\nu = \sum_{|\kappa| = d} g_\kappa\, J'_\kappa$. Apply $\Psi$. By the product part of Corollary A.3 (the hypothesis), Theorem A.6 ($\Psi(J'_\lambda) = [I_\lambda]$, \ref{UnionCorr.NakajimaFixed}) and the linearity of $\Psi$ (\texttt{PsiProofs.psiLin}),
+\[
+[I_\mu] \star [I_\nu] = \Psi(J'_\mu J'_\nu) = \sum_{|\kappa| = d} g_\kappa\, [I_\kappa] .
+\]
+At $I_\kappa$ with $|\kappa| = d$, the left side is $[\mathfrak{L}]|_{(\mu,\nu,\kappa)}$ (\texttt{corrProd\_fixedClass}) and the right side is $g_\kappa\, e_\kappa$. Since $e_\kappa \neq 0$, $[\mathfrak{L}]|_{(\mu,\nu,\kappa)}/e_\kappa = g_\kappa$. The right side of the form of Statement F on the fixed points is the finite sum $\sum_{|\kappa| = d} [\mathfrak{L}]|_{(\mu,\nu,\kappa)}/e_\kappa \cdot J_\kappa$ (\texttt{finsum\_corr\_eq\_sum}), which is therefore $\sum_{|\kappa| = d} g_\kappa J_\kappa = J_\mu J_\nu$.

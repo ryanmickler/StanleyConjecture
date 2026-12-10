@@ -1,0 +1,5 @@
+Write $\sigma$ for the automorphism $q \mapsto t^{-1}$, $t \mapsto q^{-1}$ of $\mathbb{Q}(q,t)$ (\texttt{dualAut}), by which $\varpi$ acts on scalars, $c_\tau$ and $c'_\tau$ for the products of the lower and the upper hooks of $\tau$, $J_\tau = c_\tau P_\tau$ (\ref{SymFun.macJ}), $b_\tau = c_\tau/c'_\tau$ (\texttt{bNorm}), and $e_\tau = q^{-n(\tau) - |\tau|} t^{-n(\tau') - |\tau|}$ (\texttt{dualFactor}). By \ref{MacCongruence.varpi_macJ}, $\varpi(J_\tau) = e_\tau J_{\tau'}$, that is
+\[
+\sigma(c_\tau)\, \varpi(P_\tau) = e_\tau\, c_{\tau'}\, P_{\tau'} .
+\]
+By \texttt{MacNorm.dualAut\_macC}, $\sigma(c_\tau) = (-t)^{|\tau|}\, e_\tau\, c'_{\tau'}$, which is nonzero. Dividing gives $\varpi(P_\tau) = (-t)^{-|\tau|}\, (c_{\tau'}/c'_{\tau'})\, P_{\tau'} = (-t)^{-|\tau|}\, b_{\tau'}\, P_{\tau'}$.

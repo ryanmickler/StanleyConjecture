@@ -1,0 +1,17 @@
+Let the rows $i, \dots, i+k-1$ of $\mu \subseteq \lambda$ have the same length in $\mu$ and in $\lambda$, and write $\mu'$, $\lambda'$ for $\mu$, $\lambda$ with these rows removed. Let $u$ be the map that moves a box in a row $\ge i$ down by $k$ rows (\texttt{RowsAux.unshift}), and $s$ the map \texttt{rowShift} $i\,k$.
+
+\emph{Step 1.} Row $r$ of $\lambda'$ has the length of row $r$ of $\lambda$ for $r < i$ and of row $r + k$ for $r \ge i$ (\texttt{RowsAux.rowLen\_removeRows}, by induction on $k$ from the case of one row). So $b \in \lambda'$ if and only if $u(b) \in \lambda$, and the same holds for $\mu$ (\texttt{RowsAux.mem\_removeRows}).
+
+\emph{Step 2.} A box of $\lambda/\mu$ lies in a row $< i$ or in a row $\ge i + k$, since the rows in between have the same length in $\mu$ and $\lambda$ (\texttt{RowsAux.skew\_row}). If $k \ge 1$, a box $q$ of $\lambda/\mu$ in a row $< i$ lies strictly to the right of a box $p$ of $\lambda/\mu$ in a row $\ge i + k$ (\texttt{RowsAux.skew\_col}):
+\[
+q_2 \ge \mu_{q_1} \ge \mu_{i+k-1} = \lambda_{i+k-1} \ge \lambda_{p_1} > p_2 ,
+\]
+with $\mu_r$, $\lambda_r$ the row lengths.
+
+\emph{Step 3.} $s \circ u$ is the identity, and $u \circ s$ is the identity on the rows $< i$ and $\ge i+k$. With Steps 1 and 2, $s$ is a bijection from the boxes of $\lambda/\mu$ to the boxes of $\lambda'/\mu'$ with inverse $u$ (\texttt{RowsAux.shiftEquiv}).
+
+\emph{Step 4, the matrices.} The entry $(p, q)$ of the matrix of $x$ or $y$ is $1$ when $p = \mathrm{step}_d(q)$ and $0$ otherwise. For boxes $p$, $q$ of $\lambda/\mu$, $s(p) = \mathrm{step}_d(s(q))$ if and only if $p = \mathrm{step}_d(q)$ (\texttt{RowsAux.step\_iff}). For $k = 0$, $s$ is the identity. For $k \ge 1$, split by the rows of $p$ and $q$ (Step 2). If both lie in rows $< i$, $s$ fixes them. If both lie in rows $\ge i+k$, $s$ is a translation. If $p$ lies above row $i$ and $q$ below, neither relation holds, since $\mathrm{step}_d$ does not decrease the row. If $p$ lies below and $q$ above, then $p_2 < q_2$ by Step 2, and neither relation holds, since $\mathrm{step}_d$ does not decrease the column.
+
+\emph{Step 5, the degrees.} With $\mathrm{cellWt}(r, c) = c\,\varepsilon_1 + r\,\varepsilon_2$: a box in a row $< i$ is fixed by $s$, and a box $(r, c)$ with $r \ge i + k$ goes to $(r - k, c)$, which is still in a row $\ge i$. So $\mathrm{cellWt}(b) = \mathrm{cellWt}(s(b)) + \mathrm{lowerI}_i(b)\, k\,\varepsilon_2$ and $\mathrm{lowerI}_i(b) = \mathrm{lowerI}_i(s(b))$ (\texttt{RowsAux.cellWt\_rowShift}, \texttt{RowsAux.lowerI\_rowShift}).
+
+\emph{Step 6.} Let $k \ge 1$ and let $(p, q)$ be a nonzero entry of the matrix of $x$ or $y$ for $\lambda'/\mu'$, so $p = \mathrm{step}_d(q)$. For $d = x$ the boxes lie in the same row. For $d = y$, $p = (q_1 + 1, q_2)$, and $\mathrm{lowerI}_i(p) = \mathrm{lowerI}_i(q)$ unless $q_1 + 1 = i$. In that case $u(q) = q$ lies in row $i - 1$ and $u(p) = (i + k, q_2)$, both boxes of $\lambda/\mu$ by Step 3, and Step 2 gives $q_2 < q_2$, a contradiction.

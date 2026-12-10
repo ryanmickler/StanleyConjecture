@@ -1,0 +1,191 @@
+{
+ "convention": "boxes 0..9 in the order of the key upper of chamber_fan_c2.json; U = 1 - T_b, L = 1 - T_b / c; T_b = character of u_b, c / T_b = character of l_b",
+ "hook_lengths": [
+  3,
+  5,
+  3,
+  1,
+  3,
+  1,
+  3,
+  1,
+  1,
+  1
+ ],
+ "orbits": [
+  {
+   "orbit": 0,
+   "expansion": null,
+   "boxes_with_three_exponents": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "orbit": 1,
+   "expansion": null,
+   "boxes_with_three_exponents": [
+    2,
+    3,
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "orbit": 2,
+   "expansion": null,
+   "boxes_with_three_exponents": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "orbit": 3,
+   "expansion": null,
+   "boxes_with_three_exponents": [
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "orbit": 4,
+   "expansion": null,
+   "boxes_with_three_exponents": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "orbit": 5,
+   "shift_boxes": [
+    1,
+    2,
+    5,
+    7,
+    8
+   ],
+   "power_of_c_taken_out": 0,
+   "expansion": [
+    [
+     "LLLLULULLU",
+     "-1 c^7"
+    ],
+    [
+     "LLLULLULLU",
+     "-1 c^7"
+    ],
+    [
+     "LLLUULULLU",
+     "1 c^6 + 1 c^7"
+    ],
+    [
+     "LLLUULUULU",
+     "-1 c^6"
+    ],
+    [
+     "ULLLULULLU",
+     "1 c^6 + 1 c^7"
+    ],
+    [
+     "ULLLULULUU",
+     "-1 c^6"
+    ],
+    [
+     "ULLLUUULLU",
+     "-1 c^6"
+    ],
+    [
+     "ULLULLLLLU",
+     "-1 c^7"
+    ],
+    [
+     "ULLULLULLU",
+     "1 c^6 + 1 c^7"
+    ],
+    [
+     "ULLUULLLLL",
+     "-1 c^7"
+    ],
+    [
+     "ULLUULLLLU",
+     "1 c^6 + 1 c^7"
+    ],
+    [
+     "ULLUULLLUU",
+     "-1 c^6"
+    ],
+    [
+     "ULLUULULLL",
+     "1 c^6 + 1 c^7"
+    ],
+    [
+     "ULLUULULLU",
+     "-1 c^5 - 5 c^6 - 1 c^7"
+    ],
+    [
+     "ULLUULULUU",
+     "1 c^5 + 1 c^6"
+    ],
+    [
+     "ULLUULUULL",
+     "-1 c^6"
+    ],
+    [
+     "ULLUULUULU",
+     "1 c^5 + 1 c^6"
+    ],
+    [
+     "ULLUUUULLL",
+     "-1 c^6"
+    ],
+    [
+     "ULLUUUULLU",
+     "1 c^5 + 1 c^6"
+    ],
+    [
+     "ULUULLULLU",
+     "-1 c^6"
+    ],
+    [
+     "ULUUULULLU",
+     "1 c^5 + 1 c^6"
+    ],
+    [
+     "ULUUUUULLU",
+     "-1 c^5"
+    ],
+    [
+     "UULUULULLU",
+     "1 c^5 + 1 c^6"
+    ],
+    [
+     "UULUULULUU",
+     "-1 c^5"
+    ],
+    [
+     "UULUULUULU",
+     "-1 c^5"
+    ],
+    [
+     "UUUUULULLU",
+     "-1 c^5"
+    ]
+   ]
+  }
+ ]
+}

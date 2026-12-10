@@ -1,0 +1,7 @@
+The form is diagonal: $\langle f, g \rangle_{q,t} = \sum_\rho f_\rho\, g_\rho\, w_{q,t}(\rho)$, where $f_\rho$ is the coefficient of the power sum $p_\rho$ in $f$, the sum is over the $\rho$ with $f_\rho \ne 0$, and $w_{q,t}(\rho) = z_\rho \prod_k \bigl((1 - q^k)/(1 - t^k)\bigr)^{\rho(k)}$. Since $q, t \ne 0$, $1 - q^{-k} = -q^{-k}(1 - q^k)$ and $1 - t^{-k} = -t^{-k}(1 - t^k)$, so
+\[
+  \frac{1 - q^{-k}}{1 - t^{-k}} = \Bigl(\frac{t}{q}\Bigr)^{k} \frac{1 - q^k}{1 - t^k}
+  \qquad\text{and}\qquad
+  w_{q^{-1},t^{-1}}(\rho) = \Bigl(\frac{t}{q}\Bigr)^{|\rho|} w_{q,t}(\rho)
+\]
+(\texttt{macWeight\_inv}). Every $\rho$ in the sum has $|\rho| = n$, since $f$ is homogeneous of degree $n$, so each term is multiplied by $(t/q)^n$.

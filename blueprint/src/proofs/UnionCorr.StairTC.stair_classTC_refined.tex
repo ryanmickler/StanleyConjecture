@@ -1,0 +1,11 @@
+Write $M_A$ for the refined weights of the chart space $A_T$, $M_W$ for the refined weights of $W = V'_n \oplus \mathbb{C} \oplus \mathbb{C}^{n-1}$, and $\mathrm{lin}(\gamma)$ for the linear form of a weight. All weights in $M_A$, $M_W$ and $\{\gamma + \deg : \gamma \in \texttt{stairEq}\ n\}$ are nonzero, since their total degree is $1$. By \texttt{mdegF\_altSumM}, multiplying a function of finite support by $\prod(1 - e^\gamma)$ multiplies its multidegree by $\prod \mathrm{lin}(\gamma)$.
+
+Taking multidegrees in \ref{UnionCorr.StairTC.stair_altSum} gives
+\[
+\prod_{M_W}\mathrm{lin}(v)\cdot [TC_T] = \prod_{M_A}\mathrm{lin}(v)\cdot [TC_0 Y_n].
+\]
+The tangent weights of the triple, with total degree $1$ added, are $M_W$ together with $\gamma + \deg$ for $\gamma \in \texttt{stairEq}\ n$ (\texttt{vtWts\_stair\_addDeg}, from \texttt{vtWts\_stair}). Taking multidegrees in the cited \ref{UnionCorr.tangentSpaceKPoly}, with $[e^0] = 1$ (\texttt{mdegF\_delta0}), gives
+\[
+\prod_{M_W}\mathrm{lin}(v)\cdot\prod_{\gamma \in \texttt{stairEq}\ n}\mathrm{lin}(\gamma + \deg)\cdot [V_T] = \prod_{M_A}\mathrm{lin}(v).
+\]
+Substitute the second identity into the first and cancel $\prod_{M_W}\mathrm{lin}(v)$, a product of nonzero linear forms.

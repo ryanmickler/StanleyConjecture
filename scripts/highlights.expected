@@ -1,0 +1,158 @@
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (9): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (9): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  assumes: UnionCorr.StanleySmooth.StatementS
+  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: macdonald_c1_diagram_value_exists
+  sorry below: none
+SymFun.macdonald1995_vi_sec_10_jack_exists_unique
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.macdonald1995_vi_eq_4_7_exists_unique
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+macdonald1995_vi_eq_4_15_d1_eigenvalue_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+macdonald1995_vi_eq_6_24_i_horizontal_pieri_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+knop_sahi1996_thm_6_3_jack_vertical_pieri_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.jackForm_jackJ_self
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.stanley1989_thm_6_1_jack_pieri_one_row_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.stanley1989_cor_3_5_jack_duality_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+stanley_conj_8_5_macdonald_c1_common_diagram_exists_iff_macdonald_c1_diagram_value_exists
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+mw_rule_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+matveev_wei_2301_06500v1_thm_1_4_as_printed
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.weight_eq_zero_of_macPair_eq_value
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+mickler_2401_01582v3_conj_1_5_c1_diagram_exists_of_macdonald_c1_diagram_value_exists
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: macdonald_c1_diagram_value_exists
+  sorry below: none
+UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes_of_stanley_degeneration_and_jack_at_one
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
+  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
+  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+mickler_2401_01582v3_thm_1_11_maximal_filling_jack
+  kind: statement (a proposition, not a proof)
+macdonald_maximal_filling_diagram_formula
+  kind: statement (a proposition, not a proof)
+MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_lambda
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_nu
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_mu
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_thm_3_laurent_shift_iff
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_prop_5_mac_output_pivot
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_prop_6_skew_laurent
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_prop_7_mac_input_pivot
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.mickler_2606_17822v3_lem_8_skew_sum_dual_laurent
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: macdonald1995_vi_eq_6_19_norm_formula
+  sorry below: none
+UnionCorr.unionJack
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+UnionCorr.unionMac
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+UnionCorr.offUnionVanish
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+UnionCorr.StanleySmooth.tangentCone_lagrangian
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySmooth.unionDimLowerBound
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none

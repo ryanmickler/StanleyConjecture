@@ -1,0 +1,5 @@
+Let $n \ge 2$, $h_p = \texttt{hookLp}\,n$ and $\rho = \texttt{projW}\ h_p\ \mathrm{row}_0$, the homomorphism $x \mapsto x - x_{\mathrm{row}_0}\, h_p$ of $\Gamma$. Write the pivot wall (KW3) \ref{Geo.kwall_P_pivot} as a product over the $n^2 + 1$ weights $\beta$ and $t_{ij}$, indexed by $\texttt{Option}\,(\texttt{Fin}\ n \times \texttt{Fin}\ n)$ (\texttt{kwall\_P\_pivot'}). By \ref{Geo.kMoment_P} the moments vanish below $n^2 + 1$ and not at $n^2 + 1$, so \texttt{ClassWalls.linMap\_mdeg\_of\_wall} (see \ref{Geo.classN_lattice_wall}) gives
+\[
+\texttt{linMap}\,\rho\,\bigl(\mathcal{C}(\mathcal{P})\bigr) = \texttt{linMap}\,\rho\,\Bigl(\beta \prod_{i,j} t_{ij}\Bigr).
+\]
+So $\mathcal{C}(\mathcal{P}) - \beta \prod_{i,j} t_{ij}$ is in the kernel of $\texttt{linMap}\,\rho$, hence in $(h_p)$ (\texttt{linMap\_projW\_mem\_span}).

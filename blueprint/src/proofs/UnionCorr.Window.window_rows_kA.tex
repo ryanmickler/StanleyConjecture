@@ -1,0 +1,11 @@
+Let $e$ be the bijection \texttt{rowShift} $i\,k$ from the boxes of $\lambda/\mu$ to those of $\lambda'/\mu'$ given by \ref{UnionCorr.Window.rowsMatch}. It preserves the matrices of $x$ and $y$, and $\mathrm{cellWt}(b) = \mathrm{cellWt}(e b) + \mathrm{lowerI}_i(b)\,k\,\varepsilon_2$ with $\mathrm{lowerI}_i(b) = \mathrm{lowerI}_i(e b)$. Let $\bar e$ be the induced bijection of the coordinates, $W'$ the refined weights \texttt{wAg} of $T'$ for $g = \mathrm{lowerI}_i$, and $\rho$ the map of lattices $\theta \mapsto k\,\varepsilon_2$ (\texttt{specTh}).
+
+\emph{Step 1.} The refined weights of $T$ are $\rho \circ W' \circ \bar e$. For the coordinate $X_{bc}$ of $T$,
+\[
+\varepsilon_1 + \mathrm{cellWt}(c) - \mathrm{cellWt}(b) + \deg = \varepsilon_1 + \mathrm{cellWt}(ec) - \mathrm{cellWt}(eb) + (\mathrm{lowerI}_i(ec) - \mathrm{lowerI}_i(eb))\,k\,\varepsilon_2 + \deg,
+\]
+which is $\rho$ of the refined weight of $X_{eb,ec}$ in $T'$, and in the same way for $Y$. The chart coordinates of $\nu$ have the same weight on both sides.
+
+\emph{Step 2.} The ideal of $\mathcal{A}_n$ at $a_T$ is the contraction of the one at $a_{T'}$ along the renaming by $\bar e$ (\ref{UnionCorr.Window.aidealReindex}). The tangent cone commutes with this renaming (\texttt{tangentConeIdeal\_comap\_renameEquiv}), and so does the $K$-polynomial (\texttt{kPoly\_comap\_renameEquiv}). With Step 1, $\mathcal{K}(TC_{a_T}\mathcal{A}_n)$ is the $K$-polynomial of $TC_{a_{T'}}\mathcal{A}_n$ for the weights $\rho \circ W'$.
+
+\emph{Step 3.} $TC_{a_{T'}}\mathcal{A}_n$ is homogeneous for $W'$, by \ref{UnionCorr.Window.aidealHomogeneous} (the hypothesis \texttt{IsZChar}) and \texttt{isHomogeneousIdeal\_tangentConeIdeal}. The gradings $W'$ and $\rho \circ W'$ are positive, since all their weights have total degree $1$. So the $K$-polynomial for $\rho \circ W'$ is the image under $\rho$ of the $K$-polynomial for $W'$ (\texttt{kPoly\_comp}).

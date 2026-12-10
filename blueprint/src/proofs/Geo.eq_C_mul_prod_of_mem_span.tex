@@ -1,0 +1,7 @@
+\emph{Step 1.} Each $\ell_k$ is prime. A nonzero homogeneous linear form $\ell$ is irreducible (\texttt{irreducible\_of\_isHomogeneous\_one}): in a factorization $\ell = ab$ into nonzero factors the sum of the total degrees is $1$ (\texttt{totalDegree\_add\_of\_isHomogeneous\_mul}), so one factor has total degree $0$ and is a nonzero constant, hence a unit. The polynomial ring over $\mathbb{Q}$ is a unique factorization domain, so $\ell$ is prime (\texttt{prime\_of\_isHomogeneous\_one}).
+
+\emph{Step 2.} For $k \neq k'$, $\ell_k$ does not divide $\ell_{k'}$ (\texttt{not\_dvd\_of\_forall\_ne\_C\_mul}). If $\ell_{k'} = \ell_k u$, then $u \neq 0$ has total degree $0$, so $u = c$ is a constant and $\ell_{k'} = c\,\ell_k$, against the hypothesis.
+
+\emph{Step 3.} $\prod_{k \in s} \ell_k$ divides $q$ (\texttt{prod\_dvd\_of\_prime}), by induction on $s$. If $q = (\prod_{k \in t} \ell_k)\, r$ and $a \notin t$, then $\ell_a$ divides $q$. By Steps 1 and 2, $\ell_a$ is prime and divides no $\ell_k$ with $k \in t$, so it does not divide $\prod_{k \in t} \ell_k$, and it divides $r$. Hence $\prod_{k \in t \cup \{a\}} \ell_k$ divides $q$.
+
+\emph{Step 4.} Write $q = (\prod_{k \in s} \ell_k)\, u$. The product is nonzero and homogeneous of degree $|s|$, and $q$ is homogeneous of degree $|s|$, so $u$ is homogeneous of degree $0$ (\texttt{isHomogeneous\_of\_mul\_left}). Hence $u = C(c)$ for some $c \in \mathbb{Q}$.

@@ -1,0 +1,8 @@
+Write $e_n(\lambda) = \sum_{i<n} q^{\lambda_i} t^{n-1-i}$ (\texttt{macEigen}), let $d = |\lambda|$ and $\ell(\lambda) \le n$, and let $K$ set the last variable to $0$. For $\ell(\lambda) \le N$, $e_{N+1}(\lambda) = t\, e_N(\lambda) + 1$ (\texttt{macEigen\_succ\_of\_length\_le}).
+
+\begin{enumerate}
+\item In $d$ variables the equation is \ref{MacBook.macD_toPoly_P_size}.
+\item From $N + 1$ to $N$ variables, for $\ell(\lambda) \le N$ (\texttt{MacBook.eigen\_down}). Apply $K$ to $D_{N+1}^1 P_\lambda = e_{N+1}(\lambda) P_\lambda$ in $N + 1$ variables. By \ref{MacBook.killHom_macD}, $t\, D_N^1 P_\lambda + P_\lambda = (t\, e_N(\lambda) + 1)\, P_\lambda$ in $N$ variables, and $t \neq 0$.
+\item From $N$ to $N + 1$ variables, for $d \le N$ (\texttt{MacBook.eigen\_up}). Let $G = D_{N+1}^1 P_\lambda - e_{N+1}(\lambda) P_\lambda$ in $N + 1$ variables, symmetric and homogeneous of degree $d$ (\texttt{isSymmetric\_macD}, \texttt{isHomogeneous\_macD}). By \ref{MacBook.killHom_macD} and the equation in $N$ variables, $K G = 0$. Then $G = 0$ (\texttt{MacBook.eq\_zero\_of\_killHom\_eq\_zero}): a monomial $x^\alpha$ of $G$ has $|\alpha| = d \le N$, so some $\alpha_i = 0$. Exchanging $x_i$ and $x_{N+1}$, which fixes $G$, gives a monomial of $G$ with the same coefficient and no $x_{N+1}$, and that coefficient is a coefficient of $K G = 0$.
+\end{enumerate}
+If $n \le d$, step 2 applied $d - n$ times goes from $d$ to $n$ variables, since $\ell(\lambda) \le n$. If $n \ge d$, step 3 applied $n - d$ times goes from $d$ to $n$ variables, since $|\lambda| = d$. The book proves (4.15) for all $r$ from the commutation of the $D_n^r$ and the scalar product in $n$ variables, and the Lean proof replaces these by the passage between numbers of variables.

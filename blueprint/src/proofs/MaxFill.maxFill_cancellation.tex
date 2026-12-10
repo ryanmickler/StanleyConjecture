@@ -1,0 +1,23 @@
+Rows and columns are numbered from $0$. Let $c_j = \lambda'_j - \mu'_j$ be the length of column $j$ of $\lambda/\mu$, let $r_i$ be the largest entry of row $i$ of the maximal filling ($0$ for an empty row), and let $\lambda^k$ be the shape of the cells $(i,j)$ of $\lambda$ with $i < \mu'_j + k$ (\texttt{stage}). For a state $x \in \{U, L\}$ and a cell $c$ of $\sigma$, $h^x_\sigma(c)$ is the hook \texttt{hU} or \texttt{hL} at the arm and leg of $c$ in $\sigma$, and $b_\sigma(c) = h^L_\sigma(c) / h^U_\sigma(c)$, with $b_\sigma(c) = 1$ for $c \notin \sigma$ (\texttt{bRatio}). For a cell $s = (i,j)$ of $\mu$ let $s_* = (i + c_j, j)$, a cell of $\lambda$.
+\begin{enumerate}
+\item Telescoping (\texttt{prod\_phi\_stage}). Column $j$ of $\lambda^k$ has length $\min(\lambda'_j, \mu'_j + k)$, so column $j$ meets $\lambda^{k+1}/\lambda^k$ exactly when $k < c_j$. Since $b = 1$ at a cell outside both shapes, $\varphi_{\lambda^{k+1}/\lambda^k}$ is the product of $b_{\lambda^{k+1}}(t)/b_{\lambda^k}(t)$ over the cells $t = (i,j)$ of $\lambda$ with $k < c_j$ (\texttt{phi\_stage}). Exchanging the two products and telescoping over $k < c_j$ at each cell, with $\lambda^0 = \mu$ and $b_\mu = 1$ off $\mu$,
+\[
+  \prod_{k < \ell(\lambda)} \varphi_{\lambda^{k+1}/\lambda^k} = \frac{\prod_{t \in \lambda} b_{\lambda^{c_j}}(t)}{\prod_{s \in \mu} b_\mu(s)} .
+\]
+\item The two kinds of cells (\texttt{prod\_bRatio\_stage}). The map $s \mapsto s_*$ is a bijection from the cells of $\mu$ onto the cells $(i,j)$ of $\lambda$ with $c_j \le i$ (\texttt{prod\_cells\_shift}). Let $t = (i,j)$ be a cell of $\lambda$.
+\begin{itemize}
+\item If $t$ is in state $U$, that is, $0 < c_j$ and $r_i \le c_j$, then $t$ has the same arm and leg in $\lambda^{c_j}$ as in $\lambda$, so $b_{\lambda^{c_j}}(t) = b_\lambda(t)$ (case (G), \texttt{bRatio\_stage\_of\_rowMax\_le}).
+\item If $t$ is in state $L$, then $c_j \le i$ (\texttt{colDiff\_le\_of\_maxFillState\_ne\_U}). If $c_j = 0$, then $\lambda^0 = \mu$. If $c_j > 0$, then $c_j < r_i$, and $t$ has the same arm and leg in $\lambda^{c_j}$ as $(i - c_j, j)$ in $\mu$ (case (B), \texttt{bRatio\_stage\_of\_lt\_rowMax}). In both cases $b_{\lambda^{c_j}}(t) = b_\mu(i - c_j, j)$.
+\end{itemize}
+Hence
+\[
+  \prod_{t \in \lambda} b_{\lambda^{c_j}}(t) = \prod_{t \in \lambda \text{ in state } U} b_\lambda(t) \cdot \prod_{s \in \mu,\ s_* \text{ in state } L} b_\mu(s) .
+\]
+\item The hooks (\texttt{prod\_hookOf\_mul\_prod\_bRatio}, \texttt{prod\_hookOf\_flip}). In $D$ a cell $s$ of $\mu$ has the state of $s_*$, and a cell $t$ of $\lambda$ contributes the hook of the opposite state $\overline{D(t)}$. Since $h^U_\sigma(c)\, b_\sigma(c) = h^L_\sigma(c)$ at a cell $c$ of $\sigma$,
+\[
+  \prod_{s \in \mu} h^{D(s)}_\mu(s) \cdot \prod_{s \in \mu} b_\mu(s) = \prod_{s \in \mu} h^L_\mu(s) \cdot \prod_{s \in \mu,\ s_* \text{ in state } L} b_\mu(s),
+  \qquad
+  \prod_{t \in \lambda} h^{\overline{D(t)}}_\lambda(t) = \prod_{t \in \lambda} h^U_\lambda(t) \cdot \prod_{t \in \lambda \text{ in state } U} b_\lambda(t) .
+\]
+\end{enumerate}
+Every cell of $\nu$ is in state $U$, so $[D] = \prod_{s \in \mu} h^{D(s)}_\mu(s) \cdot \prod_{c \in \nu} h^U_\nu(c) \cdot \prod_{t \in \lambda} h^{\overline{D(t)}}_\lambda(t)$. Substituting (3), and then (2) and (1), gives the claim in the commutative group $G$. Step 3 of maximal\_filling\_proof.md restricts the product to the columns with $c_j > 0$, whereas the Lean proof includes the columns with $c_j = 0$ through $\lambda^0 = \mu$.

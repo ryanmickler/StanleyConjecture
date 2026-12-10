@@ -1,0 +1,13 @@
+Let $\rho'_x$ be the length of the column $x$ of a partition $\rho$, and $c_a$, $f_a = \mu'_{c_a}$, $\ell_a = \lambda'_{c_a} - 1$ the column and the first and last rows of the component $a$. Let the component $i$ have $k_i \ge 2$ boxes, put $F := f_i$, so that $F + 2 \le \lambda'_{c_i}$, and let $\mu''$ be $\mu$ without the row $F$ and $\lambda''$ be $\lambda$ without the row $F + 1$. Then $(\mu'')'_x = \mu'_x - [F < \mu'_x]$ and $(\lambda'')'_x = \lambda'_x - [F + 1 < \lambda'_x]$ (\texttt{colLen\_removeRow}).
+
+In a vertical strip $\lambda'_x \le \mu'_{x'}$ for all columns $x' < x$ (\texttt{colLen\_le\_of\_lt}, the argument of \ref{UnionCorr.KTT.stripOrder}), and $\mu'_x \le \lambda'_x$ for all $x$. For a column $x$ there are three cases.
+\begin{itemize}
+\item $x < c_i$: $\lambda'_x \ge \mu'_x \ge \lambda'_{c_i} \ge F + 2$, and both lengths decrease by $1$.
+\item $x = c_i$: $\mu'_x = F$ does not change, and $\lambda'_x \ge F + 2$ decreases by $1$.
+\item $x > c_i$: $\mu'_x \le \lambda'_x \le \mu'_{c_i} = F$, and neither length changes.
+\end{itemize}
+In each case $\mu'_x < \lambda'_x$ if and only if $(\mu'')'_x < (\lambda'')'_x$. So the two strips have the same columns $c_a$ in increasing order, and by the three cases, applied to $x = c_a$ and $x = c_b$,
+\[
+f''_a = f_a - [a < i], \qquad \ell''_b = \ell_b - [b \le i] .
+\]
+By \ref{UnionCorr.Zeta.zetaTt} for both triples, the coefficients of $\varepsilon_1$ of $t_{ab}$ agree, and those of $\varepsilon_2$ satisfy $f_a - \ell_b = f''_a - \ell''_b - ([i \le a] - [i < b])$. The last identity is checked in the nine cases $a < i$, $a = i$, $a > i$ and $b < i$, $b = i$, $b > i$.

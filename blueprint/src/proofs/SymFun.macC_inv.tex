@@ -1,0 +1,5 @@
+For a cell $c$ of $\lambda$ with arm $a = a(c)$ and leg $l = l(c)$,
+\[
+  1 - q^{-a} t^{-(l+1)} = (-1)\, q^{-a}\, t^{-(l+1)} \bigl(1 - q^{a} t^{l+1}\bigr) .
+\]
+The product over the cells of $\lambda$ gives $c_\lambda(q^{-1}, t^{-1}) = (-1)^{|\lambda|} q^{-\sum_c a(c)}\, t^{-\sum_c (l(c) + 1)}\, c_\lambda(q,t)$. Here $\sum_c l(c) = n(\lambda)$ by definition, the number of cells is $|\lambda|$, and $\sum_c a(c) = n(\lambda')$, because the arm of $c$ in $\lambda$ is the leg of the transposed cell in $\lambda'$ (\texttt{sum\_arm\_eq\_legSum\_transpose}). The factor is therefore $\kappa_\lambda$.

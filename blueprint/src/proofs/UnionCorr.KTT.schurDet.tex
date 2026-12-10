@@ -1,0 +1,5 @@
+Let $B' := (B_{e_R^{-1}(x),\, e_C^{-1}(y)})_{x, y}$ be $B$ with the rows $\mathsf R$ and the columns $\mathsf C$ moved to the first places, so that $B_{11}$, $B_{12}$, $B_{21}$, $B_{22}$ are its blocks, and let $\epsilon$ be the sign of the permutation $e_C^{-1} \circ e_R$ of $\{0, \dots, s - 1\}$. Write $S := B_{22} - B_{21} B_{11}^{-1} B_{12}$.
+
+First, $\det B' = \epsilon \det B$ (\texttt{det\_submatrix\_equiv\_equiv}). For bijections $e$, $f$ the matrix $(M_{e(x), f(y)})$ is the matrix $(M_{e f^{-1}(x'), y'})$ with rows and columns both reindexed by $f$, which does not change the determinant, and permuting the rows by $e f^{-1}$ multiplies the determinant by the sign of $e f^{-1}$. Here $e f^{-1} = e_R^{-1} e_C$, the inverse of $e_C^{-1} e_R$, which has the same sign (\texttt{sign\_symm\_trans}).
+
+Second, $\det B' = \det B_{11} \det S$, the Schur complement formula for a block matrix with an invertible first block (Mathlib's \texttt{Matrix.det\_fromBlocks₁₁}), applied to $B'$ written as the block matrix of its four blocks. Together, $\epsilon \det B = \det B_{11} \det S$.

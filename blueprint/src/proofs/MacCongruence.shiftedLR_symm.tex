@@ -1,0 +1,7 @@
+Here $J^\#_\rho$ are the integral shifted Macdonald functions and $d^\lambda_{\mu\nu}$ the coefficients of \ref{MacCongruence.IsShiftedLR}. If $|\lambda|>|\mu|+|\nu|$, both coefficients are $0$ by the support condition.
+
+Otherwise let $S$ be the finite set of partitions $\rho$ with $|\rho|\le|\mu|+|\nu|$ (\texttt{sizeLE}). Expanding $J^\#_\mu J^\#_\nu$ and $J^\#_\nu J^\#_\mu$ over $S$ and subtracting gives
+\[
+\sum_{\rho\in S}\bigl(d^\rho_{\mu\nu}-d^\rho_{\nu\mu}\bigr)J^\#_\rho=0 ,
+\]
+since the product is commutative. The $J^\#_\rho$ are linearly independent (\texttt{coeff\_eq\_zero\_of\_sum\_eq\_zero}). Indeed, if $\sum_{\rho\in S}c_\rho J^\#_\rho=0$, evaluate at $q^\kappa$ for $\kappa\in S$, by strong induction on $|\kappa|$. The terms with $|\rho|\ge|\kappa|$ and $\rho\ne\kappa$ vanish by the vanishing property, the terms with $|\rho|<|\kappa|$ vanish by induction, and $c_\kappa u_\kappa j_\kappa=0$ with $u_\kappa j_\kappa\ne0$ (\texttt{uFactor\_mul\_macNorm\_ne\_zero}) gives $c_\kappa=0$. Since $\lambda\in S$, $d^\lambda_{\mu\nu}=d^\lambda_{\nu\mu}$.

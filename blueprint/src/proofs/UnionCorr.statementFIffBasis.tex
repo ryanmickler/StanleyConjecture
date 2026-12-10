@@ -1,0 +1,12 @@
+Write $J_\lambda$ for the integral Jack function of a Jack family $P$, $e_\lambda$ for the Euler class \texttt{eulerJ} $\lambda$, and $[\mathfrak{L}]|_{(\mu,\nu,\lambda)}$ for \texttt{corrRestr} $\mu\,\nu\,\lambda$. Every upper and lower hook is a nonzero element of $\mathbb{Q}(\alpha)$, so $e_\lambda \neq 0$ (\texttt{GrojProofs.eulerJ\_ne\_zero}).
+
+\emph{Statement F implies its form on the fixed points} (\texttt{statementF\_imp\_basis}). Apply Statement F to the classes $[I_\mu]$, $[I_\nu]$ of two fixed points (\texttt{fixedClass}, the function equal to $e_\mu$ at $\mu$ and to $0$ elsewhere). The sum defining \texttt{toSym} has the single term $(e_\mu/e_\mu)\,J_\mu$, so $\texttt{toSym}([I_\mu]) = J_\mu$ (\texttt{toSym\_fixedClass}). The double sum defining $\star$ has the single term $[\mathfrak{L}]|_{(\mu,\nu,\lambda)}\, e_\mu e_\nu/(e_\mu e_\nu)$, so $([I_\mu] \star [I_\nu])(\lambda) = [\mathfrak{L}]|_{(\mu,\nu,\lambda)}$ (\texttt{corrProd\_fixedClass}). Statement F then reads $J_\mu J_\nu = \sum_\lambda [\mathfrak{L}]|_{(\mu,\nu,\lambda)}/e_\lambda \cdot J_\lambda$, which is \ref{UnionCorr.StatementFBasis}.
+
+\emph{The converse} (\texttt{basis\_imp\_statementF}). Let $S_1$, $S_2$ be the finite supports of $\vartheta_1$, $\vartheta_2$, and let $N$ be the sum of the largest size of a partition in $S_1$ and the largest size of a partition in $S_2$. Since $[\mathfrak{L}]|_{(\mu,\nu,\lambda)} = 0$ unless $|\lambda| = |\mu| + |\nu|$, the function $\vartheta_1 \star \vartheta_2$ is a finite double sum over $S_1 \times S_2$ (\texttt{corrProd\_eq\_sum}) and vanishes outside the partitions of size at most $N$. Write the three values of \texttt{toSym} as finite sums over these sets (\texttt{toSym\_eq\_sum}) and expand the product:
+\[
+\texttt{toSym}(\vartheta_1)\,\texttt{toSym}(\vartheta_2) = \sum_{\mu \in S_1}\sum_{\nu \in S_2} \frac{\vartheta_1(\mu)}{e_\mu}\frac{\vartheta_2(\nu)}{e_\nu}\, J_\mu J_\nu .
+\]
+Replace $J_\mu J_\nu$ by the form of Statement F on the fixed points, a finite sum over the partitions of size at most $N$ (\texttt{finsum\_corr\_eq\_sum}). After the order of summation is exchanged, both sides equal
+\[
+\sum_{|\lambda| \le N}\ \sum_{\mu \in S_1}\sum_{\nu \in S_2} \frac{\vartheta_1(\mu)}{e_\mu}\frac{\vartheta_2(\nu)}{e_\nu}\frac{[\mathfrak{L}]|_{(\mu,\nu,\lambda)}}{e_\lambda}\, J_\lambda .
+\]

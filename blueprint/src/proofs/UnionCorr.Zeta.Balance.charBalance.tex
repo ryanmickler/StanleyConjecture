@@ -1,0 +1,26 @@
+Let $T = (\mu, \nu; \lambda)$ be an L-shaped triple, with $\nu = (2, 1^k)$ and strip $W = \lambda/\mu$ of $s = k + 2$ boxes in the $n$ columns $c_1, \dots, c_n$. Write $u = e^{\varepsilon_1}$, $v = e^{\varepsilon_2}$, $\overline{\chi}$ for a character $\chi$ with $u$ and $v$ inverted, $\kappa = (1 - u)(1 - v)$, $Q_S = \sum_{(r,c) \in S} u^c v^r$ for a set $S$ of boxes, and $\mu'_c$, $\lambda'_c$ for the column lengths. For the first boxes $F$ and the last boxes $L$ of the components, $Q_F = \sum_i u^{c_i} v^{\mu'_{c_i}}$ and $Q_L = \sum_i u^{c_i} v^{\lambda'_{c_i} - 1}$ (\texttt{qF\_eq}, \texttt{qL\_eq}). The claim (\ref{UnionCorr.Zeta.CharBalance}) is
+\[
+\operatorname{ch}(V_T) + \operatorname{ch}(\mathfrak{gl}_s) = \bigl(\operatorname{ch}(T_\mu) + (1 - \kappa Q_\mu)\, \overline{Q_W}\bigr) + \operatorname{ch}(\mathbb{C}^{s-1}) + \operatorname{ch}(V'_n \oplus \mathbb{C}) + v\bigl(Q_W \overline{Q_W} - Q_L \overline{Q_F}\bigr) + (\mathrm{E}),
+\]
+where $\operatorname{ch}(V'_n \oplus \mathbb{C})$ is the sum of $e^w$ over the weights $w$ of the coordinates of $V'_n \oplus \mathbb{C}$ through \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}), $\mathbb{C}^{s-1}$ has the weights \texttt{stairL}, and (E) is formula (E) of the zeta report (\texttt{formulaE}),
+\[
+(\mathrm{E}) = u + \sum_{j=1}^{k} v^j + \operatorname{ch}(T_\mu) + uv\, Q_W - \kappa\, Q_W \overline{Q_\mu} + u(1 - v)\, Q_W \overline{Q_W} - u\, Q_F \overline{Q_L} .
+\]
+
+\emph{Step 1: the left side.} The weights of $V_T$ are the tangent weights at $\mu$, $\nu$ and $\lambda$, so $\operatorname{ch}(V_T) = \operatorname{ch}(T_\mu) + \operatorname{ch}(T_\nu) + \operatorname{ch}(T_\lambda)$ (\texttt{vtWts}, \texttt{tangentWts\_char}). The weight of the pair $(b, b')$ of boxes of $W$ in $\mathfrak{gl}_s$ is the weight of $b$ minus that of $b'$, so $\operatorname{ch}(\mathfrak{gl}_s) = Q_W \overline{Q_W}$ (\texttt{gl\_char}). By the tangent weights of $(2, 1^k)$ (\texttt{hook21\_char}, from \texttt{tangentWts\_hook21}),
+\[
+\operatorname{ch}(T_\nu) = u^2 v^{-k} + u^{-1} v^{k+1} + v + \sum_{i=1}^{k} u v^{-(i-1)} + u + \sum_{j=1}^{k} v^j .
+\]
+
+\emph{Step 2: the right side.} $\operatorname{ch}(\mathbb{C}^{s-1}) = v + \sum_{i=1}^{k} u v^{-(i-1)}$ (\texttt{stairL\_char}). Through \texttt{stripHom}, $t_{ij} \mapsto (1 + c_j - c_i)\,\varepsilon_1 + (\mu'_{c_j} - \lambda'_{c_i} + 1)\,\varepsilon_2$ (\texttt{stripHom\_tt}), $\beta \mapsto \varepsilon_1 + \varepsilon_2$, and $h_p = \sum_i t_{ii} - (n - 1)\beta \mapsto \varepsilon_1 - (s - 1)\,\varepsilon_2$ (\ref{UnionCorr.KTT.stripHookLp}, which uses that $W$ is a vertical strip and $|\lambda| = |\mu| + k + 2$). The coordinates $A_{ij}$, $B_{ji}$, $a_p$, $b_p$ of $V'_n \oplus \mathbb{C}$ have the weights $t_{ij}$, $\beta - t_{ij}$, $h_p + \beta$, $-h_p$, so (\texttt{Y\_char})
+\[
+\operatorname{ch}(V'_n \oplus \mathbb{C}) = u^2 v^{-k} + u^{-1} v^{k+1} + u\, Q_F \overline{Q_L} + v\, Q_L \overline{Q_F} .
+\]
+
+\emph{Step 3: the balance} (\texttt{balance\_alg}). Insert Steps 1 and 2. The terms $v + \sum_i u v^{-(i-1)}$, $u + \sum_j v^j$ and $u^2 v^{-k} + u^{-1} v^{k+1}$ occur once on each side. On the right, the terms $\pm u\, Q_F \overline{Q_L}$ of $\operatorname{ch}(V'_n \oplus \mathbb{C})$ and of (E) cancel, and so do the terms $\pm v\, Q_L \overline{Q_F}$. The term $Q_W \overline{Q_W}$ has the coefficient $1$ on the left and $v + u(1 - v) = 1 - \kappa$ on the right. What remains is
+\[
+\operatorname{ch}(T_\lambda) - \operatorname{ch}(T_\mu) = \overline{Q_W} + uv\, Q_W - \kappa\bigl(Q_\mu \overline{Q_W} + Q_W \overline{Q_\mu} + Q_W \overline{Q_W}\bigr) .
+\]
+Since $\mu \subseteq \lambda$, $Q_\lambda = Q_\mu + Q_W$ and $\overline{Q_\lambda} = \overline{Q_\mu} + \overline{Q_W}$, and this identity is the difference of the identities $\operatorname{ch}(T_\rho) = \overline{Q_\rho} + uv\, Q_\rho - \kappa\, Q_\rho \overline{Q_\rho}$ (\ref{UnionCorr.TanChar.tanChar_eq}) for $\rho = \lambda$ and $\rho = \mu$.
+
+Of the conditions on an L-shaped triple, the proof uses that $W$ is a vertical strip and $|\lambda| = |\mu| + k + 2$, and not $n \ge 3$.

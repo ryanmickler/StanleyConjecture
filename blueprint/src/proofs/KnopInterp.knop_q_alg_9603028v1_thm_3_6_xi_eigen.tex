@@ -1,0 +1,9 @@
+Notation, in $n+1$ variables with indices from $0$: $E_\lambda$ is Knop's interpolation polynomial of the composition $\lambda$ (Theorem 2.4 (a)), of total degree at most $|\lambda|$ with $E_\lambda(\bar\mu)=0$ for every composition $\mu\ne\lambda$ with $|\mu|\le|\lambda|$. The operator $\Xi_i$ is defined by $z_i\Xi_if=f+Y_if$ with $Y_i=H_i\cdots H_{n-1}\Phi H_0\cdots H_{i-1}$ (Lemma 3.5).
+
+Let $D=\Xi_iE_\lambda-\bar\lambda_i^{-1}E_\lambda$. It has total degree at most $|\lambda|$, since $\Xi_i$ does not raise the degree (\texttt{totalDegree\_Xi\_le}, \texttt{totalDegree\_E\_le}). By Theorem 2.2 (\texttt{eq\_zero\_of\_eval\_bar}) it suffices that $D(\bar\mu)=0$ for every composition $\mu$ with $|\mu|\le|\lambda|$.
+
+$E_\lambda$ vanishes at $\bar\mu$ for $|\mu|<|\lambda|$ (\texttt{vanishLT\_E}). The operators $H_j$ and $\bar H_j$ preserve vanishing at every $\bar\mu$ with $|\mu|<d$, and $\Phi$ maps a polynomial with this property for $d$ to one with this property for $d+1$, so $Y_iE_\lambda$ vanishes at $\bar\mu$ for $|\mu|\le|\lambda|$ (\texttt{VanishLT.Yop}). Evaluating $z_i\Xi_iE_\lambda=E_\lambda+Y_iE_\lambda$ at $\bar\mu$ gives $\bar\mu_i\,(\Xi_iE_\lambda)(\bar\mu)=E_\lambda(\bar\mu)$. Hence
+\[
+\bar\mu_i\,D(\bar\mu)=\bigl(1-\bar\mu_i\bar\lambda_i^{-1}\bigr)E_\lambda(\bar\mu).
+\]
+For $\mu=\lambda$ the first factor is $0$, and for $\mu\ne\lambda$ the second is $0$ (\texttt{eval\_E\_eq\_zero}). Since $\bar\mu_i\ne0$ (\texttt{bar\_ne\_zero}), $D(\bar\mu)=0$.

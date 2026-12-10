@@ -1,0 +1,16 @@
+Let $A_\lambda$ and $B_\lambda$ be the cells of $\lambda$ in Part A and named by Part B, $A_\mu$ and $B_\mu$ the cells of $\mu$ in Part A and put back by Part B, and $B_\nu$ the cells of $\nu$ named by Part B. For a cell $c$ of $\sigma$ let $b_\sigma(c) = h^L/h^U$ at the arm and leg of $c$ in $\sigma$, and for a set $X$ of cells of $\sigma$ let $\beta(X) = \prod_{c \in X} b_\sigma(c)$.
+
+The cells of $\lambda$ in state $U$ are $A_\lambda \cup B_\lambda$, and the union is disjoint, since a cell of $A_\lambda$ has leg at least $1$ (\texttt{one\_le\_leg\_of\_partALam}, \ref{MWTab.one_le_leg_of_partALam}) and a cell of $B_\lambda$ has leg $0$ (\texttt{leg\_eq\_zero\_of\_partBLam}, \ref{MWTab.leg_eq_zero_of_partBLam}). The cells of $\mu$ in state $U$ are $A_\mu \setminus B_\mu$, with $B_\mu \subseteq A_\mu$ (\texttt{mem\_cells\_partAMu\_of\_partBMu}, \ref{MWTab.mem_cells_partAMu_of_partBMu}). The cells of $\nu$ in state $U$ are $B_\nu$. The diagram is the one given by these three predicates (\texttt{ruleDiagram\_eq\_ofPreds}).
+
+Weight. By \texttt{weight\_ofPreds} (\ref{StanleyDiagram.weight_ofPreds}),
+\[
+  \mathrm{wt}(D) = \bigl(|\mu| + |\nu| - |\lambda|\bigr) + \#A_\lambda + \#B_\lambda - \bigl(\#A_\mu - \#B_\mu\bigr) - \#B_\nu .
+\]
+This is $0$ by $|\lambda| = |\mu| + |\nu|$ (\texttt{size\_lam\_eq}, \ref{MWTab.size_lam_eq}), $\#A_\lambda = \#A_\mu$ (\texttt{card\_partALam\_eq\_card\_partAMu}, \ref{MWTab.card_partALam_eq_card_partAMu}) and $\#B_\lambda + \#B_\mu = \#B_\nu$ (\texttt{card\_partBLam\_add\_card\_partBMu}, \ref{MWTab.card_partBLam_add_card_partBMu}).
+
+Value. By \texttt{value\_ofPreds} (\ref{StanleyDiagram.value_ofPreds}), $[D]$ is $\prod_{\mu} h^L \cdot \prod_{\nu} h^L \cdot \prod_{\lambda} h^U$ times
+\[
+  \frac{\beta(A_\lambda)\, \beta(B_\lambda)}{\beta(A_\mu \setminus B_\mu)\, \beta(B_\nu)}
+  = \frac{\beta(B_\lambda)\, \beta(B_\mu)}{\beta(B_\nu)} \cdot \frac{\beta(A_\lambda)}{\beta(A_\mu)} ,
+\]
+where the equality uses $\beta(A_\mu) = \beta(A_\mu \setminus B_\mu)\, \beta(B_\mu)$. The first factor is $\psi$ (\texttt{psiBlocks}) by \texttt{partB\_prod\_div\_eq\_psiBlocks} (\ref{MWTab.partB_prod_div_eq_psiBlocks}), and the second is the double product of the pair form (\texttt{pairProd}) by \texttt{partA\_prod\_div\_eq\_pairProd} (\ref{MWTab.partA_prod_div_eq_pairProd}).

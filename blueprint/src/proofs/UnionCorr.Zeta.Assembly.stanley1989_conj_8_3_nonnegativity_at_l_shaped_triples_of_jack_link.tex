@@ -1,0 +1,15 @@
+The claim is that \texttt{JackLink} (\ref{UnionCorr.Zeta.JackLink}) implies \texttt{stanley1989\_conj\_8\_3\_nonnegativity\_at\_l\_shaped\_triples} (\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples}). Let $P$ be the family of Jack functions, and let $T = (\mu, (2, 1^k); \lambda)$ be an L-shaped triple whose strip has $n \ge 3$ columns. By \texttt{JackLink},
+\[
+g_T = F^J_T \cdot O^J \cdot P_C(T),
+\]
+with $F^J_T$ the exterior factor (\ref{UnionCorr.Zeta.extProdJ}), $O^J$ the observer factor (\ref{UnionCorr.Zeta.obsJ}) and $P_C(T)$ the polynomial $P_C$ at the zeta characters (\ref{UnionCorr.Zeta.PCat}). A product of polynomials in $\alpha$ with coefficients in $\mathbb{N}$ is again one (\texttt{IsNat.mul}), so it suffices to show this for the three factors.
+\begin{enumerate}
+\item $F^J_T$ and $O^J$ are products of $\alpha$ and of Jack hooks $l + (a + 1)\alpha$ (\texttt{jackUpper}) and $l + 1 + a\alpha$ (\texttt{jackLower}) with $a, l \in \mathbb{N}$ (\texttt{isNat\_extProdJ}, \texttt{isNat\_obsJ}).
+\item $P_C(T)$ is $\varepsilon \cdot [\mathcal{P}]\big|_{\zeta_T}$ at $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$, where $\varepsilon = (-1)^{\binom{n}{2}}$ and $[\mathcal{P}]\big|_{\zeta_T}$ is the class $[\mathcal{P}]$ (\ref{Geo.classP}) at the zeta characters $\zeta_T$ (\ref{UnionCorr.Zeta.zetaHom}). Let $\rho^*$ be the reversal-transposition $\mathrm{row}_a \mapsto \mathrm{col}_{n-1-a}$, $\mathrm{col}_b \mapsto \mathrm{row}_{n-1-b}$, $\beta \mapsto \beta$ of the lattice (\texttt{rhoStar}). Then $\zeta_T = \mathrm{strip}_T \circ \rho^*$ on the whole lattice, checked on its basis (\texttt{zetaHom\_eq}), with $\mathrm{strip}_T$ the characters \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}), and $\rho^*$ fixes $[\mathcal{P}]$ (\ref{UnionCorr.Zeta.classPReversal}). So $[\mathcal{P}]\big|_{\zeta_T} = [\mathcal{P}]\big|_{\mathrm{strip}_T}$ (\texttt{linMap\_zetaHom\_classP}, \texttt{PCat\_eq}).
+\item Since $n \ge 2$, \ref{Geo.PC_nonneg} gives $P_C = \sum_p c_p \prod_{m \in p_1} h_m \prod_{m \in p_2} h_m$ in the fraction field, with $c_p \in \mathbb{N}$ and $h_m$ the lattice hooks (\texttt{hookOf}), and \ref{Geo.classP_eq_eps_PC} gives $[\mathcal{P}] = \varepsilon\, P_C$ there. As $\varepsilon^2 = 1$ and the polynomial ring embeds in its fraction field,
+\[
+\varepsilon\, [\mathcal{P}] = \sum_p c_p \prod_{m \in p_1} h_m \prod_{m \in p_2} h_m
+\]
+as polynomials (\texttt{eps\_classP\_eq}).
+\item By \ref{UnionCorr.Zeta.gapNonneg}, each $h_m$ at $\mathrm{strip}_T$, $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$ is a polynomial in $\alpha$ with coefficients in $\mathbb{N}$. By (2) and (3), $P_C(T)$ is a sum, with coefficients $c_p \in \mathbb{N}$, of products of these values, hence such a polynomial (\texttt{isNat\_PCat}).
+\end{enumerate}

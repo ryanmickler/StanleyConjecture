@@ -1,0 +1,11 @@
+Let $\mu_r = \lambda_r$ and let $\mu^-$, $\lambda^-$ be $\mu$, $\lambda$ without the row $r$. Write $\rho'_c$ for the length of the column $c$ of a partition $\rho$, and $c_a$, $f_a = \mu'_{c_a}$, $\ell_a = \lambda'_{c_a} - 1$ for the column and the first and last rows of the component $a$.
+
+For every column $c$,
+\[
+r < \mu'_c \iff c < \mu_r \iff c < \lambda_r \iff r < \lambda'_c ,
+\]
+and removing the row $r$ shortens exactly the columns that reach it: $(\rho^-)'_c = \rho'_c - [r < \rho'_c]$ for $\rho = \mu, \lambda$ (\texttt{colLen\_removeRow}). So $\mu'_c < \lambda'_c$ if and only if $(\mu^-)'_c < (\lambda^-)'_c$. The two strips have the same set of columns, hence the same number $n$ of columns and the same columns $c_a$ in increasing order (\texttt{orderEmb\_congr}). The new first and last rows are
+\[
+f^-_a = f_a - [r < \lambda'_{c_a}] = f_a - 1 + [\ell_a < r], \qquad \ell^-_b = \ell_b - 1 + [\ell_b < r] .
+\]
+By \ref{UnionCorr.Zeta.zetaTt} for both triples, the coefficients of $\varepsilon_1$ of $t_{ab}$ agree, and those of $\varepsilon_2$ satisfy $f_a - \ell_b = f^-_a - \ell^-_b - ([\ell_a < r] - [\ell_b < r])$. The argument does not use that $\lambda/\mu$ is a vertical strip, and it allows a row $r$ below the last row of $\lambda$.

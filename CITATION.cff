@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "StanleyConjecture: Lean 4 formalization of Stanley's conjectures on Jack Littlewood–Richardson coefficients and of the Macdonald generalization of Ben Dali and D'Adderio"
+type: software
+authors:
+  - family-names: Mickler
+    given-names: Ryan
+repository-code: "https://github.com/ryanmickler/StanleyConjecture"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Jack polynomials
+  - Macdonald polynomials
+  - Littlewood–Richardson coefficients
+  - Stanley's conjecture

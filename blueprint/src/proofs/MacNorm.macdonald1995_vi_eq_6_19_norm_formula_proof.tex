@@ -1,0 +1,22 @@
+Notation. $\langle\,,\rangle_{q,t}$ is Macdonald's scalar product, with $\langle p_\rho,p_\rho\rangle_{q,t}=w_\rho(q,t)=z_\rho\prod_i(1-q^{\rho_i})/(1-t^{\rho_i})$. $\sigma$ is the automorphism of $\mathbb{Q}(q,t)$ with $\sigma(q)=t^{-1}$, $\sigma(t)=q^{-1}$, and $\varpi$ the $\sigma$-semilinear ring automorphism of $\Lambda$ with $\varpi(p_k)=\gamma_kp_k$, $\gamma_k=(1-t^{-k})/(1-q^k)$. For a partition $\tau$, $\tau'$ is its conjugate, $e_\tau=q^{-n(\tau)-|\tau|}t^{-n(\tau')-|\tau|}$, $c_\tau=\prod_{s\in\tau}(1-q^{a(s)}t^{l(s)+1})$ and $c'_\tau=\prod_{s\in\tau}(1-q^{a(s)+1}t^{l(s)})$. The statement for $\lambda$ is the following identity for $\tau=\lambda'$ (\texttt{macForm\_macP\_transpose}):
+\[
+\langle P_{\tau'},P_{\tau'}\rangle_{q,t}=c'_{\tau'}/c_{\tau'} .
+\]
+
+\emph{(1)} By \ref{MacCongruence.varpi_macJ}, $\varpi(c_\tau P_\tau)=e_\tau c_{\tau'}P_{\tau'}$, so $\varpi(P_\tau)=\sigma(c_\tau)^{-1}e_\tau c_{\tau'}P_{\tau'}$.
+
+\emph{(2)} $\langle\varpi f,g\rangle_{q,t}=\langle\sigma f,g\rangle_{t^{-1},t}$, where $\sigma f$ is $f$ with $\sigma$ applied to its coefficients (\texttt{macForm\_varpi\_left}). Both forms are diagonal in the $p_\rho$, and $\gamma_\rho\,w_\rho(q,t)=w_\rho(t^{-1},t)$ (\texttt{prod\_gammaK\_mul\_macWeight}).
+
+\emph{(3)} $\langle\sigma P_\tau,P_{\tau'}\rangle_{t^{-1},t}=(-t)^{-|\tau|}$ (\texttt{macForm\_map\_dualAut\_macP}). Applying $\sigma$ to the coefficients keeps $P_\tau$ monic and triangular at $\tau$ in the monomial basis (\texttt{IsMacdonaldP.map}), and for every such $A$, $\langle A,P_{\tau'}\rangle_{t^{-1},t}=(-t)^{-|\tau|}$ (\texttt{macForm\_inv\_triangular\_macP}). Indeed, expand $P_{\tau'}=\sum_\kappa d_\kappa e_\kappa$ in the products $e_\kappa$ of elementary functions (\texttt{eq\_sum\_eCoeff}), where $d_\tau=1$ (\texttt{eCoeff\_transpose\_self}) and $d_\kappa=0$ unless $\kappa'\le\tau'$ in dominance order (\texttt{eCoeff\_eq\_zero\_of\_not\_domLE}). Since $g_n(t^{-1},t)=(-t)^ne_n$ (\texttt{gFun\_inv\_eq}), Macdonald VI (2.11) gives $\langle e_\kappa,A\rangle_{t^{-1},t}=(-t)^{-|\kappa|}[m_\kappa]A$ (\texttt{macForm\_eProd\_eq\_monCoeff}). A term with $d_\kappa\ne0$ and $[m_\kappa]A\ne0$ has $\kappa'\le\tau'$ and $\kappa\le\tau$, hence $\tau'\le\kappa'$ by Macdonald I (1.11) (\texttt{domLE\_transpose}), and so $\kappa=\tau$. That term is $(-t)^{-|\tau|}$.
+
+\emph{(4)} $\sigma(c_\tau)=(-t)^{|\tau|}e_\tau c'_{\tau'}$ (\texttt{dualAut\_macC}). For the cell $(i,j)$ of $\tau$ with arm $a$ and leg $l$, $\sigma(1-q^at^{l+1})=-q^{-l-1}t^{-a}(1-q^{l+1}t^a)$, and the cell $(j,i)$ of $\tau'$ has arm $l$ and leg $a$. The legs of the cells of $\tau$ sum to $n(\tau)$ and the arms to $n(\tau')$.
+
+By (1), (2) and (3), and then (4),
+\[
+(-t)^{-|\tau|}=\langle\varpi P_\tau,P_{\tau'}\rangle_{q,t}
+=\frac{e_\tau c_{\tau'}}{\sigma(c_\tau)}\,\langle P_{\tau'},P_{\tau'}\rangle_{q,t}
+=\frac{c_{\tau'}}{(-t)^{|\tau|}c'_{\tau'}}\,\langle P_{\tau'},P_{\tau'}\rangle_{q,t},
+\]
+so $\langle P_{\tau'},P_{\tau'}\rangle_{q,t}=c'_{\tau'}/c_{\tau'}$. With $\tau=\lambda'$ this is the norm formula for $\lambda$.
+
+Macdonald (VI \S6) derives (6.19) from the principal specialization (6.11) and the duality (5.1). The Lean proof uses Okounkov's duality \ref{MacCongruence.varpi_macJ} instead, route (e) of \texttt{norm\_formula\_plan.md}.

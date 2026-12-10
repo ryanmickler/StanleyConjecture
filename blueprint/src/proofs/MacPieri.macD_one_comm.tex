@@ -1,0 +1,19 @@
+For $\beta \in \mathbb{Z}^n$ let $u_\beta = (q^{\beta_0} t^{n-1}, q^{\beta_1} t^{n-2}, \dots, q^{\beta_{n-1}})$ (\texttt{uPt}), with distinct nonzero coordinates (\texttt{uPt\_injective}), let $\varepsilon_I$ be the indicator vector of a set $I$ of rows, and $c(a, b) = (t a - b)/(a - b)$ (\texttt{cc}). For $x = u_\beta$ put $A_I(x) = a_\delta(T_{t, x_I} x)/a_\delta(x) = t^{\binom{|I|}{2}} \prod_{i \in I, j \notin I} c(x_i, x_j)$ (\texttt{Aco}, \texttt{Aco\_eq}, from \texttt{vand\_scl\_div}). By VI (3.4)$_r$ at $u_\beta$ (\texttt{eval\_uPt\_macD}), for symmetric $g$,
+\[
+(D_n^r g)(u_\beta) = \sum_{|I| = r} A_I(u_\beta)\, g(u_{\beta + \varepsilon_I}),
+\]
+and $u_{\beta + \varepsilon_I} = T_{q, x_I} u_\beta$. Applying this twice, both $(D_n^1 D_n^r f)(u_\beta)$ and $(D_n^r D_n^1 f)(u_\beta)$ are sums over the pairs $(i, I)$ with $|I| = r$ of $t^{\binom{r}{2}}$ times a coefficient times $f(u_{\beta + \varepsilon_i + \varepsilon_I})$. The coefficients are
+\[
+\prod_{j \neq i} c(x_i, x_j) \cdot \prod_{k \in I, j \notin I} c(x'_k, x'_j) \qquad\text{and}\qquad \prod_{k \in I, j \notin I} c(x_k, x_j) \cdot \prod_{j \neq i} c(x''_i, x''_j),
+\]
+with $x = u_\beta$, $x' = T_{q, x_i} x$ and $x'' = T_{q, x_I} x$. Split the pairs by $i \in I$ or $i \notin I$.
+
+\begin{itemize}
+\item For $i \in I$ the two coefficients are equal (\texttt{Aprod\_comm\_mem}), since $c(qa, qb) = c(a, b)$.
+\item The pairs with $i \notin I$ are regrouped by $J = I \cup \{i\}$, $|J| = r + 1$ (\texttt{sum\_not\_mem\_regroup}), and then $f$ is evaluated at $u_{\beta + \varepsilon_J}$ for every $i \in J$. The sums over $i \in J$ of the two coefficients are equal (\texttt{sum\_Aprod\_comm}). After the common factor $\prod_{k \in J, j \notin J} c(x_k, x_j)$ is removed (\texttt{Aprod\_mul\_erase\_left}, \texttt{Aprod\_mul\_erase\_right}), this is
+\[
+\sum_{i \in J} \prod_{k \in J - i} c(x_i, x_k)\, c(x_k, q x_i) = \sum_{i \in J} \prod_{k \in J - i} c(x_k, x_i)\, c(x_i, q x_k)
+\]
+(\texttt{sum\_prod\_cc\_symm}). This is \ref{kernelSum_symm} for the variables $x_k$, $k \in J$, and $y_k = q/(t x_k)$: then $(1 - x_i y_k)/(1 - t x_i y_k) = c(x_k, q x_i)/t$ for $k \neq i$ and $(1 - q/t)/(1 - q)$ for $k = i$, and the two kernel sums are the two sides times $t^{1 - |J|} (1 - q/t)/(1 - q) \neq 0$.
+\end{itemize}
+So $D_n^1 D_n^r f - D_n^r D_n^1 f$ vanishes at every $u_\beta$, $\beta \in \mathbb{Z}^n$. A polynomial that vanishes at the points $(q^{\beta_j} c_j)_j$, for the nonzero constants $c_j = t^{n-1-j}$ and all weakly decreasing $\beta$ with $\beta_{n-1} \ge 0$, is $0$ (\texttt{PairForm.poly\_eq\_zero\_of\_eval\_zero\_on\_D}, see the proof of \ref{PairForm.IsDensityFn.eq_zero_of_eq_zero_on_D}). The book obtains the commutation of the $D_n^r$ from VI (4.15) for every $r$, and has no direct proof of it.

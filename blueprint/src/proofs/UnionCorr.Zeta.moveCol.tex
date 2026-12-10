@@ -1,0 +1,9 @@
+Let $\mu'_c = \lambda'_c$, where $\rho'_x$ is the length of the column $x$ of a partition $\rho$, and let $\mu^-$, $\lambda^-$ be $\mu$, $\lambda$ without the column $c$ (\texttt{removeCol}), so that $(\rho^-)'_x = \rho'_x$ for $x < c$ and $(\rho^-)'_x = \rho'_{x+1}$ for $x \ge c$ (\texttt{colLen\_removeCol}). Let $c_a$, $f_a$, $\ell_a$ be the column and the first and last rows of the component $a$.
+
+The column $c$ does not meet the strip. Put $g(x) := x$ for $x < c$ and $g(x) := x - 1$ for $x \ge c$. For $x \neq c$, $(\rho^-)'_{g(x)} = \rho'_x$. Hence the columns of the strip $\lambda^-/\mu^-$ are the images under $g$ of the columns of $\lambda/\mu$. The map $g$ is strictly increasing on the columns other than $c$, so the two strips have the same number $n$ of columns, and the $a$-th column of $\lambda^-/\mu^-$ in increasing order is $g(c_a)$ (\texttt{Finset.orderEmbOfFin\_unique}). Its first and last rows are $(\mu^-)'_{g(c_a)} = f_a$ and $(\lambda^-)'_{g(c_a)} - 1 = \ell_a$.
+
+By \ref{UnionCorr.Zeta.zetaTt} for both triples, the coefficients of $\varepsilon_2$ of $t_{ab}$ agree, and since $g(x) = x - [c < x]$ for $x \neq c$, those of $\varepsilon_1$ satisfy
+\[
+c_a - c_b + 1 = g(c_a) - g(c_b) + 1 + [c < c_a] - [c < c_b] .
+\]
+The argument does not use that $\lambda/\mu$ is a vertical strip.

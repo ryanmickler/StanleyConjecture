@@ -1,0 +1,5 @@
+Let $S$ be the union of the supports of $f$ and $g$. The hypothesis gives $\sum_{\gamma \in S} (f(\gamma) - g(\gamma))\, e^{\gamma} = 0$ in the fraction field, where $e^\gamma = \texttt{expW}\,\gamma$. Let $N \in \Gamma$ have the coordinates $N_b = \sum_{\gamma \in S} |\gamma_b|$, so that $N + \gamma$ has nonnegative coordinates for every $\gamma \in S$. For such $\gamma$, $e^N e^\gamma = e^{N+\gamma}$ (\texttt{expW\_add}) is the image of the monomial $x^{N+\gamma}$ (\texttt{Moments.expW\_of\_nonneg}). So the polynomial
+\[
+P = \sum_{\gamma \in S} (f(\gamma) - g(\gamma))\, x^{N + \gamma}
+\]
+has image $e^N \cdot 0 = 0$, and $P = 0$ because the polynomial ring embeds into its fraction field. The exponents $N + \gamma$, $\gamma \in S$, are distinct, so the coefficient of $x^{N+\gamma}$ in $P$ is $f(\gamma) - g(\gamma) = 0$. Outside $S$ both functions vanish.

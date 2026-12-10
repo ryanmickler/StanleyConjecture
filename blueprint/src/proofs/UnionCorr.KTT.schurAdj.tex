@@ -1,0 +1,11 @@
+Let $B'$, $\epsilon$ and $S = B_{22} - B_{21} B_{11}^{-1} B_{12}$ be as in the proof of \ref{UnionCorr.KTT.schurDet}: $B'_{x,y} = B_{e_R^{-1}(x),\, e_C^{-1}(y)}$ and $\epsilon$ is the sign of $e_C^{-1} \circ e_R$. For $i$, $j$ in the second block the claim is
+\[
+\operatorname{adj}(B)_{e_C^{-1}(i),\, e_R^{-1}(j)} = \epsilon \det(B_{11})\, \operatorname{adj}(S)_{ij} .
+\]
+The entry $(x, y)$ of the adjugate of a matrix is the determinant of the matrix with the row $y$ replaced by the basis vector $e_x$.
+
+\emph{Step 1} (\texttt{adjugate\_submatrix\_equiv\_equiv}). Replacing a row commutes with reindexing the rows and columns, so the determinant identity of the proof of \ref{UnionCorr.KTT.schurDet} gives $\operatorname{adj}(B')_{ij} = \epsilon \operatorname{adj}(B)_{e_C^{-1}(i),\, e_R^{-1}(j)}$.
+
+\emph{Step 2} (\texttt{adjugate\_fromBlocks₂₂}). For the block matrix $\begin{pmatrix} P & Q \\ U & D \end{pmatrix}$ with $P$ invertible, the entry $(i, j)$ of the adjugate in the second diagonal block is $\det P \cdot \operatorname{adj}(D - U P^{-1} Q)_{ij}$. Indeed, replacing the row $j$ of the second block by $e_i$ gives the block matrix with the blocks $P$, $Q$, then $U$ with the row $j$ set to $0$, and $D$ with the row $j$ replaced by $e_i$. By the Schur complement formula its determinant is $\det P$ times the determinant of $D - U P^{-1} Q$ with the row $j$ replaced by $e_i$, which is $\operatorname{adj}(D - U P^{-1} Q)_{ij}$.
+
+\emph{Step 3.} Step 2 for $B'$ and Step 1 give $\epsilon \operatorname{adj}(B)_{e_C^{-1}(i),\, e_R^{-1}(j)} = \det(B_{11}) \operatorname{adj}(S)_{ij}$. Multiplying by $\epsilon$ and using $\epsilon^2 = 1$ (\texttt{sign\_cast\_mul\_self}) gives the claim.

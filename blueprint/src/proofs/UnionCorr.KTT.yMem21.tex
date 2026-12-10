@@ -1,0 +1,7 @@
+The ideal \texttt{Yideal} $s$ of $Y_s$ (\ref{UnionCorr.Yideal}) is the vanishing ideal of the set \texttt{Yset} $s$ of the points $(a_p, A, B, b_p)$ with $b_p \neq 0$, $A = \operatorname{adj}(B)/b_p$ and $a_p = -\det(B)/b_p^2$. So a polynomial lies in it if it vanishes at these points (\texttt{mem\_Yideal\_iff}). At such a point the four polynomials vanish.
+\begin{itemize}
+\item $b_p A_{ij} - \operatorname{adj}(B)_{ij} = 0$ by the definition of $A$.
+\item $(AB)_{ij} = \sum_k \operatorname{adj}(B)_{ik} B_{kj}/b_p = \det(B)\,\delta_{ij}/b_p = -a_p b_p\,\delta_{ij}$, by $\operatorname{adj}(B) B = \det(B) \cdot 1$ and $\det B = -a_p b_p^2$.
+\item $(BA)_{ij} = -a_p b_p\,\delta_{ij}$ in the same way, from $B \operatorname{adj}(B) = \det(B) \cdot 1$.
+\item $\det B + a_p b_p^2 = 0$ by the definition of $a_p$.
+\end{itemize}

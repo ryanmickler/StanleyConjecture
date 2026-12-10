@@ -1,0 +1,161 @@
+import StanleyConj
+import Lean
+
+/-!
+# What the highlighted results rest on
+
+Run from the repository root, after `lake build`:
+
+    lake env lean scripts/Highlights.lean
+
+For each declaration listed in `highlights` below, this prints the axioms it depends on
+(`#print axioms`) and the declarations of the library with a `sorry` that it rests on. A result
+with no `sorry` below it has `propext`, `Classical.choice` and `Quot.sound` only. The output is
+compared with `scripts/highlights.expected` in CI, so a statement in `HIGHLIGHTS.md` that a result
+is proved cannot silently stop being true.
+
+A declaration is found by the last component of its name, among the declarations of the library.
+-/
+
+open Lean Elab Command
+
+namespace Highlights
+
+/-- The highlighted declarations, by the last component of their names. -/
+def highlights : List String :=
+  [ -- Stanley's Conjecture 8.3 and 8.5
+    "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
+    "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
+    "stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family",
+    "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists",
+    "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
+    "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- Jack and Macdonald polynomials
+    "macdonald1995_vi_sec_10_jack_exists_unique",
+    "macdonald1995_vi_eq_4_7_exists_unique",
+    "macdonald1995_vi_eq_4_15_d1_eigenvalue_holds",
+    "macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds",
+    "macdonald1995_vi_eq_6_24_i_horizontal_pieri_holds",
+    "macdonald1995_vi_eq_6_19_norm_formula_holds",
+    "knop_sahi1996_thm_6_3_jack_vertical_pieri_holds",
+    "jackForm_jackJ_self",
+    "stanley1989_thm_6_1_jack_pieri_one_row_holds",
+    "stanley1989_cor_3_5_jack_duality_holds",
+    "stanley_conj_8_5_macdonald_c1_common_diagram_exists_iff_macdonald_c1_diagram_value_exists",
+    -- Matveev–Wei, weight zero
+    "mw_rule_holds",
+    "matveev_wei_2301_06500v1_thm_1_4_as_printed",
+    "weight_eq_zero_of_macPair_eq_value",
+    -- Mickler's statements (arXiv:2401.01582v3)
+    "mickler_2401_01582v3_conj_1_5_c1_diagram_exists_of_macdonald_c1_diagram_value_exists",
+    "mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes_of_stanley_degeneration_and_jack_at_one",
+    "mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one",
+    "mickler_2401_01582v3_thm_1_11_maximal_filling_jack",
+    "macdonald_maximal_filling_diagram_formula",
+    -- Mickler's congruences paper (arXiv:2606.17822v3)
+    "mickler_2606_17822v3_thm_2_mac_lr_laurent",
+    "mickler_2606_17822v3_thm_2_pivot_congruence_lambda",
+    "mickler_2606_17822v3_thm_2_pivot_congruence_nu",
+    "mickler_2606_17822v3_thm_2_pivot_congruence_mu",
+    "mickler_2606_17822v3_thm_3_laurent_shift_iff",
+    "mickler_2606_17822v3_prop_5_mac_output_pivot",
+    "mickler_2606_17822v3_prop_6_skew_laurent",
+    "mickler_2606_17822v3_prop_7_mac_input_pivot",
+    "mickler_2606_17822v3_lem_8_skew_sum_dual_laurent",
+    -- the geometry
+    "unionJack",
+    "unionMac",
+    "offUnionVanish",
+    "tangentCone_lagrangian",
+    "unionDimLowerBound" ]
+
+def inProject (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | some idx => (`StanleyConj).isPrefixOf (env.header.moduleNames[idx.toNat]!)
+  | none => false
+
+/-- The declaration that an auxiliary declaration (`foo._proof_1`, `foo.match_1`) belongs to. -/
+partial def root (n : Name) : Name :=
+  match n with
+  | .str p s => if s.startsWith "_" || s.startsWith "proof_" || s.startsWith "match_" then root p else n
+  | _ => n
+
+def deps (ci : ConstantInfo) : Array Name :=
+  ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]
+
+/-- A library definition of a proposition: a statement, such as a conjecture, not a proof. -/
+def isStatement (env : Environment) (c : Name) : Bool :=
+  inProject env c && match env.find? c with
+    | some (.defnInfo ci) => (match ci.type with | .sort .zero => true | _ => false)
+    | _ => false
+
+/-- The statements of the library that a declaration takes as hypotheses. -/
+partial def assumed (env : Environment) : Expr → Array Name
+  | .forallE _ d b _ =>
+      (match d.getAppFn with
+        | .const c _ => if isStatement env c then #[c] else #[]
+        | _ => #[]) ++ assumed env b
+  | _ => #[]
+
+end Highlights
+
+open Highlights in
+run_cmd do
+  let env ← getEnv
+  -- the library declarations whose last name component is one of the highlights
+  let wanted : Std.HashSet String := highlights.foldl (·.insert ·) {}
+  let found : Array (String × Name) := env.constants.fold (init := #[]) fun acc n _ =>
+    if inProject env n && n == root n then
+      (match n with
+        | .str _ s => if wanted.contains s then acc.push (s, n) else acc
+        | _ => acc)
+    else acc
+  let mut cache : Std.HashMap Name (Array Name × Bool) := {}
+  let mut out := ""
+  let mut missing : Array String := #[]
+  for short in highlights do
+    let found := (found.filter (·.1 == short)).map (·.2) |>.qsort (fun a b => a.toString < b.toString)
+    if found.isEmpty then
+      missing := missing.push short
+      out := out ++ s!"{short}\n  NOT FOUND\n"
+      continue
+    for n in found do
+      -- the declarations with a `sorry` below `n`, among those of the library
+      let mut seen : NameSet := {}
+      let mut stack : Array Name := #[n]
+      let mut sorries : NameSet := {}
+      while !stack.isEmpty do
+        let m := stack.back!
+        stack := stack.pop
+        if seen.contains m then continue
+        seen := seen.insert m
+        -- the library declarations that `m` mentions, and whether `m` itself contains a `sorry`
+        let (pd, hs) := match cache.get? m with
+          | some v => v
+          | none =>
+            match env.find? m with
+            | none => (#[], false)
+            | some ci =>
+              let ds := deps ci
+              (ds.filter fun d => d != ``sorryAx && inProject env d, ds.contains ``sorryAx)
+        cache := cache.insert m (pd, hs)
+        if hs then sorries := sorries.insert (root m)
+        for d in pd do
+          if !seen.contains d then stack := stack.push d
+      let axs ← Lean.collectAxioms n
+      let axNames := (axs.map (·.toString)).qsort (· < ·)
+      let sorryList := sorries.toArray.qsort (fun a b => a.toString < b.toString)
+      let kind := if isStatement env n then "statement (a proposition, not a proof)" else "theorem"
+      out := out ++ s!"{n}\n  kind: {kind}\n"
+      if !isStatement env n then
+        out := out ++ s!"  axioms: {", ".intercalate axNames.toList}\n"
+        let asm := ((env.find? n).map (assumed env ·.type)).getD #[]
+        let asm := (asm.map (·.toString)).qsort (· < ·)
+        unless asm.isEmpty do
+          out := out ++ s!"  assumes: {", ".intercalate asm.toList}\n"
+      if !isStatement env n then
+        out := out ++ (if sorryList.isEmpty then "  sorry below: none\n"
+          else s!"  sorry below ({sorryList.size}): {", ".intercalate (sorryList.map (·.toString)).toList}\n")
+  IO.print out
+  unless missing.isEmpty do
+    throwError "not found: {missing}"

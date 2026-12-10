@@ -1,0 +1,26 @@
+Write $J(m)$ for the $3$-subset of the coordinate $m$, $\varepsilon_m \in \{\pm 1\}$ for its sign, $\operatorname{minor}_g(J, K)$ for the minor of $g$ in the rows $J$ and the columns $K$, and $\Lambda^3 g$ for the map of \ref{UnionCorr.S6.gTwPt}. Let $m^c$ be the coordinate with $J(m^c) = J(m)^c$ (\texttt{complE}: $a_p \leftrightarrow b_p$, $A_{ij} \leftrightarrow B_{ji}$), let $c_m$ be $-1$ on $a_p$ and the $A_{ij}$ and $1$ on the $B_{ji}$ and $b_p$ (\texttt{complC}), and let $D$ be the signed permutation $(Dz)_m = c_m\, z_{m^c}$ (\texttt{sT complE complC}). The claim has two parts: $\Lambda^3(g^{\mathsf T}) \circ D \circ \Lambda^3 g = \det g \cdot D$ for every $6 \times 6$ complex matrix $g$, and $D \circ D = -1$.
+
+\emph{Step 1: the Laplace expansion} (\texttt{lap6}). For $v, w \in (\mathbb{C}^6)^3$ let $M(v, w)$ be the $6 \times 6$ matrix with the columns $v_0, v_1, v_2, w_0, w_1, w_2$ (\texttt{mat6}). In the coordinates of \ref{UnionCorr.S6.gTwPt},
+\[
+\sum_m c_m\, (v_0 \wedge v_1 \wedge v_2)_m\, (w_0 \wedge w_1 \wedge w_2)_{m^c} = \det M(v, w) .
+\]
+This is proved as an identity of polynomials: the determinant is expanded along its first column three times, the remaining $3 \times 3$ minors of $w$ are kept as symbols (\texttt{det\_w}), the sum over the 20 coordinates is written out (\texttt{sum\_YCoord3}), and the two sides are compared.
+
+\emph{Step 2: the entries of $\Lambda^3(g^{\mathsf T}) \circ D \circ \Lambda^3 g$} (\texttt{lap\_minorG}). For coordinates $m$, $m_2$,
+\[
+\sum_{m_1} c_{m_1}\, \varepsilon_{m_1} \operatorname{minor}_g\bigl(J(m_1), J(m)\bigr)\; \varepsilon_{m_1^c} \operatorname{minor}_g\bigl(J(m_1^c), J(m_2)\bigr) = [m^c = m_2]\, \det g \cdot c_m\, \varepsilon_m\, \varepsilon_{m^c} .
+\]
+Let $e_m$ be the triple of basis vectors $e_{J_0(m)}, e_{J_1(m)}, e_{J_2(m)}$ (\texttt{eT}) and $\wedge e_m$ its point. Then $(\wedge e_m)_{m_1} = [m_1 = m]\, \varepsilon_m$ (\texttt{wPt\_eT}), so $(\Lambda^3 g\, \wedge e_m)_{m_1} = \varepsilon_{m_1} \operatorname{minor}_g(J(m_1), J(m))$, using $\varepsilon_m^2 = 1$ (\texttt{gT\_wPt\_eT}). Apply Step 1 to $g e_m$ and $g e_{m_2}$. By \ref{UnionCorr.S6.gTwPt}, $\wedge(g e_m) = \Lambda^3 g\, \wedge e_m$, so the left-hand side of Step 1 is the left-hand side above. On the right, $M(g e_m, g e_{m_2}) = g\, M(e_m, e_{m_2})$ (\texttt{mat6\_mul}), so its determinant is $\det g \cdot \det M(e_m, e_{m_2})$, and by Step 1 again
+\[
+\det M(e_m, e_{m_2}) = \sum_{m_1} c_{m_1}\, [m_1 = m]\, \varepsilon_m\, [m_1^c = m_2]\, \varepsilon_{m_2} = [m^c = m_2]\, c_m\, \varepsilon_m\, \varepsilon_{m^c} .
+\]
+
+\emph{Step 3: the first part.} The matrix of $\Lambda^3(g^{\mathsf T})$ is the transpose of that of $\Lambda^3 g$, $\operatorname{minor}_{g^{\mathsf T}}(J, K) = \operatorname{minor}_g(K, J)$ (\texttt{minorG\_transpose}). Expanding and exchanging the sums,
+\[
+\bigl(\Lambda^3(g^{\mathsf T})\, D\, \Lambda^3 g\, z\bigr)_m = \sum_{m_2} \varepsilon_m\, \varepsilon_{m_2}\, z_{m_2} \sum_{m_1} c_{m_1}\, \varepsilon_{m_1} \operatorname{minor}_g\bigl(J(m_1), J(m)\bigr)\; \varepsilon_{m_1^c} \operatorname{minor}_g\bigl(J(m_1^c), J(m_2)\bigr) .
+\]
+By Step 2 only the term $m_2 = m^c$ is nonzero, and it is $\varepsilon_m \varepsilon_{m^c} z_{m^c} \cdot \det g \cdot c_m \varepsilon_m \varepsilon_{m^c} = \det g \cdot c_m\, z_{m^c} = \det g \cdot (Dz)_m$, since $\varepsilon_m^2 = \varepsilon_{m^c}^2 = 1$.
+
+\emph{Step 4: $D \circ D = -1$.} Since $(m^c)^c = m$, $(D D z)_m = c_m\, c_{m^c}\, z_m$, and $c_m\, c_{m^c} = -1$ on each of the four kinds of coordinates.
+
+The notes prove $\Lambda^3 g\, \omega \wedge \Lambda^3 g\, \eta = \det g \cdot \omega \wedge \eta$ for all $\omega, \eta \in \Lambda^3 \mathbb{C}^6$ and deduce $D^2 = -1$ from the antisymmetry of $D$, while the proof here uses that identity for triples of basis vectors only and checks $D^2 = -1$ on the coordinates.

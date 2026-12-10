@@ -1,0 +1,5 @@
+Let $K$ be the $K$-polynomial of $TC_0 Y_n$ for the torus of rank $2n$ and the total degree (\texttt{wYR}), $\rho$ the map of lattices that is \texttt{stairHom} $n$ on the torus and sends the total degree to $\deg$ (\texttt{rhoHom}), and $\pi$ the map that forgets the total degree (\texttt{forgetHom}). The $K$-polynomial on the left is the image $\rho_* K$ (\texttt{kPoly\_wYT}). By Prop.~3.1, $\mathcal{K}(\mathcal{P})$ is the $K$-polynomial of $TC_0 Y_n$ for the torus of rank $2n$ (\texttt{kPoly\_TCY}), which is $\pi_* K$ (\texttt{kPoly\_wY\_push}). A sum over the image of a map of lattices is the sum over the source (\texttt{finsum\_push}), so both sides are sums over the weights $x$ of $K$:
+\[
+\sum_x K(x)\, u^{\rho(x)_1} v^{\rho(x)_2} \quad\text{and}\quad \sum_x K(x)\, u^{\texttt{stairHom}(\pi x)_1} v^{\texttt{stairHom}(\pi x)_2},
+\]
+where the subscripts $1$, $2$ are the coefficients of $\varepsilon_1$, $\varepsilon_2$. They agree term by term, since $\rho(x) = \texttt{stairHom}(\pi x) + x_{\deg}\cdot\deg$ (\texttt{rhoHom\_eq}) and the total degree does not change the coefficients of $\varepsilon_1$, $\varepsilon_2$.

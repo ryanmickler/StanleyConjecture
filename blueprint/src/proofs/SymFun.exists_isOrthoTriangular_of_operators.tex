@@ -1,0 +1,17 @@
+Fix a degree $d$, write $E = E_d$ and $e_\lambda = e_d(\lambda)$, and let $\lambda$ be a partition of $d$.
+
+\emph{A preimage} (\texttt{exists\_preimage\_of\_triangular}). Let $T = E - e_\lambda$. Then $T$ preserves degree $d$, is triangular on the $m_\nu$, and $[m_\nu]\, T m_\nu = e_\nu - e_\lambda \neq 0$ for $\nu < \lambda$. Let $\mathrm{dm}(\mu) = \sum_k (\mu_1 + \dots + \mu_k)$ (\texttt{domMeasure}), which strictly increases along strict dominance (\texttt{YoungDiagram.domMeasure\_lt}). By induction on $k$: every $g$ homogeneous of degree $d$ whose nonzero $m_\mu$-coefficients all have $\mu < \lambda$ and $\mathrm{dm}(\mu) < k$ is $T u$ for some $u$ of degree $d$ whose nonzero $m_\mu$-coefficients all have $\mu < \lambda$. For $k = 0$, $g = 0$ (\ref{SymFun.eq_zero_of_monCoeff}). For $k + 1$, let $A$ be the finite set (\ref{SymFun.finite_monSupport}) of the $\nu$ with $[m_\nu] g \neq 0$ and $\mathrm{dm}(\nu) = k$, and put
+\[
+u_0 = \sum_{\nu \in A} \frac{[m_\nu] g}{[m_\nu]\, T m_\nu}\, m_\nu .
+\]
+For $\nu' \in A$ with $\nu' \neq \nu$, $[m_\nu]\, T m_{\nu'} = 0$, because $\nu < \nu'$ would give $\mathrm{dm}(\nu) < \mathrm{dm}(\nu')$. So $g - T u_0$ has no $m_\nu$-coefficient with $\nu \in A$, and its other nonzero coefficients have $\mu < \lambda$ and $\mathrm{dm}(\mu) < k$. The induction hypothesis gives $g - T u_0 = T u'$, and $u = u_0 + u'$.
+
+\emph{An eigenvector} (\texttt{exists\_eigenvector\_of\_triangular}). The element $T m_\lambda$ has nonzero $m_\mu$-coefficients only for $\mu < \lambda$, since $[m_\lambda]\, T m_\lambda = 0$. With $k = \mathrm{dm}(\lambda)$, the preimage step gives $T u = T m_\lambda$, and $P_\lambda = m_\lambda - u$ satisfies $[m_\lambda] P_\lambda = 1$, $[m_\mu] P_\lambda \neq 0$ only for $\mu \le \lambda$, and $E P_\lambda = e_\lambda P_\lambda$.
+
+\emph{Orthogonality in one degree} (\texttt{exists\_eigenfamily\_of\_triangular}). For partitions $\lambda \neq \mu$ of $d$, self-adjointness gives
+\[
+e_\lambda \langle P_\lambda, P_\mu\rangle = \langle E P_\lambda, P_\mu\rangle = \langle P_\lambda, E P_\mu\rangle = e_\mu \langle P_\lambda, P_\mu\rangle ,
+\]
+and $e_\lambda \neq e_\mu$, so $\langle P_\lambda, P_\mu\rangle = 0$.
+
+\emph{All degrees} (\texttt{exists\_isOrthoTriangular\_eigen\_of\_operators}). Choose such a family $Q_d$ for every $d$ and put $P_\lambda = Q_{|\lambda|}(\lambda)$. For $|\lambda| = |\mu|$ orthogonality is the previous step. For $|\lambda| \neq |\mu|$, $\langle P_\lambda, P_\mu\rangle = 0$ because $P_\lambda$ and $P_\mu$ are homogeneous of different degrees (\ref{SymFun.diagForm_eq_zero_of_isHomogeneous}).

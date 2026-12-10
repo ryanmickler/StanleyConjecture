@@ -1,0 +1,14 @@
+Induction on $n \ge 2$. For $n = 2$, $\mathcal{C}(\mathcal{P}_2) = \prod_{i,j} (\beta - t_{ij}) \cdot (t_{00} + t_{11})$ by \ref{Geo.classP_two}, the image of this polynomial is $\texttt{PuF}\ 2$ by \ref{Geo.PuF_two}, and the map from the polynomial ring to its fraction field is injective.
+
+Let $m \ge 2$ and assume the statement for $m$. Let $p'$ be the polynomial with image $\texttt{PuF}\,m$ (\ref{Geo.exists_poly_PuF}), so $\mathcal{C}(\mathcal{P}_m) = p'$ by the induction hypothesis, and let $q$ be the polynomial with image $\texttt{WuF}\,(m+1)$ (\ref{Geo.exists_poly_WuF}). By injectivity, $p$ is the homogeneous polynomial of degree $(m+1)^2 + 1$ of \ref{Geo.exists_poly_PuF}, and $\mathcal{C}(\mathcal{P}_{m+1})$ is homogeneous of the same degree (\texttt{classP\_isHomogeneous}, from \ref{Geo.kMoment_P} and \texttt{mdeg\_eq\_of\_moments}). So $D = \mathcal{C}(\mathcal{P}_{m+1}) - p$ is homogeneous of degree $(m+1)^2 + 1$. Let $h_p = \texttt{hookLp}\,(m+1)$. $D$ lies in the ideal of each of the following $(m+1)^2 + 2$ linear forms (\texttt{ellRev}).
+\begin{itemize}
+\item $t_{00} - \beta$: subtract the reverse wall \ref{Geo.PuF_reverse_wall} for $(p, p')$ from the reverse wall \ref{Geo.classP_reverse_wall}, both at the box $(0, 0)$, and use $\mathcal{C}(\mathcal{P}_m) = p'$.
+\item $h_p$: subtract the pivot wall \ref{Geo.PuF_pivot_wall} from the pivot wall \ref{Geo.classP_pivot_wall}.
+\item $t_{ac}$, for every box $(a, c)$: with $\Pi = \prod_{(i,j) \notin \mathrm{cross}} t_{ij} \prod_{(i,j) \in \mathrm{cross}} (\beta - t_{ij})$, by the walls \ref{Geo.classP_lattice_wall}, \ref{Geo.WuF_lattice_wall} and \ref{Geo.PuF_lattice_wall}, the elements $\mathcal{C}(\mathcal{P}_{m+1}) + h_p\, \Pi$, $q + \Pi$ and $p - h_p\, q$ lie in $(t_{ac})$, and
+\[
+D = \bigl(\mathcal{C}(\mathcal{P}_{m+1}) + h_p\, \Pi\bigr) - h_p\, (q + \Pi) - (p - h_p\, q).
+\]
+\end{itemize}
+These forms are nonzero and pairwise non-proportional for $m \ge 1$ (\texttt{ellRev\_pairwise}: \texttt{tt\_hookLp\_pairwise} for $h_p$ and the $t_{ij}$, the $\beta$-coefficient of $t_{00} - \beta$ against the $t_{ij}$, and its coefficients of $\mathrm{row}_1$ and $\beta$ against $h_p$). Since $(m+1)^2 + 1 < (m+1)^2 + 2$, $D = 0$ by \ref{Geo.eq_zero_of_mem_span_of_lt}.
+
+The plan in \texttt{GeoJackPoly.lean} first reduces the difference, by the lattice and pivot walls, to a constant multiple of $h_p \prod_{i,j} t_{ij}$ (\ref{Geo.eq_C_mul_prod_of_mem_span}) and then shows that the constant is $0$ by the reverse walls and induction. Section 12 of \texttt{positivity\_notes.md} fixes the constant by the specialization $\beta = 0$ instead. The Lean proof does not use \ref{Geo.eq_C_mul_prod_of_mem_span}: it applies \ref{Geo.eq_zero_of_mem_span_of_lt} to the $n^2 + 2$ forms, the reverse wall at $(0, 0)$ included, at once.

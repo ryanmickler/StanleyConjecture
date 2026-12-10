@@ -1,0 +1,11 @@
+Let $\pi$, $\rho$ be permutations of $\{0, \dots, s - 1\}$ and $\epsilon := \operatorname{sign}\pi \operatorname{sign}\rho$. The substitution \texttt{ySymmHom} $s\ \pi\ \rho$ is $f \mapsto f \circ \phi$ for the map of points
+\[
+\phi(a_p, A, B, b_p) = (\epsilon a_p, A', B', \epsilon b_p), \qquad A'_{ij} = A_{\rho(i)\pi(j)}, \quad B'_{ji} = B_{\pi(j)\rho(i)}
+\]
+(\texttt{eval\_ySymmHom}). The ideal \texttt{Yideal} $s$ (\ref{UnionCorr.Yideal}) is the vanishing ideal of the points $z = (a_p, A, B, b_p)$ with $b_p \neq 0$, $A = \operatorname{adj}(B)/b_p$, $a_p = -\det(B)/b_p^2$, so it suffices that $\phi$ maps these points to points of the same kind (\texttt{ySymmPt\_mem}).
+
+Let $z$ be such a point. Since $\epsilon^2 = 1$, $\epsilon b_p \neq 0$. The matrix $B'$ is $B$ with the rows reindexed by $\pi$ and the columns by $\rho$, and the sign of $\pi\rho^{-1}$ is $\epsilon$. Computing the adjugate entry by entry as determinants of $B'$ with one row replaced by a basis vector (\texttt{adjugate\_submatrix\_equiv\_equiv}, \texttt{det\_submatrix\_equiv\_equiv}),
+\[
+\operatorname{adj}(B')_{ij} = \epsilon \operatorname{adj}(B)_{\rho(i)\pi(j)}, \qquad \det B' = \epsilon \det B .
+\]
+Hence $A'_{ij} = \operatorname{adj}(B)_{\rho(i)\pi(j)}/b_p = \operatorname{adj}(B')_{ij}/(\epsilon b_p)$ and $\epsilon a_p = -\epsilon\det(B)/b_p^2 = -\det(B')/(\epsilon b_p)^2$. The KTT note states the symmetry, in the form $(a_p, A, B, b_p) \mapsto (\epsilon a_p, Q^{-1} A P^{-1}, P B Q, \epsilon b_p)$ with permutation matrices $P$, $Q$, without proof.

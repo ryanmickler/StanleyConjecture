@@ -1,0 +1,15 @@
+Write $r_i = e^{\mathrm{row}_i}$, $c_j = e^{\mathrm{col}_j}$, $b = e^{\beta}$ and $t_{ij} = \mathrm{row}_i + \mathrm{col}_j$. The combination has two terms, each with coefficient $1$:
+\[
+(E_1, S_1) = \bigl(0,\ \{B_{00}, B_{11}, B_{01}, B_{10}, A_{00}\}\bigr), \qquad (E_2, S_2) = \bigl(t_{00},\ \{B_{00}, B_{11}, B_{01}, B_{10}, A_{11}\}\bigr).
+\]
+\emph{Conditions on the terms.} $E_1 = 0$ is a nonnegative form, and so is $E_2 = t_{00}$, whose image in the gap variables is $\ell_0 + \alpha$ (\texttt{gapForm\_tt00}). In $S_1$ and $S_2$ the positive coordinates are $B_{10}$ and $A_{00}$, respectively $A_{11}$, which is $\binom{3}{2} - 1 = 2$ of them, and the negative ones are $B_{00}$, $B_{11}$, $B_{01}$, which is $\binom{2}{2} + 2 = 3$ of them.
+
+\emph{The identity.} By \texttt{kSum\_Pideal\_two} (see the proof of \ref{Geo.macKIdentificationP_two}), $\sum_\gamma \mathcal{K}(\mathcal{P}_2)_\gamma\, e^\gamma = \prod_{i,j} (1 - e^{\beta - t_{ij}}) \cdot (1 - e^{t_{00} + t_{11}})$. With $E_W = \mathrm{hookU}_{01} + \mathrm{hookL}_{00} + \mathrm{hookL}_{11}$ (\texttt{EW\_two}), $\mathrm{hookLp} = t_{00} + t_{11} - \beta$ (\texttt{hookLp\_two}), $\varepsilon = -1$ (\texttt{eps\_two}) and the hooks $\operatorname{hook}(m)$ of the coordinates $m$ in $S_1$ and $S_2$ (\texttt{hookOf}), the required equation
+\[
+(-1)^{5} \varepsilon\, e^{E_W + \mathrm{hookLp}} \sum_\gamma \mathcal{K}(\mathcal{P}_2)_\gamma\, e^\gamma = \prod_{m \in S_1} (e^{\operatorname{hook}(m)} - 1) + e^{t_{00}} \prod_{m \in S_2} (e^{\operatorname{hook}(m)} - 1)
+\]
+becomes an identity of rational functions in $r_i$, $c_j$, $b$, all nonzero (\texttt{window2\_aux}). Both sides equal
+\[
+\frac{(r_0 c_0 - b)(r_1 c_0 - b)(r_0 c_1 - b)(r_1 c_1 - b)(1 - r_0 c_0 r_1 c_1)}{r_0 c_1 b^3}
+\]
+(\texttt{window2\_AB}, \texttt{window2\_rhs}). The two terms correspond to $e^{t_{00} + t_{11}} - 1 = (e^{t_{00}} - 1) + e^{t_{00}} (e^{t_{11}} - 1)$, but the Lean proof checks the identity by bringing both sides to the common form above.

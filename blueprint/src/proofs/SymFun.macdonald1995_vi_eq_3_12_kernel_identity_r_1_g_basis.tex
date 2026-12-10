@@ -1,0 +1,21 @@
+Let $R = F[x_1, \dots, x_n]$, and let $R[[y]] = R[[y_1, \dots, y_n]]$, a domain. Write $T_{u, x_i}$, $T_{u, y_j}$ for the substitutions $x_i \mapsto u x_i$, $y_j \mapsto u y_j$, $a_\delta(x) = \prod_{k<l}(x_k - x_l)$ and $a_\delta(y)$ for the same product in the $y_j$, and $g_b(x) = \prod_j g_{b_j}(x_1, \dots, x_n)$ for an exponent vector $b$. The kernel is $K = \prod_j \sum_k g_k(x)\, y_j^k \in R[[y]]$ (\texttt{kerK}), whose coefficient of $y^b$ is $g_b(x)$. Let $P = \prod_{i,j}(1 - t x_i y_j)$.
+
+\emph{Step 1.} By Macdonald VI \S2, Example 1 (\ref{SymFun.macdonald1995_vi_ex_2_1_g_monomial_expansion}), $\sum_k g_k(x) z^k = \prod_i G(x_i z)$ with $G(z) = \sum_k c_k z^k$, $c_k = (t;q)_k/(q;q)_k$ (\texttt{gSer\_eq\_prod}). The $q$-difference equation \texttt{coeff\_toPoly\_gFun\_shift} gives
+\[
+T_{q, x_i} K \cdot \textstyle\prod_j (1 - t x_i y_j) = K \cdot \prod_j (1 - x_i y_j)
+\]
+(\texttt{kerK\_shX}), and $G(qz)(1 - tz) = G(z)(1 - z)$ (\texttt{qbinCoef\_succ}) gives $T_{q, y_j} K \cdot \prod_i (1 - t x_i y_j) = K \cdot \prod_i (1 - x_i y_j)$ (\texttt{kerK\_shY}).
+
+\emph{Step 2} (\texttt{vdY\_mul\_kerMx}). Let
+\[
+M_x = \sum_i T_{t, x_i} a_\delta(x) \prod_j (1 - x_i y_j) \prod_{k \neq i} \prod_j (1 - t x_k y_j),
+\]
+and $M_y$ the same with $x$ and $y$ exchanged. In the fraction field of $R[[y]]$, $T_{t, x_i} a_\delta(x) = a_\delta(x)\, A_i(x; t)$ with $A_i(x; t) = \prod_{k \neq i} (t x_i - x_k)/(x_i - x_k)$ (\texttt{prod\_Ioi\_sub\_update}), so $M_x = a_\delta(x)\, P\, S(x, y)$ and $M_y = a_\delta(y)\, P\, S(y, x)$, with $S(x, y) = \sum_i A_i(x; t) \prod_j (1 - x_i y_j)/(1 - t x_i y_j)$ the sum of \ref{kernelSum_symm}. The $x_i$ and $y_j$ are distinct and nonzero there, and $t \neq 0$, so \ref{kernelSum_symm} gives $S(x, y) = S(y, x)$, hence $a_\delta(y)\, M_x = a_\delta(x)\, M_y$.
+
+\emph{Step 3} (\texttt{vdY\_mul\_numX}). Let $N_x = \sum_i T_{t, x_i} a_\delta(x)\, T_{q, x_i} K$ and $N_y = \sum_j T_{t, y_j} a_\delta(y)\, T_{q, y_j} K$. Step 1 gives $P\, N_x = K\, M_x$ and $P\, N_y = K\, M_y$ (\texttt{prod\_exS\_mul\_numX}, \texttt{prod\_eyS\_mul\_numY}). With Step 2, $P\, a_\delta(y)\, N_x = P\, a_\delta(x)\, N_y$, and $P \neq 0$ (its constant term is $1$), so $a_\delta(y)\, N_x = a_\delta(x)\, N_y$.
+
+\emph{Step 4.} The coefficient of $y^b$ in $N_x$ is $a_\delta(x)\, D_n^1 g_b(x)$, by VI (3.4)$_1$ (\texttt{numX\_kerK}). Cancelling $a_\delta(x) \neq 0$ gives $a_\delta(y) \sum_b D_n^1 g_b(x)\, y^b = N_y$ (\texttt{vdY\_mul\_dSer}). Compare the parts of degree $|\mu| + \binom{n}{2}$ in $y$ of the two sides. The part of degree $m$ of $K$ is $\sum_\lambda g_\lambda(x)\, m_\lambda(y)$ over the partitions $\lambda$ of $m$ of length at most $n$ (\texttt{hcomp\_kerK}), and $a_\delta(y)$ and $T_{t, y_j} a_\delta(y)$ are homogeneous of degree $\binom{n}{2}$ (\texttt{hcomp\_mul}, \texttt{hcomp\_numY}). The part of $N_y$ is therefore $\sum_\lambda g_\lambda(x)\, a_\delta(y)\, D_n^1 m_\lambda(y)$ (\texttt{numY\_C\_mul\_iotaY}, \texttt{vandermondeProd\_mul\_macD}). Cancelling $a_\delta(y) \neq 0$,
+\[
+\sum_{|b| = |\mu|} D_n^1 g_b(x)\, y^b = \sum_\lambda g_\lambda(x)\, D_n^1 m_\lambda(y),
+\]
+and the coefficient of $y^\mu$ of both sides is the stated identity, since $g_{(\mu_1, \dots, \mu_n)}(x) = g_\mu(x_1, \dots, x_n)$ for $\ell(\mu) \le n$ (\texttt{gVec\_expVec}).

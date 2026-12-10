@@ -1,0 +1,12 @@
+For a choice $s$ of states on the cells of $\mu$, $\nu$, $\lambda$, let $\bar s$ be the choice with the state of every cell of $\lambda$ replaced by the opposite state (\texttt{flipLam}). Then $\bar{\bar s} = s$, and the value $[D]$ is Stanley's product of $\bar D$, by the definitions of the two products. Write $\#U(s_\sigma)$ and $\#L(s_\sigma)$ for the numbers of cells of $\sigma \in \{\mu, \nu, \lambda\}$ in state $U$ and in state $L$ under $s$, so that $\#U(s_\sigma) + \#L(s_\sigma) = |\sigma|$ (\texttt{numU\_add\_numL}). Passing from $s$ to $\bar s$ exchanges $\#U$ and $\#L$ on $\lambda$ (\texttt{numL\_flip}, \texttt{numU\_flip}).
+
+($\Rightarrow$) Let $x$ be Stanley's product of $s$, with $\#L(s_\mu) + \#L(s_\nu) + \#L(s_\lambda) = |\lambda|$. Then $D = \bar s$ has $[D] = x$ and
+\[
+  \mathrm{wt}(D) = \#L(s_\mu) + \#L(s_\nu) - \#U(s_\lambda) = |\lambda| - \#L(s_\lambda) - \#U(s_\lambda) = 0 .
+\]
+
+($\Leftarrow$) Let $\mathrm{wt}(D) = 0$, that is, $\#L(D_\lambda) = \#L(D_\mu) + \#L(D_\nu)$, and $x = [D]$. Then $s = \bar D$ has Stanley's product $x$,
+\[
+  \#U(s_\mu) + \#U(s_\nu) + \#U(s_\lambda) = \#U(D_\mu) + \#U(D_\nu) + \#L(D_\lambda) = |\mu| + |\nu| = |\lambda| ,
+\]
+and $\#L(s_\mu) + \#L(s_\nu) + \#L(s_\lambda) = \#L(D_\lambda) + \#U(D_\lambda) = |\lambda|$.

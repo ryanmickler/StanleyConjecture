@@ -1,0 +1,14 @@
+Here $\mathrm{mom}\,f\,k = \sum_\gamma f(\gamma)\, \mathrm{lin}(\gamma)^k$ is the $k$-th moment of a finitely supported $f$, $D_v f(\gamma) = f(\gamma) - f(\gamma - v)$ is the difference operator (\texttt{dOp}), and $\texttt{altSum}\ w\ s\ f\,(\gamma) = \sum_{T \subseteq s} (-1)^{|T|} f(\gamma - \sum_{m \in T} w_m)$. The statement is: if $\mathrm{mom}\,f\,i = 0$ for $i < a$, then the moments of $\texttt{altSum}\ w\ s\ f$ vanish below $a + |s|$, and its moment at $a + |s|$ is $(-1)^{|s|}\, \frac{(a+|s|)!}{a!} \prod_{m \in s} \mathrm{lin}(w_m) \cdot \mathrm{mom}\,f\,a$.
+
+\emph{Step 1} (\texttt{Moments.mom\_dOp\_eq}). Substituting $\gamma \mapsto \gamma + v$ in $\sum_\gamma f(\gamma - v)\, \mathrm{lin}(\gamma)^k$ and expanding $\mathrm{lin}(\gamma + v)^k = (\mathrm{lin}\,\gamma + \mathrm{lin}\,v)^k$ by the binomial theorem gives
+\[
+\mathrm{mom}(D_v f)\,k = \mathrm{mom}\,f\,k - \sum_{l=0}^{k} \binom{k}{l}\, \mathrm{lin}(v)^l\, \mathrm{mom}\,f\,(k-l) = -\sum_{l=1}^{k} \binom{k}{l}\, \mathrm{lin}(v)^l\, \mathrm{mom}\,f\,(k-l).
+\]
+
+\emph{Step 2} (\texttt{mom\_dOp}). If $\mathrm{mom}\,f\,i = 0$ for $i < a$, every term of Step 1 vanishes for $k \le a$, and for $k = a+1$ only $l = 1$ remains: $\mathrm{mom}(D_v f)\,(a+1) = -(a+1)\, \mathrm{lin}(v)\, \mathrm{mom}\,f\,a$.
+
+\emph{Step 3.} Induction on $s$. For $s = \emptyset$, $\texttt{altSum}\ w\ \emptyset\ f = f$. For $b \notin s$, $\texttt{altSum}\ w\ (s \cup \{b\})\ f = \texttt{altSum}\ w\ s\ (D_{w_b} f)$ (\texttt{altSum\_insert}). The function $D_{w_b} f$ has finite support (\texttt{support\_dOp\_finite}), and by Step 2 its moments vanish below $a+1$. The induction hypothesis for $D_{w_b} f$ and $a+1$ gives the vanishing below $a + 1 + |s|$ and
+\[
+\mathrm{mom}\,(\texttt{altSum}\ w\ s\ (D_{w_b} f))\,(a+1+|s|) = (-1)^{|s|}\, \frac{(a+1+|s|)!}{(a+1)!} \prod_{m \in s} \mathrm{lin}(w_m) \cdot \bigl(-(a+1)\bigr)\, \mathrm{lin}(w_b)\, \mathrm{mom}\,f\,a ,
+\]
+and $(a+1) \cdot \frac{(a+1+|s|)!}{(a+1)!} = \frac{(a+1+|s|)!}{a!}$ (\texttt{Nat.descFactorial\_succ}).

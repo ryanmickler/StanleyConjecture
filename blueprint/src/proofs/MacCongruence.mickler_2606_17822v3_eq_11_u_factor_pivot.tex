@@ -1,0 +1,11 @@
+Here $u_\mu=(-1)^{|\mu|}q^{n(\mu^{T})}t^{-2n(\mu)}$, where $n(\mu)=\sum_i i\,\mu_i$ with rows numbered from $0$ and $\mu^{T}$ is the conjugate partition. The pivot moves one box of $\lambda$ from row $a$ to row $b>a$, and $A=\lambda_a-\lambda_b-1$, $B=b-a$. Three facts (Lemma 7 of congruences.tex):
+\begin{itemize}
+\item $|\lambda'|=|\lambda|$ (\texttt{size\_pivot}).
+\item $n(\lambda')=n(\lambda)+B$ (\texttt{nPart\_pivot}). Only the rows $a$ and $b$ change, so $n(\lambda')-n(\lambda)=-a+b$.
+\item $n(\lambda'^{T})+A=n(\lambda^{T})$ (\texttt{nPart\_transpose\_pivot}). By \texttt{nPart\_transpose}, $n(\mu^{T})=\sum_i\binom{\mu_i}{2}$. Here $\binom{\lambda_a}{2}=\binom{\lambda'_a}{2}+\lambda'_a$ and $\binom{\lambda'_b}{2}=\binom{\lambda_b}{2}+\lambda_b$, and $\lambda'_a-\lambda_b=A$.
+\end{itemize}
+Substituting the three facts into $u_\lambda$,
+\[
+u_\lambda=(-1)^{|\lambda'|}\,q^{n(\lambda'^{T})+A}\,t^{-2n(\lambda')+2B}=u_{\lambda'}\,q^{A}t^{2B},
+\]
+which is the claim.

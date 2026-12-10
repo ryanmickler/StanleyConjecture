@@ -1,0 +1,13 @@
+Let $s = t + 1 \ge 2$, and divide $A$ and $B$ into blocks with respect to the index $0$: $A_{11} = A_{00}$, $A_{12} = (A_{0,j+1})_j$, $A_{21} = (A_{i+1,0})_i$, $A_{22} = (A_{i+1,j+1})_{i,j}$, and the same for $B$. As in the proof of \ref{UnionCorr.KTT.yMem21}, each membership in \texttt{Yideal} $s$ is checked at the points with $b_p \neq 0$, $A = \operatorname{adj}(B)/b_p$, $a_p = -\det(B)/b_p^2$. At such a point write $a := \operatorname{adj}(B) = b_p A$, and use $a B = B a = \det(B) \cdot 1$.
+\begin{enumerate}
+\item $A_{00} b_p = a_{00} = \det B_{22}$, the minor of $B$ without the row and the column $0$ (\texttt{adjugate\_zero\_zero}).
+\item Multiplied by $b_p^2$, the element $A_{00} A_{i+1,j+1} - A_{i+1,0} A_{0,j+1} + a_p \operatorname{adj}(B_{22})_{ij}$ becomes $a_{00} a_{i+1,j+1} - a_{i+1,0} a_{0,j+1} - \det(B) \operatorname{adj}(B_{22})_{ij}$, which is $0$ by Jacobi's identity for the minors of size $2$ of $a$ that contain the entry $(0, 0)$ (\texttt{adjugate\_jacobi\_zero}). That identity is proved without division. The row $i + 1$ of $a B = \det(B) \cdot 1$ in the column $k + 1$ reads $a_{i+1,0} B_{0,k+1} + \sum_l a_{i+1,l+1} (B_{22})_{lk} = \delta_{ik} \det B$. Multiplying by $\operatorname{adj}(B_{22})_{kj}$ and summing over $k$, with $B_{22} \operatorname{adj}(B_{22}) = \det(B_{22}) \cdot 1$, $\det B_{22} = a_{00}$ and $a_{0,j+1} = -\sum_k B_{0,k+1} \operatorname{adj}(B_{22})_{kj}$ (\texttt{adjugate\_zero\_succ}, the expansion of the minors along the row $0$), gives $-a_{i+1,0} a_{0,j+1} + a_{i+1,j+1} a_{00} = \det(B) \operatorname{adj}(B_{22})_{ij}$.
+\item $A_{00} B_{0,j+1} + (A_{12} B_{22})_j = (aB)_{0,j+1}/b_p = 0$, since $0 \neq j + 1$.
+\item $A_{00} B_{i+1,0} + (B_{22} A_{21})_i = (Ba)_{i+1,0}/b_p = 0$.
+\item Multiplied by $b_p^2$, the element $A_{00}^2 B_{00} - A_{12} B_{22} A_{21} + a_p \det B_{22}$ becomes
+\[
+a_{00}^2 B_{00} - \sum_{k,l} a_{0,k+1} B_{k+1,l+1} a_{l+1,0} - \det(B)\, a_{00}
+\]
+by item 1. From $(aB)_{0,l+1} = 0$, $\sum_k a_{0,k+1} B_{k+1,l+1} = -a_{00} B_{0,l+1}$, and from $(Ba)_{00} = \det B$, $\sum_l B_{0,l+1} a_{l+1,0} = \det B - B_{00} a_{00}$. So the double sum is $-a_{00}(\det B - B_{00} a_{00})$ and the expression is $0$.
+\end{enumerate}
+The KTT note proves these identities on the dense set where $a_p b_p \neq 0$, with the inverse of $A$ and the irreducibility of $Y_s$. The proof here uses no density and no inverse.

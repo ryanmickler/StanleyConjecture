@@ -1,0 +1,49 @@
+Let the triple be L-shaped, with components $V_0, \dots, V_{n-1}$ in the columns $c_0 < \dots < c_{n-1}$, the component $V_a$ in the rows $f_a, \dots, \ell_a$, and $|V_0| = \ell_0 - f_0 + 1$. Write $u = e^{\varepsilon_1}$, $v = e^{\varepsilon_2}$, $\overline{\chi}$ for a character $\chi$ with $u$, $v$ inverted, $Q_B = \sum_{(r,c) \in B} u^c v^r$ for a set $B$ of boxes, $W = \lambda/\mu$, $F$ and $L$ for the sets of the first and the last boxes of the components, $R = \lambda'_0$ for the number of rows of $\lambda$, and $\mu_r$, $\mu'_c$ (and $\lambda_r$, $\lambda'_c$) for the row and column lengths. A strip row is a row that meets $W$. For a box $b = (r, c)$ of a partition $\rho$, $e^{U_b} = u^{\rho_r - c} v^{r + 1 - \rho'_c}$ and $e^{-L_b} = u^{c + 1 - \rho_r} v^{\rho'_c - r}$ (\texttt{uW\_eq}, \texttt{lW\_eq}), and $\operatorname{ch}(T_\mu) = \sum_{b \in \mu} (e^{U_b} + e^{-L_b})$. Let $s_\mu(b)$ be $e^{U_b}$ or $e^{-L_b}$ (in $\mu$) for a box of $\mu$ in the state $U$ or $L$, and $s_\lambda(b)$ be $e^{-L_b}$ or $e^{U_b}$ (in $\lambda$) for a box of $\lambda$ in the state $U$ or $L$ (\texttt{stMu}, \texttt{stLam}). Formula (E) of the zeta report (\texttt{formulaE}) is
+\[
+u + \sum_{j=1}^{k} v^j + \operatorname{ch}(T_\mu) + uv\, Q_W - (1 - u)(1 - v)\, Q_W\, \overline{Q_\mu} + u(1 - v)\, Q_W\, \overline{Q_W} - u\, Q_F\, \overline{Q_L},
+\]
+and the claim is that it equals the sum of the $e^w$ over the weights $w$ of \ref{UnionCorr.Zeta.extWeights}. By the definition of these weights, that sum is
+\[
+\sum_{b \in \mu \setminus \mathrm{core}} s_\mu(b) + \sum_{b \in \lambda \setminus \mathrm{core}} s_\lambda(b) + N + (u + v) + O,
+\]
+with $N$ the sum over the exterior boxes of $\nu$ and $O$ the sum over the observers $b_1, \dots, b_{n-3}$.
+
+\emph{Step 1: the second form of (E)} (\texttt{formulaE\_eq}). With $\Delta := \sum_{c} u^c (v^{\lambda'_c} - v^{\mu'_c})$ over the columns of the strip (\texttt{Vc}) and $X := \sum u^{1 - \mu_r} v^{-r}$ over the rows $r < R$ that are not strip rows (\texttt{XN}), formula (E) is
+\[
+u +\sum_{j=1}^{k} v^j + \operatorname{ch}(T_\mu) + \Delta X + u v^{1-R} Q_W - u\, Q_F\, \overline{Q_L} .
+\]
+This follows from formula (E) and four identities.
+\begin{itemize}
+\item $(1 - v) Q_W = -\Delta$, by telescoping in each column.
+\item $(1 - u)\overline{Q_\mu} = \sum_{r<R} u^{1-\mu_r} v^{-r} - \sum_{r<R} u v^{-r}$, by telescoping in each row.
+\item $(1 - v)\sum_{r<R} u v^{-r} = u v^{1-R} - uv$.
+\item $\sum_{r<R} u^{1-\mu_r} v^{-r} = X + u\,\overline{Q_W}$, because the strip rows are the rows $r$ of the boxes $(r, \mu_r)$ of $W$ (\texttt{rows\_split}).
+\end{itemize}
+
+\emph{Step 2: the core boxes.} $u\, Q_F\, \overline{Q_L} = \sum_{i,j} T_{ij}$ with $T_{ij} = u^{1 + c_i - c_j} v^{f_i - \ell_j}$ (\texttt{qF\_qL}), and the sum splits into the terms with $i < j$, those with $j \le i$, $i \neq 0$, and $T_{00} = u v^{1 - |V_0|}$ (\texttt{sum\_Tw\_split}). The core box $a_{ji} = (\ell_j, c_i)$, $i < j$, of $\mu$ lies in a strip row with $\mu_{\ell_j} = c_j$, so it is in the state $L$ and $s_\mu(a_{ji}) = T_{ij}$ (\texttt{sum\_coreMu}). The core box $c_{ij} = (f_i, c_j)$, $j \le i$, $i \neq 0$, of $\lambda$ lies in a strip row with $\lambda_{f_i} = c_i + 1$ and not in $V_0$, so $s_\lambda(c_{ij}) = T_{ij}$, and $s_\lambda(c_{00}) = u$ (\texttt{sum\_coreLam}).
+
+\emph{Step 3: the boxes of $\mu$} (\texttt{sum\_st\_mu\_eq}). With $s_\lambda(b)$ for $b \in \mu$ computed in $\lambda$,
+\[
+\sum_{b \in \mu} \bigl(s_\mu(b) + s_\lambda(b)\bigr) = \operatorname{ch}(T_\mu) + \Delta X + u v^{1-R} Q_W - \sum_{c} \sum_{r \in I_c} u v^{r + 1 - \lambda'_c},
+\]
+where $I_c$ is the set of the rows $\mu'_c \le r < \lambda'_c$ of the boxes of $W$ in the column $c$. (a) For a box $b = (r, c)$ of $\mu$, with $U_b$, $L_b$ computed in $\mu$, the difference $s_\mu(b) + s_\lambda(b) - e^{U_b} - e^{-L_b}$ is $[c \in S]\,(v^{\lambda'_c} - v^{\mu'_c})\, u^{c+1-\mu_r} v^{-r}$, with $S$ the set of the columns of the strip, if $r$ is not a strip row ($\lambda_r = \mu_r$, and in a column of the strip the box is in the state $U$ in $\mu$ and in $\lambda$), and $u^{\mu_r - c} v^{r+1}(u v^{-\lambda'_c} - v^{-\mu'_c})$ if $r$ is a strip row ($\lambda_r = \mu_r + 1$, and the box is in the state $L$ in both) (\texttt{st\_not\_stripRow}, \texttt{st\_stripRow}). (b) Summing by rows (\texttt{sum\_st\_mu}), the left-hand side is $\operatorname{ch}(T_\mu)$, plus the sum of the first expression over the rows that are not strip rows, plus $\sum_{(r,c) \in W} v^{r+1} G(c)$, where $G(C) := \sum_{c < C} u^{C-c}(u v^{-\lambda'_c} - v^{-\mu'_c})$. (c) For every $C$ (\texttt{G\_eq}),
+\[
+G(C) = u^{C+1} v^{-R} - u v^{-\lambda'_C} + (1 - v^{-1}) \sum u^{C + 1 - \mu_r} v^{-r},
+\]
+the sum over the rows $r < R$ that are not strip rows and have $\mu_r \le C$. This is proved by induction on $C$, from $G(C+1) = u\,G(C) + u^2 v^{-\lambda'_C} - u v^{-\mu'_C}$: in a vertical strip $\lambda'_{C+1} \le \mu'_C$, the rows that are not strip rows and have $\mu_r = C + 1$ are the rows $\lambda'_{C+1} \le r < \mu'_C$ (\texttt{NS\_filter\_succ}), and $(1 - v^{-1}) \sum_{\lambda'_{C+1} \le r < \mu'_C} u v^{-r} = u v^{-\lambda'_{C+1}} - u v^{-\mu'_C}$. (d) For a column $c$ of the strip let $Y_c := \sum_{r \in I_c} v^{r+1}$, so that $Y_c(1 - v^{-1}) = v^{\lambda'_c} - v^{\mu'_c}$. By (c), and splitting $X$ into the rows with $c < \mu_r$ and those with $\mu_r \le c$, the terms of the column $c$ in (b) sum to
+\[
+u^c (v^{\lambda'_c} - v^{\mu'_c})\, X + u v^{1-R} \sum_{r \in I_c} u^c v^r - \sum_{r \in I_c} u v^{r+1-\lambda'_c}
+\]
+(\texttt{col\_term}). Summing over $c$ gives Step 3.
+
+\emph{Step 4: the boxes of the strip} (\texttt{sum\_stLam\_skew}, \texttt{sum\_V0}). A box $(r, c)$ of $W$ has $\lambda_r = c + 1$ and lies in a strip row, so it is in the state $U$ exactly when it lies in $V_0 \setminus \{c_{00}\}$. Hence $s_\lambda$ is $u v^{r + 1 - \lambda'_c}$ outside $V_0 \setminus \{c_{00}\}$ and $v^{\lambda'_c - r}$ on it, and
+\[
+\sum_{b \in W} s_\lambda(b) = \sum_{c} \sum_{r \in I_c} u v^{r + 1 - \lambda'_c} + \sum_{j=2}^{|V_0|} v^j - \sum_{l=1}^{|V_0| - 1} u v^{-l} .
+\]
+
+\emph{Step 5: $\nu$ and the observers} (\texttt{sum\_nu}, \texttt{sum\_obs}). The box $(r, 0)$, $1 \le r \le k$, of $\nu = (2, 1^k)$ has $e^{U_b} = u v^{r - k}$ and $e^{-L_b} = v^{k - r + 1}$, and the observer $b_i$ has the leg $|V_0| + i - 1$. So
+\[
+N = \sum_{l=0}^{|V_0| - 2} u v^{-l} + \sum_{j = |V_0| + n - 2}^{k} v^j, \qquad O = \sum_{j = |V_0| + 1}^{|V_0| + n - 3} v^j .
+\]
+
+\emph{Step 6: comparison.} By Step 2, $\sum_{\mu \setminus \mathrm{core}} s_\mu = \sum_\mu s_\mu - \sum_{i<j} T_{ij}$ and $\sum_{\lambda \setminus \mathrm{core}} s_\lambda = \sum_\mu s_\lambda + \sum_W s_\lambda - \sum_{j \le i,\, i \neq 0} T_{ij} - u$. Insert Steps 3, 4 and 5 and $u\,Q_F\,\overline{Q_L} = \sum_{i<j} T_{ij} + \sum_{j \le i,\, i \ne 0} T_{ij} + u v^{1 - |V_0|}$. The double sums over the strip cancel. The terms in $u v^{-l}$ give $\sum_{l=0}^{|V_0|-2} u v^{-l} + u v^{1 - |V_0|} - \sum_{l=1}^{|V_0|-1} u v^{-l} = u$. The terms in $v^j$ are sums over the consecutive intervals $[2, |V_0|]$, $\{1\}$, $[|V_0| + 1, |V_0| + n - 3]$ and $[|V_0| + n - 2, k]$, which make up $[1, k]$ because $|V_0| \ge 1$, $n \ge 3$ and $|V_0| + n \le k + 3$ (\texttt{size\_ge}). The term $-u$ of $c_{00}$ cancels the $u$ of $u + v$. What remains is the second form of (E) of Step 1. The zeta report compares the two sides box by box in its Steps 3 and 4. The proof here replaces points 3--5 of its Step 4 by the identity of Step 3 (a) and the column identity of Step 3 (c).

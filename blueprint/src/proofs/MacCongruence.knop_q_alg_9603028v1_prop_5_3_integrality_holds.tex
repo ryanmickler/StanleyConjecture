@@ -1,0 +1,14 @@
+Write $R=\mathbb{Q}[q^{\pm1},t^{\pm1}]$. For a composition $\mu$, $\bar\mu$ is Knop's interpolation point, which for a partition is $(q^{\mu_i}t^{-i})_i$.
+
+\emph{Case $N=0$.} Polynomials in no variables are constants. If $d=0$, then $g$ equals its component of degree $0$, which is $f$, and $f$ has coefficients in $R$. If $d>0$, the empty partition has size $0<d$, so $g$ equals its value at the empty point, which is $0$.
+
+\emph{Case $N=n+1$.}
+\begin{itemize}
+\item $g$ lies in Knop's space $\mathcal{P}_d$ of polynomials of total degree at most $d$ that vanish at $\bar\mu$ for every composition $\mu$ with $|\mu|<d$ (\texttt{InP}). Indeed, $\bar\mu$ is a rearrangement of $\bar\nu$ for the partition $\nu$ obtained by sorting $\mu$ (\texttt{eval\_bar\_of\_isSymmetric}), $|\nu|=|\mu|$, and $g$ is symmetric, so $g(\bar\mu)=g(\bar\nu)=0$ by hypothesis.
+\item An element of $\mathcal{P}_d$ is determined by its homogeneous component of degree $d$ (\texttt{eq\_zero\_of\_inP}). Let $\psi_d(f)$ be the element of $\mathcal{P}_d$ with component $f$ (\texttt{psiD\_spec}). Then $g=\psi_d(f)$ (\texttt{psiD\_of\_inP}). Knop's map $\Psi$ is $\psi_d$ on homogeneous polynomials of degree $d$ (\texttt{Psi\_of\_isHomogeneous}), and $M$ multiplies them by $q^{-\binom d2}$ (\texttt{Mop\_of\_isHomogeneous}). So $g=\Psi M\bigl(q^{\binom d2}f\bigr)$.
+\item By Corollary 5.2 (b) (\texttt{corollary\_5\_2\_b}), $\Psi M h=h(Z_1,\dots,Z_{n+1})(1)$ for every polynomial $h$, where the operators $Z_i=t^{-\binom{n+1}2}(z_i\Xi_i-1)\,\Xi_1\cdots\widehat{\Xi_i}\cdots\Xi_{n+1}$ commute (Corollary 5.2 (a)). The proof is by induction on $h$: $\Psi M$ fixes constants, and $\Psi M(z_ih)=Z_i\Psi Mh$ (Theorem 5.1, \texttt{Z\_Psi\_Mop}). Theorem 5.1 follows from $Z_iE_\lambda=q^{-|\lambda|}(z_i-\bar\lambda_i)E_\lambda$ (\texttt{Z\_E}), a consequence of Theorem 3.6, \ref{KnopInterp.knop_q_alg_9603028v1_thm_3_6_xi_eigen}. Hence $g=\bigl(q^{\binom d2}f\bigr)(Z_1,\dots,Z_{n+1})(1)$.
+\item Each $Z_i$ maps polynomials with coefficients in $R$ to such polynomials (\texttt{presL\_Z}). The transpositions $s_i$ and the divided differences $N_i$ do, the latter because $(z_i-z_{i+1})$ divides $f-s_if$ over $R$ (\texttt{presL\_ddiff}). Hence so do $H_i$, $\Delta$, $\Phi$ and $Y_i$ (\texttt{presL\_hecke}, \texttt{presL\_delta}, \texttt{presL\_phi}, \texttt{presL\_Yop}), and $\Xi_i$ does because $z_i\Xi_if=f+Y_if$ (\texttt{presL\_Xi}). Since $q^{\binom d2}f$ has coefficients in $R$, the operator $\bigl(q^{\binom d2}f\bigr)(Z)$ preserves them (\texttt{presL\_zEval}), and it is applied to $1$.
+\end{itemize}
+The symmetry of $f$ is not used.
+
+This is Knop's argument in \S5 (Theorem 5.1, Corollary 5.2 and the proof of Proposition 5.3), with the scalars $t^{-\binom{n}{2}}$ in $Z_i$, $q^{-d}$ in Theorem 5.1 and $q^{-\binom d2}$ in $M$ in place of the printed $t^{\binom n2}$, $q^d$ and $q^{\binom d2}$ (Knop's $n$ is $n+1$ here).

@@ -1,0 +1,21 @@
+Let $\varphi$ be the substitution $\mathrm{col}_c \mapsto -\mathrm{row}_a$ of $\mathbb{Q}[\mathrm{row}, \mathrm{col}, \beta]$ (\texttt{substCol}). For every $f$, $f - f(\mathrm{col}_c \mapsto g)$ lies in the ideal $(\mathrm{col}_c - g)$ (\texttt{sub\_aeval\_update\_mem}), and $t_{ac} = \mathrm{col}_c - (-\mathrm{row}_a)$, so a polynomial $f$ with $\varphi(f) = 0$ lies in $(t_{ac})$ (\texttt{mem\_span\_of\_aeval\_update\_eq\_zero}). It suffices to show
+\[
+\varphi(q) = -\varphi\Bigl(\prod_{(i,j) \notin \mathrm{cross}} t_{ij} \prod_{(i,j) \in \mathrm{cross}} (\beta - t_{ij})\Bigr).
+\]
+The polynomial $q$ is given by its image $\texttt{WuF}\,n$ in the fraction field, and $\varphi(q)$ is computed there by regular values (\texttt{RegAt}): $x$ is regular along $\varphi$ with value $y$ if $x = r/d$ for polynomials $r, d$ with $\varphi(d) \neq 0$ and $y = \varphi(r)/\varphi(d)$. The value is unique (\texttt{RegAt.unique}), a polynomial $r$ is regular with value $\varphi(r)$ (\texttt{RegAt.alg\_eq}), and sums, products and quotients by elements of nonzero value of regular elements are regular, with the corresponding values (\texttt{RegAt.add}, \texttt{RegAt.mul}, \texttt{RegAt.div}).
+
+Under $\varphi$, $t_{ij}$ is fixed for $j \neq c$, $\varphi(t_{ac}) = 0$, and for $j \neq c$
+\[
+\varphi(\mathrm{col}_c - \mathrm{col}_j + \beta) = \beta - t_{aj}, \qquad \varphi(\mathrm{col}_c - \mathrm{col}_j) = -t_{aj}
+\]
+(\texttt{latt\_lin\_col\_add}, \texttt{latt\_lin\_col\_sub}). The images of the differences $\mathrm{col}_j - \mathrm{col}_{j'}$, $j \neq j'$, are nonzero (\texttt{latt\_col\_ne\_zero}, by evaluation at a point).
+
+Split off the term $j = c$ of $\mathfrak{g}^J_n$ and cancel its denominators $t_{ic}$ against the factors $t_{ic}$ of $\prod_{i,j} t_{ij}$:
+\[
+\texttt{WuF}\,n = \prod_i \Bigl((t_{ic} - \beta) \prod_{j \neq c} t_{ij}\Bigr) \prod_{j \neq c} \frac{\mathrm{col}_c - \mathrm{col}_j + \beta}{\mathrm{col}_c - \mathrm{col}_j} + \prod_{i,j} t_{ij} \cdot \sum_{j \neq c} \prod_i \frac{t_{ij} - \beta}{t_{ij}} \prod_{j' \neq j} \frac{\mathrm{col}_j - \mathrm{col}_{j'} + \beta}{\mathrm{col}_j - \mathrm{col}_{j'}} .
+\]
+In the second summand every denominator has nonzero image, and $\prod_{i,j} t_{ij}$ has image $0$ because of the factor $t_{ac}$, so the second summand is regular with value $0$. The first summand is regular with value
+\[
+\prod_i \Bigl(\varphi(t_{ic} - \beta) \prod_{j \neq c} t_{ij}\Bigr) \prod_{j \neq c} \frac{\beta - t_{aj}}{-t_{aj}} .
+\]
+The factors $t_{aj}$, $j \neq c$, of the row $i = a$ cancel the denominators, which leaves $\prod_{j \neq c} \bigl(-(\beta - t_{aj})\bigr)$. With $\varphi(t_{ic} - \beta) = -\varphi(\beta - t_{ic})$ for the $n$ rows $i$, the sign is $(-1)^{n + (n-1)} = -1$, and the value is $-\varphi\bigl(\prod_{(i,j) \notin \mathrm{cross}} t_{ij} \prod_{(i,j) \in \mathrm{cross}} (\beta - t_{ij})\bigr)$, because $\varphi$ fixes $t_{ij}$ off the cross and $\beta - t_{aj}$ for $j \neq c$ (\texttt{prod\_not\_cross}, \texttt{prod\_cross}). By uniqueness of the value, this is $\varphi(q)$.

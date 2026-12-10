@@ -1,0 +1,12 @@
+By \texttt{basis\_imp\_statementF} (see \ref{UnionCorr.statementFIffBasis}) it suffices to prove the form of Statement F on the fixed points. Let $P$ be a Jack family, $J_\lambda$ its integral form, $j_\lambda$ the Jack norm and $e_\lambda$ the Euler class \texttt{eulerJ} $\lambda$, and let $\mu$, $\nu$ be partitions, $d = |\mu| + |\nu|$.
+
+$J_\mu$ and $J_\nu$ are scalar multiples of $P_\mu$ and $P_\nu$, so $J_\mu J_\nu$ is homogeneous of degree $d$. Its expansion in the basis $J_\kappa$ (\texttt{GrojProofs.eq\_sum\_J}) is
+\[
+J_\mu J_\nu = \sum_{|\kappa| = d} \frac{\langle J_\mu J_\nu, J_\kappa\rangle_\alpha}{j_\kappa}\, J_\kappa .
+\]
+This expansion holds because the $P_\kappa$ with $|\kappa| = d$ span the homogeneous part of degree $d$ (\texttt{GrojProofs.mem\_span\_P}), both sides are linear in the expanded function, and for $P_\kappa$ the sum reduces to the term $\kappa$ by orthogonality, which equals $P_\kappa$ by the Jack norm formula \ref{SymFun.jackForm_jackJ_self}.
+
+The right side of the form of Statement F on the fixed points is a sum over the same partitions (\texttt{finsum\_corr\_eq\_sum}), and the two sums agree term by term. For $|\lambda| = d$, $[\mathfrak{L}]|_{(\mu,\nu,\lambda)} = [TC_T]/[V_T]$, Conjecture 1 gives $[TC_T] = (-1)^{|\lambda|}\langle J_\mu J_\nu, J_\lambda\rangle_\alpha\,[V_T]$, and $e_\lambda = (-1)^{|\lambda|} j_\lambda$ (\texttt{GrojProofs.eulerJ\_eq}). With $[V_T] \neq 0$ (\ref{UnionCorr.TangentSpaceNonzero}) and $j_\lambda \neq 0$, in each of the cases $(-1)^{|\lambda|} = \pm 1$,
+\[
+\frac{[\mathfrak{L}]|_{(\mu,\nu,\lambda)}}{e_\lambda} = \frac{\langle J_\mu J_\nu, J_\lambda\rangle_\alpha}{j_\lambda} .
+\]

@@ -1,0 +1,9 @@
+Write $b = \texttt{macB}$, $\chi_j$ for the number of columns that contain $j$ (\texttt{chi}), and $N_{jk}$ for the number of columns that contain $k$ and not $j$ (\texttt{N}). By definition, $R_{\mathcal{Y}}(X(\beta)) = \psi^{\mathrm{bl}}_{\mathcal{Y}} \prod_{j<k<n} \prod_{e < N_{jk}} G^{(e, N_{kj})}_{jk}(X(\beta))$ with $\psi^{\mathrm{bl}}_{\mathcal{Y}} = \texttt{psiBlocks macB}$ and
+\[
+G^{(e, v)}_{jk}(X(\beta)) = b(\beta_j - \beta_k + v - e - 1,\, k - j)\; b(\beta_j - \beta_k - e - 1,\, k - j - 1)^{-1} .
+\]
+\emph{Lemma 7.2} (\texttt{R\_eq\_prod}). Since $\chi_k + N_{kj} = \chi_j + N_{jk}$ (\texttt{chi\_add\_N}, both sides count the columns that contain $j$ or $k$), the substitution $e = N_{jk} - 1 - i$ in the first factors and $e = i$ in the second gives
+\[
+R_{\mathcal{Y}}(X(\beta)) = \psi^{\mathrm{bl}}_{\mathcal{Y}} \prod_{j<k<n}\ \prod_{i < N_{jk}} b(\beta_j + \chi_j - \beta_k - \chi_k + i,\, k - j)\; b(\beta_j - \beta_k - 1 - i,\, k - j - 1)^{-1} .
+\]
+For $\beta = (\mu_0, \dots, \mu_{n-1})$ (\texttt{rowVec}) and $\lambda_j = \mu_j + \chi_j$, the factor for $(j, k)$ is the factor $\prod_{x < N_{jk}} b(\lambda_j - \lambda_k + x, k - j)/b(\mu_j - \mu_k - 1 - x, k - j - 1)$ of \ref{MWTab.pairProd}. The product here runs over $k < n$ and that of \texttt{pairProd} over $k < \texttt{rows}$. For $k \ge \min(n, \texttt{rows})$ no column contains $k$, since the entries are less than $n$ and less than \texttt{rows}, so $N_{jk} = 0$ (\texttt{N\_eq\_zero\_of\_ge}) and the factors are $1$. Hence the two products agree (\texttt{prod\_fin\_filter\_lt}, \texttt{prod\_range\_eq\_of\_eq\_one}).

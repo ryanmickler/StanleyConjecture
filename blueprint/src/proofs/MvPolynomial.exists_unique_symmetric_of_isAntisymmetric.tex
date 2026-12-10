@@ -1,0 +1,15 @@
+Write $a_\delta = \prod_{i<j} (X_i - X_j)$ for the Vandermonde product (\texttt{vandermondeProd}), and $p|_{X_i \mapsto X_j}$ for the substitution of $X_j$ for $X_i$ (\texttt{rename (replaceVar i j)}).
+
+\emph{Divisibility} (\texttt{vandermondeProd\_dvd\_of\_isAntisymmetric}). For $i < j$ the transposition $(i\,j)$ sends $p$ to $-p$. Applying $X_i \mapsto X_j$, which absorbs $(i\,j)$, gives $p|_{X_i \mapsto X_j} = -p|_{X_i \mapsto X_j}$, so $2\, p|_{X_i \mapsto X_j} = 0$ and $p|_{X_i \mapsto X_j} = 0$, since $R$ is a domain with $2 \neq 0$ (\texttt{rename\_replaceVar\_eq\_zero}). Every polynomial satisfies $X_i - X_j \mid p - p|_{X_i \mapsto X_j}$, by induction on $p$ (\texttt{X\_sub\_X\_dvd\_sub\_rename\_replaceVar}), so $X_i - X_j \mid p$. The factors of $a_\delta$ are split off one at a time by induction over the set of pairs $i < j$ (\texttt{prod\_X\_sub\_X\_dvd}): if $p = (X_i - X_j)\, p'$ and $(k, l) \neq (i, j)$ is another pair with $k < l$, then
+\[
+0 = p|_{X_k \mapsto X_l} = (X_i - X_j)|_{X_k \mapsto X_l} \cdot p'|_{X_k \mapsto X_l},
+\]
+and the first factor is nonzero because $X_k \mapsto X_l$ identifies $X_i$ and $X_j$ only for $(i, j) = (k, l)$ (\texttt{replaceVar\_eq\_replaceVar\_imp}). Hence $p'|_{X_k \mapsto X_l} = 0$ for the remaining pairs.
+
+\emph{Uniqueness.} If $p = a_\delta\, q = a_\delta\, q'$, then $q = q'$, since $a_\delta \neq 0$ (\texttt{vandermondeProd\_ne\_zero}) and $R[X]$ is a domain.
+
+\emph{Symmetry} (\texttt{isSymmetric\_of\_isAntisymmetric\_of\_eq\_mul}). The product $a_\delta$ is $\pm \det(X_i^k)$ (\texttt{vandermondeProd\_eq\_mul\_det}), and permuting the variables permutes the rows of this determinant, so $\sigma(a_\delta) = \operatorname{sign}(\sigma)\, a_\delta$ (\texttt{vandermondeProd\_isAntisymmetric}). For $p = a_\delta\, q$ and a permutation $\sigma$,
+\[
+\operatorname{sign}(\sigma)\, a_\delta\, q = \sigma(p) = \sigma(a_\delta)\, \sigma(q) = \operatorname{sign}(\sigma)\, a_\delta\, \sigma(q),
+\]
+and cancelling $\operatorname{sign}(\sigma)\, a_\delta$ gives $\sigma(q) = q$.

@@ -1,0 +1,13 @@
+Write $X = X(z)$ and $Y = Y(z)$ for the matrices \texttt{mulMat} of the point $z$, indexed by the cells of $\mu$, and $e_c$ for the standard basis vector of the cell $c$. They commute, so $f \mapsto f(X, Y)$ is a homomorphism of $\mathbb{C}$-algebras (\texttt{evalHom}), and $I(z)$ is its kernel (\texttt{pointIdeal\_eq\_ker}).
+
+\emph{Step 1} (\texttt{ev\_cellMono\_mulVec}). For every cell $c = (i, j)$ of $\mu$, $m_c(X, Y)\, e_{(0,0)} = X^j Y^i e_{(0,0)} = e_c$. If $(k+1, 0)$ is a cell, the column $(k, 0)$ of $Y$ is $e_{(k+1,0)}$ (\texttt{mulMat\_mulVec\_single}), so induction on $k$ gives $Y^i e_{(0,0)} = e_{(i,0)}$. In the same way the column $(i, l)$ of $X$ is $e_{(i,l+1)}$ when $(i, l+1)$ is a cell, and induction on $l$ gives $X^j e_{(i,0)} = e_{(i,j)}$.
+
+\emph{Step 2.} Let $\phi$ be the linear map $f \mapsto f(X, Y)\, e_{(0,0)}$ from $\mathbb{C}[x, y]$ to $\mathbb{C}^\mu$ (\texttt{phi}). By Step 1, $\phi(\sum_c g_c m_c) = g$ for every $g \in \mathbb{C}^\mu$ (\texttt{phi\_sum}). Moreover $f \in I(z)$ if and only if $\phi(f) = 0$ (\texttt{mem\_pointIdeal\_iff}): if $f(X, Y)\, e_{(0,0)} = 0$, then
+\[
+f(X, Y)\, e_c = f(X, Y)\, m_c(X, Y)\, e_{(0,0)} = m_c(X, Y)\, f(X, Y)\, e_{(0,0)} = 0
+\]
+for every cell $c$, so $f(X, Y) = 0$.
+
+\emph{Step 3.} The classes of the $m_c$ are linearly independent: if $\sum_c g_c m_c \in I(z)$, then $g = \phi(\sum_c g_c m_c) = 0$. They span: if $\mu$ is nonempty, $f - \sum_c \phi(f)_c\, m_c$ lies in $I(z)$ because $\phi$ of it is $\phi(f) - \phi(f) = 0$. If $\mu$ is empty, the matrices have size $0$, so $1 \in I(z)$ and the quotient is $0$.
+
+\emph{Step 4} (\texttt{dirVar\_mul\_mem}). By Step 1, $\phi(x\, m_c) = X e_c = \sum_b X_{bc} e_b = \phi(\sum_b X_{bc} m_b)$, so $x\, m_c - \sum_b X_{bc} m_b \in I(z)$ by Step 2. The same argument applies to $y$ and $Y$.

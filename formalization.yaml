@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT of formalization.yaml (v0.4), written before the library is imported.
+# Every `TODO` needs the author's answer or a number taken from the final repository.
+# See https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.4"
+
+project:
+  name: "Stanley's conjectures on Jack Littlewood–Richardson coefficients, and the Macdonald generalization of Ben Dali and D'Adderio"
+  description: >-
+    Lean 4 statements of Stanley's Conjectures 8.3 and 8.5 on the Littlewood–Richardson
+    coefficients of Jack symmetric functions, of the Macdonald form of Conjecture 8.5, of
+    Conjecture 3 of Ben Dali and D'Adderio, and of a general structure conjecture, together
+    with a library of Jack and Macdonald symmetric functions, Pieri rules and related
+    combinatorics, and partial results toward special cases. The conjectures are stated,
+    not proved. TODO: summarize the proved special cases once the final contents are fixed.
+  authors:
+    - "Ryan Mickler"
+  responsible_maintainers:
+    - "Ryan Mickler"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Some combinatorial properties of Jack symmetric functions"
+    authors: ["Richard P. Stanley"]
+    id: "Adv. Math. 77 (1989), 76-115"   # TODO: check volume and pages
+    type: "article"
+    location: "Conjectures 8.3 and 8.5"
+    relationship: "formalizes"
+  - title: "TODO: title of the Ben Dali–D'Adderio paper"
+    authors: ["Ben Dali", "D'Adderio"]    # TODO: full names as in the paper
+    id: "arXiv:2404.03904"
+    type: "article"
+    location: "Section 5.2.2, Conjecture 3 (v2)"
+    relationship: "formalizes"
+  - title: "TODO: title of arXiv:2401.01582"
+    authors: ["Ryan Mickler"]
+    id: "arXiv:2401.01582"
+    type: "article"
+    location: "Conjecture 1.7"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+  - title: "TODO: title of arXiv:2606.17822 (the congruences paper)"
+    authors: ["Ryan Mickler"]
+    id: "arXiv:2606.17822"
+    type: "article"
+    location: "Theorems 2 and 3, Propositions 5, 6 and 7, Lemma 8 (v3)"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+  - title: "Mickler - Unpublished notes 2026"
+    authors: ["Ryan Mickler"]
+    type: "unpublished notes"
+    relationship: "formalizes"
+    note: "Results and conjectures of the author's unpublished notes. Library comments refer to them as [Mickler, Unpublished notes 2026]."
+    author_endorsement: "participated"
+  # TODO: add the published works whose results are cited as `sorry` (Knop–Sahi, Fogarty, ...),
+  # or list them under status.main_results[].literature_dependencies.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO", "math.RT"]          # TODO: confirm
+  msc2020: ["05E05", "05E10"]            # TODO: confirm
+
+status:
+  scope: >-
+    Lean statements of Stanley's Conjectures 8.3 and 8.5, of the Macdonald form of 8.5, of the
+    Ben Dali–D'Adderio Conjecture 3 and of Mickler's Conjectures 1.5 and 1.7; a library of Jack and
+    Macdonald symmetric functions; proofs of Stanley's Conjecture 8.3 for nu = (2, 1^k) (up to
+    cited results), of the Macdonald results of arXiv:2606.17822v3, and of conditional forms of
+    Conjecture 8.5. HIGHLIGHTS.md gives the status of each result.
+  sorry_count: 13                        # scripts/sorry_report.py at the last build; update at the release commit
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+  main_results:
+    - declaration: "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"
+      file: "StanleyConj/Hook21Target.lean"
+      sorry_count: 9
+      axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+      literature_dependencies:
+        - statement: "Additivity and positivity of multidegrees"
+          source: "Knutson–Miller 2005, Theorem I.7.1 and Theorem D"
+        - statement: "Irreducibility of nested Hilbert schemes"
+          source: "Gangopadhyay–Rasul–Sebastian, arXiv:2209.09003v2, Theorem 3.8"
+        - statement: "Four lemmas of commutative algebra (tags 00MG, 00TF, 00TS, 033B)"
+          source: "The Stacks Project"
+        - statement: "The product of the strata classes (published without proof)"
+          source: "Grojnowski 1996; Costello–Grojnowski, arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2"
+        - statement: "Jack fixed-point theorem"
+          source: "Nakajima, arXiv:1401.6782v1, Theorem 3.18"
+    - declaration: "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists"
+      file: "StanleyConj/Conjectures.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "mickler_2606_17822v3_thm_3_laurent_shift_iff"
+      file: "StanleyConj/MacShiftLaurentMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "macdonald1995_vi_sec_10_jack_exists_unique"
+      file: "StanleyConj/JackLimitMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"                    # TODO: manual | copilot | agent | autonomous | other
+      models: []                         # TODO
+      framework: "Claude Code"
+      tool_setup: ""                     # TODO
+      cost:
+        wall_time: ""                    # TODO
+        spend_usd: ""                    # TODO
+        hardware: ""                     # TODO
+  spend_usd: ""                          # TODO
+  notes: ""                              # TODO
+
+fidelity:
+  divergences: ""                        # TODO: places where the Lean statements differ from the sources
+
+review:
+  status: "self-assessed"                # TODO: confirm; unchecked | agent-reviewed | self-assessed | ...
+  reviewers: []
+  notes: "The conventions of the definitions are checked against exact Sage computations in checks/."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Stanley (1989), Conjecture 8.3"
+      lean: "stanley1989_conj_8_3_nonnegativity"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Stanley (1989), Conjecture 8.5"
+      lean: "stanley1989_conj_8_5_c1_hook_product"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Mickler, arXiv:2401.01582 v3, Conjecture 1.5 (Stanley diagrams of weight 0)"
+      lean: "mickler_2401_01582v3_conj_1_5_c1_diagram_exists"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Macdonald form of Conjecture 8.5 (Unpublished notes 2026)"
+      lean: "stanley_conj_8_5_macdonald_c1_common_diagram_exists"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Macdonald c = 1 conjecture (Unpublished notes 2026)"   # TODO: confirm that this is to be public
+      lean: "macdonald_c1_diagram_value_exists"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Ben Dali–D'Adderio, Conjecture 3"
+      lean: "bendali_daddario_2404_03904v2_conj_3_nonnegativity"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+    - source: "Mickler, arXiv:2401.01582, Conjecture 1.7"
+      lean: "mickler_2401_01582v3_conj_1_7_general_structure_jack"
+      module: "StanleyConj/Conjectures.lean"
+      status: "in-progress"
+
+acknowledgements: ""

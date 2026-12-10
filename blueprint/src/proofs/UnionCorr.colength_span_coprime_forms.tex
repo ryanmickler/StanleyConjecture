@@ -1,0 +1,18 @@
+Let $J = (f, g)$, let $\mathrm{high}(m)$ and $\mathrm{low}(m)$ be the subspaces of the polynomials all of whose monomials have total degree at least $m$, respectively less than $m$, so that $\mathrm{high}(m) = \mathfrak{m}^m$ and $\mathrm{low}(m)$ is a complement of dimension $T(m) = m(m+1)/2$ (see \ref{UnionCorr.finrank_quot_maxIdeal0_pow}). Subtraction of natural numbers is truncated at $0$.
+
+\emph{Step 0.} $g \neq 0$. Otherwise $f$, being prime to $0$, is a unit, but $f \in \mathrm{high}(1)$ since $a \ge 1$, and no element of $\mathrm{high}(1)$ is a unit (\texttt{DFails.not\_isUnit\_of\_mem\_high\_one}).
+
+\emph{Step 1, truncation} (\texttt{DFails.trunc}). For $p = c f + d g \in J$ and every $n$, split $c = c_1 + c_2$ with $c_1 \in \mathrm{low}(n - a)$, $c_2 \in \mathrm{high}(n - a)$, and $d = d_1 + d_2$ in the same way with $n - b$. Then $p - (f c_1 + g d_1) = f c_2 + g d_2 \in \mathrm{high}(n)$.
+
+\emph{Step 2.} Let $\phi \colon \mathrm{low}(n-a) \times \mathrm{low}(n-b) \to \mathbb{C}[x, y]$ be $(u, v) \mapsto f u + g v$. Its image is $J \cap \mathrm{low}(n)$ (\texttt{DFails.range\_phi}): for $p \in J \cap \mathrm{low}(n)$, Step 1 gives $(u, v)$ with $p - \phi(u, v)$ in both $\mathrm{low}(n)$ and $\mathrm{high}(n)$, hence $0$. Its kernel is the image of the injective map $h \mapsto (g h, -f h)$ on $\mathrm{low}(n - a - b)$ (\texttt{DFails.ker\_phi}, \texttt{DFails.psi\_injective}): if $f u + g v = 0$, then $g$ divides $f u$, hence $u$, since $f$ and $g$ are coprime. Writing $u = g h$ gives $v = -f h$, and $h \in \mathrm{low}(n - a - b)$ because $g h \in \mathrm{low}(n - a)$ with $g$ a nonzero form of degree $b$ (\texttt{DFails.mem\_low\_of\_mul}). By rank and nullity (\texttt{DFails.finrank\_spanJ\_inf\_low}),
+\[
+\dim (J \cap \mathrm{low}(n)) + T(n - a - b) = T(n - a) + T(n - b).
+\]
+
+\emph{Step 3.} $\mathrm{low}(n) + (J + \mathrm{high}(n))$ is the whole ring, and $\mathrm{low}(n) \cap (J + \mathrm{high}(n)) = J \cap \mathrm{low}(n)$ by Step 1 (\texttt{DFails.low\_inf\_sup\_le}). Hence (\texttt{DFails.quot\_spanJ\_sup\_high})
+\[
+\dim \mathbb{C}[x, y]/(J + \mathfrak{m}^n) + \dim (J \cap \mathrm{low}(n)) = T(n).
+\]
+For $n \ge a + b - 1$, $T(n-a) + T(n-b) + a b = T(n) + T(n-a-b)$ (\texttt{DFails.tri\_identity}), so with Step 2, $\dim \mathbb{C}[x, y]/(J + \mathfrak{m}^n) = a b$ (\texttt{DFails.finrank\_quot\_spanJ\_sup\_high}).
+
+\emph{Step 4.} Let $N = a + b - 1$. For $n \ge N$, $J + \mathfrak{m}^n \subseteq J + \mathfrak{m}^N$ and both have codimension $a b$, so they are equal. For $p \in \mathfrak{m}^N$, choose $n \ge N$ larger than the degree of $p$. Then $p \in \mathrm{low}(n) \cap (J + \mathfrak{m}^N) = \mathrm{low}(n) \cap (J + \mathfrak{m}^n) \subseteq J$ by Step 3. So $\mathfrak{m}^N \subseteq J$, hence $J + \mathfrak{m}^N = J$, and Step 3 with $n = N$ gives $\dim \mathbb{C}[x, y]/J = a b$.

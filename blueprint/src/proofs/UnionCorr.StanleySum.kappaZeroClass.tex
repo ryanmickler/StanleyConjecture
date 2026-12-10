@@ -1,0 +1,11 @@
+Let $c_A$ be the multiplicities of the hypothesis \ref{UnionCorr.StanleySum.StanleyDegeneration}, so that $[TC_T] = [V_T]\sum_A c_A\prod_{b \in A}(U_b + \sigma)\prod_{b \notin A}(-L_b + \sigma)$, and write $N = |\lambda|$.
+
+\emph{Step 1.} By \ref{UnionCorr.StanleySum.signedSum_eq_lrCoeff} and $(-1)^{|D(A)|} = (-1)^N(-1)^{|A^c|}$ (\texttt{Aux.neg\_one\_pow\_weight}), $\sum_A (-1)^N(-1)^{|A^c|} c_A = c^\lambda_{\mu\nu}$. Multiplying by $(-1)^N$ gives $\sum_A (-1)^{|A^c|} c_A = (-1)^N c^\lambda_{\mu\nu}$.
+
+\emph{Step 2.} On the plane $\kappa = 0$, where $\sigma = -(\varepsilon_1 + \varepsilon_2)/2$ (\texttt{kappaSpec}), with $a$, $l$ the arm and the leg of $b$,
+\[
+U_b + \sigma \mapsto (a+1)\varepsilon_1 - l\,\varepsilon_2 - \tfrac12(\varepsilon_1 + \varepsilon_2) = \ell_b, \qquad -L_b + \sigma \mapsto -a\,\varepsilon_1 + (l+1)\varepsilon_2 - \tfrac12(\varepsilon_1 + \varepsilon_2) = -\ell_b
+\]
+(\texttt{Aux.kappaSpec\_boxU}, \texttt{Aux.kappaSpec\_boxL}). So the term of $A$ restricts to $(-1)^{|A^c|} c_A\prod_b \ell_b$, the product over all boxes.
+
+\emph{Step 3.} Restricting the degeneration formula to $\kappa = 0$ and summing the terms of Step 2 with Step 1 gives $[TC_T] = [V_T]\cdot(-1)^N c^\lambda_{\mu\nu}\prod_b \ell_b$ on that plane.

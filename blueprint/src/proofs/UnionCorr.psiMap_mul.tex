@@ -1,0 +1,14 @@
+Write $p_d$ for the power sum of the partition with multiplicities $d$, $|d| = \sum_k k\, d_k$ for its size, $f_d$ for the coefficient of $p_d$ in $f$, $c_d = \prod_k d_k!$, and $[\mathfrak{N}_d]$ for \texttt{NLoc} $d$. Then $\Psi(f) = \sum_{d} f_d\, c_d\, [\mathfrak{N}_d]$, and $\Psi$ is linear (\texttt{PsiProofs.psiLin}).
+
+Let $N$ be the sum of the largest $|d|$ with $f_d \neq 0$ and the largest $|e|$ with $g_e \neq 0$, and let $S$ be the finite set of the partitions of size at most $N$. Since $[\mathfrak{N}_d]$ vanishes at the partitions of size different from $|d|$, the functions $\Psi(f)$, $\Psi(g)$ and the $[\mathfrak{N}_d]$, $[\mathfrak{N}_e]$ with $f_d \neq 0$, $g_e \neq 0$ vanish outside $S$ (\texttt{psiMap\_support}, \texttt{NLoc\_support}). On functions that vanish outside $S$, $\star$ is the bilinear map \texttt{corrBil} $S$, the finite double sum over $S \times S$ (\texttt{corrProd\_eq\_corrBil}).
+
+Expand $f g = \sum_{d, e} f_d\, g_e\, p_{d+e}$. By linearity of $\Psi$ and bilinearity of \texttt{corrBil} $S$,
+\[
+\Psi(f g) = \sum_{d, e} f_d\, g_e\, c_{d+e}\, [\mathfrak{N}_{d+e}], \qquad
+\Psi(f) \star \Psi(g) = \sum_{d, e} f_d\, c_d\, g_e\, c_e\, [\mathfrak{N}_d] \star [\mathfrak{N}_e] .
+\]
+By Theorem A.2 (\ref{UnionCorr.NProduct}), $[\mathfrak{N}_d] \star [\mathfrak{N}_e] = \prod_k \binom{d_k + e_k}{d_k}\, [\mathfrak{N}_{d+e}]$, and the two sums agree term by term because
+\[
+c_d\, c_e \prod_k \binom{d_k + e_k}{d_k} = c_{d+e}
+\]
+(\texttt{PsiProofs.factProd\_mul}), the product over $k$ of $\binom{d_k+e_k}{d_k}\, d_k!\, e_k! = (d_k + e_k)!$.

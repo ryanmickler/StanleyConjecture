@@ -1,0 +1,15 @@
+Write $t_{ij} = \mathrm{row}_i + \mathrm{col}_j$, let $V = \prod_{j < j'} (\mathrm{col}_j - \mathrm{col}_{j'})$ be the Vandermonde product in the column variables (\texttt{Vp}), and for a column $j$ put
+\[
+S_j = \prod_i (t_{ij} - \beta), \quad R_j = \prod_i \prod_{j' \neq j} t_{ij'}, \quad E_j = \prod_{j' \neq j} (\mathrm{col}_j - \mathrm{col}_{j'} + \beta), \quad D_j = \prod_{j' \neq j} (\mathrm{col}_j - \mathrm{col}_{j'})
+\]
+(\texttt{Sp}, \texttt{Rp}, \texttt{Ep}, \texttt{Dp}).
+
+\emph{Step 1} (\texttt{Dp\_dvd\_Vp}). $V$ changes sign under the exchange of $\mathrm{col}_j$ and $\mathrm{col}_{j'}$, so it vanishes under the substitution $\mathrm{col}_j \mapsto \mathrm{col}_{j'}$ (\texttt{rename\_replaceVar\_eq\_zero}, which uses $2 \neq 0$). The factors of $D_j$ are distinct differences of variables, so $D_j$ divides $V$ (\texttt{prod\_X\_sub\_X\_dvd}). Let $W_j = V / D_j$ (\texttt{Wp}).
+
+\emph{Step 2} (\texttt{algebraMap\_Pp}). Let $P = \sum_j S_j R_j E_j W_j$ (\texttt{Pp}). In the fraction field, $V \cdot \texttt{WuF}\,n = P$: in the term $j$ of $V \prod_{i,j'} t_{ij'} \cdot \mathfrak{g}^J_n$, the product $\prod_{i,j'} t_{ij'}$ is $(\prod_i t_{ij}) R_j$, the factor $\prod_i t_{ij}$ cancels the denominators of $\prod_i (t_{ij} - \beta)/t_{ij}$, and $V / D_j = W_j$.
+
+\emph{Step 3} (\texttt{rename\_Pp}). A permutation $\tau$ of the columns, acting by $\mathrm{col}_j \mapsto \mathrm{col}_{\tau(j)}$, sends $S_j, R_j, E_j, D_j$ to $S_{\tau(j)}, R_{\tau(j)}, E_{\tau(j)}, D_{\tau(j)}$ and $V$ to $\operatorname{sgn}(\tau) V$. Cancelling $D_{\tau(j)} \neq 0$ in $V = D_j W_j$ shows that it sends $W_j$ to $\operatorname{sgn}(\tau) W_{\tau(j)}$. Reindexing the sum gives $\tau(P) = \operatorname{sgn}(\tau) P$. In particular $P$ changes sign under every transposition of two columns (\texttt{rename\_swap\_Pp}).
+
+\emph{Step 4} (\texttt{Vp\_dvd\_Pp}). As in Step 1, $P$ vanishes under $\mathrm{col}_j \mapsto \mathrm{col}_{j'}$ for all $j < j'$, and \texttt{prod\_X\_sub\_X\_dvd} applied to the factors of $V$ gives $V \mid P$. Let $Q = P / V$.
+
+\emph{Step 5.} $S_j$, $R_j$, $E_j$ are homogeneous of degrees $n$, $n(n-1)$, $n-1$, and $W_j$ is homogeneous of degree $\binom{n}{2} - (n-1)$, because $D_j W_j = V$ with $V$ homogeneous of degree $\binom{n}{2}$ (\texttt{Wp\_isHomogeneous}). So $P$ is homogeneous of degree $n + n(n-1) + (n-1) + \binom{n}{2} - (n-1) = n^2 + \binom{n}{2}$ (\texttt{Pp\_isHomogeneous}, \texttt{deg\_identity}). If $p \neq 0$ is homogeneous of degree $m$ and $pq$ is homogeneous of degree $N$, then $q$ is homogeneous of degree $N - m$ (\texttt{isHomogeneous\_of\_mul\_left}). Applied to $V \neq 0$ and $VQ = P$, this shows that $Q$ is homogeneous of degree $n^2$. Finally $V \cdot Q = P = V \cdot \texttt{WuF}\,n$ in the fraction field and $V \neq 0$, so the image of $Q$ is $\texttt{WuF}\,n$.

@@ -1,0 +1,9 @@
+Here $A_i(x; t) = \prod_{j \neq i} (t x_i - x_j)/(x_i - x_j)$ and $S(x, y) = \sum_i A_i(x; t) \prod_j (1 - x_i y_j)/(1 - t x_i y_j)$.
+
+If $t = 1$, every $A_i(x; 1)$ and every factor $(1 - x_i y_j)/(1 - x_i y_j)$ is $1$, so $S(x, y) = n = S(y, x)$ (\texttt{kernelSum\_one}).
+
+Let $t \neq 1$. Apply \texttt{Lagrange.sum\_prod\_sub\_div\_prod\_sub\_eq\_one} to the $2n + 1$ nodes $0$, $x_i$, $1/(t y_j)$, which are distinct by the hypotheses (\texttt{kernelNode\_injective}), and to the $2n$ roots $x_k / t$, $1/y_j$. It says that $\sum_v \prod_w (v - w) / \prod_{v' \neq v} (v - v') = 1$, the sum over the nodes $v$, the product over the roots $w$ and the other nodes $v'$, because this sum is the leading coefficient of the monic polynomial $\prod_k (z - x_k/t) \prod_j (z - 1/y_j)$ of degree $2n$ (\texttt{Lagrange.sum\_div\_prod\_sub\_eq\_coeff}). The term of the node $0$ is $1$ (\texttt{kernelNode\_term\_none}), the term of $x_i$ is $(t - 1)\, A_i(x; t) \prod_j (1 - x_i y_j)/(1 - t x_i y_j)$ (\texttt{kernelNode\_term\_inl}), and the term of $1/(t y_j)$ is $(1 - t)\, A_j(y; t) \prod_i (1 - y_j x_i)/(1 - t y_j x_i)$ (\texttt{kernelNode\_term\_inr}). Hence (\texttt{kernelSum\_node\_identity})
+\[
+1 + (t - 1)\, S(x, y) + (1 - t)\, S(y, x) = 1 ,
+\]
+so $(t - 1)\bigl(S(x, y) - S(y, x)\bigr) = 0$, and $t \neq 1$ gives $S(x, y) = S(y, x)$.

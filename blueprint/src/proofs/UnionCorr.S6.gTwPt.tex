@@ -1,0 +1,17 @@
+The claim is Cauchy--Binet for $\Lambda^3$: for a $6 \times 6$ complex matrix $g$ and vectors $v_0, v_1, v_2 \in \mathbb{C}^6$, $\Lambda^3 g$ sends $v_0 \wedge v_1 \wedge v_2$ to $g v_0 \wedge g v_1 \wedge g v_2$. Here a coordinate $m$ of $V'_3 \oplus \mathbb{C}$ is labelled by the $3$-subset $J(m) = \{J_0(m) < J_1(m) < J_2(m)\}$ of $\{0, \dots, 5\}$ (\texttt{plSet}, \texttt{plT}), $\varepsilon_m \in \{\pm 1\}$ is its sign (\texttt{eps}), the point $v_0 \wedge v_1 \wedge v_2$ (\texttt{wPt}) has the coordinates $\varepsilon_m \det\bigl((v_b)_{J_a(m)}\bigr)_{a,b}$ (\texttt{wedge3\_plSet}), and $\Lambda^3 g$ acts by
+\[
+(\Lambda^3 g\, z)_m = \varepsilon_m \sum_{m'} \operatorname{minor}_g\bigl(J(m), J(m')\bigr)\, \varepsilon_{m'}\, z_{m'}
+\]
+(\texttt{gT}), where $\operatorname{minor}_g(J, K)$ is the minor of $g$ in the rows $J$ and the columns $K$ (\texttt{minorG}, \texttt{minorG\_plSet}).
+
+\emph{Step 1: Cauchy--Binet} (\texttt{cb3}). For a $3 \times 6$ matrix $A$ and $v_0, v_1, v_2 \in \mathbb{C}^6$,
+\[
+\det\Bigl(\sum_k A_{ak}\, (v_b)_k\Bigr)_{a,b} = \sum_{m} \det\bigl(A_{a, J_b(m)}\bigr)_{a,b}\, \det\bigl((v_b)_{J_a(m)}\bigr)_{a,b},
+\]
+the sum over the 20 coordinates. Mathlib has no Cauchy--Binet formula, and \texttt{cb3} is proved as an identity of polynomials in the 36 entries: the sum over the coordinates is written out (\texttt{sum\_YCoord3}), and both sides are expanded.
+
+\emph{Step 2: the coordinate $m$.} The coordinate $m$ of $g v_0 \wedge g v_1 \wedge g v_2$ is $\varepsilon_m \det\bigl(\sum_k g_{J_a(m), k}\, (v_b)_k\bigr)_{a,b}$. By Step 1 with $A$ the rows $J_0(m), J_1(m), J_2(m)$ of $g$ it is
+\[
+\varepsilon_m \sum_{m'} \operatorname{minor}_g\bigl(J(m), J(m')\bigr)\, \det\bigl((v_b)_{J_a(m')}\bigr)_{a,b} .
+\]
+The coordinate $m$ of $\Lambda^3 g\,(v_0 \wedge v_1 \wedge v_2)$ is the same sum with the factor $\varepsilon_{m'} \cdot \varepsilon_{m'}$ in the term $m'$, and $\varepsilon_{m'}^2 = 1$ (\texttt{eps\_sq}).

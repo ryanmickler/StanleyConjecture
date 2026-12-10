@@ -1,0 +1,13 @@
+The claim is that \texttt{ClassStrip} (\ref{UnionCorr.Zeta.ClassStrip}) implies \texttt{JackLink} (\ref{UnionCorr.Zeta.JackLink}). Let $P$ be the family of Jack functions and $T = (\mu, \nu; \lambda)$ an L-shaped triple, with $\nu = (2, 1^k)$ and $n$ strip columns, so that $|\lambda| = |\mu| + |\nu|$ (\texttt{hook21\_size}). Write $N = |\lambda|$, $\varepsilon = (-1)^{\binom{n}{2}}$, $\operatorname{ev}$ for the restriction to $\mathbb{T}$ followed by $\varepsilon_1 = \alpha$, $\varepsilon_2 = -1$ (\texttt{evalJack}), $[TC_T]$ and $[V_T]$ for the classes of the tangent cone and of the tangent space in the chart space (\ref{UnionCorr.classTC}, \texttt{classTS}), $C = \operatorname{ev}\bigl([\mathcal{P}]\big|_{\mathrm{strip}_T}\bigr)$ for the class $[\mathcal{P}]$ (\ref{Geo.classP}) at the characters \texttt{stripHom} (\ref{UnionCorr.KTT.stripHom}), and $\Pi = \prod_{w \in E} \operatorname{ev}(w)$ for the product over the multiset $E$ of \ref{UnionCorr.Zeta.extWeights}.
+\begin{enumerate}
+\item $\operatorname{ev}[TC_T] = (-1)^N g_T \cdot \operatorname{ev}[V_T]$, by \ref{UnionCorr.unionJack}.
+\item $\operatorname{ev}[TC_T] = \operatorname{ev}[V_T] \cdot C \cdot \Pi$, by the hypothesis \texttt{ClassStrip}.
+\item $\operatorname{ev}[V_T] \neq 0$ (\ref{UnionCorr.tangentSpaceNonzero}). Cancelling it from (1) and (2) gives $(-1)^N g_T = C \cdot \Pi$, and since $((-1)^N)^2 = 1$, $g_T = (-1)^N\, C \cdot \Pi$.
+\item $(-1)^N \varepsilon\, \Pi = F^J_T\, O^J$, by \ref{UnionCorr.Zeta.extSign}, with $F^J_T$ and $O^J$ the factors \ref{UnionCorr.Zeta.extProdJ} and \ref{UnionCorr.Zeta.obsJ}.
+\item $P_C(T) = \varepsilon\, C$ (\texttt{PCat\_eq}), since the zeta characters are $\mathrm{strip}_T \circ \rho^*$ and $\rho^*$ fixes $[\mathcal{P}]$ (\texttt{zetaHom\_eq}, \ref{UnionCorr.Zeta.classPReversal}), as in item (2) of the proof of \ref{UnionCorr.Zeta.Assembly.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_jack_link}.
+\end{enumerate}
+Hence, with $\varepsilon^2 = 1$ (\texttt{eps\_mul\_eps}),
+\[
+F^J_T\, O^J\, P_C(T) = (-1)^N \varepsilon\, \Pi \cdot \varepsilon\, C = (-1)^N\, C \cdot \Pi = g_T .
+\]
+Items (1), (2) and (4)--(5) are the four lines of the proof of Theorem 6.1 of the zeta report, in the chart space. \ref{Geo.classP_eq_eps_PC} is not used, since $P_C(T)$ is defined as $\varepsilon\, [\mathcal{P}]$ at the zeta characters.

@@ -1,0 +1,12 @@
+Let $\varphi$ be the substitution $\mathrm{col}_c \mapsto \beta - \mathrm{row}_a$ (\texttt{substCol}), and let $\iota = \texttt{rename}\,(\texttt{skipVar}\ a\ c)$ be the map that sends $\mathrm{row}_i$, $\mathrm{col}_j$, $\beta$ of the lattice of size $m$ to $\mathrm{row}_{a.\mathrm{succAbove}(i)}$, $\mathrm{col}_{c.\mathrm{succAbove}(j)}$, $\beta$, and also its extension to the fraction fields (\texttt{skipFrac}). Since $t_{ac} - \beta = \mathrm{col}_c - (\beta - \mathrm{row}_a)$, as in \ref{Geo.WuF_lattice_wall} it suffices to show $\varphi(q) = \varphi\bigl(\prod_{\mathrm{cross}} t_{ij} \cdot \iota(q')\bigr)$, where $\varphi(q)$ is computed in the fraction field by regular values (\texttt{RegAt}).
+
+\emph{Step 1} (\texttt{regAt\_gJ\_reverse}). $\mathfrak{g}^J_{m+1}$ is regular along $\varphi$ with value $\iota(\mathfrak{g}^J_m)$. The images of the denominators $t_{ij}$ and $\mathrm{col}_j - \mathrm{col}_{j'}$, $j \neq j'$, are nonzero (\texttt{rev\_tt\_ne\_zero}, \texttt{rev\_col\_ne\_zero}), so $\mathfrak{g}^J_{m+1}$ is regular with value the sum of the images of its terms. The term $j = c$ has value $0$, since its factor $i = a$ has numerator $\varphi(t_{ac} - \beta) = 0$ (\texttt{rev\_lin\_tt\_sub}). For $j = c.\mathrm{succAbove}(k)$,
+\[
+\varphi(\mathrm{col}_j - \mathrm{col}_c + \beta) = t_{aj}, \qquad \varphi(\mathrm{col}_j - \mathrm{col}_c) = t_{aj} - \beta
+\]
+(\texttt{rev\_lin\_col\_add}, \texttt{rev\_lin\_col\_sub}). So the factor $(t_{aj} - \beta)/t_{aj}$ of the row $i = a$ and the factor $t_{aj}/(t_{aj} - \beta)$ of $j' = c$ multiply to $1$. The remaining factors do not involve $\mathrm{col}_c$, and they are the images under $\iota$ of the factors of the term $k$ of $\mathfrak{g}^J_m$.
+
+\emph{Step 2.} $\texttt{WuF}\,(m+1) = \prod_{i,j} t_{ij} \cdot \mathfrak{g}^J_{m+1}$ is regular with value $\varphi(\prod_{i,j} t_{ij}) \cdot \iota(\mathfrak{g}^J_m)$. The product over the lattice of size $m+1$ is $\prod_{\mathrm{cross}} t_{ij} \cdot \iota\bigl(\prod_{i,j} t_{ij}\bigr)$ with the second product over the lattice of size $m$ (\texttt{prod\_tt\_eq\_cross\_mul\_rename}), and $\varphi$ fixes the image of $\iota$, because $\mathrm{col}_c$ is not in the image of \texttt{skipVar} (\texttt{substCol\_rename}). With $\texttt{WuF}\,m = \prod_{i,j} t_{ij} \cdot \mathfrak{g}^J_m$ equal to the image of $q'$,
+\[
+\varphi(q) = \varphi\Bigl(\prod_{\mathrm{cross}} t_{ij}\Bigr) \cdot \iota(q') = \varphi\Bigl(\prod_{\mathrm{cross}} t_{ij} \cdot \iota(q')\Bigr).
+\]

@@ -1,0 +1,9 @@
+Here $\varpi$ (\texttt{MacCongruence.varpi}) is the ring automorphism of $\Lambda_{\mathbb{Q}(q,t)}$ that acts on scalars by $\sigma \colon q \mapsto t^{-1}$, $t \mapsto q^{-1}$ and sends $p_k$ to $\gamma_k p_k$ with $\gamma_k = (1 - t^{-k})/(1 - q^k) = -t^{-k} (1 - t^k)/(1 - q^k)$ (\texttt{gammaK\_eq}, \texttt{varpi\_pNat}). The proof is by strong induction on $n$. For $n = 0$, $e_0 = g_0 = 1$. For $n + 1$, Newton's identity (\texttt{eFun\_eq}) and the recursion VI (2.8) (\texttt{gFun\_succ}) are
+\[
+e_{n+1} = \frac{(-1)^{n}}{n+1} \sum_{r=0}^{n} (-1)^{n-r} e_{n-r}\, p_{r+1}, \qquad g_{n+1} = \frac{1}{n+1} \sum_{r=0}^{n} \frac{1 - t^{r+1}}{1 - q^{r+1}}\, p_{r+1}\, g_{n-r} .
+\]
+Apply $\varpi$ to the first. By the induction hypothesis, $\varpi(e_{n-r}) = (-t)^{-(n-r)} g_{n-r}$, and $\varpi(p_{r+1}) = -t^{-(r+1)} \frac{1 - t^{r+1}}{1 - q^{r+1}}\, p_{r+1}$. The scalar in front of $\frac{1 - t^{r+1}}{1 - q^{r+1}}\, p_{r+1}\, g_{n-r}$ is
+\[
+(-1)^{n} (-1)^{n-r} (-t)^{-(n-r)} \cdot \bigl(-t^{-(r+1)}\bigr) = (-t)^{-(n+1)}
+\]
+for every $r$, so $\varpi(e_{n+1}) = (-t)^{-(n+1)} g_{n+1}$.

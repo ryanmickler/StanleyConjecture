@@ -1,0 +1,5 @@
+Fix a triple $T$ and evaluate the hypothesis \ref{UnionCorr.TangentSpaceKPoly} at $u = q$, $v = 1/t$ (\texttt{StairTC.kEval\_altSumM}, \texttt{StairTC.kEval\_delta0}):
+\[
+\mathcal{K}(V_T)(q, t^{-1})\cdot\prod_{\gamma \in V_T}(\cdots) = \prod_{v \in A_T}(1 - q^{a_v} t^{-b_v}),
+\]
+where $(a_v, b_v)$ are the coefficients of $\varepsilon_1$, $\varepsilon_2$ in the weight of the coordinate $v$ of the chart space $A_T$. These are not both $0$, since the weight is nonzero and has no total degree part (\texttt{wT\_ne\_zero}, \texttt{wT\_deg}), so $q^{a_v}t^{-b_v} \neq 1$ (\texttt{macQ\_zpow\_mul\_ne\_one}) and the right side is nonzero. Hence $\mathcal{K}(V_T)(q, t^{-1}) \neq 0$. The same argument appears inside \ref{UnionCorr.StairTC.staircaseMac_of_unionMac}.

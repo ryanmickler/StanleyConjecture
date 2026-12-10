@@ -1,0 +1,11 @@
+Rows are numbered from $0$, $\delta = (n-1, \dots, 1, 0)$, $a_\delta = \prod_{i<j}(X_i - X_j)$ and $D = D_n^r m_\lambda$. For $\mathrm{IsDom}$, see the proof of \ref{SymFun.macdonald1995_vi_eq_3_7_macd_triangular}.
+
+By Steps 1 and 2 of that proof, every monomial $x^d$ of $D$ has $\mathrm{IsDom}(d, \lambda)$ (\texttt{isDom\_of\_coeff\_macD\_msymmPoly\_ne\_zero}). Let $x^e$ be a monomial of $a_\delta$ and $x^d$ a monomial of $D$ with $e + d = \lambda + \delta$. Since $\mathrm{IsDom}(e, \delta)$ and $\mathrm{IsDom}(d, \lambda)$, comparing the sums over the first $k$ indices for $k = 0, \dots, n$ gives $e = \delta$ and $d = \lambda$ (\texttt{eq\_of\_isDom\_of\_add\_eq}). Hence (\texttt{coeff\_vandermondeProd\_mul\_of\_isDom})
+\[
+[x^{\lambda + \delta}](a_\delta D) = [x^\delta] a_\delta \cdot [x^\lambda] D .
+\]
+On the other side, $a_\delta D = \sum_{|I| = r} (T_{t, x_I} a_\delta)(T_{q, x_I} m_\lambda)$ (\texttt{vandermondeProd\_mul\_macD}). In each summand only the pair $(x^\delta, x^\lambda)$ contributes to $x^{\lambda + \delta}$, by the same argument, and $T_{t, x_I}$ and $T_{q, x_I}$ multiply the coefficients of $x^\delta$ and $x^\lambda$ by $t^{\sum_{i \in I} (n - 1 - i)}$ and $q^{\sum_{i \in I} \lambda_i}$ (\texttt{coeff\_shiftOp}). So (\texttt{coeff\_macDNum\_msymmPoly\_self})
+\[
+[x^{\lambda + \delta}](a_\delta D) = [x^\delta] a_\delta \cdot \sum_{|I| = r} \prod_{i \in I} q^{\lambda_i}\, t^{n-1-i} .
+\]
+Cancelling $[x^\delta] a_\delta = \pm 1$ (\texttt{coeff\_rhoVec\_vandermondeProd\_ne\_zero}) gives the result.

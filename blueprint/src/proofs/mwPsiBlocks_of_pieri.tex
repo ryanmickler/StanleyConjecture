@@ -1,0 +1,13 @@
+Let $n = \texttt{rows}$, let $Y'$ be the multiset of the nonempty columns of $Y$, with content $\chi$ (the same as that of $Y$, \texttt{hchi}), and for $N \ge 0$ let $\beta_N = (0, -N, -2N, \dots, -(n-1)N)$ (\texttt{stair}). The multiset $Y'$ has entries less than $n$, the column condition and the shape $\nu$, so Theorem 7.3 (\ref{PairForm.Phi_eq_R}, with \ref{macdonald1995_vi_eq_4_9_one_row_holds} and \ref{macdonald1995_vi_eq_4_15_d1_eigenvalue_holds}) gives
+\[
+\Phi_{\nu, \chi}(X(\beta_N)) = R_{Y'}(X(\beta_N)) \qquad (N \ge 0).
+\]
+Say that a function $g$ of $N$ has the value $c$ at $u = 0$ (\texttt{MWLimit.Lim}) if, for all large $N$, $g(N)$ is the value at $u = q^N$ of a fraction $A(u)/B(u)$ of polynomials over $\mathbb{Q}(q,t)$ with $B(0) \neq 0$ and $c = A(0)/B(0)$. Values at $u = 0$ are compatible with sums and products (\texttt{Lim.add}, \texttt{Lim.mul}, \texttt{Lim.sum}, \texttt{Lim.prod}).
+
+\begin{enumerate}
+\item For $j < k$, $d = k - j \ge 1$ and $\gamma \in \mathbb{Z}^n$, at $X(\beta_N + \gamma)$ the factor $G^{(e,v)}_{jk}$ is $b(Nd + c_1, d)\, b(Nd + c_2, d - 1)^{-1}$ with $b(Nd + c, l) = (1 - u^d q^c t^{l+1})/(1 - u^d q^{c+1} t^l)$ and $u = q^N$. So it has the value $1$ at $u = 0$ (\texttt{lim\_macB}, \texttt{lim\_macB\_inv}, \texttt{lim\_Gfac}).
+\item Hence $\Psi_S$ and the weights $W_{(S_i)}$ of Definition 6.2 have the value $1$ (\texttt{lim\_PsiSet}, \texttt{lim\_W}), and $W_{\chi, \kappa}$ has the value $[x^\chi]\, e_{\kappa_1} \cdots e_{\kappa_p}$, by the recursion of $W_{\chi,\kappa}$ in the first part of $\kappa$ and the same recursion for this coefficient (\texttt{lim\_Wsum}, \texttt{eCoef\_cons}).
+\item By (M1), $P_\nu = \sum_\kappa d(\nu; \kappa)\, e_\kappa$ (\texttt{eq\_sum\_eCoeff}), so $\Phi_{\nu,\chi} = \sum_\kappa d(\nu; \kappa)\, W_{\chi,\kappa}$ has the value $[x^\chi] P_\nu(x_1, \dots, x_n) = \psi_Y$ (\texttt{lim\_Phi}).
+\item $R_{Y'} = \texttt{psiBlocks macB} \cdot \prod G^{(e, N_{kj})}_{jk}$ has the value \texttt{psiBlocks macB} of $Y'$ (\texttt{lim\_R}), which is that of $Y$ (\texttt{MWTab.psiBlocks\_filter\_nonempty}).
+\end{enumerate}
+Two fractions $A/B$ and $A'/B'$ that agree at $u = q^N$ for all large $N$ satisfy $A B' = A' B$, because the $q^N$ are pairwise distinct, so their values at $u = 0$ agree (\texttt{Lim.unique}). With the displayed identity, $\psi_Y = \texttt{psiBlocks macB}$. The semistandard hypothesis is not used. The note's proof of Lemma 4.5 uses Macdonald VI (7.13$'$), (7.11$'$), (6.24)(ii) and Propositions 1.3 and 1.6 of Matveev--Wei. The Lean proof uses Theorem 7.3 and no tableau.

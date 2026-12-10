@@ -1,0 +1,7 @@
+By \texttt{exists\_maps\_of\_equiv}, $I$ is homogeneous, and there are homomorphisms of $\mathbb{C}$-algebras $\Phi \colon \mathbb{C}[\sigma] \to \mathbb{C}[\tau]$ and $\Psi \colon \mathbb{C}[\tau] \to \mathbb{C}[\sigma]$, lifting $e$ and $e^{-1}$, that send each coordinate to a homogeneous polynomial of the same weight without constant term, with $\Phi(I) \subseteq J$, $\Psi(J) \subseteq I$, $\Psi\Phi(f) - f \in I$ and $\Phi\Psi(g) - g \in J$.
+
+Let $\delta$ be a degree of the refined grading, with total degree $k$ and torus part $\gamma$. If $k < 0$, both Hilbert functions vanish at $\delta$, since no monomial has negative total degree (\texttt{hilb\_refineW\_eq\_zero}). If $k \ge 0$, write $\mathfrak{m}$ for the maximal ideal of the origin and $t_I(j) = \dim(\mathbb{C}[\sigma]/(I + \mathfrak{m}^j))_\gamma$ (\texttt{truncDim}). Then (\texttt{hilb\_tangentCone\_add\_truncDim})
+\[
+H_{TC(I)}(\delta) + t_I(k) = t_I(k+1),
+\]
+and the same holds for $J$. The maps $\Phi$, $\Psi$ give $t_I(j) = t_J(j)$ for every $j$ (\texttt{truncDim\_eq\_of\_maps}). Hence $H_{TC(I)}(\delta) = H_{TC(J)}(\delta)$.

@@ -1,0 +1,11 @@
+Write $c_k = (t;q)_k / (q;q)_k$ (\texttt{qbinCoef}) and $\gamma_r = (1 - t^r)/(1 - q^r)$ (\texttt{gCoef}). The proof is by strong induction on $k$. For $k = 0$, $g_0 = 1$, and $c_0 = 1$.
+
+For $k = n + 1$, the recursion of Macdonald VI (2.8) (\texttt{gFun\_succ}) is
+\[
+g_{n+1} = \frac{1}{n+1} \sum_{r=0}^{n} \gamma_{r+1}\, p_{r+1}\, g_{n-r}, \qquad p_{r+1}(x_1, \dots, x_N) = \sum_i x_i^{r+1} .
+\]
+By the induction hypothesis for $g_{n-r}$, the coefficient of $x^\alpha$ in $x_i^{r+1} g_{n-r}(x_1, \dots, x_N)$ is $c_{\alpha_i - r - 1} \prod_{l \neq i} c_{\alpha_l}$ if $|\alpha| = n+1$ and $r + 1 \le \alpha_i$, and $0$ otherwise. If $|\alpha| \neq n + 1$ every term vanishes. If $|\alpha| = n + 1$, then $\alpha_i \le n+1$ for every $i$, and summing first over $r$,
+\[
+\sum_{r=0}^{n} \gamma_{r+1}\, c_{\alpha_i - r - 1}\, [r + 1 \le \alpha_i] = \alpha_i\, c_{\alpha_i},
+\]
+the case of one variable of the recursion (\texttt{mul\_qbinCoef\_eq\_sum}). Summing over $i$ gives $\sum_i \alpha_i \prod_l c_{\alpha_l} = (n+1) \prod_l c_{\alpha_l}$, and dividing by $n + 1 \neq 0$ (characteristic $0$) gives the coefficient $\prod_l c_{\alpha_l}$.

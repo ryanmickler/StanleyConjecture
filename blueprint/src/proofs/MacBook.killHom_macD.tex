@@ -1,0 +1,9 @@
+Let $K$ set $x_{N+1} = 0$, and write $a^{(m)} = \prod_{1 \le i < j \le m}(x_i - x_j)$. Apply $K$ to VI (3.4)$_1$ in $N + 1$ variables (\texttt{vandermondeProd\_mul\_macD}, \texttt{macDNum\_one}),
+\[
+a^{(N+1)}\, D_{N+1}^1 f = \sum_{i=1}^{N+1} \bigl(T_{t, x_i} a^{(N+1)}\bigr)\bigl(T_{q, x_i} f\bigr).
+\]
+The map $K$ commutes with $T_{u, x_i}$ for $i \le N$ (\texttt{killHom\_shiftOp\_castSucc}), $K\, T_{u, x_{N+1}} = K$ (\texttt{killHom\_shiftOp\_last}), $K a^{(N+1)} = a^{(N)} x_1 \cdots x_N$ (\texttt{killHom\_vandermondeProd}), and $T_{t, x_i}(x_1 \cdots x_N) = t\, x_1 \cdots x_N$ for $i \le N$ (\texttt{shiftOp\_prod\_X}). Hence
+\[
+a^{(N)} x_1 \cdots x_N\, K(D_{N+1}^1 f) = t\, x_1 \cdots x_N \sum_{i=1}^{N} \bigl(T_{t, x_i} a^{(N)}\bigr)\bigl(T_{q, x_i} K f\bigr) + a^{(N)} x_1 \cdots x_N\, K f .
+\]
+Since $K f$ is symmetric, the sum is $a^{(N)} D_N^1(K f)$ by VI (3.4)$_1$ in $N$ variables. Cancelling $a^{(N)} x_1 \cdots x_N \neq 0$ (\texttt{vandermondeProd\_ne\_zero}, \texttt{prod\_X\_ne\_zero}) gives $K(D_{N+1}^1 f) = t\, D_N^1(K f) + K f$. The book obtains the equivalent compatibility $K \circ E_{N+1} = E_N \circ K$ from VI (4.2) instead.

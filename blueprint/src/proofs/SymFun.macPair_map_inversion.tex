@@ -1,0 +1,7 @@
+Write $\iota(f)$ for $f$ with $\iota$ applied to its coefficients, and $g_T = \langle J_\mu J_\nu, J_\lambda \rangle_{q,t}$. The product $J_\mu J_\nu$ is homogeneous of degree $|\mu| + |\nu| = |\lambda|$ (\texttt{isHomogeneous\_macJ\_mul}). Then
+\[
+  \iota(g_T) = \bigl\langle \iota(J_\mu)\, \iota(J_\nu), \iota(J_\lambda) \bigr\rangle_{q^{-1},t^{-1}}
+  = \kappa_\mu \kappa_\nu \kappa_\lambda \langle J_\mu J_\nu, J_\lambda \rangle_{q^{-1},t^{-1}}
+  = \Bigl(\frac{t}{q}\Bigr)^{|\lambda|} \kappa_\mu \kappa_\nu \kappa_\lambda\, g_T .
+\]
+The first equality holds because $\iota$ is a ring homomorphism with $\iota(q) = q^{-1}$ and $\iota(t) = t^{-1}$ (\texttt{macForm\_map}). The second is \texttt{macJ\_map\_inversion} (\ref{SymFun.macdonald1995_vi_eq_8_5_j_under_inversion}) with the bilinearity of the form. The third is \texttt{macForm\_inv} (\ref{SymFun.macForm_inv}) applied to $J_\mu J_\nu$. The proof of staircase.tex, Lemma 2.5, obtains the same factor differently, from the behaviour of $g^\lambda_{\mu\nu}$ and of $j_\lambda$ under $\iota$.
