@@ -22,6 +22,8 @@ jobs:
     name: API documentation
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
       - name: Free disk space
         run: |
@@ -42,8 +44,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      # docgen-action does not install Lean: it calls ~/.elan/bin/lake, so elan and the toolchain must
+      # be installed first. (Without this step the job fails with exit code 127, command not found.)
+      # This also restores the Mathlib cache and builds the library.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+
       - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c # main, 2026-12
-        env:
-          LEAN_NUM_THREADS: "2"
         with:
           build-page: false
