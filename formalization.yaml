@@ -8,12 +8,15 @@ version: "v0.4"
 project:
   name: "Stanley's conjectures on Jack Littlewood–Richardson coefficients, and the Macdonald generalization of Ben Dali and D'Adderio"
   description: >-
-    Lean 4 statements of Stanley's Conjectures 8.3 and 8.5 on the Littlewood–Richardson
+    Lean 4 formalization of Stanley's Conjectures 8.3 and 8.5 on the Littlewood–Richardson
     coefficients of Jack symmetric functions, of the Macdonald form of Conjecture 8.5, of
-    Conjecture 3 of Ben Dali and D'Adderio, and of a general structure conjecture, together
-    with a library of Jack and Macdonald symmetric functions, Pieri rules and related
-    combinatorics, and partial results toward special cases. The conjectures are stated,
-    not proved. TODO: summarize the proved special cases once the final contents are fixed.
+    Conjecture 3 of Ben Dali and D'Adderio, and of a general structure conjecture, with a library of
+    Jack and Macdonald symmetric functions, Pieri rules and geometry. Stanley's Conjecture 8.3 is
+    proved for nu = (2, 1^k), for every mu, lambda and k, up to nine results from the literature
+    left as sorry with their sources. Conjecture 8.3 for general triples, Conjecture 8.5 and the
+    Ben Dali–D'Adderio conjecture are stated, not proved; Conjecture 8.5 is derived from a
+    smoothness statement and from a Macdonald statement, both open. The library also proves the
+    Macdonald results of arXiv:2606.17822v3. See HIGHLIGHTS.md.
   authors:
     - "Ryan Mickler"
   responsible_maintainers:

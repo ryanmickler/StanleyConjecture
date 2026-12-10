@@ -11,18 +11,35 @@ A Lean 4 and [Mathlib](https://github.com/leanprover-community/mathlib4) formali
 * the Macdonald generalization of Ben Dali and D'Adderio
   ([arXiv:2404.03904](https://arxiv.org/abs/2404.03904), §5.2.2, Conjecture 3),
 
-together with the library of Jack and Macdonald symmetric functions, Pieri rules, and related
-combinatorics that is needed to state them, and partial results toward special cases.
+together with the library of Jack and Macdonald symmetric functions, Pieri rules and geometry that it
+needs, and **a proof of Stanley's Conjecture 8.3 for `ν = (2, 1^k)`**.
 
-> **Status: work in progress.** The conjectures are *stated*, not proved. Part of the supporting
-> library is proved in Lean and part is left as `sorry`. See [What `sorry` means here](#what-sorry-means-here).
+> **Status: work in progress.**
+>
+> * **Proved in Lean:** Stanley's Conjecture 8.3 for `ν = (2, 1^k)`, for every `μ`, `λ` and `k`. That is,
+>   `⟨J_μ J_ν, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
+>   (`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`). The proof is complete up to nine
+>   results from the literature, left as `sorry` and cited with their sources: Knutson–Miller (two
+>   results on multidegrees), Gangopadhyay–Rasul–Sebastian (irreducibility of nested Hilbert
+>   schemes), four lemmas of the Stacks Project, and two results of Grojnowski and Nakajima, whose
+>   form in this library is ours. None is a Jack or Stanley result.
+> * **Also proved:** existence and uniqueness of the Jack and Macdonald families, the Pieri rules and
+>   norm formulas, the Macdonald results of Mickler's congruences paper
+>   ([arXiv:2606.17822v3](https://arxiv.org/abs/2606.17822)), and conditional derivations of
+>   Conjecture 8.5, from a smoothness statement (which rests on one result of ours not yet proved in
+>   Lean) and from a Macdonald statement.
+> * **Only stated, not proved:** Conjecture 8.3 for general triples, Conjecture 8.5, and the
+>   Ben Dali–D'Adderio conjecture, with Mickler's Conjectures 1.5 and 1.7 and Theorem 1.11.
+>
+> [`HIGHLIGHTS.md`](HIGHLIGHTS.md) gives the status of each result, checked by CI. The remaining
+> `sorry` declarations are explained in [What `sorry` means here](#what-sorry-means-here).
 
 ## The statements
 
 The headline statements are in [`StanleyConj/Conjectures.lean`](StanleyConj/Conjectures.lean). Each
 is a `def … : Prop`, quantified over every family of symmetric functions satisfying the
 characterization of the Jack (or Macdonald) polynomials, so that it is a statement about those
-polynomials themselves.
+polynomials themselves. The only case proved here is `ν = (2, 1^k)` for Conjecture 8.3, as above.
 
 | Lean name | Statement | Source |
 |---|---|---|
