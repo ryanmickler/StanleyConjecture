@@ -71,6 +71,9 @@ def highlights : List String :=
     "mickler_2606_17822v3_lem_8_skew_sum_dual_laurent",
     -- the geometry
     "unionJack",
+    "torEuler_eq_corrRestrK",
+    "union_correspondence_k_product_eq_macdonald_j_product_holds",
+    "coefK_eq_shiftedLR",
     "unionMac",
     "offUnionVanish",
     "tangentCone_lagrangian",

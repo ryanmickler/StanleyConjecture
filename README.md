@@ -27,9 +27,14 @@ scope, proof status, citations, and links to the exact Lean declarations.
 * **Proved without `sorry`:** existence and uniqueness of the Jack and Macdonald families, the
   Pieri rules and norm formulas, Laurentness of the normalized shifted Macdonald coefficients,
   and Mickler's [pivot congruences](https://arxiv.org/abs/2606.17822v3).
-* **Stanley's Conjecture 8.5** is open. Lean [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean)
-  of the union correspondence at multiplicity-one fixed points, using the K-theoretic identity
-  `F_K` left as `sorry`.
+* **The K-theoretic product identity [`F_K`](StanleyConj/UnionFKTheorem.lean)** is proved
+  up to three cited results. The normalized fixed-point map sends convolution along the
+  union correspondence to multiplication of Macdonald integral forms. The
+  [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k) explains
+  the treatment of collisions and lists the published inputs.
+* **Stanley's Conjecture 8.5** remains open in this library. Lean
+  [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean) of the union
+  correspondence at multiplicity-one fixed points using Claim K, a consequence of `F_K`.
 * **Also open:** Conjecture 8.3 for general triples, Ben Dali–D'Adderio's Conjecture 3, and
   Mickler's general structure conjecture. Mickler's maximal-filling theorem is stated, but its full
   proof is not yet formalized here.

@@ -52,8 +52,8 @@ All nine `sorry` dependencies are in the geometric case. None assumes a case of 
 
 **Reduction to smoothness.** If the union correspondence is smooth at every torus-fixed point
 `I_T` with `c^λ_{μν} = 1` (Statement (S)), then Stanley's Conjecture 8.5 holds. The implication
-is proved in [`StanleySmoothFinal.lean`](StanleyConj/StanleySmoothFinal.lean) up to one `sorry`:
-the K-theoretic product identity `F_K`, used through Claim K.
+in [`StanleySmoothFinal.lean`](StanleyConj/StanleySmoothFinal.lean) uses Claim K.
+Its three cited inputs are those of [Statement F_K](#statement-f_k).
 
 At a smooth multiplicity-one point, Claim K gives a Macdonald hook product, and the
 [Jack limit](StanleyConj/MacStanleyC1.lean) gives the Jack hook product for the same diagram.
@@ -223,9 +223,10 @@ where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `�
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
 correspondence. Lean proves without `sorry` that Claim K and this vanishing **together** are
 equivalent to the K-theoretic product identity `F_K`
-([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The declarations
-`UnionCorr.unionMac` and `UnionCorr.offUnionVanish` both depend on `F_K`, left as `sorry`
-in [`UnionFKTheorem.lean`](StanleyConj/UnionFKTheorem.lean).
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The proof of
+[`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean) is independent of the
+jet comparison. Outside the union, an equation becomes invertible near the point.
+The resolved module vanishes there, so the whole derived fibre is zero.
 
 In the [Lean statements](StanleyConj/UnionConjectures.lean), the cone invariants are computed
 in the ambient chart coordinate space rather than in `V_T`. The Jack pairing side therefore
@@ -237,7 +238,43 @@ includes the multidegree of `V_T` in that space, and the Macdonald pairing side 
 | At a smooth, size-matched point of the correspondence, the tangent cone is Lagrangian of dimension `2 * λ.size` | `UnionCorr.StanleySmooth.tangentCone_lagrangian` | Proved |
 | At a size-matched point on the correspondence, the local dimension is at least `2 * λ.size` | `UnionCorr.StanleySmooth.unionDimLowerBound` | Proved |
 
-**Three-column symmetry.** The geometric class `classP 3` is invariant under the `S₆ × ℤ₂`
+### Statement F_K
+
+**Proved, up to three cited results.** For any Macdonald family and any two
+finitely supported fixed-point classes, the normalized map `toSymK` sends
+`corrProdK` to multiplication of symmetric functions. At matching sizes the
+normalized geometric coefficient is the top-degree coefficient in the shifted
+integral Macdonald product. This includes empty inputs and points off the union.
+
+| Result | Lean declaration | Cited inputs |
+| --- | --- | --- |
+| Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Ordered-cover flatness and the Stacks criterion |
+| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | All three |
+
+For nonempty inputs of matching total size, the dual block-invariant Koszul
+complex resolves the union ring on a free chart, including at collisions.
+Finite differences of the jet traces recover the K-polynomials of the union
+tangent cone and the ambient tangent space. The resolution shows that the
+first numerator equals the second multiplied by the alternating Tor character.
+Division by the nonzero ambient factor gives the restriction. The Hall pairing
+then computes the Macdonald coefficient. The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+explains the unit and vanishing cases.
+
+The three transitive admissions are the following published inputs.
+
+1. [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57)
+   gives flatness of the ordered cover. [Lean statement](StanleyConj/UnionProcesiFreeOpen.lean).
+2. [Haiman, §3.9, equations (53), (55)–(56) and Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22)
+   gives the Frobenius character of the monomial fibre. [Lean statement](StanleyConj/UnionFKHaimanCited.lean).
+3. [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS)
+   gives a smooth neighborhood of a regular closed point on a finite type
+   complex scheme. This is applied to the ambient chart. [Lean statement](StanleyConj/WGAFlatStacks.lean).
+
+### Three-column symmetry
+
+The geometric class `classP 3` is invariant under the `S₆ × ℤ₂`
 substitutions on its six weight generators. For `ν = (2, 1^k)` and vertical strips in three
 columns, the factor `P_C` of the Jack formula agrees for triples whose weights are related by
 those substitutions. Both are proved without `sorry`; neither asserts invariance of the full
@@ -276,7 +313,7 @@ specialized cone numerator divided by the chart tangent-space numerator). If two
 triples have relative cone `K`-polynomials given by the same model at Weyl-related
 specializations, their normalized pairings agree. There is no hook or chamber hypothesis.
 The model comparisons and `UnionMacAll` are explicit hypotheses. The library's proof of
-`UnionMacAll` uses Statement `F_K`, which still has a `sorry`.
+`UnionMacAll` uses [Statement F_K](#statement-f_k) with its three cited inputs.
 
 ## Jack To Macdonald
 
@@ -347,7 +384,8 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-The inventory has 13 declarations: 10 cited results of other authors, 2 published results in the
-form needed here (the product of the strata classes and Nakajima's fixed-point theorem), and
-1 unpublished result of ours (`F_K`). CI publishes the generated `sorry-report/SORRIES.md` and
+The inventory contains 14 declarations. Twelve are cited results of other authors.
+Two are published results with a local translation, the product of the strata
+classes and Nakajima's fixed-point theorem. There are no unpublished admissions.
+CI publishes the generated `sorry-report/SORRIES.md` and
 `sorry-report/sorries.json`, with the statements and sources, as the `sorry-report` artifact.

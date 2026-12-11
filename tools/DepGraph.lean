@@ -205,7 +205,7 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.Window.window_altSum, ``UnionCorr.Window.window_class,
        ``UnionCorr.Window.window_class_VT, ``UnionCorr.Window.window_rows_kA,
        ``UnionCorr.Window.window_rows_class, ``UnionCorr.Window.window_rows_classTC]),
-    ("Union correspondence: the K-theoretic Statement F, Appendix C (UnionFK, UnionFKProofs, UnionFKTheorem)",
+    ("The union correspondence and Statement F_K (Appendices C and F)",
       [``UnionCorr.eulerK, ``UnionCorr.normK, ``UnionCorr.corrRestrK, ``UnionCorr.corrProdK,
        ``UnionCorr.toSymK, ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product,
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_on_fixed_points,
@@ -218,7 +218,21 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish_of_mac_norm_formula,
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish,
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds,
+       ``UnionCorr.coefK_eq_shiftedLR, ``UnionCorr.unionMacAll,
        ``UnionCorr.unionMac, ``UnionCorr.offUnionVanish]),
+    ("The ordered resolution and tangent-cone comparison for Statement F_K",
+      [``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
+       ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
+       ``UnionCorr.nonempty_unionResolutionChart,
+       ``UnionCorr.Isospectral.monomialLocalUnionResolution,
+       ``UnionCorr.Isospectral.monomialLocalDualSpecialization,
+       ``UnionCorr.FilteredTrace.difference_jetTraces_euler,
+       ``UnionCorr.Isospectral.difference_unionJetTrace,
+       ``UnionCorr.FilteredTrace.jetTraces_eq_conePrefix,
+       ``UnionCorr.Isospectral.difference_conePrefix,
+       ``UnionCorr.UnionResolutionChart.torEuler_mul_kTS,
+       ``UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK,
+       ``UnionCorr.union_correspondence_k_product_iff_tor_restriction]),
     ("Stanley sums from degenerations of the tangent cone: stanley_sums_note.tex (StanleySum*)",
       [``UnionCorr.StanleySum.diagOf, ``UnionCorr.StanleySum.StanleyDegeneration,
        ``UnionCorr.StanleySum.JackAtOne,
@@ -392,6 +406,7 @@ def provedBy : Name → Option Name
   | ``UnionCorr.DetColon => some ``UnionCorr.detColon
   | ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product =>
     some ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+  | ``UnionCorr.UnionMacAll => some ``UnionCorr.unionMacAll
   | ``UnionCorr.UnionMac => some ``UnionCorr.unionMac
   | ``UnionCorr.OffUnionVanish => some ``UnionCorr.offUnionVanish
   | _ => none
@@ -400,7 +415,8 @@ def provedBy : Name → Option Name
 6 December 2026). -/
 def externals : List Name :=
   [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds,
-   ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds,
+   ``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
+   ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
    ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds, ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds,

@@ -18,7 +18,7 @@ UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   assumes: UnionCorr.StanleySmooth.StatementS
-  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -162,14 +162,26 @@ UnionCorr.unionJack
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds
+UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.coefK_eq_shiftedLR
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.unionMac
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.offUnionVanish
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.tangentCone_lagrangian
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
