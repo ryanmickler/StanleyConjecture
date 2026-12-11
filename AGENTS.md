@@ -183,9 +183,10 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   the status and snapshot with the proof change.
 - **CI passed** succeeds only when both jobs succeed. The checked-in ruleset
   `.github/rulesets/main.json` specifies PRs, an up-to-date branch, and that
-  passing check for the default branch. Wait for **CI passed** before merging.
-  The separate **Docs** workflow builds API documentation on `main` or manual
-  dispatch. The merge check depends on the two CI jobs above.
+  passing check for the default branch. Wait for **CI passed**, then use
+  **Squash and merge** by default. Use a squash commit message that summarizes
+  the full PR. The separate **Docs** workflow builds API documentation on
+  `main` or manual dispatch. The merge check depends on the two CI jobs above.
 
 ### Pull request descriptions
 
