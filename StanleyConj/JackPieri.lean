@@ -248,11 +248,15 @@ theorem mem_of_mem_colNotRow {μ lam : YoungDiagram} {s : ℕ × ℕ} (hs : s �
 
 end Helpers
 
-/-- `P_{(1^r)} = e_r` for every family with `IsJackP`. Macdonald VI §10, p. 380, states this
-without a number (the Jack case of VI (4.8)). Proof: `(1^r)` is the least partition of `r` in
-dominance order, so `P_{(1^r)} = m_{(1^r)} = e_r`. -/
-theorem macdonald1995_vi_sec_10_jack_p_one_column_eq_e {α : F} {P : YoungDiagram → SymFun F} (hP : IsJackP α P) (r : ℕ) :
-    P (rect 1 r) = eFun r := by
+/-- For every family satisfying `IsOrthoTriangular`, the column `(1^r)` indexes `e_r`. It is
+the least partition of `r` in dominance order, so monic triangularity gives
+`P_{(1^r)} = m_{(1^r)} = e_r`.
+
+This extends the argument for Macdonald polynomials in I. G. Macdonald, [*Symmetric Functions
+and Hall Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf), 2nd ed.
+(1995), VI (4.8), p. 323, to an arbitrary form. -/
+theorem IsOrthoTriangular.one_column_eq_e {form : SymFun F → SymFun F → F} {P : YoungDiagram → SymFun F}
+    (hP : IsOrthoTriangular form P) (r : ℕ) : P (rect 1 r) = eFun r := by
   haveI : CharZero F := IsOrthoTriangular.charZero hP
   classical
   have hsize : (rect 1 r).size = r := by rw [PairForm.size_rect, one_mul]
@@ -291,6 +295,14 @@ theorem macdonald1995_vi_sec_10_jack_p_one_column_eq_e {α : F} {P : YoungDiagra
       exact h (hμeq.trans (by rw [← hs]))
   rw [monCoeff_sub, he, hPc, sub_self]
 
+/-- For every `IsJackP α P` and every `r`, the Jack polynomial `P_{(1^r)}` equals `e_r`. I. G.
+Macdonald, [*Symmetric Functions and Hall
+Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf), 2nd ed. (1995), VI
+§10, p. 380, gives this unnumbered identity. It follows here by applying
+`IsOrthoTriangular.one_column_eq_e` to the Jack scalar product. -/
+theorem macdonald1995_vi_sec_10_jack_p_one_column_eq_e {α : F} {P : YoungDiagram → SymFun F} (hP : IsJackP α P) (r : ℕ) :
+    P (rect 1 r) = eFun r :=
+  IsOrthoTriangular.one_column_eq_e hP r
 
 /-- **The vertical Pieri coefficient as a Stanley diagram**: for `μ ⊆ λ`,
 `c_μ(α) c'_λ(α) ψ'_{λ/μ}(α) = Π_{s ∈ μ} X(s) Π_{s ∈ λ} Y(s)`, with `X(s) = h^*_μ(s)` (upper) and
