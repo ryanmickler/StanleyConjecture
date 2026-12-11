@@ -52,6 +52,8 @@ def valMat (P : ι → Fin 2 → ℂ) (e : Cell ρ ≃ ι) : Matrix ι ι ℂ :=
   Matrix.of fun i j => eval (P i) (cellMono (e.symm j).1)
 
 omit [DecidableEq ι] in
+/-- Evaluating a linear combination of cell monomials on the labelled points multiplies the
+evaluation matrix by its coefficient vector. -/
 theorem eval_sum_cellMono (P : ι → Fin 2 → ℂ) (e : Cell ρ ≃ ι) (c : Cell ρ → ℂ) (i : ι) :
     eval (P i) (∑ b : Cell ρ, c b • cellMono b.1) = (valMat P e *ᵥ (c ∘ e.symm)) i := by
   rw [map_sum]
@@ -121,6 +123,8 @@ entry `(i, j)` is the monomial `m_b` in the coordinates of the point `i`, `b = e
 def vdmPoly (e : Cell ρ ≃ ι) : MvPolynomial (ι × Fin 2) ℂ :=
   (Matrix.of fun i j => rename (fun a : Fin 2 => (i, a)) (cellMono (e.symm j).1)).det
 
+/-- Evaluating the chart Vandermonde polynomial gives the determinant of the monomial evaluation
+matrix at the labelled points. -/
 theorem eval_vdmPoly (e : Cell ρ ≃ ι) (q : ι × Fin 2 → ℂ) :
     eval q (vdmPoly e) = (valMat (fun i a => q (i, a)) e).det := by
   rw [vdmPoly, RingHom.map_det]
@@ -134,8 +138,9 @@ def vdmExp (i : ι) (b : Cell ρ) : ι × Fin 2 →₀ ℕ :=
   Finsupp.single (i, 0) b.1.2 + Finsupp.single (i, 1) b.1.1
 
 omit [Fintype ι] [DecidableEq ι] in
+/-- Embedding a cell monomial in one label block places its two exponents at that label. -/
 theorem rename_cellMono (i : ι) (b : Cell ρ) :
-    rename (fun a : Fin 2 => (i, a)) (cellMono b.1) = monomial (vdmExp i b) 1 := by
+    rename (fun a : Fin 2 => (i, a)) (cellMono (R := ℂ) b.1) = monomial (vdmExp i b) 1 := by
   rw [cellMono, map_mul, map_pow, map_pow, rename_X, rename_X, X_pow_eq_monomial,
     X_pow_eq_monomial, monomial_mul, one_mul, vdmExp]
 
@@ -143,6 +148,8 @@ theorem rename_cellMono (i : ι) (b : Cell ρ) :
 def permExp (e : Cell ρ ≃ ι) (σ : Equiv.Perm ι) : ι × Fin 2 →₀ ℕ :=
   ∑ i, vdmExp (σ i) (e.symm i)
 
+/-- The two exponents at a label in a permuted determinant monomial are the column and row of the
+cell assigned by the inverse permutation. -/
 theorem permExp_apply (e : Cell ρ ≃ ι) (σ : Equiv.Perm ι) (k : ι) :
     permExp e σ (k, 0) = (e.symm (σ.symm k)).1.2 ∧ permExp e σ (k, 1) = (e.symm (σ.symm k)).1.1 := by
   have key : ∀ a : Fin 2, permExp e σ (k, a) =
@@ -159,6 +166,8 @@ theorem permExp_apply (e : Cell ρ ≃ ι) (σ : Equiv.Perm ι) (k : ι) :
   · rw [key]
     simp [vdmExp, Finsupp.single_apply]
 
+/-- A determinant term with the same exponent vector as the identity term must come from the
+identity permutation. -/
 theorem permExp_inj (e : Cell ρ ≃ ι) {σ : Equiv.Perm ι} (h : permExp e σ = permExp e 1) :
     σ = 1 := by
   have hk : ∀ k, σ.symm k = k := by

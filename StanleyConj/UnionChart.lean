@@ -112,19 +112,20 @@ def chartIdeal (μ : YoungDiagram) : Ideal (MvPolynomial (ChartVar μ) ℂ) :=
   Ideal.span (Set.range fun p : Cell μ × Cell μ =>
     (genMat μ .x * genMat μ .y - genMat μ .y * genMat μ .x) p.1 p.2)
 
-/-- A point of the chart space is a point of `U_μ`: its two matrices commute. -/
-def IsChartPoint (μ : YoungDiagram) (z : ChartVar μ → ℂ) : Prop :=
+/-- An `R`-point of the chart `U_μ` is an assignment for which the two matrices commute. -/
+def IsChartPoint {R : Type*} [CommRing R] (μ : YoungDiagram) (z : ChartVar μ → R) : Prop :=
   mulMat μ z .x * mulMat μ z .y = mulMat μ z .y * mulMat μ z .x
 
-/-- `f(A, B) = Σ_d f_d A^{d_x} B^{d_y}` for a polynomial `f ∈ ℂ[x, y]` and matrices `A`, `B`. For
+/-- `f(A, B) = Σ_d f_d A^{d_x} B^{d_y}` for a polynomial `f ∈ R[x, y]` and matrices `A`, `B`. For
 commuting matrices this is the evaluation homomorphism. -/
-def evalPair {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ) (f : Plane) :
-    Matrix n n ℂ :=
+def evalPair {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
+    (A B : Matrix n n R) (f : MvPolynomial (Fin 2) R) : Matrix n n R :=
   (AddMonoidAlgebra.coeff f).sum fun d a => a • (A ^ d 0 * B ^ d 1)
 
 /-- The ideal of a point of `U_μ`: the polynomials `f` with `f(X, Y) = 0`. For a point of `U_μ`
 the set of these polynomials is already an ideal. -/
-def pointIdeal (μ : YoungDiagram) (z : ChartVar μ → ℂ) : Ideal Plane :=
+def pointIdeal {R : Type*} [CommRing R] (μ : YoungDiagram) (z : ChartVar μ → R) :
+    Ideal (MvPolynomial (Fin 2) R) :=
   Ideal.span {f | evalPair (mulMat μ z .x) (mulMat μ z .y) f = 0}
 
 /-! ## Weights -/
