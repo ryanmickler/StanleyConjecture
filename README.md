@@ -22,18 +22,33 @@ the proofs.
   [nine declarations left as `sorry`](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k): seven cited
   results and two published results in the form needed here.
 * **Proved without `sorry`:** existence and uniqueness of the Jack and Macdonald families, the
-  Pieri rules and norm formulas, and the Laurent and pivot congruence results of Mickler's
-  [congruences paper](https://arxiv.org/abs/2606.17822v3).
-* **Conjecture 8.5** is open. The [Macdonald implication](StanleyConj/MacStanleyC1.lean) is
-  proved from the Macdonald `c = 1` conjecture with no `sorry`. The
-  [smoothness implication](StanleyConj/StanleySmoothFinal.lean) assumes smoothness at
-  multiplicity-one triples and also depends on one K-theoretic identity left as `sorry`.
+  Pieri rules and norm formulas, Laurentness of the normalized shifted Macdonald coefficients,
+  and Mickler's [pivot congruences](https://arxiv.org/abs/2606.17822v3).
+* **Stanley's Conjecture 8.5** is open. Lean [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean)
+  of the union correspondence at multiplicity-one fixed points, using the K-theoretic identity
+  `F_K` left as `sorry`.
 * **Also open:** Conjecture 8.3 for general triples, Ben Dali–D'Adderio's Conjecture 3, and
   Mickler's general structure conjecture. Mickler's maximal-filling theorem is stated, but its full
   proof is not yet formalized here.
 
 [`HIGHLIGHTS.md`](HIGHLIGHTS.md) gives the proof outlines and dependencies. CI checks the Lean
 dependency inventory for the main results.
+
+## Mickler's 26-term Petersen sum
+
+Lean verifies [Mickler's formula](HIGHLIGHTS.md#micklers-26-term-petersen-sum) for the integral
+Jack pairing at a triple of Schur Littlewood–Richardson multiplicity 2, without `sorry`:
+
+$$
+\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha
+= 7[D_{\varnothing}]_\alpha
+- 2\sum_{b\in B}[D_{\{b\}}]_\alpha
++ \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
+$$
+
+Here `[D]_α` is the Jack hook-product value, and `D_F` applies the flips in `F` to the reference
+diagram. The ten flip labels form the vertex set `B` of the Petersen graph `Θ`, whose fifteen
+edges select the double flips.
 
 ## Research program
 
@@ -83,13 +98,11 @@ usual polynomials without assuming their existence.
 | `stanley1989_conj_8_3_nonnegativity` | `⟨J_μ J_ν, J_λ⟩_α` is a polynomial in `α` with nonnegative integer coefficients | Stanley (1989), Conjecture 8.3 |
 | `stanley1989_conj_8_5_c1_hook_product` | if the Schur coefficient `c^λ_{μν}` is `1`, then `⟨J_μ J_ν, J_λ⟩_α` factors as a product of one hook per cell, with equally many upper and lower hooks | Stanley (1989), Conjecture 8.5 |
 | `mickler_2401_01582v3_conj_1_5_c1_diagram_exists` | the same, phrased with Stanley diagrams of weight `0`; proved equivalent to the previous one | Mickler, arXiv:2401.01582 v3, Conjecture 1.5 |
-| `stanley_conj_8_5_macdonald_c1_common_diagram_exists` | the Macdonald form of Conjecture 8.5: one weight-zero diagram gives both pairings | this library |
-| `macdonald_c1_diagram_value_exists` | if `c^λ_{μν} = 1`, the Macdonald pairing is the value of some Stanley diagram, with no weight condition; [proved equivalent to the previous statement](StanleyConj/MacStanleyC1.lean) | this library |
 | `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald pairings `⟨𝔍_λ 𝔍_μ, 𝔍_ν⟩_{q,t}` are polynomials in `α = (1-q)/(1-t)` and `γ = t-1` with nonnegative integer coefficients | Ben Dali–D'Adderio, arXiv:2404.03904 v2, Conjecture 3 |
 | `mickler_2401_01582v3_conj_1_7_general_structure_jack` | the general structure conjecture, Jack case | Mickler, arXiv:2401.01582 v3, Conjecture 1.7 |
 
 Ben Dali–D'Adderio use `𝔍_λ = J_λ / (1-t)^{|λ|}` rather than the integral forms `J_λ` used in the
-Macdonald hook-product statements.
+[Macdonald tangent-cone formula](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
 
 For the definitions behind these statements, start with [`SymFun.lean`](StanleyConj/SymFun.lean),
 where the power sums are the generators of the symmetric-function ring, then see

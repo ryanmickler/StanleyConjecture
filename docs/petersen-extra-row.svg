@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+  <title id="title">French Young diagrams for the extra-row Petersen window family</title>
+  <desc id="desc">An example with all seven parameters set to one. The longest rows are at the bottom. Amber shows the additional row in each partition, and teal marks the cells to which the Petersen flips apply.</desc>
+  <style>
+    .panel { fill: #faf7ef; stroke: #d7d0c2; }
+    .shape { fill: #fff; }
+    .extra { fill: #f5d6a1; }
+    .mark { fill: #bfe4da; }
+    .outline { fill: none; stroke: #2b403b; stroke-width: 1.15; stroke-linejoin: round; }
+    .grid { fill: none; stroke: #748681; stroke-width: .75; }
+    .title { font: bold 15px Georgia, serif; fill: #203c36; }
+    .part { font: italic 16px Georgia, serif; fill: #203c36; text-anchor: middle; }
+    .label { font: bold 11px Georgia, serif; fill: #193a32; text-anchor: middle; }
+  </style>
+  <defs>
+    <rect id="cell" width="23" height="23"/>
+    <path id="rows-mu" d="M0 0V-138H23V-115H46V-69H69V-46H92V0Z"/>
+    <path id="rows-nu" d="M0 0V-115H23V-23H46V0Z"/>
+    <path id="rows-lambda" d="M0 0V-184H23V-115H69V-46H115V0Z"/>
+  </defs>
+
+  <g id="rows">
+    <rect class="panel" x="12" y="12" width="496" height="256" rx="10"/>
+    <text class="title" x="30" y="37">Extra-row family (r&#8322; = 1)</text>
+    <g id="rows-mu-diagram" transform="translate(64 233)">
+      <use href="#rows-mu" class="shape"/>
+      <rect class="extra" x="0" y="-23" width="92" height="23"/>
+      <use href="#cell" class="mark" x="0" y="-115"/>
+      <use href="#cell" class="mark" x="0" y="-46"/>
+      <use href="#cell" class="mark" x="46" y="-46"/>
+      <path class="grid" d="M0 -23H92 M0 -46H69 M0 -69H46 M0 -92H46 M0 -115H23 M23 0V-115 M46 0V-69 M69 0V-46"/>
+      <use href="#rows-mu" class="outline"/>
+      <text class="label" x="11.5" y="-100">a1</text>
+      <text class="label" x="11.5" y="-31">a2</text>
+      <text class="label" x="57.5" y="-31">a3</text>
+      <text class="part" x="46" y="22">&#956;</text>
+    </g>
+    <g id="rows-nu-diagram" transform="translate(210 233)">
+      <use href="#rows-nu" class="shape"/>
+      <use href="#cell" class="extra" x="0" y="-46"/>
+      <use href="#cell" class="mark" x="0" y="-92"/>
+      <use href="#cell" class="mark" x="0" y="-23"/>
+      <use href="#cell" class="mark" x="23" y="-23"/>
+      <path class="grid" d="M0 -23H23 M0 -46H23 M0 -69H23 M0 -92H23 M23 0V-23"/>
+      <use href="#rows-nu" class="outline"/>
+      <text class="label" x="11.5" y="-77">b1</text>
+      <text class="label" x="11.5" y="-8">b2</text>
+      <text class="label" x="34.5" y="-8">b3</text>
+      <text class="part" x="23" y="22">&#957;</text>
+    </g>
+    <g id="rows-lambda-diagram" transform="translate(340 233)">
+      <use href="#rows-lambda" class="shape"/>
+      <rect class="extra" x="0" y="-46" width="115" height="23"/>
+      <use href="#cell" class="mark" x="0" y="-184"/>
+      <use href="#cell" class="mark" x="0" y="-92"/>
+      <use href="#cell" class="mark" x="46" y="-92"/>
+      <use href="#cell" class="mark" x="0" y="-23"/>
+      <use href="#cell" class="mark" x="46" y="-23"/>
+      <use href="#cell" class="mark" x="92" y="-23"/>
+      <path class="grid" d="M0 -23H115 M0 -46H69 M0 -69H69 M0 -92H69 M0 -115H23 M0 -138H23 M0 -161H23 M23 0V-115 M46 0V-115 M69 0V-46 M92 0V-46"/>
+      <use href="#rows-lambda" class="outline"/>
+      <text class="label" x="11.5" y="-169">c1</text>
+      <text class="label" x="11.5" y="-77">c2</text>
+      <text class="label" x="57.5" y="-77">c3</text>
+      <text class="label" x="11.5" y="-8">c4</text>
+      <text class="label" x="57.5" y="-8">c5</text>
+      <text class="label" x="103.5" y="-8">c6</text>
+      <text class="part" x="57.5" y="22">&#955;</text>
+    </g>
+  </g>
+</svg>

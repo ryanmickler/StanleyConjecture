@@ -48,20 +48,15 @@ All nine `sorry` dependencies are in the geometric case. None assumes a case of 
   form in the classes of the strata closures, and its proof, are ours) and Nakajima's Jack fixed-point
   theorem (arXiv:1401.6782v1, Theorem 3.18, through our dictionary).
 
-### Conjecture 8.5
+### Stanley's Conjecture 8.5
 
-The hook-product statement is equivalent to the weight-zero Stanley-diagram formulation
-(Mickler's Conjecture 1.5); see [`Conjectures.lean`](StanleyConj/Conjectures.lean).
+**Reduction to smoothness.** If the union correspondence is smooth at every torus-fixed point
+`I_T` with `c^λ_{μν} = 1` (Statement (S)), then Stanley's Conjecture 8.5 holds. The implication
+is proved in [`StanleySmoothFinal.lean`](StanleyConj/StanleySmoothFinal.lean) up to one `sorry`:
+the K-theoretic product identity `F_K`, used through Claim K.
 
-* **Macdonald-to-Jack implication.** [`MacStanleyC1.lean`](StanleyConj/MacStanleyC1.lean) proves,
-  without `sorry`, that the Macdonald hook-product conjecture at `c^λ_{μν} = 1`
-  (`macdonald_c1_diagram_value_exists`) implies 8.5. The Macdonald equality forces the diagram
-  to have weight zero, and the Jack limit gives the Jack equality for that diagram.
-* **Geometric route.** Statement (S) asks for smoothness of the union correspondence at every
-  torus-fixed point `I_T` with `c^λ_{μν} = 1`. Smoothness and Claim K give the Macdonald hook
-  product; the Jack limit then gives 8.5. The theorem in
-  [`StanleySmoothFinal.lean`](StanleyConj/StanleySmoothFinal.lean) assumes (S) and reaches one
-  `sorry`, through Claim K: the K-theoretic product identity `F_K`.
+At a smooth multiplicity-one point, Claim K gives a Macdonald hook product, and the
+[Jack limit](StanleyConj/MacStanleyC1.lean) gives the Jack hook product for the same diagram.
 
 ### Jack Stanley sums
 
@@ -74,13 +69,31 @@ Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use two cited 
 
 ## Macdonald Laurent and pivot congruences
 
-The Macdonald results of Mickler's [congruences paper](https://arxiv.org/abs/2606.17822v3) are
-proved without `sorry`:
+Lean proves the results in this section without `sorry`.
 
-* **Theorem 2:** The normalized shifted Macdonald coefficients `g^λ_{μν}(q,t)` lie in
-  `ℚ[q^±, t^±]`. After the twist by `t^{-n(μ,ν,λ)}`, they satisfy congruences modulo the shared
-  hook for pivots in any of `λ`, `μ` or `ν`
-  ([`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean)).
+**Background: Laurentness.** The normalized shifted Macdonald coefficients
+`g^λ_{μν}(q,t) = j_λ d^λ_{μν}(q,t)` lie in `R = ℚ[q^±, t^±]`, where `d` is the multiplication
+coefficient in the shifted integral basis and `j_λ` is the squared norm of `J_λ`.
+
+**Mickler's pivot congruences** ([Theorem 2](https://arxiv.org/abs/2606.17822v3)).
+Write `n(σ) = Σ_{i≥1} (i−1)σ_i` and `N(μ,ν,λ) = n(μ) + n(ν) + n(λ)`.
+A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`, producing
+`σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
+the three congruences in `R` are:
+
+$$
+\begin{aligned}
+t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
+  &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\
+t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
+  &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\
+t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
+  &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}.
+\end{aligned}
+$$
+
+See [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean).
+
 * **Theorem 3:** The shift map preserves the Laurent coefficient lattice in both directions
   ([`MacShiftLaurentMain.lean`](StanleyConj/MacShiftLaurentMain.lean)).
 
@@ -96,8 +109,18 @@ Littlewood–Richardson coefficient 2. The formula is given in
 [*The Stanley conjecture revisited*, arXiv:2401.01582v3, Eq. (48)](https://arxiv.org/pdf/2401.01582v3#page=20).
 Lean uses the equivalent form in [*Hidden Structure of Jack Littlewood–Richardson Coefficients*,
 arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v1#page=4):
-one reference diagram with coefficient 7, ten single flips with coefficient −2, and fifteen
-double flips indexed by the edges of the Petersen graph with coefficient 1.
+
+$$
+\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha
+= 7[D_{\varnothing}]_\alpha
+- 2\sum_{b\in B}[D_{\{b\}}]_\alpha
++ \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
+$$
+
+Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
+[reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
+The ten flip labels form the vertex set `B` of the Petersen graph `Θ`; its
+[fifteen edges](StanleyConj/S6StanleySumsData.lean) select the double flips.
 
 | Result at the base triple | Lean declaration | Status |
 |---|---|---|
@@ -110,6 +133,26 @@ separate presentation of both pairings at the same triple (`jackPair_eq_directJa
 `c2PaperSum_holds`). Mickler's seven-parameter identity
 ([*Hidden Structure*, Conjecture 1.7, Eq. (11)](https://arxiv.org/pdf/2605.10608v1#page=4))
 remains open in Lean for arbitrary parameters.
+
+### The extra-row Petersen window family
+
+![An example from the extra-row family in French notation, with the longest rows at the bottom](docs/petersen-extra-row.svg)
+
+The example sets `m₁, m₂, m₃, n₁, n₂, r₁, r₂` to `1`. Amber shows the added rows.
+Teal marks the cells carrying flip labels; the single
+Petersen vertex `b3~` flips `b3`, `c1`, and `c6` together.
+
+For arbitrary nonnegative parameters, set `w = n₁ + n₂ + 2` and `d = n₁ + 2`.
+In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as drawn.
+
+| Partition | Row blocks, bottom to top |
+|---|---|
+| `μ` | `w^(r₂+1), d^m₂, (d−1)^(r₁+1), 1^m₁` |
+| `ν` | `2, 1^(r₂+r₁+1+m₃)` |
+| `λ` | `(w+1)^(r₂+1), d^(m₂+r₁+1), 1^(m₁+m₃+1)` |
+
+See [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean) for the shapes and the
+locations of the marked cells at arbitrary parameters.
 
 ## Jack and Macdonald polynomials
 
@@ -140,15 +183,57 @@ The Jack results are obtained as residues at the Jack limit of the Macdonald one
 
 ## The geometry: the union correspondence
 
-The route to nonnegativity is that `g_T` is proportional to the multidegree of a variety, and that the
-variety is of a type whose multidegrees are nonnegative combinations of products of weights.
-`UnionCorr.unionJack` is the proportionality `[TC_T] = (−1)^N g_T [V_T]` at `ε₁ = α`, `ε₂ = −1`, where
-`TC_T` is the tangent cone at the fixed point `I_T` of the union correspondence, a subvariety of a
-product of three Hilbert schemes of points of the plane.
+Let `T = (μ, ν; λ)` with `N = |λ| = |μ| + |ν|`, and let `H_n` be the Hilbert scheme of `n`
+points in `ℂ²`. The **union correspondence** `𝔏` is the closure, in
+`H_{|μ|} × H_{|ν|} × H_N`, of the triples `(Z₁, Z₂, Z₁ ⊔ Z₂)` where `Z₁` and `Z₂` have disjoint
+supports. The triple of monomial ideals `(I_μ, I_ν, I_λ)` is a torus-fixed point `I_T` in this
+product.
+
+**What is `TC_T`?** It is the scheme-theoretic tangent cone to `𝔏` at `I_T`, inside the
+tangent space `V_T` of the ambient product. In Haiman's chart centered at `I_T`, its ideal is
+generated by the lowest-degree homogeneous parts of all polynomials vanishing on `𝔏` in that
+chart. If `I_T` is off the correspondence, this ideal contains `1` and the cone is empty.
+See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
+
+**Jack tangent-cone formula.** Let `g_T = ⟨J_μ J_ν, J_λ⟩_α` be the integral Jack pairing and
+let `[TC_T]_{V_T}` be the torus-equivariant multidegree of the cone in `V_T`. For every
+size-matched triple,
+
+$$
+g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
+$$
+
+The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
+the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the
+`(2, 1^k)` proof into a multidegree positivity problem.
+
+**Macdonald tangent-cone formula (Claim K).** Let `G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}` be the integral
+Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
+`V_T`. At a fixed point on `𝔏`,
+
+$$
+G_T = (-1)^N
+  \left(\prod_{s\in\mu} q^{a_\mu(s)}\right)
+  \left(\prod_{s\in\nu} q^{a_\nu(s)}\right)
+  \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right)
+  \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\ v=t^{-1}},
+$$
+
+where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
+the two torus characters. The companion vanishing statement is `G_T = 0` off the
+correspondence. Lean proves without `sorry` that Claim K and this vanishing **together** are
+equivalent to the K-theoretic product identity `F_K`
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The declarations
+`UnionCorr.unionMac` and `UnionCorr.offUnionVanish` both depend on `F_K`, left as `sorry`
+in [`UnionFKTheorem.lean`](StanleyConj/UnionFKTheorem.lean).
+
+In the [Lean statements](StanleyConj/UnionConjectures.lean), the cone invariants are computed
+in the ambient chart coordinate space rather than in `V_T`. The Jack pairing side therefore
+includes the multidegree of `V_T` in that space, and the Macdonald pairing side includes its
+`K`-polynomial.
 
 | Result | Lean name | Status |
 |---|---|---|
-| The proportionality of `g_T` to the multidegree | `UnionCorr.unionJack` | Proved, up to 2 cited results (the product of the strata classes, Nakajima's theorem) |
 | At a smooth, size-matched point of the correspondence, the tangent cone is Lagrangian of dimension `2 * λ.size` | `UnionCorr.StanleySmooth.tangentCone_lagrangian` | Proved |
 | At a size-matched point on the correspondence, the local dimension is at least `2 * λ.size` | `UnionCorr.StanleySmooth.unionDimLowerBound` | Proved |
 
@@ -157,12 +242,6 @@ substitutions on its six weight generators. For `ν = (2, 1^k)` and vertical str
 columns, the factor `P_C` of the Jack formula agrees for triples whose weights are related by
 those substitutions. Both are proved without `sorry`; neither asserts invariance of the full
 Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S6WeylInvariance.lean)).
-
-**Claim K.** [`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean) proves without `sorry`
-that the K-theoretic product identity `F_K` is equivalent to Claim K (the Macdonald tangent-cone
-formula) **together with** vanishing off the correspondence. The two consequences
-`UnionCorr.unionMac` and `UnionCorr.offUnionVanish` both depend on `F_K`, which is left as `sorry`
-in [`UnionFKTheorem.lean`](StanleyConj/UnionFKTheorem.lean).
 
 ## Geometric symmetries
 
@@ -257,8 +336,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 ## What remains open or unformalized
 
 * Stanley's Conjecture 8.3 for all triples and Conjecture 8.5 (equivalently, Mickler's
-  Conjecture 1.5) remain open, as do the Macdonald hook-product conjecture at `c = 1`,
-  Mickler's general structure conjecture (Conjecture 1.7), and
+  Conjecture 1.5) remain open, as do Mickler's general structure conjecture (Conjecture 1.7) and
   [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2).
 * Statements (S) and (W), `StanleyDegeneration`, and `JackAtOne` remain unproved in Lean. They
   appear as explicit hypotheses, not as axioms.
