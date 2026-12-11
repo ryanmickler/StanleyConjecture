@@ -168,8 +168,7 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
 - Land every new Lean result through a pull request into `main`. Commit the
   result and its prerequisites on a topic branch, push that branch, and open
   or update its PR. Coordinate umbrella imports so the library build includes
-  the new modules. In the PR, list the new declarations, build results, and
-  any remaining hypotheses or transitive `sorry` dependencies.
+  the new modules.
 - `.github/workflows/ci.yml` runs on PR updates, pushes to `main`, and manual
   dispatch. A new PR run cancels the previous run for that PR. The **Audit**
   job runs `scripts/audit.sh` for axioms, local paths, and the `sorry` inventory,
@@ -187,6 +186,20 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   passing check for the default branch. Wait for **CI passed** before merging.
   The separate **Docs** workflow builds API documentation on `main` or manual
   dispatch. The merge check depends on the two CI jobs above.
+
+### Pull request descriptions
+
+Write a detailed description for every PR, including drafts and changes to
+documentation or infrastructure. Use `.github/pull_request_template.md` and
+fill in each applicable section even when opening the PR from the CLI. Update
+the description when the diff or verification status changes.
+
+Explain the motivation and each substantive change at the file or module level.
+For Lean work, give the fully qualified declarations, the mathematical claims
+and their scope, the proof approach, and any changes to existing statements or
+dependencies. Cite the sources used and list remaining hypotheses and direct
+or transitive `sorry` dependencies. State which checks ran and what they found.
+Link prerequisite PRs and identify the parts that need particular review.
 
 ## Parallel proof work
 
