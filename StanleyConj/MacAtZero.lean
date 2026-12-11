@@ -13,8 +13,8 @@ of `StanleySmoothDefs.lean`.
 
 **Sources.** I. G. Macdonald, *Symmetric functions and Hall polynomials*, 2nd ed. (1995):
 I (4.7), the Hall scalar product `⟨p_ρ, p_σ⟩ = δ_{ρσ} z_ρ`, and I (4.8), the orthonormality of
-the `s_λ` (p. 64), III (2.3) (p. 208), and VI (4.7) (p. 322), VI (4.14)(ii) (p. 324). The
-argument at `q = t = 0` is ours.
+the `s_λ` (p. 64), III (2.3) (p. 208), VI (4.7) (p. 322), and VI (4.14)(i), (ii) (p. 324).
+The proof of regularity at the two-parameter origin is ours.
 
 The proof repeats the argument of the Jack limit (`JackLimitInt.lean`, `MacStanleyC1.lean`) at
 the point `q = t = 0`.
@@ -32,9 +32,9 @@ the point `q = t = 0`.
 * `MacZero.isOrthoTriangular_schur`: so do the Schur functions, by the bialternant formula
   (`SchurFacts.isDom_of_coeff_schur`, `SchurFacts.coeff_schur_self`) and Macdonald I (4.8)
   (`SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal`).
-* `MacZero.resSym_macP`: hence `P_λ(x; 0, 0) = s_λ(x)` (`SymFun.IsOrthoTriangular.unique`). This
-  is the classical identity obtained from Macdonald VI (4.14)(ii), `P_λ(x; 0, t) = P_λ(x; t)`
-  (2nd ed., p. 324), and III (2.3), `P_λ(x; 0) = s_λ(x)` (p. 208).
+* `MacZero.macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur`: hence `P_λ(x; 0, 0) = s_λ(x)`
+  (`SymFun.IsOrthoTriangular.unique`). This is the origin case of Macdonald VI (4.14)(i).
+  It also follows from the Hall–Littlewood specializations VI (4.14)(ii) and III (2.3).
 * `MacZero.hasRes_macPair`: `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`
   (`MacZero.macPair_eq_mul`), each `c_σ = Π_{c ∈ σ} (1 - q^{a(c)} t^{l(c)+1})` has value `1`
   (`MacZero.hasRes_macC`), and `⟨P_μ P_ν, P_λ⟩_{q,t}` has value `⟨s_μ s_ν, s_λ⟩ = c^λ_{μν}`.
@@ -216,12 +216,15 @@ theorem isOrthoTriangular_schur :
   · have e := SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal lam μ
     rwa [if_neg h] at e
 
-/-- **`P_λ(x; 0, 0) = s_λ(x)`.** The values at `q = t = 0` of a Macdonald family and the Schur
-functions both satisfy Macdonald VI (4.7)(a), (b) for the Hall scalar product, which is
-anisotropic over `ℚ`, so they are equal (`SymFun.IsOrthoTriangular.unique`). The identity is
-classical: Macdonald VI (4.14)(ii) (2nd ed., p. 324) gives `P_λ(x; 0, t) = P_λ(x; t)`, the
-Hall–Littlewood function, and III (2.3) (p. 208) gives `P_λ(x; 0) = s_λ(x)`. -/
-theorem resSym_macP {P : YoungDiagram → SymFun QQt} (hP : SymFun.IsMacdonaldP macQ macT P)
+/-- **Macdonald's Schur specialization at the origin.** In *Symmetric functions and Hall
+polynomials*, 2nd ed. (1995), VI (4.14)(i), p. 324, Macdonald states
+`P_λ(x; t, t) = Q_λ(x; t, t) = s_λ(x)`. This theorem gives the `P_λ` identity at `(q, t) = (0, 0)`.
+The coefficients are regular there by `reg_macP`. The specialized family and the Schur family
+both satisfy the triangularity and orthogonality of VI (4.7) for the Hall scalar product.
+The origin identity also follows from the Hall–Littlewood specializations VI (4.14)(ii),
+p. 324, and III (2.3), p. 208. -/
+theorem macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur {P : YoungDiagram → SymFun QQt}
+    (hP : SymFun.IsMacdonaldP macQ macT P)
     (lam : YoungDiagram) : resSym (P lam) = SymFun.schur lam :=
   congrFun (SymFun.IsOrthoTriangular.unique (w := fun ρ => (ρ.zee : ℚ)) hallForm_anisotropic
     (isOrthoTriangular_res hP) isOrthoTriangular_schur) lam
@@ -234,7 +237,9 @@ theorem hasRes_macForm_macP {Q : YoungDiagram → SymFun QQt}
     HasRes (SymFun.macForm macQ macT (Q μ * Q ν) (Q lam)) (lrCoeff μ ν lam) := by
   have hreg := reg_macP hQ
   have h := macForm_hasRes ((hreg μ).mul (hreg ν)) (hreg lam)
-  rwa [resSym_mul (hreg μ) (hreg ν), resSym_macP hQ, resSym_macP hQ, resSym_macP hQ] at h
+  rwa [resSym_mul (hreg μ) (hreg ν), macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ,
+    macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ,
+    macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ] at h
 
 /-- `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`, with `J_σ = c_σ(q,t) P_σ`
 (Macdonald VI (8.3)). -/

@@ -135,9 +135,9 @@ def wall_factorization_2_conj_macstanley : Prop :=
 /-- **Schur normalization** (wall_factorization_2.tex, Proposition `prop:physicalschur`, l. 861).
 For every Macdonald Stanley sum `φ` representing `G_T`,
 `Σ_D φ_D(s) s^{-wt(D)} = c_T` and `Σ_D φ_D(s) s^{+wt(D)} = c_T` as Laurent polynomials in `s`,
-`c_T = lrCoeff μ ν λ`. Status: proved in the paper (set `t = κ q` and let `q → 0` at fixed `s`:
-every hook tends to `1`, and `G_T` tends to `c_T`). This limit is not the library's `macAtZero`,
-which is the limit `q = t = 0`. Not proved in Lean. -/
+`c_T = lrCoeff μ ν λ`. Set `t = s² q`, then specialize to `q = 0` at fixed `s`.
+`MacStanleySchur.lean` proves this statement using `macAtZero` and the substitution on
+polynomials. -/
 def MacSchurNormalization : Prop :=
   ∀ Q : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT Q →
     ∀ (μ ν lam : YoungDiagram) (φ : StanleyDiagram μ ν lam → SLaurent),
@@ -273,6 +273,124 @@ not refereed, not proved in Lean. -/
 def MacExpansionUnique (F : Frame σ) : Prop :=
   ∀ (J : Ideal (MvPolynomial σ ℂ)) (m : Option σ →₀ ℤ) (ψ ψ' : Finset σ → ℤ →₀ ℤ),
     IsMacExpansion F J m ψ → IsMacExpansion F J m ψ' → ∀ A ⊆ F.upper, ψ A = ψ' A
+
+open scoped Pointwise in
+omit [Fintype σ] in
+private theorem support_mul_bound {b : σ} (a d : ℤ) (p q : FrameLaurent σ)
+    (hp : ∀ γ ∈ p.coeff.support, 0 ≤ γ (some b) ∧ γ (some b) ≤ a)
+    (hq : ∀ γ ∈ q.coeff.support, 0 ≤ γ (some b) ∧ γ (some b) ≤ d)
+    (γ : Option σ →₀ ℤ) (hγ : γ ∈ (p * q).coeff.support) :
+    0 ≤ γ (some b) ∧ γ (some b) ≤ a + d := by
+  obtain ⟨x, hx, y, hy, rfl⟩ :=
+    Finset.mem_add.mp (AddMonoidAlgebra.support_coeff_mul_subset p q hγ)
+  have h₁ := hp x hx
+  have h₂ := hq y hy
+  rw [Finsupp.add_apply]
+  omega
+
+omit [Fintype σ] in
+private theorem hookProd_bound (b : σ) (S : Finset σ) (e : σ → ℤ)
+    (γ : Option σ →₀ ℤ)
+    (hγ : γ ∈ (∏ j ∈ S,
+      (1 - frameMono (Finsupp.single (some j) 1 - Finsupp.single none (e j)))).coeff.support) :
+    0 ≤ γ (some b) ∧ γ (some b) ≤ if b ∈ S then 1 else 0 := by
+  induction S using Finset.induction_on generalizing γ with
+  | empty =>
+    have h0 : γ = 0 := by
+      simpa [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single] using hγ
+    simp [h0]
+  | @insert j S hj ih =>
+    rw [Finset.prod_insert hj] at hγ
+    have hh (x : Option σ →₀ ℤ)
+        (hx : x ∈ (1 - frameMono (Finsupp.single (some j) 1 -
+          Finsupp.single none (e j))).coeff.support) :
+        0 ≤ x (some b) ∧ x (some b) ≤ if b = j then 1 else 0 := by
+      have hx' : x = 0 ∨ x = Finsupp.single (some j) 1 - Finsupp.single none (e j) := by
+        by_contra! hn
+        apply (Finsupp.mem_support_iff.mp hx)
+        simp [AddMonoidAlgebra.one_def, frameMono, AddMonoidAlgebra.coeff_single,
+          Ne.symm hn.1, Ne.symm hn.2]
+      rcases hx' with rfl | rfl <;> by_cases h : b = j <;>
+        simp [h, Ne.symm]
+    have h := support_mul_bound _ _ _ _ hh ih γ hγ
+    by_cases hb : b = j
+    · subst b
+      simpa [hj] using h
+    · simpa [hb] using h
+
+omit [Fintype σ] [DecidableEq σ] in
+private theorem cLaurent_bound (b : σ) (f : ℤ →₀ ℤ) (γ : Option σ →₀ ℤ)
+    (hγ : γ ∈ (cLaurent (σ := σ) f).coeff.support) :
+    0 ≤ γ (some b) ∧ γ (some b) ≤ 0 := by
+  suffices h : γ (some b) = 0 by simp [h]
+  by_contra h
+  apply Finsupp.mem_support_iff.mp hγ
+  unfold cLaurent Finsupp.sum
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  apply Finset.sum_eq_zero
+  intro k _
+  have hne : k • (Finsupp.single none 1 : Option σ →₀ ℤ) ≠ γ := by
+    intro he
+    apply h
+    simpa using (congrArg (fun x : Option σ →₀ ℤ => x (some b)) he).symm
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_eq_of_ne hne.symm]
+
+/-- In a frame expansion the exponent of any box character has only the two possible
+values obtained by shifting `0` and `1` by the normalizing monomial. -/
+theorem IsMacExpansion.exponent_bounds {F : Frame σ} {J : Ideal (MvPolynomial σ ℂ)}
+    {m : Option σ →₀ ℤ} {ψ : Finset σ → ℤ →₀ ℤ} (h : IsMacExpansion F J m ψ)
+    (b : σ) (γ : Option σ →₀ ℤ) (hγ : Geo.kPoly (frameWt F) J γ ≠ 0) :
+    0 ≤ γ (some b) + m (some b) ∧ γ (some b) + m (some b) ≤ 1 := by
+  have hne := h (γ + m)
+  rw [add_sub_cancel_right] at hne
+  have hn : (macExpansionSum F ψ).coeff (γ + m) ≠ 0 := hne ▸ hγ
+  unfold macExpansionSum at hn
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hn
+  obtain ⟨A, hA, hcoef⟩ := Finset.exists_ne_zero_of_sum_ne_zero hn
+  have ha := Finset.mem_powerset.mp hA
+  have hprod :
+      (∏ j ∈ A, (1 - frameMono (Finsupp.single (some j) 1))) *
+          (∏ j ∈ F.upper \ A, (1 - frameMono (Finsupp.single (some j) 1 -
+            Finsupp.single none 1))) =
+        ∏ j ∈ F.upper, (1 - frameMono (Finsupp.single (some j) 1 -
+          Finsupp.single none (if j ∈ A then 0 else 1))) := by
+    rw [← Finset.prod_sdiff ha]
+    rw [mul_comm]
+    congr 1 <;> apply Finset.prod_congr rfl <;> intro j hj
+    · simp [(Finset.mem_sdiff.mp hj).2]
+    · simp [hj]
+  rw [mul_assoc, hprod] at hcoef
+  have hh := support_mul_bound 0 _ _ _ (cLaurent_bound b _) (hookProd_bound b _ _) _
+    (Finsupp.mem_support_iff.mpr hcoef)
+  rw [Finsupp.add_apply, zero_add] at hh
+  exact ⟨hh.1, hh.2.trans (by split_ifs <;> omega)⟩
+
+/-- Two exponents at distance at least two in one box obstruct the one-hook-per-box expansion,
+independently of the choice of monomial normalization. -/
+theorem no_macExpansion_of_exponent_gap (F : Frame σ) (J : Ideal (MvPolynomial σ ℂ))
+    (b : σ) (γ₁ γ₂ : Option σ →₀ ℤ)
+    (h₁ : Geo.kPoly (frameWt F) J γ₁ ≠ 0) (h₂ : Geo.kPoly (frameWt F) J γ₂ ≠ 0)
+    (hgap : 1 < γ₂ (some b) - γ₁ (some b)) :
+    ¬ ∃ m ψ, IsMacExpansion F J m ψ := by
+  rintro ⟨m, ψ, h⟩
+  have e₁ := h.exponent_bounds b γ₁ h₁
+  have e₂ := h.exponent_bounds b γ₂ h₂
+  omega
+
+/-- Three distinct exponents in one box obstruct the one-hook-per-box expansion,
+independently of the choice of monomial normalization. -/
+theorem no_macExpansion_of_three_exponents (F : Frame σ) (J : Ideal (MvPolynomial σ ℂ))
+    (b : σ) (γ₁ γ₂ γ₃ : Option σ →₀ ℤ)
+    (h₁ : Geo.kPoly (frameWt F) J γ₁ ≠ 0) (h₂ : Geo.kPoly (frameWt F) J γ₂ ≠ 0)
+    (h₃ : Geo.kPoly (frameWt F) J γ₃ ≠ 0)
+    (h₁₂ : γ₁ (some b) ≠ γ₂ (some b)) (h₁₃ : γ₁ (some b) ≠ γ₃ (some b))
+    (h₂₃ : γ₂ (some b) ≠ γ₃ (some b)) :
+    ¬ ∃ m ψ, IsMacExpansion F J m ψ := by
+  rintro ⟨m, ψ, h⟩
+  have e₁ := h.exponent_bounds b γ₁ h₁
+  have e₂ := h.exponent_bounds b γ₂ h₂
+  have e₃ := h.exponent_bounds b γ₃ h₃
+  omega
 
 end
 

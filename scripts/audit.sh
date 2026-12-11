@@ -60,8 +60,9 @@ else
   report "No user-declared axioms."
 fi
 
+# In a linked worktree, .git is a metadata file rather than a directory.
 paths=$(grep -rnI -E '/(Users|home)/[A-Za-z0-9._-]+/' \
-  --exclude-dir=.git --exclude-dir=.lake --exclude-dir=local --exclude-dir=sorry-report --exclude=audit.sh . | cut -c1-200 || true)
+  --exclude=.git --exclude-dir=.git --exclude-dir=.lake --exclude-dir=local --exclude-dir=sorry-report --exclude=audit.sh . | cut -c1-200 || true)
 if [ -n "$paths" ]; then
   report ""
   report "### FAIL: absolute local paths"

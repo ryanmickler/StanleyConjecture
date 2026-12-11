@@ -99,6 +99,28 @@ mickler_2401_01582v3_thm_1_11_maximal_filling_jack
   kind: statement (a proposition, not a proof)
 macdonald_maximal_filling_diagram_formula
   kind: statement (a proposition, not a proof)
+MacStanleySums.C2.jackPair_eq_petersenJackValue
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.C2.micklerWindow_zero
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.C2.MicklerPetersenWindowConjecture
+  kind: statement (a proposition, not a proof)
+MacStanleySums.C2.phiPetersen_represents
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.C2.jackPair_eq_directJackValue
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.C2.c2PaperSum_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -153,6 +175,163 @@ UnionCorr.StanleySmooth.tangentCone_lagrangian
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
 UnionCorr.StanleySmooth.unionDimLowerBound
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.MonSymm.normalizer_isMonomial
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.MonSymm.diagonalWeylEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.MonSymm.weyl_smul_coordinateCharacter
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.frameSymmEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.MonSymm.specialize_mdeg_invariant
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.S6.exteriorCube_eq_one_iff
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.S6.pluckerGeometricWeyl
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.S6.exteriorTorusWeyl
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.S6.exteriorTorus_zeta_action
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.C2.frameSymmC2
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.S6.PluckerLinearClassification
+  kind: statement (a proposition, not a proof)
+UnionCorr.WeylInv.latticeSemidirectEquivY
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.latticeIntoTangentWeyl_injective
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.latticeGroupY_le_frameSymm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.lattice_family_specialization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Case2.case2GeometricWeyl
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Case2.case2GeometricWeyl_card
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Case2.case2_specialize_class
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Case2.case2_zetaTwice_injective
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Case2.frameSymmCase2
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.Chamber.maxima_smul
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+Geo.initIdeal_refine_eventually
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.WallDegenerations.frameKPoly_sub_dvd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.Chamber.frameKPoly_sub_dvd_smul
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.C2.petersenWall_frameKPoly_sub_dvd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.C2.petersenWall_tables
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.FrameSums.C2.petersenWall_table_difference
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.MonSymm.specialize_kPoly_invariant
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.normalizedMacPair_eq_chamber
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: UnionCorr.UnionMacAll
+  sorry below: none
+UnionCorr.FrameSums.Chamber.kPoly_smul
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.macSchurNormalization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacStanleySums.weight_clause
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.windowGermTCw
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (5): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds
+UnionCorr.Window.normalizedMacPair_eq_window_removeRows
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: UnionCorr.UnionMacAll, UnionCorr.Window.WindowGermTC
+  sorry below: none
+UnionCorr.Windowing.prop65_2_kEval
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+MacCongruence.macPair_pivot
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.wallConeK_pivot_of_edge
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.macPair_cyclotomic_wall_of_restrictions
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  assumes: UnionCorr.UnionMacAll
+  sorry below: none
+UnionCorr.FrameSums.no_macExpansion_of_three_exponents
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none

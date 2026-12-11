@@ -376,6 +376,81 @@ theorem hilb_tangentConeIdeal (w : σ → G →₀ ℤ) (hw : IsPositiveGrading 
   rw [tangentConeIdeal_eq_initIdeal w I hI]
   exact hilb_initIdeal w hw _ I
 
+omit [Fintype σ] [DecidableEq σ] in
+/-- For a homogeneous ideal the initial ideal is unchanged by coarsening its grading. -/
+theorem initIdeal_comp (w : σ → G →₀ ℤ) (ρ : (G →₀ ℤ) →+ (G' →₀ ℤ))
+    (ω : σ → ℕ) (I : Ideal (MvPolynomial σ ℂ)) (hI : IsHomogeneousIdeal w I) :
+    initIdeal (fun m => ρ (w m)) ω I = initIdeal w ω I := by
+  classical
+  apply le_antisymm
+  · change Submodule.span ℂ _ ≤ (initIdeal w ω I).restrictScalars ℂ
+    rw [Submodule.span_le]
+    rintro _ ⟨f, hf, _, _, rfl⟩
+    let k := (omegaLift ω f).natTrailingDegree
+    have hcomm (j : ℕ) (γ : G →₀ ℤ) :
+        weightedHomogeneousComponent ω j (weightedHomogeneousComponent w γ f) =
+          weightedHomogeneousComponent w γ (weightedHomogeneousComponent ω j f) := by
+      ext d
+      simp only [coeff_weightedHomogeneousComponent]
+      split_ifs <;> rfl
+    change initForm ω f ∈ initIdeal w ω I
+    rw [initForm_eq_component]
+    apply KTheory.mem_of_components w ((initIdeal w ω I).restrictScalars ℂ)
+    intro γ
+    rw [← hcomm]
+    by_cases hz : weightedHomogeneousComponent ω k (weightedHomogeneousComponent w γ f) = 0
+    · rw [hz]
+      exact zero_mem _
+    · rw [← initForm_eq_of ω _ k hz (fun j hj => by
+          rw [hcomm, ← coeff_omegaLift,
+            Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hj, map_zero])]
+      exact Submodule.subset_span
+        ⟨_, hI f hf γ, γ, weightedHomogeneousComponent_mem w f γ, rfl⟩
+  · change Submodule.span ℂ _ ≤ (initIdeal (fun m => ρ (w m)) ω I).restrictScalars ℂ
+    rw [Submodule.span_le]
+    rintro _ ⟨f, hf, γ, hγ, rfl⟩
+    refine Submodule.subset_span ⟨f, hf, ρ γ, ?_, rfl⟩
+    rw [gradedPiece, mem_weightedHomogeneousSubmodule] at hγ ⊢
+    intro d hd
+    rw [weight_comp, hγ hd]
+
+omit [Fintype σ] [DecidableEq σ] in
+/-- Injective regradings preserve the initial ideal, even without homogeneity. -/
+theorem initIdeal_comp_injective (w : σ → G →₀ ℤ) (ρ : (G →₀ ℤ) →+ (G' →₀ ℤ))
+    (hρ : Function.Injective ρ) (ω : σ → ℕ) (I : Ideal (MvPolynomial σ ℂ)) :
+    initIdeal (fun m => ρ (w m)) ω I = initIdeal w ω I := by
+  suffices he : initSet (fun m => ρ (w m)) ω I = initSet w ω I by
+    ext f
+    change f ∈ Submodule.span ℂ _ ↔ f ∈ Submodule.span ℂ _
+    rw [he]
+  ext f
+  constructor
+  · rintro ⟨g, hg, δ, hd, rfl⟩
+    by_cases h : g = 0
+    · subst g
+      exact ⟨0, zero_mem _, 0, zero_mem _, rfl⟩
+    obtain ⟨m, hm⟩ := Finset.nonempty_iff_ne_empty.mpr (support_nonempty.mpr h).ne_empty
+    rw [gradedPiece, mem_weightedHomogeneousSubmodule] at hd
+    refine ⟨g, hg, Finsupp.weight w m, ?_, rfl⟩
+    rw [gradedPiece, mem_weightedHomogeneousSubmodule]
+    intro n hn
+    apply hρ
+    rw [← weight_comp, ← weight_comp, hd hn, hd (mem_support_iff.mp hm)]
+  · rintro ⟨g, hg, γ, hd, rfl⟩
+    refine ⟨g, hg, ρ γ, ?_, rfl⟩
+    rw [gradedPiece, mem_weightedHomogeneousSubmodule] at hd ⊢
+    intro d h
+    rw [weight_comp, hd h]
+
+omit [DecidableEq σ] in
+/-- The initial ideal preserves the full `K`-polynomial in a positive grading. -/
+theorem kPoly_initIdeal (w : σ → G →₀ ℤ) (hw : IsPositiveGrading w)
+    (ω : σ → ℕ) (I : Ideal (MvPolynomial σ ℂ)) :
+    kPoly w (initIdeal w ω I) = kPoly w I := by
+  funext γ
+  unfold kPoly
+  rw [hilb_initIdeal w hw ω I]
+
 end StairTC
 
 end

@@ -1,4 +1,4 @@
-import StanleyConj.GenStanleySumsObs
+import StanleyConj.GenStanleyChambers
 import StanleyConj.S6StanleySums
 
 /-!
@@ -27,9 +27,11 @@ Part 2: no edge, one edge, path with two edges, triangle, star with three edges,
 edges. The number of edges of the type of orbit `j` is `c2Edges j`, the number of edges of the
 graph `Γ` of `c2RepType j`.
 
-**Statements** (each a `def … : Prop`, none proved here): `C2RepShape` and `C2AllShape` (Part 4),
+**Statements** (each a `def … : Prop`): `C2RepShape` and `C2AllShape` (Part 4),
 `C2AttractingDesigns`, `C2DesignOrbit` and `C2HalfSpace` ((C4′) at `C = 2`), and `C2SignAndWeight`
-(the example of the sign `ε` in (O5)).
+(the example of the sign `ε` in (O5)). `c2Rep_attracting` proves the attracting-diagram claim
+for the six stored coefficient tables. It does not identify those tables with expansions of
+actual initial ideals or prove completeness.
 
 **Proved here** (the hypotheses of (O4) at `C = 2` other than (a), for the weights `plWt` in the
 characters of the maximal torus of `GL_6`): `c2ContainsScalings` (with `v` the sum of the
@@ -90,6 +92,86 @@ coordinates outside it, which do not vanish on its subspace, are the ten 3-subse
 2-(6,3,2) design with the vector `ε d_i`. -/
 def designX (i : Fin 6) (ε : Bool) : Finset (YCoord 3) :=
   Finset.univ.filter fun m => (if ε then 1 else -1) * dVec i m = -1
+
+private def repX (j : Fin 6) : Finset (YCoord 3) :=
+  designX (c2RepType j).1 (c2RepType j).2.1
+
+private def repRows (j : Fin 6) : List (Finset (YCoord 3) × ℤ) :=
+  (c2RepList.getD j []).map fun p => (p.1.toFinset, p.2)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 2000000 in
+private theorem repRows_checked (j : Fin 6) :
+    ((repRows j).map Prod.fst).Nodup ∧
+    ((repRows j).all fun p => decide
+      (IsTransversal frame2 p.1 ∧ (p.1 = repX j ∨ p.2 < 7 - (c2Edges j : ℤ)))) = true ∧
+    (repRows j).find? (fun p => p.1 == repX j) = some (repX j, 7 - (c2Edges j : ℤ)) := by
+  fin_cases j <;> decide
+
+private theorem c2Rep_apply (j : Fin 6) (A : Finset (YCoord 3)) :
+    c2Rep j A = (((repRows j).find? fun p => p.1 == A).map Prod.snd).getD 0 := by
+  have aux (l : List (Finset (YCoord 3) × ℤ)) (hl : (l.map Prod.fst).Nodup) :
+      ((l.map fun p => Finsupp.single p.1 p.2).sum : Finset (YCoord 3) →₀ ℤ) A =
+        ((l.find? fun p => p.1 == A).map Prod.snd).getD 0 := by
+    induction l with
+    | nil => rfl
+    | cons p l ih =>
+      obtain ⟨hp, hl⟩ := List.nodup_cons.mp hl
+      simp only [List.map_cons, List.sum_cons, Finsupp.add_apply, Finsupp.single_apply,
+        List.find?_cons]
+      by_cases he : p.1 = A
+      · have hnone : (l.find? fun q => q.1 == A) = none := by
+          apply List.find?_eq_none.mpr
+          intro q hq hh
+          have hqA : q.1 = A := beq_iff_eq.mp hh
+          exact hp (List.mem_map.mpr ⟨q, hq, hqA.trans he.symm⟩)
+        simp [he, ih hl, hnone]
+      · have hb : (p.1 == A) = false := by
+          cases hb' : (p.1 == A)
+          · rfl
+          · exact (he (beq_iff_eq.mp hb')).elim
+        simp [he, ih hl, hb]
+  have h := aux (repRows j) (repRows_checked j).1
+  rw [repRows, List.map_map] at h
+  exact h
+
+/-- The six stored coefficient tables have the indicated design as unique maximizer.
+This is a finite check of the tables, independent of their geometric realization. -/
+theorem c2Rep_attracting (j : Fin 6) :
+    IsAttracting frame2 (c2Rep j) (designX (c2RepType j).1 (c2RepType j).2.1) ∧
+      c2Rep j (designX (c2RepType j).1 (c2RepType j).2.1) = 7 - (c2Edges j : ℤ) := by
+  change IsAttracting frame2 (c2Rep j) (repX j) ∧ c2Rep j (repX j) = _
+  obtain ⟨_, hall, hx⟩ := repRows_checked j
+  have props (p) (hp : p ∈ repRows j) :
+      IsTransversal frame2 p.1 ∧ (p.1 = repX j ∨ p.2 < 7 - (c2Edges j : ℤ)) :=
+    of_decide_eq_true (List.all_eq_true.mp hall p hp)
+  have hX : c2Rep j (repX j) = 7 - (c2Edges j : ℤ) := by
+    rw [c2Rep_apply, hx]
+    rfl
+  refine ⟨⟨(props _ (List.mem_of_find?_eq_some hx)).1, fun A _ hne => ?_⟩, hX⟩
+  rw [hX, c2Rep_apply]
+  cases hf : (repRows j).find? (fun p => p.1 == A) with
+  | none =>
+    have hEdges : c2Edges j ≤ 4 := by fin_cases j <;> decide
+    simp only [Option.map_none, Option.getD_none]
+    omega
+  | some p =>
+    have hp := props p (List.mem_of_find?_eq_some hf)
+    have hb : (p.1 == A) = true :=
+      List.find?_some (p := fun q : Finset (YCoord 3) × ℤ => q.1 == A) hf
+    have he : p.1 = A := beq_iff_eq.mp hb
+    exact hp.2.resolve_left (fun h => hne (he.symm.trans h))
+
+/-- If a stored table is realized in a chamber, the corresponding design and its
+translates are the attracting diagrams throughout that chamber orbit. -/
+theorem c2Rep_attracting_on_orbit (j : Fin 6) (τ : Chamber frame2 (Yideal 3))
+    (hs : IsStanleyExpansion frame2 τ.ideal (c2Rep j))
+    (e : frameSymm frame2 (Yideal 3)) :
+    ∃ s, IsStanleyExpansion frame2 (e • τ).ideal s ∧
+      IsAttracting frame2 s ((designX (c2RepType j).1 (c2RepType j).2.1).map
+        e.val.toEmbedding) :=
+  ⟨act e.val (c2Rep j), τ.expansion_smul e hs,
+    isAttracting_act frame2 e.val (comm_of_mem_frameSymm e.property) (c2Rep_attracting j).1⟩
 
 /-- **The attracting diagrams at `C = 2` are the designs** (the brief, (C4′) and
 `stanley_sums_weyl_action_lean_brief.md`, Part 2, item 4; the note, Section 4): for every generic

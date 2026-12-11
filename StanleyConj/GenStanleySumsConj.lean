@@ -1,5 +1,6 @@
-import StanleyConj.GenStanleySumsObs
+import StanleyConj.GenStanleyChambers
 import StanleyConj.GeoDegeneration
+import StanleyConj.TangentSpaceProof
 
 /-!
 # Conjectures on the Stanley sums of chambers
@@ -123,11 +124,29 @@ def TripleFrame.chamberClass (T : TripleFrame μ ν lam) (s : Finset T.coord →
 
 /-- **The compatibility of frame data with the triple**: for every generic weight `ω` and every
 Stanley expansion `s` of its limit, `s ≥ 0` and `[TC_T] = [V_T] · chamberClass s`. This is
-Theorem 1.2 (i), (ii) of `stanley_sums_note.tex` for the chamber of `ω`, and Theorem 1.1 of the
-note. It replaces the frame of the triple, which the library lacks (see the module docstring). -/
+the class comparison of Theorem 1.2 (i), (ii) of `stanley_sums_note.tex`, with the chart
+tangent-space factor included. It does not assert that an expansion exists. -/
 def TripleFrame.IsCompatible (T : TripleFrame μ ν lam) : Prop :=
   ∀ ω s, IsGeneric T.F T.I ω → IsStanleyExpansion T.F (limit ω T.I) s →
     (∀ A, 0 ≤ s A) ∧ classTC μ ν lam = classTS μ ν lam * T.chamberClass s
+
+/-- Compatibility computes the same Jack pairing in every chamber. Existence of the
+expansion is a separate hypothesis. Neither compatibility nor the union-correspondence
+formula is needed for the WSG action on the unsigned expansions. -/
+theorem TripleFrame.evalJack_chamberClass (T : TripleFrame μ ν lam) (hT : T.IsCompatible)
+    (h : HasStanleyExpansions T.F T.I) (τ : Chamber T.F T.I)
+    (P : YoungDiagram → SymFun (RatFunc ℚ)) (hP : SymFun.IsJackP jackAlpha P)
+    (hsize : lam.size = μ.size + ν.size) :
+    evalJack (T.chamberClass (τ.expansion h)) =
+      (-1) ^ lam.size * SymFun.jackPair jackAlpha P μ ν lam := by
+  refine Quotient.inductionOn τ fun ω => ?_
+  let τ := Chamber.ofWeight ω
+  change evalJack (T.chamberClass (τ.expansion h)) = _
+  have hs := τ.isStanleyExpansion_expansion h
+  have hclass := congrArg evalJack (hT ω.val (τ.expansion h) ω.property hs).2
+  rw [unionJack P hP μ ν lam hsize, map_mul] at hclass
+  apply mul_left_cancel₀ (tangentSpaceNonzero μ ν lam hsize)
+  exact hclass.symm.trans (by ac_rfl)
 
 /-- **The torus separates the boxes** (the note, Section 7: hypothesis (a) of Proposition 2.1
 holds for it): a grading `wt` of a torus that contains the scalings, a specialization of the frame
