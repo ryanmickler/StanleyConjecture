@@ -34,9 +34,10 @@ of upper and lower hooks comes from the symmetry `(q, t) ↦ (1/q, 1/t)` of the 
 point it is used only to see that the normal weights of the tangent space are one weight `U_b` or
 `-L_b` for each box) and (S), which is open in general.
 
-**`sorry`s reached.** `union_correspondence_k_product_eq_macdonald_j_product_holds` (ours, left
-as `sorry`, see its docstring; reached through `unionMac`), and the `sorry`s reached by `unionJack`
-(through `StanleySmoothJack`),
+**Published inputs.** The proof of `unionMac` in `UnionFKTheorem.lean` uses
+Haiman (2001), Theorems 1 and 2, and Stacks Project Lemma 10.140.2
+(00TS), (1) ⇒ (4). The Jack argument through `StanleySmoothJack`
+also uses the two published inputs to `unionJack`,
 `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` and
 `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (the first is a published
 statement without proof, with its form in the classes `[𝔑_μ]` and its proof ours; the second is
@@ -104,7 +105,7 @@ theorem stanley1989_conj_8_5_c1_hook_product_of_stanley_degeneration_and_mac_at_
 /-- **`union_correspondence_note.tex`, Corollary F.3, last sentence**: given `MacAtZero`, if
 `c^λ_{μν} ≠ 0` and `|λ| = |μ| + |ν|`, then `I_T ∈ 𝔏`. By `MacAtZero` the Macdonald coefficient
 is regular at `q = t = 0` with the value `c^λ_{μν} ≠ 0`, so it is not `0`, and by `offUnionVanish`
-(from `union_correspondence_k_product_eq_macdonald_j_product_holds`) it is `0` when
+(proved independently in `UnionFKOffUnion.lean`) it is `0` when
 `I_T ∉ 𝔏`. The converse (Remark F.4 (a)) is open and is not stated. -/
 theorem onUnion_of_lrCoeff_ne_zero (hZ : MacAtZero) {μ ν lam : YoungDiagram}
     (hs : lam.size = μ.size + ν.size) (hc : lrCoeff μ ν lam ≠ 0) : OnUnion μ ν lam := by

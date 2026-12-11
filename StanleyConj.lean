@@ -233,6 +233,7 @@ import StanleyConj.GeoZeroLocus
 import StanleyConj.SchurFacts
 import StanleyConj.SchurPieri
 import StanleyConj.MacStanleyC1
+import StanleyConj.UnionFKJetTorus
 import StanleyConj.UnionFKTheorem
 import StanleyConj.UnionMacWeyl
 import StanleyConj.UnionMacWalls

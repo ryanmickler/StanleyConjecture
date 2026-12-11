@@ -23,9 +23,9 @@ of boxes, `value (macHook macQ macT) (diagOf A)` is
 
 **What this file uses.** The weak form of Claim K at `T` (`ClaimKWeakAt`) and the regularity of
 `G_T` at `q = t = 0` with the value `c^λ_{μν}` (`MacAtZero`). Both are hypotheses of the theorems
-of this file. The weak form of Claim K follows from `unionMac` (`UnionFKTheorem.lean`, through
-`union_correspondence_k_product_eq_macdonald_j_product_holds`, a result of ours left as `sorry`,
-see its docstring) by `claimKWeakAt_of_unionMac`.
+of this file. The lemma `claimKWeakAt_of_unionMac` obtains the
+weak form from Claim K. The proof `unionMac` in `UnionFKTheorem.lean` uses the three
+cited inputs of Statement F_K.
 `MacAtZero` is proved as `macAtZero` (`MacAtZero.lean`), and the theorems of this file keep it as a
 hypothesis. The shape of `𝒦(TC_T)` (`KTCLinear`) is a hypothesis too. It holds at a smooth point of
 the union correspondence (note, proof of Theorem 1.1 (i), with

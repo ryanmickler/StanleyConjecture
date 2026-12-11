@@ -28,11 +28,11 @@ equivalent forms. The proofs of the equivalences are in `UnionFKProofs.lean`.
 * `ι(δ_λ) = n_λ J_λ` with `n_λ = (-1)^{|λ|} q^{-n(λ')} t^{-|λ|}` (`normK`), `δ_λ` the function
   with the value `E_λ` at `λ` (`fixedClassK`), and `J_λ` Macdonald's integral form (`toSymK`).
   Haiman's identification is this map composed with the automorphism `p_k ↦ p_k/(1 - t^{-k})`
-  (note Lemma C.1, not formalized).
+  (`haimanPi` in `UnionFKHaiman.lean`, note Lemma C.1).
 
 **Statements.**
 * `union_correspondence_k_product_eq_macdonald_j_product`: `ι(a ⋆ b) = ι(a) ι(b)` (note,
-  Statement F_K). Not proved, not in the literature.
+  Statement F_K). Proved in `UnionFKTheorem.lean` using the three cited inputs listed there.
 * `union_correspondence_k_product_eq_macdonald_j_product_on_fixed_points`:
   the form (ii) of note Prop. C.2, on the classes of the fixed points.
 * `UnionMacAll`: the form (iii), Claim K at every triple (`UnionMac` without the hypothesis
@@ -95,7 +95,10 @@ def toSymK (P : YoungDiagram → SymFun QQt) (a : YoungDiagram → QQt) : SymFun
 
 /-! ## Statement F_K and its forms -/
 
-/-- **Statement F_K** (note Appendix C): `ι(a ⋆ b) = ι(a) ι(b)`. -/
+/-- **Statement F_K** (note Appendix C). For any Macdonald family and any two finitely
+supported classes, the normalized fixed-point map sends convolution by the union
+correspondence to multiplication of symmetric functions. The proof of Theorem F.2
+is `union_correspondence_k_product_eq_macdonald_j_product_holds` in `UnionFKTheorem.lean`. -/
 def union_correspondence_k_product_eq_macdonald_j_product : Prop :=
   ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT P →
     ∀ a b : YoungDiagram → QQt, (Function.support a).Finite → (Function.support b).Finite →
