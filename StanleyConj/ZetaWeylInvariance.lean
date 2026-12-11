@@ -464,7 +464,7 @@ theorem pCatLatticeInvariance : PCatLatticeInvariance := by
 `PCatLatticeInvariance`, the quotient `g_T / (F^J_T O^J)` is the same, written without division:
 `g_{T'} · F^J_T O^J = g_T · F^J_{T'} O^J`.
 Status: proved here (`jackRatioLatticeInvariance`) from (I1) and the library's `jackLink`
-(`ZetaTarget.lean`), which rests on the eleven cited results left as `sorry` that are listed in
+(`ZetaTarget.lean`), which rests on the nine cited results left as `sorry` that are listed in
 the module docstring. -/
 def JackRatioLatticeInvariance : Prop :=
   ∀ P : YoungDiagram → SymFun (RatFunc ℚ), IsJackP jackAlpha P →

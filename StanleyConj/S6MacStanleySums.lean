@@ -46,8 +46,8 @@ boxes (coordinates `A_ij`, `B_ji`). The generator checks that each has the hook 
   chamber without an edge number `j`.
 
 **Statements.**
-* `C2PaperSum` (Example `ex:C2`), proved in the paper from `thm:main` and `prop:twoterm`, not in
-  Lean. Proved here on the data: the counts of its coefficients (`c2PaperTermList_codes`), the 27
+* `C2PaperSum` (Example `ex:C2`), proved by double Pieri in `S6DirectStanleySum.lean`.
+  Proved here on the data: the counts of its coefficients (`c2PaperTermList_codes`), the 27
   diagrams are different (`c2PaperDiagrams_nodup`), and their weights are those of the paper
   (`fullDiag_weights`).
 * `C2ChamberSums` (`macdonald_stanley_sums_lean_brief.md`, Part 2 (a)): computed, not proved. Proved
@@ -158,9 +158,7 @@ theorem fullDiag_weights :
 
 /-- **The 27-term Macdonald Stanley sum of the paper at `C = 2`** (wall_factorization_2.tex,
 Example `ex:C2`, l. 5786, and Proposition `prop:fullinvariant`, l. 5694, at `n = 3`): `phiPaper`
-represents `G_T` at `T₂`. Status: proved in the paper (from `thm:main` and `prop:twoterm`), checked
-as an identity of rational functions in `s` and `q`
-(`chamber_kpoly_c2_check.py`, part (5)), not proved in Lean. -/
+represents `G_T` at `T₂`. See `c2PaperSum_holds` in `S6DirectStanleySum.lean`. -/
 def C2PaperSum : Prop :=
   ∀ Q : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT Q → MacRepresents Q phiPaper
 
@@ -268,7 +266,8 @@ def C2MacChamber0 : Prop :=
 (`macdonald_stanley_sums_lean_brief.md`, Part 2 (c)): for a frame weight in a chamber with at least
 one edge, the limit of `Yideal 3` has no Macdonald expansion. For 3 to 7 of the ten boxes the
 character `T_b` occurs in `𝒦_frame` with three different exponents (`chamber_kpoly_c2.json`, key
-`boxes_with_three_exponents`). Status: computed, not proved. -/
+`boxes_with_three_exponents`). Lean proves the criterion `no_macExpansion_of_three_exponents`.
+The support calculations and their extension to every chamber with an edge are not proved here. -/
 def C2MacNoExpansion : Prop :=
   ∀ ω, IsFrameWeight frame2 ω → GenericCrit ω → (chamberType ω).2.2 ≠ ∅ →
     ¬ ∃ (m : Option (YCoord 3) →₀ ℤ) (ψ : Finset (YCoord 3) → ℤ →₀ ℤ),

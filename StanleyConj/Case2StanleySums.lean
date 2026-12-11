@@ -1,13 +1,15 @@
 import StanleyConj.GenStanleySumsObs
 import StanleyConj.Case2Invariance
+import StanleyConj.Case2GeometricWeyl
 import StanleyConj.MacStanleySums
 
 /-!
 # Observations on the Stanley sums of chambers at CASE2
 
 The triple CASE2 is `((3,2,1), (2,2); (4,3,2,1))`, with `N = 10` and `c_T = 2`. This file states,
-as `def … : Prop`, what was computed about the Stanley sums of the chambers of the tangent cone at
-CASE2, and it proves the hypotheses of the general statements (O3)–(O5) of
+as `def … : Prop`, what was computed about the Stanley sums of the chambers of `case2Ideal`,
+the explicit quadratic model at CASE2. Its identification with the reduced tangent cone of
+the triple is not formalized. This file proves the WSG of the model and hypotheses of (O3)–(O5) of
 `GenStanleySumsObs.lean` that are finite checks at CASE2. The general definitions (frame, chamber,
 Stanley expansion, box sums) are in `GenStanleySums.lean` and `GenStanleySumsObs.lean`.
 
@@ -36,7 +38,7 @@ would write from the data file.
 
 **Proved here** (checks of the definitions and of hypotheses of (O3)–(O5) at CASE2):
 `case2Set_case2Compl`, `mem_case2Upper`, `case2UpperList_idx`, `case2CoordList_idx`,
-`case2CoordList_set`, `case2ContainsScalings`, `case2Specialization`, (b) `case2Duality` from
+`case2CoordList_set`, `frameSymmCase2`, `case2ContainsScalings`, `case2Specialization`, (b) `case2Duality` from
 (I4) `case2ClassInvariance`, and `case2_dualMap_eq` (the substitution of (b) at CASE2 is the
 canonical involution `dualMap` with `v(κ) = 1`, `v(e_i) = 0`, `d = 1`).
 
@@ -112,6 +114,31 @@ torus containing the torus of the plane (`case2_stanley_sums_note.md`, Section 3
 file are about the 32 coordinates with the weights `case2Wt`. -/
 def case2Frame : Frame Case2Coord :=
   ⟨case2ComplPerm, case2Compl_case2Compl, case2Compl_ne, case2Upper, mem_case2Upper⟩
+
+private theorem image_compl_symmDiff (s : Equiv.Perm (Fin 6)) (S J : Finset (Fin 6)) :
+    Sᶜ.image s ∆ J = (S.image s ∆ J)ᶜ := by
+  change Sᶜ.image s.toEmbedding ∆ J = (S.image s.toEmbedding ∆ J)ᶜ
+  rw [← Finset.map_eq_image, ← Finset.map_eq_image]
+  ext k
+  simp only [Finset.mem_symmDiff, Finset.mem_compl, Finset.mem_map_equiv]
+  tauto
+
+/-- The type-`D_6` permutations preserve the pairs of the CASE2 model: a permutation of
+indices followed by symmetric difference with `J` commutes with complementation. -/
+theorem frameSymmCase2 : frameSymm case2Frame case2Ideal = case2Group := by
+  unfold frameSymm
+  rw [monSymm_case2_eq]
+  apply inf_eq_left.mpr
+  intro e he
+  obtain ⟨s, J, he⟩ := mem_case2Group_iff.mp he
+  rw [Subgroup.mem_centralizer_iff]
+  intro d hd
+  have hd' : d = case2Frame.δ := Set.mem_singleton_iff.mp hd
+  subst d
+  ext m
+  apply case2Set_injective
+  change case2Set (case2Compl (e m)) = case2Set (e (case2Compl m))
+  rw [case2Set_case2Compl, he, he, case2Set_case2Compl, image_compl_symmDiff]
 
 /-- **The 32 coordinates in the order of the data file** (key `names`). -/
 def case2CoordList : List Case2Coord :=
@@ -394,8 +421,8 @@ the torus of rank 7 that is trivial on `c` is positive on the weights of the coo
 the attracting diagram. Status: computed
 (`code/positivity_chamber_shape.py`, part (5); `code/positivity_attracting_diagram_halfspace.py`,
 which tests the first 20 orbits, the others following by the one-orbit statement). The third
-clause also follows from `attractingStabilizer_of` (proved here from (A4) and `ExpansionUnique`)
-once `case2Group ≤ frameSymm case2Frame case2Ideal` is known (not proved here). Not proved. This
+clause follows from `attractingStabilizer` and `frameSymmCase2`, given the generic weights and
+expansions in `Case2Orbits`. The other clauses are not proved. This
 holds for the 250 orbits only: one of 28 random chambers with an attracting diagram has it in
 another orbit (`Case2AttractingOtherOrbit`). -/
 def Case2AttractingOrbit (D : Case2WalkData) : Prop :=
@@ -406,6 +433,15 @@ def Case2AttractingOrbit (D : Case2WalkData) : Prop :=
     (∀ i, ∀ e ∈ case2Group, limit (D.weight i ∘ e) case2Ideal = limit (D.weight i) case2Ideal →
       (X i).map e.toEmbedding = X i) ∧
     ∀ i, NoPositiveCocharacter case2Wt case2FormChar (X i)
+
+/-- The chamber stabilizer fixes its attracting diagram whenever the supplied CASE2
+weight and expansion are verified and the expansion has a unique maximizer. -/
+theorem case2_attracting_stabilizer {ω : Case2Coord → ℕ} {X : Finset Case2Coord}
+    (hω : IsGeneric case2Frame case2Ideal ω) (hX : IsChamberAttracting case2Frame case2Ideal ω X)
+    {e : Equiv.Perm Case2Coord} (he : e ∈ case2Group)
+    (hlimit : limit (ω ∘ e) case2Ideal = limit ω case2Ideal) :
+    X.map e.toEmbedding = X :=
+  attractingStabilizer case2Frame case2Ideal e (frameSymmCase2 ▸ he) ω X hω hlimit hX
 
 /-! ## Not general: what fails outside the walk -/
 
@@ -435,23 +471,37 @@ def Case2AttractingOtherOrbit : Prop :=
 /-- **The character of the box `b` occurs with three or more exponents** in the `K`-polynomial of
 `J` for the frame grading: three monomials of the `K`-polynomial with pairwise different exponents
 of `t_b`. Then no monomial multiple of the `K`-polynomial is a combination of products with one
-factor `1 - T_b` or `1 - T_b/c` for each box, that is, `J` has no Macdonald expansion
-(`IsMacExpansion`) (by hand: those products have the exponents 0 and 1 of `T_b`). -/
+factor `1 - T_b` or `1 - T_b/c` for each box, by `HasThreeExponents.no_macExpansion`. -/
 def HasThreeExponents (J : Ideal (MvPolynomial Case2Coord ℂ)) (b : Case2Coord) : Prop :=
   ∃ γ₁ γ₂ γ₃ : Option Case2Coord →₀ ℤ,
     Geo.kPoly (frameWt case2Frame) J γ₁ ≠ 0 ∧ Geo.kPoly (frameWt case2Frame) J γ₂ ≠ 0 ∧
     Geo.kPoly (frameWt case2Frame) J γ₃ ≠ 0 ∧ γ₁ (some b) ≠ γ₂ (some b) ∧
     γ₁ (some b) ≠ γ₃ (some b) ∧ γ₂ (some b) ≠ γ₃ (some b)
 
+/-- Three distinct exponents in one box character of the CASE2 frame obstruct a
+one-hook-per-box expansion for every monomial shift. The support witness is a hypothesis. -/
+theorem HasThreeExponents.no_macExpansion {J : Ideal (MvPolynomial Case2Coord ℂ)}
+    {b : Case2Coord} (h : HasThreeExponents J b) :
+    ¬ ∃ m ψ, IsMacExpansion case2Frame J m ψ := by
+  obtain ⟨γ₁, γ₂, γ₃, h₁, h₂, h₃, h₁₂, h₁₃, h₂₃⟩ := h
+  exact no_macExpansion_of_three_exponents case2Frame J b γ₁ γ₂ γ₃ h₁ h₂ h₃ h₁₂ h₁₃ h₂₃
+
+/-- The exponent range in the `b`-th character has width at least two. The CASE2
+computation measures this width, not the number of distinct exponents. -/
+def HasExponentGap (J : Ideal (MvPolynomial Case2Coord ℂ)) (b : Case2Coord) : Prop :=
+  ∃ γ₁ γ₂ : Option Case2Coord →₀ ℤ,
+    Geo.kPoly (frameWt case2Frame) J γ₁ ≠ 0 ∧ Geo.kPoly (frameWt case2Frame) J γ₂ ≠ 0 ∧
+    1 < γ₂ (some b) - γ₁ (some b)
+
 open Classical in
-/-- The number of the boxes of orbit `i` whose character occurs with three or more exponents. -/
+/-- The number of boxes of orbit `i` whose character has exponent range of width at least two. -/
 noncomputable def Case2WalkData.wideCount (D : Case2WalkData) (i : Fin 250) : ℕ :=
-  (case2Upper.filter fun b => HasThreeExponents (limit (D.weight i) case2Ideal) b).card
+  (case2Upper.filter fun b => HasExponentGap (limit (D.weight i) case2Ideal) b).card
 
 /-- **(C5) No Macdonald expansion** (`chamber_sums_observations_lean_brief.md`, (C5);
 `case2_stanley_sums_note.md`, Section 3.3): for none of the 250 limits is there a Macdonald
-expansion for the frame torus, and between 6 and 13 of the 16 boxes have a character that occurs
-with three or more exponents. Status: computed
+expansion for the frame torus, and between 6 and 13 of the 16 box characters have exponent range
+of width at least two. Status: computed
 (`code/positivity_chamber_kpoly_case2.py`, logs `code/positivity_logs/chamber_kpoly_case2_*.log`;
 the detailed output exists for 93 orbits, `chamber_kpoly_case2_pri.json`, `_r1.json`, `_r2.json`,
 and the summary lines for the others). The script computes the `K`-polynomial of a monomial
@@ -459,6 +509,19 @@ initial ideal of the limit. Not proved. -/
 def Case2NoMac (D : Case2WalkData) : Prop :=
   ∀ i, (¬ ∃ m ψ, IsMacExpansion case2Frame (limit (D.weight i) case2Ideal) m ψ) ∧
     6 ≤ D.wideCount i ∧ D.wideCount i ≤ 13
+
+/-- The no-expansion part follows from the claimed support-width witness count.
+The count remains a separate verification obligation. -/
+theorem case2NoMac_of_wideCount (D : Case2WalkData)
+    (h : ∀ i, 6 ≤ D.wideCount i ∧ D.wideCount i ≤ 13) : Case2NoMac D := by
+  classical
+  intro i
+  have hpos : 0 < (case2Upper.filter
+      fun b => HasExponentGap (limit (D.weight i) case2Ideal) b).card :=
+    lt_of_lt_of_le (by decide) (h i).1
+  obtain ⟨b, hb⟩ := Finset.card_pos.mp hpos
+  obtain ⟨γ₁, γ₂, h₁, h₂, hg⟩ := (Finset.mem_filter.mp hb).2
+  exact ⟨no_macExpansion_of_exponent_gap case2Frame _ b γ₁ γ₂ h₁ h₂ hg, h i⟩
 
 /-- **(C5) The distribution** (`case2_stanley_sums_note.md`, Section 3.3): the numbers of orbits
 with 6, 7, …, 13 such boxes are 1, 6, 14, 22, 57, 86, 57, 7. Status: computed. Not proved. -/

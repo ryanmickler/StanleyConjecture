@@ -215,6 +215,83 @@ theorem prop65_2_eval {x y : K} (hxy : Indep x y) (μ : YoungDiagram) (Ls : List
 
 end Eval
 
+section Multiplicative
+
+variable {K : Type*} [Field K]
+
+/-- The multiplicative evaluation of a weight in the window formulas. -/
+def kFactor (u v : K) (w : LinForm) : K := 1 - u ^ w.1 * v ^ w.2
+
+/-- Evaluate the linear-factor multisets as products of `1 - e^w`. The weights retain their signs. -/
+def Ratio.kEval (u v : K) (r : Ratio) : K :=
+  (r.num.map (kFactor u v)).prod / (r.den.map (kFactor u v)).prod
+
+/-- Multiplicative evaluation respects products of formal ratios. This identity uses
+field division and does not require nonzero denominators. -/
+lemma Ratio.kEval_mul (u v : K) (r s : Ratio) :
+    (r * s).kEval u v = r.kEval u v * s.kEval u v := by
+  simp only [Ratio.kEval, Ratio.num_mul, Ratio.den_mul, Multiset.map_add, Multiset.prod_add]
+  rw [div_mul_div_comm]
+
+/-- Equivalent formal ratios have equal multiplicative evaluations if both denominators
+have only nonzero weights and the specialization sends those weights to nonzero Euler
+factors. The hypothesis `h` ensures this for every nonzero weight. -/
+lemma Ratio.kEval_eq_of_equiv {u v : K} (h : ∀ w : LinForm, w ≠ 0 → kFactor u v w ≠ 0)
+    {r s : Ratio} (hr : (0 : LinForm) ∉ r.den) (hs : (0 : LinForm) ∉ s.den) (he : r ≈ s) :
+    r.kEval u v = s.kEval u v := by
+  have hn (m : Multiset LinForm) (hm : (0 : LinForm) ∉ m) :
+      (m.map (kFactor u v)).prod ≠ 0 := by
+    apply Multiset.prod_ne_zero
+    intro hw
+    obtain ⟨w, hw, hzero⟩ := Multiset.mem_map.mp hw
+    exact h w (fun hw' => hm (hw' ▸ hw)) hzero
+  have he' := congrArg (fun m => (m.map (kFactor u v)).prod) (Ratio.equiv_def.1 he)
+  simp only [Multiset.map_add, Multiset.prod_add] at he'
+  exact (div_eq_div_iff (hn _ hr) (hn _ hs)).2 he'
+
+/-- The multiplicative version of (D), with the signed weights of `E` and `F`. -/
+theorem ef_translation_invariant_kEval {u v : K}
+    (h : ∀ w : LinForm, w ≠ 0 → kFactor u v w ≠ 0)
+    {μ lam μ' lam' : YoungDiagram} (hle : μ ≤ lam) (hle' : μ' ≤ lam')
+    (ht : IsTranslate (skew μ lam) (skew μ' lam')) :
+    (E μ lam).kEval u v * (F μ lam).kEval u v =
+      (E μ' lam').kEval u v * (F μ' lam').kEval u v := by
+  rw [← Ratio.kEval_mul, ← Ratio.kEval_mul]
+  exact Ratio.kEval_eq_of_equiv h (zero_not_mem_den_Gamma _ _) (zero_not_mem_den_Gamma _ _)
+    (ef_translation_invariant hle hle' ht)
+
+/-- The multiplicative window factor at a connected skew diagram. -/
+theorem windowE_connected_kEval {u v : K}
+    (h : ∀ w : LinForm, w ≠ 0 → kFactor u v w ≠ 0)
+    {μ lam : YoungDiagram} (hle : μ ≤ lam) (hS : IsConnected (skew μ lam)) :
+    (E (windowPair μ lam).1 (windowPair μ lam).2).kEval u v =
+      (E μ lam).kEval u v * (F μ lam).kEval u v := by
+  rw [← Ratio.kEval_mul]
+  exact Ratio.kEval_eq_of_equiv h (zero_not_mem_den_E _ _) (zero_not_mem_den_Gamma _ _)
+    (windowE_connected hle hS)
+
+/-- The multiplicative version of Proposition 65.2, including the factors between pieces. -/
+theorem prop65_2_kEval {u v : K} (h : ∀ w : LinForm, w ≠ 0 → kFactor u v w ≠ 0)
+    (μ : YoungDiagram) (Ls : List YoungDiagram) (hle : ∀ L ∈ Ls, μ ≤ L)
+    (hsep : Ls.Pairwise (fun L L' => Sep (skew μ L) (skew μ L'))) :
+    (Gamma μ (supList μ Ls)).kEval u v =
+      (Ls.map (fun L => (Gamma μ L).kEval u v)).prod * (pairX μ Ls).kEval u v := by
+  have hlist : ∀ l : List YoungDiagram,
+      ((l.map (Gamma μ)).prod).kEval u v = (l.map (fun L => (Gamma μ L).kEval u v)).prod := by
+    intro l
+    induction l with
+    | nil => simp [Ratio.kEval]
+    | cons L l ih => simp only [List.map_cons, List.prod_cons, Ratio.kEval_mul, ih]
+  rw [← hlist, ← Ratio.kEval_mul]
+  refine Ratio.kEval_eq_of_equiv h (zero_not_mem_den_Gamma _ _) ?_ (prop65_2 μ Ls hle hsep)
+  apply zero_not_mem_den_mul _ (zero_not_mem_den_pairX μ Ls)
+  apply zero_not_mem_den_list_prod
+  intro r hr
+  obtain ⟨L, _, rfl⟩ := List.mem_map.1 hr
+  exact zero_not_mem_den_Gamma μ L
+
+end Multiplicative
+
 /-- `ε₁ = X₀` and `ε₂ = X₁` in `ℚ(ε₁, ε₂) = FractionRing (MvPolynomial (Fin 2) ℚ)` are
 linearly independent over `ℤ`, so the `_eval` statements hold in `ℚ(ε₁, ε₂)`. -/
 theorem indep_X :
@@ -233,7 +310,7 @@ theorem indep_X :
     ← map_intCast (MvPolynomial.C : ℚ →+* MvPolynomial (Fin 2) ℚ) v.2] at h
   have h0 := congrArg (MvPolynomial.coeff (Finsupp.single 0 1)) h
   have h1 := congrArg (MvPolynomial.coeff (Finsupp.single 1 1)) h
-  simp only [MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X',
+  simp only [MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X,
     MvPolynomial.coeff_zero] at h0 h1
   have hne : (Finsupp.single (1 : Fin 2) 1 : Fin 2 →₀ ℕ) ≠ Finsupp.single 0 1 := by
     rw [Ne, Finsupp.single_left_inj one_ne_zero]; decide

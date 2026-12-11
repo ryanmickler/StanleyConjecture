@@ -14,14 +14,14 @@ with no `sorry` below it has `propext`, `Classical.choice` and `Quot.sound` only
 compared with `scripts/highlights.expected` in CI, so a statement in `HIGHLIGHTS.md` that a result
 is proved cannot silently stop being true.
 
-A declaration is found by the last component of its name, among the declarations of the library.
+A declaration is found by its full name or by the last component of its name.
 -/
 
 open Lean Elab Command
 
 namespace Highlights
 
-/-- The highlighted declarations, by the last component of their names. -/
+/-- The highlighted declarations, by full name or by the last component. -/
 def highlights : List String :=
   [ -- Stanley's Conjecture 8.3 and 8.5
     "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
@@ -52,6 +52,13 @@ def highlights : List String :=
     "mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one",
     "mickler_2401_01582v3_thm_1_11_maximal_filling_jack",
     "macdonald_maximal_filling_diagram_formula",
+    -- The 26-term Petersen sum and the 27-term alternate at the base triple
+    "jackPair_eq_petersenJackValue",
+    "micklerWindow_zero",
+    "MicklerPetersenWindowConjecture",
+    "phiPetersen_represents",
+    "jackPair_eq_directJackValue",
+    "c2PaperSum_holds",
     -- Mickler's congruences paper (arXiv:2606.17822v3)
     "mickler_2606_17822v3_thm_2_mac_lr_laurent",
     "mickler_2606_17822v3_thm_2_pivot_congruence_lambda",
@@ -67,11 +74,52 @@ def highlights : List String :=
     "unionMac",
     "offUnionVanish",
     "tangentCone_lagrangian",
-    "unionDimLowerBound" ]
+    "unionDimLowerBound",
+    -- Geometric symmetry groups, characters, and the three models
+    "normalizer_isMonomial",
+    "diagonalWeylEquiv",
+    "weyl_smul_coordinateCharacter",
+    "frameSymmEquiv",
+    "specialize_mdeg_invariant",
+    "exteriorCube_eq_one_iff",
+    "pluckerGeometricWeyl",
+    "exteriorTorusWeyl",
+    "exteriorTorus_zeta_action",
+    "frameSymmC2",
+    "PluckerLinearClassification",
+    "latticeSemidirectEquivY",
+    "latticeIntoTangentWeyl_injective",
+    "latticeGroupY_le_frameSymm",
+    "lattice_family_specialization",
+    "case2GeometricWeyl",
+    "case2GeometricWeyl_card",
+    "case2_specialize_class",
+    "case2_zetaTwice_injective",
+    "frameSymmCase2",
+    "maxima_smul",
+    "initIdeal_refine_eventually",
+    "frameKPoly_sub_dvd",
+    "frameKPoly_sub_dvd_smul",
+    "petersenWall_frameKPoly_sub_dvd",
+    "petersenWall_tables",
+    "petersenWall_table_difference",
+    -- K-theoretic lifts
+    "specialize_kPoly_invariant",
+    "normalizedMacPair_eq_chamber",
+    "kPoly_smul",
+    "macSchurNormalization",
+    "weight_clause",
+    "windowGermTCw",
+    "normalizedMacPair_eq_window_removeRows",
+    "prop65_2_kEval",
+    "macPair_pivot",
+    "wallConeK_pivot_of_edge",
+    "macPair_cyclotomic_wall_of_restrictions",
+    "no_macExpansion_of_three_exponents" ]
 
-def inProject (env : Environment) (n : Name) : Bool :=
+def inProject (env : Environment) (modules : Array Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
-  | some idx => (`StanleyConj).isPrefixOf (env.header.moduleNames[idx.toNat]!)
+  | some idx => (`StanleyConj).isPrefixOf modules[idx.toNat]!
   | none => false
 
 /-- The declaration that an auxiliary declaration (`foo._proof_1`, `foo.match_1`) belongs to. -/
@@ -85,7 +133,7 @@ def deps (ci : ConstantInfo) : Array Name :=
 
 /-- A library definition of a proposition: a statement, such as a conjecture, not a proof. -/
 def isStatement (env : Environment) (c : Name) : Bool :=
-  inProject env c && match env.find? c with
+  inProject env env.header.moduleNames c && match env.find? c with
     | some (.defnInfo ci) => (match ci.type with | .sort .zero => true | _ => false)
     | _ => false
 
@@ -102,13 +150,15 @@ end Highlights
 open Highlights in
 run_cmd do
   let env ← getEnv
-  -- the library declarations whose last name component is one of the highlights
+  let modules := env.header.moduleNames
+  -- The declarations matching either a full or a short name in the list.
   let wanted : Std.HashSet String := highlights.foldl (·.insert ·) {}
   let found : Array (String × Name) := env.constants.fold (init := #[]) fun acc n _ =>
-    if inProject env n && n == root n then
-      (match n with
-        | .str _ s => if wanted.contains s then acc.push (s, n) else acc
-        | _ => acc)
+    if inProject env modules n && n == root n then
+      let acc := if wanted.contains n.toString then acc.push (n.toString, n) else acc
+      match n with
+      | .str p s => if !p.isAnonymous && wanted.contains s then acc.push (s, n) else acc
+      | _ => acc
     else acc
   let mut cache : Std.HashMap Name (Array Name × Bool) := {}
   let mut out := ""
@@ -121,8 +171,9 @@ run_cmd do
       continue
     for n in found do
       -- the declarations with a `sorry` below `n`, among those of the library
+      let axs ← Lean.collectAxioms n
       let mut seen : NameSet := {}
-      let mut stack : Array Name := #[n]
+      let mut stack : Array Name := if axs.contains ``sorryAx then #[n] else #[]
       let mut sorries : NameSet := {}
       while !stack.isEmpty do
         let m := stack.back!
@@ -130,22 +181,28 @@ run_cmd do
         if seen.contains m then continue
         seen := seen.insert m
         -- the library declarations that `m` mentions, and whether `m` itself contains a `sorry`
-        let (pd, hs) := match cache.get? m with
-          | some v => v
-          | none =>
-            match env.find? m with
-            | none => (#[], false)
-            | some ci =>
-              let ds := deps ci
-              (ds.filter fun d => d != ``sorryAx && inProject env d, ds.contains ``sorryAx)
+        let (pd, hs) ← match cache.get? m with
+          | some v => pure v
+          | none => do
+            -- Do not inspect large certificates on branches without a `sorry`.
+            if !(← Lean.collectAxioms m).contains ``sorryAx then
+              pure (#[], false)
+            else
+              match env.find? m with
+              | none => pure (#[], false)
+              | some ci =>
+                let ds := deps ci
+                pure (ds.filter fun d => d != ``sorryAx && inProject env modules d, ds.contains ``sorryAx)
         cache := cache.insert m (pd, hs)
         if hs then sorries := sorries.insert (root m)
         for d in pd do
           if !seen.contains d then stack := stack.push d
-      let axs ← Lean.collectAxioms n
       let axNames := (axs.map (·.toString)).qsort (· < ·)
       let sorryList := sorries.toArray.qsort (fun a b => a.toString < b.toString)
-      let kind := if isStatement env n then "statement (a proposition, not a proof)" else "theorem"
+      let kind := if isStatement env n then "statement (a proposition, not a proof)" else
+        match env.find? n with
+        | some (.defnInfo _) => "definition"
+        | _ => "theorem"
       out := out ++ s!"{n}\n  kind: {kind}\n"
       if !isStatement env n then
         out := out ++ s!"  axioms: {", ".intercalate axNames.toList}\n"

@@ -124,7 +124,9 @@ def stanleySums (F : Frame σ) (I : Ideal (MvPolynomial σ ℂ)) : Set (Finset �
   {s | ∃ ω, IsGeneric F I ω ∧ IsStanleyExpansion F (limit ω I) s}
 
 /-- **The geometric Weyl group of the frame** (the brief, Part 1, definition 8): the monomial
-symmetries of `I` (`MonSymm.monSymm`) that commute with `δ`. -/
+symmetries of `I` (`MonSymm.monSymm`) that commute with `δ`. This is the Weyl symmetry
+group (WSG) of the fixed frame, which need not be the full GWG of the cone. Its elements
+preserve the unordered pairs, and may exchange the two coordinates of a pair. -/
 def frameSymm (F : Frame σ) (I : Ideal (MvPolynomial σ ℂ)) : Subgroup (Equiv.Perm σ) :=
   MonSymm.monSymm I ⊓ Subgroup.centralizer {F.δ}
 
@@ -145,9 +147,10 @@ def ExpansionUnique (F : Frame σ) : Prop :=
 
 /-- **(A1) Existence, with nonnegative values** (`stanley_sums_note.tex`, Theorem `thm:main` (i),
 (ii), l. 136): the limit of every generic weight has a Stanley expansion with values `≥ 0`.
-Status: proved in the note for the tangent cone of a triple and, with the same proof, for every
-conical Lagrangian subvariety stable under a torus acting diagonally in a frame. The proof uses
-Lagrangian geometry that is not in the library. A hypothesis here. -/
+This is an existence hypothesis, not a consequence of `IsGeneric` for an arbitrary ideal.
+Theorem 1.2 of the note proves the geometric result for the tangent cone of a triple in a
+symplectic frame. The argument also applies to conical Lagrangian subvarieties in such frames.
+The geometric existence argument is not formalized here. -/
 def HasStanleyExpansions (F : Frame σ) (I : Ideal (MvPolynomial σ ℂ)) : Prop :=
   ∀ ω, IsGeneric F I ω → ∃ s, (∀ A, 0 ≤ s A) ∧ IsStanleyExpansion F (limit ω I) s
 
