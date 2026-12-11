@@ -14,6 +14,9 @@ A Lean 4 and [Mathlib](https://github.com/leanprover-community/mathlib4) formali
 together with the library of symmetric functions, Pieri rules, and Hilbert-scheme geometry used in
 the proofs.
 
+**[Browse the results catalog](RESULTS.md).** Find the headline results by topic, with their
+scope, proof status, citations, and links to the exact Lean declarations.
+
 ## Status
 
 * **Conjecture 8.3 for `ν = (2, 1^k)`**, for every `μ`, `λ` and `k`: the integral Jack pairing
