@@ -79,10 +79,13 @@ namespace MacAux
 def IsSignMono (x : QQt) : Prop :=
   ∃ ε i j : ℤ, (ε = 1 ∨ ε = -1) ∧ x = (ε : QQt) * macQ ^ i * macT ^ j
 
+/-- For a sign `ε = ±1` and arbitrary integer exponents `i, j`,
+`ε q^i t^j` is a signed Laurent monomial. -/
 theorem isSignMono_mk {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (i j : ℤ) :
     IsSignMono ((ε : QQt) * macQ ^ i * macT ^ j) :=
   ⟨ε, i, j, hε, rfl⟩
 
+/-- The unit is the signed Laurent monomial with positive sign and both exponents zero. -/
 theorem isSignMono_one : IsSignMono 1 := ⟨1, 0, 0, Or.inl rfl, by simp⟩
 
 /-- The product of two signed monomials `ε q^i t^j` is a signed monomial. -/
@@ -96,6 +99,8 @@ theorem IsSignMono.mul {x y : QQt} (hx : IsSignMono x) (hy : IsSignMono y) :
     push_cast
     ring
 
+/-- A finite product of signed Laurent monomials is a signed Laurent monomial.
+This combines the correction factors from the lower hooks. -/
 theorem isSignMono_prod {ι : Type*} (s : Finset ι) (f : ι → QQt)
     (hf : ∀ b ∈ s, IsSignMono (f b)) : IsSignMono (∏ b ∈ s, f b) :=
   Finset.prod_induction f IsSignMono (fun _ _ ha hb => ha.mul hb) isSignMono_one hf
@@ -112,6 +117,7 @@ theorem isSignMono_neg_inv (a b : ℕ) : IsSignMono (-(macQ ^ a * macT ^ b)⁻¹
 /-- `q^a t^b` for integers `a`, `b`. -/
 def qtMono (a b : ℤ) : QQt := macQ ^ a * macT ^ b
 
+/-- Multiplying two Laurent monomials in `q` and `t` adds their exponent pairs. -/
 theorem qtMono_mul (a b c d : ℤ) : qtMono a b * qtMono c d = qtMono (a + c) (b + d) := by
   unfold qtMono
   rw [zpow_add₀ macQ_ne_zero, zpow_add₀ macT_ne_zero]
@@ -201,8 +207,10 @@ theorem kEval_kTS_ne_zero (μ ν lam : YoungDiagram) : kEval macQ macT⁻¹ (kTS
       simpa [wT'] using hv0
     exact (sub_eq_zero.mp h0').symm
 
+/-- Adding the total-degree character leaves the first plane weight unchanged. -/
 theorem addDeg_e1 (γ : TBasis →₀ ℤ) : addDeg γ TBasis.e1 = γ TBasis.e1 := by simp [addDeg]
 
+/-- Adding the total-degree character leaves the second plane weight unchanged. -/
 theorem addDeg_e2 (γ : TBasis →₀ ℤ) : addDeg γ TBasis.e2 = γ TBasis.e2 := by simp [addDeg]
 
 /-- The factor of `U_b + σ` at `u = q`, `v = 1/t` is the upper Macdonald hook of `b`. -/
@@ -233,6 +241,9 @@ theorem factor_boxL {μ ν lam : YoungDiagram} (b : Box μ ν lam) :
   rw [mul_sub, mul_one, neg_mul, inv_mul_cancel₀ hx]
   ring
 
+/-- For any function `F` on weights, the product of its values on the normal
+weights of `A` splits into the degree-shifted upper weights on `A` and the
+degree-shifted negatives of the lower weights on its complement. -/
 theorem prod_map_normalWts {μ ν lam : YoungDiagram} (A : Finset (Box μ ν lam))
     (F : (TBasis →₀ ℤ) → QQt) :
     ((normalWts A).map F).prod =
@@ -342,6 +353,8 @@ def polyHook : HookState → YoungDiagram → ℕ × ℕ → MvPolynomial (Fin 2
   | .U, σ, c => 1 - X 0 ^ (σ.arm c + 1) * X 1 ^ σ.leg c
   | .L, σ, c => 1 - X 0 ^ σ.arm c * X 1 ^ (σ.leg c + 1)
 
+/-- A homomorphism of commutative rings sends the value of a Stanley diagram
+to the value of the same diagram with the homomorphism applied to each hook. -/
 theorem value_map_ringHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (h : HookState → YoungDiagram → ℕ × ℕ → R) {μ ν lam : YoungDiagram}
     (D : StanleyDiagram μ ν lam) : f (value h D) = value (fun s σ c => f (h s σ c)) D := by
