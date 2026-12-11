@@ -27,6 +27,14 @@ scope, proof status, citations, and links to the exact Lean declarations.
 * **Proved without `sorry`:** existence and uniqueness of the Jack and Macdonald families, the
   Pieri rules and norm formulas, Laurentness of the normalized shifted Macdonald coefficients,
   and Mickler's [pivot congruences](https://arxiv.org/abs/2606.17822v3).
+* **Polynomiality for all triples.** Lean proves that the integral Macdonald pairing belongs to
+  `ℤ[q,t]`, the Ben Dali–D'Adderio normalized pairing to `ℚ[α,γ]`, and the integral Jack
+  pairing to `ℤ[α]`. These theorems and Lapointe–Vinet's ordinary monomial integrality
+  theorem have no `sorry` dependencies.
+* **Knop–Sahi's tableau formulas.** Lean proves both identities in
+  [Theorem 5.1](StanleyConj/JackTableau.lean) for arbitrary compositions and
+  deduces augmented-monomial positivity (Theorem 1.1) without `sorry`.
+  [Proofs and references](HIGHLIGHTS.md#polynomiality-for-all-triples).
 * **Stanley's Conjecture 8.5** is open. Lean [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean)
   of the union correspondence at multiplicity-one fixed points, using the K-theoretic identity
   `F_K` left as `sorry`.
