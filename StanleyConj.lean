@@ -245,6 +245,10 @@ import StanleyConj.StanleySmoothJack
 import StanleyConj.StanleySmoothMac
 import StanleyConj.MacAtZeroRes
 import StanleyConj.MacAtZero
+import StanleyConj.MacPairPolynomial
+import StanleyConj.BddPairPolynomial
+import StanleyConj.JackIntegrality
+import StanleyConj.JackRodrigues
 import StanleyConj.StanleySmoothS
 import StanleyConj.SmoothLagrangian
 import StanleyConj.SmoothIsotropic

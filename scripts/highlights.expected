@@ -24,6 +24,102 @@ stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists
   axioms: Classical.choice, Quot.sound, propext
   assumes: macdonald_c1_diagram_value_exists
   sorry below: none
+SymFun.macPair_is_polynomial
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.macPair_integral
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.macJ_monomial_integral
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.bddPair_polynomial_with_jack_specialization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.bddPair_is_polynomial
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.jackPair_is_polynomial
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.lapointe_vinet1995_thm_2_monomial_integral
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.LapointeVinet.monomial_integral_of_rodrigues
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.macdonald1995_i_ex_6_10_augmented_monomial_integral
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_lem_5_2_empty_row_swap
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_lem_5_3_tableau_rotation
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_cor_4_9_squarefree
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_thm_4_10_specialization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.nonsymF_monic_limit
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_thm_5_1_nonsymmetric
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_thm_5_1_symmetric
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_thm_5_1_tableau_formulas
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.knop_sahi1996_thm_5_1_tableau_coeff
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.tableauP_vertical_pieri
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.tableau_formula_iff_vertical_pieri
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.KnopSahi.sum_weight_eq_factor_mul
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.knop_sahi1996_thm_1_1_augmented_monomial
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.macdonald1995_vi_remark_10_33_jackPair_integral_of_augmented
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.jackPair_integral
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 SymFun.macdonald1995_vi_sec_10_jack_exists_unique
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

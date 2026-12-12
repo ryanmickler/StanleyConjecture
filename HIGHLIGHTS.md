@@ -154,6 +154,104 @@ In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as dr
 See [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean) for the shapes and the
 locations of the marked cells at arbitrary parameters.
 
+## Polynomiality for all triples
+
+For arbitrary partitions `μ, ν, λ`, Lean proves that the integral Macdonald pairing
+`G(q,t) = ⟨J_μ J_ν, J_λ⟩` belongs to `ℚ[q,t]`. The product `J_μ J_ν` has Laurent
+coefficients and `J_λ` belongs to the dual Laurent lattice. Their pairing is therefore
+Laurent. Regularity at `(0,0)` rules out negative powers of either variable.
+See [`macPair_is_polynomial`](StanleyConj/MacPairPolynomial.lean).
+
+With `q = 1 + αγ`, `t = 1 + γ` and `N = |λ| = |μ| + |ν|`, the normalized pairing is
+`G(1 + αγ, 1 + γ) / γ^(2N)`. The Jack limit gives vanishing of every coefficient below
+degree `2N` in `γ`. Division thus takes place in `ℚ[α,γ]`, and the constant coefficient
+in `γ` is the integral Jack pairing in `ℚ[α]`. All three pairings vanish in mismatched
+degree. The joint theorem is
+[`bddPair_polynomial_with_jack_specialization`](StanleyConj/BddPairPolynomial.lean).
+
+Lean also proves `G(q,t) ∈ ℤ[q,t]`. The hook factors and their reciprocals have
+integer numerators and denominators with denominator constant term one. Removing
+the last column and using vertical Pieri in both factors gives the same property
+for the pairing. A rational polynomial with such a denominator has integer
+coefficients by induction on total degree. Extracting the coefficient of
+`γ^(2N)` gives `jackPair_integral` for every triple. Applying the same argument
+to ordinary monomial coefficients gives Lapointe–Vinet's Theorem 2. Both Lean
+proofs are independent of the tableau formula.
+[MacPairIntegral.lean](StanleyConj/MacPairIntegral.lean),
+[JackIntegrality.lean](StanleyConj/JackIntegrality.lean).
+
+The integer-coefficient statements also have a classical derivation. Macdonald expands
+`J_λ[X/(1-t)]` in Schur functions, and Sahi proves its coefficients lie in `ℤ[q,t]`.
+The Hall pairing of this function with `(J_μ J_ν)[X(1-q)]` is exactly `G(q,t)` and
+has integer coefficients. Macdonald gives the implication from Kostka integrality
+to the ordinary pairing in VI §8, Example 11(b), and passes to the Jack limit in
+VI §10, Example 2(d). Substitution and division by `γ^(2N)` also preserve integrality
+in the Ben Dali–D'Adderio variables.
+[Macdonald, VI §8, Example 11(b)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=378),
+[VI §10, Example 2(d)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=395),
+[Sahi, Theorem 1.2](https://ow3.math.rutgers.edu/~sahi/Reprints/96imrn-interpolation.pdf#page=2).
+
+For the Jack pairing, Macdonald also gave a direct deduction in 1995. The augmented
+monomials form a `ℤ`-basis of `ℤ[p₁,p₂,…]`, and the Jack scalar product on power sums
+has diagonal entries `z_ρ α^ℓ(ρ)`. Thus integrality of the augmented-monomial coefficients
+of each `J_λ` implies `⟨J_μ J_ν, J_λ⟩_α ∈ ℤ[α]` for every triple. Lapointe–Vinet proved
+integrality for ordinary monomial coefficients in 1995. Knop–Sahi proved Macdonald's
+augmented-monomial conjecture in their 1996 preprint, Theorem 1.1.
+[Macdonald, VI (10.26), (10.33)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=393),
+[Lapointe–Vinet, Theorem 2](https://arxiv.org/pdf/q-alg/9509002#page=6),
+[Knop–Sahi, Theorem 1.1](https://arxiv.org/pdf/q-alg/9610016#page=2).
+
+The Lean proof of Macdonald's lattice inclusion writes `u_μ m_μ` as a sum over
+ordered tuples of distinct variables. Multiplication by a power sum adds one variable,
+and subtracting the terms with repeated indices gives an integral recurrence. The
+lattice inclusion and the resulting implication in Remark (10.33) have no `sorry`
+dependencies. [AugmentedMonomial.lean](StanleyConj/AugmentedMonomial.lean).
+
+Lean proves both parts of [Knop–Sahi, Theorem 5.1](https://arxiv.org/pdf/q-alg/9610016#page=13)
+for every composition. The 0-admissible sum gives the nonsymmetric polynomial
+`F`. The ordinary sum gives the integral Jack polynomial `J` indexed by the
+decreasing rearrangement of the same rows. Both sums use the twisted hooks
+of the original diagram. Theorem 5.1 and the resulting augmented-monomial
+positivity theorem have no `sorry` dependencies.
+
+* [Lemmas 5.2](StanleyConj/JackTableauRecursion.lean) and
+  [5.3](StanleyConj/JackTableauRotation.lean) prove the transposition and
+  rotation identities on fillings. These identify the generating function
+  with [the recursively defined F](StanleyConj/JackNonsymmetric.lean).
+* The proof of [Theorem 4.10](https://arxiv.org/pdf/q-alg/9610016#page=11)
+  uses the symmetric line in the orbit space. Lean constructs this space
+  using [Knop's interpolation polynomials](https://arxiv.org/abs/q-alg/9603028)
+  and the library's [Jack limit](StanleyConj/JackOrbitLimit.lean).
+  The [monic limit](StanleyConj/JackOrbitMinimum.lean) gives `F` divided
+  by the product of its twisted hooks. The [dimension bound](StanleyConj/JackOrbitBasis.lean)
+  follows by specializing determinants of coefficient matrices.
+* The [hook comparison](StanleyConj/JackOrbitHooks.lean) for the increasing
+  rearrangement and the [squarefree count](StanleyConj/JackOrbitSquarefree.lean)
+  give the coefficient `d!` in degree `d` ([Corollary 4.9](StanleyConj/JackOrbitNormalization.lean)).
+  In Lean this fixes the scalar for the ordinary tableau sum in `d` variables.
+  Stability gives the [symmetric identity](StanleyConj/JackCompositionTableau.lean)
+  in any finite alphabet. Restricting the labels in the nonsymmetric sum then
+  gives [Theorem 4.10 in coefficient form](StanleyConj/JackTailSpecialization.lean).
+* For [Theorem 1.1](StanleyConj/JackIntegrality.lean), relabeling by
+  permutations preserving the content gives [orbits](StanleyConj/JackTableau.lean)
+  of size `u_μ` and preserves every critical cell. Summing one weight per
+  orbit gives the polynomial in `ℕ[α]` after division by `u_μ`. The
+  [vertical Pieri criterion](StanleyConj/JackTableauPieri.lean) now also
+  gives the recurrence for the normalized tableau sums.
+
+Lapointe–Vinet's Theorem 2 also has a proof from their Rodrigues identity (Theorem 1,
+equation (14)). Lean constructs their creation operators over `ℤ[α]` and proves that
+evaluating at the Jack parameter commutes with their ordered product. The theorem
+`monomial_integral_of_rodrigues` takes equation (14) as an explicit hypothesis for
+the given partition. [JackRodrigues.lean](StanleyConj/JackRodrigues.lean).
+
+Coefficientwise nonnegativity of the pairing is the additional claim in Stanley's
+Conjecture 8.3. The Ben Dali–D'Adderio conjecture asks for nonnegative integer
+coefficients of the normalized Macdonald pairing. The Lean statement here for that
+pairing proves polynomiality over `ℚ`.
+[Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
+[Ben Dali–D'Adderio, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2).
+
 ## Jack and Macdonald polynomials
 
 All proved, with no `sorry`:
