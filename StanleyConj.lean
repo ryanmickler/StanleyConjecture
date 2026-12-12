@@ -287,6 +287,11 @@ import StanleyConj.Hook21Bdd
 import StanleyConj.Hook21BddFan
 import StanleyConj.Hook21BddLabels
 import StanleyConj.Hook21BddConstantTerm
+import StanleyConj.Hook21BddTotal
+import StanleyConj.Hook21BddProject
+import StanleyConj.Hook21BddEqualDegree
+import StanleyConj.Hook21BddDegreeTotal
+import StanleyConj.Hook21BddFiber
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri
