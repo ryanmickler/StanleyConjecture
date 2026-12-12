@@ -47,7 +47,12 @@ classification of **all** linear automorphisms of the scheme for every
 n ≥ 4. Sections 1–3 prove the group formula directly. Section 4 proves
 the stronger assertion that the quadrics generate the full ideal.
 Section 5 determines the filtration proposed after Consequence 7.2
-of the report. This is a written proof, without a Lean formalization.
+of the report. The Lean theorem
+[`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../StanleyConj/ZetaStripClassification.lean)
+proves the matrix group membership criterion of §§2–3 in both directions
+for every n ≥ 4. It uses the scheme ideal directly. The passage from
+triples to the matrix model and the additional assertions in §§4–5
+are separate from that theorem.
 
 ## 1. The support and a nonzero square-zero class
 

@@ -9,9 +9,10 @@ change uses the graph convention of `Zeta.Group.actY` with s = 1. Its
 determinant factors on a and b are reciprocal, so the two remaining pivot
 scalars are free. Transposition, when present, acts last.
 
-The two outstanding inputs are separate. `BlockReduction` only concerns the
-shape of the linear maps. `QuadricPresentation` concerns the scheme ideal.
-Neither input is required to compute the diagonal Weyl group in `ZetaStripWeyl`.
+The conditional argument here separates the block reduction from the
+quadratic presentation. `ZetaStripMinors` proves the block reduction and
+`ZetaStripClassification` proves the converse directly by shears and
+dilations, without assuming the quadratic presentation.
 -/
 
 open Geo MvPolynomial Matrix

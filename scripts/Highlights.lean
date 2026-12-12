@@ -142,7 +142,7 @@ def highlights : List String :=
     "UnionCorr.StripCone.HasBlocks.necessary",
     "UnionCorr.StripCone.rankOne_preserver",
     "UnionCorr.StripCone.stripNormalForm_of_mem",
-    "UnionCorr.StripCone.mem_linSymm_iff_of_quadrics",
+    "UnionCorr.StripCone.mem_linSymm_iff_normalForm",
     "lattice_family_specialization",
     "case2GeometricWeyl",
     "case2GeometricWeyl_card",
