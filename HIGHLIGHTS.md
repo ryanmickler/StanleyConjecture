@@ -141,6 +141,12 @@ hold for all triples. The library leaves general nonnegativity open.
 
 ### Jack Stanley sums
 
+[The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
+proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
+norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
+coefficient times the three hook products. This supplies the
+`JackAtOne` argument in the existing Stanley sum theorems.
+
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every size-matched triple. For triples containing boxes with arm and
@@ -737,8 +743,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
   (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
-* Statement (W), `StanleyDegeneration` and `JackAtOne` remain explicit hypotheses in
-  the results using them.
+* Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules

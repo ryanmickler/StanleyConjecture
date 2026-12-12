@@ -11,9 +11,10 @@ Jack pairing is a nonnegative integral sum of products of 15 upper and
 
 Section 3 gives the chamber criterion in every matrix size at least four.
 Section 4 shows that the same cone admits other plane actions for which
-the signed class has mixed coefficients. Those actions are abstract torus actions. No partition
-triple is asserted to realize them. None of the new arguments is formalized
-in Lean.
+the signed class has mixed coefficients. No partition triple is asserted
+to realize those actions. The rank criterion in §1 has a Lean proof.
+The alternating-cone results in §§2–4 are written arguments and exact
+calculations.
 
 ## 1. What the torus can certify
 
@@ -83,6 +84,51 @@ above. When $r=m$ each slice dimension equals its maximum orbit
 dimension, so the criterion is exact for the dimension test. For smaller
 r the estimate may be too weak. For instance $2r-m=-5$ for the
 seven-index alternating cone.
+
+**Lean proof.** [GeoOrbitRank](../StanleyConj/GeoOrbitRank.lean) works
+with a prime polynomial ideal and rational character spans. It uses
+the homogeneous grading for the rank calculation and a positive grading
+with a chamber for the degeneration. These can be different gradings
+preserving the same ideal. On the cone the maximum rank equals the
+rank of the weights of all nonvanishing coordinate functions. On each
+slice it is essential to require simultaneous nonvanishing.
+
+The formal proof starts with independent coordinates on a slice. A
+product of those coordinates cannot vanish everywhere, since then a
+power would give a polynomial relation. The coordinates stay independent
+on the cone. Adjoining a nonvanishing coordinate with weight outside
+their span preserves independence. Indeed every relation would have to
+be divisible by the new coordinate, since a homogeneous component with
+a term omitting it could use only the old variables. Primality then
+allows cancellation until there is no relation.
+
+Let $D'_+$ and $D'_-$ be the dimensions on the quotient cone. Combining
+the two bounds with the reverse dimension inequality for the degeneration
+gives a sharper conclusion than just the dimension test.
+
+$ m+r_++r_-=2r,\qquad D'_+=r-r_-,\qquad D'_-=r-r_+. $
+
+These identities follow from `Geo.slice_dimensions_of_orbitRank`.
+In particular strict inequality in the sufficient test is impossible.
+[GeoOrbitRankEquality](../StanleyConj/GeoOrbitRankEquality.lean) proves
+the converse for the dimension test when $m=r$ by bounding orbit
+closures on the possibly reducible slices. Neither dimension proof
+uses an admission.
+
+[UnionOrbitRank](../StanleyConj/UnionOrbitRank.lean) states the required
+class comparison in `UnionCorr.JackConeModel`. At the Jack specialization
+one must identify the tangent-cone class with the chart tangent class
+times the signed exterior factor and the model multidegree. The
+sign-corrected exterior factor and coordinate weights must belong to
+$\mathbb N[\alpha]$. The proof uses the library's degeneration theorem
+on the model itself, so it needs no comparison with dimensions of cells.
+One can fix the sign by parity computed from ranks, or by nonnegativity
+of the Schur coefficient using
+[the proof of JackAtOne](../StanleyConj/StanleySumJackAtOne.lean).
+The latter specialization is proved for all triples without admissions.
+The pairing results use the two Knutson–Miller inputs for multidegrees
+and the two inputs for the union identity, the product of stratum classes
+and the translated Jack fixed-point formula.
 
 ## 2. Three applications with geometric Weyl group S₇
 
