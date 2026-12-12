@@ -99,17 +99,17 @@ kernel the indicated two elements, as one checks on the center and on SL₇.
 
 $$ (g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right). $$
 
-### A formula for four or five occupied columns
+### A formula for at least four occupied columns
 
 Let ν be the hook consisting of a row of length two and s − 2 further
 rows of length one. Suppose λ/μ is a vertical strip of s boxes in
-n distinct columns, with n equal to 4 or 5. Inputs may be exchanged.
-Using the manuscript input below, the **full GSG** is
+n distinct columns, with n ≥ 4. Inputs may be exchanged.
+The [uniform proof](strip_gsg.md) gives the **full GSG**
 
 $$ G\simeq \mathbb G_a^{d_n}\rtimes\left((P(n,n)\times T^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
 
-This gives dimensions 101 and 201 and Weyl groups S₄ ≀ S₂ and S₅ ≀ S₂,
-respectively. There is no size bound in this deduction. Among the
+For n = 4 and 5 this gives dimensions 101 and 201 and Weyl groups
+S₄ ≀ S₂ and S₅ ≀ S₂ respectively. Among the
 catalogued triples the four-column cases are `211 321 4321`,
 `2111 3211 43221`, `2111 3221 43321`, `2111 3321 44321`,
 `21111 32111 432221` and `21111 32211 433221`. The five-column case is
@@ -131,7 +131,7 @@ complement using Lemmas 2.1–2.2 and the germ comparison of
 input. The computation below checks the cone of the graph closure and
 its group. It does not reprove the analytic germ comparison.
 
-**Scheme calculation.** The companion report *The lattice group and the
+**Independent checks for n = 4 and 5.** The companion report *The lattice group and the
 zeta characters from the tangent cone of the union correspondence*,
 8 December 2026, `hidden_structure_2/zeta_symmetry_report.md`, §7 after
 Theorem 7.1, proposes the ideal
@@ -191,7 +191,9 @@ matrix actions on minors. The other additions change the product equations
 by multiples of bA. These shears commute, their parameters are independent,
 and L and transposition normalize them. Their intersection with L is
 trivial. The dimension of this connected subgroup is
-$2n^2+1+d_n$, equal to the checked Lie dimension. The
+$2n^2+1+d_n$, equal to the checked Lie dimension in both finite cases.
+For general n the [classification](strip_gsg.md#3-exhaustion-of-the-group)
+proves equality by determining all possible linear transformations. The
 transposition exchanges the simple factors of the connected reductive
 quotient and hence lies outside the identity component. The order of
 the full Weyl group and the connected diagonal centralizer give
@@ -358,6 +360,7 @@ Run from the repository root with SageMath 10.9.
 sage -python -B tools/gsg_groups.py > groups.json
 sage -python -B checks/gsg_group_presentations.py groups.json
 sage -python -B checks/gsg_strip_cones.py
+sage -python -B checks/gsg_strip_groups.py
 ```
 
 The first two commands also accept `--from-jsonl` with the same complete set

@@ -4,7 +4,7 @@ The [catalogue](../checks/geometric_symmetry_catalogue.csv) gives one row
 per triple. We determined the linear stabilizer dimensions, connected
 reductive types, component groups and Weyl actions for **159 quadratic
 models** over ℂ. We identified the **full tangent cones for 39 triples**. Seven use the
-[vertical-strip theorem and scheme check](geometric_symmetry_groups.md#a-formula-for-four-or-five-occupied-columns).
+[uniform vertical-strip theorem](strip_gsg.md).
 The [group identifications](geometric_symmetry_groups.md) give the
 central quotients, unipotent group laws and component actions for all
 18 rows. Verified linear changes of coordinates identify each model
@@ -270,6 +270,7 @@ sage -python -B tools/gsg_catalogue.py --actions actions.jsonl > catalogue.csv
 diff -u checks/geometric_symmetry_catalogue.csv catalogue.csv
 sage -python -B checks/gsg_actions.py actions.jsonl
 sage -python -B checks/gsg_strip_cones.py
+sage -python -B checks/gsg_strip_groups.py
 sage -python -B checks/gsg_lr_two_cones.py
 sage -python -B checks/gsg_alternating_cone.py
 sage -python -B checks/gsg_hexagon_cubics.py
