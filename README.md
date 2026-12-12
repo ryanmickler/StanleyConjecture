@@ -36,16 +36,37 @@ scope, proof status, citations, and links to the exact Lean declarations.
   same eight cited inputs.
   [Lean proof](StanleyConj/SmoothHornFinal.lean#L51) · [Cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 
+## One diagram for both versions of 8.5
+
+For the inputs $(1)$ and $(2)$ and output $(2,1)$, the Schur coefficient is one.
+Each box gives one factor of the integral pairing. Read the Macdonald factors at the
+tops of the boxes, then the Jack factors at the bottoms.
+
+![Three upper and three lower hooks for the two inputs and their output in French notation](docs/six-hooks.svg)
+
+Multiplying gives $(1-q)^2(1-t)^2(1-q^2)(1-qt^2)$ for Macdonald and
+$2\alpha^3(\alpha+2)$ for Jack. The [worked example](HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
+shows how the Ben Dali–D'Adderio normalization turns the first product into the second at $\gamma=0$.
+
 ## Mickler's 26-term Petersen sum
 
-Lean verifies the integral Jack pairing formula below without `sorry`. The triple has Schur
-Littlewood–Richardson coefficient 2. [Mickler's formula and its formalization](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
+With both inputs $(2,1)$ and output $(3,2,1)$, the Schur coefficient is two.
+[Mickler's formula](HIGHLIGHTS.md#micklers-26-term-petersen-sum) uses one reference
+diagram, ten single flips and fifteen double flips. Lean verifies the sum without `sorry`.
+
+![The Petersen graph beside the reference diagram. The outlined cells b₃, c₁ and c₆ flip together.](docs/petersen.svg)
+
+Let $B$ be the vertex set of the graph $\Theta$. Each vertex specifies which
+cells to flip. For $F\subseteq B$, write $D_{F}$ for the diagram after those
+flips and $[D_{F}]_\alpha$ for its Jack hook product. Use the displayed states
+on the inputs and the opposite states on the output.
 
 $$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
 
-Here `[D]_α` is the Jack hook-product value, and `D_F` applies the flips in `F` to the reference
-diagram. The ten flip labels form the vertex set `B` of the Petersen graph `Θ`, whose fifteen
-edges select the double flips.
+The single flips have negative multipliers, yet the sum has nonnegative coefficients.
+Mickler gives its value in [*The Stanley conjecture revisited*, v3, Example 1.2](https://arxiv.org/pdf/2401.01582v3#page=2).
+
+$$ \left\langle J_{(2,1)}^2,J_{(3,2,1)}\right\rangle_\alpha = 6\alpha^4(2+\alpha)(1+2\alpha)(2+11\alpha+2\alpha^2). $$
 
 ## Research program
 

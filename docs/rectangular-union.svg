@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="265" viewBox="0 0 692 265" role="img" aria-labelledby="title desc">
+  <title id="title">The rectangular window in a union</title>
+  <desc id="desc">The input (4,2,2,1,1) becomes (4,3,3,3,1). The window has two columns and three rows. Three lower hooks lie to its left and two upper hooks lie below it. Rotating the four added boxes by a half turn gives (2,1,1).</desc>
+  <style>
+    text { font: 16px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #183b3a; }
+    .head { font: bold 14px Arial, sans-serif; }
+    .minor { font: 14px Arial, sans-serif; fill: #3e5557; }
+    .math { font-style: italic; font-size: 18px; }
+    .bold { font-weight: bold; }
+    .cell { stroke: #415c5a; stroke-width: 1.05; }
+    .U { fill: #c2e1fa; }
+    .L { fill: #c8eac1; }
+    .blank { fill: #fff; }
+    .other { fill: #e5e9e6; }
+    .new { fill: #ffdb99; }
+    .rule { fill: none; stroke: #506b69; stroke-width: 1.5; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="690" height="263" rx="10" fill="#faf9f3" stroke="#dad8cd"/>
+  <text x="115" y="28" class="head">First input μ</text>
+  <g id="mu" transform="translate(51 210)">
+  <rect x="0" y="-32" width="32" height="32" class="cell other"/>
+  <text x="16" y="-10.5">·</text>
+  <rect x="32" y="-32" width="32" height="32" class="cell U"/>
+  <text x="48" y="-10.5" class="bold">U</text>
+  <rect x="64" y="-32" width="32" height="32" class="cell U"/>
+  <text x="80" y="-10.5" class="bold">U</text>
+  <rect x="96" y="-32" width="32" height="32" class="cell other"/>
+  <text x="112" y="-10.5">·</text>
+  <rect x="0" y="-64" width="32" height="32" class="cell L"/>
+  <text x="16" y="-42.5" class="bold">L</text>
+  <rect x="32" y="-64" width="32" height="32" class="cell blank"/>
+  <rect x="0" y="-96" width="32" height="32" class="cell L"/>
+  <text x="16" y="-74.5" class="bold">L</text>
+  <rect x="32" y="-96" width="32" height="32" class="cell blank"/>
+  <rect x="0" y="-128" width="32" height="32" class="cell L"/>
+  <text x="16" y="-106.5" class="bold">L</text>
+  <rect x="0" y="-160" width="32" height="32" class="cell other"/>
+  <text x="16" y="-138.5">·</text>
+  </g>
+  <rect x="83" y="82" width="64" height="96" stroke="#9a490d" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+  <text x="115" y="241" class="math">(4, 2, 2, 1, 1)</text>
+  <text x="337" y="28" class="head">Union λ</text>
+  <g id="lambda" transform="translate(273 210)">
+  <rect x="0" y="-32" width="32" height="32" class="cell other"/>
+  <text x="16" y="-10.5">·</text>
+  <rect x="32" y="-32" width="32" height="32" class="cell U"/>
+  <text x="48" y="-10.5" class="bold">U</text>
+  <rect x="64" y="-32" width="32" height="32" class="cell U"/>
+  <text x="80" y="-10.5" class="bold">U</text>
+  <rect x="96" y="-32" width="32" height="32" class="cell other"/>
+  <text x="112" y="-10.5">·</text>
+  <rect x="0" y="-64" width="32" height="32" class="cell L"/>
+  <text x="16" y="-42.5" class="bold">L</text>
+  <rect x="32" y="-64" width="32" height="32" class="cell blank"/>
+  <rect x="64" y="-64" width="32" height="32" class="cell new"/>
+  <text x="80" y="-42.5" class="bold">+</text>
+  <rect x="0" y="-96" width="32" height="32" class="cell L"/>
+  <text x="16" y="-74.5" class="bold">L</text>
+  <rect x="32" y="-96" width="32" height="32" class="cell blank"/>
+  <rect x="64" y="-96" width="32" height="32" class="cell new"/>
+  <text x="80" y="-74.5" class="bold">+</text>
+  <rect x="0" y="-128" width="32" height="32" class="cell L"/>
+  <text x="16" y="-106.5" class="bold">L</text>
+  <rect x="32" y="-128" width="32" height="32" class="cell new"/>
+  <text x="48" y="-106.5" class="bold">+</text>
+  <rect x="64" y="-128" width="32" height="32" class="cell new"/>
+  <text x="80" y="-106.5" class="bold">+</text>
+  <rect x="0" y="-160" width="32" height="32" class="cell other"/>
+  <text x="16" y="-138.5">·</text>
+  </g>
+  <rect x="305" y="82" width="64" height="96" stroke="#9a490d" stroke-width="2.5" fill="none"/>
+  <text x="337" y="241" class="math">(4, 3, 3, 3, 1)</text>
+  <text x="583" y="28" class="head">Second input ν</text>
+  <g id="nu" transform="translate(551 210)">
+  <rect x="0" y="-32" width="32" height="32" class="cell new"/>
+  <text x="16" y="-10.5" class="bold">+</text>
+  <rect x="32" y="-32" width="32" height="32" class="cell new"/>
+  <text x="48" y="-10.5" class="bold">+</text>
+  <rect x="0" y="-64" width="32" height="32" class="cell new"/>
+  <text x="16" y="-42.5" class="bold">+</text>
+  <rect x="0" y="-96" width="32" height="32" class="cell new"/>
+  <text x="16" y="-74.5" class="bold">+</text>
+  </g>
+  <text x="583" y="241" class="math">(2, 1, 1)</text>
+  <path class="rule" d="M200 130L248 130"/>
+  <path class="rule" d="M240 124l8 6-8 6"/>
+  <path class="rule" d="M441 130L525 130"/>
+  <path class="rule" d="M517 124l8 6-8 6"/>
+  <text x="483" y="88" class="minor">Rotate added cells</text>
+  <text x="483" y="110" class="bold">180°</text>
+</svg>

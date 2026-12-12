@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="255" viewBox="0 0 640 255" role="img" aria-labelledby="title desc">
+  <title id="title">A shared hook under the pivot from (3,2,1) to (2,2,1,1)</title>
+  <desc id="desc">The amber cell moves from the end of the bottom row to a new top row. The lower hook at the bottom left becomes the upper hook there. Both have Jack length 3 + 2α and Macdonald factor 1 − q²t³.</desc>
+  <style>
+    text { font: 16px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #183b3a; }
+    .head { font: bold 14px Arial, sans-serif; }
+    .minor { font: 14px Arial, sans-serif; fill: #3e5557; }
+    .math { font-style: italic; font-size: 18px; }
+    .bold { font-weight: bold; }
+    .cell { stroke: #415c5a; stroke-width: 1.05; }
+    .U { fill: #c2e1fa; }
+    .L { fill: #c8eac1; }
+    .blank { fill: #fff; }
+    .new { fill: #ffdb99; }
+    .rule { fill: none; stroke: #506b69; stroke-width: 1.5; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="638" height="253" rx="10" fill="#faf9f3" stroke="#dad8cd"/>
+  <g id="before" transform="translate(58 195)">
+  <rect x="0" y="-40" width="40" height="40" class="cell L"/>
+  <text x="20" y="-14.5" class="bold">L</text>
+  <rect x="1.5" y="-38.5" width="37" height="37" stroke="#b55410" stroke-width="2.5" fill="none"/>
+  <rect x="40" y="-40" width="40" height="40" class="cell L"/>
+  <rect x="80" y="-40" width="40" height="40" class="cell new"/>
+  <text x="100" y="-14.5" class="bold">×</text>
+  <rect x="0" y="-80" width="40" height="40" class="cell L"/>
+  <rect x="40" y="-80" width="40" height="40" class="cell blank"/>
+  <rect x="0" y="-120" width="40" height="40" class="cell L"/>
+  </g>
+  <text x="118" y="222" class="math">(3, 2, 1)</text>
+  <text x="118" y="242" class="minor">Arm 2, leg 2</text>
+  <g id="after" transform="translate(478 195)">
+  <rect x="0" y="-40" width="40" height="40" class="cell U"/>
+  <text x="20" y="-14.5" class="bold">U</text>
+  <rect x="1.5" y="-38.5" width="37" height="37" stroke="#b55410" stroke-width="2.5" fill="none"/>
+  <rect x="40" y="-40" width="40" height="40" class="cell U"/>
+  <rect x="0" y="-80" width="40" height="40" class="cell U"/>
+  <rect x="40" y="-80" width="40" height="40" class="cell blank"/>
+  <rect x="0" y="-120" width="40" height="40" class="cell U"/>
+  <rect x="0" y="-160" width="40" height="40" class="cell new"/>
+  <text x="20" y="-134.5" class="bold">×</text>
+  </g>
+  <text x="518" y="222" class="math">(2, 2, 1, 1)</text>
+  <text x="518" y="242" class="minor">Arm 1, leg 3</text>
+  <text x="316" y="61" class="head">Move one box</text>
+  <path class="rule" d="M232 82L400 82"/>
+  <path class="rule" d="M392 76l8 6-8 6"/>
+  <text x="316" y="128" class="head">Shared hook</text>
+  <text x="316" y="157" class="math">3 + 2α</text>
+  <text x="316" y="185" class="math">1 − q²t³</text>
+</svg>

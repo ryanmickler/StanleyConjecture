@@ -2,7 +2,9 @@
 
 The topic branch is `codex/documentation-cleanup`, based on `main` at
 `eabf200`. This effort owns the reader guides, project metadata, and docstrings
-changed on this branch. The separate blueprint-fragment cleanup is in
+changed on this branch, the six illustrated examples in `docs/` and the Sage
+checks in `checks/stanley_examples.py` and `checks/mickler_windows.py`.
+The separate blueprint-fragment cleanup is in
 [PR #14](https://github.com/ryanmickler/StanleyConjecture/pull/14).
 
 ## Completed
@@ -17,6 +19,12 @@ changed on this branch. The separate blueprint-fragment cleanup is in
   entries in `formalization.yaml` against the cited versions and the Lean snapshot.
 - Fixed two missing or incorrect citations in the generated admission report
   and prevented truncation inside Markdown links in its summary tables.
+- Illustrated the hook cases, the six hooks for 8.5, the pivot, the Petersen
+  sum, the 13-box window and the rectangular union. The README shows two
+  examples after Status. The results catalog links all six to the guide.
+- Expanded Examples 2.5 and 2.6 in [the geometry note](../fk_to_claim_k.md)
+  with the linear equations and the additive and multiplicative weights.
+  This pass changes no Lean file or proof status.
 
 ## Verification
 
@@ -31,6 +39,22 @@ changed on this branch. The separate blueprint-fragment cleanup is in
   All entries now have a citation.
 - The metadata validates against the v0.4 schema. Sage reproduced the Jack
   counterexample with both weight-zero and weight-minus-one diagrams.
+
+### Illustration checks on 12 December 2026
+
+- Ran `sage -python -B checks/stanley_examples.py` with Lean 4.33.1 and the
+  existing compiled modules on `LEAN_PATH`. The five Schur coefficients,
+  normalized six-hook pairing, Macdonald and Jack pivot identities and
+  rectangular exterior ratio all passed. At the all-zero row parameters
+  and at `(1,0,1,1,0,1,0)`, the 26 terms from Lean agreed with both double
+  Pieri and Jack orthogonality over the polynomial ring. These are finite
+  checks. The general seven-parameter window identity remains open.
+- Ran `sage -python -B checks/mickler_windows.py` with the same dependencies.
+  All 21 row and 30 column examples with binary gaps and output size at
+  most nine passed. The shared export retains its original default limit.
+- Rendered the six SVGs and checked the graph edges, states and window cells
+  against the Lean data. Checked the new local links, rendered the formulas
+  with MathJax, and compared the README Status section byte for byte.
 
 ## Next step
 

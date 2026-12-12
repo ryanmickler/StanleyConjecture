@@ -20,6 +20,11 @@ lists the axioms, named hypotheses, and transitive admissions of the highlighted
 For all partitions `μ` and `λ` and all `k ≥ 0`, the integral Jack pairing with
 `ν = (2, 1^k)` is a polynomial in `α` with nonnegative integer coefficients.
 
+With both inputs `(2,1)`, the added boxes marked + illustrate the [five proof cases](HIGHLIGHTS.md#five-skew-shapes).
+Here `c` is the Schur coefficient.
+
+[<img src="docs/hook-cases.svg" alt="The five skew shapes have Schur coefficients 0, 1, 2, 1 and 0" width="520">](HIGHLIGHTS.md#five-skew-shapes)
+
 The proof uses **nine admitted results** from the literature, including two in the form needed
 by this library. All nine occur in the geometric case of the proof.
 
@@ -35,6 +40,10 @@ hook per box of the three diagrams. [Stanley's statement][85-statement] requires
 as many upper hooks as boxes in the output partition and the same number of lower
 hooks. All five proofs use [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
 including the three in [Statement F_K](#the-k-theoretic-product-identity).
+
+[<img src="docs/six-hooks.svg" alt="The same six hooks give the Macdonald and Jack pairings for (1), (2) and (2,1)" width="450">](HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
+
+[How to read the six hooks and take the Jack limit](HIGHLIGHTS.md#six-hooks-and-the-jack-limit).
 
 Import [`StanleyConj.SmoothHornFinal`](StanleyConj/SmoothHornFinal.lean) and open
 `UnionCorr.StanleySmooth`. The [guide to the proof](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
@@ -92,6 +101,8 @@ pairing. When the output is the union of the first input with a rectangle, Corol
 the coefficient to a rectangular coefficient times an exterior hook factor. Theorem 1.7 gives
 the corresponding weight-zero diagram. These Lean theorems have **no `sorry` dependencies**.
 
+[<img src="docs/rectangular-union.svg" alt="Rotating the four added boxes in the window gives the second input (2,1,1)" width="480">](HIGHLIGHTS.md#a-two-column-window)
+
 | Published result | Lean declaration |
 | --- | --- |
 | Cai–Jing, Theorem 4.7 | [`cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`](StanleyConj/CaiJingRectangle.lean#L548) |
@@ -110,6 +121,9 @@ shared hook after the power-of-`t` normalization in Theorem 2. Theorem 3 proves 
 shift map preserves the Laurent coefficient lattice in both directions. These results have
 **no `sorry` dependencies**.
 
+[<img src="docs/pivot.svg" alt="The bottom-left hook is shared by (3,2,1) and (2,2,1,1) after moving one box" width="410">](HIGHLIGHTS.md#a-pivot-at-the-petersen-triple)
+
+[Worked example with the shared hook](HIGHLIGHTS.md#a-pivot-at-the-petersen-triple).
 [Laurentness][shifted-laurent], [pivots in `μ`][pivot-mu], [in `ν`][pivot-nu],
 [and in `λ`][pivot-lambda], and [the Laurent shift isomorphism][shift-iff].
 
@@ -122,8 +136,13 @@ At the base triple `((2, 1), (2, 1); (3, 2, 1))`, Mickler’s 26 Petersen diagra
 Jack pairing. Lean also verifies the Macdonald sum on the same diagrams, with Laurent
 coefficients and the diagram-weight factor in the substitution `t = s²q`.
 
+[<img src="docs/petersen.svg" alt="Ten vertices and fifteen edges specify the flips of the reference diagram" width="420">](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
+
 Both base-triple identities are **proved without `sorry`**. The general seven-parameter
-window identity is stated in Lean and remains open.
+window identity is stated in Lean and remains open. The [13-box example](HIGHLIGHTS.md#a-window-with-13-output-boxes)
+has an exact Sage check.
+
+[<img src="docs/staircase-window.svg" alt="The twelve marked cells in the larger triple correspond to the staircase core" width="420">](HIGHLIGHTS.md#a-window-with-13-output-boxes)
 
 [`MacStanleySums.C2.jackPair_eq_petersenJackValue`][petersen-jack] and
 [`MacStanleySums.C2.phiPetersen_represents`][petersen-macdonald].
@@ -140,6 +159,7 @@ For every size-matched triple of partitions, the integral Jack pairing agrees wi
 specialized multidegree of the tangent cone to the union correspondence in the tangent space
 of the ambient product at the corresponding fixed point. [`UnionCorr.unionJack`][union-jack] uses **two admitted results** from the literature
 in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
+[Two examples with explicit tangent equations](notes/fk_to_claim_k.md#example-with-a-positive-sign).
 
 ### The K-theoretic product identity
 

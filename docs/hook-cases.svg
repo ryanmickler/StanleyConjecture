@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="231" viewBox="0 0 700 231" role="img" aria-labelledby="title desc">
+  <title id="title">Five cases for the skew shape with both inputs (2,1)</title>
+  <desc id="desc">Amber plus signs mark the skew cells of five possible outputs. The three vertical strips have one, two and three columns, with Schur multiplicities zero, one and two. A horizontal domino and one box give one. Three boxes in a row give zero.</desc>
+  <style>
+    text { font: 16px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #183b3a; }
+    .head { font: bold 14px Arial, sans-serif; }
+    .math { font-style: italic; font-size: 18px; }
+    .bold { font-weight: bold; }
+    .cell { stroke: #415c5a; stroke-width: 1.05; }
+    .other { fill: #e5e9e6; }
+    .new { fill: #ffdb99; }
+  </style>
+  <rect x="1" y="1" width="698" height="229" rx="10" fill="#faf9f3" stroke="#dad8cd"/>
+  <text x="74" y="27" class="head">One column</text>
+  <g id="case-0" transform="translate(50 164)">
+  <rect x="0" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="0" y="-48" width="24" height="24" class="cell other"/>
+  <rect x="0" y="-72" width="24" height="24" class="cell new"/>
+  <text x="12" y="-54.5" class="bold">+</text>
+  <rect x="0" y="-96" width="24" height="24" class="cell new"/>
+  <text x="12" y="-78.5" class="bold">+</text>
+  <rect x="0" y="-120" width="24" height="24" class="cell new"/>
+  <text x="12" y="-102.5" class="bold">+</text>
+  </g>
+  <text x="74" y="189">(2,1,1,1,1)</text>
+  <text x="74" y="214" class="math">c = 0</text>
+  <text x="212" y="27" class="head">Two columns</text>
+  <g id="case-1" transform="translate(188 164)">
+  <rect x="0" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="0" y="-48" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-48" width="24" height="24" class="cell new"/>
+  <text x="36" y="-30.5" class="bold">+</text>
+  <rect x="0" y="-72" width="24" height="24" class="cell new"/>
+  <text x="12" y="-54.5" class="bold">+</text>
+  <rect x="0" y="-96" width="24" height="24" class="cell new"/>
+  <text x="12" y="-78.5" class="bold">+</text>
+  </g>
+  <text x="212" y="189">(2,2,1,1)</text>
+  <text x="212" y="214" class="math">c = 1</text>
+  <text x="350" y="27" class="head">Three columns</text>
+  <g id="case-2" transform="translate(314 164)">
+  <rect x="0" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="48" y="-24" width="24" height="24" class="cell new"/>
+  <text x="60" y="-6.5" class="bold">+</text>
+  <rect x="0" y="-48" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-48" width="24" height="24" class="cell new"/>
+  <text x="36" y="-30.5" class="bold">+</text>
+  <rect x="0" y="-72" width="24" height="24" class="cell new"/>
+  <text x="12" y="-54.5" class="bold">+</text>
+  </g>
+  <text x="350" y="189">(3,2,1)</text>
+  <text x="350" y="214" class="math">c = 2</text>
+  <text x="488" y="27" class="head">Domino + box</text>
+  <g id="case-3" transform="translate(440 164)">
+  <rect x="0" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="48" y="-24" width="24" height="24" class="cell new"/>
+  <text x="60" y="-6.5" class="bold">+</text>
+  <rect x="72" y="-24" width="24" height="24" class="cell new"/>
+  <text x="84" y="-6.5" class="bold">+</text>
+  <rect x="0" y="-48" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-48" width="24" height="24" class="cell new"/>
+  <text x="36" y="-30.5" class="bold">+</text>
+  </g>
+  <text x="488" y="189">(4,2)</text>
+  <text x="488" y="214" class="math">c = 1</text>
+  <text x="626" y="27" class="head">Three in a row</text>
+  <g id="case-4" transform="translate(566 164)">
+  <rect x="0" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="24" y="-24" width="24" height="24" class="cell other"/>
+  <rect x="48" y="-24" width="24" height="24" class="cell new"/>
+  <text x="60" y="-6.5" class="bold">+</text>
+  <rect x="72" y="-24" width="24" height="24" class="cell new"/>
+  <text x="84" y="-6.5" class="bold">+</text>
+  <rect x="96" y="-24" width="24" height="24" class="cell new"/>
+  <text x="108" y="-6.5" class="bold">+</text>
+  <rect x="0" y="-48" width="24" height="24" class="cell other"/>
+  </g>
+  <text x="626" y="189">(5,1)</text>
+  <text x="626" y="214" class="math">c = 0</text>
+</svg>
