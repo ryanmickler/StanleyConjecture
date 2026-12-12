@@ -83,14 +83,15 @@ primitive vector reached this way is an atom occurring in $X$, so it can
 be subtracted. The code uses rational elimination and integer scaling.
 
 Transposition uses only the original filling. Standardize it, numbering
-equal letters in row order from the bottom upwards and left to right.
+equal letters from the top row downwards and from left to right in
+each row. Here the French diagram has its longest row at the bottom.
 Transpose the standard filling, retain its recording tableau under RSK,
 and replace the insertion tableau by the straight filling of shape $\nu^t$
 whose row $i$ consists of $i$'s. Invert RSK in the same word order.
 This is the characterization by Knuth and dual Knuth classes in
 [Azenhas, Conflitti and Mamede, *A uniform action of the dihedral group ℤ₂ × D₃ on Littlewood–Richardson coefficients*, Corollary 4.4](https://www.mat.uc.pt/~oazenhas/azcoma24.pdf).
 The code reads the transposed standardization in columns from left to
-right and bottom to top. This is the reverse of the original row word.
+right and top to bottom. This is the reverse of the original row word.
 
 ## 1. The small matrices at a join
 
@@ -229,7 +230,7 @@ at this separated point is a pair of child tangents by the product of
 germs. Vary only child $c$. Its row relation is multiplied by the other
 factor $(x-e)^{d_i^e}$, while its first-order correction must vanish in
 the unchanged child. Reduction in target row $m$ gives precisely the two
-congruences of §1. Copying down a constant-width run is multiplication
+congruences of §1. Copying up a constant-width run is multiplication
 by a power of $y$. The coefficients of the lower terms of $p_i(x)y^i$
 are on standard monomials, so computing its correction gives the same
 derivative as for the leading corner monomial.
@@ -265,7 +266,7 @@ identifies the resulting counts with the canonical common diagram.
 ## Running the calculation
 
 Run `python3 scripts/stanley_tableau_hooks.py < tableau.json`. The input is
-a JSON array of rows in top-to-bottom order. Fill the inner shape with
+a JSON array of rows from the bottom up, longest first. Fill the inner shape with
 zeros and write the positive letters of the skew tableau after them.
 The program prints `arm leg upper lower`. It assumes uniqueness and does
 not enumerate alternative fillings.

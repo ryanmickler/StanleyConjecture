@@ -85,7 +85,7 @@ theorem greedy_rank (H : Submodule K (Rows K n)) (v : ι → Rows K n)
 end Greedy
 
 /-- The fixed scan order is first input, second input, output, with
-rows from the top and columns from the left in each shape. -/
+rows numbered from the bottom and columns from the left in French notation. -/
 def boxKey {T : Triple} : Cells T → Lex (ℕ × Lex (ℕ × ℕ))
   | .inl c => toLex (0, toLex c.val)
   | .inr (.inl c) => toLex (1, toLex c.val)

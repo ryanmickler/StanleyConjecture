@@ -7,9 +7,11 @@ an upper hook. The work is to build the matrix whose columns we test.
 
 ![Three scans of the class (1,1). The products read LLU, LUU and ULU.](figures/honeycomb/mixed.svg)
 
-Each line has exactly three boxes of type $(1,1)$. The first two lines
-have the same inputs. Transposing the output changes the number of
-lower hooks. In the last line the first box already has zero image.
+In French notation the longest row is at the bottom. Only the boxes
+of type $(1,1)$ are labelled here. Reading $\mu,\nu,\lambda$ in order
+gives **LLU**, **LUU** and **ULU**. The first two triples have
+the same inputs. Transposing the output changes the number of lower
+hooks. In the last triple the first box already has zero image.
 Thus even when there is one lower hook, the prescribed scan can put it
 in different places.
 
@@ -37,10 +39,11 @@ using primitive roots. These examples use just binary cuts.
 
 ### Two ways of reading a letter
 
-Rows increase downwards and columns increase to the right, both starting
-at zero. A box has arm $a$ equal to the number of boxes to its right and
-leg $\ell$ equal to the number below it **in its own shape**. A letter
-in the product chooses one factor.
+A box $(i,j)$ is in row $i$ counted upwards and column $j$ counted
+from the left, both starting at zero. Its arm $a$ counts boxes to its
+right. Its leg $\ell$ counts boxes above it in the same column of the
+same shape. In the product, a green L selects a lower hook and a blue U
+an upper hook.
 
 | Effective letter | Jack hook | Macdonald hook |
 | --- | --- | --- |
@@ -55,7 +58,9 @@ To get the coefficient $g^\lambda_{\mu\nu}$ divide by the squared norm
 $j_\lambda$ of the output.
 
 The **physical diagram** $D_{T}$ records the product letters on the inputs
-and their opposites on the output. This is the convention of
+and their opposites on the output. We draw the two inputs above a bar
+and the output below it. To evaluate the norm-cleared product, exchange
+L and U below the bar and multiply one factor for every box. See
 [HookState and StanleyDiagram.value](../StanleyConj/StanleyDiagram.lean).
 In the product there are $|\lambda|$ lower and $|\lambda|$ upper hooks.
 In the physical diagram, the two inputs together have as many lower
@@ -131,7 +136,7 @@ coordinates are zero. A free coordinate can take any value.
 Choose independent equations for $H$ inside $E$ and write them as $Fu=0$.
 The map $F$ identifies $E/H$ with its image. The image of a row unit
 vector is the corresponding **column of $F$**. For each exact box visit
-its column, going through $\mu,\nu,\lambda$ in that order and downwards
+its column, going through $\mu,\nu,\lambda$ in that order and upwards
 within each shape. Write L if the rank increases and U otherwise.
 
 The exact boxes span $E/H$ by the [row difference argument](../StanleyConj/HoneycombBasis.lean).
@@ -180,12 +185,12 @@ is $-1$. These signs give
 $$ H_{C}(0,0)=\ker(x_0+y_0+z_0+z_1). $$
 
 The three exact corners give identical columns. Their product letters
-are L, U, U. The top output box also enters this equation even though
+are L, U, U. The bottom output box also enters this equation even though
 it belongs to a different class.
 
 For $(0,1)$ the transposed child space is $H_{R}(1,0)=E_{R}(1,0)$.
-Only the top output box enters the incidence matrix. The equation is
-$z_0=0$, and that box contributes L. The recorded output is U above L.
+Only the bottom output box enters the incidence matrix. The equation is
+$z_0=0$, and that box contributes L. The recorded output is L above U.
 
 $$ g_{(1),(1);(1,1)}=2\alpha^2,\qquad G_{C}(q,t)=(1-q)^2(1-t)(1-t^2). $$
 
@@ -201,15 +206,18 @@ allows every permutation within an effective hook class.
 
 ## 3. Two equal rows
 
-Take $T=((2,1),(2,1);(3,3))$. In the skew shape the top right entry
-must be 1 by the reading word. The box below it is 2 by strictness
-in that column. The remaining entry is 1. This proves uniqueness.
+Take $T=((2,1),(2,1);(3,3))$. Read each row from right to left,
+starting with the bottom row and working upwards. The bottom right
+entry must be 1 by the lattice-word condition. The box above it is 2
+by strict increase up that column. The remaining entry is 1. This
+proves uniqueness.
 
 ### Read the cut tree from the filling
 
-Include the inner shape as zeros. The two rows are `[0,0,1]` and
-`[0,1,2]`. Replacing each row by its counts of zeros, ones and so on
-gives $(2,1)$ and $(1,1,1)$. For the hive, begin with `[0]`. Add the
+Write zero for each grey box of the inner shape. From the bottom the
+rows are `[0,0,1]` and `[0,1,2]`. Counting the zeros, ones and twos in
+each row gives $(2,1)$ and $(1,1,1)$, omitting trailing zeros.
+For the hive, begin with `[0]`. Add the
 partial sums of each new count row to the preceding hive row, repeating
 the last entry of that preceding row once. For example, the second step
 adds $(1,2,3)$ to $(2,3,3)$.
@@ -251,12 +259,12 @@ boundary differences, hence the minus sign on its parts.
 
 ![The four hive triangles give two distinct vertices connected by one segment. Two output rays coincide.](figures/honeycomb/honeycomb.svg)
 
-The top triangle gives $(2-0,3-2,0-3)=(2,1,-3)$. The middle and
+The top triangle gives $p=(2-0,3-2,0-3)=(2,1,-3)$. The middle and
 lower right triangles give the same point. The lower left triangle
-gives $(3-2,5-3,2-5)=(1,2,-3)$. The shared edge from 2 to 5 therefore
-gives the only finite edge of positive length. Its constant coordinate
-is $w=-3$. The other two internal edges have length zero. The thick
-ray represents the two equal output parts.
+gives $r=(3-2,5-3,2-5)=(1,2,-3)$. The heavy edge from 2 to 5 is dual
+to the segment joining $r$ and $p$, with constant coordinate $w=-3$.
+The other two internal edges have length zero in the honeycomb.
+The double ray represents the two equal output parts.
 
 The addition $T=P+Q+C$ takes place at corresponding positions of the
 grid. For example, the top triangles give
@@ -388,7 +396,7 @@ product is $(\alpha+2)(2\alpha+1)^2$.
 | $(1,2)$ | 5 | 4 | L |
 
 The total number of lower hooks is again six. The physical output
-reads UU, LU, LL from top to bottom. The two inputs together have
+reads UU, LU, LL from bottom to top. The two inputs together have
 three lower letters, matching the three on the output. Multiplying gives
 
 $$ g_{(2,1),(2,1);(2,2,2)}=12\alpha^4(\alpha+2)(2\alpha+1)^2(\alpha+3). $$
@@ -405,7 +413,7 @@ does not require transposing the positions of the letters.
 Change the second input of Example 3 to $(2,2)$ and add a last row
 of length one to the output. Write $V=((2,1),(2,2);(3,3,1))$. The
 unique filling, with the inner boxes included, is `[[0,0,1],[0,1,2],[2]]`.
-The top entry forces a 2 below it. A second 2 immediately afterwards
+The bottom entry forces a 2 above it. A second 2 immediately afterwards
 would violate the lattice-word condition, so the next letter is 1.
 The last box takes the remaining 2.
 
@@ -458,7 +466,7 @@ rank test specify which representative we call $D_{V}$.
 | $(2,1)$ | 9 | 9 | U |
 | $(2,2)$ | 8 | 7 | L |
 
-The last line of the table comes from the top left box of the output.
+The last line of the table comes from the bottom left box of the output.
 Its lower hook of type $(2,2)$ gives $2\alpha+3$ and $1-q^2t^3$.
 The complete products are
 
@@ -468,7 +476,7 @@ $$ G_{V}(q,t)=(1-t)^3(1-q)^2(1-t^2)^2(1-q^2)^2(1-qt^2)(1-q^2t)^2(1-q^3t)(1-q^2t^
 
 ## The five physical diagrams
 
-A slash separates successive rows, from the top. These are the recorded
+A slash separates successive rows, starting at the bottom. These are the recorded
 letters of $D_{T}$. When evaluating a hook product, exchange L and U in
 the output only. Keep every letter in its original box.
 
@@ -481,6 +489,15 @@ the output only. Keep every letter in its original box.
 | 5 | `UL/L` | `LL/UL` | `ULU/LLL/L` |
 
 ## Verification
+
+The [LaTeX source](figures/honeycomb/figures.tex) uses the French
+tableaux, hook colours and fraction layout of Mickler's
+`hidden_structure_2/wall_factorization.tex` (vertical Pieri example,
+lines 764–791) and the Latin Modern fonts of `gkm/c3.tex`, both at
+`0b204e6` in the Stanley research repository. To rebuild the figures
+with pdfLaTeX and Poppler, run `python3 scripts/render_stanley_honeycomb.py`.
+The optional `--fonts` flag uses fontTools to refresh the two font
+subsets in the offline explorer.
 
 For a single query on the hive of Example 3, run this from the repository
 root.

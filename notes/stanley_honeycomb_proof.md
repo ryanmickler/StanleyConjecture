@@ -57,30 +57,19 @@ and gives no uniqueness theorem for the Jack pairing alone.
 
 ## Proof map
 
-```mermaid
-flowchart TD
-  A["Multiplicity one"] --> B["A finite tree of cuts"]
-  A --> C["Smoothness and the Lagrangian tangent"]
-  B --> D["Rational row recursion"]
-  C --> E["Hook counts from tangent weights"]
-  C --> F["Signed transpose by the trace form"]
-  C --> G["Tangents at two separate supports"]
-  G --> H["Collision inclusion"]
-  D --> I["Nested row spaces"]
-  I --> J["Split equality by total dimension"]
-  H --> J
-  E --> J
-  F --> K["Computed relations equal geometric relations"]
-  J --> K
-  D --> K
-  K --> L["Greedy rank test and both hook products"]
-  E --> L
-```
+[Section 1](#1-why-the-recursion-has-an-input) proves that a tree exists.
+The rest of the argument applies to **every** valid tree.
 
-The two arguments that tend to be confused are the existence of a
-split and the formula **at** a split. Existence uses the obstruction
-argument from smoothness. The formula must work for every permitted
-split, including ones that the existence proof never chooses.
+- [Section 2](#2-which-row-coefficients-matter) identifies the hook counts
+  with ranks of row observations.
+- [Section 3](#3-why-the-transpose-has-a-minus-sign) derives the signed
+  transpose from the alternating form.
+- [Sections 4–5](#4-what-has-to-be-proved-at-a-split) combine two tangents
+  and prove one inclusion at a horizontal split.
+  [Section 6](#6-why-inclusion-gives-equality) proves equality by summing
+  dimensions over all hook classes.
+- [Section 7](#7-from-row-spaces-to-a-canonical-representative) explains
+  why the rank test gives the same diagram on every tree.
 
 ## 1. Why the recursion has an input
 
@@ -111,8 +100,10 @@ intermediate proof without querying a further LR coefficient.
 
 ## 2. Which row coefficients matter
 
-A box $(r,k)$ in a partition stands for $x^k y^r$. Write $d_r$ for
-the width of row $r$. A relation in the monomial ideal starts with
+In French notation a box $(r,k)$ stands for $x^k y^r$. Multiplication
+by $x$ moves right and multiplication by $y$ moves up, starting from
+the bottom left box $(0,0)$. Write $d_r$ for the width of row $r$.
+A relation in the monomial ideal starts with
 $x^{d_r}y^r$, the first missing monomial in that row.
 
 Let $W_{T}(a,\ell)$ denote the weight $(a+1,-\ell)$ part of the tangent
@@ -235,16 +226,12 @@ will rule out any extra independent equations.
 
 Take the first functional $x_0+z_0$, with list $(1,0,0,0,1,0)$.
 
-The top output row has widths 2 and 1. Put the two centers at 0 and
+The bottom output row has widths 2 and 1. Put the two centers at 0 and
 1 and work over the dual numbers, so $\varepsilon^2=0$.
 
 ![The two local relations multiply to the row equation at separate supports and specialize to the desired tangent arrow.](figures/honeycomb/proof.svg)
 
-Multiplying the two factors gives
-
-$$ (x^2+\varepsilon xy)(x-1-\varepsilon y)=x^2(x-1)-\varepsilon xy. $$
-
-The linear terms $\varepsilon x^2y$ cancel. Moving the second center
+In the product the two terms in $\varepsilon x^2y$ cancel. Moving the second center
 to $\tau$ gives the normalized parent row
 $x^2(x-\tau)-\varepsilon xy$. Its value at zero sends $x^3$ to $xy$.
 This multiplication illustrates one row. To obtain a tangent of the

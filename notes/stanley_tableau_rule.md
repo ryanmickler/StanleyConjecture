@@ -52,8 +52,9 @@ for $1\le i\le j<r$.
 
 $$ \sum_{p=0}^{i-1}x_{pj}-\sum_{p=0}^i x_{p,j+1},\qquad \sum_{q=i}^j x_{iq}-\sum_{q=i+1}^{j+1}x_{i+1,q}. $$
 
-The first difference measures room for strict increase down columns, the
-second for the lattice-word condition. These are the LR triangles of
+We count rows from the bottom in French notation. The first difference
+measures room for strict increase up columns, the second for the
+lattice-word condition. These are the LR triangles of
 [Pak and Vallejo, *Combinatorics and geometry of Littlewood–Richardson cones*, 13 November 2003, §3, Lemma 3.1, pp. 5–6](https://www.math.ucla.edu/~pak/papers/liri91.pdf#page=5).
 We include nonnegativity of the inner boundary and diagonal entries, which
 holds for partition tableaux. Rows are weakly increasing, so the numbers
@@ -250,13 +251,15 @@ indicated number of boxes in each class, then reverse the output labels.
 
 For corners the entire calculation reduces to one-box moves. Write
 $\rho^\uparrow$ and $\rho^\downarrow$ for the sets of partitions obtained
-by moving one box to an earlier or a later row, respectively. Let
+by moving one box to an earlier or a later row, respectively. The arrows
+refer to dominance order. Moving to an earlier row increases dominance
+and moves the box towards the bottom in French notation. Let
 $b(\lambda)$ be the number of removable corners. Then
 
 $$ n_U(0,0)=b(\lambda)+\sum_{\gamma\in\lambda^\uparrow}c^\gamma_{\mu\nu}-\sum_{\alpha\in\mu^\downarrow}c^\lambda_{\alpha\nu}-\sum_{\beta\in\nu^\downarrow}c^\lambda_{\mu\beta}. $$
 
 Indeed $E_1=(1-y)R_1R_1^\mathsf{T}$. Returning the box gives the corner
 multiplicity, and each genuine move has coefficient one. The input
-projection retains downward moves with a minus sign, and the output
-retains the diagonal and upward moves. Each coefficient here counts
+projection retains moves to later rows with a minus sign, and the output
+retains the diagonal and moves to earlier rows. Each coefficient here counts
 admissible changes to the same unique tableau as in §1.

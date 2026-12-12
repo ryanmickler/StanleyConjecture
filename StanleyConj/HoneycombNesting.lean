@@ -4,7 +4,7 @@ import StanleyConj.HoneycombLeaf
 # Nesting of the recursively calculated relations
 
 Increasing the arm enlarges H. Shortening the leg maps H to H by
-shifting its rows one place down. These two assertions imply each other
+increasing each row index by one. These two assertions imply each other
 at a transpose node. This proves nesting without an analytic coordinate
 change as in §3 of `notes/stanley_honeycomb_hooks.md` (6d4d077).
 -/
@@ -18,7 +18,8 @@ open Module SymFun StanleySum StanleySum.Aux StanleyDiagram YoungDiagram
 
 variable {n a l : ℕ} {T : Triple} (K : Type) [Field K]
 
-/-- Shift a list one row down, filling row zero with zero. -/
+/-- Shift each entry from index `i` to `i + 1`, inserting zero at index zero.
+This shifts the stored list down one position and the French diagram up one row. -/
 def down (n : ℕ) : Rows K n →ₗ[K] Rows K n where
   toFun u r := if h : 0 < r.2.val then u (r.1, ⟨r.2.val-1, by omega⟩) else 0
   map_add' u v := by ext r; by_cases h : 0 < r.2.val <;> simp [h]
@@ -65,7 +66,7 @@ theorem pairing_flip (T : Triple) (a l : ℕ) (u v : Rows K n) :
     ring
   · simp [entry,h,Ne.symm h]
 
-/-- On a kept column, moving the row down one has the same effect as
+/-- On a kept column, increasing the row index by one has the same effect as
 requiring a leg one unit longer. -/
 theorem entry_down (T : Triple) (a l : ℕ) (s : Fin 3) (i k : Fin n)
     (hk : k.val = i.val+1) (j : Row n) (hj : Kept T.dual l a j) :
@@ -122,7 +123,7 @@ theorem Triple.Fits.dual (h : T.Fits n) : T.dual.Fits n := by
   exact ⟨(h s i hi).2,by rw [Triple.dual_dual]; exact (h s i hi).1⟩
 
 /-- Row relations are nested in the arm. Decreasing the leg by one
-instead sends the relations into the new space by the down shift.
+instead sends the relations into the new space by the index shift `down`.
 Transposition exchanges the two inclusions. -/
 theorem nested (t : Tree n T) (a l : ℕ) :
     relations K t a l ≤ relations K t (a+1) l ∧

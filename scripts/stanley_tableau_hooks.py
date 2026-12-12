@@ -1,6 +1,6 @@
 """Compute Stanley hook counts directly from a multiplicity-one LR tableau.
 
-Pass a JSON list of rows from top to bottom on stdin. Write 0 for each
+Pass rows in French order (bottom to top) as a JSON list. Write 0 for each
 inner-shape cell, followed by the letters of the skew filling in row order.
 The caller supplies the multiplicity-one hypothesis. Output states are the
 ones in the product, i.e. after flipping the recorded output labels.
@@ -128,14 +128,14 @@ def _split(x):
 def _transpose(x):
     """LR transposition via the recording tableau of the transposed standardization.
 
-    Azenhas, Conflitti and Mamede, Corollary 4.4. For the bottom-to-top,
+    Azenhas, Conflitti and Mamede, Corollary 4.4. For the top-to-bottom,
     left-to-right row word, reversing gives the transposed column word.
     """
     _, nu, lam = _shapes(x)
     cells = [(j, col, i) for j, row in enumerate(x)
              for col, i in enumerate(chain.from_iterable(repeat(i, n) for i, n in enumerate(row)))
              if i]
-    # Number equal letters in bottom-to-top, left-to-right row order.
+    # Number equal letters by decreasing row and increasing column.
     # Use actual standard labels to avoid ties when transposing.
     order = sorted(cells, key=lambda c: (c[2], -c[0], c[1]))
     labels = {cell: k for k, cell in enumerate(order)}
@@ -207,7 +207,7 @@ def _jet(c, b, own, other, source):
 
 
 def _lift(vector, c, shapes, opposite):
-    """Copy coefficients down constant-width runs, then interpolate at 0 and 1."""
+    """Copy coefficients up constant-width runs, then interpolate at 0 and 1."""
     result = Counter()
     for (side, a, i, b, m), coefficient in vector.items():
         shape, other = shapes[side], opposite[side]

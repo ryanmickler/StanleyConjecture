@@ -1,7 +1,8 @@
 # A formula for the Stanley diagram from a rigid honeycomb
 
-Let $T=(\mu,\nu;\lambda)$ have Schur coefficient one. Number rows and
-columns from zero and pad widths by zeros. Treat the three shapes as
+Let $T=(\mu,\nu;\lambda)$ have Schur coefficient one. In French notation,
+number rows from the bottom and columns from the left, starting at zero.
+Pad widths by zeros. The leg counts boxes above. Treat the three shapes as
 separate even when equal. Fix an arm $a$ and leg $\ell$.
 
 The [illustrated examples](stanley_honeycomb_examples.md) start from
@@ -42,7 +43,7 @@ If $N_T(a,\ell)$ counts such boxes across the three shapes, the answer is
 $$ \boxed{\displaystyle n_L(a,\ell)=\operatorname{codim}_{E_T(a,\ell)}H_T(a,\ell),\qquad n_U(a,\ell)=N_T(a,\ell)-n_L(a,\ell).} $$
 
 **A specific $D_T$.** In each class scan the boxes in order of shape
-$\mu,\nu,\lambda$, then top to bottom. Use the class of each box's row
+$\mu,\nu,\lambda$, then bottom to top. Use the class of each box's row
 unit vector in $E_T/H_T$. Give it an effective lower hook if this vector
 increases the span of the preceding vectors. Give it an effective upper
 hook otherwise. Reverse the output labels when recording the diagram.

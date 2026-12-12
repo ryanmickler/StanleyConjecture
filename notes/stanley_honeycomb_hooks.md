@@ -145,7 +145,7 @@ uses only the given triangle.
 
 **From corner vectors to subspaces.** A vector of weight $(k,s)$ records
 arrows from outside corners $(d_i,i)$ to inside boxes $(d_i-k,t)$.
-Copy each coefficient down the run of equal source widths, increasing
+Copy each coefficient up the run of equal source widths, increasing
 both row indices together. Stop when the target leaves the shape.
 Record each resulting coefficient on its axis $e_u$. For each $k$ take
 

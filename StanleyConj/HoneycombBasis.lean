@@ -51,7 +51,7 @@ theorem diff_mem_eligible (T : Triple) (n a l : ℕ) (s : Fin 3) (i : ℕ)
     (unitRow_mem K T n a l s (i+1) (by rw [show i+1+l = i+l+1 by omega]; omega))
 
 /-- On a kept column a nonzero incidence entry forces the same entry
-one row lower whenever the width drop through l+1 rows is at most a. -/
+in the next row above whenever the width drop through l+1 rows is at most a. -/
 theorem entry_step (T : Triple) (a l : ℕ) (s : Fin 3) (i k : Fin n)
     (hk : k.val = i.val + 1)
     (h : T.d s i - T.d s (i.val+l+1) ≤ a)

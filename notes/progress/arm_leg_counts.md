@@ -169,7 +169,7 @@ The five triples are the two one-box inputs with outputs (2) and (1,1),
 the two inputs (2,1) with outputs (3,3) and (2,2,2), and the inputs
 (2,1) and (2,2) with output (3,3,1). The rectangle example includes the
 four dual vertices, their two distinct positions and the three summand
-hives. Its proof illustration uses the top output row at weight (2,−1).
+hives. Its proof illustration uses output row zero at weight (2,−1).
 
 - `python3 -B scripts/check_stanley_honeycomb_examples.py` passed. The
   checker enumerated the fillings, verified the rectangle hive calculation,
@@ -194,9 +194,32 @@ hives. Its proof illustration uses the top output row at weight (2,−1).
   `scripts/audit.sh`, `tools/check_layers.sh`, `python3 scripts/sorry_report.py --strict`
   and `git diff --cached --check`.
 
-There is no documentation blocker. The next step is review of the local
-guide and proof, starting with the mixed class of the rectangle. The
-remote PR is unchanged.
+### French notation and typeset figures
+
+The guide, explorer and related tableau notes draw row zero at the bottom,
+with legs above the box. The scan, stored row lists and numerical hook
+assignments are unchanged. The hive still starts at its apex. This pass
+also updates the comments on the Python transposition and the Lean
+docstrings in `HoneycombBasis`, `HoneycombDiagram` and `HoneycombNesting`.
+The proof and its dependencies are unchanged.
+
+The [figure source](../figures/honeycomb/figures.tex) follows Mickler's
+vertical Pieri example in `hidden_structure_2/wall_factorization.tex`
+and the typography in `gkm/c3.tex` at research commit `0b204e6`.
+`python3 scripts/render_stanley_honeycomb.py` generated the eight SVGs.
+The same command with `--fonts` and a Python installation with fontTools
+embedded two renamed Latin Modern subsets in the HTML reader.
+
+Both example checks above passed again on the same five triples. Local
+Chrome checks at 320, 390 and 1040 pixels covered all 22 classes and
+46 boxes, testing the vertical order of the boxes, the tableau and hive
+entries, the two hook colours, the output reversal and the position of
+the output below the bar. Both fonts loaded offline. `lake build` passed
+all 9,269 jobs. The audit, layer check, strict admission inventory,
+Markdown and SVG checks passed.
+
+The next step is review of the local guide and proof. The remote PR
+is unchanged.
 
 ## Bounded changes to the tableau
 
