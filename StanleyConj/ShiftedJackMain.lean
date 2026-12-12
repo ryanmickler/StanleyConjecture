@@ -55,10 +55,9 @@ theorem alexandersson_feray_1912_05203v1_prop_2_integer_strengthening
 
 /-- The norm-cleared coefficient vanishes above the product degree. -/
 theorem pairing_eq_zero_of_size_lt (hP : IsJackP α P) {μ ν lam : YoungDiagram}
-    (hlt : μ.size + ν.size < lam.size) : pairing P μ ν lam = 0 :=
-  (pairing_integral_and_support hP (lassalle_math_0703487v2_sec_3_shift_top_part hP)
-    (hasBarOperator_of_barMonomials naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials)
-    μ ν lam).2 hlt
+    (hlt : μ.size + ν.size < lam.size) : pairing P μ ν lam = 0 := by
+  rw [pairing_of_shift hP (lassalle_math_0703487v2_sec_3_shift_top_part hP) hlt.le,
+    if_neg hlt.ne]
 
 /-- The product in the integral shifted Jack basis has the coefficients extracted by
 our projections, divided by the output norm. This is the multiplication convention of
@@ -73,9 +72,9 @@ agrees with `SymFun.jackPair`. This verifies the top-degree normalization in
 Alexandersson–Féray, §4, after equation (5). -/
 theorem pairing_eq_jackPair (hP : IsJackP α P) {μ ν lam : YoungDiagram}
     (he : μ.size + ν.size = lam.size) :
-    pairing P μ ν lam = jackPair α P μ ν lam :=
-  pairing_top_of_interpolation hP (lassalle_math_0703487v2_sec_3_shift_top_part hP)
-    (hasBarOperator_of_barMonomials naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials) he
+    pairing P μ ν lam = jackPair α P μ ν lam := by
+  rw [pairing_of_shift hP (lassalle_math_0703487v2_sec_3_shift_top_part hP) he.le,
+    if_pos he]
 
 /-- The same finite product identity follows independently from the filtration
 bound in Ben Dali, §1.4, using the character proof of vanishing. -/
