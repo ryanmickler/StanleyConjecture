@@ -123,52 +123,64 @@ theorem det_gram_ne_zero {n : ℕ} (S : Finset YoungDiagram) [DecidableEq S]
 
 /-! ### The coefficients of `P_λ(q, t)` are regular at `q = t = 0` -/
 
+/-- Gram matrix of the monomial symmetric functions strictly below λ in dominance order,
+for the Macdonald scalar product over ℚ(q,t). -/
+def lowerGram (lam : YoungDiagram) : Matrix (JackLimit.below lam) (JackLimit.below lam) QQt :=
+  Matrix.of fun ν μ => SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ)
+
+/-- Right hand side for the lower coefficients of the monic orthogonal polynomial of shape λ. -/
+def lowerRhs (lam : YoungDiagram) (ν : JackLimit.below lam) : QQt :=
+  -SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ lam)
+
+/-- The lower Gram matrix has regular entries at the origin. -/
+theorem lowerGram_reg (lam : YoungDiagram) (ν μ : JackLimit.below lam) :
+    IsReg (lowerGram lam ν μ) :=
+  (macForm_hasRes (regSym_mQ ν) (regSym_mQ μ)).isReg
+
+/-- At the origin the lower Gram matrix becomes a nonsingular Hall Gram matrix. -/
+theorem lowerGram_res_det_ne_zero (lam : YoungDiagram) [DecidableEq (JackLimit.below lam)] :
+    ((lowerGram lam).map res).det ≠ 0 := by
+  have hAres : (lowerGram lam).map res =
+      Matrix.of fun ν μ : JackLimit.below lam =>
+        SymFun.hallForm (resSym (JackLimit.mQ ν)) (resSym (JackLimit.mQ μ)) := by
+    ext ν μ
+    exact (macForm_hasRes (regSym_mQ ν) (regSym_mQ μ)).res_eq
+  rw [hAres]
+  refine det_gram_ne_zero (n := lam.size) (JackLimit.below lam)
+    (fun μ => resSym (JackLimit.mQ μ)) ?_ ?_
+  · intro μ hμ
+    rw [← (monCoeff_hasRes (regSym_mQ μ) _ _).res_eq,
+      JackLimit.monCoeff_mQ_self (JackLimit.mem_below.1 hμ).1.1, res_one]
+  · intro μ hμ ν hν hne
+    rw [← (monCoeff_hasRes (regSym_mQ μ) _ _).res_eq,
+      JackLimit.monCoeff_mQ_of_ne (JackLimit.mem_below.1 hμ).1.1
+        ((YoungDiagram.length_le_size ν).trans (JackLimit.mem_below.1 hν).1.1.le) hne,
+      res_zero]
+
+/-- Orthogonality gives the linear system for the lower monomial coefficients of any
+Macdonald family in the normalization of Macdonald (1995), VI (4.7). -/
+theorem lowerGram_mulVec {P : YoungDiagram → SymFun QQt} (hP : SymFun.IsMacdonaldP macQ macT P)
+    (lam : YoungDiagram) :
+    (lowerGram lam).mulVec (fun μ => SymFun.monCoeff lam.size μ (P lam)) = lowerRhs lam := by
+  funext ν
+  have h := JackLimit.macForm_system hP ν.2
+  have h' : ∑ μ ∈ JackLimit.below lam, SymFun.monCoeff lam.size μ (P lam) *
+      SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ) =
+        -SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ lam) :=
+    eq_neg_of_add_eq_zero_right h
+  simp only [lowerGram, lowerRhs, Matrix.mulVec, dotProduct, Matrix.of_apply]
+  rw [← h', ← Finset.sum_coe_sort (JackLimit.below lam)]
+  exact Finset.sum_congr rfl fun μ _ => mul_comm _ _
+
 /-- **The coefficients of a Macdonald family are regular at `q = t = 0`.** -/
 theorem reg_macP {P : YoungDiagram → SymFun QQt} (hP : SymFun.IsMacdonaldP macQ macT P)
     (lam : YoungDiagram) : RegSym (P lam) := by
   classical
   have hP' : SymFun.IsOrthoTriangular (SymFun.macForm macQ macT) P := hP
-  have hA : ∀ ν μ : JackLimit.below lam, IsReg ((Matrix.of fun ν μ : JackLimit.below lam =>
-      SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ)) ν μ) := fun ν μ =>
-    (macForm_hasRes (regSym_mQ ν) (regSym_mQ μ)).isReg
-  have hc : ∀ ν : JackLimit.below lam, IsReg ((fun ν : JackLimit.below lam =>
-      -SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ lam)) ν) := fun ν =>
+  have hc : ∀ ν, IsReg (lowerRhs lam ν) := fun ν =>
     (macForm_hasRes (regSym_mQ ν) (regSym_mQ lam)).isReg.neg
-  have hAres : (Matrix.of fun ν μ : JackLimit.below lam =>
-      SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ)).map res =
-        Matrix.of fun ν μ : JackLimit.below lam =>
-          SymFun.hallForm (resSym (JackLimit.mQ ν)) (resSym (JackLimit.mQ μ)) := by
-    ext ν μ
-    simp only [Matrix.map_apply, Matrix.of_apply]
-    exact (macForm_hasRes (regSym_mQ ν) (regSym_mQ μ)).res_eq
-  have hdet : ((Matrix.of fun ν μ : JackLimit.below lam =>
-      SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ)).map res).det ≠ 0 := by
-    rw [hAres]
-    refine det_gram_ne_zero (n := lam.size) (JackLimit.below lam)
-      (fun μ => resSym (JackLimit.mQ μ)) ?_ ?_
-    · intro μ hμ
-      rw [← (monCoeff_hasRes (regSym_mQ μ) _ _).res_eq,
-        JackLimit.monCoeff_mQ_self (JackLimit.mem_below.1 hμ).1.1, res_one]
-    · intro μ hμ ν hν hne
-      rw [← (monCoeff_hasRes (regSym_mQ μ) _ _).res_eq,
-        JackLimit.monCoeff_mQ_of_ne (JackLimit.mem_below.1 hμ).1.1
-          ((YoungDiagram.length_le_size ν).trans (JackLimit.mem_below.1 hν).1.1.le) hne,
-        res_zero]
-  have hw : (Matrix.of fun ν μ : JackLimit.below lam =>
-      SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ)).mulVec
-        (fun μ : JackLimit.below lam => SymFun.monCoeff lam.size μ (P lam)) =
-      fun ν : JackLimit.below lam =>
-        -SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ lam) := by
-    funext ν
-    have h := JackLimit.macForm_system hP ν.2
-    have h' : ∑ μ ∈ JackLimit.below lam, SymFun.monCoeff lam.size μ (P lam) *
-        SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ μ) =
-          -SymFun.macForm macQ macT (JackLimit.mQ ν) (JackLimit.mQ lam) :=
-      eq_neg_of_add_eq_zero_right h
-    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply]
-    rw [← h', ← Finset.sum_coe_sort (JackLimit.below lam)]
-    exact Finset.sum_congr rfl fun μ _ => mul_comm _ _
-  have key := isReg_of_mulVec_eq _ hA hdet hc hw
+  have key := isReg_of_mulVec_eq _ (lowerGram_reg lam) (lowerGram_res_det_ne_zero lam)
+    hc (lowerGram_mulVec hP lam)
   intro ρ
   rw [JackLimit.eq_mQ_add_sum hP' lam, coeff_add, coeff_sum]
   refine (regSym_mQ lam ρ).add (isReg_sum _ fun μ hμ => ?_)
