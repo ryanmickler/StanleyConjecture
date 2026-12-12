@@ -2,6 +2,7 @@
 
 **12 December 2026.** Branch `codex/shifted-stanley-4-1`, based on
 `4d19264` after [PR #26](https://github.com/ryanmickler/StanleyConjecture/pull/26).
+The branch also includes [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20) at `bea58f3`.
 The goal was to prove [Alexandersson–Mickler, *New cases of the Strong Stanley
 Conjecture*, v3, §4, Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
 in the monic convention. The [proof note](../shifted_strong_stanley.md)
@@ -49,7 +50,7 @@ Each group builds on the preceding commits. Import
   It gives exactly one factor per cell, with as many upper hooks as output
   cells and as many lower hooks as input cells. It uses all ten inputs.
 - This effort also owns the proof note, `checks/shifted_schur.py`, and
-  the corresponding entries in the README, catalog and highlights.
+  the corresponding entries in the README, catalog, highlights and project metadata.
 
 ## Published inputs
 
@@ -70,7 +71,7 @@ locations for the last eight. There are no admitted local results.
 
 ## Verification and next step
 
-- `lake build` passed all 9,328 jobs with Lean 4.33.1.
+- `lake build` passed all 9,328 jobs with Lean 4.33.1 on the proof branch before merging #20.
 - `lake env leanchecker -v StanleyConj.ShiftedStrongStanley` passed. LeanChecker’s `replayFromImports` also rechecked all 20 changed proof modules sequentially after the build.
 - `scripts/audit.sh`, `tools/check_layers.sh` and
   `python3 scripts/sorry_report.py --strict` passed. The library has 23
