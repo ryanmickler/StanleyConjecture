@@ -162,5 +162,14 @@ supplied by `boundaryTree`, so the sole hypothesis is Schur multiplicity one. -/
 theorem honeycomb_formula (h : T.One) : Common T (stanleyDiagram T h) :=
   honeycomb_product (boundaryTree T h)
 
+/-- The same canonical Stanley diagram realizes both norm-cleared products
+when there is exactly one Littlewood–Richardson tableau of shape `λ/μ` and
+content `ν`. The tableau certifies multiplicity one. The diagram itself
+is evaluated from the boundary partitions. -/
+theorem honeycomb_formula_of_unique_tableau
+    (h : ∃ P : SchurFacts.LRTableaux T.μ T.ν T.lam, ∀ Q, Q = P) :
+    Common T (stanleyDiagram T ((SchurFacts.lrCoeff_eq_one_iff_unique_tableau _ _ _).mpr h)) :=
+  honeycomb_formula ((SchurFacts.lrCoeff_eq_one_iff_unique_tableau _ _ _).mpr h)
+
 end UnionCorr.StanleySmooth.Honeycomb
 end

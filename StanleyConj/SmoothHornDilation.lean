@@ -1,3 +1,4 @@
+import StanleyConj.SchurLittlewoodRichardson
 import StanleyConj.SmoothHornLabels
 import StanleyConj.StanleySmoothS
 
@@ -15,18 +16,14 @@ namespace UnionCorr.StanleySmooth.Horn
 open YoungDiagram Flags
 variable {μ ν lam ρ : YoungDiagram} {p q r w : ℕ}
 
-/-- **Cited theorem.** Transposing all three diagrams preserves the
-Littlewood–Richardson coefficient.
-
-**Source.** Christian Gutschwager, *Generalised Stretched Littlewood-Richardson
+/-- Transposing all three diagrams preserves the Littlewood–Richardson
+coefficient. C. Gutschwager, *Generalised Stretched Littlewood-Richardson
 Coefficients*, [arXiv:0904.4778v3](https://arxiv.org/pdf/0904.4778v3),
-§2, p. 3, conjugation symmetry before Theorem 2.1. The versioned PDF
-was checked on 11 December 2026. This passage states the equality as a
-known symmetry without proof. The source's `c(λ; μ, ν)` puts the output first and
-is the integer multiplicity that `lrCoeff μ ν lam` reads in ℚ. -/
+§2, p. 3, states the symmetry without proof. We apply the Hall isometry
+that sends each Schur function to that of the conjugate shape. -/
 theorem gutschwager2011_sec_2_conjugation (μ ν lam : YoungDiagram) :
-    lrCoeff μ.transpose ν.transpose lam.transpose = lrCoeff μ ν lam := by
-  sorry
+    lrCoeff μ.transpose ν.transpose lam.transpose = lrCoeff μ ν lam :=
+  SchurFacts.lrCoeff_transpose μ ν lam
 
 /-- **Cited theorem.** Every positive integral stretch of a polynomial
 tensor product multiplicity of one has multiplicity one.

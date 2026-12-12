@@ -92,7 +92,7 @@ pp. 1–2). Proposition 2.5 gives the double Pieri formula.
 
 ### Stanley's Conjecture 8.5
 
-**Proved, up to eight cited results.** For any triple of Schur multiplicity one, the
+**Proved, up to six cited results.** For any triple of Schur multiplicity one, the
 integral Jack pairing factors into one hook per box of the three diagrams. Exactly
 `λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
 also give a single weight-zero diagram for the Jack and Macdonald pairings.
@@ -112,15 +112,33 @@ Macdonald diagram. The [Jack limit](StanleyConj/MacStanleyC1.lean#L257) then giv
 the hook product and both counts.
 
 The five final declarations use the three cited inputs of [Statement F_K](#statement-f_k)
-and five more published statements. Their Lean formulations appear in the linked files.
+and three more published statements. Their Lean formulations appear in the linked files.
 
 | Published input | Use in the proof |
 | --- | --- |
 | [Fulton, v3, Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) | The [Horn criterion](StanleyConj/SmoothHornSupport.lean) gives Schur positivity and the two allowed perturbations. |
 | [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) detect transversality and give a space of dimension equal to the coefficient. |
 | [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) preserves multiplicity one. |
-| [Gutschwager, v3, §2](https://arxiv.org/pdf/0904.4778v3#page=3) | [Conjugation](StanleyConj/SmoothHornDilation.lean) preserves the coefficient. The source records this known symmetry without proof. |
-| [Gutschwager, v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) | [Row union](StanleyConj/SmoothHornInduction.lean) of positive triples bounds each factor's coefficient by the total coefficient. |
+
+#### Classical Littlewood–Richardson coefficients
+
+The definition [`lrCoeff μ ν lam`](StanleyConj/Schur.lean) is
+[`EnumerativeCombinatorics.lrCoeff lam μ ν`](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L5228).
+We put the two inputs first. Over ℚ, [`lrCoeff_eq_hallForm`](StanleyConj/SchurComparison.lean)
+recovers the pairing used for the Jack and Macdonald specializations.
+
+$$ c^\lambda_{\mu\nu}=\langle s_\mu s_\nu,s_\lambda\rangle=\#\{\text{LR tableaux of shape }\lambda/\mu\text{ and content }\nu\}. $$
+
+The [tableau count](StanleyConj/SchurLittlewoodRichardson.lean#L39) uses Stanley,
+*Enumerative Combinatorics*, Vol. 2 (1999), Theorem A1.3.3, p. 432.
+The Hall isometry sending each Schur function to the one indexed by its
+conjugate proves [simultaneous conjugation](StanleyConj/SchurLittlewoodRichardson.lean#L55).
+For two positive triples, fix a Berenstein–Zelevinsky pattern of the second.
+Addition of this pattern [injects](StanleyConj/SchurLittlewoodRichardson.lean#L139)
+the patterns of the first into those of the componentwise row sum
+(Stanley, Theorem A1.3.11, p. 437). Conjugating gives the
+[row-union inequality](StanleyConj/SmoothHornInduction.lean) used in the induction.
+These results have no admissions.
 
 #### Six hooks and the Jack limit
 
@@ -156,7 +174,7 @@ hold for all triples. The library leaves general nonnegativity open.
 
 ### The canonical Stanley diagram
 
-**Proved, up to the [eight cited inputs of 8.5](#stanleys-conjecture-85).**
+**Proved, up to the [six cited inputs of 8.5](#stanleys-conjecture-85).**
 Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$.
 The [honeycomb formula](StanleyConj/HoneycombProduct.lean#L162) defines a
 weight-zero Stanley diagram $D_{T}$ from the three partitions alone.
@@ -217,9 +235,9 @@ of lower hooks in this class is
 
 $$ n_L(a,\ell)=\dim_{\mathbb Q}E_{T}(a,\ell)-\dim_{\mathbb Q}H_{T}(a,\ell). $$
 
-Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L156)
+Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L136)
 is independent of the cuts and padding. Permuting the product letters
-within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L178).
+within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L158).
 The rule requires no further Littlewood–Richardson coefficients.
 
 **[Example](notes/stanley_honeycomb_examples.md#3-two-equal-rows).**
@@ -243,7 +261,7 @@ $$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)
 Macdonald pairing to prove necessity without admissions
 ([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)).
 [`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268) also gives
-existence and sufficiency using the eight cited inputs. The uniqueness of the
+existence and sufficiency using the six cited inputs. The uniqueness of the
 counts concerns common diagrams. The Jack identity alone is a separate question.
 
 [Five worked examples](notes/stanley_honeycomb_examples.md) ·
@@ -867,7 +885,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-Of the 19 declarations, 16 are external results and three include arguments from our notes.
+Of the 17 declarations, 14 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.

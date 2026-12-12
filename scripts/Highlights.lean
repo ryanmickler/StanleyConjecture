@@ -35,10 +35,18 @@ def highlights : List String :=
     "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- The classical coefficient and the LR steps used in the induction
+    "lrCoeff_eq_hallForm",
+    "SchurFacts.lrCoeff_eq_card_tableaux",
+    "SchurFacts.lrCoeff_eq_one_iff_unique_tableau",
+    "UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation",
+    "UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union",
+    "UnionCorr.StanleySmooth.Honeycomb.Cuts.positive",
     -- Canonical hook counts and the ordered Stanley diagram
     "UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value",
     "UnionCorr.StanleySmooth.canonical_arm_leg_counts",
     "UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula",
+    "UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula_of_unique_tableau",
     "UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq",
     "UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff",
     -- Jack and Macdonald polynomials

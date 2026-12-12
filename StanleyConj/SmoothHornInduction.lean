@@ -27,41 +27,36 @@ open WGA MvPolynomial Flags YoungDiagram
 
 variable {μ ν lam μ₁ ν₁ lam₁ μ₂ ν₂ lam₂ : YoungDiagram}
 
-/-- **Cited theorem.** For two triples of nonzero Littlewood–Richardson
-multiplicity, taking multiset unions of rows on the three sides gives a
-multiplicity at least that of the first triple.
-
-**Source.** Christian Gutschwager, *Generalised Stretched Littlewood-Richardson
-Coefficients*, [arXiv:0904.4778v3](https://arxiv.org/pdf/0904.4778v3),
-§3, Lemma 3.1, p. 4. Checked the two nonvanishing hypotheses, the
-inequality for multiset union and its deduction by conjugation in the
-versioned PDF on 11 December 2026. The source puts the output first in
-`c(λ; μ, ν)`. We use the second inequality. A multiset union of rows
-adds column lengths, since column `j` counts rows longer than `j`.
-The integer coefficients are read in ℚ. -/
+/-- For two triples of nonzero multiplicity, multiset union of rows
+on each side gives a multiplicity at least that of the first triple.
+This is the second inequality in C. Gutschwager, *Generalised Stretched
+Littlewood-Richardson Coefficients*, [arXiv:0904.4778v3](https://arxiv.org/pdf/0904.4778v3),
+§3, Lemma 3.1, p. 4. As in the paper, conjugate the first inequality.
+Column lengths add because column `j` counts rows longer than `j`. -/
 theorem gutschwager2011_lem_3_1_row_union
     (h₁ : lrCoeff μ₁ ν₁ lam₁ ≠ 0) (h₂ : lrCoeff μ₂ ν₂ lam₂ ≠ 0)
     (hm : ∀ j, μ.colLen j = μ₁.colLen j + μ₂.colLen j)
     (hn : ∀ j, ν.colLen j = ν₁.colLen j + ν₂.colLen j)
     (hl : ∀ j, lam.colLen j = lam₁.colLen j + lam₂.colLen j) :
     lrCoeff μ₁ ν₁ lam₁ ≤ lrCoeff μ ν lam := by
-  sorry
+  rw [← gutschwager2011_sec_2_conjugation μ₁ ν₁ lam₁,
+    ← gutschwager2011_sec_2_conjugation μ ν lam]
+  apply SchurFacts.lrCoeff_le_of_rowLen_add
+    (μ₂ := μ₂.transpose) (ν₂ := ν₂.transpose) (lam₂ := lam₂.transpose)
+  · rwa [gutschwager2011_sec_2_conjugation]
+  · rwa [gutschwager2011_sec_2_conjugation]
+  · simpa only [rowLen_transpose] using hm
+  · simpa only [rowLen_transpose] using hn
+  · simpa only [rowLen_transpose] using hl
 
-/-- At matching sizes a positive coefficient bounded by one is one.
-We use the integral dimension in Belkale's section construction because
-the project's Schur coefficient is defined over ℚ. -/
-theorem one_of_positive_le_one (hs : lam.size = μ.size + ν.size)
+/-- A positive LR coefficient bounded by one is one, since it counts
+tableaux. Size matching is redundant in this step. -/
+theorem one_of_positive_le_one (_hs : lam.size = μ.size + ν.size)
     (hp : 0 < lrCoeff μ ν lam) (hle : lrCoeff μ ν lam ≤ 1) : lrCoeff μ ν lam = 1 := by
-  let r := lam.length + 1
-  let w := lam.rowLen 0 + 1
-  have hl : Fits r w lam := ⟨Nat.le_succ _,Nat.le_succ _⟩
-  obtain ⟨hm, hn⟩ := fits_of_positive hs hp hl
-  obtain ⟨d, hd,-⟩ := belkale_0511664v1_sec_3_5_sections (Equiv.refl (Fin r))
-    (Equiv.refl (Fin w)) (Nat.succ_pos _) (Nat.succ_pos _) hm hn hl hs hp
-  rw [← hd] at hp hle ⊢
-  have h : 0 < d := by exact_mod_cast hp
-  have h' : d ≤ 1 := by exact_mod_cast hle
-  rw [show d = 1 by omega, Nat.cast_one]
+  rw [SchurFacts.lrCoeff_eq_card_tableaux] at hp hle ⊢
+  exact le_antisymm hle (by
+    have h : 0 < Nat.card (SchurFacts.LRTableaux μ ν lam) := by exact_mod_cast hp
+    exact_mod_cast Nat.succ_le_of_lt h)
 
 /-- The induction conclusion for all abscissa-fixed points of output
 size `n`. Each such chart has a positive coefficient. At coefficient

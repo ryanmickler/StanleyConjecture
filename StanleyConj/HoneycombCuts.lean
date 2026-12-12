@@ -70,37 +70,19 @@ theorem leaf_one (h : T = ⟨⊥,T.lam,T.lam⟩ ∨ T = ⟨T.lam,⊥,T.lam⟩) :
     rw [SchurFacts.lrCoeff_bot_right, if_pos rfl]
 
 /-- For two positive summands, the parent coefficient bounds each
-child coefficient. Apply the row union bound to the transposes.
-Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*,
-[arXiv:0904.4778v3](https://arxiv.org/pdf/0904.4778v3), §2, p. 3, states
-conjugation symmetry without proof. Lemma 3.1, p. 4, gives the bound
-for multiset unions of rows. Here we apply it in both orders. -/
+child coefficient. Apply the pattern injection in both orders. -/
 theorem Split.bounds (cut : Split T A B)
     (ha : 1 ≤ lrCoeff A.μ A.ν A.lam) (hb : 1 ≤ lrCoeff B.μ B.ν B.lam) :
     lrCoeff A.μ A.ν A.lam ≤ lrCoeff T.μ T.ν T.lam ∧
     lrCoeff B.μ B.ν B.lam ≤ lrCoeff T.μ T.ν T.lam := by
-  rw [← gutschwager2011_sec_2_conjugation A.μ A.ν A.lam] at ha ⊢
-  rw [← gutschwager2011_sec_2_conjugation B.μ B.ν B.lam] at hb ⊢
-  rw [← gutschwager2011_sec_2_conjugation T.μ T.ν T.lam]
-  have hm (j : ℕ) : T.μ.transpose.colLen j =
-      A.μ.transpose.colLen j + B.μ.transpose.colLen j := by
-    simp only [colLen_transpose]
-    exact cut.widths 0 j
-  have hn (j : ℕ) : T.ν.transpose.colLen j =
-      A.ν.transpose.colLen j + B.ν.transpose.colLen j := by
-    simp only [colLen_transpose]
-    exact cut.widths 1 j
-  have hl (j : ℕ) : T.lam.transpose.colLen j =
-      A.lam.transpose.colLen j + B.lam.transpose.colLen j := by
-    simp only [colLen_transpose]
-    exact cut.widths 2 j
   have h₁ := (zero_lt_one.trans_le ha).ne'
   have h₂ := (zero_lt_one.trans_le hb).ne'
-  exact ⟨gutschwager2011_lem_3_1_row_union h₁ h₂ hm hn hl,
-    gutschwager2011_lem_3_1_row_union h₂ h₁
-      (fun j => (hm j).trans (Nat.add_comm _ _))
-      (fun j => (hn j).trans (Nat.add_comm _ _))
-      (fun j => (hl j).trans (Nat.add_comm _ _))⟩
+  refine ⟨SchurFacts.lrCoeff_le_of_rowLen_add h₁ h₂
+    (cut.widths 0) (cut.widths 1) (cut.widths 2), ?_⟩
+  exact SchurFacts.lrCoeff_le_of_rowLen_add h₂ h₁
+    (fun j => (cut.widths 0 j).trans (Nat.add_comm _ _))
+    (fun j => (cut.widths 1 j).trans (Nat.add_comm _ _))
+    (fun j => (cut.widths 2 j).trans (Nat.add_comm _ _))
 
 /-- The cuts alone imply a lower bound of one on the Schur coefficient
 at every node, even without a multiplicity assumption at the root. -/

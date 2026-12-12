@@ -16,9 +16,9 @@ gives smoothness, `StanleySmoothFinal` uses the product comparison to obtain
 the Macdonald diagram. The Jack limit gives the hook product and both counts.
 
 For the induction, start with `Horn.fixed_conclusion` in `SmoothHornInduction`.
-The five results use the three published inputs of `UnionFKTheorem` and five
-more in `SmoothHornSupport`, `SmoothHornSections`, `SmoothHornDilation`
-and `SmoothHornInduction`.
+The five results use the three published inputs of `UnionFKTheorem` and three
+more in `SmoothHornSupport`, `SmoothHornSections` and `SmoothHornDilation`.
+`SchurLittlewoodRichardson` proves the LR identities used in the induction.
 -/
 
 namespace UnionCorr.StanleySmooth
