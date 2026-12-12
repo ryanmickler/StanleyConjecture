@@ -84,7 +84,7 @@ private theorem reduced_last {β : K} (hβ : β ≠ 0) (x : ℤ) :
       hp, sub_self, mul_zero]
 
 /-- A common scalar commutes with all edge differences on nonempty lists. -/
-private theorem clearEdges_scale (β c : K) (f g : List ℤ → K)
+theorem clearEdges_scale (β c : K) (f g : List ℤ → K)
     (h : ∀ y r, f (y :: r) = c * g (y :: r)) (x : ℤ) (r : List ℤ) :
     clearEdges β f (x :: r) = c * clearEdges β g (x :: r) := by
   induction r generalizing x f g with

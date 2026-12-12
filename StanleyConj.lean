@@ -292,6 +292,13 @@ import StanleyConj.Hook21BddProject
 import StanleyConj.Hook21BddEqualDegree
 import StanleyConj.Hook21BddDegreeTotal
 import StanleyConj.Hook21BddFiber
+import StanleyConj.Hook21BddCoordinates
+import StanleyConj.Hook21BddOrder
+import StanleyConj.Hook21BddEndpointTotal
+import StanleyConj.Hook21BddExact
+import StanleyConj.Hook21BddPivot
+import StanleyConj.Hook21BddGraph
+import StanleyConj.Hook21BddPhysical
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri

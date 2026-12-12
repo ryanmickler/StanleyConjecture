@@ -274,22 +274,25 @@ theorem physical_poles (hs : KTT.IsVerticalStrip μ lam) (i j : Fin (m + 1)) :
   · have := ee_le_ff hn hs hij
     omega
 
+/-- The even edge of the full path has reciprocal character `t^h`, where
+`h` is the height of the strip component. -/
+theorem even_character (i : Fin (m + 1)) :
+    (macQ / macT) / (ξ i * C i) = (macT ^ (lam.colLen (c i) - μ.colLen (c i)))⁻¹ := by
+  have he := ff_lt_ee hn i
+  rw [row_mul_col hn, show (c i : ℤ) + 1 - c i = 1 by omega, zpow_one,
+    show (lam.colLen (c i) : ℤ) - μ.colLen (c i) - 1 =
+      ((lam.colLen (c i) - μ.colLen (c i) : ℕ) : ℤ) - 1 by omega,
+    zpow_sub₀ macT_ne_zero, zpow_one, zpow_natCast]
+  have := macQ_ne_zero
+  have := macT_ne_zero
+  field_simp
+
 /-- The product of the even edge labels is `t^(-(k+2))` since the
 diagonal `ξᵢ Cᵢ` is `q t^(hᵢ-1)` and the heights sum to the strip size. -/
 theorem physical_evenProduct (hL : LShaped μ lam k) :
     evenProduct (macQ / macT) ξ C = (macT ^ (k + 2))⁻¹ := by
-  have hdiag (i : Fin (m + 1)) :
-      (macQ / macT) / (ξ i * C i) = (macT ^ (lam.colLen (c i) - μ.colLen (c i)))⁻¹ := by
-    have he := ff_lt_ee hn i
-    rw [row_mul_col hn, show (c i : ℤ) + 1 - c i = 1 by omega, zpow_one,
-      show (lam.colLen (c i) : ℤ) - μ.colLen (c i) - 1 =
-        ((lam.colLen (c i) - μ.colLen (c i) : ℕ) : ℤ) - 1 by omega,
-      zpow_sub₀ macT_ne_zero, zpow_one, zpow_natCast]
-    have := macQ_ne_zero
-    have := macT_ne_zero
-    field_simp
   unfold evenProduct
-  simp_rw [hdiag]
+  simp_rw [even_character hn]
   rw [prod_inv_distrib, ← prod_stripCols hn (fun j => macT ^ (lam.colLen j - μ.colLen j)),
     prod_pow_eq_pow_sum, ← KTT.card_skew_eq_sum,
     card_sdiff_of_subset (cells_subset_iff.mpr hL.1.1)]
@@ -298,7 +301,7 @@ theorem physical_evenProduct (hL : LShaped μ lam k) :
   rw [hs, Nat.add_sub_cancel_left]
 
 /-- The parameter `q/t` is distinct from one in the rational function field. -/
-private theorem beta_ne_one : macQ / macT ≠ 1 := by
+theorem beta_ne_one : macQ / macT ≠ 1 := by
   intro h
   have he : qtMono 1 0 = qtMono 0 1 := by
     simpa [qtMono] using (div_eq_one_iff_eq macT_ne_zero).mp h
