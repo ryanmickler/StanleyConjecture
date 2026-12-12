@@ -75,6 +75,7 @@ by powers of a position ideal, without a regularity hypothesis on the slice. -/
 theorem UnionResolutionChart.specializedUnionH0 (hv : IsUnit (v U.denom)) :
     OrderedTracePresentation (v.comp (tripleChartOutput μ ν lam)) (v.comp (tripleChartFirst μ ν lam))
       (v.comp (tripleChartSecond μ ν lam)) ((unionIdeal μ ν lam).map (v.comp π).toRingHom) U.inputRank := by
+  let : DistribMulAction A A := (inferInstance : Module A A).toDistribMulAction
   let f : B →ₐ[ℂ] S := IsLocalization.Away.liftAlgHom U.denom (f := v) hv
   let := f.toRingHom.toAlgebra
   let : IsScalarTower ℂ B S := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm

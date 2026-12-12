@@ -20,6 +20,7 @@ set_option maxSynthPendingDepth 6
 set_option synthInstance.maxHeartbeats 90000
 set_option maxHeartbeats 900000
 set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Isospectral.tripleChartSelfAction
 
 variable {μ ν lam : YoungDiagram}
 local notation "A" => TripleChartRing μ ν lam
