@@ -9,7 +9,7 @@ import StanleyConj.ZetaLinkTable
 Proves that if `λ/μ` is a vertical strip with components `V_0, …, V_C`, `n = C + 1`, the shapes `ρ`
 with `ρ/μ` a vertical strip and `λ/ρ` one box are the `n` shapes `ρ_j`, obtained from `λ` by
 removing the box of `V_j` with the largest row index. The sum over `ρ` in the double Pieri rule
-(`Hook21MacPieri.lean`) is then a sum over `j`. No other file of the library imports this file.
+(`Hook21MacPieri.lean`) is then a sum over `j`. The Schur coefficient uses the same indexing in `Hook21Schur`.
 Conventions of `ZetaDefs.lean`: component `a` lies in column `c_a = compCol a`, in the rows
 `f_a = μ'_{c_a} ≤ r < λ'_{c_a}` (rows and columns from `0`).
 
@@ -242,8 +242,10 @@ theorem rho_cases {ρ : YoungDiagram} (h1 : μ ≤ ρ) (h2 : ρ ≤ lam) (hsz : 
 
 open Classical in
 /-- **The sum over the `ρ` of `prop:doublepieri`** at a vertical `(k + 2)`-strip is the sum over the
-`n` shapes `ρ_j`. -/
-theorem sum_rho {k : ℕ} (hsz : lam.size = μ.size + (k + 2)) (f : YoungDiagram → QQt) :
+`n` shapes `ρ_j`. The summands may lie in any additive commutative monoid, so the same
+reindexing applies to the Schur and Macdonald rules. -/
+theorem sum_rho {M : Type*} [AddCommMonoid M] {k : ℕ} (hsz : lam.size = μ.size + (k + 2))
+    (f : YoungDiagram → M) :
     ∑ ρ ∈ vStrips μ (k + 1), (if lam ∈ vStrips ρ 1 then f ρ else 0) =
       ∑ j : Fin n, f (rho hn hs j) := by
   rw [← Finset.sum_filter]
