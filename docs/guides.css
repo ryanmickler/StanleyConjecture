@@ -1,0 +1,74 @@
+/* Keep doc-gen4's theme, search header and module column. */
+main.guides {
+    margin-bottom: 4rem;
+    line-height: 1.58;
+    overflow-wrap: anywhere;
+}
+
+.guides h1, .guides h2, .guides section h3 {
+    line-height: 1.22;
+    text-wrap: balance;
+    margin: 0 0 .6em;
+}
+
+.guides h1 { font-size: clamp(1.7em, 3vw, 2.25em); }
+.guides h2 { font-size: 1.45em; }
+.guides section h3 { margin-top: 1.55em; font-size: 1.15em; }
+.guides a { text-underline-offset: .17em; }
+.guides .formula { white-space: nowrap; }
+.guides .guide-formula {
+    margin: 1.35em 0;
+    font: 1.12em/1.6 Georgia, serif;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.guides .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.guides .fraction span { padding-inline: .25em; }
+.guides .fraction span:first-child { border-bottom: 1px solid currentColor; }
+.guides .guide-formula + .guide-formula { margin-top: -.65em; }
+
+.guides section, .guides footer {
+    border-top: 1px solid var(--tags-border-color);
+    margin-top: 1.8em;
+    padding-top: 1.35em;
+}
+
+.guides details {
+    margin-block: 1em;
+    padding: .7em 1em;
+    background: var(--code-bg);
+}
+.guides summary { color: var(--link-color); cursor: pointer; }
+.guides details p:last-child { margin-bottom: .3em; }
+.guides .reading, .guides footer, .guides .status { font-size: .93em; }
+.guides .status {
+    margin-top: 1.3em;
+    border-left: .2em solid var(--link-color);
+    padding-left: 1em;
+}
+
+.guide-nav a { display: block; padding: .3em 0; }
+.guide-nav h3 { font-size: 1em; margin: 1.5em 0 .4em; }
+.guide-nav h3:first-child { margin-top: .35em; }
+
+@media (max-width: 1000px) {
+    main.guides { padding: 0 .6em; }
+    .guide-nav.internal_nav {
+        display: block;
+        position: static;
+        float: none;
+        width: auto;
+        height: auto;
+        max-width: none;
+        margin: 1em 0;
+        line-height: 1.5;
+    }
+    .guide-nav a { display: inline-block; margin-right: 1em; }
+    .guide-nav h3 { margin: .65em 0 .1em; }
+}
