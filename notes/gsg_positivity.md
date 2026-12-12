@@ -106,7 +106,7 @@ Let $D'_+$ and $D'_-$ be the dimensions on the quotient cone. Combining
 the two bounds with the reverse dimension inequality for the degeneration
 gives a sharper conclusion than just the dimension test.
 
-$ m+r_++r_-=2r,\qquad D'_+=r-r_-,\qquad D'_-=r-r_+. $
+$$ m+r_++r_-=2r,\qquad D'_+=r-r_-,\qquad D'_-=r-r_+. $$
 
 These identities follow from `Geo.slice_dimensions_of_orbitRank`.
 In particular strict inequality in the sufficient test is impossible.
@@ -163,7 +163,7 @@ are $\alpha,-1$. The other seven are $k(\alpha+1)$ with k listed in
 §6 of that proof, with repetitions. Including the sign $(-1)^{15}$
 gives the formula
 
-$ g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big). $
+$$ g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big). $$
 
 We computed F by the integration formula of §4 with the actual pair
 weights and an auxiliary parameter t to separate equal weights. On the

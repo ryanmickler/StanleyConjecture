@@ -144,15 +144,17 @@ hold for all triples. The library leaves general nonnegativity open.
 [The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
 proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
 norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
-coefficient times the three hook products. This supplies the
-`JackAtOne` argument in the existing Stanley sum theorems.
+coefficient times the three hook products. Supplying this proof of
+`JackAtOne` leaves `StanleyDegeneration` as the remaining hypothesis
+in the Stanley sum theorems. The two admissions for `unionJack` include
+the local arguments in Theorems A.2 and A.6 of the merged union note.
 
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every size-matched triple. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
-Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use two cited results left as
-`sorry`: the product of the strata classes and Nakajima's fixed-point theorem.
+Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use the two admissions
+for `unionJack`, the product of stratum classes and the translated Jack fixed-point formula.
 
 ## Macdonald Laurent and pivot congruences
 

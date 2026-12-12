@@ -375,7 +375,7 @@ initial ideal. Independently, compute the first missing equations for
 `311 4321 54321` and test which elements of the order-115,200 group
 preserve them.
 
-## Geometric symmetry and nonnegativity, 12 December 2026
+## Written argument and catalogue checks, 12 December 2026
 
 The goal is to extract sufficient conditions for nonnegativity from the
 GSG and the plane action. On this branch the [written proof](../gsg_positivity.md)
@@ -387,9 +387,8 @@ uses Proposition 10.1 and Corollary 10.2 of the merged union note of
 
 The three alternating triples in the catalogue all have slice dimensions
 15 and 15 on the full tangent cone. Each norm-cleared pairing is a
-nonnegative sum of products of 15 upper and 15 lower hooks. These are
-written and computational results only. No Lean declarations or
-admissions changed. The general sign criterion for the matrix model
+nonnegative sum of products of 15 upper and 15 lower hooks. The alternating examples have
+written proofs and exact computational checks. The general sign criterion for the matrix model
 needs an equivariant cone identification and membership to apply to a
 triple. The artificial plane action with mixed coefficients is a control
 on the same cone. It supplies no negative Jack example.
@@ -407,3 +406,87 @@ slice dimensions. The seven strip cones have excess. The other 120
 quadratic models do not settle this test for the full cones. The next
 question is whether every triple with the alternating cone has one of
 the sign patterns of §3 of the proof.
+
+## Lean rank criterion, 12 December 2026
+
+Branch `codex/gsg-rank-criterion` starts from main after PR #18.
+The goal is to prove the sufficient criterion in
+[§1 of the positivity note](../gsg_positivity.md) and deduce the Jack
+conclusion under an explicit identification of the class. The written
+argument and catalogue tests start at `3dbab7d0b0f35d58dfe25ed4274376eaae3712e6`.
+
+### Results ready for use
+
+- `StanleyConj.GeoOrbitRank`, commit `5ca1ed1e33909a7f8a880cc0591033b775026c81`.
+  `Geo.maxOrbitRank_eq_weightRank_of_isPrime` identifies the effective
+  ambient rank. `Geo.slice_dim_add_maxOrbitRank_le` bounds the dimension
+  of a slice without assuming it is irreducible. For a prime cone of
+  dimension m, a positive grading with a chamber and a rank grading
+  preserving the ideal, `Geo.slice_dimensions_of_orbitRank` proves
+  both slice dimensions from the ranks. The condition of
+  `Geo.OrbitRankCriterion` forces equality, and
+  `Geo.krullDim_add_eq_of_orbitRank` gives the sum of dimensions.
+  `Geo.degeneration_nonneg_of_orbitRank` gives the signed class expansion.
+- `StanleyConj.GeoOrbitRankEquality`, same commit.
+  `Geo.maxOrbitRank_map_le` bounds the orbit rank by the slice dimension.
+  `Geo.slice_dim_eq_maxOrbitRank` and
+  `Geo.orbitRankCriterion_iff_of_full_rank` give equality and the converse
+  for the dimension test when the ambient rank equals the cone dimension.
+- `StanleyConj.StanleySumJackAtOne`, commit `5bb1c9241737427330e5dfda7f9f98527a54aa70`.
+  `UnionCorr.StanleySum.AtOne.specialize_jackJ` identifies the polynomial
+  lift at one with the hook product times the Schur function.
+  `UnionCorr.StanleySum.jackAtOne_holds` proves the existing hypothesis
+  for every triple, supplying the sign argument of Corollary 10.2 of
+  the merged union note.
+- `StanleyConj.UnionOrbitRank`, commit `163f388a5a575b369c9bd41c8ba585b2fa4e16a4`.
+  `Geo.natPoly_mdeg_of_orbitRank` specializes the signed class.
+  `UnionCorr.JackConeModel.signed_jackPair_of_orbitRank` restores the
+  exterior and chart factors. The size condition, the signed coordinate
+  and exterior specializations and the comparison with the triple's
+  tangent-cone class are explicit hypotheses.
+  `UnionCorr.JackConeModel.jackPair_natPoly_of_orbitRank_of_even` uses
+  rank parity, while
+  `UnionCorr.JackConeModel.jackPair_natPoly_of_orbitRank` uses
+  nonnegativity of the Schur coefficient. Both conclude membership in
+  ℕ[α] for the norm-cleared pairing. This commit adds the four umbrella
+  imports and updates the status in `HIGHLIGHTS.md`.
+
+### Verification and dependencies
+
+The four modules built with the pinned toolchain. Kernel replay with
+the following targets passed.
+
+```sh
+lake build StanleyConj.GeoOrbitRankEquality StanleyConj.UnionOrbitRank
+lake env leanchecker --verbose StanleyConj.GeoOrbitRank StanleyConj.GeoOrbitRankEquality StanleyConj.StanleySumJackAtOne StanleyConj.UnionOrbitRank
+```
+
+`#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` showed
+only the standard axioms and no admissions for the rank and dimension
+results and for the Jack specialization at one. The expansion and its
+specialization use two existing cited results in `GeoExternal`.
+
+- `Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree`
+- `Geo.knutson_miller2005_thm_d_positivity_multidegree_prime`
+
+The Jack application additionally uses both mixed admissions from
+`UnionJackTheorem`. They contain the published inputs and the local
+arguments on the product of stratum classes and the translation of
+Nakajima's fixed-point formula, Theorems A.2 and A.6 of the merged note.
+
+- `UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`
+- `UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`
+
+The full `lake build` passed with 9,275 jobs. The checks in
+`scripts/audit.sh` and `tools/check_layers.sh` passed.
+`python3 scripts/sorry_report.py --strict --log /private/tmp/GSGRankFinal.log`
+reported the same 19 admissions, 17 cited and two with local arguments.
+The output of `lake env lean scripts/Highlights.lean` matched
+`scripts/highlights.expected`. The SageMath replay above passed again on
+the four batches, including all 159 quadratic models.
+
+The next step is to give a class comparison and compute the ranks for
+a family satisfying the inequality. The three alternating examples in
+§§2–4 of the positivity note use the dimension test directly. Their
+quotient cones have dimension 21 and rank eight, so they cannot satisfy
+the rank inequality. The chamber classification remains a written proof.
