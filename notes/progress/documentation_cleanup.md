@@ -56,7 +56,15 @@ The separate blueprint-fragment cleanup is in
   against the Lean data. Checked the new local links, rendered the formulas
   with MathJax, and compared the README Status section byte for byte.
 
-## Next step
+## Review handoff
 
-The review is in local commits. Before submitting it, compare the branch
-with current `main` and refresh any declaration line links moved by later proofs.
+The three changesets through `3ba5564` apply to `main` at `eabf200`. The
+pre-submission fetch found no intervening changes. Comparing the ten Lean
+files against that base after removing docstrings gave identical text.
+The audit, layer check and `git diff --check origin/main...HEAD` passed.
+
+The next step is PR review and CI. [PR #12](https://github.com/ryanmickler/StanleyConjecture/pull/12)
+also inserts a contents entry and a section before the shifted Macdonald
+results in `RESULTS.md`. When integrating the two branches, keep both the
+canonical hook counts and the pairing and rectangle sections. PR #14
+changes separate files under `blueprint/src/proofs/`.
