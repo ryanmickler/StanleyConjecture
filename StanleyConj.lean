@@ -257,6 +257,7 @@ import StanleyConj.SmoothIsotropic
 import StanleyConj.SmoothOneHook
 import StanleyConj.StanleySmoothFinal
 import StanleyConj.SmoothHornFinal
+import StanleyConj.SmoothArmLeg
 import StanleyConj.GeoMacWalls
 import StanleyConj.Hook21MacDefs
 import StanleyConj.Hook21MacBox
