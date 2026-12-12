@@ -21,6 +21,10 @@ import StanleyConj.UnionFKTheorem
 #check UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
 ```
 
+Read [From F_K to Claim K](fk_to_claim_k.md) for the tangent-cone formula
+and a worked example with three boxes. The [proof map](#proof-map-for-statement-f_k)
+below explains how to prove multiplicativity itself.
+
 ## The fixed-point reduction
 
 A Young diagram $\rho$ labels the monomial ideal $I_\rho$ whose quotient
@@ -53,12 +57,23 @@ Taking degree $N$ gives the product of the ordinary integral forms.
 Consequently $d^\lambda_{\mu\nu}$ is the coefficient of $J_\lambda$ in
 $J_\mu J_\nu$. See [the top-degree argument](../StanleyConj/UnionFKNested.lean).
 
-The [coefficient theorem](../StanleyConj/UnionFKTheorem.lean) equates these
-numbers for every matching triple. Multiplying by the squared Macdonald norm of
-$J_\lambda$ gives the pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$.
-Clearing the ambient denominator gives Claim K. Proposition C.2 then gives
-multiplicativity for arbitrary finite supports. The coefficient theorem
-makes no assertion about lower degrees of the shifted product.
+The [coefficient theorem](../StanleyConj/UnionFKTheorem.lean#L46) equates
+these numbers for every matching triple. It makes no assertion about
+lower degrees of the shifted product.
+
+## From F_K to Claim K
+
+Let $G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}$ and write
+$L(\lambda)$ for the sum of the leg lengths. Apply F_K to the two fixed
+classes, then pair the product with $J_\lambda$. The squared norm of
+$J_\lambda$ cancels the norm in $E_\lambda$, giving
+
+$$ G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}K^\vee_{T}. $$
+
+The [step-by-step derivation](fk_to_claim_k.md) follows Proposition C.2
+from (i) to (iii). The proof below runs in the other direction. Lean
+first proves Claim K at every matching triple from the coefficient
+comparison, then uses (iii) ⇒ (i) to deduce F_K.
 
 ## Proof map for Statement F_K
 

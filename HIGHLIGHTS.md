@@ -325,19 +325,15 @@ the strata classes and Nakajima's fixed-point theorem. It turns the geometric ca
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
 `V_T`. At a fixed point on `𝔏`,
 
-$$
-G_T = (-1)^N
-  \left(\prod_{s\in\mu} q^{a_\mu(s)}\right)
-  \left(\prod_{s\in\nu} q^{a_\nu(s)}\right)
-  \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right)
-  \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\ v=t^{-1}},
-$$
+$$ G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}}, $$
 
 where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
 correspondence. Lean proves without `sorry` that Claim K and this vanishing **together** are
 equivalent to the K-theoretic product identity `F_K`
-([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The proof of
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)).
+[From F_K to Claim K](notes/fk_to_claim_k.md) derives the sign and the
+two powers from the fixed classes and the output norm. The proof of
 [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean) is independent of the
 jet comparison. Outside the union, an equation becomes invertible near the point.
 The resolved module vanishes there, so the whole derived fibre is zero.

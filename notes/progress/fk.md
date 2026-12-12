@@ -13,7 +13,8 @@ records the affine and character calculations.
 
 This effort owns the general chart interfaces, ordered resolution, character
 calculation and finite-jet comparison in the `Union*` modules, the two notes
-above and the corresponding blueprint proofs and highlight entries.
+above, the [deduction of Claim K](../fk_to_claim_k.md) and the corresponding
+blueprint proofs and highlight entries.
 
 - Import `StanleyConj.UnionFKDerivedRestriction` for
   `UnionCorr.coefK_eq_shiftedLR_of_tor_restriction`. At one matching triple,
@@ -89,6 +90,14 @@ Running `lake env lean tools/DepGraph.lean` produced 655 distinct labels with
 all six new blueprint proofs and all 20 of their cross-references. Removing
 a duplicate entry for `SymFun.macdonald1995_vi_eq_4_7_exists_unique` preserved
 every distinct dependency edge. The six proofs typeset together with `pdflatex`.
+
+The [guide from F_K to Claim K](../fk_to_claim_k.md) follows Proposition C.2
+in the forward direction. Its standalone `TangentSpaceProof` example
+elaborated with `lake env lean`. With F_K as a hypothesis, `#print axioms`
+and `#sorry_deps` confirmed the deduction of `UnionCorr.UnionMacAll` uses
+only standard axioms. For Example 2.6, Lean also checked the two scalar
+simplifications over a field with the respective nonzero denominators.
+The cone polynomial and product coefficient are inputs from the manuscript.
 
 The next step is review of the two uses of the pointwise comparison and
 the weaker hypotheses of `sum_grouped_multiplicities`. There is no open
