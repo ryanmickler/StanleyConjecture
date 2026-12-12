@@ -439,6 +439,15 @@ set_option maxSynthPendingDepth 6
 and the output. Each ordered algebra over this ring is pulled back from its own factor. -/
 abbrev TripleChartRing (μ ν lam : YoungDiagram) := PairChartRing μ ν ⊗[ℂ] ChartRing lam
 
+/-- The product of the three monomial-basis charts is of finite type over ℂ.
+This holds for arbitrary lengths, before imposing the union equations.
+It supplies Noetherianity both on principal opens and at the monomial point. -/
+theorem tripleChartRing_finiteType (μ ν lam : YoungDiagram) :
+    Algebra.FiniteType ℂ (TripleChartRing μ ν lam) := by
+  let : Algebra.FiniteType ℂ (PairChartRing μ ν) :=
+    Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
+  exact Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+
 /-- The chart map classifying the first input on the universal triple chart. -/
 def tripleChartFirst (μ ν lam : YoungDiagram) : ChartRing μ →ₐ[ℂ] TripleChartRing μ ν lam :=
   (includeLeft : PairChartRing μ ν →ₐ[ℂ] TripleChartRing μ ν lam).comp includeLeft

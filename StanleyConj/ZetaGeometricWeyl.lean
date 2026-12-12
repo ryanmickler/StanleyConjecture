@@ -10,7 +10,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 
 Independent row and column permutations and transposition, with the specified pivot
 rescalings, preserve `Yideal n` and hence its tangent-cone ideal. For `n ≥ 4`, the
-opposite inclusion in the monomial group classification is not proved here.
+opposite inclusion is proved in `ZetaStripWeyl.lean`.
 
 Source: Mickler, `positivity_notes.md`, version of 10 December 2026, Theorem 58.4 (c).
 -/
@@ -231,7 +231,7 @@ def latticeGroupY (n : ℕ) : Subgroup (Equiv.Perm (YCoord n)) :=
     (Set.range fun p => extendY (colPermC p)) ∪ {extendY transC})
 
 /-- Every lattice permutation of the ambient coordinates of `Y_n` lifts to a monomial
-symmetry of its defining ideal. No reverse inclusion is asserted. -/
+symmetry of its defining ideal. For n ≥ 4 see `monSymm_Yideal_eq_latticeGroupY` in `ZetaStripWeyl.lean`. -/
 theorem latticeGroupY_le_monSymm_Yideal (n : ℕ) : latticeGroupY n ≤ MonSymm.monSymm (Yideal n) := by
   rw [latticeGroupY, Subgroup.closure_le]
   rintro _ ((⟨s, rfl⟩ | ⟨p, rfl⟩) | h)
@@ -392,7 +392,7 @@ theorem diagonalTCY_separates (hn : 4 ≤ n) :
     (wY_injective_of_four_le hn)
 
 /-- The lattice group embeds into the diagonal normalizer quotient of the tangent cone.
-The upper inclusion requires a classification of the other monomial symmetries. -/
+For surjectivity see `latticeIntoTangentWeyl_surjective` in `ZetaStripWeyl.lean`. -/
 def latticeIntoTangentWeyl (hn : 4 ≤ n) :
     latticeGroupY n →* MonSymm.geometricWeylGroup
       (MonSymm.diagonalSymm (tangentConeIdeal (Yideal n))) :=
@@ -400,8 +400,8 @@ def latticeIntoTangentWeyl (hn : 4 ≤ n) :
     (Subgroup.inclusion (latticeGroupY_le_monSymm_tangentCone n))
 
 /-- Distinct lattice permutations define distinct elements in the diagonal normalizer
-quotient of the tangent cone. For surjectivity, see `tangentWeylEquivOfUpperBound` and its
-additional hypothesis. -/
+quotient of the tangent cone. The unconditional isomorphism is `tangentWeylEquiv` in
+`ZetaStripWeyl.lean`. -/
 theorem latticeIntoTangentWeyl_injective (hn : 4 ≤ n) :
     Function.Injective (latticeIntoTangentWeyl hn) :=
   (MonSymm.diagonalWeylEquiv (diagonalTCY_separates hn)).symm.injective.comp

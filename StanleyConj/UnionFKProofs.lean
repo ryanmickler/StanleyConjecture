@@ -387,12 +387,21 @@ theorem lowForm_of_constantCoeff_ne_zero {σ : Type*} {f : MvPolynomial σ ℂ}
   unfold lowForm
   rw [hd, homogeneousComponent_zero, constantCoeff_eq]
 
-/-- Off `𝔏` the tangent cone ideal of `𝔏` is the unit ideal. -/
+/-- Away from the union some equation has nonzero value at the monomial
+point. Its lowest form is a unit in the polynomial ring, and the equation
+itself is a unit in the ambient local ring. These give the cone and derived
+fibre vanishing arguments, respectively. -/
+theorem exists_unionEquation_of_not_onUnion {μ ν lam : YoungDiagram}
+    (h : ¬ OnUnion μ ν lam) : ∃ f ∈ unionIdeal μ ν lam, constantCoeff f ≠ 0 := by
+  unfold OnUnion at h
+  push Not at h
+  exact h
+
+/-- Off the union the tangent cone is empty since its ideal contains a
+nonzero constant. No size constraint on the triple is required. -/
 theorem tangentConeIdeal_eq_top_of_not_onUnion {μ ν lam : YoungDiagram}
     (h : ¬ OnUnion μ ν lam) : tangentConeIdeal (unionIdeal μ ν lam) = ⊤ := by
-  unfold OnUnion at h
-  push_neg at h
-  obtain ⟨f, hf, hc⟩ := h
+  obtain ⟨f, hf, hc⟩ := exists_unionEquation_of_not_onUnion h
   have hmem : lowForm f ∈ tangentConeIdeal (unionIdeal μ ν lam) :=
     Ideal.subset_span (Set.mem_image_of_mem lowForm hf)
   apply Ideal.eq_top_of_isUnit_mem _ hmem
@@ -463,7 +472,7 @@ theorem tangentSpaceKNonzero_of_kPoly (h : TangentSpaceKPoly) : TangentSpaceKNon
   obtain ⟨x, -, rfl⟩ := Multiset.mem_map.mp hv
   apply macQ_zpow_mul_ne_one (wT _ _ _ x TBasis.e1) (wT _ _ _ x TBasis.e2)
   · by_contra hc
-    push_neg at hc
+    push Not at hc
     apply wT_ne_zero _ _ _ x
     ext b
     rcases b

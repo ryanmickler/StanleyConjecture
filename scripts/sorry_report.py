@@ -18,8 +18,9 @@ Each declaration is classified from its docstring:
   ours        the docstring says `Ours, not published`
   unclassified  anything else; add one of the markers above to the docstring
 
-The citation shown is the first `([...])` of the docstring, else the text of `**Cited: ...**`, else
-the `Source:` line, else the first line.
+The report uses an explicit `**Cited: ...**` heading or a `Source:` or `Published:` paragraph
+for the citation. It falls back to a parenthesized Markdown link. The summary table uses the
+docstring title when a citation is absent.
 """
 import argparse
 import json
@@ -27,6 +28,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,23 +119,28 @@ def classify(doc: str) -> str:
 
 
 def source_paragraph(doc: str) -> str:
-    """The paragraph that starts with `**Source...**`, `Source:` or `Published:`, on one line."""
+    """Return the source or published paragraph as a single line."""
     m = re.search(r"^\s*\*\*Source[^*\n]*\*\*:?\s*(.*?)(?:\n\s*\n|\Z)", doc, re.S | re.M)
     if not m:
         m = re.search(r"^\s*Source:\s*(.*?)(?:\n\s*\n|\Z)", doc, re.S | re.M)
     if not m:
-        m = re.search(r"^\s*\*?Published\*?[.:]?\s*(.*?)(?:\n\s*\n|\Z)", doc, re.S | re.M)
+        m = re.search(
+            r"^\s*(?:\*\*Published[.:]?\*\*:?|Published:)\s*(.*?)(?:\n\s*\n|\Z)",
+            doc,
+            re.S | re.M,
+        )
     return " ".join(m[1].split()) if m else ""
 
 
 def citation(doc: str) -> str:
-    m = re.search(r"\(\[([^\]]+)\]", doc)
-    if m:
-        return m[1].strip()
-    m = re.match(r"\s*\*\*Cited:\s*(.+?)\*\*", doc, re.S)
-    if m:
-        return " ".join(m[1].split())
-    return source_paragraph(doc)
+    explicit = re.match(r"\s*\*\*Cited:\s*(.+?)\*\*", doc, re.S)
+    if explicit:
+        return " ".join(explicit[1].split())
+    source = source_paragraph(doc)
+    if source:
+        return source
+    link = re.search(r"\(\[([^]\n]+)\]\([^)\n]+\)", doc)
+    return link[1].strip() if link else ""
 
 
 def title(doc: str) -> str:
@@ -202,7 +209,9 @@ def markdown(entries, commit):
         for e in sel:
             what = e["citation"] or e["title"]
             if len(what) > 150:
-                what = what[:147].rstrip() + "..."
+                # Leave full links in the detailed entries and abbreviate plain text here.
+                preview = re.sub(r"\[([^]\n]+)\]\([^)\n]+\)", r"\1", what)
+                what = textwrap.shorten(preview, width=150, placeholder="…")
             md.append(f"| `{e['name']}` | {esc(what)} | `{e['file']}:{e['line']}` |")
         md.append("")
     md += ["## Statements", ""]

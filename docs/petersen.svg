@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="358" viewBox="0 0 680 358" role="img" aria-labelledby="title desc">
+  <title id="title">The Petersen graph and the reference Stanley diagram</title>
+  <desc id="desc">The graph has ten vertices and fifteen edges. The inputs (2,1) have only upper states. The output (3,2,1) has lower states at c₃ and c₆. The outlined boxes b₃, c₁ and c₆ all flip at the single vertex b̃₃. All rows are drawn from the bottom up.</desc>
+  <style>
+    text { font: 16px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #183b3a; }
+    .head { font: bold 14px Arial, sans-serif; }
+    .minor { font: 14px Arial, sans-serif; fill: #3e5557; }
+    .math { font-style: italic; font-size: 18px; }
+    .bold { font-weight: bold; }
+    .cell { stroke: #415c5a; stroke-width: 1.05; }
+    .U { fill: #c2e1fa; }
+    .L { fill: #c8eac1; }
+    .rule { fill: none; stroke: #506b69; stroke-width: 1.5; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="678" height="356" rx="10" fill="#faf9f3" stroke="#dad8cd"/>
+  <text x="170" y="29" class="head">Petersen graph Θ</text>
+  <text x="509" y="29" class="head">Reference diagram</text>
+  <path d="M339 20V338" stroke="#d5d6cb"/>
+  <g id="edges">
+  <path class="rule" d="M170 69L284.1 151.9"/>
+  <path class="rule" d="M284.1 151.9L240.5 286.1"/>
+  <path class="rule" d="M240.5 286.1L99.5 286.1"/>
+  <path class="rule" d="M99.5 286.1L55.9 151.9"/>
+  <path class="rule" d="M55.9 151.9L170 69"/>
+  <path class="rule" d="M170 69L170 127"/>
+  <path class="rule" d="M284.1 151.9L229 169.8"/>
+  <path class="rule" d="M240.5 286.1L206.4 239.2"/>
+  <path class="rule" d="M99.5 286.1L133.6 239.2"/>
+  <path class="rule" d="M55.9 151.9L111 169.8"/>
+  <path class="rule" d="M170 127L206.4 239.2"/>
+  <path class="rule" d="M206.4 239.2L111 169.8"/>
+  <path class="rule" d="M111 169.8L229 169.8"/>
+  <path class="rule" d="M229 169.8L133.6 239.2"/>
+  <path class="rule" d="M133.6 239.2L170 127"/>
+  </g>
+  <circle cx="99.5" cy="286.1" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="99.5" y="291.1" class="bold">a₁</text>
+  <circle cx="133.6" cy="239.2" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="133.6" y="244.2" class="bold">a₂</text>
+  <circle cx="229.0" cy="169.8" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="229" y="174.8" class="bold">a₃</text>
+  <circle cx="111.0" cy="169.8" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="111" y="174.8" class="bold">b₁</text>
+  <circle cx="206.4" cy="239.2" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="206.4" y="244.2" class="bold">b₂</text>
+  <circle cx="240.5" cy="286.1" r="19" fill="#ffdb99" stroke="#b55410" stroke-width="2.5"/>
+  <text x="240.5" y="291.1" class="bold">b̃₃</text>
+  <circle cx="284.1" cy="151.9" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="284.1" y="156.9" class="bold">c₂</text>
+  <circle cx="170.0" cy="127.0" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="170" y="132" class="bold">c₃</text>
+  <circle cx="170.0" cy="69.0" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="170" y="74" class="bold">c₄</text>
+  <circle cx="55.9" cy="151.9" r="19" fill="#fff" stroke="#415c5a" stroke-width="1.3"/>
+  <text x="55.9" y="156.9" class="bold">c₅</text>
+  <g id="mu" transform="translate(384 146)">
+  <rect x="0" y="-42" width="42" height="42" class="cell U"/>
+  <text x="21" y="-23.14" class="bold">a₂</text>
+  <text x="21" y="-6.34" class="minor">U</text>
+  <rect x="42" y="-42" width="42" height="42" class="cell U"/>
+  <text x="63" y="-23.14" class="bold">a₃</text>
+  <text x="63" y="-6.34" class="minor">U</text>
+  <rect x="0" y="-84" width="42" height="42" class="cell U"/>
+  <text x="21" y="-65.14" class="bold">a₁</text>
+  <text x="21" y="-48.34" class="minor">U</text>
+  </g>
+  <text x="368" y="130" class="math">μ</text>
+  <g id="nu" transform="translate(538 146)">
+  <rect x="0" y="-42" width="42" height="42" class="cell U"/>
+  <text x="21" y="-23.14" class="bold">b₂</text>
+  <text x="21" y="-6.34" class="minor">U</text>
+  <rect x="42" y="-42" width="42" height="42" class="cell U"/>
+  <text x="63" y="-23.14" class="bold">b₃</text>
+  <text x="63" y="-6.34" class="minor">U</text>
+  <rect x="43.5" y="-40.5" width="39" height="39" stroke="#b55410" stroke-width="2.5" fill="none"/>
+  <rect x="0" y="-84" width="42" height="42" class="cell U"/>
+  <text x="21" y="-65.14" class="bold">b₁</text>
+  <text x="21" y="-48.34" class="minor">U</text>
+  </g>
+  <text x="522" y="130" class="math">ν</text>
+  <g id="lambda" transform="translate(446 304)">
+  <rect x="0" y="-42" width="42" height="42" class="cell U"/>
+  <text x="21" y="-23.14" class="bold">c₄</text>
+  <text x="21" y="-6.34" class="minor">U</text>
+  <rect x="42" y="-42" width="42" height="42" class="cell U"/>
+  <text x="63" y="-23.14" class="bold">c₅</text>
+  <text x="63" y="-6.34" class="minor">U</text>
+  <rect x="84" y="-42" width="42" height="42" class="cell L"/>
+  <text x="105" y="-23.14" class="bold">c₆</text>
+  <text x="105" y="-6.34" class="minor">L</text>
+  <rect x="85.5" y="-40.5" width="39" height="39" stroke="#b55410" stroke-width="2.5" fill="none"/>
+  <rect x="0" y="-84" width="42" height="42" class="cell U"/>
+  <text x="21" y="-65.14" class="bold">c₂</text>
+  <text x="21" y="-48.34" class="minor">U</text>
+  <rect x="42" y="-84" width="42" height="42" class="cell L"/>
+  <text x="63" y="-65.14" class="bold">c₃</text>
+  <text x="63" y="-48.34" class="minor">L</text>
+  <rect x="0" y="-126" width="42" height="42" class="cell U"/>
+  <text x="21" y="-107.14" class="bold">c₁</text>
+  <text x="21" y="-90.34" class="minor">U</text>
+  <rect x="1.5" y="-124.5" width="39" height="39" stroke="#b55410" stroke-width="2.5" fill="none"/>
+  </g>
+  <text x="430" y="288" class="math">λ</text>
+  <path class="rule" d="M385 162L623 162"/>
+  <text x="170" y="335" class="minor">10 single flips  ·  15 double flips</text>
+  <text x="509" y="335" class="minor">One vertex flips b₃, c₁ and c₆</text>
+</svg>

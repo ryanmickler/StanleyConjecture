@@ -76,40 +76,45 @@ theorem mixed_size_le (hr : 0 < r) (hw : 0 < w) (hl : Fits r w lam)
     (hx : Opposite μ ν lam h) (hy : Opposite μ.transpose ν.transpose lam.transpose m) :
     (dilate m h lam).size ≤ (dilate (m+ν.size) (h-ν.size) μ).size +
       (dilate (m-μ.size) (h+μ.size) ν).size := by
+  -- Put the two perturbations in rectangles of the same size after transposing.
   have ht : Fits w r lam.transpose := by
     simpa only [Fits, length, colLen_transpose, rowLen_transpose] using
       (And.intro hl.2 hl.1)
   have hs' : lam.transpose.size = μ.transpose.size + ν.transpose.size := by
     simp only [size_transpose, hs]
-  obtain ⟨ha,hb⟩ := And.intro hx.1 hx.2.1
-  obtain ⟨ha',hb'⟩ := And.intro hy.1 hy.2.1
-  simp only [size_transpose] at ha' hb'
-  have h₁ : 0 < m := by omega
-  have h₂ : 0 < h := by omega
-  have h₃ : 0 < m+m := by omega
-  have h₄ : 0 < h+h := by omega
+  have ha := hx.1
+  have hb := hx.2.1
+  have ha' : μ.size < m := by simpa only [size_transpose] using hy.1
+  have hb' : ν.size < m := by simpa only [size_transpose] using hy.2.1
+  have mPos : 0 < m := Nat.zero_lt_of_lt ha'
+  have hPos : 0 < h := Nat.zero_lt_of_lt ha
+  have hTwoM : 0 < m + m := Nat.add_pos_left mPos _
+  have hTwoH : 0 < h + h := Nat.add_pos_left hPos _
+  -- The two copies of each index set give the row and column blocks.
   let u := Equiv.refl (Fin (m*r))
   let v := Equiv.refl (Fin (h*w))
   let U : Fin (m*r) ⊕ Fin (m*r) ≃ Fin (m*r+m*r) := finSumFinEquiv
   let V : Fin (h*w) ⊕ Fin (h*w) ≃ Fin (h*w+h*w) := finSumFinEquiv
-  obtain ⟨⟨e,he⟩,ha₁,ha₂⟩ := blocks u U V (Nat.add_mul h h w).symm hl
-    (Nat.mul_pos h₁ hr) (Nat.mul_pos h₄ hw) hs hy
-  obtain ⟨⟨f,hf⟩,hb₁,hb₂⟩ := blocks v V U (Nat.add_mul m m r).symm ht
-    (Nat.mul_pos h₂ hw) (Nat.mul_pos h₃ hr) hs' (by simpa only [transpose_transpose] using hx)
-  have hrow := split_of_aligned u U V ha' hb' h₄ he
+  obtain ⟨⟨e, he⟩, ha₁, ha₂⟩ := blocks u U V (Nat.add_mul h h w).symm hl
+    (Nat.mul_pos mPos hr) (Nat.mul_pos hTwoH hw) hs hy
+  obtain ⟨⟨f, hf⟩, hb₁, hb₂⟩ := blocks v V U (Nat.add_mul m m r).symm ht
+    (Nat.mul_pos hPos hw) (Nat.mul_pos hTwoM hr) hs' (by simpa only [transpose_transpose] using hx)
+  have hrow := split_of_aligned u U V ha' hb' hTwoH he
   have hcol := split_of_aligned v V U (by simpa only [size_transpose] using ha)
-    (by simpa only [size_transpose] using hb) h₃ hf
+    (by simpa only [size_transpose] using hb) hTwoM hf
+  -- Multiplicity one lets us combine the row flags of one split with the
+  -- column flags of the other. Restrict this pair to the upper right block.
   have hbig : Fits (m*r+m*r) (h*w+h*w) (dilate (m+m) (h+h) lam) := by
     simpa only [Nat.add_mul] using fits_dilate (m+m) (h+h) hl
-  have hc' := one_dilate h₃ h₄ hc
+  have hc' := one_dilate hTwoM hTwoH hc
   have hs'' := (lrCoeff_eq_one_size hc').symm
-  obtain ⟨hμ,hν⟩ := fits_of_positive hs'' (by rw [hc']; exact zero_lt_one) hbig
-  have hrec := recombines_of_one U V (by nlinarith) (by nlinarith) hμ hν hbig hs'' hc'
+  obtain ⟨hμ, hν⟩ := fits_of_positive hs'' (by rw [hc']; exact zero_lt_one) hbig
+  have hrec := recombines_of_one U V (by positivity) (by positivity) hμ hν hbig hs'' hc'
   have hmix := mixed_of_splits (f := f) hrec hrow
-    (by rw [swap_boxes, transpose_dilate h₃ h₄, transpose_dilate h₃ h₄,
-          transpose_dilate h₃ h₄]; exact hcol)
+    (by simpa only [swap_boxes, transpose_dilate hTwoM hTwoH] using hcol)
     (common_flags ha₁ ha₂) (common_flags hb₁ hb₂)
   rw [mixed_boxes u U v V ha' hb' ha hb he hf] at hmix
+  -- A transverse block has at least as many equations as unknowns.
   obtain ⟨-,-,hw₁,hw₂⟩ := width_bounds hs hx hl.2
   obtain ⟨hr₁,hr₂,-⟩ := width_bounds hs' hy ht.2
   simp only [size_transpose, rowLen_transpose] at hr₁ hr₂
@@ -123,6 +128,12 @@ theorem length_pos (h : 0 < ρ.size) : 0 < ρ.length := by
   rw [eq_bot_of_length_zero (Nat.eq_zero_of_le_zero he)] at h
   exact (lt_irrefl 0) h
 
+/-- At Schur multiplicity one, size matching and nonvanishing give
+membership of the monomial triple in the reduced union. This is the
+use of Statement `F_K` in both the Horn test and the induction. -/
+theorem onUnion_of_one (hc : lrCoeff μ ν lam = 1) : OnUnion μ ν lam :=
+  onUnion_of_lrCoeff (lrCoeff_eq_one_size hc).symm (by rw [hc]; exact one_ne_zero)
+
 /-- Lemma 3 of §2. For two nonempty inputs of multiplicity one, some
 tight Horn inequality detects the relative translation, either in the
 given orientation or in the transposed orientation. -/
@@ -130,16 +141,13 @@ theorem detecting_or_transpose (ha : 0 < μ.size) (hb : 0 < ν.size)
     (hc : lrCoeff μ ν lam = 1) : Detecting μ ν lam ∨
       Detecting μ.transpose ν.transpose lam.transpose := by
   have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm
-  have hs' : lam.transpose.size = μ.transpose.size + ν.transpose.size := by
-    simp only [size_transpose, hs]
   have hc' := (gutschwager2011_sec_2_conjugation μ ν lam).trans hc
+  have hs' := (lrCoeff_eq_one_size hc').symm
   have hr : 0 < lam.length := length_pos (by omega)
   have hw : 0 < lam.transpose.length := length_pos (by rw [size_transpose]; omega)
   by_contra! he
-  obtain ⟨h,hx⟩ := exists_opposite hs (onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero))
-    hr he.1
-  obtain ⟨m,hy⟩ := exists_opposite hs' (onUnion_of_lrCoeff hs' (by rw [hc']; exact one_ne_zero))
-    hw he.2
+  obtain ⟨h, hx⟩ := exists_opposite hs (onUnion_of_one hc) hr he.1
+  obtain ⟨m, hy⟩ := exists_opposite hs' (onUnion_of_one hc') hw he.2
   have hm : μ.size < m := by simpa only [size_transpose] using hy.1
   have hle := mixed_size_le hr hw ⟨le_rfl, by rw [length, colLen_transpose]⟩ hs hc hx hy
   simp only [size_dilate, hs] at hle
@@ -153,12 +161,9 @@ theorem obstruction_or_transpose (ha : 0 < μ.size) (hb : 0 < ν.size)
     relativeX μ ν lam μ.size ν.size ∉ WGA.tanAt (unionIdeal μ ν lam) 0 ∨
       relativeX μ.transpose ν.transpose lam.transpose μ.transpose.size ν.transpose.size ∉
         WGA.tanAt (unionIdeal μ.transpose ν.transpose lam.transpose) 0 := by
-  have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm
-  rcases detecting_or_transpose ha hb hc with he | he
-  · exact Or.inl (he.not_tangent hs (onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero)))
-  · have hs' : lam.transpose.size = μ.transpose.size + ν.transpose.size := by
-      simp only [size_transpose, hs]
-    exact Or.inr (he.not_tangent hs' (onUnion_of_lrCoeff hs'
-      (by rw [gutschwager2011_sec_2_conjugation, hc]; exact one_ne_zero)))
+  rcases detecting_or_transpose ha hb hc with h | h
+  · exact Or.inl (h.not_tangent (lrCoeff_eq_one_size hc).symm (onUnion_of_one hc))
+  · have hc' := (gutschwager2011_sec_2_conjugation μ ν lam).trans hc
+    exact Or.inr (h.not_tangent (lrCoeff_eq_one_size hc').symm (onUnion_of_one hc'))
 
 end UnionCorr.StanleySmooth.Horn

@@ -77,9 +77,7 @@ Lemma 10.140.2, implication (1) to (4), Tag 00TS. -/
 theorem smooth_tripleChart (μ ν lam : YoungDiagram) :
     Algebra.Smooth ℂ (TripleChartRing μ ν lam) := by
   let A := TripleChartRing μ ν lam
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) :=
-    Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : Algebra.FinitePresentation ℂ A := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   refine ⟨Algebra.smoothLocus_eq_univ_iff.mp (Set.eq_univ_iff_forall.mpr fun p => ?_), inferInstance⟩
   obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal p.asIdeal p.isPrime.ne_top

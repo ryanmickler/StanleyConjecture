@@ -108,8 +108,7 @@ private theorem tripleChart_height_ge_of_dimension {μ ν lam : YoungDiagram}
     (hm : m + n ≤ 2 * (μ.size + ν.size + lam.size))
     (hd : ringKrullDim (TripleChartRing μ ν lam ⧸ p.asIdeal) ≤ (n : WithBot ℕ∞)) : (m : ℕ∞) ≤ p.asIdeal.height := by
   let A := TripleChartRing μ ν lam
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) := Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   have hp := nilradical_prime_tripleChart μ ν lam
   apply height_ge_of_component_dimension ℂ A (I := (⊥ : Ideal A).radical)
     (p.isPrime.isRadical.radical_le_iff.mpr bot_le) m n _ hd
@@ -142,9 +141,7 @@ theorem regular_tripleChart_atMaximal_iff_cotangent_le {μ ν lam : YoungDiagram
       Module.finrank (IsLocalRing.ResidueField (Localization.AtPrime m))
         (IsLocalRing.CotangentSpace (Localization.AtPrime m)) ≤ 2 * (μ.size + ν.size + lam.size) := by
   let A := TripleChartRing μ ν lam
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) :=
-    Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
   rw [IsRegularLocalRing.iff_finrank_cotangentSpace, ringKrullDim_tripleChart_atMaximal]
   constructor

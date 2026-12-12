@@ -8,12 +8,17 @@ import StanleyConj.SmoothHornFixedDecomposition
 /-!
 # Induction on the number of output boxes
 
-This implements the binary splitting argument of §§3–4 in
-`notes/smoothness_horn_resolvent.md` (11 December 2026). The induction treats
-all abscissa-fixed points in a chart. It proves positivity of the chart
-coefficient together with isotropy when the coefficient is one. At the
-monomial point the Horn obstruction first gives a split in one of the
-two coordinate orientations if isotropy fails.
+The induction in §§3–4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+has two conclusions at each point fixed by scaling the abscissa. Its chart
+has positive Schur coefficient, and if this coefficient is one then its
+full tangent space is isotropic.
+
+* `of_split` uses the induction hypothesis twice. Positivity lets us apply
+  the row-union inequality before asking for isotropy of either factor.
+* `isotropic_origin` proves isotropy at the monomial point. A failure would
+  produce a split point of the same size, already covered by `of_split`.
+* `fixed_conclusion` treats the remaining single-support points by translation
+  to the origin. Only the two smaller outputs require recursive calls.
 -/
 
 noncomputable section
@@ -50,19 +55,13 @@ theorem one_of_positive_le_one (hs : lam.size = μ.size + ν.size)
   let r := lam.length + 1
   let w := lam.rowLen 0 + 1
   have hl : Fits r w lam := ⟨Nat.le_succ _,Nat.le_succ _⟩
-  obtain ⟨hm,hn⟩ := fits_of_positive hs hp hl
-  obtain ⟨d,hd,-⟩ := belkale_0511664v1_sec_3_5_sections (Equiv.refl (Fin r))
+  obtain ⟨hm, hn⟩ := fits_of_positive hs hp hl
+  obtain ⟨d, hd,-⟩ := belkale_0511664v1_sec_3_5_sections (Equiv.refl (Fin r))
     (Equiv.refl (Fin w)) (Nat.succ_pos _) (Nat.succ_pos _) hm hn hl hs hp
   rw [← hd] at hp hle ⊢
   have h : 0 < d := by exact_mod_cast hp
   have h' : d ≤ 1 := by exact_mod_cast hle
   rw [show d = 1 by omega, Nat.cast_one]
-
-/-- The product trace form vanishes on every pair of tangent vectors to
-the reduced correspondence at this chart point. -/
-def IsotropicAt (μ ν lam : YoungDiagram) (z : TVar μ ν lam → ℂ) : Prop :=
-  ∀ v ∈ tanAt (unionIdeal μ ν lam) z, ∀ w ∈ tanAt (unionIdeal μ ν lam) z,
-    sympT μ ν lam v w = 0
 
 /-- The induction conclusion for all abscissa-fixed points of output
 size `n`. Each such chart has a positive coefficient. At coefficient
@@ -70,33 +69,40 @@ one all its fixed points have isotropic tangent spaces. -/
 def FixedConclusion (n : ℕ) : Prop :=
   ∀ {μ ν lam : YoungDiagram}, lam.size = n → 0 < lam.size →
     lam.size = μ.size + ν.size → ∀ z ∈ zeroLocus ℂ (unionIdeal μ ν lam),
-    (∀ i, wT μ ν lam i .e1 ≠ 0 → z i = 0) →
+    XFixedTriple z →
     0 < lrCoeff μ ν lam ∧ (lrCoeff μ ν lam = 1 → IsotropicAt μ ν lam z)
 
-/-- A split fixed point satisfies both conclusions by the induction
-hypothesis on each smaller output. Additivity of column lengths bounds
-both local coefficients, and étale lifting adds the two isotropy identities. -/
+/-- In a split with positive coefficients on both blocks, each coefficient
+is at most the coefficient of the original triple. Apply Gutschwager's
+row-union inequality once in each order, using additivity of column lengths. -/
+theorem FixedSplit.coeff_bounds
+    {z : TVar μ ν lam → ℂ} {x : TVar μ₁ ν₁ lam₁ → ℂ} {y : TVar μ₂ ν₂ lam₂ → ℂ}
+    (s : FixedSplit z x y) (ha : 0 < lrCoeff μ₁ ν₁ lam₁) (hb : 0 < lrCoeff μ₂ ν₂ lam₂) :
+    lrCoeff μ₁ ν₁ lam₁ ≤ lrCoeff μ ν lam ∧ lrCoeff μ₂ ν₂ lam₂ ≤ lrCoeff μ ν lam := by
+  refine ⟨gutschwager2011_lem_3_1_row_union ha.ne' hb.ne' s.cm s.cn s.cl, ?_⟩
+  exact gutschwager2011_lem_3_1_row_union hb.ne' ha.ne'
+    (fun j => (s.cm j).trans (Nat.add_comm _ _))
+    (fun j => (s.cn j).trans (Nat.add_comm _ _))
+    (fun j => (s.cl j).trans (Nat.add_comm _ _))
+
+/-- A split fixed point has positive coefficient. If the coefficient is
+one, both smaller coefficients are one by integrality. The étale comparison
+then adds the two isotropy identities. -/
 theorem of_split (ih : ∀ n < lam.size, FixedConclusion n)
     (hs : lam.size = μ.size + ν.size)
     {z : TVar μ ν lam → ℂ} {x : TVar μ₁ ν₁ lam₁ → ℂ} {y : TVar μ₂ ν₂ lam₂ → ℂ}
     (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) (s : FixedSplit z x y) :
     0 < lrCoeff μ ν lam ∧ (lrCoeff μ ν lam = 1 → IsotropicAt μ ν lam z) := by
-  obtain ⟨hx,hy,hiso⟩ := etale_split hs s.hm s.hn s.hl hz s.h₁ s.h₂ s.h₃ s.h₄ s.h₅ s.h₆ s.h₇
-  have hsmall : lam₁.size < lam.size ∧ lam₂.size < lam.size := by
-    rw [s.hl]
-    exact ⟨Nat.lt_add_of_pos_right s.hp₂, Nat.lt_add_of_pos_left s.hp₁⟩
-  obtain ⟨ha,hax⟩ := ih _ hsmall.1 rfl s.hp₁ s.hs₁ x hx s.hf₁
-  obtain ⟨hb,hby⟩ := ih _ hsmall.2 rfl s.hp₂ s.hs₂ y hy s.hf₂
-  have h₁ := gutschwager2011_lem_3_1_row_union ha.ne' hb.ne' s.cm s.cn s.cl
-  have h₂ : lrCoeff μ₂ ν₂ lam₂ ≤ lrCoeff μ ν lam :=
-    gutschwager2011_lem_3_1_row_union hb.ne' ha.ne'
-      (fun j => (s.cm j).trans (Nat.add_comm _ _))
-      (fun j => (s.cn j).trans (Nat.add_comm _ _))
-      (fun j => (s.cl j).trans (Nat.add_comm _ _))
-  refine ⟨ha.trans_le h₁, fun hc => ?_⟩
-  rw [hc] at h₁ h₂
-  exact hiso (hax (one_of_positive_le_one s.hs₁ ha h₁))
-    (hby (one_of_positive_le_one s.hs₂ hb h₂))
+  obtain ⟨hx, hy, combine⟩ := etale_split hs s.hm s.hn s.hl hz s.h₁ s.h₂ s.h₃ s.h₄ s.h₅ s.h₆ s.h₇
+  have hleft : lam₁.size < lam.size := s.hl.symm ▸ Nat.lt_add_of_pos_right s.hp₂
+  have hright : lam₂.size < lam.size := s.hl.symm ▸ Nat.lt_add_of_pos_left s.hp₁
+  obtain ⟨ha, isoLeft⟩ := ih _ hleft rfl s.hp₁ s.hs₁ x hx s.hf₁
+  obtain ⟨hb, isoRight⟩ := ih _ hright rfl s.hp₂ s.hs₂ y hy s.hf₂
+  obtain ⟨hle, hre⟩ := s.coeff_bounds ha hb
+  refine ⟨ha.trans_le hle, fun hc => ?_⟩
+  rw [hc] at hle hre
+  exact combine (isoLeft (one_of_positive_le_one s.hs₁ ha hle))
+    (isoRight (one_of_positive_le_one s.hs₂ hb hre))
 
 /-- A Horn obstruction forces isotropy at the monomial point when the
 smaller fixed loci satisfy the induction conclusion. The nonzero trace
@@ -107,11 +113,12 @@ theorem isotropic_of_obstruction (ih : ∀ n < lam.size, FixedConclusion n)
     IsotropicAt μ ν lam 0 := by
   intro v hv w hw
   by_contra hb
-  have hon := onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero)
-  obtain ⟨z,hz,hf,ht,x,hx,y,hy,hn⟩ := separated_of_nonisotropic hs hon hne hv hw hb
-  rcases fixed_decomposition hp hz hf with ⟨_,_,he,-⟩ | ⟨_,_,_,_,_,_,_,_,s⟩
-  · exact ht he
-  · exact hn ((of_split ih hs hz s).2 hc x hx y hy)
+  obtain ⟨z, hz, hf, htrace, x, hx, y, hy, hpair⟩ :=
+    separated_of_nonisotropic hs (onUnion_of_one hc) hne hv hw hb
+  rcases fixed_decomposition hp hz hf with ⟨_, _, hzero, -⟩ | ⟨_, _, _, _, _, _, _, _, s⟩
+  · exact htrace hzero
+  · have hiso := (of_split ih hs hz s).2 hc
+    exact hpair (hiso x hx y hy)
 
 /-- A nonempty diagram contains at least one cell. -/
 theorem size_pos_of_ne_bot (h : μ ≠ ⊥) : 0 < μ.size := by
@@ -126,18 +133,17 @@ theorem isotropic_origin (ih : ∀ n < lam.size, FixedConclusion n)
     (hc : lrCoeff μ ν lam = 1) : IsotropicAt μ ν lam 0 := by
   have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm
   by_cases he : μ = ⊥ ∨ ν = ⊥
-  · have hon := onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero)
-    exact (smoothAtDim_iff_tanAt_isotropic hs hon).mp
+  · exact (smoothAtDim_iff_tanAt_isotropic hs (onUnion_of_one hc)).mp
       (smoothAtDim_of_lrCoeff_eq_one_of_bot hc he)
-  obtain ⟨hm,hn⟩ := not_or.mp he
+  obtain ⟨hm, hn⟩ := not_or.mp he
   have ha := size_pos_of_ne_bot hm
   have hb := size_pos_of_ne_bot hn
   rcases obstruction_or_transpose ha hb hc with h | h
   · exact isotropic_of_obstruction ih (by omega) hs hc h
-  · apply isotropic_of_transpose
-    exact isotropic_of_obstruction (by rw [size_transpose]; exact ih)
-      (by rw [size_transpose]; omega) (by simp only [size_transpose, hs])
-      (by rw [gutschwager2011_sec_2_conjugation, hc]) h
+  · have hc' := (gutschwager2011_sec_2_conjugation μ ν lam).trans hc
+    apply isotropic_of_transpose
+    exact isotropic_of_obstruction (by simpa only [size_transpose] using ih)
+      (by rw [size_transpose]; omega) (lrCoeff_eq_one_size hc').symm hc' h
 
 /-- Strong induction on the number of output boxes proves the fixed
 point conclusion. A point supported at one ordinate is a translate of
@@ -148,8 +154,8 @@ theorem fixed_conclusion (n : ℕ) : FixedConclusion n := by
     intro μ ν lam he hp hs z hz hf
     subst n
     rcases fixed_decomposition hp hz hf with
-      ⟨P,hP,_,hμ,hν,hl⟩ | ⟨_,_,_,_,_,_,_,_,s⟩
-    · obtain ⟨hon,ht⟩ := move_to_origin hz hP hμ hν hl
+      ⟨P, hP, _, hμ, hν, hl⟩ | ⟨_, _, _, _, _, _, _, _, s⟩
+    · obtain ⟨hon, ht⟩ := move_to_origin hz hP hμ hν hl
       exact ⟨positive_of_onUnion hs hon, fun hc => ht (isotropic_origin ih hc)⟩
     · exact of_split ih hs hz s
 
@@ -160,8 +166,7 @@ The tangent criterion turns the isotropy conclusion into smoothness. -/
 theorem smoothAtDim_of_one (hc : lrCoeff μ ν lam = 1) :
     KTT.SmoothAtDim (μ, ν, lam) (2 * lam.size) := by
   have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm
-  have hon := onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero)
-  exact (smoothAtDim_iff_tanAt_isotropic hs hon).mpr
+  exact (smoothAtDim_iff_tanAt_isotropic hs (onUnion_of_one hc)).mpr
     (isotropic_origin (fun n _ => fixed_conclusion n) hc)
 
 end UnionCorr.StanleySmooth.Horn

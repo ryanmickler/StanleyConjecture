@@ -39,8 +39,6 @@ local notation "forms" => orderedFibreInvariantCochains (ι := Cell μ) (κ := C
 local notation "δ" => orderedFibreInvariantDifferential (ι := Cell μ) (κ := Cell ν) p p₁ p₂
 local notation "K" => orderedFibreDualKoszulComplex (ι := Cell μ) (κ := Cell ν) p p₁ p₂
 local notation "t" => orderedFamilyDualTorus b p p₁ p₂ ho hi
-local notation "pt" => monomialChartPoint
-local notation "L" => orderedFibreDualKoszulComplex (ι := Cell μ) (κ := Cell ν) (pt lam) (pt μ) (pt ν)
 local notation "F" => fixedDualKernelTorus (ι := Cell μ) (κ := Cell ν) μ ν lam
 
 /-- The transported Tor character equals the alternating trace on the
@@ -50,23 +48,9 @@ of twice the total number of labels. -/
 theorem torEuler_eq_fixed_terms (U : UnionResolutionChart μ ν lam) (z : PlaneTorus) :
     U.torEuler z = ∑ i ∈ Finset.range (2 * (μ.size + ν.size) + 1),
       (-1 : ℂ)^i * LinearMap.trace ℂ _ ((F z).f i).hom := by
-  let S := Localization.Away U.denom
-  let := U.finiteType
-  let := regular_tripleChart_localization (S := S) (.powers U.denom)
-  let := U.freeOutput
-  let := U.freeInputs
-  have hf (i : ℕ) : Module.Finite ℂ ((L).X i) := by
-    let := finite_orderedFibreInvariantCochains (ι := Cell μ) (κ := Cell ν) (pt lam) (pt μ) (pt ν) i
-    change Module.Finite ℂ (Module.Dual ℂ
-      (orderedFibreInvariantCochains (ι := Cell μ) (κ := Cell ν) (pt lam) (pt μ) (pt ν) i))
-    infer_instance
-  have htop : Limits.IsZero ((L).X (2 * (μ.size + ν.size) + 1)) :=
-    isZero_orderedDualKoszulTerm_above_dimension (pt lam) (pt μ) (pt ν) _ (by simp [Cell, YoungDiagram.size])
-  rw [alternating_trace_eq_homology L (F z) hf _ htop, UnionResolutionChart.torEuler]
-  apply Finset.sum_congr rfl
-  intro i _
-  exact congrArg ((-1 : ℂ)^i * ·) (unionMonomialFibreTorus_trace (S := S)
-    U.denom U.split U.firstCell U.secondCell U.atPoint i z)
+  rw [U.torEuler_eq_fixedHomology]
+  simpa only [Fintype.card_coe, YoungDiagram.size] using
+    fixedDualHomology_eulerTrace_eq_terms (ι := Cell μ) (κ := Cell ν) μ ν lam z
 
 set_option maxHeartbeats 1400000 in
 /-- The actual degree-zero term admits an equivariant surjection to the
@@ -87,9 +71,7 @@ theorem exists_localUnion_augmentation (U : UnionResolutionChart μ ν lam) :
 chart algebras are of finite type and this property of the ring passes
 to the localization. -/
 theorem localTriple_noetherian : IsNoetherianRing R := by
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) :=
-    Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
   exact IsLocalization.isNoetherianRing (m).primeCompl R inferInstance
 

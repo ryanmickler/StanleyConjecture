@@ -1,5 +1,6 @@
 import StanleyConj.SmoothTangentCriterion
 import StanleyConj.UnionDimLowerBound
+import StanleyConj.UnionChartFamily
 
 /-!
 # Equations for the union ideal before linearisation
@@ -22,6 +23,32 @@ open WGA SmoothLag ChartBasis
 noncomputable section
 
 variable {μ ν lam : YoungDiagram} (e : Cell lam ≃ Cell μ ⊕ Cell ν)
+
+/-- Over any commutative ℂ-algebra, a tuple satisfying the product chart
+equations gives three Hilbert chart points. This also applies to the
+universal tuple over the coordinate ring of the reduced union. -/
+theorem chart_points_of_chartIdealT_le_ker {A : Type*} [CommRing A] [Algebra ℂ A]
+    {u : TVar μ ν lam → A} (h : chartIdealT μ ν lam ≤ RingHom.ker (aeval u).toRingHom) :
+    IsChartPoint μ (u ∘ Sum.inl) ∧ IsChartPoint ν (u ∘ Sum.inr ∘ Sum.inl) ∧
+      IsChartPoint lam (u ∘ Sum.inr ∘ Sum.inr) := by
+  simp only [chartIdealT, sup_le_iff, Ideal.map_le_iff_le_comap] at h
+  have chart {ρ : YoungDiagram} {i : ChartVar ρ → TVar μ ν lam}
+      (hi : chartIdeal ρ ≤ (RingHom.ker (aeval u).toRingHom).comap (rename i)) :
+      IsChartPoint ρ (u ∘ i) := by
+    apply (chartIdeal_le_ker_aeval _).mp
+    intro f hf
+    have he : aeval u (rename i f) = 0 := hi hf
+    rw [aeval_rename] at he
+    exact he
+  exact ⟨chart h.1.1, chart h.1.2, chart h.2⟩
+
+/-- Each projection of a point on the reduced union lies in its Hilbert
+chart. This holds on the boundary where the two inputs meet. -/
+theorem Horn.chart_points_of_closed_union {z : TVar μ ν lam → ℂ}
+    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) :
+    IsChartPoint μ (comp1 z) ∧ IsChartPoint ν (comp2 z) ∧ IsChartPoint lam (comp3 z) :=
+  chart_points_of_chartIdealT_le_ker (u := z)
+    (fun f hf => hz f (chartIdealT_le_unionIdeal μ ν lam hf))
 
 /-- The three chart ideals and the entries of `(blk d) P - P M_λ(d)`. -/
 def graphIdeal : Ideal (MvPolynomial (TVar μ ν lam) ℂ) :=
@@ -46,17 +73,8 @@ theorem mem_unionSet_iff_graph {z : TVar μ ν lam → ℂ} :
       (UnionDim.eval_detPT e z).symm ▸ det_PT_ne_zero e hz⟩
   rintro ⟨hj, hd⟩
   rw [UnionDim.eval_detPT] at hd
-  have hc : chartIdealT μ ν lam ≤ WGA.ptIdeal z :=
-    fun f hf => mem_ptIdeal.mpr (hj f (Ideal.mem_sup_left hf))
-  rw [chartIdealT, sup_le_iff, sup_le_iff, Ideal.map_le_iff_le_comap,
-    Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap] at hc
-  have chart {ρ : YoungDiagram} {ι : ChartVar ρ → TVar μ ν lam}
-      (h : chartIdeal ρ ≤ (WGA.ptIdeal z).comap (rename ι)) : IsChartPoint ρ (z ∘ ι) := by
-    apply isChartPoint_of_eval
-    intro f hf
-    simpa only [eval_rename] using mem_ptIdeal.mp (h hf)
-  have h1 := chart hc.1.1
-  have h2 := chart hc.1.2
+  obtain ⟨h1, h2, -⟩ := chart_points_of_chartIdealT_le_ker (u := z)
+    (fun f hf => hj f (Ideal.mem_sup_left hf))
   have hint (d : Dir) : ET e z d = 0 := by
     rw [← ChartNum.eval_comp_X z, ← map_ET]
     ext b c

@@ -118,6 +118,26 @@ theorem fixedDualTerm_trace_eq_block_average (n : ℕ) (t : PlaneTorus) :
   rw [havg, map_smul, map_sum]
   rfl
 
+/-- The fixed dual complex and its homology have the same alternating
+torus trace. Each label contributes two Koszul directions, so the term
+above twice the number of labels vanishes. The block average and the
+finite-jet calculation use this same truncation of Hopf's trace formula. -/
+theorem fixedDualHomology_eulerTrace_eq_terms (t : PlaneTorus) :
+    let m := 2 * (Fintype.card ι + Fintype.card κ)
+    ∑ n ∈ Finset.range (m+1), (-1 : ℂ)^n * LinearMap.trace ℂ _
+        (fixedDualHomologyTorus (ι := ι) (κ := κ) μ ν lam n t) =
+      ∑ n ∈ Finset.range (m+1), (-1 : ℂ)^n * LinearMap.trace ℂ _
+        ((fixedDualKernelTorus (ι := ι) (κ := κ) μ ν lam t).f n).hom := by
+  intro m
+  let F := fixedDualKernelTorus (ι := ι) (κ := κ) μ ν lam t
+  have hf (n : ℕ) : Module.Finite ℂ ((L).X n) := by
+    let := finite_orderedFibreInvariantCochains (ι := ι) (κ := κ) p p₁ p₂ n
+    change Module.Finite ℂ (Module.Dual ℂ (orderedFibreInvariantCochains (ι := ι) (κ := κ) p p₁ p₂ n))
+    infer_instance
+  have htop : Limits.IsZero ((L).X (m+1)) :=
+    isZero_orderedDualKoszulTerm_above_dimension p p₁ p₂ _ (Nat.lt_succ_self _)
+  exact (alternating_trace_eq_homology L F hf m htop).symm
+
 open Classical in
 /-- The alternating torus character of the fixed-point homology equals the
 finite block average of traces on the full ordered cochains. The sum stops
@@ -133,14 +153,7 @@ theorem fixedDualHomology_eulerTrace_eq_block_average (t : PlaneTorus) :
             ((fixedOrderedCochainTorus (ι := ι) (κ := κ) μ ν lam n t⁻¹).comp
               (orderedCochainRepresentation p p₁ p₂ n g))) := by
   intro m
-  let F := fixedDualKernelTorus (ι := ι) (κ := κ) μ ν lam t
-  have hf (n : ℕ) : Module.Finite ℂ ((L).X n) := by
-    let := finite_orderedFibreInvariantCochains (ι := ι) (κ := κ) p p₁ p₂ n
-    change Module.Finite ℂ (Module.Dual ℂ (orderedFibreInvariantCochains (ι := ι) (κ := κ) p p₁ p₂ n))
-    infer_instance
-  have htop : Limits.IsZero ((L).X (m+1)) :=
-    isZero_orderedDualKoszulTerm_above_dimension p p₁ p₂ _ (Nat.lt_succ_self _)
-  refine (alternating_trace_eq_homology L F hf m htop).symm.trans ?_
+  refine (fixedDualHomology_eulerTrace_eq_terms (ι := ι) (κ := κ) μ ν lam t).trans ?_
   apply Finset.sum_congr rfl
   intro n _
   exact congrArg ((-1 : ℂ)^n * ·) (fixedDualTerm_trace_eq_block_average (ι := ι) (κ := κ) μ ν lam n t)

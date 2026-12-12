@@ -17,6 +17,14 @@ that themselves contain `sorry`.
   `sorry` dependencies are listed separately.
 * **Stated**: a proposition with no proof in this library. Defining it does not add an axiom.
 
+**Reading the figures**
+
+The Young diagrams use French notation, with the longest row at the bottom.
+Blue U and green L denote upper and lower hooks. When two diagrams appear above a
+line and one below, the letters show the states used in the hook ratio. Multiplying
+by the output norm replaces every denominator hook with its opposite hook in the
+integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L81).
+
 ## Stanley's conjectures
 
 ### Conjecture 8.3 for `ν = (2, 1^k)`
@@ -48,6 +56,25 @@ All nine `sorry` dependencies are in the geometric case. None assumes a case of 
   form in the classes of the strata closures, and its proof, are ours) and Nakajima's Jack fixed-point
   theorem (arXiv:1401.6782v1, Theorem 3.18, through our dictionary).
 
+#### Five skew shapes
+
+Fix $\mu=\nu=(2,1)$, so $k=1$. Each diagram shows a possible output $\lambda$.
+The three plus signs mark $\lambda/\mu$, and $c$ denotes the Schur coefficient.
+
+![Single-column, two-column and three-column strips, a domino with one more box, and a row of three boxes](docs/hook-cases.svg)
+
+In the first three diagrams the skew cells form a vertical strip. Each occupied
+column gives one choice for the last box in the double Pieri rule. Subtracting
+the vertical-strip term leaves $c=0,1,2$, respectively. The fourth diagram
+allows only the right end of the domino as the last box. In the fifth, deleting
+one box still leaves two in the same row. These counts explain the case split
+in [`Hook21Target.lean`](StanleyConj/Hook21Target.lean). The third shape is the
+[Petersen example](#micklers-26-term-petersen-sum).
+
+These counts follow Mickler's $L$ rule in *Macdonald Littlewood–Richardson coefficients
+via congruences* (`wall_factorization_2.tex`, 7 December 2026, Lemma 2.3,
+pp. 1–2). Proposition 2.5 gives the double Pieri formula.
+
 ### Stanley's Conjecture 8.5
 
 **Proved, up to eight cited results.** For any triple of Schur multiplicity one, the
@@ -55,13 +82,19 @@ integral Jack pairing factors into one hook per box of the three diagrams. Exact
 `λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
 also give a single weight-zero diagram for the Jack and Macdonald pairings.
 
-The [proof of Statement (S)](notes/smoothness_horn_resolvent.md) establishes smoothness of
-the union correspondence at every such monomial point. A tight Horn inequality excludes
-relative translation in at least one orientation. If the tangent space were nonisotropic,
-a polynomial vector field would produce a fixed point with the same defect and at least
-two support ordinates. Splitting the support reduces the question to smaller triples of
-multiplicity one. The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean)
-and the [Jack limit](StanleyConj/MacStanleyC1.lean) then give both conclusions.
+[Statement (S)](notes/smoothness_horn_resolvent.md#reading-the-lean-proof) says that
+the union correspondence is smooth at every such monomial point. The proof reduces
+smoothness to the vanishing of the trace pairing on the tangent space.
+With two nonempty inputs, a tight Horn inequality rules out relative translation
+in at least one coordinate direction. If two tangent vectors had nonzero pairing,
+a polynomial vector field would give another such pair at a point whose support
+splits into two groups. The [induction](notes/smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product)
+shows that both smaller coefficients are one and both smaller pairings vanish.
+Since the pairings add, this is a contradiction. An empty input gives a diagonal.
+
+The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean) gives the
+Macdonald diagram. The [Jack limit](StanleyConj/MacStanleyC1.lean#L257) then gives
+the hook product and both counts.
 
 The five final declarations use the three cited inputs of [Statement F_K](#statement-f_k)
 and five more published statements. Their Lean formulations appear in the linked files.
@@ -73,6 +106,38 @@ and five more published statements. Their Lean formulations appear in the linked
 | [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) preserves multiplicity one. |
 | [Gutschwager, v3, §2](https://arxiv.org/pdf/0904.4778v3#page=3) | [Conjugation](StanleyConj/SmoothHornDilation.lean) preserves the coefficient. The source records this known symmetry without proof. |
 | [Gutschwager, v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) | [Row union](StanleyConj/SmoothHornInduction.lean) of positive triples bounds each factor's coefficient by the total coefficient. |
+
+#### Six hooks and the Jack limit
+
+Take $T=((1),(2);(2,1))$ as in R. Mickler, *Macdonald Littlewood–Richardson
+coefficients via congruences* (`wall_factorization_2.tex`, 7 December 2026,
+Definition 2.6, p. 3, and Example 8.1, pp. 50–51). In the hook ratio the inputs have
+states U and UL. The output has UU in its bottom row and L above. The diagram
+has weight zero because each side of the ratio has one L.
+
+For the integral pairing, reverse the output states. The picture shows the
+**factors after this reversal**. Each arrow gives the Jack limit of one
+Macdonald hook divided by $1-t$.
+
+![Six factors in French notation. The two inputs give U, U, L and the output gives L, L, U.](docs/six-hooks.svg)
+
+For a box with arm $a$ and leg $\ell$, the upper Macdonald hook is
+$1-q^{a+1}t^\ell$ and the lower one is $1-q^a t^{\ell+1}$.
+For example, the bottom-left output cell has $a=\ell=1$. Its lower hook
+is $1-qt^2$. Multiplication over all six cells gives the integral pairing
+
+$$ G_{T}(q,t) := \langle J_{(1)}\,J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
+
+Use [Ben Dali and D'Adderio, v2, equations (35)–(36) and Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2)
+with $q=1+\alpha\gamma$ and $t=1+\gamma$. Cancelling one factor of $1-t$
+per cell gives
+
+$$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bigl(\alpha+2+(1+2\alpha)\gamma+\alpha\gamma^2\bigr). $$
+
+The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
+The displayed factorization gives nonnegative integer coefficients for this
+example. [Polynomiality and specialization](#polynomiality-for-all-triples)
+hold for all triples. The library leaves general nonnegativity open.
 
 ### Jack Stanley sums
 
@@ -97,16 +162,7 @@ A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`,
 `σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
 the three congruences in `R` are:
 
-$$
-\begin{aligned}
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}.
-\end{aligned}
-$$
+$$ \begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned} $$
 
 See [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean).
 
@@ -118,6 +174,35 @@ Laurent property (Proposition 6), and the dual-Laurent skew-sum lemma (Lemma 8);
 [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean) and
 [`MacSkewDualityMain.lean`](StanleyConj/MacSkewDualityMain.lean).
 
+### A pivot at the Petersen triple
+
+Keep $\mu=\nu=(2,1)$ and move the last box of the bottom row of $(3,2,1)$
+to a new fourth row. The outlined bottom-left box stays in place. Its arm decreases by
+one and its leg increases by one, so its old lower hook equals its new upper
+hook.
+
+![The amber box moves to the top. At the outlined bottom-left box, arm and leg change from (2,2) to (1,3).](docs/pivot.svg)
+
+Write $G_\lambda$ and $g_\lambda$ for the integral Macdonald and Jack pairings
+with these fixed inputs. We abbreviate $(3,2,1)$ to `321` and $(2,2,1,1)$ to
+`2211`. The output statistics $n(\lambda)$ are 4 and 7. In [Mickler, *Congruences
+of shifted Jack Littlewood–Richardson coefficients*, v3, §3.4, Example 5](https://arxiv.org/html/2606.17822v3#S3.SS4),
+cancelling the common input powers of $t$ gives
+
+$$ t^{-4}G_{321}\equiv t^{-7}G_{2211}\pmod{1-q^2t^3}. $$
+
+Lean derives the [ordinary pairing congruence](StanleyConj/UnionMacWalls.lean#L108)
+from the shifted theorem in matching degree. For Jack, [Mickler, *Hidden Structure*,
+v1, equations (2)–(3)](https://arxiv.org/pdf/2605.10608v1#page=1) gives
+
+$$ g_{321}-g_{2211}=2\alpha^4(1+2\alpha)(3+2\alpha)(\alpha^2+6\alpha-4). $$
+
+At $\alpha=-3/2$ the shared Jack hook vanishes and both values are $1215/4$.
+The move changes the Schur coefficient from two to one. The
+[diagram for `2211`, equation (106)](https://arxiv.org/pdf/2605.10608v1#page=36)
+has U everywhere in the ratio, so the pairing uses six upper input hooks and
+six lower output hooks.
+
 ## Mickler's 26-term Petersen sum
 
 Lean verifies Mickler's formula for the triple `((2, 1), (2, 1); (3, 2, 1))`, which has Schur
@@ -126,17 +211,25 @@ Littlewood–Richardson coefficient 2. The formula is given in
 Lean uses the equivalent form in [*Hidden Structure of Jack Littlewood–Richardson Coefficients*,
 arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v1#page=4):
 
-$$
-\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha
-= 7[D_{\varnothing}]_\alpha
-- 2\sum_{b\in B}[D_{\{b\}}]_\alpha
-+ \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
-$$
+$$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
 
 Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
 [reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
-The ten flip labels form the vertex set `B` of the Petersen graph `Θ`; its
-[fifteen edges](StanleyConj/S6StanleySumsData.lean) select the double flips.
+The ten flip labels form the vertex set `B` of the Petersen graph `Θ`. Its
+[fifteen edges](StanleyConj/S6StanleySumsData.lean#L384) select the double flips.
+
+![The Petersen graph and the reference diagram with b₃, c₁ and c₆ outlined](docs/petersen.svg)
+
+Mickler groups three cells into one vertex in [*Hidden Structure*, v1, equations
+(12)–(16), pp. 4–5](https://arxiv.org/pdf/2605.10608v1#page=4).
+For instance, flipping $\tilde b_3$ changes `b₃` and `c₁` from U to L and `c₆`
+from L to U. That term has multiplier $-2$. The edge from $\tilde b_3$ to
+$c_2$ flips those same three cells and `c₂`, with multiplier $+1$.
+Thus the graph specifies $1+10+15=26$ diagrams. The multipliers sum to
+$7-20+15=2$, the Schur coefficient. The Jack sum gives the polynomial
+in [Mickler, *The Stanley conjecture revisited*, v3, Example 1.2](https://arxiv.org/pdf/2401.01582v3#page=2).
+
+$$ g_{21,21;321} = 6\alpha^4(2+\alpha)(1+2\alpha)(2+11\alpha+2\alpha^2). $$
 
 | Result at the base triple | Lean declaration | Status |
 |---|---|---|
@@ -150,13 +243,55 @@ separate presentation of both pairings at the same triple (`jackPair_eq_directJa
 ([*Hidden Structure*, Conjecture 1.7, Eq. (11)](https://arxiv.org/pdf/2605.10608v1#page=4))
 remains open in Lean for arbitrary parameters.
 
+### A window with 13 output boxes
+
+Mickler's *Macdonald Littlewood–Richardson coefficients via congruences*
+(`wall_factorization_2.tex`, 7 December 2026, Example 2.20 and Figure 1,
+pp. 8–9) gives a larger triple with the same Schur coefficient two.
+
+$$ E_3 := \bigl((3,2,2,1),(2,1,1,1);(4,3,3,1,1,1)\bigr). $$
+
+![The twelve white cells of the 13-box example match the staircase cells. The fourteen exterior cells have upper or lower states.](docs/staircase-window.svg)
+
+Read rows from the bottom and columns from the left, starting at one. Delete
+row 4 and column 2 of the first input and output. Factoring off the extra
+row of the middle strip component and removing a common row of the second
+input and output leaves the staircase triple. The letters identify the
+twelve cells in the original diagrams that correspond to the core.
+
+The fourteen colored cells give the exterior factor. For example, the
+second box in the bottom row of the output has arm and leg both equal
+to two. Its state is L, so in the integral pairing it contributes the
+upper Macdonald hook $1-q^3t^2$, with Jack limit $3\alpha+2$ after
+division by $1-t$.
+
+For the Jack window formula, apply the 26 flip sets to the white cells.
+Compute each hook **in the larger partition**. For instance, the upper
+hook at `c₄` is $4\alpha+5$ in the output, compared with $3\alpha+2$ in
+the staircase. Multiply each core product by the same fourteen exterior
+hooks, reversing output states throughout, and sum with the Petersen
+multipliers to obtain the predicted integral pairing.
+
+**Exact computation.** In [`S6MicklerWindows.lean`](StanleyConj/S6MicklerWindows.lean)
+this is the row family with `(m₁,m₂,m₃,n₁,n₂,r₁,r₂) = (1,0,1,1,0,1,0)`.
+The [Sage check](checks/stanley_examples.py) reads the diagrams and states
+from Lean. For this tuple and the all-zero tuple the predicted pairing
+agrees with both double Pieri and an independent calculation using Jack
+orthogonality. The check uses exact polynomial identities in $\alpha$.
+Of these two cases, the all-zero case also has a Lean proof here.
+
+Run `lake build StanleyConj.S6MicklerWindows` followed by
+`sage -python -B checks/stanley_examples.py` from the repository root.
+This also checks the five Schur coefficients, the six-hook specialization,
+the pivot and the [rectangular window](#a-two-column-window).
+
 ### The extra-row Petersen window family
 
 ![An example from the extra-row family in French notation, with the longest rows at the bottom](docs/petersen-extra-row.svg)
 
 The example sets `m₁, m₂, m₃, n₁, n₂, r₁, r₂` to `1`. Amber shows the added rows.
-Teal marks the cells carrying flip labels; the single
-Petersen vertex `b3~` flips `b3`, `c1`, and `c6` together.
+Teal marks the cells with flip labels. The single Petersen vertex `b3~` flips
+`b3`, `c1`, and `c6` together.
 
 For arbitrary nonnegative parameters, set `w = n₁ + n₂ + 2` and `d = n₁ + 2`.
 In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as drawn.
@@ -169,6 +304,97 @@ In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as dr
 
 See [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean) for the shapes and the
 locations of the marked cells at arbitrary parameters.
+
+## Jack pairings with rectangular output
+
+**Proved.** Let $\lambda = (r^s)$ have width $r$ and height $s$. The integral pairing
+of the product $J_\mu\,J_\nu$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
+$\mu$ is the diagram obtained by rotating the remaining cells through 180°.
+For these inputs the pairing factors into four hook products.
+
+$$ g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu) $$
+
+Here $c_\mu$ and $c'_\nu$ are the lower and upper hook products. With rows and
+columns numbered from zero, the factor of $h_1^\lambda(\mu)$ at cell $(i,j)$ is
+the leg in $\mu$ plus $\left(r-j\right)\,\alpha$. The factor of $h_2^\lambda(\nu)$ is $s-i+j\,\alpha$.
+
+W. Cai and N. Jing, *Jack vertex operators and realization of Jack functions*,
+[arXiv:1108.2007v2](https://arxiv.org/pdf/1108.2007v2#page=13), Theorem 4.7,
+pp. 13–14, use a horizontal Pieri expansion. The Lean proof uses vertical
+Pieri and induction on columns. See
+[`cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`](StanleyConj/CaiJingRectangle.lean).
+
+**Two explicit Stanley diagrams.** P. Alexandersson and R. Mickler,
+*New cases of the Strong Stanley Conjecture*,
+[arXiv:2309.13870v3](https://arxiv.org/pdf/2309.13870v3#page=4), Theorem 1.6,
+equations (5)–(6), p. 4, specify the hooks for this pairing. The
+[Lean construction](StanleyConj/AlexanderssonMicklerRectangle.lean) proves that
+both assignments have weight zero and give the same integral pairing.
+
+| Diagram | State on $\mu$ | State on $\nu$ | Output cells $(i,j)$ in state L |
+|---|---|---|---|
+| `rectangularDiagram` | L | U | Those with $(s-1-i,j)\in\mu$ |
+| `swappedRectangularDiagram` | U | L | Those with $(s-1-i,j)\in\nu$ |
+
+Every other output cell has state U. The pairing uses the opposite hook at
+each output cell. Dividing by the squared norm $j_\lambda$ leaves the stored
+output hooks in the denominator. Write $D_\rho$ for their product when
+$\rho$ determines the reflection. Lean proves both expressions from
+[Corollary 2.8 and equation (21), pp. 14–15](https://arxiv.org/pdf/2309.13870v3#page=14).
+
+$$ g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu} $$
+
+## Union with a rectangle
+
+**Proved.** Let $R = (r^s)$ and let $\mu$ be any partition. Put
+$\lambda := \mu \cup R$ and $\sigma := \mu \cap R$. Write $\bar\sigma$ for
+the rotation of $R\setminus\sigma$ through 180°. Lean proves that the
+integral pairing with output $\lambda$ is nonzero exactly when the second
+input is $\bar\sigma$.
+
+The [rectangular union proof](StanleyConj/AlexanderssonMicklerUnion.lean)
+uses P. Alexandersson and R. Mickler, *New cases of the Strong Stanley
+Conjecture*, [arXiv:2309.13870v3](https://arxiv.org/pdf/2309.13870v3#page=22),
+Corollary 3.6 and Figure 26, pp. 22–23. Let $K$ be the smallest rectangle
+containing the skew shape. Translate $K$ and $\mu\cap K$ to the origin to
+obtain $(k^\ell)$ and $\mu_2$. The Jack coefficient satisfies
+
+$$ g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma} $$
+
+The factor $F$ uses lower hooks to the left of $K$ and upper hooks below
+it, with the hooks of $\mu$ in the numerator and those of $\lambda$ in the
+denominator. All other exterior hooks cancel. If $R$ is already contained in
+$\mu$, the window is empty and $F=1$.
+
+Following R. Mickler, *The Stanley conjecture revisited*,
+[arXiv:2401.01582v3](https://arxiv.org/pdf/2401.01582v3#page=11), Corollary 2.11,
+p. 11, we first apply [locality](StanleyConj/JackWindow.lean), proved here by
+vertical Pieri induction for common initial rows and columns. We then apply
+Cai–Jing inside $K$. [Extending the two diagrams](StanleyConj/JackWindowDiagram.lean)
+gives two explicit weight-zero assignments for the same integral pairing,
+proving [Alexandersson–Mickler Theorem 1.7, p. 4](https://arxiv.org/pdf/2309.13870v3#page=4).
+
+### A two-column window
+
+Take $\mu=(4,2,2,1,1)$ and $R=(3^4)$. The union $\lambda=(4,3,3,3,1)$
+adds the four cells marked +. Rotating them by 180° gives $\nu=(2,1,1)$.
+This is [Mickler, *The Stanley conjecture revisited*, v3, Example 1.16,
+p. 7](https://arxiv.org/pdf/2401.01582v3#page=7).
+
+![The outlined two-by-three window contains two cells of μ and the four added cells. The dotted cells cancel.](docs/rectangular-union.svg)
+
+The smallest window $K$ has two columns and three rows. Translating its
+intersection with $\mu$ to the origin gives $\mu_2=(1,1)$. In the exterior
+ratio $F$, take the three L hooks on the left and the two U hooks below
+from each diagram. The dotted cells have identical hooks and cancel.
+The first fraction comes from the three hooks to the left of the window.
+The second comes from the two hooks below it.
+
+$$ F = \frac{2(\alpha+4)(\alpha+3)}{(2\alpha+4)(2\alpha+3)(2\alpha+2)}\,\frac{2\alpha(3\alpha+2)}{(3\alpha+3)(2\alpha+3)}. $$
+
+The resulting identity is for the **coefficient** in the integral Jack basis.
+
+$$ g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}. $$
 
 ## Polynomiality for all triples
 
@@ -287,8 +513,8 @@ The Jack results are obtained as residues at the Jack limit of the Macdonald one
 
 * The Matveev–Wei rule for triples with Kostka number 1 (`mw_rule_holds`) and their Theorem 1.4 as
   printed (`matveev_wei_2301_06500v1_thm_1_4_as_printed`) are proved.
-* If the Macdonald coefficient of a triple is the value of a Stanley diagram `D`, then `D` has weight
-  `0` (`weight_eq_zero_of_macPair_eq_value`). Proved.
+* If the integral Macdonald pairing is the value of a Stanley diagram `D`, then `D` has weight `0`.
+  Lean proves this for every triple. [`weight_eq_zero_of_macPair_eq_value`](StanleyConj/WeightZero.lean#L283)
 * The Jack analogue is false by an exact [Sage computation](checks/jack_weight_counterexample.sage),
   not a Lean proof. At `T = ((2), (2); (2, 2))`, the coefficient of `J_(2,2)` in `J_(2)²` is
   `2α²/((2α+1)(α+1))`. Multiplying by the squared norm of `J_(2,2)` gives the integral pairing
@@ -313,9 +539,7 @@ See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
 let `[TC_T]_{V_T}` be the torus-equivariant multidegree of the cone in `V_T`. For every
 size-matched triple,
 
-$$
-g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
-$$
+$$ g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}. $$
 
 The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
 the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the
@@ -325,19 +549,17 @@ the strata classes and Nakajima's fixed-point theorem. It turns the geometric ca
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
 `V_T`. At a fixed point on `𝔏`,
 
-$$
-G_T = (-1)^N
-  \left(\prod_{s\in\mu} q^{a_\mu(s)}\right)
-  \left(\prod_{s\in\nu} q^{a_\nu(s)}\right)
-  \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right)
-  \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\ v=t^{-1}},
-$$
+$$ G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}}, $$
 
 where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
 correspondence. Lean proves without `sorry` that Claim K and this vanishing **together** are
 equivalent to the K-theoretic product identity `F_K`
-([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The proof of
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)).
+[From F_K to Claim K](notes/fk_to_claim_k.md) derives the sign and the
+two powers from the fixed classes and the output norm. The
+[examples for outputs (2) and (3)](notes/fk_to_claim_k.md#example-with-a-positive-sign)
+compute both tangent spaces and the resulting hook products. The proof of
 [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean) is independent of the
 jet comparison. Outside the union, an equation becomes invertible near the point.
 The resolved module vanishes there, so the whole derived fibre is zero.
@@ -363,18 +585,20 @@ integral Macdonald product. This includes empty inputs and points off the union.
 | Result | Lean declaration | Cited inputs |
 | --- | --- | --- |
 | Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Ordered-cover flatness and the Stacks criterion |
-| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
 | Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | All three |
 | Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
 
-For nonempty inputs of matching total size, the dual block-invariant Koszul
-complex resolves the union ring on a free chart, including at collisions.
-Finite differences of the jet traces recover the K-polynomials of the union
-tangent cone and the ambient tangent space. The resolution shows that the
-first numerator equals the second multiplied by the alternating Tor character.
-Division by the nonzero ambient factor gives the restriction. The Hall pairing
-then computes the Macdonald coefficient. The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
-explains the unit and vanishing cases.
+For two nonempty inputs the [ordered complex](StanleyConj/UnionFKLocalRestriction.lean)
+resolves the local union ring, including at collisions. Finite differences of
+jet traces identify its alternating Tor character with the relative cone
+restriction. The Hall pairing computes the same character from Macdonald
+functions. [Comparing the two values](StanleyConj/UnionFKDerivedRestriction.lean)
+gives the coefficient identity. Multiplying by the output norm gives Claim K,
+and Proposition C.2 of the union correspondence note gives multiplicativity.
+The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+and [technical reference](notes/haiman_isospectral_details.md) include the unit
+and off-union arguments.
 
 The three transitive admissions are the following published inputs.
 
@@ -411,8 +635,32 @@ weight lattice, Lean proves invariance of the specialized multidegree
 | Model | Proved in Lean | Not proved in Lean |
 |---|---|---|
 | Hook family, `C = 2` | The exterior cube of `GL₆` and signed Plücker duality preserve the cone. The exterior-cube kernel consists of scalar cube roots of unity. Both the full diagonal subgroup and the exterior-cube diagonal torus give GWG `S_6 × Z_2`. The frame WSG is the full group, and the character action gives the zeta substitution. See [`S6GeometricWeyl.lean`](StanleyConj/S6GeometricWeyl.lean), [`S6ExteriorTorus.lean`](StanleyConj/S6ExteriorTorus.lean) and [`frameSymmC2`](StanleyConj/S6StanleySums.lean). | Classification of the full linear stabilizer (`PluckerLinearClassification`). |
-| Hook family, `C > 2`, `n = C + 1` | The lattice group `(S_n × S_n) ⋊ Z_2` embeds in the tangent cone's diagonal normalizer quotient and preserves the frame. The nonidentity element of `Z_2` exchanges the two permutation factors. The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. See [`ZetaGeometricWeyl.lean`](StanleyConj/ZetaGeometricWeyl.lean) and [`ZetaStanleyChambers.lean`](StanleyConj/ZetaStanleyChambers.lean). | The reverse inclusion for the full GWG and WSG. The family theorem does not assert that every Weyl transform is admissible. |
+| Hook family, `C > 2`, `n = C + 1` | [`stripGSGEquivOfCoeff`](StanleyConj/ZetaStripGSG.lean) identifies the full GSG of the matrix cone over ℂ. The group formula appears below. For the matrix cone the GWG relative to the full diagonal subgroup and the WSG of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The graph has the same monomial permutations. The class of the pivot product ab is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. | The identification with the matrix cone for a general triple uses the written germ comparison. The family theorem does not assert that every Weyl transform is admissible. |
 | CASE2, `((3, 2, 1), (2, 2); (4, 3, 2, 1))` | The GWG and WSG of the **explicit quadratic model** are the type `D_6` group of order 23,040. Its action on even-subset labels gives the zeta substitution and preserves the specialized cone class. The proposed zeta weights determine the six family parameters. See [`Case2GeometricWeyl.lean`](StanleyConj/Case2GeometricWeyl.lean) and [`frameSymmCase2`](StanleyConj/Case2StanleySums.lean). | Identification of this model with the reduced tangent cone modulo its vertex space, and realization of the proposed weights by the partition family. |
+
+### The hook matrix cone for C ≥ 3
+
+Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
+common scalar matrices. Write d for the dimension of the shear parameter space.
+The group of complex linear symmetries of the scheme tangent cone of Y at zero is
+
+$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $
+
+[`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
+this group. After removing changes of bases and simultaneous transposition, the map is
+
+$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $
+
+The scalars v and w are nonzero, ℓ is any linear functional, N is any constant
+matrix and R is the trace gradient of a linear combination of the 2 × 2 minors
+of A. The [shear isomorphism](StanleyConj/ZetaStripParameters.lean) gives independent
+additive coordinates on these three parameters. [Transposition](StanleyConj/ZetaStripGSG.lean)
+interchanges the two basis changes and takes their inverse transposes. The proof
+uses the nonzero class of ab and works directly with the scheme ideal.
+[`tcYNoLinear` and `vertSet_eq_zero`](StanleyConj/ZetaStripVertex.lean)
+show that for n ≥ 3 the matrix cone spans the ambient space and has zero vertex. The
+[written proof](notes/strip_gsg.md) also discusses the geometric reduction and
+the separate question of generators for the ideal.
 
 ### Weyl invariance in K-theory
 
@@ -429,7 +677,7 @@ specializations, their normalized pairings agree. There is no hook or chamber hy
 The model comparisons and `UnionMacAll` are explicit hypotheses. The library's proof of
 `UnionMacAll` uses [Statement F_K](#statement-f_k) with its three cited inputs.
 
-## Jack To Macdonald
+## Jack to Macdonald
 
 These statements do not restrict the shape of the input partitions.
 

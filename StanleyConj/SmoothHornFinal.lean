@@ -4,12 +4,21 @@ import StanleyConj.StanleySmoothFinal
 /-!
 # Statement (S) and Stanley's Conjecture 8.5
 
-The last step of §4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
-uses the existing smooth-point comparison for the Macdonald pairing and
-the Jack limit. The membership and product steps use the proof of
-Statement `F_K` in `UnionFKTheorem`. The published inputs to the Horn
-and flag arguments are recorded in `SmoothHornSupport`, `SmoothHornSections`,
-`SmoothHornDilation` and `SmoothHornInduction`.
+Import this module for the five results below. For a specific triple with
+`hc : lrCoeff μ ν lam = 1`, use `Horn.smoothAtDim_of_one hc` to retain
+the dimension `2 * lam.size`. Use `statementS_holds` for the universally
+quantified statement with an existential dimension.
+
+The proof of §4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+uses Statement `F_K` at two points. First, `Horn.onUnion_of_one` places the
+monomial triple on the reduced union correspondence. Next, once isotropy
+gives smoothness, `StanleySmoothFinal` uses the product comparison to obtain
+the Macdonald diagram. The Jack limit gives the hook product and both counts.
+
+For the induction, start with `Horn.fixed_conclusion` in `SmoothHornInduction`.
+The five results use the three published inputs of `UnionFKTheorem` and five
+more in `SmoothHornSupport`, `SmoothHornSections`, `SmoothHornDilation`
+and `SmoothHornInduction`.
 -/
 
 namespace UnionCorr.StanleySmooth

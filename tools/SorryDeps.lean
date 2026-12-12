@@ -4,7 +4,7 @@ import Lean
 /-!
 # Which `sorry`s does a theorem rest on?
 
-Run from `lean/stanley`:
+Run from the repository root:
 
     PATH=$HOME/.elan/bin:$PATH lake env lean tools/SorryDeps.lean
 

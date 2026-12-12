@@ -116,8 +116,7 @@ theorem monomialLocalOrdered_free (U : UnionResolutionChart μ ν lam) :
       Module.Free R (MvPolynomial (Y × Fin 2) R ⧸ Ji) := by
   let : Nonempty (Cell μ) := ⟨U.firstCell⟩
   let : Nonempty (Cell ν) := ⟨U.secondCell⟩
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) := Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
   let : IsNoetherianRing R := IsLocalization.isNoetherianRing (m).primeCompl R inferInstance
   let := orderedSpectrumFibre_finite (ι := Y) p

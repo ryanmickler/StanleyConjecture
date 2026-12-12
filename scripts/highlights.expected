@@ -140,6 +140,54 @@ SymFun.jackPair_integral
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_6_rectangular_diagram
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.jackPair_eq_swappedRectangularDiagram
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_cor_2_8_rectangular_coefficient
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_eq_21_rectangular_coefficients
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.JackWindow.coefficient_crop
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.JackWindow.extend_pairing
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_cor_3_6_rectangular_union
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.jackPair_union_ne_zero_iff
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.rectangularUnion_coefficients
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_7_rectangular_union
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.jackPair_eq_swappedRectangularUnionDiagram
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 SymFun.macdonald1995_vi_sec_10_jack_exists_unique
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -282,11 +330,15 @@ UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds
-UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+UnionCorr.coefK_eq_shiftedLR
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
-UnionCorr.coefK_eq_shiftedLR
+UnionCorr.unionMacAll
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
@@ -357,6 +409,66 @@ UnionCorr.WeylInv.latticeIntoTangentWeyl_injective
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
 UnionCorr.WeylInv.latticeGroupY_le_frameSymm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.tangentWeylEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.frameSymm_lattice_eq
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_not_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_sq_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.HasBlocks.necessary
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.rankOne_preserver
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.stripNormalForm_of_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.mem_linSymm_iff_normalForm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.finrank_shearParameters
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.shearEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.leftRight_ker
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.swapped_factors
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.stripGSGEquivOfCoeff
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Zeta.tcYNoLinear
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.vertSet_eq_zero
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none

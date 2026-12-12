@@ -52,6 +52,12 @@ structure UnionResolutionChart where
       orderedSpectrumFibreProductIdeal (Cell μ) (Cell ν) ((g denom).comp (tripleChartFirst μ ν lam))
         ((g denom).comp (tripleChartSecond μ ν lam)))
 
+/-- The labels of a resolution chart witness the size constraint in convolution.
+No incidence condition is needed. -/
+theorem UnionResolutionChart.size_eq (U : UnionResolutionChart μ ν lam) :
+    lam.size = μ.size + ν.size := by
+  simpa only [Fintype.card_sum, Fintype.card_coe, YoungDiagram.size] using Fintype.card_congr U.split
+
 /-- Every matching triple with nonempty inputs has a resolution chart at
 its monomial point. This includes triples at which the two inputs collide. -/
 theorem nonempty_unionResolutionChart (hμ : μ ≠ ⊥) (hν : ν ≠ ⊥)
@@ -71,8 +77,7 @@ theorem nonempty_unionResolutionChart (hμ : μ ≠ ⊥) (hν : ν ≠ ⊥)
 type over the complex numbers, as required by the affine comparison. -/
 theorem UnionResolutionChart.finiteType (U : UnionResolutionChart μ ν lam) :
     Algebra.FiniteType ℂ (Localization.Away U.denom) := by
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) := Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : Algebra.FinitePresentation A (Localization.Away U.denom) := IsLocalization.Away.finitePresentation U.denom
   exact Algebra.FiniteType.trans (S := A) inferInstance inferInstance
 
@@ -88,6 +93,17 @@ def UnionResolutionChart.torEuler (U : UnionResolutionChart μ ν lam) (z : Plan
   let := U.freeInputs
   exact ∑ n ∈ Finset.range (2 * (μ.size + ν.size) + 1), (-1 : ℂ)^n * LinearMap.trace ℂ _
     (unionMonomialFibreTorus (S := S) U.denom U.split U.firstCell U.secondCell U.atPoint n z)
+
+/-- On any resolution chart the Tor Euler character is the alternating
+trace on the homology of the fixed dual complex. Transporting the action
+across the fibre isomorphism preserves each trace. The resulting expression
+has no choice of principal open and works also off the union. -/
+theorem UnionResolutionChart.torEuler_eq_fixedHomology (U : UnionResolutionChart μ ν lam)
+    (z : PlaneTorus) :
+    U.torEuler z = ∑ n ∈ Finset.range (2 * (μ.size + ν.size) + 1), (-1 : ℂ)^n *
+      LinearMap.trace ℂ _ (fixedDualHomologyTorus (ι := Cell μ) (κ := Cell ν) μ ν lam n z) := by
+  rw [torEuler]
+  simp_rw [unionMonomialFibreTorus_trace]
 
 /-- Changing the finite label set by a bijection preserves the specialized
 Frobenius characteristic. Conjugation reindexes the group average and
@@ -108,18 +124,42 @@ trace is independent of the common free open and of its labelling. -/
 theorem UnionResolutionChart.torEuler_eq_fixedUnionEulerValue
     (U : UnionResolutionChart μ ν lam) (z : PlaneTorus) :
     U.torEuler z = fixedUnionEulerValue μ ν lam z := by
-  let S := Localization.Away U.denom
-  let := U.finiteType
-  let := regular_tripleChart_localization (S := S) (.powers U.denom)
-  let := U.freeOutput
-  let := U.freeInputs
   have e (ρ : YoungDiagram) : Cell ρ ≃ Fin ρ.size :=
     Fintype.equivFinOfCardEq (by simp [Cell, YoungDiagram.size])
-  rw [torEuler, fixedUnionEulerValue_eq_outputFunctional]
-  simp_rw [unionMonomialFibreTorus_trace]
-  rw [← fibreFrobenius_congr (e μ), ← fibreFrobenius_congr (e ν)]
+  rw [U.torEuler_eq_fixedHomology, fixedUnionEulerValue_eq_outputFunctional,
+    ← fibreFrobenius_congr (e μ), ← fibreFrobenius_congr (e ν)]
   simpa only [Fintype.card_coe, YoungDiagram.size] using
     fixedDualHomology_eulerTrace_eq_frobeniusProduct (ι := Cell μ) (κ := Cell ν) μ ν lam z
+
+/-- At one matching triple, the Tor comparison implies equality of the
+geometric and shifted integral Macdonald coefficients. An empty input
+gives the unit on both sides. Otherwise choose a resolution chart and
+apply the Hall calculation with Haiman's fibre character at the direct
+and inverse parameters (`UnionFKHaimanCited`, Haiman 2001, §3.9, Theorem 2).
+This is the pointwise step of Appendix C, Proposition C.2(ii), in
+`union_correspondence_note.tex` (commit `a0b4982`). It lets the finite-jet
+and off-union arguments supply the geometric comparison independently. -/
+theorem coefK_eq_shiftedLR_of_tor_restriction (φ : QQt →+* ℂ)
+    {Js : YoungDiagram → SymFun QQt} (hJs : IsShiftedMacJ Js)
+    {d : YoungDiagram → YoungDiagram → YoungDiagram → QQt} (hd : IsShiftedLR Js d)
+    (hs : lam.size = μ.size + ν.size)
+    (hTor : ∀ U : UnionResolutionChart μ ν lam,
+      U.torEuler (dualPlaneParameter φ) = φ (corrRestrK μ ν lam)) :
+    FKProofs.coefK μ ν lam = d μ ν lam := by
+  by_cases hμ : μ = ⊥
+  · subst μ
+    rw [coefK_empty_left, shiftedLR_bot hJs hd]
+  by_cases hν : ν = ⊥
+  · subst ν
+    rw [coefK_empty_right, shiftedLR_symm hJs hd μ ⊥ lam, shiftedLR_bot hJs hd]
+  obtain ⟨U⟩ := nonempty_unionResolutionChart hμ hν hs
+  obtain ⟨ι, hq, ht⟩ := exists_inversion
+  obtain ⟨P, hP⟩ := macdonald1995_vi_eq_4_7_existence
+  have hInv := hP.macdonald1995_vi_eq_4_14_iv_inverse_parameters macQ_ne_zero macT_ne_zero
+  apply (eulerRestriction_iff_coefK_eq_shiftedLR φ ι hq ht hP
+    (monomialFibreMacdonaldCharacter_of_haiman φ hInv)
+    (monomialFibreMacdonaldCharacter_of_haiman (φ.comp ι) hInv) hJs hd hs).mp
+  exact (U.torEuler_eq_fixedUnionEulerValue _).symm.trans (hTor U)
 
 /-- With Haiman's character and flatness theorems, Statement F_K is
 equivalent to identifying the Tor Euler trace of the union with its
@@ -136,8 +176,7 @@ theorem union_correspondence_k_product_iff_tor_restriction (φ : QQt →+* ℂ) 
       rintro rfl
       exact Finset.notMem_empty _ i.2
     rw [U.torEuler_eq_fixedUnionEulerValue]
-    apply h μ ν lam (hpos μ U.firstCell) (hpos ν U.secondCell) _ hm hn
-    simpa only [Fintype.card_sum, Fintype.card_coe, YoungDiagram.size] using Fintype.card_congr U.split
+    exact h μ ν lam (hpos μ U.firstCell) (hpos ν U.secondCell) U.size_eq hm hn
   · intro h μ ν lam hμ hν hs hm hn
     obtain ⟨U⟩ := nonempty_unionResolutionChart hμ hν hs
     simpa only [U.torEuler_eq_fixedUnionEulerValue] using h μ ν lam U hm hn
@@ -319,6 +358,18 @@ theorem UnionResolutionChart.hilb_kernelCone_add_truncDim (U : UnionResolutionCh
   rw [U.tangentCone_kernelEquations, he, he]
   exact h
 
+/-- For a matching triple with nonempty inputs the Tor comparison can be
+checked before division. The ambient tangent numerator is nonzero in
+`ℚ(q,t)` and stays nonzero under the embedding `φ`. This uses the tangent
+space of the ambient chart, with no smoothness hypothesis on the union. -/
+theorem UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS (U : UnionResolutionChart μ ν lam)
+    (φ : QQt →+* ℂ) :
+    U.torEuler (dualPlaneParameter φ) = φ (corrRestrK μ ν lam) ↔
+      U.torEuler (dualPlaneParameter φ) * φ (kEval macQ macT⁻¹ (kTS μ ν lam)) =
+        φ (kEval macQ macT⁻¹ (kTC μ ν lam)) := by
+  have hTS := tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly μ ν lam U.size_eq
+  rw [corrRestrK, if_pos U.size_eq, map_div₀, eq_div_iff ((map_ne_zero φ).mpr hTS)]
+
 /-- Statement F_K is equivalent to a character identity for a single local
 complex. The Tor Euler trace times the ambient tangent-space numerator must
 equal the numerator of the tangent cone of the annihilator of its own zeroth
@@ -330,13 +381,8 @@ theorem union_correspondence_k_product_iff_kernel_numerator (φ : QQt →+* ℂ)
         U.torEuler (dualPlaneParameter φ) * φ (kEval macQ macT⁻¹ (kTS μ ν lam)) =
           φ (kEval macQ macT⁻¹ (Geo.kPoly (wT' μ ν lam) (tangentConeIdeal U.kernelEquations))) := by
   rw [union_correspondence_k_product_iff_tor_restriction φ]
-  refine forall_congr' fun μ => forall_congr' fun ν => forall_congr' fun lam =>
-    forall_congr' fun U => forall_congr' fun _ => forall_congr' fun _ => ?_
-  have hs : lam.size = μ.size + ν.size := by
-    simpa only [Fintype.card_sum, Fintype.card_coe, YoungDiagram.size] using Fintype.card_congr U.split
-  have hd := tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly μ ν lam hs
-  rw [U.tangentCone_kernelEquations, corrRestrK, if_pos hs, map_div₀,
-    eq_div_iff ((map_ne_zero φ).mpr hd), kTC]
+  simp only [UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS,
+    UnionResolutionChart.tangentCone_kernelEquations, kTC]
 
 end
 end UnionCorr

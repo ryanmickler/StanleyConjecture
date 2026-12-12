@@ -293,9 +293,10 @@ theorem groupedSpectrum_iff_cycle_sums (p : ChartRing ρ →ₐ[ℂ] F) (P : Fin
     hasOrderedSpectrum_pointIdeal_iff (chartHomEquiv ρ p).2, charpoly_eq_iff_trace_eq]
   simp only [sum_eval_chartSupportCycle, Fintype.sum_sigma, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
 
-/-- The total multiplicity of a grouped chart spectrum equals the number of
-boxes of its Hilbert chart. Thus the length appearing in the stratum count
-is the actual length of the plane quotient. -/
+omit [IsAlgClosed F] [CharZero F] in
+/-- Over any field extension of ℂ the multiplicities of a grouped spectrum
+sum to the size of the chart diagram. Both numbers are the dimension of the
+plane quotient, computed from the spectrum and from the monomial basis. -/
 theorem sum_grouped_multiplicities (p : ChartRing ρ →ₐ[ℂ] F) (P : Fin n → Fin 2 → F) (m : Fin n → ℕ)
     (h : HasOrderedSpectrum (chartFamilyEquiv ρ p).1 (fun t : (i : Fin n) × Fin (m i) => P t.1)) :
     ∑ i, m i = ρ.size := by
@@ -320,6 +321,7 @@ theorem cycle_add_iff_grouped_output (p : ChartRing lam →ₐ[ℂ] F)
     simp only [add_nsmul, Finset.sum_add_distrib]
   exact ⟨fun he f => he ▸ h f, fun he => cycle_eq_of_sum_eval_eq _ _ fun f => (he f).trans (h f).symm⟩
 
+omit [IsAlgClosed F] [Algebra ℂ F] [CharZero F] in
 /-- Enumerating a finite set containing the support of a multiset computes
 every sum by weighting the enumerated points by their multiplicities.
 The extra points have weight zero. -/

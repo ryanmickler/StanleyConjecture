@@ -115,8 +115,7 @@ theorem exists_ordered_free_open_inside (p : Ideal A) [p.IsPrime] (d : A) (hd : 
         orderedSpectrumFibreProductIdeal Iμ Iν ((g f).comp left) ((g f).comp right)) := by
   let : Nonempty Iμ := ⟨i⟩
   let : Nonempty Iν := ⟨j⟩
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) := Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
   let M := MvPolynomial ((Iμ ⊕ Iν) × Fin 2) A ⧸ orderedSpectrumFibreIdeal lam (Iμ ⊕ Iν) out
   let N := MvPolynomial ((Iμ ⊕ Iν) × Fin 2) A ⧸ orderedSpectrumFibreProductIdeal Iμ Iν left right

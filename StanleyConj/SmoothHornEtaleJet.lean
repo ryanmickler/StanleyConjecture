@@ -129,19 +129,8 @@ theorem regular_on_graph {S : Set (σ → ℂ)} {f : MvPolynomial σ ℂ}
 already over the coordinate ring of the reduced union. -/
 theorem charts {u : TVar μ ν lam → A}
     (h : unionIdeal μ ν lam ≤ RingHom.ker (aeval u).toRingHom) :
-    IsChartPoint μ (first u) ∧ IsChartPoint ν (second u) ∧ IsChartPoint lam (third u) := by
-  have hc := (chartIdealT_le_unionIdeal μ ν lam).trans h
-  rw [chartIdealT, sup_le_iff, sup_le_iff, Ideal.map_le_iff_le_comap,
-    Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap] at hc
-  have hh {ρ : YoungDiagram} {i : ChartVar ρ → TVar μ ν lam}
-      (hi : chartIdeal ρ ≤ (RingHom.ker (aeval u).toRingHom).comap (rename i)) :
-      IsChartPoint ρ (u ∘ i) := by
-    apply (chartIdeal_le_ker_aeval _).mp
-    intro f hf
-    have he : aeval u (rename i f) = 0 := hi hf
-    rw [aeval_rename] at he
-    exact he
-  exact ⟨hh hc.1.1, hh hc.1.2, hh hc.2⟩
+    IsChartPoint μ (first u) ∧ IsChartPoint ν (second u) ∧ IsChartPoint lam (third u) :=
+  chart_points_of_chartIdealT_le_ker (u := u) ((chartIdealT_le_unionIdeal μ ν lam).trans h)
 
 /-- The reduced union chart has a regular graph determinant, and its
 universal triple specializes to any prescribed tangent vector over the

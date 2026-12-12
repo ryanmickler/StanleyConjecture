@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="242" viewBox="0 0 656 242" role="img" aria-labelledby="title desc">
+  <title id="title">One diagram for the Macdonald and Jack pairings</title>
+  <desc id="desc">The inputs (1) and (2) contribute upper, upper, lower. After reversing the output states the bottom row of (2,1) contributes two lower hooks and the top cell an upper hook. Each cell shows its Macdonald factor above its Jack factor.</desc>
+  <style>
+    text { font: 16px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #183b3a; }
+    .head { font: bold 14px Arial, sans-serif; }
+    .minor { font: 14px Arial, sans-serif; fill: #3e5557; }
+    .math { font-style: italic; font-size: 18px; }
+    .bold { font-weight: bold; }
+    .cell { stroke: #415c5a; stroke-width: 1.05; }
+    .U { fill: #c2e1fa; }
+    .L { fill: #c8eac1; }
+    .rule { fill: none; stroke: #506b69; stroke-width: 1.5; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="654" height="240" rx="10" fill="#faf9f3" stroke="#dad8cd"/>
+  <text x="143" y="28" class="head">Macdonald → Jack</text>
+  <rect x="322" y="13" width="22" height="22" class="cell U"/>
+  <text x="333" y="29" class="bold">U</text>
+  <text x="378" y="29" class="minor">Upper</text>
+  <rect x="464" y="13" width="22" height="22" class="cell L"/>
+  <text x="475" y="29" class="bold">L</text>
+  <text x="520" y="29" class="minor">Lower</text>
+  <g id="mu" transform="translate(46 198)">
+  <rect x="0" y="-76" width="76" height="76" class="cell U"/>
+  </g>
+  <text x="58" y="139" class="head">U</text>
+  <text x="84" y="153" class="bold">1−q</text>
+  <path class="rule" d="M84 159v11m-4-4 4 4 4-4"/>
+  <text x="84" y="189" class="math">α</text>
+  <text x="84" y="224" class="math">μ = (1)</text>
+  <g id="nu" transform="translate(183 198)">
+  <rect x="0" y="-76" width="76" height="76" class="cell U"/>
+  <rect x="76" y="-76" width="76" height="76" class="cell L"/>
+  </g>
+  <text x="195" y="139" class="head">U</text>
+  <text x="221" y="153" class="bold">1−q²</text>
+  <path class="rule" d="M221 159v11m-4-4 4 4 4-4"/>
+  <text x="221" y="189" class="math">2α</text>
+  <text x="271" y="139" class="head">L</text>
+  <text x="297" y="153" class="bold">1−t</text>
+  <path class="rule" d="M297 159v11m-4-4 4 4 4-4"/>
+  <text x="297" y="189" class="math">1</text>
+  <text x="259" y="224" class="math">ν = (2)</text>
+  <g id="lambda" transform="translate(422 198)">
+  <rect x="0" y="-76" width="76" height="76" class="cell L"/>
+  <rect x="76" y="-76" width="76" height="76" class="cell L"/>
+  <rect x="0" y="-152" width="76" height="76" class="cell U"/>
+  </g>
+  <text x="434" y="139" class="head">L</text>
+  <text x="460" y="153" class="bold">1−qt²</text>
+  <path class="rule" d="M460 159v11m-4-4 4 4 4-4"/>
+  <text x="460" y="189" class="math">α+2</text>
+  <text x="510" y="139" class="head">L</text>
+  <text x="536" y="153" class="bold">1−t</text>
+  <path class="rule" d="M536 159v11m-4-4 4 4 4-4"/>
+  <text x="536" y="189" class="math">1</text>
+  <text x="434" y="63" class="head">U</text>
+  <text x="460" y="77" class="bold">1−q</text>
+  <path class="rule" d="M460 83v11m-4-4 4 4 4-4"/>
+  <text x="460" y="113" class="math">α</text>
+  <text x="498" y="224" class="math">λ = (2, 1)</text>
+  <text x="152" y="164" class="math">×</text>
+  <text x="378" y="164" class="math">×</text>
+</svg>

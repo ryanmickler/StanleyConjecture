@@ -1,11 +1,15 @@
 # Statement (S) and Stanley's Conjecture 8.5
 
-**11 December 2026.** Commit `91c165e78a0bd69ff3a51864e7f3de4ca58ca13f` on
-`codex/statement-s-pr` proves the general smoothness statement and its product
-consequences up to eight published inputs. This branch includes the merged
-[proof of Statement F_K](https://github.com/ryanmickler/StanleyConjecture/pull/7).
-The [proof note](../smoothness_horn_resolvent.md) explains the argument and the
-scope of the algebraic versions of Lemmas 2, 4 and 5.
+**12 December 2026.** The [original proof](https://github.com/ryanmickler/StanleyConjecture/pull/8)
+merged at `51c71ba` after [the proof of F_K](https://github.com/ryanmickler/StanleyConjecture/pull/7).
+The readability pass on `codex/smoothness-readability` is at
+`89ffad5db73634e0801f995bf6b3df2a66524966`. The goal was to make the induction and its dependencies
+easier to follow while preserving the five final statements and their proofs' inputs.
+
+The [guide](../smoothness_horn_resolvent.md#reading-the-lean-proof) includes a checked
+Lean example. The [induction](../smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product)
+explains why passing from a monomial point to a split point of the same output size
+requires no recursive call.
 
 ## Results and ownership
 
@@ -17,10 +21,21 @@ Import `StanleyConj.SmoothHornFinal` for all five results at this commit.
 - `UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds` gives one diagram of weight zero for both pairings.
 - `UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds` proves the equivalent formulation in [Mickler v3, Conjecture 1.5](https://arxiv.org/pdf/2401.01582v3#page=3).
 
-This effort owns `SmoothUnionGraph`, `SmoothTangentCriterion`, the `SmoothHorn*`
-modules, the proof note and the corresponding updates to the library import,
-result catalog, dependency graph and proof snapshot. The earlier worktree on
-`codex/smoothness-clifford` retains the preliminary investigations.
+This effort owns the smoothness modules, the proof note and the corresponding
+entries in `README.md`, `RESULTS.md` and `HIGHLIGHTS.md`. The refactor keeps
+the names `UnionCorr.StanleySmooth.Horn.IsotropicAt` and
+`UnionCorr.StanleySmooth.Horn.chart_points_of_closed_union` and makes them
+available earlier, from `StanleyConj.SmoothTangentCriterion` and
+`StanleyConj.SmoothUnionGraph` respectively.
+
+### Reusable steps
+
+| Module | Declaration and hypotheses | Transitive admissions |
+| --- | --- | --- |
+| `StanleyConj.SmoothUnionGraph` | `UnionCorr.StanleySmooth.chart_points_of_chartIdealT_le_ker` projects a solution of the three chart equations over any commutative complex algebra. | None |
+| `StanleyConj.SmoothHornFixedColumns` | `UnionCorr.StanleySmooth.Horn.XFixedTriple.components` projects the fixed-point condition onto the three factors. | None |
+| `StanleyConj.SmoothHornDetection` | `UnionCorr.StanleySmooth.Horn.onUnion_of_one` gives monomial membership from Schur multiplicity one. | The three inputs to `F_K` |
+| `StanleyConj.SmoothHornInduction` | `UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds` bounds both positive coefficients by the coefficient of the row union. | Gutschwager, Lemma 3.1 |
 
 ## Remaining admissions
 
@@ -46,11 +61,16 @@ come from the [F_K proof](fk.md). No unpublished result is admitted.
 
 ## Verification and next step
 
-- `lake build` passed all 9,242 jobs. `lake env leanchecker -v StanleyConj` replayed the library successfully.
-- `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` found exactly the eight inputs above and the standard axioms `propext`, `Classical.choice` and `Quot.sound` in addition to `sorryAx`. The separation, fixed-point decomposition, translation to the origin and étale splitting results use no admissions.
-- `scripts/audit.sh`, `tools/check_layers.sh` and `python3 scripts/sorry_report.py --strict` passed. The strict report classifies all 19 library admissions. The output of `lake env lean scripts/Highlights.lean` matches `scripts/highlights.expected`.
-- `lake env lean tools/DepGraph.lean` generated the graph and Graphviz `tred` processed it successfully.
+- `lake build` passed all 9,242 jobs. The source audit, import check and
+  `python3 scripts/sorry_report.py --strict` passed. The library still has
+  19 classified admissions.
+- `lake env lean scripts/Highlights.lean` reproduced `scripts/highlights.expected`
+  unchanged. `#print axioms` and `#sorry_deps` confirmed the same eight cited
+  inputs for each final theorem and the dependencies in the table above.
+- `lake env lean --stdin` checked the guide example and nine theorem statements
+  from `51c71ba` against the revised proofs. The compiled environment contains
+  documentation for all 455 named declarations and all 40 smoothness modules.
 
-No local proof obligation remains for (S). The next step is PR review of
-the eight cited statements, in particular the flag conventions in
-`SmoothHornSections`, and the CI checks.
+No proof obligation remains for (S). The next step is review of this pass,
+especially the distinction between the full tangent space and the fixed locus
+in the induction.

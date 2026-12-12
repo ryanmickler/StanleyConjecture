@@ -1,0 +1,34 @@
+When one input is empty, the union is the diagonal and the shifted
+polynomial of the empty diagram is $1$. Both coefficients are the
+Kronecker delta of the other input and the output.
+
+Otherwise take a chart by \ref{UnionCorr.nonempty_unionResolutionChart}.
+Write $\chi$ for its Tor character, $n_\rho$ for the scalar in \ref{UnionCorr.normK},
+$L(\lambda)$ for the sum of the leg lengths in $\lambda$, and $j_\lambda$
+for the squared norm of $J_\lambda$. Compute the character at $(q,t^{-1})$
+through the given field embedding into $\mathbb C$. By
+\ref{UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology} and
+\ref{UnionCorr.Isospectral.fixedDualHomology_eulerTrace_eq_terms},
+we may take the alternating trace on the terms of the fixed complex.
+In the Hall pairing, the two input fibres occur at $(q^{-1},t)$ and
+the output at $(q,t^{-1})$. Apply
+\ref{UnionCorr.haiman2001_theorem_2_monomial_fibre} at both parameters
+(Haiman, arXiv:math/0010246v2, Section 3.9, (55)--(56) and Theorem 2).
+The two Koszul factors and the plethystic denominators give the
+Macdonald weight $(1-q^k)/(1-t^k)$ on the power sum of degree $k$.
+Thus, identifying scalars with their images,
+\[
+\chi=n_\mu n_\nu\,t^{-L(\lambda)}
+       \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}.
+\]
+
+Let $d^\lambda_{\mu\nu}$ be the shifted product coefficient and $c_T$
+the normalized geometric coefficient. Taking the highest homogeneous
+part and using orthogonality gives
+\[
+\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}=d^\lambda_{\mu\nu}\,j_\lambda.
+\]
+By \ref{UnionCorr.eulerK_eq}, the geometric restriction equals
+$n_\mu n_\nu\,t^{-L(\lambda)}c_T\,j_\lambda$.
+The assumed trace identity equates this restriction with $\chi$.
+Cancel the common nonzero factors and use injectivity of the embedding.

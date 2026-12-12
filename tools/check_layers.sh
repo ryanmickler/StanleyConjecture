@@ -9,7 +9,7 @@
 # Every other file of StanleyConj/ is a general file. The root file StanleyConj.lean, which imports
 # the whole library, is not checked.
 #
-# Run from lean/stanley:   tools/check_layers.sh
+# From the repository root, run tools/check_layers.sh.
 # Exit status 0 when no general file imports a family file; otherwise the offending import lines
 # are printed and the exit status is 1.
 

@@ -1,13 +1,14 @@
 # Results catalog
 
 This catalog gives the scope of selected results, their proof status, and where to find them in
-Lean. The new 8.5 proofs link to this checkout. Older links use [the cataloged revision][revision]. See [Highlights]
-for proof outlines and the [checked dependency report](scripts/highlights.expected) for the
-axioms, named hypotheses, and transitive admissions of the highlighted declarations.
+Lean. Declaration links point to this checkout or to [a pinned revision][revision].
+[Highlights] gives proof outlines. The [checked dependency report](scripts/highlights.expected)
+lists the axioms, named hypotheses, and transitive admissions of the highlighted declarations.
 
 - [Stanley’s conjectures](#stanleys-conjectures)
-- [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
 - [Canonical hook counts](#canonical-hook-counts)
+- [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
+- [Rectangular Jack pairings and unions](#rectangular-jack-pairings-and-unions)
 - [Shifted Macdonald coefficients](#shifted-macdonald-coefficients)
 - [The Petersen sum](#the-petersen-sum)
 - [Union correspondence and geometric symmetry](#union-correspondence-and-geometric-symmetry)
@@ -20,6 +21,11 @@ axioms, named hypotheses, and transitive admissions of the highlighted declarati
 For all partitions `μ` and `λ` and all `k ≥ 0`, the integral Jack pairing with
 `ν = (2, 1^k)` is a polynomial in `α` with nonnegative integer coefficients.
 
+With both inputs `(2,1)`, the added boxes marked + illustrate the [five proof cases](HIGHLIGHTS.md#five-skew-shapes).
+Here `c` is the Schur coefficient.
+
+[<img src="docs/hook-cases.svg" alt="The five skew shapes have Schur coefficients 0, 1, 2, 1 and 0" width="520">](HIGHLIGHTS.md#five-skew-shapes)
+
 The proof uses **nine admitted results** from the literature, including two in the form needed
 by this library. All nine occur in the geometric case of the proof.
 
@@ -30,39 +36,30 @@ Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conj
 
 ### Conjecture 8.5
 
-At Schur Littlewood–Richardson multiplicity one, the integral Jack pairing is a product of
-one hook per box, with equally many upper and lower hooks. [Stanley's statement][85-statement]
-sets both counts equal to the size of the output partition. The proof relies on [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
+When the Schur coefficient is one, the integral Jack pairing is a product of one
+hook per box of the three diagrams. [Stanley's statement][85-statement] requires
+as many upper hooks as boxes in the output partition and the same number of lower
+hooks. All five proofs use [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
 including the three in [Statement F_K](#the-k-theoretic-product-identity).
 
-| Result | Declaration in [`UnionCorr.StanleySmooth`](StanleyConj/SmoothHornFinal.lean) |
+[<img src="docs/six-hooks.svg" alt="The same six hooks give the Macdonald and Jack pairings for (1), (2) and (2,1)" width="450">](HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
+
+[How to read the six hooks and take the Jack limit](HIGHLIGHTS.md#six-hooks-and-the-jack-limit).
+
+Import [`StanleyConj.SmoothHornFinal`](StanleyConj/SmoothHornFinal.lean) and open
+`UnionCorr.StanleySmooth`. The [guide to the proof](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
+includes an example that specifies the dimension of the tangent cone.
+
+| Result | Declaration |
 | --- | --- |
-| Smoothness at each multiplicity-one monomial point | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L20) |
-| Macdonald product | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L27) |
-| [Stanley, Conjecture 8.5, (58)][stanley] and both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
-| One weight-zero diagram for Jack and Macdonald pairings | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L42) |
-| [Mickler, Conjecture 1.5][revisited] | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
+| Statement (S) at every multiplicity-one monomial point | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L29) |
+| Macdonald product | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
+| [Stanley, Conjecture 8.5, (58)][stanley] and both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L45) |
+| One weight-zero diagram for Jack and Macdonald pairings | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
+| [Mickler, Conjecture 1.5][revisited] | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L60) |
 
-The [proof of smoothness](notes/smoothness_horn_resolvent.md) supplies the hypothesis of the
-[smooth-point implication][85-smoothness]. The [Macdonald specialization][85-macdonald]
-then gives the Jack product.
-
-## Jack and Macdonald polynomials
-
-The orthogonality and triangularity conditions determine unique Jack and Macdonald families over
-their respective rational-function fields. The library also proves the norm formulas and
-the vertical and horizontal Macdonald Pieri rules. The declarations below have **no `sorry`
-dependencies**.
-
-| Result | Lean declaration |
-| --- | --- |
-| Jack existence and uniqueness over `ℚ(α)` | [`SymFun.macdonald1995_vi_sec_10_jack_exists_unique`][jack-unique] |
-| Macdonald existence and uniqueness over `ℚ(q,t)` | [`SymFun.macdonald1995_vi_eq_4_7_exists_unique`][macdonald-unique] |
-| Norms of the integral forms | [`SymFun.jackForm_jackJ_self`][jack-norm], [`MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds`][macdonald-norm] |
-| Macdonald Pieri rules | [`macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds`][vertical-pieri], [`macdonald1995_vi_eq_6_24_i_horizontal_pieri_holds`][horizontal-pieri] |
-
-[I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald], 2nd ed.,
-Chapter VI, §§4, 6 and 10. [Related results and proof outline](HIGHLIGHTS.md#jack-and-macdonald-polynomials).
+Statement (S) supplies the hypothesis of the [smooth-point implication][85-smoothness].
+The [Macdonald specialization][85-macdonald] gives the Jack product.
 
 ## Canonical hook counts
 
@@ -97,6 +94,59 @@ proves necessity from the Macdonald identity without admissions.
 proves existence and the converse using the [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 of the multiplicity-one proof.
 
+## Jack and Macdonald polynomials
+
+The orthogonality and triangularity conditions determine unique Jack and Macdonald families over
+their respective rational-function fields. The library also proves the norm formulas and
+the vertical and horizontal Macdonald Pieri rules. The declarations below have **no `sorry`
+dependencies**.
+
+| Result | Lean declaration |
+| --- | --- |
+| Jack existence and uniqueness over `ℚ(α)` | [`SymFun.macdonald1995_vi_sec_10_jack_exists_unique`][jack-unique] |
+| Macdonald existence and uniqueness over `ℚ(q,t)` | [`SymFun.macdonald1995_vi_eq_4_7_exists_unique`][macdonald-unique] |
+| Norms of the integral forms | [`SymFun.jackForm_jackJ_self`][jack-norm], [`MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds`][macdonald-norm] |
+| Macdonald Pieri rules | [`macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds`][vertical-pieri], [`macdonald1995_vi_eq_6_24_i_horizontal_pieri_holds`][horizontal-pieri] |
+
+[I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald], 2nd ed.,
+Chapter VI, §§4, 6 and 10. [Related results and proof outline](HIGHLIGHTS.md#jack-and-macdonald-polynomials).
+
+### Polynomiality and integrality of the pairings
+
+For every triple of partitions, the integral Jack pairing belongs to `ℤ[α]` and the integral
+Macdonald pairing belongs to `ℤ[q,t]`. The Ben Dali–D'Adderio normalized Macdonald pairing is
+a polynomial over `ℚ` in `α = (1 − q)/(1 − t)` and `γ = t − 1`. Setting `γ = 0` in this
+polynomial gives the integral Jack pairing. These Lean theorems have **no `sorry` dependencies**.
+
+| Result | Lean declaration |
+| --- | --- |
+| Integral Jack pairing over `ℤ[α]` | [`SymFun.jackPair_integral`](StanleyConj/JackIntegrality.lean#L132) |
+| Integral Macdonald pairing over `ℤ[q,t]` | [`SymFun.macPair_integral`](StanleyConj/MacPairIntegral.lean#L256) |
+| Rational polynomiality in the normalized parameters and the Jack specialization | [`SymFun.bddPair_polynomial_with_jack_specialization`](StanleyConj/BddPairPolynomial.lean#L166) |
+
+[Proof outlines and the classical integrality argument](HIGHLIGHTS.md#polynomiality-for-all-triples).
+
+## Rectangular Jack pairings and unions
+
+For rectangular output, the Jack pairing is nonzero exactly when the two inputs are rotated
+complements in that rectangle. Cai and Jing's Theorem 4.7 gives the pairing as a product of
+hooks. Alexandersson and Mickler's Theorem 1.6 gives explicit Stanley diagrams for the same
+pairing. When the output is the union of the first input with a rectangle, Corollary 3.6 reduces
+the coefficient to a rectangular coefficient times an exterior hook factor. Theorem 1.7 gives
+the corresponding weight-zero diagram. These Lean theorems have **no `sorry` dependencies**.
+
+[<img src="docs/rectangular-union.svg" alt="Rotating the four added boxes in the window gives the second input (2,1,1)" width="480">](HIGHLIGHTS.md#a-two-column-window)
+
+| Published result | Lean declaration |
+| --- | --- |
+| Cai–Jing, Theorem 4.7 | [`cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`](StanleyConj/CaiJingRectangle.lean#L548) |
+| Alexandersson–Mickler, Theorem 1.6 | [`alexandersson_mickler_2309_13870v3_thm_1_6_rectangular_diagram`](StanleyConj/AlexanderssonMicklerRectangle.lean#L193) |
+| Alexandersson–Mickler, Corollary 3.6 | [`alexandersson_mickler_2309_13870v3_cor_3_6_rectangular_union`](StanleyConj/AlexanderssonMicklerUnion.lean#L237) |
+| Alexandersson–Mickler, Theorem 1.7 | [`alexandersson_mickler_2309_13870v3_thm_1_7_rectangular_union`](StanleyConj/AlexanderssonMicklerUnion.lean#L316) |
+
+[Rectangular output, hook conventions, and citations](HIGHLIGHTS.md#jack-pairings-with-rectangular-output).
+[Rectangular union and windowing](HIGHLIGHTS.md#union-with-a-rectangle).
+
 ## Shifted Macdonald coefficients
 
 The normalized shifted Macdonald multiplication coefficients belong to `ℚ[q±¹, t±¹]`.
@@ -105,6 +155,9 @@ shared hook after the power-of-`t` normalization in Theorem 2. Theorem 3 proves 
 shift map preserves the Laurent coefficient lattice in both directions. These results have
 **no `sorry` dependencies**.
 
+[<img src="docs/pivot.svg" alt="The bottom-left hook is shared by (3,2,1) and (2,2,1,1) after moving one box" width="410">](HIGHLIGHTS.md#a-pivot-at-the-petersen-triple)
+
+[Worked example with the shared hook](HIGHLIGHTS.md#a-pivot-at-the-petersen-triple).
 [Laurentness][shifted-laurent], [pivots in `μ`][pivot-mu], [in `ν`][pivot-nu],
 [and in `λ`][pivot-lambda], and [the Laurent shift isomorphism][shift-iff].
 
@@ -117,8 +170,13 @@ At the base triple `((2, 1), (2, 1); (3, 2, 1))`, Mickler’s 26 Petersen diagra
 Jack pairing. Lean also verifies the Macdonald sum on the same diagrams, with Laurent
 coefficients and the diagram-weight factor in the substitution `t = s²q`.
 
+[<img src="docs/petersen.svg" alt="Ten vertices and fifteen edges specify the flips of the reference diagram" width="420">](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
+
 Both base-triple identities are **proved without `sorry`**. The general seven-parameter
-window identity is stated in Lean and remains open.
+window identity is stated in Lean and remains open. The [13-box example](HIGHLIGHTS.md#a-window-with-13-output-boxes)
+has an exact Sage check.
+
+[<img src="docs/staircase-window.svg" alt="The twelve marked cells in the larger triple correspond to the staircase core" width="420">](HIGHLIGHTS.md#a-window-with-13-output-boxes)
 
 [`MacStanleySums.C2.jackPair_eq_petersenJackValue`][petersen-jack] and
 [`MacStanleySums.C2.phiPetersen_represents`][petersen-macdonald].
@@ -132,9 +190,10 @@ Equation (15). [Formula, diagram conventions, and the window family](HIGHLIGHTS.
 ### Tangent-cone formulas
 
 For every size-matched triple of partitions, the integral Jack pairing agrees with a signed,
-specialized multidegree of the tangent cone to the union correspondence at the corresponding
-fixed point. [`UnionCorr.unionJack`][union-jack] uses **two admitted results** from the literature
+specialized multidegree of the tangent cone to the union correspondence in the tangent space
+of the ambient product at the corresponding fixed point. [`UnionCorr.unionJack`][union-jack] uses **two admitted results** from the literature
 in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
+[Two examples with explicit tangent equations](notes/fk_to_claim_k.md#example-with-a-positive-sign).
 
 ### The K-theoretic product identity
 
@@ -142,19 +201,22 @@ in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-g
 along the union correspondence to multiplication of symmetric functions. It holds for
 every Macdonald family and all finitely supported classes. At matching sizes,
 [`UnionCorr.coefK_eq_shiftedLR`][fk-coefficient] identifies the geometric coefficient
-with the coefficient in the shifted integral Macdonald product.
+with the top-degree coefficient in the shifted integral Macdonald product.
 
 The proof uses **three cited results**. Ordered-cover flatness and smoothness near a
 regular point of the ambient chart enter the [Tor comparison][fk-comparison].
 Haiman’s monomial fibre character gives the symmetric-function evaluation.
-[Proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
-and [precise citations](HIGHLIGHTS.md#statement-f_k).
+The [pointwise comparison][fk-pointwise] converts equality of these traces into
+equality of coefficients. See the [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+and [citations](notes/haiman_isospectral_product.md#published-inputs).
+The Lean links in this subsection use the current checkout.
 
 Lean proves [the equivalence][fk-iff] of F_K with Claim K and off-union vanishing
 without `sorry`. [`UnionCorr.unionMacAll`][fk-all] gives the tangent-cone formula
 at all matching triples and [`UnionCorr.unionMac`][union-mac] restricts it to the
-correspondence. [`UnionCorr.offUnionVanish`][union-vanish] also follows directly
-by vanishing of the derived fibre, independently of the jet calculation.
+correspondence. [`UnionCorr.offUnionVanish`][union-vanish] uses the same three
+cited inputs, through the ordered resolution and the Hall pairing. Off the
+correspondence the derived fibre vanishes, so the finite-jet calculation is unnecessary.
 
 ### Geometric Weyl symmetries
 
@@ -181,7 +243,7 @@ those statements and to the partial results above where available.
 | Statement | Lean and related results |
 | --- | --- |
 | [Stanley][stanley], Conjecture 8.3 for general triples | [General statement][83-all] and [proof for the hook family](#conjecture-83-for-the-hook-family) |
-| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open] |
+| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open] and [rational polynomiality](#polynomiality-and-integrality-of-the-pairings) |
 | [Mickler][revisited], Conjecture 1.7, Jack case | [General structure statement][structure-open] and [conditional Jack diagram expansions](HIGHLIGHTS.md#jack-stanley-sums) |
 | [Mickler][hidden], Conjecture 1.7, Equation (11) | [Seven-parameter Petersen window statement][petersen-window] and [verified base triple](#the-petersen-sum) |
 
@@ -194,8 +256,8 @@ those statements and to the partial results above where available.
 [hidden]: https://arxiv.org/abs/2605.10608v1
 [bdd]: https://arxiv.org/abs/2404.03904v2
 [hook21]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Hook21Target.lean#L41
-[85-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacStanleyC1.lean#L257
-[85-smoothness]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/StanleySmoothFinal.lean#L85
+[85-macdonald]: StanleyConj/MacStanleyC1.lean#L257
+[85-smoothness]: StanleyConj/StanleySmoothFinal.lean#L85
 [jack-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L78
 [macdonald-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacdonaldExists.lean#L36
 [jack-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L42
@@ -210,18 +272,19 @@ those statements and to the partial results above where available.
 [petersen-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L763
 [petersen-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L1279
 [union-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L546
-[fk-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L562
-[fk-comparison]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKJetComparison.lean#L120
-[fk-theorem]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L83
-[fk-coefficient]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L96
-[fk-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L112
-[union-mac]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L124
-[union-vanish]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKOffUnion.lean#L116
+[fk-iff]: StanleyConj/TangentSpaceProof.lean#L562
+[fk-comparison]: StanleyConj/UnionFKJetComparison.lean#L122
+[fk-pointwise]: StanleyConj/UnionFKDerivedRestriction.lean#L142
+[fk-theorem]: StanleyConj/UnionFKTheorem.lean#L97
+[fk-coefficient]: StanleyConj/UnionFKTheorem.lean#L46
+[fk-all]: StanleyConj/UnionFKTheorem.lean#L57
+[union-mac]: StanleyConj/UnionFKTheorem.lean#L67
+[union-vanish]: StanleyConj/UnionFKOffUnion.lean#L95
 [weyl-mdeg]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/GenGeometricWeyl.lean#L575
 [weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/ZetaStanleyChambers.lean#L50
 [weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Case2GeometricWeyl.lean#L50
 [83-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L75
-[85-statement]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L84
+[85-statement]: StanleyConj/Conjectures.lean#L84
 [bdd-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L126
 [structure-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L136
 [petersen-window]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6MicklerWindows.lean#L138
