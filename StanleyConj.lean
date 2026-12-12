@@ -311,6 +311,8 @@ import StanleyConj.Hook21BddAttain
 import StanleyConj.Hook21BddLift
 import StanleyConj.Hook21BddObjective
 import StanleyConj.Hook21BddOptimal
+import StanleyConj.Hook21BddRational
+import StanleyConj.Hook21BddChoice
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri
