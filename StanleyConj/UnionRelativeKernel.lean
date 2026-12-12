@@ -388,7 +388,8 @@ theorem orderedFamilyTraceClass_bijective_of_residue_finrank_one
   have hε : ε t = 1 := orderedFamilyTraceClass_restriction p p₁ p₂ hd h
   have hn : (1 : k) ⊗ₜ[R] t ≠ 0 := by
     intro hz
-    have he := congrArg ((TensorProduct.AlgebraTensorModule.rid R k k).toLinearMap.comp (ε.baseChange k)) hz
+    have he := congrArg ((TensorProduct.AlgebraTensorModule.rid R k k).toLinearMap.comp
+      (LinearMap.baseChange k ε)) hz
     apply one_ne_zero (α := k)
     simpa only [LinearMap.comp_apply, LinearMap.baseChange_tmul, hε, LinearEquiv.coe_coe,
       TensorProduct.AlgebraTensorModule.rid_tmul, one_smul, map_zero] using he
@@ -439,6 +440,7 @@ set_option maxSynthPendingDepth 6
 and the output. Each ordered algebra over this ring is pulled back from its own factor. -/
 abbrev TripleChartRing (μ ν lam : YoungDiagram) := PairChartRing μ ν ⊗[ℂ] ChartRing lam
 
+set_option synthInstance.maxHeartbeats 60000 in
 /-- The product of the three monomial-basis charts is of finite type over ℂ.
 This holds for arbitrary lengths, before imposing the union equations.
 It supplies Noetherianity both on principal opens and at the monomial point. -/

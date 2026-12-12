@@ -69,6 +69,8 @@ theorem trace_orderedInputProduct (t : PlaneTorus) (g : G) :
   let B := orderedMonomialFibreAction ν t g.2
   let S := Algebra.TensorProduct.congr A B
   let u := E.toAlgHom.comp (Ideal.Quotient.mkₐ ℂ J)
+  have hE (c : ℂ) (x : MvPolynomial ((ι ⊕ κ) × Fin 2) ℂ ⧸ J) :
+      E (c • x) = c • E x := E.toLinearMap.map_smul c x
   have hX (i : ι ⊕ κ) (d : Fin 2) :
       T (Ideal.Quotient.mk _ (X (i,d))) = (t d : ℂ) •
         Ideal.Quotient.mk _ (X ((g.1.sumCongr g.2) i,d)) := by
@@ -81,12 +83,12 @@ theorem trace_orderedInputProduct (t : PlaneTorus) (g : G) :
     apply MvPolynomial.algHom_ext
     rintro ⟨i | j, d⟩
     · change S (E (Ideal.Quotient.mk _ (X (Sum.inl i,d)))) = E (T (Ideal.Quotient.mk _ _))
-      rw [hX, map_smul]
+      rw [hX, hE]
       simp only [E, S, Equiv.sumCongr_apply, Sum.map_inl, orderedSpectrumFibreProductQuotientEquiv_inl,
         Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul, AlgEquiv.coe_toAlgHom,
         A, orderedMonomialFibreAction_X, map_one, TensorProduct.smul_tmul']
     · change S (E (Ideal.Quotient.mk _ (X (Sum.inr j,d)))) = E (T (Ideal.Quotient.mk _ _))
-      rw [hX, map_smul]
+      rw [hX, hE]
       simp only [E, S, Equiv.sumCongr_apply, Sum.map_inr, orderedSpectrumFibreProductQuotientEquiv_inr,
         Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul, AlgEquiv.coe_toAlgHom,
         B, orderedMonomialFibreAction_X, map_one, TensorProduct.tmul_smul]

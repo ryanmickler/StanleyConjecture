@@ -230,9 +230,8 @@ def actHomP (g h : Matrix (Fin n) (Fin n) ℂ) (s : ℂ) :
 /-- The value of `actHomP g h s f` at `z` is the value of `f` at `actP g h s z`. -/
 theorem eval_actHomP (g h : Matrix (Fin n) (Fin n) ℂ) (s : ℂ) (z : Coord n → ℂ)
     (f : MvPolynomial (Coord n) ℂ) : eval z (actHomP g h s f) = eval (actP g h s z) f := by
-  have key : (fun m => eval z (actPoly g h s m)) = actP g h s z :=
-    funext fun m => eval_actPoly g h s z m
-  rw [actHomP, eval_aeval_eq, key]
+  rw [actHomP, eval_aeval_eq]
+  exact congrArg (fun x => eval x f) (funext (eval_actPoly g h s z))
 
 /-- The renaming `trFun`, the map of coordinate rings of the transposition on `𝕍'`. -/
 def trHomP : MvPolynomial (Coord n) ℂ →ₐ[ℂ] MvPolynomial (Coord n) ℂ := rename trFun
