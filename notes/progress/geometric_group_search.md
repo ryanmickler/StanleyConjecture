@@ -1,15 +1,21 @@
-# Geometric symmetry groups of quadratic models
+# Geometric symmetry groups of union cones
 
-On 12 December 2026, the search found an alternating-matrix model with Weyl group
-$S_7$ at three LR-3 triples and a signed action on a hexagon at three LR-4 triples.
-For the three alternating examples the full tangent-cone calculation is now
-complete. The [computer-assisted proof](../alternating_tangent_cone.md)
-identifies the additional cubic equations and proves that the groups are
-unchanged. The hexagon calculation still concerns the quadratic model.
+The [catalogue](../geometric_symmetry_catalogue.md) of 12 December 2026
+gives 159 triples and 18 sets of invariants. The goal is to identify
+geometric symmetry groups and their Weyl actions, with explicit checks
+of when the calculated equations suffice for the tangent cone. The
+[CSV](../../checks/geometric_symmetry_catalogue.csv) records the result
+for each triple. The group calculation is complete on all 159 quadratic
+models. Full cone proofs apply to the 29 selected LR-two examples and
+the three alternating examples. The other 127 entries remain open at
+the level of the full cone.
 
 Branch `codex/geometric-group-search`, code commit `7749b2ad536c04adeb65fa6203cea05eadd633e0`.
 The alternating-cone proof and code are at `1750b75bdb468aea3bedacd2afe5352d2784fbd3`.
-This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the proof and this note. It adds no Lean statements, proofs or admissions.
+The catalogue and checks are at `65bb8986aa3db94ad675644d71301dbc87e693cb`.
+This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, both proof
+notes and this progress note. It adds no Lean statements, proofs or
+admissions. The results use SageMath 10.9 and written proofs.
 
 ## Running the search
 
@@ -112,39 +118,60 @@ changes of the six pairs. This gives all sign changes, so the model
 Weyl group is $(C_2)^6\rtimes\operatorname{Dih}(6)$, where the second
 factor acts on the vertices of a hexagon.
 
+The degree-three border calculation found no new cubic after
+restriction and reduction by the 119 quadrics in these three cases.
+The ideal is nonreduced of degree 372. Adjoining a single quadric
+gives its radical, of degree 336, with the same stabilizer. The
+[catalogue](../geometric_symmetry_catalogue.md) gives the argument.
+The output 5421 is the transpose of 43221 and is omitted from the CSV.
+
 ## Survey and verification
 
-The scan for output sizes 10 through 15 gave 130 triples. It found one
-additional linear equation by brackets at 15 of them. All 130 passed
-the vertex and coisotropy checks. The count column groups these triples by
-coordinate count and quadratic rank only. The group calculation applies
-to the displayed representative alone. Reproduce each row with
-`sage -python -B tools/gsg_search.py --triple` followed by its first column.
-The scan through size 12 computed the model Weyl groups for all 13
-selected triples, giving order 1152 ten times, 768 twice and 1440 once.
+The initial scan of sizes 10 through 15 at LR coefficient at least three
+gave 130 triples. Brackets supplied one additional linear equation at
+15 of them. All passed the coisotropy and vertex checks. The catalogue
+adds LR coefficient two at sizes 6 through 12. For five triples the
+single-triple command stops with repeated weights. The catalogue uses
+whole weight spaces, a graph bound and exact lifts to resolve those
+actions. It also computes the connected root system and component group
+for every entry.
 
-| Arguments | LR | Coordinates | Quadrics | Count | GSG dim | Rank | GWG order |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `3,2,1 3,2,1,1 4,4,2,2,1` | 3 | 34 | 80 | 14 | 98 | 9 | 144 |
-| `2,1,1 3,2,1 4,3,2,1` | 3 | 34 | 83 | 61 | 101 | 9 | 1152 |
-| `3,2,1,1 4,2,1 5,4,2,2,1` | 4 | 40 | 115 | 1 | 165 | 10 | 32 |
-| `3,2,1,1 3,2,2,1 4,3,3,2,1,1,1` | 4 | 40 | 118 | 1 | 168 | 10 | 64 |
-| `3,2,1 3,2,1 5,3,2,1,1` | 4 | 40 | 119 | 20 | 169 | 10 | 768 |
-| `3,2,2 4,2,2 5,4,3,2,1` | 3 | 42 | 84 | 3 | 85 | 8 | 5040 |
-| `2,2,1,1 2,2,1,1 3,3,2,2,1,1` | 3 | 42 | 91 | 3 | 114 | 8 | 1440 |
-| `3,2,2 4,3,1 5,4,3,2,1` | 4 | 46 | 122 | 6 | 154 | 10 | 288 |
-| `2,2,1,1 3,2,1,1 4,3,2,2,1,1` | 4 | 46 | 126 | 7 | 165 | 9 | 192 |
-| `3,2,1,1 3,2,2,1 5,3,3,2,1,1` | 5 | 48 | 142 | 2 | 204 | — | — |
-| `3,2,1,1 3,2,1,1 5,3,2,2,1,1` | 5 | 48 | 145 | 4 | 207 | 10 | 96 |
-| `3,2,1 4,2,2,1 5,4,3,2,1` | 6 | 50 | 38 | 2 | 39 | — | — |
-| `3,2,1,1 4,3,1 5,4,3,2,1` | 5 | 50 | 164 | 3 | 231 | 12 | 288 |
-| `3,1,1 4,3,2,1 5,4,3,2,1` | 6 | 52 | 49 | 1 | 51 | 11 | 115200 |
-| `2,1,1,1 4,3,2,1 5,4,3,2,1` | 4 | 52 | 174 | 1 | 201 | 11 | 28800 |
-| `2,2,1 4,3,2,1 5,4,3,2,1` | 5 | 54 | 76 | 1 | 104 | — | — |
+The 159 detailed records came from four runs of the following loop with
+k from 0 through 3 and the tools directory on the Python path. Here
+`selected` comes from `gsg_catalogue` and `compute` from `gsg_search`.
 
-Dashes mean that the rational splitting search left repeated torus weights.
-The Lie dimension is still exact. A record with `unresolved` sets the exit
-status to 1 after processing the rest of the batch.
+```python
+for i, t in enumerate(selected()):
+    if i % 4 == k:
+        print(json.dumps(compute(t, details=True)))
+```
+
+With the four outputs named `gsgpart0.jsonl` through `gsgpart3.jsonl`,
+the following checks passed. The catalogue also supports computing
+from scratch by omitting `--from-jsonl` and its arguments.
+
+```sh
+sage -python -B tools/gsg_catalogue.py --from-jsonl gsgpart*.jsonl --actions actions.jsonl > catalogue.csv
+diff -u checks/geometric_symmetry_catalogue.csv catalogue.csv
+sage -python -B checks/gsg_actions.py actions.jsonl
+sage -python -B checks/gsg_lr_two_cones.py
+sage -python -B checks/gsg_alternating_cone.py
+sage -python -B checks/gsg_hexagon_cubics.py
+sage -python -B checks/gsg_dimension_gap.py
+bash scripts/audit.sh
+```
+
+The CSV matched on the second run. Reimporting the permutations
+verified both Weyl orders, the simple reflections, the orbit sizes and
+the plane restrictions on all 159 rows. The LR-two check certified
+27 cones of degree 42 and two of degree 286. The alternating and
+hexagon checks passed for all three triples each. The dimension check
+found an orbit of dimension 27 at `311 4321 54321`, hence a model of
+dimension at least 31 after restoring the vertex. The cone has
+dimension 30. This rules out the given quadratic presentation, leaving
+the true stabilizer unknown.
+
+The original regression checks were
 
 ```sh
 sage -python -B checks/gsg_examples.py
@@ -203,8 +230,8 @@ they shift a finite set of weights by a fixed nonzero character. Their
 exponentials and the torus generate the identity component. The diagonal
 group and the normalizer lifts then account for every component.
 
-The next target is the 40-coordinate signed hexagon model. Test cubic
-initial forms on its symplectic quotient and determine the components of
-the ideal they give together with its 119 quadrics. For the other survey
-entries, the table reports the groups of the specified quadratic models.
-The general CLI continues to compute only those models.
+The next target is the 40-coordinate signed hexagon case. Determine
+whether the additional quadric in the radical belongs to the actual
+initial ideal. Independently, compute the first missing equations for
+`311 4321 54321` and test which elements of the order-115,200 group
+preserve them.
