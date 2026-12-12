@@ -255,6 +255,7 @@ import StanleyConj.MacAtZero
 import StanleyConj.MacPairPolynomial
 import StanleyConj.BddPairPolynomial
 import StanleyConj.JackIntegrality
+import StanleyConj.ShiftedJackMain
 import StanleyConj.CaiJingRectangle
 import StanleyConj.AlexanderssonMicklerRectangle
 import StanleyConj.JackWindow
