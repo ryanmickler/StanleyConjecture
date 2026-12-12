@@ -4,7 +4,7 @@ import Lean
 /-!
 # Dependency graph of the main declarations of `StanleyConj`
 
-Run from `lean/stanley`:
+Run from the repository root:
 
     PATH=$HOME/.elan/bin:$PATH lake env lean tools/DepGraph.lean
     tred depgraph/stanleyconj_deps.dot > depgraph/stanleyconj_deps_reduced.dot

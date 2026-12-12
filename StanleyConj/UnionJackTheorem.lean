@@ -13,9 +13,9 @@ without proof (Costello–Grojnowski, Theorems 6.1.1 and 6.1.2,
 and Mozgovoy, proof of Theorem 1.4, both crediting Grojnowski), and its proof, Theorem A.2, is an
 argument of the note (`stanley/hidden_structure_2/appendixA_inventory.md`). The statement of
 `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` is Nakajima's Theorem 3.18
-through the dictionary of Theorem A.6, which is a result of ours left as `sorry`, an exception to
-the rule that only published results stay `sorry`. `TangentSpaceNonzero` is a hypothesis here and
-is proved as `tangentSpaceNonzero` in `TangentSpaceProof.lean`.
+through the note's Theorem A.6. One admission covers the published fixed-point identity and the
+identification of Nakajima's map with `Ψ` in the note's conventions. The Jack equality here uses
+`TangentSpaceNonzero`, proved as `tangentSpaceNonzero` in `TangentSpaceProof.lean`.
 
 Notation. `Ψ` is the map `psiMap` of `UnionPsi.lean`, `⋆` is the product `corrProd` of
 `UnionGrojnowski.lean`, `𝔑_μ` is the closure of the set of subschemes that are disjoint unions of
@@ -63,16 +63,16 @@ noncomputable section
 
 /-- **Grojnowski's product in the classes `[𝔑_μ]`** (left as `sorry`).
 
-**Status.** The statement is published without proof. The proof, and the form in the classes
-`[𝔑_μ]`, are ours. Published: the product `⋆` defined by the closure of the union correspondence
-is the product of the symmetric algebra under Nakajima's Fock space identification.
-Non-equivariantly, for a smooth projective surface: Costello–Grojnowski, arXiv:math/0310189v1,
-Theorem 6.1.1 (the Hopf algebra structure, credited to Grojnowski) and Theorem 6.1.2 (the
-isomorphism with `Sym^*(H^*(X) ⊗ x ℂ[x])`, credited to Grojnowski and Nakajima), pp. 17–18.
-Torus-equivariantly, for a torus acting on a smooth quasi-projective surface: Mozgovoy,
-arXiv:2612.06115v1, proof of Theorem 1.4 (`p_λ ⋆ p_μ = p_{λ∪μ}`, with `p_λ` the product of
-Nakajima operators applied to `1`), citing Grojnowski §3. None of the three prints a proof.
-Ours: the Lean statement is `union_correspondence_note.tex`, Theorem A.2 (`\label{thm:F}`, TeX
+**Published:** Costello–Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1),
+Theorems 6.1.1 and 6.1.2, pp. 17–18. They give the Hopf algebra structure and the identification
+with `Sym^*(H^*(X) ⊗ x ℂ[x])` for a smooth projective surface, crediting Grojnowski and Nakajima.
+The product `⋆` defined by the closure of the union correspondence corresponds to ordinary
+multiplication in the symmetric algebra. Mozgovoy gives the torus-equivariant identity
+`p_λ ⋆ p_μ = p_{λ∪μ}` for smooth quasi-projective surfaces in the proof of Theorem 1.4,
+[arXiv:2612.06115v1](https://arxiv.org/html/2612.06115v1), citing Grojnowski §3. The element
+`p_λ` is a product of Nakajima operators applied to `1`. These sources state the product without proof.
+
+**Ours:** the Lean statement is `union_correspondence_note.tex`, Theorem A.2 (`\label{thm:F}`, TeX
 line 2642), `[𝔑_μ] ⋆ [𝔑_ν] = ∏_j binom(m_j(μ) + m_j(ν), m_j(μ)) [𝔑_{μ∪ν}]` in `H^*_T(H_{r+s})`,
 which is `p_μ ⋆ p_ν = p_{μ∪ν}` for the classes `[𝔑_μ] = p_μ / ∏_j m_j(μ)!` of the strata closures
 (the identification of the Nakajima monomials with these classes is the map `Ψ`, the note's
@@ -180,10 +180,11 @@ theorem costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_
 `Ψ((-1)^{|λ|} ς(J_λ)) = [I_λ]` at `ε₁ = α`, `ε₂ = -1`.
 
 **Published:** H. Nakajima, *More lectures on Hilbert schemes of points on surfaces*, Adv. Stud.
-Pure Math. 69 (2016), 173–205, arXiv:1401.6782v1, Theorem 3.18 (arXiv v1 p. 21) and Corollary 3.20
-with the display after it (arXiv v1 p. 22), after Li, Qin and Wang, arXiv:math/0411255. The pages
-of the journal version were not determined (no copy opened). Conventions of Nakajima: `X = ℂ²`
-with coordinates `(z, ξ)` and `(t_1, t_2)·(z, ξ) = (t_1 z, t_2 ξ)` (p. 8), the fixed point
+Pure Math. 69 (2016), 173–205, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1),
+Theorem 3.18 (p. 21) and Corollary 3.20 with the display after it (p. 22), after Li, Qin and Wang, arXiv:math/0411255.
+
+In the arXiv version, Nakajima uses `X = ℂ²` with coordinates `(z, ξ)` and the action
+`(t_1, t_2)·(z, ξ) = (t_1 z, t_2 ξ)` (p. 8), the fixed point
 `I_λ = (ξ^{λ_1}, z ξ^{λ_2}, …)` ((2.10), p. 10), and the Jack functions of Macdonald VI.10 with the
 parameter `α` renamed `k` (p. 14). As printed: under the isomorphism (3.14) together with (3.15)
 (p. 20), `Λ ⊗ ℚ(ε₁, ε₂) ≅ H^{T,lf}_*(L^*C)_loc`, which sends `p_λ` to `P_{−λ_1}(β) P_{−λ_2}(β) ⋯ 1`

@@ -1,10 +1,6 @@
 # Mathlib is pinned to the release v4.33.1, the last release in which `MvPolynomial.coeff`
 # takes the monomial first (`coeff m p`), as `SymFun` uses it. See `lake-manifest.json` for the
 # resolved revisions.
-#
-# DRAFT until the library is imported: the migrated library builds with the equivalent
-# `lakefile.lean` of the source branch (same Mathlib pin, `autoImplicit = false`). This file
-# and its manifest have not been built here yet (local/PUBLISH_CHECKLIST.md, step C).
 name = "StanleyConjecture"
 defaultTargets = ["StanleyConj"]
 

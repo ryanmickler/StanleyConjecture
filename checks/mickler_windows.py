@@ -37,7 +37,7 @@ def branches : List Bool := [false, true]
         let g : WindowGaps := ⟨m1, m2, m3, n1, n2, r1⟩
         let b := if cols then WindowBranch.cols extra else WindowBranch.rows extra
         let shapes := indices.map fun k => (windowShape g b k).rowLens
-        if ((shapes.getD 2 []).sum > 9) then none else
+        if ((shapes.getD 2 []).sum > MAX_SIZE) then none else
           some (cols, gaps, shapes, indices.map (windowMarks g b), indices.map (exterior g b))
   IO.println (toJson (terms, data)).compress
 """
@@ -51,14 +51,20 @@ def hook(part, cell, upper, alpha):
     return leg + (arm + 1) * alpha if upper else leg + 1 + arm * alpha
 
 
-def check():
+def export_windows(max_size=9):
+    """Read the 26 terms and all binary-gap windows up to the given output size."""
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
-        ["lake", "env", "lean", "--stdin"], cwd=root, input=EXPORT, text=True, stdout=subprocess.PIPE
+        ["lake", "env", "lean", "--stdin"], cwd=root, input=EXPORT.replace("MAX_SIZE", str(max_size)),
+        text=True, stdout=subprocess.PIPE,
     )
     if result.returncode:
         raise RuntimeError(result.stdout)
-    terms, windows = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def check():
+    terms, windows = export_windows()
     field = PolynomialRing(QQ, "alpha").fraction_field()
     alpha = field.gen()
     integral_jack = SymmetricFunctions(field).jack(alpha).J()

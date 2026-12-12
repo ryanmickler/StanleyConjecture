@@ -124,11 +124,57 @@ The Euler factor $E_\lambda$ already cancelled against the norm in Step 3.
 equation has a nonzero constant term, so its lowest form is a unit.
 The numerator vanishes and the same identity forces $G_{T}=0$.
 
+## Example with a positive sign
+
+For $T=((1),(1);(2))$, Example 2.5 of `union_correspondence_note.tex`
+(9 December 2026, pp. 4–5) gives a chart calculation. Write $(x_i,y_i)$
+for the two points, $i=1,2$. Near the ideal $(x^2,y)$, a length-two
+subscheme has ideal
+
+$$ \bigl(x^2-\sigma_1 x+\sigma_2,\ y-\eta_0-\eta_1 x\bigr). $$
+
+For distinct $x_1,x_2$, the quadratic has roots $x_1,x_2$ and the line
+passes through both points. Thus $\sigma_1=x_1+x_2$, $\sigma_2=x_1 x_2$
+and $y_i=\eta_0+\eta_1 x_i$. The graph extends over $x_1=x_2$ with free
+coordinates $(x_1,x_2,\eta_0,\eta_1)$. It is smooth, so its tangent cone
+at the origin is the space cut out by the four linear terms
+
+$$ \sigma_1=x_1+x_2,\qquad \sigma_2=0,\qquad y_1=\eta_0,\qquad y_2=\eta_0. $$
+
+Let $u,v$ be the characters of the two coordinate directions and
+$\epsilon_1,\epsilon_2$ their additive weights. Each equation of
+character $w$ contributes $1-w$ to the K-polynomial. The four characters
+are $u,u^2,v,v$. Here $N=2$ and the prefactor in Claim K is $t^2$, so
+
+$$ G_{T}=t^2(1-q)(1-q^2)(1-t^{-1})^2=(1-q)(1-q^2)(1-t)^2. $$
+
+Equivalently, the coefficient of $J_{(2)}$ in $J_{(1)}^2$ is
+$(1-t)/(1-qt)$. Multiplication by the norm
+$j_{(2)}=(1-q^2)(1-qt)(1-q)(1-t)$ gives the same product.
+The multidegree is the product of the four additive weights,
+$2\epsilon_1^2\epsilon_2^2$. The [Jack formula](../HIGHLIGHTS.md#the-geometry-the-union-correspondence)
+substitutes $(\alpha,-1)$ and multiplies by $(-1)^N$, giving $2\alpha^2$.
+
 ## Example with a negative sign
 
 Take $\mu=(1)$, $\nu=(2)$ and $\lambda=(3)$. The input arm sums are
 zero and one, the output leg sum is zero, and $N=3$. The prefactor is
-therefore $-q\,t^3$. In Example 2.6, p. 5, the six linearized equations give
+therefore $-q\,t^3$. In Example 2.6 of the same note (p. 5), keep the
+point $(x_1,y_1)$ and the length-two ideal above. Near $(x^3,y)$ the
+output ideal has the form
+
+$$ \bigl(x^3-\pi_1 x^2+\pi_2 x-\pi_3,\ y-\chi_0-\chi_1 x-\chi_2 x^2\bigr). $$
+
+The cubic is the product of $x-x_1$ and the quadratic. The polynomial
+giving $y$ agrees with the line modulo the quadratic and takes the
+value $y_1$ at $x_1$. These equations give a graph over
+$(x_1,\sigma_1,\sigma_2,\chi_0,\chi_1,\chi_2)$. Their linear parts are
+
+$$ \begin{aligned} \pi_1&=x_1+\sigma_1, & \pi_2&=\sigma_2, & \pi_3&=0,\\ \eta_0&=\chi_0, & \eta_1&=\chi_1, & y_1&=\chi_0. \end{aligned} $$
+
+The slope equation has character $vu^{-1}$ because a slope is a change
+in $y$ divided by a change in $x$. The six characters in order are
+$u,u^2,u^3,v,vu^{-1},v$, giving
 
 $$ \mathcal K_{V_T}(\mathrm{TC}_{T})=(1-u)(1-u^2)(1-u^3)(1-v)^2(1-vu^{-1}). $$
 
@@ -149,6 +195,11 @@ $$ j_{(3)}=(1-q^3)(1-q^2t)\,(1-q^2)(1-qt)\,(1-q)(1-t). $$
 
 Multiplying by the coefficient cancels $1-q^2t$ and gives exactly the
 predicted pairing. Both the minus sign and the inversion of $t$ matter.
+
+The product of the six additive weights is
+$6\epsilon_1^3\epsilon_2^2(\epsilon_2-\epsilon_1)$.
+At $(\alpha,-1)$ it equals $-6\alpha^3(\alpha+1)$.
+This time $(-1)^N=-1$, so the integral Jack pairing is $6\alpha^3(\alpha+1)$.
 
 ## Follow the implication in Lean
 

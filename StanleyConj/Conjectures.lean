@@ -6,11 +6,11 @@ import StanleyConj.Homogeneity
 /-!
 # Statements of the conjectures
 
-This file states, as `Prop`s, Stanley's Conjectures 8.3 and 8.5 on the coefficients
-`⟨J_μ J_ν, J_λ⟩_α` of Jack functions, in the forms of Stanley and of Mickler, and their Macdonald
-analogues. It proves that Stanley's form of Conjecture 8.5 and the form with Stanley diagrams are
-equivalent. The statements are used in `StanleySmoothFinal.lean`, `UnionRoute.lean` and
-`MacStanleyC1.lean`.
+This file states Stanley's Conjectures 8.3 and 8.5 for the integral Jack pairing
+`⟨J_μ J_ν, J_λ⟩_α`, Ben Dali and D'Adderio's Macdonald analogue of 8.3, and the Macdonald
+hook-product version of 8.5. It proves that Stanley's hook counts in 8.5 are equivalent to
+Mickler's weight-zero diagram formulation. See `StanleySmoothFinal.lean`, `UnionRoute.lean`,
+and `MacStanleyC1.lean` for consequences of these statements.
 
 **Sources.**
 * R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*, Adv. Math. 77

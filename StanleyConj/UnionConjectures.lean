@@ -63,9 +63,9 @@ noncomputable section
 
 /-! ## Conjectures 1 and 2 -/
 
-/-- **Conjecture 1** (union note eq. (2.1)). For every triple `T = (μ, ν; λ)`,
-`g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`, stated in the chart space: `[TC_T]` there is the
-class in `V_T` times `[V_T]`. -/
+/-- **Conjecture 1** (union note eq. (2.1)). For each size-matched triple, the integral Jack
+pairing is `(-1)^|λ|` times the multidegree of the tangent cone in `V_T` at `ε₁ = α`, `ε₂ = -1`.
+The chart-space equality below includes the multidegree of `V_T` as a factor. -/
 def UnionJack : Prop :=
   ∀ P : YoungDiagram → SymFun (RatFunc ℚ), IsJackP jackAlpha P →
     ∀ μ ν lam : YoungDiagram, lam.size = μ.size + ν.size →
