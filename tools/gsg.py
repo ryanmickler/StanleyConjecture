@@ -171,8 +171,8 @@ def split_basis(n, forms, weights):
     return change
 
 
-def incidence(n, forms):
-    """An upper bound from intrinsic components of the quadratic row space."""
+def incidence_graph(n, forms):
+    """Build the colored graph of intrinsic quadratic support blocks."""
     # Reduced rows have minimal support. Every row is a sum of these, so
     # their connected components are the finest direct sum on monomials.
     support = Graph()
@@ -195,7 +195,13 @@ def incidence(n, forms):
             if i != j:
                 graph.add_edge(k, j)
             k += 1
-    return graph.automorphism_group(partition=list(colors.values()))
+    return graph, [colors[k] for k in sorted(colors, key=str)]
+
+
+def incidence(n, forms):
+    """An upper bound from intrinsic components of the quadratic row space."""
+    graph, colors = incidence_graph(n, forms)
+    return graph.automorphism_group(partition=colors)
 
 
 class Diagonal:

@@ -15,6 +15,7 @@ import sys
 from sage.all import Graph, PermutationGroup, QQ, matrix, vector, factorial
 
 from gsg import echelon, Diagonal, substitute
+from gsg_levi import identify, root_spaces, series, group_name
 from gsg_search import candidates, coefficient, compute
 
 
@@ -106,7 +107,7 @@ def connected_group(rows, simple, metric, size):
     return H
 
 
-def weight_graph(record, W, metric, M, blocks, forms):
+def weight_incidence(record, W, metric, M, blocks, forms):
     """Bound the normalizer using the weight metric and projections of quadrics."""
     gram = M * metric * M.transpose()
     counts = Counter(tuple(W[b[0][0]] - W[b[0][1]]) for b in record["lie_basis"])
@@ -144,16 +145,24 @@ def weight_graph(record, W, metric, M, blocks, forms):
                     for k in range(len(left))
                 ]
             )
-    group = graph.automorphism_group(partition=list(colors.values()), edge_labels=True)
+    return graph, [colors[k] for k in sorted(colors)], projections
+
+
+def weight_graph(record, W, metric, M, blocks, forms):
+    """Get the induced graph group and the pair projections in the same order."""
+    graph, colors, projections = weight_incidence(record, W, metric, M, blocks, forms)
+    group = graph.automorphism_group(partition=colors, edge_labels=True)
     domain = list(range(1, len(blocks) + 1))
     return PermutationGroup(
         [[g(k) for k in domain] for g in group.gens()], domain=domain
     ), projections
 
 
-def lift_blocks(g, blocks, projections, forms):
+def lift_blocks(g, blocks, projections, forms, target_data=None):
     """Force each nonscalar block projectively using already determined blocks."""
+    out_blocks, out_proj, out_forms = target_data or (blocks, projections, forms)
     perm = [int(g(i + 1)) - 1 for i in range(len(blocks))]
+    assert all(len(b) == len(out_blocks[perm[i]]) for i, b in enumerate(blocks))
     known = {i: matrix(QQ, [[1]]) for i, b in enumerate(blocks) if len(b) == 1}
     while len(known) < len(blocks):
         before = len(known)
@@ -165,7 +174,7 @@ def lift_blocks(g, blocks, projections, forms):
             for j, U in known.items():
                 m = U.nrows()
                 source = projections[i, j]
-                target = projections[perm[i], perm[j]]
+                target = out_proj[perm[i], perm[j]]
                 assert source.nrows() == target.nrows()
                 for row in source.rows():
                     # A projected matrix B becomes X^t B U. Pair it with
@@ -188,16 +197,16 @@ def lift_blocks(g, blocks, projections, forms):
     A = matrix(QQ, d, d)
     for i, U in known.items():
         for a, k in enumerate(blocks[i]):
-            for b, ell in enumerate(blocks[perm[i]]):
+            for b, ell in enumerate(out_blocks[perm[i]]):
                 A[k, ell] = U[a, b]
     assert A.is_invertible()
     image = echelon(substitute(forms.values(), A))
-    coeffs = Diagonal(d, forms).lift(list(range(d)), source=image, construct=True)
+    coeffs = Diagonal(d, out_forms).lift(list(range(d)), source=image, construct=True)
     if coeffs is False:
         raise ValueError("No compatible scalar lift")
     for i, c in enumerate(coeffs):
         A.rescale_col(i, c)
-    assert echelon(substitute(forms.values(), A)) == forms
+    assert echelon(substitute(forms.values(), A)) == out_forms
     return A
 
 
@@ -232,10 +241,8 @@ def groups(record, W, simple, metric, size):
     return M, G, H
 
 
-def chamber(M, G, H, simple, metric):
+def chamber_group(M, G, H, simple, metric):
     """Find a complement of the connected Weyl group fixing a positive chamber."""
-    if H.order() == G.order():
-        return "1", 1, 1, ""
     generators = []
     diagrams = []
     for g in G.gens():
@@ -265,6 +272,14 @@ def chamber(M, G, H, simple, metric):
     D = PermutationGroup(diagrams)
     assert C.order() * H.order() == G.order()
     assert C.intersection(H).order() == 1
+    return C, D, diagrams
+
+
+def chamber(M, G, H, simple, metric):
+    """Measure the chamber action on roots and on connected Dynkin components."""
+    if H.order() == G.order():
+        return "1", 1, 1, ""
+    C, D, diagrams = chamber_group(M, G, H, simple, metric)
     graph = Graph()
     graph.add_vertices(range(len(simple)))
     for i, j in combinations(range(len(simple)), 2):
@@ -306,6 +321,10 @@ def profile(record, actions=None):
     types, simple, metric, size = root_system(W, roots)
     M, G, H = groups(record, W, simple, metric, size)
     comp, di, sw, moved = chamber(M, G, H, simple, metric)
+    L, _ = identify(W, simple, metric, roots, sorted(map(len, H.orbits())))
+    _, U = root_spaces(record, W, roots)
+    assert red + len(U) == record["gsg_dim"]
+    lower = series(U)
     if actions is not None:
         # All permutations use zero-based indices on distinct weights.
         def images(g):
@@ -335,7 +354,28 @@ def profile(record, actions=None):
         diagram_order=di,
         factor_order=sw,
         moved_ranks=moved,
+        levi=L,
+        lower_central=" ".join(map(str, lower)),
+        stabilizer=group_name(
+            L, lower, comp, record["coordinates"], record["quadrics"]
+        ),
     )
+
+
+def strip_columns(triple):
+    """Count occupied columns when one input is a hook and the other cuts out a vertical strip."""
+    a, b, c = triple
+    columns = set()
+    for mu, nu in ((a, b), (b, a)):
+        if nu != (2,) + (1,) * (sum(nu) - 2):
+            continue
+        rows = mu + (0,) * (len(c) - len(mu))
+        if all(x - y in (0, 1) for x, y in zip(c, rows)):
+            columns.add(len({x for x, y in zip(c, rows) if x != y}))
+    if not columns:
+        return None
+    (n,) = columns
+    return n
 
 
 def evidence(triple, lr):
@@ -345,6 +385,8 @@ def evidence(triple, lr):
         return "model too large"
     if lr == 2:
         return "full quadratic"
+    if strip_columns(triple) in (4, 5):
+        return "full via strip"
     if (a, c) == ((3, 2, 2), (5, 4, 3, 2, 1)) and b in (
         (4, 2, 2),
         (3, 3, 2),

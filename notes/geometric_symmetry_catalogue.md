@@ -3,9 +3,12 @@
 The [catalogue](../checks/geometric_symmetry_catalogue.csv) gives one row
 per triple. We determined the linear stabilizer dimensions, connected
 reductive types, component groups and Weyl actions for **159 quadratic
-models** over ℂ. We identified the **full tangent cones for 32 triples**.
-The table groups rows by their computed invariants. Equal invariants alone
-do not establish linear equivalence of the models.
+models** over ℂ. We identified the **full tangent cones for 39 triples**. Seven use the
+[vertical-strip theorem and scheme check](geometric_symmetry_groups.md#a-formula-for-four-or-five-occupied-columns).
+The [group identifications](geometric_symmetry_groups.md) give the
+central quotients, unipotent group laws and component actions for all
+18 rows. Verified linear changes of coordinates identify each model
+with its representative.
 
 Write T = (μ, ν, λ) for a triple, with the output last. Each digit is one
 part, so `322 422 54321` denotes μ = (3,2,2), ν = (4,2,2) and
@@ -28,11 +31,11 @@ examples need additional cubic equations to obtain this conclusion.
 The triple of numbers d/r/u gives the dimension of G, its rank and the
 dimension of its unipotent radical. The type is that of the derived group
 of the connected reductive quotient. Its central torus has dimension
-r minus the sum of the type indices, counting repetitions. These data
-specify the connected reductive group up to isogeny. They leave the
-central quotient and the group law on the unipotent radical unspecified
-unless a separate description is given. The column π gives the component
-group of G.
+r minus the sum of the type indices, counting repetitions. The column π
+gives the component group of G. The CSV columns `levi`, `lower_central` and `stabilizer`
+give the structure from the [group table](geometric_symmetry_groups.md).
+There `Ga` denotes the additive group and `U[n/q]` uses the unipotent
+matrix group of the indicated row.
 
 Here C₂ is cyclic of order two. Dih(k) is the dihedral group of order
 2k. The wreath product H ≀ S₂ means that S₂ interchanges two copies of H.
@@ -43,7 +46,7 @@ Type D₆ has Weyl group the even signed permutations of six indices.
 | 20/35 | `21 21 321` | 27 | 36/6/0 | A₅ | C₂ | S₆ × C₂ | 1,440 | full |
 | 32/66 | `22 321 4321` | 2 | 67/7/0 | D₆ | 1 | W(D₆) | 23,040 | full |
 | 34/80 | `321 3211 44221` | 14 | 98/9/71 | A₂ + A₃ | 1 | S₃ × S₄ | 144 | model |
-| 34/83 | `211 321 4321` | 61 | 101/9/68 | 2A₃ | C₂ | S₄ ≀ S₂ | 1,152 | model |
+| 34/83 | `211 321 4321` | 61 | 101/9/68 | 2A₃ | C₂ | S₄ ≀ S₂ | 1,152 | 6 full via strip |
 | 40/115 | `3211 421 54221` | 1 | 165/10/147 | 4A₁ | C₂ | Dih(4) × C₂² | 32 | model |
 | 40/118 | `3211 3221 4332111` | 1 | 168/10/148 | 5A₁ | C₂ | C₂⁵ ⋊ C₂ | 64 | model |
 | 40/119 | `321 321 53211` | 20 | 169/10/147 | 6A₁ | Dih(6) | C₂⁶ ⋊ Dih(6) | 768 | model |
@@ -56,7 +59,7 @@ Type D₆ has Weyl group the even signed permutations of six indices.
 | 50/38 | `321 4221 54321` | 2 | 39/7/18 | A₁ + 2A₂ | C₂ | C₂ × (S₃ ≀ S₂) | 144 | model |
 | 50/164 | `3211 431 54321` | 3 | 231/12/203 | 2A₁ + 2A₂ | C₂ | (C₂ × S₃) ≀ S₂ | 288 | model |
 | 52/49 | `311 4321 54321` | 1 | 51/11/0 | 2A₄ | C₂³ | (S₅ ≀ S₂) × C₂² | 115,200 | too large |
-| 52/174 | `2111 4321 54321` | 1 | 201/11/150 | 2A₄ | C₂ | S₅ ≀ S₂ | 28,800 | model |
+| 52/174 | `2111 4321 54321` | 1 | 201/11/150 | 2A₄ | C₂ | S₅ ≀ S₂ | 28,800 | full via strip |
 | 54/76 | `221 4321 54321` | 1 | 104/7/77 | A₄ | C₂ | S₅ × C₂ | 240 | model |
 
 ## Comparisons and actions
@@ -266,6 +269,7 @@ Run from the repository root with SageMath 10.9.
 sage -python -B tools/gsg_catalogue.py --actions actions.jsonl > catalogue.csv
 diff -u checks/geometric_symmetry_catalogue.csv catalogue.csv
 sage -python -B checks/gsg_actions.py actions.jsonl
+sage -python -B checks/gsg_strip_cones.py
 sage -python -B checks/gsg_lr_two_cones.py
 sage -python -B checks/gsg_alternating_cone.py
 sage -python -B checks/gsg_hexagon_cubics.py
@@ -274,11 +278,12 @@ sage -python -B checks/gsg_dimension_gap.py
 
 The CSV gives the vertex dimension, n, q, d, r, connected reductive
 type, rank of its central torus, u, component group, both Weyl orders
-and orbit lengths on **distinct** weights. The last three fields give
+and orbit lengths on **distinct** weights. The fields `diagram_order`,
+`factor_order` and `moved_ranks` give
 the orders of the chamber group's actions on simple roots and simple
 factors, and the ranks of the factors moved. The evidence labels refer
 to the separate checks above. The two radical checks in the CSV are
-included in the 127 entries without a full cone identification.
+included in the 120 entries without a full cone identification.
 
 Each JSON line contains one triple, its distinct torus weights, the
 map from coordinate indices to weight indices, plane weights in
