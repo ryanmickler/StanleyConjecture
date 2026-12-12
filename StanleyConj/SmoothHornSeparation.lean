@@ -95,19 +95,19 @@ theorem eval_lin {σ : Type} [Fintype σ] [DecidableEq σ]
   conv_rhs => rw [← b.sum_repr p]
   simp [linPoly, b, Pi.basisFun_repr, Pi.basisFun_apply, mul_comm]
 
-/-- Lemma 4, in the form needed for the induction. A nonisotropic pair
-at the monomial point, together with the Horn obstruction, gives a
-nonisotropic pair at an abscissa-fixed point with nonzero relative trace.
-This asserts existence on the affine chart, without a proximity condition. -/
-theorem separated_of_nonisotropic (hs : lam.size = μ.size + ν.size)
+/-- A Horn obstruction gives a polynomial vector field preserving both
+the union and the fixed locus for abscissa scaling. Its derivative of
+relative trace at the origin is nonzero. The construction is independent
+of the nonisotropic pair used in the smoothness induction. -/
+theorem separating_field (hs : lam.size = μ.size + ν.size)
     (hon : OnUnion μ ν lam)
-    (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0)
-    {v w : TVar μ ν lam → ℂ} (hv : v ∈ tanAt (unionIdeal μ ν lam) 0)
-    (hw : w ∈ tanAt (unionIdeal μ ν lam) 0) (hb : sympT μ ν lam v w ≠ 0) :
-    ∃ p ∈ zeroLocus ℂ (unionIdeal μ ν lam),
-      (∀ i, wT μ ν lam i .e1 ≠ 0 → p i = 0) ∧ relativeTrace μ ν lam p ≠ 0 ∧
-      ∃ x ∈ tanAt (unionIdeal μ ν lam) p, ∃ y ∈ tanAt (unionIdeal μ ν lam) p,
-        sympT μ ν lam x y ≠ 0 := by
+    (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0) :
+    ∃ (G : TVar μ ν lam → Poly (TVar μ ν lam)) (K : Ideal (Poly (TVar μ ν lam))),
+      Stable G (unionIdeal μ ν lam) ∧ Stable G K ∧
+      (0 : TVar μ ν lam → ℂ) ∈ zeroLocus ℂ (unionIdeal μ ν lam) ∧
+      (0 : TVar μ ν lam → ℂ) ∈ zeroLocus ℂ K ∧
+      eval 0 (along G (linPoly 0 (traceForm μ ν lam))) ≠ 0 ∧
+      ∀ p ∈ zeroLocus ℂ K, ∀ i, wT μ ν lam i .e1 ≠ 0 → p i = 0 := by
   obtain ⟨H,hH,hd⟩ := exists_hamiltonian hs hne
   have hJ : Stable H (vanishingIdeal ℂ (unionSet μ ν lam)) := by
     intro f hf
@@ -136,15 +136,57 @@ theorem separated_of_nonisotropic (hs : lam.size = μ.size + ν.size)
   have hd'' : eval 0 (along G (linPoly 0 L)) ≠ 0 := by
     rw [eval_along, derivAt_linPoly]
     exact hd'
-  obtain ⟨p,hp,hfix,htr,hw'⟩ := separate (sympL μ ν lam) hg hk hp hp' hv hw hb
-    (mem_ptIdeal.mp (linPoly_mem 0 L)) hd''
-  rw [eval_lin] at htr
-  refine ⟨p,hp,?_,htr,hw'⟩
-  intro i hi
+  refine ⟨G,K,hg,hk,hp,hp',hd'',?_⟩
+  intro p hfix i hi
   have hci : c i ≠ 1 := (two_ne_one _).mpr hi
   have he : X i ∈ K := mem_vanishingIdeal_iff.mpr fun z hz => by
     rw [aeval_X]
     exact hz i hci
   simpa using mem_zeroLocus_iff.mp hfix _ he
+
+/-- The obstruction alone gives a separated fixed point. This version
+applies at a smooth multiplicity-one triple, where there is no
+nonisotropic tangent pair. -/
+theorem separated_of_obstruction (hs : lam.size = μ.size + ν.size)
+    (hon : OnUnion μ ν lam)
+    (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0) :
+    ∃ p ∈ zeroLocus ℂ (unionIdeal μ ν lam),
+      (∀ i, wT μ ν lam i .e1 ≠ 0 → p i = 0) ∧ relativeTrace μ ν lam p ≠ 0 := by
+  obtain ⟨G,K,hg,hk,hp,hp',hd,hfix⟩ := separating_field hs hon hne
+  let J := unionIdeal μ ν lam
+  have H : Stable G (J ⊔ K) := by
+    intro f hf
+    obtain ⟨x,hx,y,hy,rfl⟩ := Submodule.mem_sup.mp hf
+    rw [along_add]
+    exact Submodule.add_mem _ (Submodule.mem_sup_left (hg _ hx)) (Submodule.mem_sup_right (hk _ hy))
+  have h0 : (0 : TVar μ ν lam → ℂ) ∈ zeroLocus ℂ (J ⊔ K) := by
+    apply mem_zeroLocus_iff.mpr
+    intro f hf
+    obtain ⟨x,hx,y,hy,rfl⟩ := Submodule.mem_sup.mp hf
+    rw [map_add,mem_zeroLocus_iff.mp hp _ hx,mem_zeroLocus_iff.mp hp' _ hy,add_zero]
+  obtain ⟨p,h,htr⟩ := H.exists_ne h0 hd
+  rw [eval_lin] at htr
+  refine ⟨p,mem_zeroLocus_iff.mpr (fun _ hf => mem_zeroLocus_iff.mp h _
+    (Submodule.mem_sup_left hf)),hfix p ?_,htr⟩
+  exact mem_zeroLocus_iff.mpr fun _ hf => mem_zeroLocus_iff.mp h _ (Submodule.mem_sup_right hf)
+
+/-- Lemma 4, in the form needed for the induction. A nonisotropic pair
+at the monomial point, together with the Horn obstruction, gives a
+nonisotropic pair at an abscissa-fixed point with nonzero relative trace.
+This asserts existence on the affine chart, without a proximity condition. -/
+theorem separated_of_nonisotropic (hs : lam.size = μ.size + ν.size)
+    (hon : OnUnion μ ν lam)
+    (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0)
+    {v w : TVar μ ν lam → ℂ} (hv : v ∈ tanAt (unionIdeal μ ν lam) 0)
+    (hw : w ∈ tanAt (unionIdeal μ ν lam) 0) (hb : sympT μ ν lam v w ≠ 0) :
+    ∃ p ∈ zeroLocus ℂ (unionIdeal μ ν lam),
+      (∀ i, wT μ ν lam i .e1 ≠ 0 → p i = 0) ∧ relativeTrace μ ν lam p ≠ 0 ∧
+      ∃ x ∈ tanAt (unionIdeal μ ν lam) p, ∃ y ∈ tanAt (unionIdeal μ ν lam) p,
+        sympT μ ν lam x y ≠ 0 := by
+  obtain ⟨G,K,hg,hk,hp,hp',hd,hfix⟩ := separating_field hs hon hne
+  obtain ⟨p,hp,hfix',htr,hw'⟩ := separate (sympL μ ν lam) hg hk hp hp' hv hw hb
+    (mem_ptIdeal.mp (linPoly_mem 0 (traceForm μ ν lam))) hd
+  rw [eval_lin] at htr
+  exact ⟨p,hp,hfix p hfix',htr,hw'⟩
 
 end UnionCorr.StanleySmooth.Horn
