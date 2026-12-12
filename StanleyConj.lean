@@ -303,6 +303,14 @@ import StanleyConj.Hook21BddExact
 import StanleyConj.Hook21BddPivot
 import StanleyConj.Hook21BddGraph
 import StanleyConj.Hook21BddPhysical
+import StanleyConj.Hook21BddCosts
+import StanleyConj.Hook21BddGreedy
+import StanleyConj.Hook21BddFeasible
+import StanleyConj.Hook21BddGenerators
+import StanleyConj.Hook21BddAttain
+import StanleyConj.Hook21BddLift
+import StanleyConj.Hook21BddObjective
+import StanleyConj.Hook21BddOptimal
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri
