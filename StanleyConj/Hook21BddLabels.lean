@@ -169,8 +169,11 @@ private theorem prod_labels (hs : KTT.IsVerticalStrip μ lam)
   rw [hp, edgeDenominator, ← mul_assoc ((-1 : QQt) ^ (m + 1) * _), ← prod_even hn hs hsize]
   rfl
 
-/-- Equation (3) in the ordinary hook convention. This identifies the
-exact rational function whose cone expansion is needed for BDD. -/
+/-- For `m+1` active columns, write the Macdonald window as the product of
+the rational path series, all ordinary binomials `1-h` and the sign `(-1)^m`.
+The pivot replaces the missing corner of the square. This is equation (3)
+in ordinary hook signs. Keeping the full rational function retains the
+powers of `γ` that disappear in the Jack limit. -/
 theorem PMacF_eq_pathSeries (hL : LShaped μ lam k) :
     PMacF (m + 1) ξ C (macT / macQ) =
       (-1 : QQt) ^ m * (∏ i : Index m, (1 - (physicalLabel hn k i).h)) * pathSeries hn k := by
@@ -196,10 +199,12 @@ theorem PMacF_eq_pathSeries (hL : LShaped μ lam k) :
   field_simp
   ring
 
-/-- The balanced expansion of (2) with the physical labels, before
-multiplying by the ambient product. `HookFan.WindowExpansion_holds` in
-`Hook21BddTarget` proves this identity by §§3–6 of our
-`notes/bdd_hook_fan.md`, commit `fd0360d`. -/
+/-- With `m+1 ≥ 3` active columns, the physical path series in (2) has
+a finite rational expansion. The support of each term has `2m` labels,
+exactly `m` of them inverted. These counts concern the denominator. The
+`(m+1)²+1` complementary labels become the normalized window hooks.
+`HookFan.WindowExpansion_holds` in `Hook21BddTarget` proves this claim
+using §§3–6 of `notes/bdd_hook_fan.md` at `48dbb74`. -/
 def WindowExpansion : Prop :=
   ∀ (μ lam : YoungDiagram) (k m : ℕ) (hn : (KTT.stripCols μ lam).card = m + 1),
     LShaped μ lam k → Nonempty (ConeSum m (physicalLabel hn k) (pathSeries hn k))

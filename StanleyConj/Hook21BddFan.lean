@@ -87,8 +87,11 @@ theorem prod_correction (z : ι → Label) (F : Finset ι) :
   intro i _
   split <;> simp [Label.h]
 
-/-- An integral lift times the correction monomial belongs to `ℕ[α,γ]`.
-Only the two coordinate bounds and the integral lift equalities are used. -/
+/-- After reversal the numerator has nonnegative integral powers of `q,t`.
+Each coordinate of a positive label contributes its exponent times `u i`,
+and each reversed label contributes its exponent times `1 - u i`. The interval
+bounds give nonnegativity and the lift equalities give integrality. Thus the
+numerator belongs to `ℕ[α,γ]` and specializes to one at `γ = 0`. -/
 theorem corrected_lift {z : ι → Label} {F : Finset ι} {u : ι → ℚ} {a b : ℤ}
     (hu : ∀ i ∈ F, u i ∈ Set.Icc (0 : ℚ) 1)
     (ha : (a : ℚ) = liftExponent z F u Label.a)
@@ -105,9 +108,10 @@ theorem corrected_lift {z : ι → Label} {F : Finset ι} {u : ι → ℚ} {a b 
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- A single cone term after clearing all denominators. A cone with `m`
-negative labels consumes the sign `(-1)^m`. Only the complementary hooks
-still require division by `1-t`. -/
+/-- One cone term has nonnegative integral coefficients after normalization.
+For a reversed character, `1-h = -h (1-h⁻¹)`. The `m` reversed labels cancel the
+ambient sign `(-1)^m`. The factors `h` correct the Laurent numerator as in
+`corrected_lift`. Each label outside the support leaves one normalized hook. -/
 theorem cone_term {z : ι → Label} {F : Finset ι} {u : ι → ℚ} {a b : ℤ} {m : ℕ}
     (hbal : (F.filter fun i => (z i).negative).card = m)
     (hu : ∀ i ∈ F, u i ∈ Set.Icc (0 : ℚ) 1)
@@ -166,8 +170,11 @@ structure ConeSum (m : ℕ) {I : Type*} (z : I → Label) (H : QQt) where
   uses the signed characters of one cone. -/
   identity : H = ∑ j : J, macQ ^ a j * macT ^ b j / ∏ i ∈ F j, (1 - (z i).character)
 
-/-- Summing the cone terms proves the normalized lattice sign.
-Each complement has `(m+1)²+1` labels by the ambient and full-cone counts. -/
+/-- A finite balanced expansion proves nonnegativity of the full normalized
+window in `α,γ`. Each support uses `2m` labels, leaving `(m+1)²+1` normalized
+binomials per term. At `γ = 0` each becomes a linear Jack factor and the
+corrected numerator becomes one. The proof keeps every power of `γ` by
+applying `cone_term` before summing. -/
 theorem ConeSum.nonneg {m : ℕ} {z : ι → Label} {H : QQt} (E : ConeSum m z H)
     (hcount : Fintype.card ι = (m + 1) ^ 2 + 1 + 2 * m) :
     BddNonneg (((-1 : QQt) ^ m * (∏ i : ι, (1 - (z i).h)) * H) /

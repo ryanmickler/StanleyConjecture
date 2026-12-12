@@ -1,11 +1,15 @@
 # BDD for the input $(2,1^k)$ in all sizes
 
-**Lean proof, 12 December 2026.** [The family theorem](../StanleyConj/Hook21BddTarget.lean#L60)
+**Lean proof, 12 December 2026.** [The family theorem](../StanleyConj/Hook21BddTarget.lean#L77)
 proves Ben Dali and D’Adderio’s Conjecture 3 for either input
 $(2,1^k)$ and every output, including the zero pairing for a size
 mismatch. The Lean conclusion is the normalized polynomial in
 $\alpha,\gamma$. The separate shifted statement in $X,Y$ has a
 written proof below.
+
+For the normalization, a worked example and the point where the
+proofs diverge, see [Macdonald and Jack for the hook family](bdd_hook_comparison.md).
+Here $k$ counts parts equal to one, as in Lean.
 
 The [Pieri calculation](bdd_hook.md) reduces Schur multiplicities above
 one to a window. The proof for this range, including its balanced
@@ -31,9 +35,9 @@ use [eight cited inputs](progress/bdd_hook21.md#proof-dependencies-and-checks).
 | Exchange exclusions and balance, §5 | [Square exchanges](../StanleyConj/Hook21BddExchange.lean), [edge exclusions](../StanleyConj/Hook21BddExclusions.lean) and [pivot replacements](../StanleyConj/Hook21BddPivotExchange.lean) give [`signCounts_holds`](../StanleyConj/Hook21BddBalance.lean) |
 | Assignment to one full cone, §6 | [`exists_assigned` and `Assigned.unique`](../StanleyConj/Hook21BddCells.lean), [`unique_piece`](../StanleyConj/Hook21BddPieces.lean) and [`Piece.full`](../StanleyConj/Hook21BddPartition.lean) |
 | Integral numerator and geometric denominator, §6 | [`lift_exponents`](../StanleyConj/Hook21BddMonomial.lean) and [`portion_total`](../StanleyConj/Hook21BddConeTotal.lean) |
-| Sum over all full supports, §6 | [`pathSeries_expansion`](../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../StanleyConj/Hook21BddTarget.lean#L27) |
+| Sum over all full supports, §6 | [`pathSeries_expansion`](../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../StanleyConj/Hook21BddTarget.lean#L40) |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
-| Normalized pairing, all hook triples | [Higher multiplicities](../StanleyConj/Hook21BddTarget.lean#L45), [multiplicity zero and one](../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../StanleyConj/Hook21BddTarget.lean#L60) |
+| Normalized pairing, all hook triples | [Higher multiplicities](../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../StanleyConj/Hook21BddTarget.lean#L77) |
 
 The [equal-degree comparison](bdd_hook_fan.md#a-coefficientwise-comparison) identifies
 any rational sum of the lattice graph with the path series $H$.

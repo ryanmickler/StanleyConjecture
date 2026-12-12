@@ -1,5 +1,9 @@
 # From the Macdonald pairing to the hook window
 
+The [comparison with Jack](bdd_hook_comparison.md) explains why
+the constant term gives Stanley 8.3 and what remains to prove for BDD.
+This calculation keeps both Macdonald parameters throughout.
+
 ## 1. Scope and notation
 
 **12 December 2026.** This guide adapts Sections 2–4 of the hook

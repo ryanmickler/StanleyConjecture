@@ -18,9 +18,14 @@ open SymFun
 
 namespace UnionCorr.Zeta
 
-/-- H. Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for
+/-- For every monic Macdonald family and all `μ, λ, k`, the pairing with
+`ν = (2,1^k)` belongs to `ℕ[α,γ]` after dividing each integral form by `1-t` per box.
+Here `k` counts the parts equal to one. When sizes match, the total divisor
+is `(1-t)^(2|λ|)`. The case `γ = 0` asks for Stanley's Jack nonnegativity.
+
+H. Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=19),
-Conjecture 3, p. 19, restricted to `ν = (2,1^k)` as the second input. -/
+(35)–(36) and Conjecture 3, pp. 18–19, restricted to this second input. -/
 def bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k : Prop :=
   ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT P →
     ∀ (μ lam : YoungDiagram) (k : ℕ), BddNonneg (bddPair macQ macT P μ (hook21 k) lam)
@@ -84,10 +89,12 @@ theorem bdd_hook21_iff_pieri :
       exact h μ lam k hL
     · exact bddNonneg_hook21_of_not_lShaped hP hL
 
-/-- The lattice polynomial in `MacLink` divided by one factor of `1-t` for
-each of the `n²+1` lattice hooks should have nonnegative integral coefficients
-after the physical substitution. This is the sign statement in our
-`notes/bdd_hook_fan.md`, §6, (10), commit `888bde9`, in ordinary hook signs. -/
+/-- For a vertical strip in `n ≥ 3` columns, the normalized window
+`PMacF/(1-t)^(n²+1)` has nonnegative integral coefficients in `α,γ` after
+physical substitution. The exponent counts the labels outside a full
+support. The exterior and observer hooks are normalized separately.
+See `notes/bdd_hook_fan.md`, §6, (10), at `48dbb74`, in ordinary hook
+signs here. `BddHook21Window_holds` in `Hook21BddTarget` proves this claim. -/
 def BddHook21Window : Prop :=
   ∀ (μ lam : YoungDiagram) (k n : ℕ) (hn : (KTT.stripCols μ lam).card = n),
     LShaped μ lam k →

@@ -272,9 +272,12 @@ theorem PieriResidue_holds : PieriResidue :=
   fun _ _ _ _ h hL => sum_chainRatio h hL.1
 
 omit hs in
-/-- Direct factorization of the vertical Macdonald pairing on any L-shaped
-triple. The combined exterior and observer product uses the first row
-in each component. The residual unit is already included in `PMacF`. -/
+/-- Factor the integral Macdonald pairing on a vertical strip in `n ≥ 3` columns.
+The physical hooks in `outsideProduct` give the combined exterior and observer
+product, using the first row of each component. The window `PMacF` includes
+both the residual unit `-(t/q)^{-(n-1)}` and the active factor. They must be
+treated together in the sign calculation. This identity precedes division by
+`(1-t)^(2|λ|)`. See `notes/bdd_hook.md`, §§3–4, (4)–(6), at `48dbb74`. -/
 theorem macPair_hook21_eq_window {P : YoungDiagram → SymFun QQt} {k : ℕ}
     (hP : IsMacdonaldP macQ macT P) (hL : LShaped μ lam k) :
     macPair macQ macT P μ (hook21 k) lam =

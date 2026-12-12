@@ -96,8 +96,10 @@ theorem negative_card (hm : 0 < m) (hf : Valid F) (hi : Independent (project m) 
 
 end Balance
 
-/-- Every full minimizing support has equally many positive and negative
-labels. The two matching bounds sum to the full dimension. -/
+/-- With `m+2` active columns, each full minimizing support contains
+`m+1` labels of each sign. The separate matching bounds are sharp since
+they sum to the full dimension `2(m+1)`. Reversing the negative labels
+therefore cancels the common sign `(-1)^(m+1)` in the Macdonald window. -/
 theorem signCounts_holds (m : ℕ) : SignCounts m := by
   intro F
   obtain ⟨hf, hc⟩ := F.property

@@ -16,8 +16,11 @@ noncomputable section
 
 namespace SymFun
 
-/-- Membership in `ℕ[α,γ]` inside `ℚ(q,t)`, in the exact witness form of
-`bendali_daddario_2404_03904v2_conj_3_nonnegativity`. -/
+/-- A witness for coefficientwise nonnegativity in the Ben Dali–D'Adderio variables.
+The two indeterminates of a polynomial over `ℕ` evaluate to `α = (1-q)/(1-t)` and
+`γ = t-1` in `ℚ(q,t)`. This tests every coefficient, including positive powers of `γ`.
+For the normalized pairing, the constant term in `γ` is the integral Jack pairing
+by `bddPair_polynomial_with_jack_specialization`. -/
 def BddNonneg (x : QQt) : Prop :=
   ∃ f : MvPolynomial (Fin 2) ℕ, aeval ![bddAlpha, bddGamma] f = x
 
@@ -90,8 +93,9 @@ theorem q : BddNonneg macQ := by
 theorem t : BddNonneg macT := by
   simpa [bddGamma] using one.add gamma
 
-/-- The normalized binomial for a product splits into two nonnegative terms
-when the two normalized binomials and the first multiplier are nonnegative. -/
+/-- For `B(x) = (1-x)/(1-t)`, the identity `B(xy) = B(x) + x B(y)` preserves
+nonnegativity when `x`, `B(x)` and `B(y)` have nonnegative integral coefficients.
+For example, `B(qt) = α + q = α + 1 + αγ`. The Jack limit retains only `α + 1`. -/
 theorem binomial_mul (hx : BddNonneg x) (ha : BddNonneg ((1 - x) / (1 - macT)))
     (hb : BddNonneg ((1 - y) / (1 - macT))) :
     BddNonneg ((1 - x * y) / (1 - macT)) := by
@@ -99,7 +103,9 @@ theorem binomial_mul (hx : BddNonneg x) (ha : BddNonneg ((1 - x) / (1 - macT)))
     (1 - x) / (1 - macT) + x * ((1 - y) / (1 - macT)) by ring]
   exact ha.add (hx.mul hb)
 
-/-- Each `(1-q^a t^b)/(1-t)` belongs to `ℕ[α,γ]`, including zero at `a = b = 0`. -/
+/-- For natural `a,b`, the normalized binomial `(1-q^a t^b)/(1-t)` belongs to
+`ℕ[α,γ]`. Its constant term in `γ` is `aα+b`. The upper hook takes `(arm+1,leg)`
+and the lower hook takes `(arm,leg+1)`. The zero pair gives the zero polynomial. -/
 theorem binomial (a b : ℕ) : BddNonneg ((1 - macQ ^ a * macT ^ b) / (1 - macT)) := by
   induction a with
   | zero =>

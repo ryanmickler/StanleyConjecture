@@ -36,8 +36,10 @@ theorem Piece.full {b : Vertex (m+1) → ℚ} {F S : Finset (Index (m+1))}
 
 variable (hd : (KTT.stripCols μ lam).card = m+2) {b : Vertex (m+1) → ℚ}
 
-/-- At a point of the graph exactly one full cell contributes.
-Away from the graph every summand vanishes. -/
+/-- Generic displacement assigns each point of the physical graph to
+exactly one full cell, even on a common face. Every summand is zero off
+the graph. This pointwise identity lets us sum all degrees without
+subtracting contributions from intersections. -/
 theorem graph_partition (hb : Subdivision.Generic (project (m+1)) b) :
     physicalGraph hd = fun p => ∑ F : Full m, portion hd b F.val ∅ p := by
   funext p
@@ -58,8 +60,10 @@ theorem graph_partition (hb : Subdivision.Generic (project (m+1)) b) :
       simp [physicalGraph, weighted, graphArray, he, hn]
     · simp [physicalGraph, weighted, he]
 
-/-- The rational expansion of the path series for every L-shaped
-triple. This identity is independent of the sign counts. -/
+/-- On an L-shaped triple, sum one geometric series per ray of each full
+support, with one numerator per lattice representative. This gives the
+path series as a rational function independently of the sign counts.
+The sum over representatives allows cones of arbitrary lattice index. -/
 theorem pathSeries_expansion (hL : LShaped μ lam k)
     (hb : Subdivision.Generic (project (m+1)) b) :
     pathSeries hd k = ∑ F : Full m, ∑ p ∈ representatives b F.val,
@@ -81,7 +85,11 @@ theorem negative_iff (hn : (KTT.stripCols μ lam).card = m+1) (k : ℕ) (i : Ind
   · simp [physicalLabel, evenLabel, weight]
   · simp [physicalLabel, oddLabel, weight]
 
-/-- The balance lemma of §5, stated purely on the projected lattice. -/
+/-- For a path with `m+2` active columns, each full minimizing support has
+`m+1` negative labels among its `2(m+1)` labels. The parameter here is one
+less than the `m` in §5 of `notes/bdd_hook_fan.md` at `48dbb74`, since
+`Full m` uses `Index (m+1)`. These are denominator labels, distinct from
+the complementary linear factors counted in the Jack multidegree. -/
 def SignCounts (m : ℕ) : Prop :=
   ∀ F : Full m, (F.val.filter fun i => weight i < 0).card = m+1
 

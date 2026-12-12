@@ -6,24 +6,37 @@ import StanleyConj.Hook21BddBalance
 Ben Dali and D'Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=19),
 Conjecture 3, p. 19, with the normalization of (35)–(36), p. 18.
-Here `k` is the number of parts equal to one, so the hook has size `k+2`.
+Here `k` counts the parts equal to one. The hook has size `k+2`.
 
-The proof of this family is ours. On vertical strips in at least three
-columns we use the double Pieri calculation in `notes/bdd_hook.md` and
-the balanced expansion in `notes/bdd_hook_fan.md`, §§2–6, commit
-`fd0360d`. The latter proof computes a rational sum on the full lattice.
-The preferred supports have the two sign counts required for positivity.
-All other triples have Schur multiplicity zero or one. That part uses the
-existing geometric results in `BddSmallMultiplicity`.
+For `N = |λ| = |μ| + |ν|`, write `G` for the integral Macdonald pairing.
+The theorem gives a witness in `ℕ[α,γ]` for `G(1+αγ,1+γ)/γ^(2N)`.
+Its constant term in `γ` is the integral Jack pairing by
+`SymFun.bddPair_polynomial_with_jack_specialization`. The geometric
+proof in `Hook21Target` computes that degree using a multidegree.
+Here we need every coefficient. See `notes/bdd_hook_comparison.md`.
+
+Our proof splits by Schur multiplicity.
+
+* At multiplicity zero or one, `BddSmallMultiplicity` gives vanishing
+  or one Stanley diagram. This part uses eight cited inputs.
+* At higher multiplicity, the skew shape is a vertical strip in `n ≥ 3`
+  columns. Double Pieri gives a window with `n²+1` factors to normalize.
+  A disjoint partition counts each lattice point once, including points
+  on shared faces. The sign count makes each resulting rational summand
+  nonnegative after clearing the denominators. This part uses no admissions.
+
+The calculations are in `notes/bdd_hook.md`, §§2–4, and
+`notes/bdd_hook_fan.md`, §§2–6, at `48dbb74`.
 -/
 
 open SymFun
 
 namespace UnionCorr.Zeta
 
-/-- Each L-shaped triple has a balanced expansion of its physical path
-series. The strip has at least three columns, so the interior path is
-nonempty. The sign count applies to every full minimizing support. -/
+/-- Every vertical strip in `n = m+1 ≥ 3` columns admits the balanced
+expansion of its path series. The partition gives the rational identity.
+The independent sign count gives `m` ordinary and `m` inverted characters
+on every full support, even if the cone has lattice index greater than one. -/
 theorem HookFan.WindowExpansion_holds : HookFan.WindowExpansion := by
   intro μ lam k m hn hL
   cases m with
@@ -33,15 +46,17 @@ theorem HookFan.WindowExpansion_holds : HookFan.WindowExpansion := by
   | succ d =>
     exact HookFan.Lattice.cone_of_signCounts hn hL (HookFan.Lattice.signCounts_holds d)
 
-/-- The normalized physical window has nonnegative integer coefficients
-in `α, γ`. Reversing half of the cone characters cancels the ambient
-sign and leaves a product of normalized binomials. -/
+/-- The physical specialization of `PMacF` divided by `(1-t)^(n²+1)` lies in
+`ℕ[α,γ]`. Reversing the inverted characters cancels the common sign and
+corrects each numerator to an ordinary monomial. The remaining `n²+1`
+labels supply the normalized binomials. -/
 theorem BddHook21Window_holds : BddHook21Window :=
   HookFan.window_of_expansion HookFan.WindowExpansion_holds
 
-/-- On a vertical strip in at least three columns, the normalized
-Macdonald pairing for the hook is nonnegative by the window calculation
-and the ordinary exterior and observer hooks. -/
+/-- For a vertical strip of `k+2` boxes in `n ≥ 3` columns, multiply the
+normalized window by the `2|λ| - n² - 1` normalized exterior and observer
+hooks. This proves coefficientwise nonnegativity of the entire Macdonald
+pairing in `α,γ` at Schur multiplicity greater than one, without admissions. -/
 theorem bddNonneg_hook21_of_lShaped
     {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)
     {μ lam : YoungDiagram} {k : ℕ} (hL : LShaped μ lam k) :
@@ -51,7 +66,9 @@ theorem bddNonneg_hook21_of_lShaped
 /-- **Ben Dali–D'Adderio, Conjecture 3 for `ν = (2,1^k)`.** For all
 `μ, λ`, all `k ≥ 0` and every monic Macdonald family, the pairing of
 the three integral forms divided individually by `(1-t)^size` has
-coefficients in `ℕ` after `q = 1 + αγ` and `t = 1 + γ`.
+coefficients in `ℕ` after `q = 1 + αγ` and `t = 1 + γ`. The coefficient
+of `γ^0` is Stanley's integral Jack pairing. If sizes disagree, the
+witness may be taken to be zero.
 
 Ben Dali and D'Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=19),

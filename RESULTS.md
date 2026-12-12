@@ -40,8 +40,12 @@ Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conj
 [Ben Dali and D’Adderio][bdd], Conjecture 3, holds for every pair of
 partitions `μ`, `λ` and every `k ≥ 0` with input `ν = (2, 1^k)`. The normalized
 pairing belongs to `ℕ[α,γ]`. Either input may be the hook.
+Its constant term in `γ` is the integral Jack pairing. The [comparison
+guide](notes/bdd_hook_comparison.md) explains the normalization, works
+out the higher coefficients in an example and compares both proofs by
+Schur multiplicity.
 
-[`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L60)
+[`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L77)
 
 The [proof at Schur multiplicity above one](notes/bdd_hook_fan.md#lean-proof-map)
 has no admissions. The other cases use the [eight cited inputs of the

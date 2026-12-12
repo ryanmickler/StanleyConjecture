@@ -13,11 +13,41 @@ is divided by $(1-t)^{|\rho|}$. The general-triple investigation on
 **Proved in Lean up to eight cited results.** Import
 [`StanleyConj.Hook21BddTarget`](../../StanleyConj/Hook21BddTarget.lean)
 for `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`.
-The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L66) is
+The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L83) is
 `UnionCorr.Zeta.bddNonneg_hook21_first`. Neither theorem takes a window
 or cone hypothesis. The [Pieri calculation](../bdd_hook.md) uses the
 hook size as its parameter, so its $k$ is Lean's `k + 2`. The
 [proof map](../bdd_hook_fan.md#lean-proof-map) lists the lattice steps.
+
+## Comparing the two proofs
+
+The [comparison guide](../bdd_hook_comparison.md) follows the same
+triple through the Macdonald normalization and Jack specialization.
+It includes a six-hook coefficient table, the five cases, a proof
+diagram and a three-column count. The two-plane calculation explains
+why multidegree additivity alone cannot establish the higher signs.
+The independent Jack proof uses nine admissions only at higher
+multiplicity, six external results and three with local arguments.
+The [source list](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
+identifies all nine. The general specialization theorem
+`SymFun.bddPair_polynomial_with_jack_specialization` uses no admissions.
+
+At `7292249` the branch incorporates main through #24. The documentation
+pass revises module introductions and docstrings in `BddNonneg`,
+`Hook21Target`, `ZetaTarget` and the BDD modules for the window,
+residues, labels, partition, balance, cone calculation and family theorem.
+Comparison with `48dbb74` confirms that all ten Lean files are identical
+outside documentation. The proof statements and dependencies are unchanged.
+
+The final `lake build` and `lake env leanchecker -v` replay on the ten
+edited modules passed. The 22 BDD dependency checks reproduced their
+previous output. Twelve further `#print axioms` and `#sorry_deps` checks
+cover the two Jack endpoints, the Pieri cases, the specialization,
+the binomial and cone calculations and the two Macdonald reductions.
+Lean's `ring` tactic checked the six-hook expansion and the two-plane
+numerator in temporary examples. The geometric illustration remains
+a written calculation. The audit, layer check, strict admission report
+and highlights comparison passed again.
 
 ## Owned files and verified interfaces
 

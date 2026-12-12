@@ -35,19 +35,23 @@ pairing has nonnegative integer coefficients.
 
 $$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
 
-The Lean proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+The independent Jack proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 Six are external results and three include arguments from our notes.
 
 For the same family we also prove [Ben Dali and D’Adderio’s Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19).
-The normalized Macdonald pairing has nonnegative integer coefficients in
-$\alpha$ and $\gamma$ after $q=1+\alpha\gamma$ and $t=1+\gamma$.
-The [Lean theorem](StanleyConj/Hook21BddTarget.lean#L60) uses the
+Divide each integral Macdonald form by $1-t$ per box, then set
+$q=1+\alpha\gamma$ and $t=1+\gamma$. The resulting pairing has
+nonnegative integer coefficients in both variables. Its constant term
+in $\gamma$ is exactly the Jack pairing above. [Compare the two proofs
+and work through six hooks](notes/bdd_hook_comparison.md).
+
+The [Macdonald theorem](StanleyConj/Hook21BddTarget.lean#L77) uses the
 [eight cited inputs of the multiplicity-one proof](HIGHLIGHTS.md#stanleys-conjecture-85)
 for the cases of Schur multiplicity at most one. The
 [proof for higher multiplicities](notes/bdd_hook_fan.md#lean-proof-map)
 has no `sorry` dependencies.
 
-[Jack theorem](StanleyConj/Hook21Target.lean#L41) ·
+[Jack theorem](StanleyConj/Hook21Target.lean#L58) ·
 [Macdonald proof](HIGHLIGHTS.md#macdonald-nonnegativity-for-the-hook-family) ·
 [Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
 [Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
