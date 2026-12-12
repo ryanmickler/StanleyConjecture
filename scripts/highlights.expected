@@ -412,6 +412,66 @@ UnionCorr.WeylInv.latticeGroupY_le_frameSymm
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.WeylInv.tangentWeylEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.frameSymm_lattice_eq
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_not_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_sq_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.HasBlocks.necessary
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.rankOne_preserver
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.stripNormalForm_of_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.mem_linSymm_iff_normalForm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.finrank_shearParameters
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.shearEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.leftRight_ker
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.swapped_factors
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.stripGSGEquivOfCoeff
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Zeta.tcYNoLinear
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.vertSet_eq_zero
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.WeylInv.lattice_family_specialization
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
