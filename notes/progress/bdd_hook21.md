@@ -1,6 +1,6 @@
 # BDD for the hook input
 
-**12 December 2026 · `codex/bdd-hook21` · Lean commit `baaa2b0582638ee5a1637be96c295af0e56cdb83`**
+**12 December 2026 · `codex/bdd-hook21` · Lean through `25f3b28b793fe89fe113a9306647d1bf8002f251`**
 
 The goal is [Ben Dali and D'Adderio, *Macdonald characters from a new
 formula for Macdonald polynomials*, arXiv:2404.03904v2, Conjecture 3,
@@ -19,7 +19,8 @@ uses the hook size as its parameter, so its $k$ is Lean's `k + 2`.
 
 ## Owned files and verified interfaces
 
-The code commit above applies to all entries. The only edits to existing
+The first set of results is at `baaa2b0582638ee5a1637be96c295af0e56cdb83`.
+The generating function and interpolation results are at the later commit above. The only edits to existing
 Lean modules generalize `UnionCorr.Hook21Mac.sum_rho` to an additive
 commutative monoid and include the new modules in `StanleyConj.lean`.
 The two linked notes and this check-in accompany the code.
@@ -33,6 +34,8 @@ The two linked notes and this check-in accompany the code.
 | `Hook21BddExterior` | `UnionCorr.Zeta.exteriorObserverCount_add_window` counts the ordinary hooks with the separate observer convention of `MacLink`. |
 | `Hook21Bdd` | `UnionCorr.Zeta.bddNonneg_hook21_of_not_lShaped` proves the remaining shapes. `UnionCorr.Zeta.bdd_hook21_iff_pieri` gives a direct equivalent sign question. `UnionCorr.Zeta.bdd_hook21_of_window` requires only the window sign. |
 | `Hook21BddPath`, `Hook21BddEndpoint` | `UnionCorr.Zeta.HookFan.Path.identities`, `cover_iff` and `single_coefficient` prove (5), the exact cover interval and the cancellation starting from (8) for integer demands. |
+| `Hook21BddSeries` | `UnionCorr.Zeta.HookFan.Path.fullPath_series` proves (6) coefficientwise after clearing the denominator. `UnionCorr.Zeta.HookFan.Path.fullPath_single_coefficient` computes the corrected coefficient directly from the full path. |
+| `Hook21BddConstantTerm` | `UnionCorr.Zeta.HookFan.weightedIntegrand_split` gives the rational decomposition of (7) over a field. `UnionCorr.Zeta.HookFan.pathSeries_split` identifies the corrected constant at the physical dictionary. |
 | `Hook21BddFan`, `Hook21BddLabels` | `UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries` proves (3) in ordinary signs. `UnionCorr.Zeta.HookFan.ConeSum.nonneg` and `UnionCorr.Zeta.HookFan.window_of_expansion` prove the finite sign step. `UnionCorr.Zeta.HookFan.bdd_hook21_of_expansion` takes the expansion as input. |
 
 The main reduction uses the combined product `outsideProduct` in equation
@@ -42,15 +45,17 @@ in `UnionCorr.Zeta.MacLink` and does not need that statement.
 
 ## Proof dependencies and checks
 
-`lake build` passed (9,284 jobs). `scripts/audit.sh`, `tools/check_layers.sh`
+`lake build` passed (9,286 jobs). `lake env leanchecker -v` passed on all
+16 affected component modules in two runs, covering the first 14 and then
+`StanleyConj.Hook21BddSeries` and `StanleyConj.Hook21BddConstantTerm`. `scripts/audit.sh`, `tools/check_layers.sh`
 and `python3 scripts/sorry_report.py --strict` passed. The inventory has
 19 direct admissions, unchanged, and the layer check found zero offending
 imports. `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
 The extra `#print axioms` and `#sorry_deps` checks used the command from
-`tools/SorryDeps.lean` on 27 declarations, including those above.
+`tools/SorryDeps.lean` on 35 declarations, including those above.
 
 The Schur count, direct Pieri calculation, normalized products, path
-identities, finite cone sign and L-shaped implication use only
+identities, rational decomposition, finite cone sign and L-shaped implication use only
 `propext`, `Classical.choice` and `Quot.sound`. The geometric small-multiplicity
 argument and the combined hook reductions depend on eight existing
 external results. The strict report classifies each as cited.
@@ -66,10 +71,11 @@ external results. The strict report classifies each as cited.
 
 ## Next proof work
 
-1. Formalize the full-path generating function and its constant term,
-   equations (6)–(7) of the [fan argument](../bdd_hook_fan.md). Relate
-   its coefficients to `Path.endpoint`. The existing `single_coefficient`
-   calculation then supplies the monomial for each interior demand.
+1. Compare the [two identities](../bdd_hook_fan.md#the-two-lean-identities)
+   in a common series expansion before specializing to the physical
+   parameters. The cleared coefficient array and the rational decomposition
+   are now separately proved. Division by a binomial on an unrestricted
+   bilateral array need not be unique.
 2. Construct the common minimizing subdivision, prove the two sign
    counts, and use half-open representatives to sum its disjoint
    pieces. These are Sections 4–6 of the fan argument.

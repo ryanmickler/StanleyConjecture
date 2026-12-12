@@ -13,7 +13,10 @@ hypothesis. The full hook theorem is open in Lean.
 | Physical pairing to the window, §2 | Proved by [`macPair_hook21_eq_window`](../StanleyConj/Hook21BddResidue.lean) |
 | Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../StanleyConj/Hook21BddLabels.lean) |
 | Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../StanleyConj/Hook21BddPath.lean) |
-| Recovering the residue, (6)–(7) | Open in Lean |
+| Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../StanleyConj/Hook21BddSeries.lean) |
+| Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean) |
+| Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../StanleyConj/Hook21BddSeries.lean) |
+| Identifying the two series expansions, (6)–(9) | Open in Lean |
 | Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../StanleyConj/Hook21BddEndpoint.lean) |
 | Common subdivision, balance and half-open summation, §§4–6 | Open in Lean |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
@@ -23,8 +26,9 @@ The [remaining statement](../StanleyConj/Hook21BddLabels.lean)
 asks for the finite rational expansion of $H$ with the physical
 labels of §2, the two sign counts, and integral lifts of lattice
 points. The endpoint calculation gives the coefficients needed
-for this construction. It does not itself identify the rational
-function with the sum over cones.
+for this construction. The [Lean proof of (6) and (7)](bdd_hook_fan.md#the-two-lean-identities)
+works separately on coefficient arrays and on rational functions.
+Identifying their expansions and summing on cones remain open.
 
 ## 1. The result and the geometric question
 
@@ -297,6 +301,50 @@ $$ \prod_i\frac{-\beta}{A_{ij}}\prod_{l\ne j}\frac{-\beta x_j}{x_l}=-D\beta^m. $
 
 Thus the sum is $-D\chi$, proving (7).
 
+### The two Lean identities
+
+[`Path.fullPath_series`](../StanleyConj/Hook21BddSeries.lean)
+proves (6) after clearing the denominator. If the first demand
+is $x$ and the next one is $y$, the two factors for the first
+vertex and its incident edge act on arrays by
+
+$$ f(x,y,r)-f(x+1,y,r)-\beta\bigl(f(x-1,y-1,r)-f(x,y-1,r)\bigr). $$
+
+Here $r$ is the remaining list. For the full-path array this
+vanishes unless $x=0$. At zero it equals the shorter path array
+multiplied by $1-\beta w_1$. Iterating gives the numerator
+coefficient for every list of at least two demands. The calculation
+does not assume convergence.
+
+[`weightedIntegrand_split`](../StanleyConj/Hook21BddConstantTerm.lean)
+proves the rational decomposition in (7) over a field. Put
+$\xi_i:=1/y_i$ and $C_j:=x_j$ in the notation of §2, and rescale
+the auxiliary variable to give weights $z/\xi_i$ and $1/(C_j z)$.
+Assume $\beta\ne0,1$. Each list of nodes has distinct nonzero
+entries and $\xi_i C_j\ne1$ for all pairs. The proof uses the
+[Lagrange summands](../StanleyConj/KernelSymmetry.lean) with
+parameters $\beta,\xi,C/\beta$. Moving the extra node from zero
+to $z$ gives the exact decomposition
+
+$$ \frac{1}{1-\beta}\prod_i\frac{1-\beta z/\xi_i}{1-\xi_i/z}\frac{1-\beta/(C_i z)}{1-C_i z}=\frac{D}{1-\beta}-D\chi+\sum_i a_i\frac{\xi_i}{\xi_i-z}+\sum_j b_j\frac{C_j z}{1-C_j z}. $$
+
+The coefficients $a_i,b_j$ are independent of $z$. In the annulus
+$|\xi_i|<|z|<|C_j|^{-1}$ for all $i,j$, the last two sums have
+only strictly negative and strictly positive powers, respectively.
+The formal statement gives this rational split away from the poles.
+[`pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean)
+also verifies the node hypotheses after physical substitution and
+identifies the corrected constant with $H$.
+
+The remaining comparison needs the same expansion convention on
+both sides. In particular, clearing a binomial on unrestricted
+bilateral arrays can lose information. For example, $1-z$ annihilates
+the array with all coefficients equal to one. One way to prove the
+comparison is to restrict supports in the independent variables
+before making the physical substitution. The convergence argument
+above provides another route. The rational split alone does not
+assert convergence at the physical values.
+
 ### The endpoint differences and the pivot
 
 Fix interior demands $r$. For the constant term the total demands
@@ -353,6 +401,8 @@ If $g>0$ then $e=0$, so adding (9) and multiplying by $1-\tau$
 gives $b^T\tau^{-g}$. If $g=0$ the result is $b^T\tau^e$.
 This proves (4). ∎
 
+[`Path.fullPath_single_coefficient`](../StanleyConj/Hook21BddSeries.lean)
+computes the corrected difference directly from the full-path array.
 For the Lean calculation, regard $\beta$ as fixed and index
 coefficients by $\tau^{-\delta}$. The corrected term before the
 last difference equals $\beta^T$ for $\delta\le T-e+g$ and zero
