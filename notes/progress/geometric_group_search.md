@@ -21,8 +21,40 @@ The group presentations, updated CSV and strip proofs are at
 The [uniform strip proof](../strip_gsg.md) and the additional checks are at
 `f9ffd46e558a9efe66b835887a99368d0876a7ed`.
 This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, the proof
-notes and this progress note. It adds no Lean statements, proofs or
-admissions. The results use SageMath 10.9 and written proofs.
+notes and this progress note. The catalogue uses SageMath 10.9 and written proofs.
+
+## Lean results for the matrix cone, 12 December 2026
+
+This effort also owns the `StanleyConj/ZetaStrip*.lean` modules. The source
+is [§§1–3 of the uniform proof](../strip_gsg.md) at
+`f9ffd46e558a9efe66b835887a99368d0876a7ed`.
+
+* At `930d4ec2cdc73284c94b70ae781f601aef3a145f`, import
+  `StanleyConj.ZetaStripWeyl`. For n ≥ 4,
+  `UnionCorr.WeylInv.tangentWeylEquiv` identifies the normalizer quotient
+  for the full diagonal subgroup and `UnionCorr.WeylInv.frameSymm_lattice_eq`
+  identifies the frame group. The reverse inclusion discharges the
+  hypotheses in `tangentWeylEquivOfUpperBound` and
+  `frameSymm_lattice_eq_of_upperBound`. The paper already states the
+  Weyl group in Theorem 58.4(c) of the positivity notes.
+* At `f2d9a34d0d7998b84bc2aea0141fec909fb07fbc`, import
+  `StanleyConj.ZetaStripMinors`. For n ≥ 4,
+  `UnionCorr.StripCone.stripNormalForm_of_mem` proves that every
+  linear symmetry of the scheme ideal has the proposed normal form.
+  The proof uses the two signed arcs, the singular adjugate tests,
+  the complementary minor formula and
+  `UnionCorr.StripCone.rankOne_preserver`.
+  `UnionCorr.StripCone.mem_linSymm_iff_of_quadrics` also proves the
+  converse under `UnionCorr.StripCone.QuadricPresentation`, the
+  generation assertion in §4.
+
+Both checkpoints passed `lake build`. The named results have no
+`sorry` dependencies, checked with `#print axioms` and `#sorry_deps`
+from `tools/SorryDeps.lean`. The only axioms were `propext`,
+`Classical.choice` and `Quot.sound`. The converse without the
+presentation is the next proof target, using the bracket argument
+in §2. The passage from a triple to the matrix model is separate.
+
 
 ## Uniform GSG theorem, 12 December 2026
 
@@ -35,8 +67,8 @@ the relation between the scalar actions. The shears preserve the full
 ideal by the Poisson bracket and the equations of the two linear
 components. The proof also gives the full quadratic ideal, the four
 filtration quotients and the K-polynomial identity of §7 of the zeta
-report. These are written arguments. There is no new Lean result,
-admission or change of status for the 120 other catalogue entries.
+report. These are written arguments. The matrix proofs above leave the
+status of the 120 other catalogue entries unchanged.
 
 The following SageMath 10.9 checks passed.
 
