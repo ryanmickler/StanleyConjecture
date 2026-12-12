@@ -1,40 +1,48 @@
 # Proof guides on the Lean documentation index
 
-Branch `codex/proof-guides` starts at `a81c246`. The goal is to let readers
-follow the core proofs from the Pages index without knowing a Lean name.
-Commit `f75b405dba70e45f661fc245693918d319fd3125` owns
+Branch `codex/proof-guides` starts at `a81c246`. The goal is to explain the
+sequence of reductions in the core proofs and let readers open the relevant
+Lean statements without knowing their names. This effort owns
 `scripts/docs_index.html`, `scripts/build_docs.py` and `docs/guides.css`.
-It leaves the Lean library, proof snapshot, workflow and source illustrations
-unchanged.
+The generator integration is in `f75b405`. The narrative revision is in
+`0707b67e0ada6dd662ec43aec99db754b245c7ea`. It removes both illustrations
+from the index. The Lean sources, proof snapshot, workflow and original
+figures are unchanged.
 
-## What the index covers
+## Proof routes
 
-The guides link the Jack and Macdonald statements of Stanley 8.5 to the
-smoothness argument, the Jack limit and the canonical honeycomb rule. They
-separate the hook case of 8.3 from general integrality and the Ben Dali–D’Adderio
-polynomiality result from the open nonnegativity question. The geometry
-section links both tangent-cone formulas and the conditional orbit rank
-criterion. The examples include the five interactive honeycomb calculations.
+- For Stanley 8.5, the K-theoretic comparison reduces factorization to
+  smoothness. The [Horn induction](../smoothness_horn_resolvent.md) reduces
+  isotropy at the origin to isotropy at split support and then to two
+  smaller triples. Inversion fixes the hook counts and the Jack limit
+  gives the same diagram. The rank calculation chooses the labels.
+- For the hook family in 8.3, double Pieri isolates the vertical strips in
+  at least three columns. The window and Schur complement reduce the
+  remaining class to a matrix calculation. Slice dimensions, degeneration
+  and specialization of lattice hooks give nonnegative coefficients.
+- For general triples the index explains how Laurentness, regularity,
+  divisibility in the normalized parameters and integrality enter different
+  results. It distinguishes these results from the open nonnegativity claims.
 
-The eight cited inputs for 8.5 and the nine admissions for the hook theorem
-agree with [the checked report](../../scripts/highlights.expected). The
-[highlights](../../HIGHLIGHTS.md) give their provenance. There are no new
-Lean results or dependencies.
+The eight cited inputs for 8.5 and nine admissions for the hook theorem agree
+with [the checked report](../../scripts/highlights.expected).
+The [highlights](../../HIGHLIGHTS.md) give their provenance.
 
 ## Verification and handoff
 
-On 12 December 2026, a local preview using the [Pages artifact from be754e7](https://github.com/ryanmickler/StanleyConjecture/actions/runs/49009568987)
-resolved all 45 declaration links. Headless Chrome checked the layout at
-320, 390, 820, 1050 and 1440 pixels, including light and dark themes. Search
-found `honeycomb_formula`. The hook theorem opened at its declaration and
-linked to the source. The explorer displayed five examples and switched
-between product and diagram labels. `scripts/audit.sh`,
-`tools/check_layers.sh` and `git diff --check` passed.
+On 12 December 2026, installing the guide on the [artifact from a81c246](https://github.com/ryanmickler/StanleyConjecture/actions/runs/49010267225)
+resolved all 89 links to 88 Lean declarations, 11 page jumps and 15 repository
+references across the index and standalone diagram explorer. Tests with a
+missing declaration and an invalid anchor both failed as intended. Headless
+Chrome checked widths of 320, 390, 820, 1050 and 1440 pixels, light and dark
+themes, both expandable arguments, search, navigation and all five standalone
+examples. `scripts/audit.sh`, `tools/check_layers.sh` and `git diff --check`
+passed.
 
-For review, run the **Docs** workflow manually on this branch and inspect
-`docs/index.html` in the extracted `github-pages` artifact. The manual run
-does not publish. After merge, a push to `main` updates the live index.
-When changing the guide, use `lean:` with the full declaration name and
-`repo:` with a repository path. The build checks the declaration anchors
-and files. Check the prose against the proof snapshot when dependencies change.
-On a doc-gen4 upgrade, recheck the layout of the generated index.
+The next step is review of the mathematical reductions. A manual **Docs**
+run on the branch stages a preview at `docs/index.html` in the extracted
+`github-pages` artifact. A push to `main` after merge publishes the guides.
+Use `lean:` with the full declaration name and `repo:` with a repository path
+when editing the guide. The generator checks the declaration anchors and
+files. Recheck the prose when proof dependencies change and the generated
+index layout when upgrading doc-gen4.
