@@ -374,3 +374,36 @@ whether the additional quadric in the radical belongs to the actual
 initial ideal. Independently, compute the first missing equations for
 `311 4321 54321` and test which elements of the order-115,200 group
 preserve them.
+
+## Geometric symmetry and nonnegativity, 12 December 2026
+
+The goal is to extract sufficient conditions for nonnegativity from the
+GSG and the plane action. On this branch the [written proof](../gsg_positivity.md)
+and [SageMath check](../../checks/gsg_positivity.py) give a rank inequality
+for irreducible cones and classify the sign chambers with complementary
+slice dimensions for alternating cones of every size n ≥ 4. The argument
+uses Proposition 10.1 and Corollary 10.2 of the merged union note of
+6–7 December with Appendix F of 9 December, on the cell intersections.
+
+The three alternating triples in the catalogue all have slice dimensions
+15 and 15 on the full tangent cone. Each norm-cleared pairing is a
+nonnegative sum of products of 15 upper and 15 lower hooks. These are
+written and computational results only. No Lean declarations or
+admissions changed. The general sign criterion for the matrix model
+needs an equivariant cone identification and membership to apply to a
+triple. The artificial plane action with mixed coefficients is a control
+on the same cone. It supplies no negative Jack example.
+
+The following replay passed on all four stored catalogue batches.
+
+```sh
+sage -python -B checks/gsg_positivity.py --from-jsonl /private/tmp/group_run_*.jsonl
+```
+
+The check covers 64 sign words, the bidegree of the seven-index cone,
+the three pairings at all 31 integers from 1 to 31, and the quadratic
+bounds for 159 triples. Of 39 identified cones, 32 have complementary
+slice dimensions. The seven strip cones have excess. The other 120
+quadratic models do not settle this test for the full cones. The next
+question is whether every triple with the alternating cone has one of
+the sign patterns of §3 of the proof.
