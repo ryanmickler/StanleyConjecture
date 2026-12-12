@@ -140,6 +140,26 @@ SymFun.jackPair_integral
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_6_rectangular_diagram
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.jackPair_eq_swappedRectangularDiagram
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_cor_2_8_rectangular_coefficient
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_eq_21_rectangular_coefficients
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 SymFun.macdonald1995_vi_sec_10_jack_exists_unique
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
