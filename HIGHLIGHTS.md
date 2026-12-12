@@ -189,6 +189,26 @@ pp. 13–14, use a horizontal Pieri expansion. The Lean proof uses vertical
 Pieri and induction on columns. See
 [`cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`](StanleyConj/CaiJingRectangle.lean).
 
+**Two explicit Stanley diagrams.** P. Alexandersson and R. Mickler,
+*New cases of the Strong Stanley Conjecture*,
+[arXiv:2309.13870v3](https://arxiv.org/pdf/2309.13870v3#page=4), Theorem 1.6,
+equations (5)–(6), p. 4, specify the hooks for this pairing. The
+[Lean construction](StanleyConj/AlexanderssonMicklerRectangle.lean) proves that
+both assignments have weight zero and give the same integral pairing.
+
+| Diagram | State on $\mu$ | State on $\nu$ | Output cells $(i,j)$ in state L |
+|---|---|---|---|
+| `rectangularDiagram` | L | U | Those with $(s-1-i,j)\in\mu$ |
+| `swappedRectangularDiagram` | U | L | Those with $(s-1-i,j)\in\nu$ |
+
+Every other output cell has state U. The pairing uses the opposite hook at
+each output cell. Dividing by the squared norm $j_\lambda$ leaves the stored
+output hooks in the denominator. Write $D_\rho$ for their product when
+$\rho$ determines the reflection. Lean proves both expressions from
+[Corollary 2.8 and equation (21), pp. 14–15](https://arxiv.org/pdf/2309.13870v3#page=14).
+
+$$ g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu} $$
+
 ## Polynomiality for all triples
 
 For arbitrary partitions `μ, ν, λ`, Lean proves that the integral Macdonald pairing

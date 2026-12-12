@@ -56,6 +56,12 @@ private theorem bounds (h : μ ≤ rect r s) : μ.length ≤ s ∧ μ.rowLen 0 �
     rw [rowLen_rect] at ht
     split at ht <;> omega
 
+/-- Taking the rotated complement twice recovers any diagram inside the rectangle.
+The containment hypothesis gives both bounds required by `complDiagram_complDiagram`. -/
+theorem complDiagram_complDiagram_of_le_rect (hμ : μ ≤ rect r s) :
+    (μ.complDiagram s r).complDiagram s r = μ :=
+  complDiagram_complDiagram (bounds hμ).1 (bounds hμ).2
+
 /-- The empty partition has the full rectangle as its rotated complement. -/
 private theorem compl_bot (r s : ℕ) : (⊥ : YoungDiagram).complDiagram s r = rect r s := by
   apply ext_of_rowLen_lt (length_complDiagram_le _ _) (bounds (le_refl (rect r s))).1
@@ -177,7 +183,7 @@ private theorem support (hP : IsJackP jackAlpha P) (hn : monicPair P r s μ ν �
   obtain ⟨hl, hw⟩ := bounds hv
   have hd := domLE_complDiagram (length_complDiagram_le μ r) hl
     (rowLen_complDiagram_le μ r 0) hw hm'
-  rw [complDiagram_complDiagram (bounds hm).1 (bounds hm).2] at hd
+  rw [complDiagram_complDiagram_of_le_rect hm] at hd
   refine ⟨hv, ?_⟩
   by_contra h
   exact Nat.lt_asymm (domMeasure_lt hd h) (domMeasure_lt hv' (Ne.symm h))
@@ -444,7 +450,7 @@ private def upperPart (s : ℕ) (ν : YoungDiagram) : K :=
 
 /-- Within each column the leg lengths in `μ` run through its row indices
 in reverse order. The arm parameter in `h₁` is constant on that column. -/
-private theorem h₁_by_index (r : ℕ) (μ : YoungDiagram) :
+theorem h₁_by_index (r : ℕ) (μ : YoungDiagram) :
     h₁ r μ = ∏ c ∈ μ.cells, hU (r - 1 - c.2) c.1 := by
   have ht (f : ℕ × ℕ → K) : ∏ c ∈ μ.cells, f c =
       ∏ j ∈ range μ.transpose.length, ∏ i ∈ range (μ.colLen j), f (i, j) := by
