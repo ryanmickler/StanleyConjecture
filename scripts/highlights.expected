@@ -412,6 +412,22 @@ UnionCorr.WeylInv.latticeGroupY_le_frameSymm
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.WeylInv.tangentWeylEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WeylInv.frameSymm_lattice_eq
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_not_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.pivot_product_sq_mem
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.WeylInv.lattice_family_specialization
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

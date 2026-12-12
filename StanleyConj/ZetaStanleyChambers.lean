@@ -6,7 +6,7 @@ import StanleyConj.ZetaGeometricWeyl
 
 The boxes pair `A_ij` with `B_ji` and `a_p` with `b_p`. The row, column and
 transpose group acts on the chambers of the tangent-cone ideal of `Y_n` in this frame.
-The WSG equals this group if the reverse inclusion for monomial symmetries holds.
+For n ≥ 4, `frameSymm_lattice_eq` in `ZetaStripWeyl.lean` identifies the WSG with this group.
 -/
 
 open Geo
@@ -69,14 +69,14 @@ theorem latticeGroupY_le_frameSymm (n : ℕ) :
     apply hcomm
     rintro (_ | (_ | _ | _)) <;> rfl
 
-/-- The lattice action on hook-model chambers, without a classification of the full WSG. -/
+/-- The lattice action on hook-model chambers is defined for all n. -/
 instance (n : ℕ) : MulAction (latticeGroupY n)
     (Chamber (latticeFrame n) (tangentConeIdeal (Yideal n))) :=
   MulAction.compHom _ (Subgroup.inclusion (latticeGroupY_le_frameSymm n))
 
 /-- The WSG of the lattice frame equals the lattice group if every monomial symmetry
-permutation of the tangent cone already belongs to the lattice group. This upper
-bound is a hypothesis. -/
+permutation of the tangent cone already belongs to the lattice group. For n ≥ 4,
+`ZetaStripWeyl.lean` proves this hypothesis. -/
 theorem frameSymm_lattice_eq_of_upperBound (n : ℕ)
     (h : MonSymm.monSymm (tangentConeIdeal (Yideal n)) ≤ latticeGroupY n) :
     frameSymm (latticeFrame n) (tangentConeIdeal (Yideal n)) = latticeGroupY n :=

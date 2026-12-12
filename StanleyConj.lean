@@ -173,6 +173,7 @@ import StanleyConj.S6WeylInvariance
 import StanleyConj.Case2Invariance
 import StanleyConj.GenGeometricWeyl
 import StanleyConj.ZetaGeometricWeyl
+import StanleyConj.ZetaStripWeyl
 import StanleyConj.S6GeometricWeyl
 import StanleyConj.S6ExteriorTorus
 import StanleyConj.Case2GeometricWeyl
