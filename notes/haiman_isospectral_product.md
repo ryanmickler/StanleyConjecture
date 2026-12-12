@@ -5,7 +5,9 @@ multiplication of symmetric functions. Write $\star$ for `corrProdK` and
 $\iota$ for `toSymK`. For any Macdonald family and finitely supported classes
 $a,b$ on Young diagrams, Lean proves
 
-$$ \iota(a\star b)=\iota(a)\,\iota(b). $$
+```math
+\iota(a\star b)=\iota(a)\,\iota(b).
+```
 
 The proof uses [three published inputs](#published-inputs). The target is
 `union_correspondence_note.tex`, Appendix F, Theorem F.2 (commit `a0b4982`,
@@ -36,7 +38,7 @@ $N=|\mu|+|\nu|=|\lambda|$. The two numbers below lie in $\mathbb Q(q,t)$.
 **Geometric coefficient.** Write $E_\rho$ for the cotangent Euler factor
 at $I_\rho$ and $A(\rho)$ for the sum of the arm lengths of $\rho$.
 The fixed class $\delta_\rho$ has value $E_\rho$ at $\rho$ and zero
-elsewhere. Its image is $\iota(\delta_\rho)=n_\rho\,J_\rho$, where
+elsewhere. Its image is $`\iota(\delta_\rho)=n_\rho\,J_\rho`$, where
 $n_\rho=(-1)^{|\rho|}q^{-A(\rho)}t^{-|\rho|}$ is `normK`.
 
 In $\delta_\mu\star\delta_\nu$ the two input values cancel the two input
@@ -49,9 +51,11 @@ at $(q,t^{-1})$. Thus [`FKProofs.coefK`](../StanleyConj/UnionFKProofs.lean) is
 $$ q^{A(\mu)+A(\nu)-A(\lambda)} \left(\frac{t}{q}\right)^N \frac{K^\vee_{T}}{E_\lambda}. $$
 
 **Shifted product coefficient.** For the shifted integral Macdonald basis
-$J^\#_\rho$, define $d^\rho_{\mu\nu}$ by
+$`J^\#_\rho`$, define $`d^\rho_{\mu\nu}`$ by
 
-$$ J^\#_\mu J^\#_\nu = \sum_{|\rho|\le N} d^\rho_{\mu\nu}\,J^\#_\rho. $$
+```math
+J^\#_\mu J^\#_\nu = \sum_{|\rho|\le N} d^\rho_{\mu\nu}\,J^\#_\rho.
+```
 
 Taking degree $N$ gives the product of the ordinary integral forms.
 Consequently $d^\lambda_{\mu\nu}$ is the coefficient of $J_\lambda$ in
@@ -63,7 +67,7 @@ lower degrees of the shifted product.
 
 ## From F_K to Claim K
 
-Let $G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}$ and write
+Let $`G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}`$ and write
 $L(\lambda)$ for the sum of the leg lengths. Apply F_K to the two fixed
 classes, then pair the product with $J_\lambda$. The squared norm of
 $J_\lambda$ cancels the norm in $E_\lambda$, giving
@@ -109,14 +113,13 @@ flowchart TD
 2. **Compute the geometric trace.** Let $V_{T}$ be the tangent space to the
    product of the three Hilbert schemes, and let $C_{T}$ be the tangent cone
    to the union correspondence. Write $K$ for the chart K-polynomial at
-   $(q,t^{-1})$ and $\operatorname{Tr}_{\mathrm{Tor}}$ for the alternating
+   $(q,t^{-1})$ and $`\mathrm{Tr}_{\mathrm{Tor}}`$ for the alternating
    trace on the derived fibre. Applying the same [finite differences](haiman_isospectral_details.md#finite-jets)
-   to the local resolution and to both cone characters proves
-
-   $$ \operatorname{Tr}_{\mathrm{Tor}}\,K(V_T)=K(C_T). $$
+   to the local resolution and to both cone characters gives
+   $`\mathrm{Tr}_{\mathrm{Tor}}\,K(V_T)=K(C_T)`$.
 
    [Cancelling the nonzero ambient factor](../StanleyConj/UnionFKJetComparison.lean)
-   gives $\operatorname{Tr}_{\mathrm{Tor}}=K^\vee_{T}$ even at a collision.
+   gives $`\mathrm{Tr}_{\mathrm{Tor}}=K^\vee_{T}`$ even at a collision.
 3. **Compute the character by the Hall pairing.** The [fixed complex](../StanleyConj/UnionFixedKernelCharacter.lean)
    has the same alternating trace on terms and homology. Averaging over
    permutations of the two input blocks gives the fibre Frobenius series.

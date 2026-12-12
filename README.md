@@ -61,7 +61,9 @@ cells to flip. For $F\subseteq B$, write $D_{F}$ for the diagram after those
 flips and $[D_{F}]_\alpha$ for its Jack hook product. Use the displayed states
 on the inputs and the opposite states on the output.
 
-$$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
+```math
+\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
+```
 
 The single flips have negative multipliers, yet the sum has nonnegative coefficients.
 Mickler gives its value in [*The Stanley conjecture revisited*, v3, Example 1.2](https://arxiv.org/pdf/2401.01582v3#page=2).

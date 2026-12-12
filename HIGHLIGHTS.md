@@ -126,7 +126,9 @@ $1-q^{a+1}t^\ell$ and the lower one is $1-q^a t^{\ell+1}$.
 For example, the bottom-left output cell has $a=\ell=1$. Its lower hook
 is $1-qt^2$. Multiplication over all six cells gives the integral pairing
 
-$$ G_{T}(q,t) := \langle J_{(1)}\,J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
+```math
+G_{T}(q,t) := \langle J_{(1)}\,J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2).
+```
 
 Use [Ben Dali and D'Adderio, v2, equations (35)–(36) and Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2)
 with $q=1+\alpha\gamma$ and $t=1+\gamma$. Cancelling one factor of $1-t$
@@ -162,7 +164,9 @@ A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`,
 `σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
 the three congruences in `R` are:
 
-$$ \begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned} $$
+```math
+\begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned}
+```
 
 See [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean).
 
@@ -211,7 +215,9 @@ Littlewood–Richardson coefficient 2. The formula is given in
 Lean uses the equivalent form in [*Hidden Structure of Jack Littlewood–Richardson Coefficients*,
 arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v1#page=4):
 
-$$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
+```math
+\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
+```
 
 Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
 [reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
@@ -308,15 +314,17 @@ locations of the marked cells at arbitrary parameters.
 ## Jack pairings with rectangular output
 
 **Proved.** Let $\lambda = (r^s)$ have width $r$ and height $s$. The integral pairing
-of the product $J_\mu\,J_\nu$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
+of the product $`J_\mu\,J_\nu`$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
 $\mu$ is the diagram obtained by rotating the remaining cells through 180°.
 For these inputs the pairing factors into four hook products.
 
-$$ g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu) $$
+```math
+g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu)
+```
 
 Here $c_\mu$ and $c'_\nu$ are the lower and upper hook products. With rows and
 columns numbered from zero, the factor of $h_1^\lambda(\mu)$ at cell $(i,j)$ is
-the leg in $\mu$ plus $\left(r-j\right)\,\alpha$. The factor of $h_2^\lambda(\nu)$ is $s-i+j\,\alpha$.
+the leg in $\mu$ plus $`\left(r-j\right)\,\alpha`$. The factor of $h_2^\lambda(\nu)$ is $`s-i+j\,\alpha`$.
 
 W. Cai and N. Jing, *Jack vertex operators and realization of Jack functions*,
 [arXiv:1108.2007v2](https://arxiv.org/pdf/1108.2007v2#page=13), Theorem 4.7,
@@ -342,7 +350,9 @@ output hooks in the denominator. Write $D_\rho$ for their product when
 $\rho$ determines the reflection. Lean proves both expressions from
 [Corollary 2.8 and equation (21), pp. 14–15](https://arxiv.org/pdf/2309.13870v3#page=14).
 
-$$ g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu} $$
+```math
+g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu}
+```
 
 ## Union with a rectangle
 
@@ -359,7 +369,9 @@ Corollary 3.6 and Figure 26, pp. 22–23. Let $K$ be the smallest rectangle
 containing the skew shape. Translate $K$ and $\mu\cap K$ to the origin to
 obtain $(k^\ell)$ and $\mu_2$. The Jack coefficient satisfies
 
-$$ g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma} $$
+```math
+g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma}
+```
 
 The factor $F$ uses lower hooks to the left of $K$ and upper hooks below
 it, with the hooks of $\mu$ in the numerator and those of $\lambda$ in the
@@ -390,11 +402,15 @@ from each diagram. The dotted cells have identical hooks and cancel.
 The first fraction comes from the three hooks to the left of the window.
 The second comes from the two hooks below it.
 
-$$ F = \frac{2(\alpha+4)(\alpha+3)}{(2\alpha+4)(2\alpha+3)(2\alpha+2)}\,\frac{2\alpha(3\alpha+2)}{(3\alpha+3)(2\alpha+3)}. $$
+```math
+F = \frac{2(\alpha+4)(\alpha+3)}{(2\alpha+4)(2\alpha+3)(2\alpha+2)}\,\frac{2\alpha(3\alpha+2)}{(3\alpha+3)(2\alpha+3)}.
+```
 
 The resulting identity is for the **coefficient** in the integral Jack basis.
 
-$$ g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}. $$
+```math
+g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}.
+```
 
 ## Polynomiality for all triples
 
@@ -539,7 +555,9 @@ See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
 let `[TC_T]_{V_T}` be the torus-equivariant multidegree of the cone in `V_T`. For every
 size-matched triple,
 
-$$ g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}. $$
+```math
+g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
+```
 
 The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
 the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the
@@ -549,7 +567,9 @@ the strata classes and Nakajima's fixed-point theorem. It turns the geometric ca
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
 `V_T`. At a fixed point on `𝔏`,
 
-$$ G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}}, $$
+```math
+G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}},
+```
 
 where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
