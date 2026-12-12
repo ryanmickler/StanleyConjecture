@@ -1,8 +1,7 @@
 name: Docs
 
-# API documentation on GitHub Pages. This is a separate workflow from CI, so that a failure of the
-# documentation build, which needs a lot of memory because it documents Mathlib too, does not block
-# merging. Settings > Pages > Source must be "GitHub Actions".
+# Build a Pages artifact even when Pages is disabled. A manual run tests the
+# selected branch without replacing the site or cancelling a build on main.
 on:
   push:
     branches: [main]
@@ -10,11 +9,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: docs
+  group: docs-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,7 +27,6 @@ jobs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           df -h /
 
-      # The first attempt ran out of memory ("cannot allocate memory") during the documentation build.
       - name: Add swap
         run: |
           sudo swapoff -a || true
@@ -40,15 +36,47 @@ jobs:
           sudo swapon /swapfile
           free -h
 
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      # docgen-action does not install Lean: it calls ~/.elan/bin/lake, so elan and the toolchain must
-      # be installed first. (Without this step the job fails with exit code 127, command not found.)
-      # This also restores the Mathlib cache and builds the library.
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
 
-      - uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c # main, 2026-12
+      # Use the generator's own manifest, separate from the proof dependencies.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          build-page: false
+          repository: leanprover/doc-gen4
+          ref: e2af49a7b7e5e1a9224008c1f15e7aa4f58a4015 # v4.33.1
+          path: .lake/doc-gen4
+          persist-credentials: false
+
+      - name: Build doc-gen4
+        working-directory: .lake/doc-gen4
+        run: |
+          cmp lean-toolchain ../../lean-toolchain
+          "$HOME/.elan/bin/lake" build doc-gen4
+
+      - name: Generate and check the StanleyConj API
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 scripts/build_docs.py .lake/doc-gen4/.lake/build/bin/doc-gen4 "$RUNNER_TEMP/site"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 7
+
+  deploy:
+    name: Publish API documentation
+    needs: docs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

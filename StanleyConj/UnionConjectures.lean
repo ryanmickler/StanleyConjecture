@@ -16,13 +16,12 @@ charts of `UnionChart.lean`. For a triple `T = (μ, ν; λ)` with `N = |λ| = |�
   (`UnionChart.lean`).
 
 * **Conjecture 1** (`UnionJack`; note eq. (2.1)): `g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`, for
-  every triple. **Proved** as `unionJack` (`UnionJackTheorem.lean`), from Theorem A.2 of the note
-  (Statement F, published without proof, whose form in the classes `[𝔑_μ]` is ours:
-  `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`) and
-  `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`, both left as `sorry` (see
-  their docstrings). `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi` combines Nakajima's published theorem on the fixed points
-  (arXiv:1401.6782v1, Thm. 3.18 and Cor. 3.20) with our identification of Nakajima's isomorphism
-  with the map `Ψ` (Theorem A.6 of the note, with its Proposition A.5). The proof also uses
+  every triple. `unionJack` (`TangentSpaceProof.lean`) uses two admissions in `UnionJackTheorem.lean`.
+  Theorem A.2 of the note gives the binomial product of stratum classes
+  (`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`).
+  Theorem A.6 (`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`)
+  combines Nakajima's fixed-point formula (arXiv:1401.6782v1, Theorem 3.18 and Corollary 3.20)
+  with the note's identification of his map with `Ψ ∘ ς` via Proposition A.5. The proof also uses
   `[V_T] ≠ 0` (`tangentSpaceNonzero`, `TangentSpaceProof.lean`) and the Jack norm formula
   (`jackForm_jackJ_self`, `JackLimitMain.lean`), both proved.
 * **Conjecture 2** (`UnionMac`; Claim K, note eq. (2.2)): for every triple with `I_T ∈ 𝔏`,

@@ -52,13 +52,15 @@ printf '%s\n' StanleyConj/MacAtZero.lean StanleyConj/HookExponent.lean StanleyCo
   | sed -e 's|/|.|' -e 's/\.lean$//' | lake env xargs -n 3 leanchecker -v
 ```
 
-[PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20) includes
-the README update from [#22](https://github.com/ryanmickler/StanleyConjecture/pull/22).
-The two main results are 8.5 and the hook case of 8.3. The README links
-to the [written Macdonald proof](../bdd_hook_fan.md) and the
-[remaining Lean hypothesis](../../StanleyConj/Hook21BddLabels.lean#L202).
-Neither result depends on that hypothesis. Check the status of the
-Macdonald proof again before merging #20.
+The README follow-up in [#22](https://github.com/ryanmickler/StanleyConjecture/pull/22)
+and [#20](https://github.com/ryanmickler/StanleyConjecture/pull/20) presents 8.5
+and the hook case of 8.3 as the two main results. Integration with `a81c246`
+preserves the classification from #19. Six of the nine admissions for 8.3
+are external and three include arguments from our notes. Both branches
+link to the same [written proof](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/notes/bdd_hook_fan.md)
+and [remaining Lean hypothesis](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/StanleyConj/Hook21BddLabels.lean#L202).
+Neither headline theorem depends on that hypothesis. Check the status
+of the Macdonald proof again before merging #20.
 
 ## Files and results
 

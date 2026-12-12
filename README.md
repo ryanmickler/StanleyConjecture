@@ -35,12 +35,14 @@ pairing has nonnegative integer coefficients.
 
 $$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
 
-The Lean proof uses [nine cited inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
-left as `sorry`. For the same family, we give a
-[written proof](notes/bdd_hook_fan.md#1-the-result-and-the-geometric-question)
+The Lean proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+Six are external results and three include arguments from our notes.
+
+For the same family, [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20)
+gives a [written proof](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/notes/bdd_hook_fan.md#1-the-result-and-the-geometric-question)
 of Ben Dali and D’Adderio’s [Macdonald generalization (Conjecture 3)](https://arxiv.org/pdf/2404.03904v2#page=19).
-The [Lean proof](StanleyConj/Hook21BddLabels.lean#L222) still assumes the
-[balanced expansion of the path series](StanleyConj/Hook21BddLabels.lean#L202).
+The [Lean proof](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/StanleyConj/Hook21BddLabels.lean#L222)
+still assumes the [balanced expansion of the path series](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/StanleyConj/Hook21BddLabels.lean#L202).
 
 [Hook-family theorem](StanleyConj/Hook21Target.lean#L41) ·
 [Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·

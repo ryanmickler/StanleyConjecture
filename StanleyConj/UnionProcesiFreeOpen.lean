@@ -23,14 +23,14 @@ set_option maxSynthPendingDepth 6
 the universal ordered algebra is flat over its Hilbert chart.
 
 **Source.** Mark Haiman, *Hilbert schemes, polygraphs and the Macdonald
-positivity conjecture* (2001), arXiv:math/0010246v2, Theorem 1 and
+positivity conjecture* (2001), arXiv:math/0010246v2, Theorem 1 (p. 19) and
 its finite-flat conclusion in §5.1, p. 57, immediately before Theorem 6. There the isospectral
 projection is a flat family of degree `n!`.
 https://arxiv.org/pdf/math/0010246v2#page=57
 
 **Translation.** The monomial-basis chart represents the Hilbert functor
 on its basis open by `chartFamilyEquiv`. The ordered space is the reduced
-Hilbert–Chow fibre product of Definition 3.2.4, as in
+Hilbert–Chow fibre product of Definition 3.2.4 (p. 9), as in
 `comap_chartChowFibreIdeal_radical`. A bijection of the labels just permutes
 the plane factors. We use only flatness over the chart here. Finiteness is
 proved separately in `orderedSpectrumFibre_finite`.

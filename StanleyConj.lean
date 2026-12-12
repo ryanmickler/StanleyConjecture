@@ -233,6 +233,10 @@ import StanleyConj.JackStanleyDualityProof
 import StanleyConj.JackVPieriDerive
 import StanleyConj.MacExtraVanishing
 import StanleyConj.GeoZeroLocus
+import StanleyConj.GeoOrbitRank
+import StanleyConj.GeoOrbitRankEquality
+import StanleyConj.StanleySumJackAtOne
+import StanleyConj.UnionOrbitRank
 import StanleyConj.SchurFacts
 import StanleyConj.SchurPieri
 import StanleyConj.MacStanleyC1

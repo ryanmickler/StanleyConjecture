@@ -12,9 +12,10 @@ the first in Lean, directly or through declarations that are not shown.
 The environments have these kinds.
 \begin{itemize}
 \item A theorem whose proof is marked as done is proved in Lean. Its proof says whether a
-\texttt{sorry} lies below it, and which cited results that \texttt{sorry} belongs to.
-\item A theorem marked ``cited'' is a result of another paper, stated in Lean with its citation
-and left as \texttt{sorry}, by the rule of 6 December 2026.
+\texttt{sorry} lies below it and which admissions it uses.
+\item A theorem marked ``cited'' is an external result admitted in Lean.
+\item A theorem marked ``mixed'' is an admission that includes a published input and
+an argument from our notes.
 \item A theorem marked ``statement'' is a conjecture, or a result of our notes not yet proved in
 Lean, stated as a proposition.
 \item A theorem marked ``assumed'' is a statement used as a hypothesis of other theorems.
@@ -110,17 +111,25 @@ characters $\mathrm{strip}_T$, lies in $\mathbb N[\alpha]$.
 Hence $P_C(T)$, $F^J_T$ and $O^J$ lie in $\mathbb N[\alpha]$, and so does their product $g_T$.
 \end{enumerate}
 
-\emph{What is cited.} No Jack or Stanley result is cited. The results left as \texttt{sorry}, listed
-exactly by \texttt{\#sorry\_deps} on the main theorem, are of two kinds. Two statements,
-\texttt{costello\_grojnowski\_math\_0310189v1\_thm\_6\_1\_2\_product\_of\_stratum\_classes\_holds}
-(\ref{UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds};
-published without proof, with its form in the classes of the strata closures and its proof ours) and
-\texttt{nakajima\_1401\_6782v1\_thm\_3\_18\_jack\_fixed\_point\_class\_via\_psi\_holds}
-(\ref{UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds}; Nakajima's
-theorem through our dictionary), are left as \texttt{sorry} and are
-used for \texttt{unionJack}. The published results are Fogarty's dimension bound, several lemmas
-of the Stacks project, an irreducibility result of Gangopadhyay, Rasul and Sebastian, the symbolic
-powers of ideals of minors (De Concini, Eisenbud and Procesi, and Bruns and Conca), the multidegree
-results of Knutson and Miller, and the Krull dimension facts of \texttt{GeoExternal.lean}.
+\emph{Admissions.} The command \texttt{\#sorry\_deps} lists nine admissions for the hook
+family, all in the geometric case. None assumes a case of Conjecture~8.3.
+Six are external results. Knutson and Miller, Theorems~1.7.1 and~D of
+arXiv:math/0110058v3, give additivity and positivity of multidegrees.
+The four commutative algebra lemmas are Stacks Project tags 00MG, 00TF, 00TS and 033B.
+
+Three admissions include arguments from our notes.
+\begin{itemize}
+\item The proof of Proposition~5.2 of the window germ note restricts the irreducibility
+theorem of Gangopadhyay, Rasul and Sebastian (Theorem~3.8) to the affine plane and
+Haiman's charts (Proposition~2.1), giving irreducibility of nested pairs
+(\ref{UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds}).
+\item Costello and Grojnowski describe the Fock space product in Theorems~6.1.1 and~6.1.2.
+The union note proves the binomial product of stratum classes in Theorem~A.2.
+Lean admits the formula at fixed points
+(\ref{UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds}).
+\item The union note, Proposition~A.5 and Theorem~A.6, identifies Nakajima's map with
+$\Psi\circ\varsigma$ to translate his Theorem~3.18 and Corollary~3.20
+(\ref{UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds}).
+\end{itemize}
 
 \input{generated}

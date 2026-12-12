@@ -538,11 +538,11 @@ theorem tangentSpaceNonzero : TangentSpaceNonzero := by
 
 /-- **The Jack equality** (`union_correspondence_note.tex`, Corollary 2.3 and equation (2.1)): for
 every triple `T = (μ, ν; λ)`, `g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`. Its `sorry`s are
-`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` (a published
-statement without proof, whose form in the classes `[𝔑_μ]` and whose proof are ours) and
-`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (Nakajima's published theorem
-composed with our identification of Nakajima's isomorphism with `Ψ`); see their docstrings.
-`WGA.initialChart` reaches no `sorry`. -/
+`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` (the stratum
+product of the union note, Theorem A.2) and
+`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (Nakajima's theorem with
+the note's identification of his map with `Ψ ∘ ς`, Theorem A.6).
+See `UnionJackTheorem.lean` for both sources. `WGA.initialChart` reaches no `sorry`. -/
 theorem unionJack : UnionJack := unionJack_of tangentSpaceNonzero
 
 /-- **Statement F_K is Claim K together with `OffUnionVanish`** (`union_correspondence_note.tex`,

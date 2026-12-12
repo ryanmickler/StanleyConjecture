@@ -29,7 +29,7 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
 
 ### Conjecture 8.3 for `ν = (2, 1^k)`
 
-**Proved, up to nine cited results.** For every `μ`, `λ` and `k`, the integral pairing
+**Proved with nine admissions.** For every `μ`, `λ` and `k`, the integral pairing
 `⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
 (`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
 [`Hook21Target.lean`](StanleyConj/Hook21Target.lean) assembles the cases:
@@ -45,16 +45,31 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
      second (`Hook21.natPoly_domino`).
    * A one-column vertical strip or any other shape: `g^P_T = 0`, also without `sorry`.
 
-All nine `sorry` dependencies are in the geometric case. None assumes a case of Conjecture 8.3:
+All nine admissions occur in the geometric case. None assumes a case of Conjecture 8.3.
 
-* Knutson–Miller 2005, Theorem D and Theorem I.7.1 (multidegrees);
-* Gangopadhyay–Rasul–Sebastian, arXiv:2209.09003v2, Theorem 3.8 (irreducibility of nested Hilbert
-  schemes);
-* four lemmas of the Stacks Project (tags 00MG, 00TF, 00TS, 033B);
-* the product of the strata classes (Statement F: credited to Grojnowski, Math. Res. Lett. 3 (1996),
-  and stated without proof by Costello–Grojnowski, arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2; the
-  form in the classes of the strata closures, and its proof, are ours) and Nakajima's Jack fixed-point
-  theorem (arXiv:1401.6782v1, Theorem 3.18, through our dictionary).
+**Six are external results.** Knutson and Miller prove additivity and positivity of
+[multidegrees](StanleyConj/GeoExternal.lean) in
+[Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
+The [four commutative algebra lemmas](StanleyConj/WGAFlatStacks.lean) are Stacks Project tags
+[00MG](https://stacks.math.columbia.edu/tag/00MG), [00TF](https://stacks.math.columbia.edu/tag/00TF),
+[00TS](https://stacks.math.columbia.edu/tag/00TS) and [033B](https://stacks.math.columbia.edu/tag/033B).
+
+**Three include arguments from our notes.**
+
+* [Nested pairs in two charts](StanleyConj/WGANested.lean). Gangopadhyay, Rasul and Sebastian
+  [prove irreducibility for a smooth projective surface](https://arxiv.org/pdf/2209.09003v2#page=8)
+  in Theorem 3.8. The window germ note, Proposition 5.2, restricts to pairs supported in the
+  affine plane. [Haiman's Proposition 2.1](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6)
+  supplies the charts for the passage to primeness of the vanishing ideal.
+* [Product of stratum classes](StanleyConj/UnionJackTheorem.lean). Costello and Grojnowski
+  [state the Fock space product](https://arxiv.org/pdf/math/0310189v1#page=18) in Theorems 6.1.1–6.1.2.
+  Mozgovoy uses its equivariant form on Nakajima monomials in the
+  [proof of Theorem 1.4](https://arxiv.org/pdf/2612.06115v1#page=8). The union note, Theorem A.2,
+  proves the binomial formula for stratum closures. Lean admits its fixed-point restrictions.
+* [Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
+  Nakajima gives the monic and integral forms in [Theorem 3.18 and the discussion after
+  Corollary 3.20](https://arxiv.org/pdf/1401.6782v1#page=21). Proposition A.5 and Theorem A.6
+  of the union note identify his map with `Ψ ∘ ς` after exchanging the coordinate weights.
 
 #### Five skew shapes
 
@@ -237,12 +252,20 @@ counts concerns common diagrams. The Jack identity alone is a separate question.
 
 ### Jack Stanley sums
 
+[The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
+proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
+norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
+coefficient times the three hook products. Supplying this proof of
+`JackAtOne` leaves `StanleyDegeneration` as the remaining hypothesis
+in the Stanley sum theorems. The two admissions for `unionJack` include
+the local arguments in Theorems A.2 and A.6 of the merged union note.
+
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every size-matched triple. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
-Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use two cited results left as
-`sorry`: the product of the strata classes and Nakajima's fixed-point theorem.
+Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use the two admissions
+for `unionJack`, the product of stratum classes and the translated Jack fixed-point formula.
 
 ## Macdonald Laurent and pivot congruences
 
@@ -639,9 +662,10 @@ size-matched triple,
 
 $$ g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}. $$
 
-The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
-the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the
-`(2, 1^k)` proof into a multidegree positivity problem.
+The identity (`UnionCorr.unionJack`) uses [two admissions](StanleyConj/UnionJackTheorem.lean).
+The union note proves the product of stratum classes in Theorem A.2 and translates Nakajima's
+fixed-point theorem in Theorem A.6. The identity reduces the geometric case of the `(2, 1^k)`
+proof to multidegree positivity.
 
 **Macdonald tangent-cone formula (Claim K).** Let `G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}` be the integral
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
@@ -835,8 +859,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
   (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
-* Statement (W), `StanleyDegeneration` and `JackAtOne` remain explicit hypotheses in
-  the results using them.
+* Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules
@@ -844,8 +867,9 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-The inventory contains 19 declarations. Seventeen are cited results of other authors.
-Two are published results with a local translation, the product of the strata
-classes and Nakajima's fixed-point theorem. There are no unpublished admissions.
+Of the 19 declarations, 16 are external results and three include arguments from our notes.
+These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
+[product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
+The report classifies every admission. None is wholly our own.
 CI publishes the generated `sorry-report/SORRIES.md` and
 `sorry-report/sorries.json`, with the statements and sources, as the `sorry-report` artifact.
