@@ -55,13 +55,19 @@ integral Jack pairing factors into one hook per box of the three diagrams. Exact
 `λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
 also give a single weight-zero diagram for the Jack and Macdonald pairings.
 
-The [proof of Statement (S)](notes/smoothness_horn_resolvent.md) establishes smoothness of
-the union correspondence at every such monomial point. A tight Horn inequality excludes
-relative translation in at least one orientation. If the tangent space were nonisotropic,
-a polynomial vector field would produce a fixed point with the same defect and at least
-two support ordinates. Splitting the support reduces the question to smaller triples of
-multiplicity one. The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean)
-and the [Jack limit](StanleyConj/MacStanleyC1.lean) then give both conclusions.
+[Statement (S)](notes/smoothness_horn_resolvent.md#reading-the-lean-proof) says that
+the union correspondence is smooth at every such monomial point. The proof reduces
+smoothness to the vanishing of the trace pairing on the tangent space.
+With two nonempty inputs, a tight Horn inequality rules out relative translation
+in at least one coordinate direction. If two tangent vectors had nonzero pairing,
+a polynomial vector field would give another such pair at a point whose support
+splits into two groups. The [induction](notes/smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product)
+shows that both smaller coefficients are one and both smaller pairings vanish.
+Since the pairings add, this is a contradiction. An empty input gives a diagonal.
+
+The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean) gives the
+Macdonald diagram. The [Jack limit](StanleyConj/MacStanleyC1.lean#L257) then gives
+the hook product and both counts.
 
 The five final declarations use the three cited inputs of [Statement F_K](#statement-f_k)
 and five more published statements. Their Lean formulations appear in the linked files.

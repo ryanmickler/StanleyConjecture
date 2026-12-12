@@ -19,27 +19,38 @@ open MvPolynomial Module Isospectral Window.AidealAux
 
 variable {μ ν lam μ₁ ν₁ lam₁ μ₂ ν₂ lam₂ : YoungDiagram}
 
+/-- A triple is fixed under scaling the abscissa exactly when every
+coordinate of nonzero abscissa weight vanishes. This condition is on
+the point alone. The tangent vectors in `IsotropicAt` are unrestricted. -/
+def XFixedTriple {μ ν lam : YoungDiagram} (z : TVar μ ν lam → ℂ) : Prop :=
+  ∀ i, wT μ ν lam i .e1 ≠ 0 → z i = 0
+
 /-- A split of the three chart points into two disjoint groups of support
 points. Both factors stay fixed under scaling the abscissa. The output
 lengths of the schemes are positive in both groups and the column counts
 add separately on each side of the triple. -/
 structure FixedSplit (z : TVar μ ν lam → ℂ) (x : TVar μ₁ ν₁ lam₁ → ℂ)
     (y : TVar μ₂ ν₂ lam₂ → ℂ) : Prop where
+  -- The three global sizes split, and each block satisfies size matching.
   hm : μ.size = μ₁.size + μ₂.size
   hn : ν.size = ν₁.size + ν₂.size
   hl : lam.size = lam₁.size + lam₂.size
   hs₁ : lam₁.size = μ₁.size + ν₁.size
   hs₂ : lam₂.size = μ₂.size + ν₂.size
+  -- Only the two outputs have to be nonempty for the induction to decrease.
   hp₁ : 0 < lam₁.size
   hp₂ : 0 < lam₂.size
-  hf₁ : ∀ i, wT μ₁ ν₁ lam₁ i .e1 ≠ 0 → x i = 0
-  hf₂ : ∀ i, wT μ₂ ν₂ lam₂ i .e1 ≠ 0 → y i = 0
+  hf₁ : XFixedTriple x
+  hf₂ : XFixedTriple y
+  -- Column additivity is the row-union hypothesis for the two coefficients.
   cm : ∀ j, μ.colLen j = μ₁.colLen j + μ₂.colLen j
   cn : ∀ j, ν.colLen j = ν₁.colLen j + ν₂.colLen j
   cl : ∀ j, lam.colLen j = lam₁.colLen j + lam₂.colLen j
+  -- Each of the three global ideals is the disjoint union of its two parts.
   h₁ : Sum.elim (comp1 x) (Sum.elim (comp1 y) (comp1 z)) ∈ unionSet μ₁ μ₂ μ
   h₂ : Sum.elim (comp2 x) (Sum.elim (comp2 y) (comp2 z)) ∈ unionSet ν₁ ν₂ ν
   h₃ : Sum.elim (comp3 x) (Sum.elim (comp3 y) (comp3 z)) ∈ unionSet lam₁ lam₂ lam
+  -- Each output block is disjoint from both inputs of the opposite block.
   h₄ : IsCoprime (pointIdeal lam₁ (comp3 x)) (pointIdeal μ₂ (comp1 y))
   h₅ : IsCoprime (pointIdeal lam₁ (comp3 x)) (pointIdeal ν₂ (comp2 y))
   h₆ : IsCoprime (pointIdeal lam₂ (comp3 y)) (pointIdeal μ₁ (comp1 x))
@@ -85,6 +96,22 @@ theorem eig_col (h : MonomialBasisOf ρ I) (s : Module.End ℂ (Plane ⧸ I))
   rw [he, finrank_span_eq_card (b.linearIndependent.comp t ht), Fintype.card_coe,
     YoungDiagram.colLen_eq_card]
 
+/-- Scaling by two suffices to detect every nonzero integral weight.
+The corresponding complex scalar is a positive real number. -/
+def two : ℂˣ := Units.mk0 2 (by norm_num)
+
+/-- A coordinate is moved by doubling exactly when its first weight
+is nonzero. -/
+theorem two_ne_one (n : ℤ) : two ^ n ≠ 1 ↔ n ≠ 0 := by
+  refine not_congr ⟨fun h => ?_, fun h => by rw [h, zpow_zero]⟩
+  have he : (2 : ℂ) ^ n = 1 := by
+    simpa only [Units.val_zpow_eq_zpow_val, two, Units.val_mk0, Units.val_one] using
+      congrArg Units.val h
+  have hr : (2 : ℝ) ^ n = 1 := by
+    apply Complex.ofReal_injective
+    simpa using he
+  exact (zpow_eq_one_iff_right₀ (by norm_num : (0 : ℝ) ≤ 2) (by norm_num)).mp hr
+
 /-- The torus element which acts on ideals by doubling the abscissa
 variable. The action on points has the reciprocal character. -/
 def halfX : TBasis → ℂˣ := Pi.mulSingle .e1 (Units.mk0 (2 : ℂ) (by norm_num))⁻¹
@@ -92,6 +119,12 @@ def halfX : TBasis → ℂˣ := Pi.mulSingle .e1 (Units.mk0 (2 : ℂ) (by norm_n
 /-- A fixed chart point has coordinates only of abscissa weight zero. -/
 def XFixed (ρ : YoungDiagram) (z : ChartVar ρ → ℂ) : Prop :=
   ∀ i, chartWt ρ i .e1 ≠ 0 → z i = 0
+
+/-- The fixed point condition on a triple restricts to each of its three
+charts. The projections follow the order of the two inputs and the output. -/
+theorem XFixedTriple.components {z : TVar μ ν lam → ℂ} (hf : XFixedTriple z) :
+    XFixed μ (comp1 z) ∧ XFixed ν (comp2 z) ∧ XFixed lam (comp3 z) :=
+  ⟨fun i => hf (.inl i), fun i => hf (.inr (.inl i)), fun i => hf (.inr (.inr i))⟩
 
 /-- The chosen torus element detects all nonzero abscissa weights. -/
 theorem halfX_fixed_iff (ρ : YoungDiagram) (z : ChartVar ρ → ℂ) :
@@ -102,13 +135,10 @@ theorem halfX_fixed_iff (ρ : YoungDiagram) (z : ChartVar ρ → ℂ) :
     simp only [torusAct, halfX, chiU_mulSingle, Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val,
       Units.val_mk0, inv_zpow] at he
     have hn : (2 : ℂ) ^ (chartWt ρ i .e1) ≠ 1 := by
-      intro hz
-      apply hi
-      have hh : (2 : ℝ) ^ (chartWt ρ i .e1) = 1 := by
-        apply Complex.ofReal_injective
-        simpa using hz
-      apply (zpow_right_strictMono₀ (by norm_num : (1:ℝ) < 2)).injective
-      simpa using hh
+      intro heq
+      apply (two_ne_one _).mpr hi
+      exact Units.ext (by simpa only [Units.val_zpow_eq_zpow_val, two, Units.val_mk0,
+        Units.val_one] using heq)
     have hz : (((2:ℂ) ^ chartWt ρ i .e1)⁻¹ - 1) * z i = 0 := by
       rw [sub_mul, one_mul, he, sub_self]
     exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr (by simpa using hn))

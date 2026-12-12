@@ -188,17 +188,24 @@ theorem tanAt_union_le_vT (μ ν lam : YoungDiagram) :
   fun _ hz => tanAt_chartIdealT_le_vT μ ν lam (mem_tanAt.mpr fun g hg =>
     mem_tanAt.mp hz g (chartIdealT_le_unionIdeal μ ν lam hg))
 
-/-- At a size-matched triple on the correspondence, smoothness is equivalent to isotropy
-of the Zariski tangent space for `sympT = ω_μ + ω_ν - ω_λ` as used in §4 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). The forward direction uses the
-Lagrangian property at smooth points. In the reverse direction, isotropy bounds the dimension by half the ambient
-dimension, and `unionDimLowerBound` gives equality. -/
+/-- The Zariski tangent space of the reduced union at `z` is isotropic
+for the product trace form `ω_μ + ω_ν - ω_λ`. We use the full tangent
+space even when `z` is fixed by scaling one coordinate. -/
+def Horn.IsotropicAt (μ ν lam : YoungDiagram) (z : TVar μ ν lam → ℂ) : Prop :=
+  ∀ v ∈ tanAt (unionIdeal μ ν lam) z, ∀ w ∈ tanAt (unionIdeal μ ν lam) z,
+    sympT μ ν lam v w = 0
+
+/-- At a size-matched monomial point on the correspondence, smoothness
+is equivalent to isotropy of the Zariski tangent space. The forward
+direction uses the Lagrangian property at smooth points. In the reverse
+direction, isotropy bounds the dimension by half the ambient dimension,
+and `unionDimLowerBound` gives equality. This is the criterion used in
+§4 of `notes/smoothness_horn_resolvent.md` (11 December 2026). -/
 theorem smoothAtDim_iff_tanAt_isotropic {μ ν lam : YoungDiagram}
     (hs : lam.size = μ.size + ν.size) (hon : OnUnion μ ν lam) :
-    SmoothAtDim (μ, ν, lam) (2 * lam.size) ↔
-      ∀ z ∈ tanAt (unionIdeal μ ν lam) 0, ∀ z' ∈ tanAt (unionIdeal μ ν lam) 0,
-        sympT μ ν lam z z' = 0 := by
+    SmoothAtDim (μ, ν, lam) (2 * lam.size) ↔ Horn.IsotropicAt μ ν lam 0 := by
   classical
+  unfold Horn.IsotropicAt
   constructor
   · intro h
     obtain ⟨W, -, -, hWI, hWz⟩ := exists_subspace_of_smoothAtDim h
@@ -218,9 +225,7 @@ space at each multiplicity-one triple. Both are explicit in this equivalence, so
 does not use Claim K to establish membership. -/
 theorem statementS_iff_onUnion_and_tanAt_isotropic :
     StatementS ↔ ∀ μ ν lam : YoungDiagram, lrCoeff μ ν lam = 1 →
-      OnUnion μ ν lam ∧
-        ∀ z ∈ tanAt (unionIdeal μ ν lam) 0, ∀ z' ∈ tanAt (unionIdeal μ ν lam) 0,
-          sympT μ ν lam z z' = 0 := by
+      OnUnion μ ν lam ∧ Horn.IsotropicAt μ ν lam 0 := by
   constructor
   · intro h μ ν lam hc
     have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm

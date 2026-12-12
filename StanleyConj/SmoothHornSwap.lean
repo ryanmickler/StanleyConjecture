@@ -174,11 +174,7 @@ theorem symp_swap (z w : ChartVar ρ → ℂ) :
 /-- Isotropy at the transposed triple implies isotropy at the original
 one. Both tangent spaces are taken at their monomial points. -/
 theorem isotropic_of_transpose
-    (h : ∀ v ∈ tanAt (unionIdeal μ.transpose ν.transpose lam.transpose) 0,
-      ∀ w ∈ tanAt (unionIdeal μ.transpose ν.transpose lam.transpose) 0,
-      sympT μ.transpose ν.transpose lam.transpose v w = 0) :
-    ∀ v ∈ tanAt (unionIdeal μ ν lam) 0, ∀ w ∈ tanAt (unionIdeal μ ν lam) 0,
-      sympT μ ν lam v w = 0 := by
+    (h : IsotropicAt μ.transpose ν.transpose lam.transpose 0) : IsotropicAt μ ν lam 0 := by
   intro v hv w hw
   have he := h _ (tangent_swap hv) _ (tangent_swap hw)
   change symp _ (comp1 v ∘ swapVar μ) (comp1 w ∘ swapVar μ) +

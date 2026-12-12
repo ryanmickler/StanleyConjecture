@@ -122,6 +122,7 @@ theorem split_velocity
   obtain ⟨t₂, ht₂, hc₂⟩ := cross_open o hl₃ hr₂ h₅
   obtain ⟨t₃, ht₃, hc₃⟩ := cross_open o hr₃ hl₁ h₆
   obtain ⟨t₄, ht₄, hc₄⟩ := cross_open o hr₃ hl₂ h₇
+  -- All four disjointness conditions hold on this one principal open.
   let t := (t₁ * t₂) * (t₃ * t₄)
   have ht : residue (g t) ≠ 0 := by
     change o t ≠ 0
@@ -132,19 +133,18 @@ theorem split_velocity
     simp only [t, map_mul, mul_ne_zero_iff] at hn'
     exact graph_parts (hg p hd) (hp₁ p) (hp₂ p) (hp₃ p) (hc₁ p hn'.1.1)
       (hc₂ p hn'.1.2) (hc₃ p hn'.2.1) (hc₄ p hn'.2.2)
+  -- Specialize the two union equations and the three graph equations
+  -- at the same dual-number point. Only t must be a unit at that point.
   obtain ⟨hx', hv₁⟩ := specialize ha g ht l fun p hd hn' => (hxy p hd hn').1
   obtain ⟨hy', hv₂⟩ := specialize ha g ht r fun p hd hn' => (hxy p hd hn').2
   rw [← hx, ← hy, ← hu, ← hv']
   refine ⟨hx', hy', _, _, hv₁, hv₂, ?_, ?_, ?_⟩
-  · have hh := (specialize ha g ht (triple (first l) (first r) (first u)) fun p _ _ => hp₁ p).2
-    rw [project_triple, project_triple] at hh
-    exact hh
-  · have hh := (specialize ha g ht (triple (second l) (second r) (second u)) fun p _ _ => hp₂ p).2
-    rw [project_triple, project_triple] at hh
-    exact hh
-  · have hh := (specialize ha g ht (triple (third l) (third r) (third u)) fun p _ _ => hp₃ p).2
-    rw [project_triple, project_triple] at hh
-    exact hh
+  · simpa only [project_triple] using!
+      (specialize ha g ht (triple (first l) (first r) (first u)) fun p _ _ => hp₁ p).2
+  · simpa only [project_triple] using!
+      (specialize ha g ht (triple (second l) (second r) (second u)) fun p _ _ => hp₂ p).2
+  · simpa only [project_triple] using!
+      (specialize ha g ht (triple (third l) (third r) (third u)) fun p _ _ => hp₃ p).2
 
 end Etale
 
@@ -165,12 +165,7 @@ theorem etale_split
     (h₆ : IsCoprime (pointIdeal lam₂ (comp3 y)) (pointIdeal μ₁ (comp1 x)))
     (h₇ : IsCoprime (pointIdeal lam₂ (comp3 y)) (pointIdeal ν₁ (comp2 x))) :
     x ∈ zeroLocus ℂ (unionIdeal μ₁ ν₁ lam₁) ∧ y ∈ zeroLocus ℂ (unionIdeal μ₂ ν₂ lam₂) ∧
-      ((∀ v ∈ tanAt (unionIdeal μ₁ ν₁ lam₁) x, ∀ w ∈ tanAt (unionIdeal μ₁ ν₁ lam₁) x,
-          sympT μ₁ ν₁ lam₁ v w = 0) →
-       (∀ v ∈ tanAt (unionIdeal μ₂ ν₂ lam₂) y, ∀ w ∈ tanAt (unionIdeal μ₂ ν₂ lam₂) y,
-          sympT μ₂ ν₂ lam₂ v w = 0) →
-       ∀ v ∈ tanAt (unionIdeal μ ν lam) z, ∀ w ∈ tanAt (unionIdeal μ ν lam) z,
-          sympT μ ν lam v w = 0) := by
+      (IsotropicAt μ₁ ν₁ lam₁ x → IsotropicAt μ₂ ν₂ lam₂ y → IsotropicAt μ ν lam z) := by
   have h (v : TVar μ ν lam → ℂ) (hv : v ∈ tanAt (unionIdeal μ ν lam) z) :=
     Etale.split_velocity hs hm hn hl hz h₁ h₂ h₃ h₄ h₅ h₆ h₇ hv
   obtain ⟨hx, hy, -⟩ := h 0 (Submodule.zero_mem _)
@@ -178,6 +173,7 @@ theorem etale_split
   intro hxl hyl v hv w hw
   obtain ⟨-, -, v₁, v₂, hv₁, hv₂, hv₃, hv₄, hv₅⟩ := h v hv
   obtain ⟨-, -, w₁, w₂, hw₁, hw₂, hw₃, hw₄, hw₅⟩ := h w hw
+  -- Each component pairing is the sum of its restrictions to the two blocks.
   have e₁ := SmoothLag.sympT_eq_zero_of_mem_unionSet hm h₁ hv₃ hw₃
   have e₂ := SmoothLag.sympT_eq_zero_of_mem_unionSet hn h₂ hv₄ hw₄
   have e₃ := SmoothLag.sympT_eq_zero_of_mem_unionSet hl h₃ hv₅ hw₅
@@ -185,6 +181,7 @@ theorem etale_split
   have e₅ := hyl v₂ hv₂ w₂ hw₂
   simp only [sympT, Etale.triple, comp1, comp2, comp3, Function.comp_def,
     Sum.elim_inl, Sum.elim_inr] at e₁ e₂ e₃ e₄ e₅ ⊢
+  -- The output pairing occurs with a minus sign in the product trace form.
   linear_combination -e₁ - e₂ + e₃ + e₄ + e₅
 
 end

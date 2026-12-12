@@ -1,6 +1,6 @@
 import StanleyConj.SmoothHornField
 import StanleyConj.SmoothHornScale
-import StanleyConj.GenLinearCone
+import StanleyConj.SmoothHornFixedColumns
 
 /-!
 # A fixed point with separated ordinates
@@ -31,22 +31,6 @@ theorem mapsTo_xScale (μ ν lam : YoungDiagram) (a : ℂˣ) :
     simp only [scale, xScale, torusAct, chiU_mulSingle]
   rw [he]
   exact LinCone.unionSet_torusAct _ hp
-
-/-- Scaling by two suffices to detect every nonzero integral weight.
-The corresponding complex scalar is a positive real number. -/
-def two : ℂˣ := Units.mk0 2 (by norm_num)
-
-/-- A coordinate is moved by doubling exactly when its first weight
-is nonzero. -/
-theorem two_ne_one (n : ℤ) : two ^ n ≠ 1 ↔ n ≠ 0 := by
-  refine not_congr ⟨fun h => ?_, fun h => by rw [h, zpow_zero]⟩
-  have he : (2 : ℂ) ^ n = 1 := by
-    simpa only [Units.val_zpow_eq_zpow_val, two, Units.val_mk0, Units.val_one] using
-      congrArg Units.val h
-  have hr : (2 : ℝ) ^ n = 1 := by
-    apply Complex.ofReal_injective
-    simpa using he
-  exact (zpow_eq_one_iff_right₀ (by norm_num : (0 : ℝ) ≤ 2) (by norm_num)).mp hr
 
 /-- The ordinate trace changes linearly with the border coordinates.
 The monomial matrices have zero diagonal. -/
@@ -81,11 +65,9 @@ theorem trace_scale (a : ℂˣ) (z : ChartVar ρ → ℂ) :
 /-- Relative trace is invariant under abscissa scaling. -/
 theorem traceForm_scale (a : ℂˣ) (z : TVar μ ν lam → ℂ) :
     traceForm μ ν lam (scale (xScale μ ν lam a) z) = traceForm μ ν lam z := by
-  have he : ∀ (ρ : YoungDiagram) (x : ChartVar ρ → ℂ),
-      (tanMat ρ .y (scale (fun i => a ^ (chartWt ρ i .e1)) x)).trace =
-        (tanMat ρ .y x).trace := fun _ x => trace_scale a x
-  exact congrArg₂ (· - ·) (congrArg ((ν.size : ℂ) * ·) (he μ (comp1 z)))
-    (congrArg ((μ.size : ℂ) * ·) (he ν (comp2 z)))
+  exact congrArg₂ (· - ·)
+    (congrArg ((ν.size : ℂ) * ·) (trace_scale a (comp1 z)))
+    (congrArg ((μ.size : ℂ) * ·) (trace_scale a (comp2 z)))
 
 /-- A linear polynomial based at zero evaluates to the original linear
 form at every point. -/
@@ -105,16 +87,18 @@ theorem separated_of_nonisotropic (hs : lam.size = μ.size + ν.size)
     {v w : TVar μ ν lam → ℂ} (hv : v ∈ tanAt (unionIdeal μ ν lam) 0)
     (hw : w ∈ tanAt (unionIdeal μ ν lam) 0) (hb : sympT μ ν lam v w ≠ 0) :
     ∃ p ∈ zeroLocus ℂ (unionIdeal μ ν lam),
-      (∀ i, wT μ ν lam i .e1 ≠ 0 → p i = 0) ∧ relativeTrace μ ν lam p ≠ 0 ∧
+      XFixedTriple p ∧ relativeTrace μ ν lam p ≠ 0 ∧
       ∃ x ∈ tanAt (unionIdeal μ ν lam) p, ∃ y ∈ tanAt (unionIdeal μ ν lam) p,
         sympT μ ν lam x y ≠ 0 := by
-  obtain ⟨H,hH,hd⟩ := exists_hamiltonian hs hne
+  -- Tangency on the disjoint graph is enough to preserve its vanishing ideal.
+  obtain ⟨H, hH, hd⟩ := exists_hamiltonian hs hne
   have hJ : Stable H (vanishingIdeal ℂ (unionSet μ ν lam)) := by
     intro f hf
     rw [mem_vanishingIdeal_iff]
     intro p hp
     rw [aeval_eq_eval, eval_along]
     exact mem_tanAt.mp (hH p hp) _ hf
+  -- Project to the fixed locus while keeping the relative trace derivative nonzero.
   let c := xScale μ ν lam two
   have hback : Set.MapsTo (scale c⁻¹) (unionSet μ ν lam) (unionSet μ ν lam) := by
     have he : c⁻¹ = xScale μ ν lam two⁻¹ := by
@@ -136,7 +120,8 @@ theorem separated_of_nonisotropic (hs : lam.size = μ.size + ν.size)
   have hd'' : eval 0 (along G (linPoly 0 L)) ≠ 0 := by
     rw [eval_along, derivAt_linPoly]
     exact hd'
-  obtain ⟨p,hp,hfix,htr,hw'⟩ := separate (sympL μ ν lam) hg hk hp hp' hv hw hb
+  -- Separate on the incidence variety so the new point still has a nonisotropic pair.
+  obtain ⟨p, hp, hfix, htr, hw'⟩ := separate (sympL μ ν lam) hg hk hp hp' hv hw hb
     (mem_ptIdeal.mp (linPoly_mem 0 L)) hd''
   rw [eval_lin] at htr
   refine ⟨p,hp,?_,htr,hw'⟩

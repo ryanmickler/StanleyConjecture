@@ -22,6 +22,13 @@ open WGA Module Matrix MvPolynomial
 
 namespace Field
 
+/-! ## The trace pairing with linear constraints
+
+The extra coordinates are Lagrange multipliers. The lower block of the
+system forces its first component to satisfy the linearized chart equations.
+The upper block determines that component modulo the constraint covectors.
+-/
+
 variable {σ ι : Type} [Fintype σ] [Fintype ι] [DecidableEq σ] [DecidableEq ι]
 
 /-- For a nonsingular matrix, an isotropic subspace of at least half
@@ -208,6 +215,13 @@ theorem jac_independent {g : ι → MvPolynomial σ ℂ} {p : σ → ℂ}
       LinearMap.smul_apply, smul_eq_mul, LinearMap.zero_apply] using he
   exact funext (Fintype.linearIndependent_iff.mp hi u h)
 
+/-! ## A polynomial field on the whole chart
+
+The adjugate replaces the inverse on the open set where the system is
+invertible. Multiplying once more by the determinant makes the field zero
+elsewhere. At the origin this scales the desired pairing by a nonzero square.
+-/
+
 /-- A polynomial solution with an extra determinant factor. This
 makes the entire vector vanish on the degenerate locus. -/
 def solve {α : Type} [Fintype α] [DecidableEq α]
@@ -264,10 +278,11 @@ theorem rhs_pair (f : MvPolynomial σ ℂ) (p : σ → ℂ) (x : σ ⊕ ι → �
   rw [dotProduct_comm, dotProduct, Fintype.sum_sum_type, derivAt_apply]
   simp [rhs]
 
-/-- A vector outside the tangent space at zero yields a polynomial
-field tangent at every point where the union tangent is isotropic and
-has at least half the dimension of the constrained space. The pairing
-with the prescribed vector is nonzero at zero. -/
+/-- Let `J ≤ I` be the chart and union ideals. Suppose the trace pairing
+is nondegenerate on `V`, which contains the chart tangent at zero. On `S`,
+assume the union tangent is isotropic of dimension at least half that of
+`V`. Any vector in `V` outside the union tangent at zero then pairs
+nontrivially at zero with a polynomial field tangent to the union on `S`. -/
 theorem exists_field (Ω : Matrix σ σ ℂ) (J I : Ideal (MvPolynomial σ ℂ))
     (V : Submodule ℂ (σ → ℂ)) (S : Set (σ → ℂ)) (d : σ → ℂ)
     (hnd : ∀ y ∈ V, (∀ x ∈ V, x ⬝ᵥ Ω *ᵥ y = 0) → y = 0)
@@ -279,7 +294,8 @@ theorem exists_field (Ω : Matrix σ σ ℂ) (J I : Ideal (MvPolynomial σ ℂ))
       eval 0 ∘ H ∈ V ∧ d ⬝ᵥ Ω *ᵥ (eval 0 ∘ H) ≠ 0 := by
   rw [mem_tanAt] at hne
   push Not at hne
-  obtain ⟨f,hf,hn⟩ := hne
+  -- Choose a union equation detecting d, then a basis of constraints cutting out V.
+  obtain ⟨f, hf, hn⟩ := hne
   obtain ⟨r,g,hg,hr,hlin,hker⟩ := constraints J V hV
   have hker' (x) : x ∈ V ↔ jac g 0 *ᵥ x = 0 := (hker x).trans (jac_ker g 0 x).symm
   have hdet : (augment Ω (jac g 0)).det ≠ 0 := by
@@ -317,6 +333,8 @@ theorem exists_field (Ω : Matrix σ σ ℂ) (J I : Ideal (MvPolynomial σ ℂ))
     exact hpair ▸ mul_ne_zero (pow_ne_zero 2 hdet) hn
 
 end Field
+
+/-! ## Application to the disjoint graph of the union correspondence -/
 
 variable {μ ν lam : YoungDiagram}
 
