@@ -136,8 +136,10 @@ has nonzero constant term. Its lowest homogeneous part is a unit, so the
 tangent cone is empty. The equation itself is a unit in the
 ambient local ring, so the local union ring and all its derived fibre groups
 are zero. Applying the same pointwise comparison proves
-[`offUnionVanish`](../StanleyConj/UnionFKOffUnion.lean) independently of the
-jet calculation. This is the vanishing assertion of Corollary F.3.
+[`offUnionVanish`](../StanleyConj/UnionFKOffUnion.lean), the vanishing assertion
+of Corollary F.3. This proof uses the three inputs below through the ordered
+resolution and Hall pairing. The vanishing of the derived fibre replaces the
+finite-jet calculation in this case.
 
 ## Published inputs
 

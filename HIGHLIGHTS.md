@@ -103,16 +103,7 @@ A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`,
 `σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
 the three congruences in `R` are:
 
-$$
-\begin{aligned}
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\
-t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu}
-  &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}.
-\end{aligned}
-$$
+$$ \begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned} $$
 
 See [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean).
 
@@ -132,12 +123,7 @@ Littlewood–Richardson coefficient 2. The formula is given in
 Lean uses the equivalent form in [*Hidden Structure of Jack Littlewood–Richardson Coefficients*,
 arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v1#page=4):
 
-$$
-\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha
-= 7[D_{\varnothing}]_\alpha
-- 2\sum_{b\in B}[D_{\{b\}}]_\alpha
-+ \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
-$$
+$$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
 
 Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
 [reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
@@ -362,8 +348,8 @@ The Jack results are obtained as residues at the Jack limit of the Macdonald one
 
 * The Matveev–Wei rule for triples with Kostka number 1 (`mw_rule_holds`) and their Theorem 1.4 as
   printed (`matveev_wei_2301_06500v1_thm_1_4_as_printed`) are proved.
-* If the Macdonald coefficient of a triple is the value of a Stanley diagram `D`, then `D` has weight
-  `0` (`weight_eq_zero_of_macPair_eq_value`). Proved.
+* If the integral Macdonald pairing is the value of a Stanley diagram `D`, then `D` has weight `0`.
+  Lean proves this for every triple. [`weight_eq_zero_of_macPair_eq_value`](StanleyConj/WeightZero.lean#L283)
 * The Jack analogue is false by an exact [Sage computation](checks/jack_weight_counterexample.sage),
   not a Lean proof. At `T = ((2), (2); (2, 2))`, the coefficient of `J_(2,2)` in `J_(2)²` is
   `2α²/((2α+1)(α+1))`. Multiplying by the squared norm of `J_(2,2)` gives the integral pairing
@@ -500,7 +486,7 @@ specializations, their normalized pairings agree. There is no hook or chamber hy
 The model comparisons and `UnionMacAll` are explicit hypotheses. The library's proof of
 `UnionMacAll` uses [Statement F_K](#statement-f_k) with its three cited inputs.
 
-## Jack To Macdonald
+## Jack to Macdonald
 
 These statements do not restrict the shape of the input partitions.
 

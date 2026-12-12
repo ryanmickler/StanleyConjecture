@@ -5,10 +5,10 @@ import StanleyConj.S6StanleySums
 /-!
 # Macdonald Stanley sums at `C = 2`
 
-This file states the Macdonald Stanley sums at the triple `T₂` of `C = 2`. They are the 27-term sum
-of `wall_factorization_2.tex` (`C2PaperSum`), the twelve 26-term sums found by computation
-(`C2ChamberSums`), and the Macdonald expansion over the frame torus of the limit of `Yideal 3`
-(`C2MacChamber0`, `C2MacNoExpansion`). The identities are `Prop`s and are not proved in Lean.
+This file states the Macdonald Stanley sums at the triple `T₂` of `C = 2`. The 27-term identity
+`C2PaperSum` is proved by `c2PaperSum_holds` in `S6DirectStanleySum.lean`, which also proves the
+26-term Petersen evaluation. Exact computations give evidence for the twelve no-edge chamber
+identities (`C2ChamberSums`) and the frame-torus statements (`C2MacChamber0`, `C2MacNoExpansion`).
 
 **Sources.** Both are ours and unpublished.
 * `wall_factorization_2.tex` (`stanley/hidden_structure_2/`, line numbers of the version of

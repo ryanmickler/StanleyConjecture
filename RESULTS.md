@@ -160,8 +160,9 @@ The Lean links in this subsection use the current checkout.
 Lean proves [the equivalence][fk-iff] of F_K with Claim K and off-union vanishing
 without `sorry`. [`UnionCorr.unionMacAll`][fk-all] gives the tangent-cone formula
 at all matching triples and [`UnionCorr.unionMac`][union-mac] restricts it to the
-correspondence. [`UnionCorr.offUnionVanish`][union-vanish] also follows directly
-by vanishing of the derived fibre, independently of the jet calculation.
+correspondence. [`UnionCorr.offUnionVanish`][union-vanish] uses the same three
+cited inputs, through the ordered resolution and the Hall pairing. Off the
+correspondence the derived fibre vanishes, so the finite-jet calculation is unnecessary.
 
 ### Geometric Weyl symmetries
 
