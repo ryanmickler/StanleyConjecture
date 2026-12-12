@@ -85,7 +85,7 @@ a separated fixed point. Its decomposition adds column lengths, which
 become row sums after transposing. With an empty input, the other input
 equals the output, and one can split off a column in a suitable
 orientation. Each child has smaller output size. This is the induction
-in [`splits_or_dual` and `tree_exists`](../StanleyConj/HoneycombTree.lean#L193).
+in [`splits_or_dual` and `tree_exists`](../StanleyConj/HoneycombTree.lean#L187).
 
 For a supplied tree we can recover the auxiliary proofs. The leaves
 have Schur coefficient one. Each horizontal sum of two positive

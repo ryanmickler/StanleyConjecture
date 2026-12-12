@@ -67,19 +67,13 @@ theorem splits_dual_of_obstruction {μ ν lam : YoungDiagram}
     (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0) :
     Splits (Triple.mk μ ν lam).dual := by
   have hs : lam.size = μ.size + ν.size := (lrCoeff_eq_one_size hc).symm
-  obtain ⟨z,hz,hf,ht⟩ := separated_of_obstruction hs
-    (onUnion_of_lrCoeff hs (by rw [hc]; exact one_ne_zero)) hne
+  obtain ⟨z,hz,hf,ht⟩ := separated_of_obstruction hs (onUnion_of_one hc) hne
   rcases fixed_decomposition hp hz hf with ⟨_,_,he,-⟩ | ⟨m,p,q,r,s,t,x,y,h⟩
   · exact (ht he).elim
   obtain ⟨hx,hy,-⟩ := etale_split hs h.hm h.hn h.hl hz h.h₁ h.h₂ h.h₃ h.h₄ h.h₅ h.h₆ h.h₇
   have ha := (fixed_conclusion _ rfl h.hp₁ h.hs₁ x hx h.hf₁).1
   have hb := (fixed_conclusion _ rfl h.hp₂ h.hs₂ y hy h.hf₂).1
-  have h₁ := gutschwager2011_lem_3_1_row_union ha.ne' hb.ne' h.cm h.cn h.cl
-  have h₂ : lrCoeff r s t ≤ lrCoeff μ ν lam :=
-    gutschwager2011_lem_3_1_row_union hb.ne' ha.ne'
-      (fun j => (h.cm j).trans (Nat.add_comm _ _))
-      (fun j => (h.cn j).trans (Nat.add_comm _ _))
-      (fun j => (h.cl j).trans (Nat.add_comm _ _))
+  obtain ⟨h₁, h₂⟩ := h.coeff_bounds ha hb
   rw [hc] at h₁ h₂
   have ho : (Triple.mk m p q).One := one_of_positive_le_one h.hs₁ ha h₁
   have ho' : (Triple.mk r s t).One := one_of_positive_le_one h.hs₂ hb h₂
