@@ -1,6 +1,6 @@
 # BDD for the hook input
 
-**12 December 2026 · `codex/bdd-hook21` · Lean through `d3e0367d9c75975e52c5ac909e7394acf794d696`**
+**12 December 2026 · `codex/bdd-hook21` · Lean through `adf5a8eea1de5e5d0a79c2b387d6ba0a2cb0d5d5`**
 
 The goal is [Ben Dali and D'Adderio, *Macdonald characters from a new
 formula for Macdonald polynomials*, arXiv:2404.03904v2, Conjecture 3,
@@ -24,8 +24,12 @@ The generating function and interpolation results are at
 `25f3b28b793fe89fe113a9306647d1bf8002f251`. The support and edge results are at
 `297b6638ed0e30271be90d11107f7d0e391d690b` after integration of main at
 `423f42d`. The rational sums, projection and matched power series are at
-`0ea84f668ebdb09d95822ac8cd860953c5a32344`. The latest proof commit
-adds the lattice calculations through the physical graph theorem. The only edits to existing
+`0ea84f668ebdb09d95822ac8cd860953c5a32344`. The physical graph theorem is
+at `d3e0367d9c75975e52c5ac909e7394acf794d696`. After the integration at
+`328c68b`, the integral minima and the rational support theorems are at
+`7f85a4251a0695bf0844356df7b1fb38a90466ff`. The latest code commit adds
+the rational hook minimizer and proves both cost identities.
+The only edits to existing
 Lean modules generalize `UnionCorr.Hook21Mac.sum_rho` to an additive
 commutative monoid and include the new modules in `StanleyConj.lean`.
 The two linked notes and this check-in accompany the code.
@@ -48,6 +52,10 @@ The two linked notes and this check-in accompany the code.
 | `Hook21BddCoordinates`, `Hook21BddOrder`, `Hook21BddEndpointTotal` | `UnionCorr.Zeta.HookFan.Lattice.endpoint_total` proves (7) for the endpoint array with a rational sum. The two preceding modules implement the edge differences and their order. |
 | `Hook21BddExact`, `Hook21BddPivot` | `UnionCorr.Zeta.HookFan.Lattice.covers_total`, `UnionCorr.Zeta.HookFan.Lattice.even_total` and `UnionCorr.Zeta.HookFan.Lattice.pivot_total` sum the covers and both corrections. |
 | `Hook21BddGraph`, `Hook21BddPhysical` | `UnionCorr.Zeta.HookFan.Lattice.graph_total` and `UnionCorr.Zeta.HookFan.physicalGraph_total` determine any rational sum of (4), first over a field and then at the physical parameters. |
+| `Hook21BddCosts`, `Hook21BddGreedy` | `UnionCorr.Zeta.HookFan.Path.pivot_lower`, `pivot_first` and `greedy` bound the two costs after removing pivots and construct a minimum integer edge cover. |
+| `Hook21BddFeasible`, `Hook21BddGenerators`, `Hook21BddAttain`, `Hook21BddLift` | `UnionCorr.Zeta.HookFan.Lattice.Feasible.bounds`, `attain` and `exists_lift` give the simultaneous integral minima for an arbitrary projected demand. |
+| `Hook21BddObjective`, `Hook21BddOptimal` | `UnionCorr.Zeta.HookFan.Subdivision.exists_optimal`, `Optimal.unique`, `Optimal.independent` and `Optimal.restrict` prove the existence, uniqueness and support properties of the rational minimizer. |
+| `Hook21BddRational`, `Hook21BddChoice` | `UnionCorr.Zeta.HookFan.Lattice.minimizing` gives a representation of every rational hook demand. `UnionCorr.Zeta.HookFan.Lattice.minimizing_costs` proves its two costs for integral demands. |
 | `Hook21BddFan`, `Hook21BddLabels` | `UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries` proves (3) in ordinary signs. `UnionCorr.Zeta.HookFan.ConeSum.nonneg` and `UnionCorr.Zeta.HookFan.window_of_expansion` prove the finite sign step. `UnionCorr.Zeta.HookFan.bdd_hook21_of_expansion` takes the expansion as input. |
 
 The main reduction uses the combined product `outsideProduct` in equation
@@ -57,13 +65,13 @@ in `UnionCorr.Zeta.MacLink` and does not need that statement.
 
 ## Proof dependencies and checks
 
-`lake build` passed (9,327 jobs). `lake env leanchecker -v` passed on all
-30 affected component modules in batches. `scripts/audit.sh`, `tools/check_layers.sh`
+`lake build` passed (9,341 jobs). `lake env leanchecker -v` passed on all
+40 affected component modules in batches. `scripts/audit.sh`, `tools/check_layers.sh`
 and `python3 scripts/sorry_report.py --strict` passed. The inventory has
 19 direct admissions, unchanged, and the layer check found zero offending
 imports. `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
 The extra `#print axioms` and `#sorry_deps` checks used the command from
-`tools/SorryDeps.lean` on 60 declarations, including those above.
+`tools/SorryDeps.lean` on 85 declarations, including those above.
 
 The Schur count, direct Pieri calculation, normalized products, path
 identities, rational decomposition, finite cone sign and L-shaped implication use only
@@ -82,11 +90,11 @@ external results. The strict report classifies each as cited.
 
 ## Next proof work
 
-1. Prove the simultaneous cost minima for the projected columns, including
-   the case where copies of the pivot occur. The [comparison in §3](../bdd_hook_fan.md#a-coefficientwise-comparison)
-   already determines the value of the graph sum if it exists.
-2. Construct the common minimizing subdivision, prove the two sign
-   counts, and use half-open representatives to sum its disjoint
-   pieces. These are Sections 4–6 of the fan argument.
+1. Partition the projected demands by the optimal support after a generic
+   displacement. Prove the two sign counts on each full support using
+   the exchanges of §5.
+2. Sum the half-open pieces by differences along their rays. Identify
+   the integral numerator exponents and use the [comparison in §3](../bdd_hook_fan.md#a-coefficientwise-comparison)
+   to recover the value of the graph sum.
 3. Package the resulting equality as `ConeSum` for `physicalLabel` and
    `pathSeries`. Apply `bdd_hook21_of_expansion` to prove the hook statement.
