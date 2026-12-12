@@ -154,6 +154,50 @@ the two Gutschwager inputs. The final product, count criterion and
 choice independence use the eight published inputs listed below.
 No new axiom was introduced.
 
+## Illustrated examples and proof guide
+
+Documentation commit `aff75946a3c48a95cd39018a88057663ac4a51c5` on
+`codex/stanley-arm-leg` explains how to draw the canonical diagram and why
+the rational equations compute both pairings. The [worked examples](../stanley_honeycomb_examples.md),
+[proof companion](../stanley_honeycomb_proof.md), [interactive page](../stanley_honeycomb_explorer.html),
+eight figures in `notes/figures/honeycomb/` and
+[example checker](../../scripts/check_stanley_honeycomb_examples.py) belong
+to this effort. The README, results index and earlier formula notes link
+to the guides.
+
+The five triples are the two one-box inputs with outputs (2) and (1,1),
+the two inputs (2,1) with outputs (3,3) and (2,2,2), and the inputs
+(2,1) and (2,2) with output (3,3,1). The rectangle example includes the
+four dual vertices, their two distinct positions and the three summand
+hives. Its proof illustration uses the top output row at weight (2,−1).
+
+- `python3 -B scripts/check_stanley_honeycomb_examples.py` passed. The
+  checker enumerated the fillings, verified the rectangle hive calculation,
+  compared the binary and primitive component spaces, and checked 22
+  nonempty hook classes and 46 physical labels against the tables and
+  the interactive data.
+- `sage -python -B scripts/check_stanley_honeycomb_examples.py --sage`
+  passed. The products of the scanned letters agreed with the symbolic
+  Jack and Macdonald scalar products in the power sum basis on all five
+  triples. A separate Gram–Schmidt calculation at q = 2 and t = 3 also
+  gave the five Macdonald values.
+- `lake env lean /private/tmp/StanleyHoneycombDocs.lean` passed on the
+  three examples copied from the proof companion. The examples import
+  `StanleyConj.HoneycombCuts` at `9243ac408fbd3e4fdb5b22e01273cb990eb78333`.
+  No Lean source or hypothesis changed. The theorem still uses the
+  [eight published inputs](#transitive-admissions). The simultaneous
+  interval rule remains a written extension.
+- The desktop and phone layouts were inspected in headless Chrome.
+  The interaction check selected the five examples, all 22 classes and
+  all 46 boxes and exercised the output reversal. Local Markdown links,
+  display spacing, inline lengths and SVG parsing passed. So did
+  `scripts/audit.sh`, `tools/check_layers.sh`, `python3 scripts/sorry_report.py --strict`
+  and `git diff --cached --check`.
+
+There is no documentation blocker. The next step is review of the local
+guide and proof, starting with the mixed class of the rectangle. The
+remote PR is unchanged.
+
 ## Bounded changes to the tableau
 
 The [tableau formula](../stanley_tableau_rule.md) gives a written proof
