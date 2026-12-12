@@ -1,4 +1,4 @@
-"""Second-order equations in border charts of the union correspondence.
+"""Truncated equations in border charts of the union correspondence.
 
 Use the incidence, product and trace equations (a), (c), (d) of
 hidden_structure_2/positivity_notes.md §§60, 67 (December 2026). Their
@@ -22,12 +22,12 @@ def accumulate(a, b, factor=1):
         add(a, m, factor * c)
 
 
-def mul(a, b):
-    """Multiply two polynomials modulo the cube of the parameter ideal."""
+def mul(a, b, order=2):
+    """Multiply two polynomials through the given total degree."""
     result = {}
     for m, c in a.items():
         for n, d in b.items():
-            if len(m) + len(n) <= 2:
+            if len(m) + len(n) <= order:
                 add(result, tuple(sorted(m + n)), c * d)
     return result
 
@@ -38,7 +38,8 @@ X, Y = (1, 0), (0, 1)
 class Chart:
     """A border variable for every coefficient of every border monomial."""
 
-    def __init__(self, part, weights):
+    def __init__(self, part, weights, order=2):
+        self.order = order
         self.boxes = [(i, j) for j, width in enumerate(part) for i in range(width)]
         self.border = sorted(
             {shift(b, z) for b in self.boxes for z in (X, Y)} - set(self.boxes)
@@ -54,7 +55,7 @@ class Chart:
         self.reduce = lru_cache(None)(self._reduce)
 
     def _reduce(self, m):
-        """Column for x^i y^j acting on 1 in the box basis, through order two."""
+        """Column for x^i y^j acting on 1 in the box basis, through the chart order."""
         if m in self.boxes:
             return {m: {(): 1}}
         if m in self.relations:
@@ -67,7 +68,7 @@ class Chart:
         ans = {}
         for b, c in vec.items():
             for k, d in self.reduce(shift(b, v)).items():
-                accumulate(ans.setdefault(k, {}), mul(c, d))
+                accumulate(ans.setdefault(k, {}), mul(c, d, self.order))
         return {k: r for k, r in ans.items() if r}
 
     def commuting(self):
@@ -82,7 +83,7 @@ class Chart:
         ans = {}
         for m, c in f.items():
             for k, d in self.reduce(m).items():
-                accumulate(ans.setdefault(k, {}), mul(c, d))
+                accumulate(ans.setdefault(k, {}), mul(c, d, self.order))
         yield from ans.values()
 
     def trace(self, m):
@@ -94,6 +95,8 @@ class Chart:
 
 def equations(a, b, c):
     """Use Iλ ⊂ Iμ ∩ Iν, Iμ Iν ⊂ Iλ and additivity of traces."""
+    if not a.order == b.order == c.order:
+        raise ValueError("All three charts must use the same jet order")
     for chart in (a, b, c):
         yield from chart.commuting()
     for f in c.relations.values():
@@ -102,7 +105,7 @@ def equations(a, b, c):
     for f, g in product(a.relations.values(), b.relations.values()):
         h = {}
         for (i, r), (j, s) in product(f.items(), g.items()):
-            accumulate(h.setdefault(shift(i, j), {}), mul(r, s))
+            accumulate(h.setdefault(shift(i, j), {}), mul(r, s, c.order))
         yield from c.evaluate(h)
     for d in range(1, len(c.boxes) + 1):
         for i in range(d + 1):
