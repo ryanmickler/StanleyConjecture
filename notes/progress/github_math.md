@@ -32,15 +32,21 @@ mathematical claims, Lean files and proof dependencies are unchanged.
 - `scripts/audit.sh`, `tools/check_layers.sh` and `git diff --check` passed.
   The six guides retain the same link targets.
 
-## Next step
+## Integration with main
 
 The merge with `a81c246` keeps the README from `main`. The Petersen formula
 now appears in [the highlights](../../HIGHLIGHTS.md#micklers-26-term-petersen-sum),
 where the math fence preserves its set braces. The new sum and transpose
 equations in the diagram construction were missing from GitHub’s math
-output on `main`. At `3cffb7b`, GitHub Preview still showed the raw TeX
-inside the disclosure, so the two equations now use math fences. The two
-displays in the hook matrix cone section also need double delimiters.
-The four geometry notes retain their reviewed contents. The comparison
-also finds discrepancies in other notes added to `main` since #15.
-Keep those separate from the README conflict resolution.
+output on `main`. Inside the expandable section GitHub showed raw TeX
+with dollar delimiters at `3cffb7b` and code blocks with math fences at
+`e37626d`. The recursion now appears under its own heading. GitHub Preview
+at `e37626d` showed the braces in the Petersen formula and both displays
+in the hook matrix cone section. The four geometry notes retain their
+reviewed contents.
+
+## Next step
+
+Compare the rendered sum and transpose with the source after pushing.
+The comparison on `a81c246` also found discrepancies in 13 notes outside
+this PR. Keep those separate from the README conflict resolution.

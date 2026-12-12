@@ -185,8 +185,7 @@ Keep the three lists separate even when two shapes coincide.
 The [boundary cuts](notes/stanley_honeycomb_formula.md)
 define a subspace $H_{T}(a,\ell)$ of row relations.
 
-<details>
-<summary>Recursion for the row relations</summary>
+##### Recursion for the row relations
 
 Form $T$ from the triples $\bigl((1),\varnothing;(1)\bigr)$ and
 $\bigl(\varnothing,(1);(1)\bigr)$ by componentwise addition of row lengths and
@@ -213,7 +212,7 @@ on either input and $-1$ on the output. All other entries are zero.
 H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace.
 ```
 
-</details>
+##### Assigning the hook letters
 
 Read the boxes of arm $a$ and leg $\ell$ in $\mu$, then $\nu$, then
 $\lambda$, from the bottom up in each shape. A box in row $i$ of $\rho$
