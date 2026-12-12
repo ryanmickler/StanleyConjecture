@@ -278,9 +278,11 @@ import StanleyConj.Hook21BddSquare
 import StanleyConj.Hook21BddResidue
 import StanleyConj.Hook21BddPath
 import StanleyConj.Hook21BddEndpoint
+import StanleyConj.Hook21BddSeries
 import StanleyConj.Hook21Bdd
 import StanleyConj.Hook21BddFan
 import StanleyConj.Hook21BddLabels
+import StanleyConj.Hook21BddConstantTerm
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri
