@@ -215,6 +215,36 @@ $\rho$ determines the reflection. Lean proves both expressions from
 
 $$ g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu} $$
 
+## Union with a rectangle
+
+**Proved.** Let $R = (r^s)$ and let $\mu$ be any partition. Put
+$\lambda := \mu \cup R$ and $\sigma := \mu \cap R$. Write $\bar\sigma$ for
+the rotation of $R\setminus\sigma$ through 180°. Lean proves that the
+integral pairing with output $\lambda$ is nonzero exactly when the second
+input is $\bar\sigma$.
+
+The [rectangular union proof](StanleyConj/AlexanderssonMicklerUnion.lean)
+uses P. Alexandersson and R. Mickler, *New cases of the Strong Stanley
+Conjecture*, [arXiv:2309.13870v3](https://arxiv.org/pdf/2309.13870v3#page=22),
+Corollary 3.6 and Figure 26, pp. 22–23. Let $K$ be the smallest rectangle
+containing the skew shape. Translate $K$ and $\mu\cap K$ to the origin to
+obtain $(k^\ell)$ and $\mu_2$. The Jack coefficient satisfies
+
+$$ g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma} $$
+
+The factor $F$ uses lower hooks to the left of $K$ and upper hooks below
+it, with the hooks of $\mu$ in the numerator and those of $\lambda$ in the
+denominator. All other exterior hooks cancel. If $R$ is already contained in
+$\mu$, the window is empty and $F=1$.
+
+Following R. Mickler, *The Stanley conjecture revisited*,
+[arXiv:2401.01582v3](https://arxiv.org/pdf/2401.01582v3#page=11), Corollary 2.11,
+p. 11, we first apply [locality](StanleyConj/JackWindow.lean), proved here by
+vertical Pieri induction for common initial rows and columns. We then apply
+Cai–Jing inside $K$. [Extending the two diagrams](StanleyConj/JackWindowDiagram.lean)
+gives two explicit weight-zero assignments for the same integral pairing,
+proving [Alexandersson–Mickler Theorem 1.7, p. 4](https://arxiv.org/pdf/2309.13870v3#page=4).
+
 ## Polynomiality for all triples
 
 For arbitrary partitions `μ, ν, λ`, Lean proves that the integral Macdonald pairing
