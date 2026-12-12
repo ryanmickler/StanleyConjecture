@@ -3,9 +3,9 @@ import StanleyConj.UnionPsi
 /-!
 # Statement F through the classes `[𝔑_κ]`: proofs of the algebraic part
 
-This file proves Statement F for the map `Ψ` of `UnionPsi.lean` from Grojnowski's product
-(`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes`), and Statement F on
-the classes of the fixed points from it and Nakajima's theorem on the Jack fixed-point classes. With
+This file proves Statement F for the map `Ψ` of `UnionPsi.lean` from the stratum product in
+Theorem A.2 (`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes`).
+The fixed-point version also uses the note's translation of Nakajima's theorem (Theorem A.6). With
 `TangentSpaceNonzero` these give the Jack equality `UnionJack` (`unionJack_of_GrojnowskiProduct`),
 which `UnionJackTheorem.lean` uses.
 
@@ -16,8 +16,8 @@ which `UnionJackTheorem.lean` uses.
 * H. Nakajima, arXiv:1401.6782v1, Theorem 3.18 and Corollary 3.20, through
   `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi` (`UnionPsi.lean`).
 * I. Grojnowski, Math. Res. Lett. 3 (1996), Theorem 2, and K. Costello and I. Grojnowski,
-  arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2, through
-  `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes` (`UnionPsi.lean`).
+  arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2, give the Hopf algebra background.
+  Theorem A.2 of the note gives the binomial identity used here.
 
 Write `[𝔑_d] = NLoc d`, `c_d = ∏_k d_k!`, `J_λ = jackJ jackAlpha P λ`, `e_λ = eulerJ λ` (the Euler
 class of the tangent space of the Hilbert scheme at `I_λ`, at `ε₁ = α`, `ε₂ = -1`).
@@ -336,8 +336,8 @@ theorem psiMap_one : psiMap 1 = unitClass := by
     rw [hs, YoungDiagram.size, Finset.card_eq_zero] at h
     exact YoungDiagram.ext (h.trans YoungDiagram.cells_bot.symm)
 
-/-- Proof of `StatementFPsi` from Grojnowski's product (Corollary A.3 from Theorem A.2 of
-`union_correspondence_note.tex`), by `psiMap_mul` and `psiMap_one`. -/
+/-- Corollary A.3 of `union_correspondence_note.tex`. The stratum product of Theorem A.2
+gives `StatementFPsi` by `psiMap_mul` and `psiMap_one`. -/
 theorem statementFPsi_of_GrojnowskiProduct
     (h : costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes) :
     StatementFPsi :=
@@ -397,7 +397,7 @@ theorem statementFBasis_of_psi
 
 /-! ## Statement F and the Jack equality from Theorems A.2 and A.6 -/
 
-/-- Proof of `StatementF` from Theorem A.2 (Grojnowski's product) and Theorem A.6, through
+/-- Proof of `StatementF` from Theorems A.2 and A.6 of the union note, through
 `statementFBasis_of_psi` and `statementFIffBasis`. -/
 theorem statementF_of_GrojnowskiProduct
     (h : costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes)

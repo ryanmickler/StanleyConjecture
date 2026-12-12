@@ -38,12 +38,12 @@ conditional forms record the inputs of
 The other inputs of `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_all_inputs` are
 proved: `CharBalance` (`Balance.charBalance`), `TCYClass` (`tcYClass`, `ZetaTCYClass.lean`),
 `SchurTCw` (`schurTCw`, `KTTSchurTC.lean`), and `YnClassEq n` for `n ≥ 3` from `DetColon n`
-(`ynClassEq_of_detColon`, `UnionYnClassDEP.lean`). The `sorry`s that remain below
-`stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds` are the cited published results and
-the two results kept as `sorry`,
-`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` (published without
-proof) and `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (Nakajima's theorem
-through our dictionary). `#sorry_deps` lists them.
+(`ynClassEq_of_detColon`, `UnionYnClassDEP.lean`). The final theorem has nine transitive
+admissions. Six are external results, two on multidegrees and four from the Stacks Project.
+Three include arguments from our notes. The window germ note, Proposition 5.2, restricts
+irreducibility of the nested Hilbert scheme to pairs in two charts (`WGANested.lean`).
+The union note gives the product of stratum classes and the translation of Nakajima's
+fixed-point theorem (Theorems A.2 and A.6, `UnionJackTheorem.lean`).
 
 The notes are in `stanley/hidden_structure_2/`: the zeta report `zeta_symmetry_report.md`, the
 window germ note `window_germ_note.tex` and the KTT note `ktt_tangent_cones_note.tex`.
@@ -87,8 +87,8 @@ theorem jackLink_of_two (hW : WGA.WindowGermTCw) (hM : KTT.HookModel) : JackLink
   jackLink_of_three hW hM fun n hn => detColon n (by omega)
 
 /-- **Stanley's Conjecture 8.3 at the L-shaped triples** (`c_T ≥ 2` for `ν = (2, 1^k)`), from the two
-results of our notes `WindowGermTCw` and `KTT.HookModel`. Every other input is proved or a cited
-published result (`#sorry_deps` lists them). -/
+results of our notes `WindowGermTCw` and `KTT.HookModel`. The four remaining admissions
+are the two multidegree results and the two inputs to `unionJack`. -/
 theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w_and_hook_model
     (hW : WGA.WindowGermTCw) (hM : KTT.HookModel) :
     stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=
@@ -101,8 +101,8 @@ theorem jackLink_of_wga (hW : WGA.WindowGermTCw) : JackLink :=
   jackLink_of_two hW KTT.hookModel
 
 /-- **Stanley's Conjecture 8.3 at the L-shaped triples** (`c_T ≥ 2` for `ν = (2, 1^k)`), from the
-window germ theorem `WindowGermTCw` alone. Every other input is proved or a cited published result
-(`#sorry_deps` lists them). -/
+window germ theorem `WindowGermTCw` alone. The four remaining admissions are the two multidegree
+results and the two inputs to `unionJack`. -/
 theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w
     (hW : WGA.WindowGermTCw) : stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=
   stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w_and_hook_model hW
@@ -116,8 +116,8 @@ theorem jackLink : JackLink :=
 /-- **Stanley's Conjecture 8.3 at the L-shaped triples**: for `ν = (2, 1^k)` and every triple with
 `λ/μ` a vertical strip of `k + 2` boxes in at least three columns (`c_T ≥ 2`), the Stanley
 coefficient `g_T = ⟨J_μ J_ν, J_λ⟩` is a polynomial in `α` with nonnegative integer coefficients.
-Every input is proved in Lean or is a cited published result; `#sorry_deps` lists the cited
-results. -/
+The proof uses the six external results and the three admissions with local arguments
+described in the module docstring. -/
 theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds :
     stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=
   stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w WGA.windowGermTCw

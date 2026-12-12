@@ -27,10 +27,11 @@ gives the Jack and Macdonald integral pairings. The Lean proofs use
   [Formula](notes/stanley_honeycomb_formula.md) · [Proof](notes/stanley_honeycomb_proof.md) ·
   [Five examples](notes/stanley_honeycomb_examples.md) · [Explorer](notes/stanley_honeycomb_explorer.html)
 * **Stanley's Conjecture 8.3 (Jack).** For `ν = (2, 1^k)`, Lean proves that the integral
-  Jack pairing is a polynomial in `α` with nonnegative integer coefficients, up to nine
-  cited inputs left as `sorry`. For general triples, Lean proves polynomiality over `ℤ`
-  without `sorry`. Nonnegativity for general triples remains open.
-  [Hook-family proof](StanleyConj/Hook21Target.lean) · [Cited inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) ·
+  Jack pairing is a polynomial in `α` with nonnegative integer coefficients. The proof uses
+  nine admissions. Six are external results and three include arguments from our notes.
+  For general triples, Lean proves polynomiality over `ℤ` without `sorry`.
+  Nonnegativity for general triples remains open.
+  [Hook-family proof](StanleyConj/Hook21Target.lean) · [Nine inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) ·
   [General polynomiality](StanleyConj/JackIntegrality.lean#L132)
 * **Ben Dali–D'Adderio's Conjecture 3 (Macdonald analogue of 8.3).** Lean proves polynomiality
   of the normalized Macdonald pairing in `α = (1 − q)/(1 − t)` and `γ = t − 1` over `ℚ`,

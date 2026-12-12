@@ -4,11 +4,10 @@ import StanleyConj.UnionGrojnowskiProofs
 # Statement F through the classes `[𝔑_κ]`: the algebra of Appendix A
 
 This file defines the map `Ψ` from symmetric functions to classes on the Hilbert schemes of
-points of the plane, by `Ψ(p_d) = ∏_k d_k! · [𝔑_d]`, and states the two inputs of the proof of
-Statement F (`StatementFPsi`) and of the Jack equality `unionJack`: Grojnowski's product
-(`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes`) and Nakajima's theorem
-on the Jack fixed-point classes. The proofs from
-these inputs are in `UnionPsiProofs.lean`, and the inputs are left as `sorry` in
+points of the plane, by `Ψ(p_d) = ∏_k d_k! · [𝔑_d]`. Theorem A.2 of the note gives the product
+of stratum classes used for `StatementFPsi`. The Jack equality `unionJack` also uses the
+fixed-point identity of Theorem A.6, which incorporates the note's translation of Nakajima's
+theorem. The proofs from these inputs are in `UnionPsiProofs.lean`. Both inputs are admitted in
 `UnionJackTheorem.lean`. Everything is in the localized model of `UnionGrojnowski.lean`, at
 `ε₁ = α`, `ε₂ = -1`.
 
@@ -23,10 +22,10 @@ these inputs are in `UnionPsiProofs.lean`, and the inputs are left as `sorry` in
   Math. Res. Lett. 3 (1996), Theorem 2 (the Hopf algebra structure), for the product `⋆` of the
   classes.
 * K. Costello and I. Grojnowski, *Hilbert schemes, Hecke algebras and the Calogero–Sutherland
-  system*, arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2 (pp. 17–18), for `⋆` as the product of
-  the symmetric algebra.
+  system*, arXiv:math/0310189v1, §6.1 (p. 17) and Theorems 6.1.1 and 6.1.2 (p. 18), for the
+  symmetric algebra product for smooth connected projective surfaces.
 * S. Mozgovoy, *Refined b-conjecture, Hurwitz theory and Hilbert schemes*, arXiv:2612.06115v1,
-  proof of Theorem 1.4, for the torus-equivariant form of the same statement.
+  proof of Theorem 1.4 (p. 8), uses the equivariant product of Nakajima monomials.
 
 **The classes `[𝔑_κ]`.** For a partition `κ`, here in multiplicity form `d : PowType` (`d k` parts
 equal to `k`), `𝔑°_d` is the set of the subschemes `ξ_1 ⊔ … ⊔ ξ_ℓ`, with `ξ_i` of length `κ_i`
@@ -41,12 +40,9 @@ supported at one point, these points being pairwise different, and `𝔑_d` is i
 
 **The statements.**
 * `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes` (Theorem A.2):
-  `[𝔑_d] ⋆ [𝔑_e] = ∏_k binom(d_k + e_k, d_k) · [𝔑_{d+e}]`. The statement is published without
-  proof (see the sources above). The note proves it by a count of dimensions in equivariant Chow
-  groups. That proof needs intersection theory, which Mathlib lacks. It is left as `sorry`
-  (`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`,
-  `UnionJackTheorem.lean`), and so is
-  `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`.
+  `[𝔑_d] ⋆ [𝔑_e] = ∏_k binom(d_k + e_k, d_k) · [𝔑_{d+e}]`. The note proves this identity by
+  a dimension count in equivariant Chow groups. Its Proposition A.5 then uses the single-part
+  case to identify Nakajima monomials with factorial multiples of the stratum classes.
 * `StatementFPsi` (Corollary A.3, Statement F): `Ψ(f g) = Ψ(f) ⋆ Ψ(g)` and `Ψ(1) = [H_0]`, where
   `Ψ(p_d) = ∏_k d_k! · [𝔑_d]` (`psiMap`).
 * `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi` (Theorem A.6):
@@ -123,15 +119,12 @@ def sigmaA : SymFun (RatFunc ℚ) →ₐ[RatFunc ℚ] SymFun (RatFunc ℚ) :=
 
 /-! ## The statements of Appendix A -/
 
-/-- **Grojnowski's product**, in the form of Theorem A.2 of `union_correspondence_note.tex`:
-`[𝔑_d] ⋆ [𝔑_e] = ∏_k binom(d_k + e_k, d_k) · [𝔑_{d+e}]`. It states that `⋆` is the product of
-the symmetric algebra under Nakajima's Fock space identification, credited to Grojnowski (Math.
-Res. Lett. 3 (1996), §3, whose Theorem 2 is the Hopf algebra structure) and published without
-proof: Costello–Grojnowski, arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2, and, torus-
-equivariantly, Mozgovoy, arXiv:2612.06115v1, proof of Theorem 1.4. The form in the classes `[𝔑_d]`
-and its proof (a count of dimensions in equivariant Chow groups) are the note's. See the docstring
-of `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` in
-`UnionJackTheorem.lean`. It is not proved here. -/
+/-- **Product of stratum closures.** Theorem A.2 of `union_correspondence_note.tex`
+(7 December 2026) gives `[𝔑_d] ⋆ [𝔑_e] = ∏_k binom(d_k + e_k, d_k) · [𝔑_{d+e}]`.
+Here we take fixed-point restrictions by (C4) and compute `⋆` by localization. For the
+relation to the published Fock space product and the scope of this admission, see
+`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` in
+`UnionJackTheorem.lean`. -/
 def costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes : Prop :=
   ∀ d e : PowType, corrProd (NLoc d) (NLoc e) =
     fun κ => ((d + e).prod fun k _ => ((d k + e k).choose (d k) : RatFunc ℚ)) * NLoc (d + e) κ
