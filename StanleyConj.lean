@@ -313,6 +313,14 @@ import StanleyConj.Hook21BddObjective
 import StanleyConj.Hook21BddOptimal
 import StanleyConj.Hook21BddRational
 import StanleyConj.Hook21BddChoice
+import StanleyConj.Hook21BddSupportSpace
+import StanleyConj.Hook21BddCells
+import StanleyConj.Hook21BddCut
+import StanleyConj.Hook21BddRealization
+import StanleyConj.Hook21BddPieces
+import StanleyConj.Hook21BddMonomial
+import StanleyConj.Hook21BddConeTotal
+import StanleyConj.Hook21BddPartition
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri
