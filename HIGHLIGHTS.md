@@ -388,9 +388,7 @@ See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
 let `[TC_T]_{V_T}` be the torus-equivariant multidegree of the cone in `V_T`. For every
 size-matched triple,
 
-$$
-g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
-$$
+$$ g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}. $$
 
 The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
 the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the

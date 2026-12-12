@@ -3,7 +3,7 @@
 
 \section*{About this blueprint}
 
-Each environment below is a declaration of the Lean library \texttt{lean/stanley}, with its
+Each environment below is a declaration of the Lean library \texttt{StanleyConj}, with its
 docstring as the text and its Lean name in the margin. The sections are the groups of
 \texttt{tools/DepGraph.lean}, and each begins with the docstrings of the Lean files of the group.
 An arrow in the dependency graph from one node to another means that the second declaration uses
@@ -21,7 +21,7 @@ Lean, stated as a proposition.
 \item A definition is a Lean definition, with no \texttt{sorry}.
 \end{itemize}
 
-To rebuild, run \texttt{lake env lean tools/DepGraph.lean} in \texttt{lean/stanley}, then
+From the repository root, run \texttt{lake env lean tools/DepGraph.lean}, then
 \texttt{plastex -c plastex.cfg web.tex} in \texttt{blueprint/src} with \texttt{plastex} (installed with \texttt{leanblueprint}).
 
 \section*{Overview: Stanley's Conjecture 8.3 for $\nu=(2,1^k)$}

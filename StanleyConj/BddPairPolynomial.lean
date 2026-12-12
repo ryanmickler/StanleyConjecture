@@ -197,7 +197,7 @@ theorem bddPair_polynomial_with_jack_specialization
 to `ℚ[α,γ]`, with `α = (1-q)/(1-t)` and `γ = t-1`. This proves rational polynomiality in H.
 Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for Macdonald
 polynomials*, [arXiv:2404.03904v2](https://arxiv.org/abs/2404.03904v2), Conjecture 3, p. 19.
-Integrality and nonnegativity are additional claims. -/
+Conjecture 3 asks for nonnegative integer coefficients. -/
 theorem bddPair_is_polynomial {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonaldP macQ macT Q)
     (μ ν lam : YoungDiagram) : ∃ f : MvPolynomial (Fin 2) ℚ,
       aeval ![bddAlpha, bddGamma] f = bddPair macQ macT Q μ ν lam := by

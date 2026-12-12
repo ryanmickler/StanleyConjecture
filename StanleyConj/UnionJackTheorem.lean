@@ -13,9 +13,9 @@ without proof (Costello–Grojnowski, Theorems 6.1.1 and 6.1.2,
 and Mozgovoy, proof of Theorem 1.4, both crediting Grojnowski), and its proof, Theorem A.2, is an
 argument of the note (`stanley/hidden_structure_2/appendixA_inventory.md`). The statement of
 `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` is Nakajima's Theorem 3.18
-through the dictionary of Theorem A.6, which is a result of ours left as `sorry`, an exception to
-the rule that only published results stay `sorry`. `TangentSpaceNonzero` is a hypothesis here and
-is proved as `tangentSpaceNonzero` in `TangentSpaceProof.lean`.
+through the note's Theorem A.6. One admission covers the published fixed-point identity and the
+identification of Nakajima's map with `Ψ` in the note's conventions. The Jack equality here uses
+`TangentSpaceNonzero`, proved as `tangentSpaceNonzero` in `TangentSpaceProof.lean`.
 
 Notation. `Ψ` is the map `psiMap` of `UnionPsi.lean`, `⋆` is the product `corrProd` of
 `UnionGrojnowski.lean`, `𝔑_μ` is the closure of the set of subschemes that are disjoint unions of
