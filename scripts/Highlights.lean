@@ -106,8 +106,9 @@ def highlights : List String :=
     -- the geometry
     "unionJack",
     "torEuler_eq_corrRestrK",
-    "union_correspondence_k_product_eq_macdonald_j_product_holds",
     "coefK_eq_shiftedLR",
+    "unionMacAll",
+    "union_correspondence_k_product_eq_macdonald_j_product_holds",
     "unionMac",
     "offUnionVanish",
     "tangentCone_lagrangian",

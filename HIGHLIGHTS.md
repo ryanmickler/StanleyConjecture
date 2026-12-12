@@ -370,19 +370,15 @@ the strata classes and Nakajima's fixed-point theorem. It turns the geometric ca
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
 `V_T`. At a fixed point on `𝔏`,
 
-$$
-G_T = (-1)^N
-  \left(\prod_{s\in\mu} q^{a_\mu(s)}\right)
-  \left(\prod_{s\in\nu} q^{a_\nu(s)}\right)
-  \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right)
-  \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\ v=t^{-1}},
-$$
+$$ G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}}, $$
 
 where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
 correspondence. Lean proves without `sorry` that Claim K and this vanishing **together** are
 equivalent to the K-theoretic product identity `F_K`
-([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The proof of
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)).
+[From F_K to Claim K](notes/fk_to_claim_k.md) derives the sign and the
+two powers from the fixed classes and the output norm. The proof of
 [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean) is independent of the
 jet comparison. Outside the union, an equation becomes invertible near the point.
 The resolved module vanishes there, so the whole derived fibre is zero.
@@ -408,18 +404,20 @@ integral Macdonald product. This includes empty inputs and points off the union.
 | Result | Lean declaration | Cited inputs |
 | --- | --- | --- |
 | Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Ordered-cover flatness and the Stacks criterion |
-| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
 | Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | All three |
 | Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
 
-For nonempty inputs of matching total size, the dual block-invariant Koszul
-complex resolves the union ring on a free chart, including at collisions.
-Finite differences of the jet traces recover the K-polynomials of the union
-tangent cone and the ambient tangent space. The resolution shows that the
-first numerator equals the second multiplied by the alternating Tor character.
-Division by the nonzero ambient factor gives the restriction. The Hall pairing
-then computes the Macdonald coefficient. The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
-explains the unit and vanishing cases.
+For two nonempty inputs the [ordered complex](StanleyConj/UnionFKLocalRestriction.lean)
+resolves the local union ring, including at collisions. Finite differences of
+jet traces identify its alternating Tor character with the relative cone
+restriction. The Hall pairing computes the same character from Macdonald
+functions. [Comparing the two values](StanleyConj/UnionFKDerivedRestriction.lean)
+gives the coefficient identity. Multiplying by the output norm gives Claim K,
+and Proposition C.2 of the union correspondence note gives multiplicativity.
+The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+and [technical reference](notes/haiman_isospectral_details.md) include the unit
+and off-union arguments.
 
 The three transitive admissions are the following published inputs.
 

@@ -123,9 +123,7 @@ bound through Krull's height theorem. This proves the closed-point conclusion
 of Fogarty's theorem (Haiman 2001, Proposition 3.2.2) in the ambient charts. -/
 theorem regular_tripleChart_atMaximal (m : Ideal A) [m.IsMaximal] :
     IsRegularLocalRing (Localization.AtPrime m) := by
-  let : Algebra.FiniteType ℂ (PairChartRing μ ν) :=
-    Algebra.FiniteType.trans (S := ChartRing μ) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ A := Algebra.FiniteType.trans (S := PairChartRing μ ν) inferInstance inferInstance
+  let := tripleChartRing_finiteType μ ν lam
   let x := (closedPointResidueEquiv ℂ m).toAlgHom.comp (Ideal.Quotient.mkₐ ℂ m)
   let z := tripleFamilyCoordinates (x.comp (tripleChartOutput μ ν lam))
     (x.comp (tripleChartFirst μ ν lam)) (x.comp (tripleChartSecond μ ν lam))
