@@ -16,11 +16,11 @@ noncomputable section
 
 namespace SymFun
 
-/-- A witness for coefficientwise nonnegativity in the Ben Dali–D'Adderio variables.
-The two indeterminates of a polynomial over `ℕ` evaluate to `α = (1-q)/(1-t)` and
-`γ = t-1` in `ℚ(q,t)`. This tests every coefficient, including positive powers of `γ`.
-For the normalized pairing, the constant term in `γ` is the integral Jack pairing
-by `bddPair_polynomial_with_jack_specialization`. -/
+/-- A witness in `ℕ[α,γ]` for the rational function `x`, evaluated at `α = (1-q)/(1-t)`
+and `γ = t-1`. This requires a nonnegative integer coefficient for every `α^i γ^j`.
+In the normalized pairing, the terms of degree zero in `γ` give the integral Jack pairing
+by `bddPair_polynomial_with_jack_specialization`. Stanley 8.3 concerns those terms.
+Ben Dali–D'Adderio Conjecture 3 also requires the signs for every `j > 0`. -/
 def BddNonneg (x : QQt) : Prop :=
   ∃ f : MvPolynomial (Fin 2) ℕ, aeval ![bddAlpha, bddGamma] f = x
 
