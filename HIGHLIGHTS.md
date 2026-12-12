@@ -615,6 +615,38 @@ pairing proves polynomiality over `ℚ`.
 [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
 [Ben Dali–D'Adderio, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2).
 
+## Shifted Jack products
+
+Let `J#_μ` denote the integral shifted Jack function. Write `G#` for the
+coefficient of `J#_λ` in `J#_μ J#_ν` multiplied by the output norm `j_λ`.
+For **every triple**, `G#` is an integer Laurent polynomial in α. If both
+inputs are nonempty, the size defect $d:=|\mu|+|\nu|-|\lambda|$ gives
+
+$$ \alpha^{d-2} G^\# \in \mathbb Z[\alpha]. $$
+
+This strengthens [Alexandersson–Féray, v1, Proposition 2, p. 4](https://arxiv.org/pdf/1912.05203v1#page=4)
+from rational to integer coefficients. Coefficientwise positivity in their
+Conjecture 1 remains open. For empty inputs the Laurent assertion still applies.
+
+[The projections](StanleyConj/ShiftedJack.lean) remove the contributions of
+smaller diagrams in order of size, following [Mickler, *Congruences*, v3,
+§§2.1–2.3](https://arxiv.org/html/2606.17822v3#S2.SS1). Lean verifies the
+product expansion and agreement with the ordinary Jack pairing in top degree.
+
+**Proved, up to cited results.** The two [Laurent integrality proofs](StanleyConj/ShiftedJackMain.lean)
+have disjoint [published inputs admitted in Lean](StanleyConj/ShiftedJackCited.lean).
+
+* [Interpolation](StanleyConj/ShiftedJackInterpolation.lean) uses
+  [Lassalle, §3, Theorem and Proposition 2](https://arxiv.org/pdf/math/0703487v2#page=7)
+  and [Naqvi–Sahi–Sergel, Proposition 3.5 and Theorem C](https://arxiv.org/pdf/2104.08598v1#page=9).
+  Subtracting the lift of the top component preserves the ordinary monomial lattice.
+  The [intersection argument](StanleyConj/ShiftedJackBound.lean) obtains the stronger
+  exponent bound assuming Alexandersson–Féray's rational polynomiality.
+* [Jack characters](StanleyConj/ShiftedJackCharacters.lean) use
+  [Ben Dali, v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14).
+  Each nonempty input contributes at least one power of α after clearing its
+  denominator. This proves the stronger exponent bound directly.
+
 ## Jack and Macdonald polynomials
 
 All proved, with no `sorry`:

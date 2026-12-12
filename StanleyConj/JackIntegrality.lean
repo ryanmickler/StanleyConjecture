@@ -93,6 +93,21 @@ private theorem powerSumCoeff_integral_of_augmented {n : ℕ} {J : SymFun K}
   rw [hf, mul_comm, ← smul_smul, ← hm, coeff_smul, smul_eq_mul, coeff_map]
   exact Zα.mul_mem ⟨f, rfl⟩ (intCast_mem Zα _)
 
+/-- Every power-sum coefficient of the ordinary integral Jack function is in `ℤ[α]`.
+Apply the augmented monomial assertion of Knop–Sahi, *A recursion and a combinatorial
+formula for Jack polynomials*, [arXiv:q-alg/9610016v1](https://arxiv.org/pdf/q-alg/9610016v1#page=2),
+Theorem 1.1, p. 2, then use Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
+I §6, Example 10. This is the integral lattice needed in the shifted character formula. -/
+theorem jackJ_powerSumCoeff_integral (hP : IsJackP jackAlpha P)
+    (lam : YoungDiagram) (ρ : PowType) :
+    ∃ f : Polynomial ℤ, Polynomial.aeval jackAlpha f = coeff ρ (jackJ jackAlpha P lam) := by
+  refine powerSumCoeff_integral_of_augmented (J := jackJ jackAlpha P lam)
+    (isHomogeneous_smul (hP.homogeneous lam) _) ?_ ρ
+  intro μ hμ
+  obtain ⟨f, hf⟩ := knop_sahi1996_thm_1_1_augmented_monomial hP lam μ hμ
+  refine ⟨f.map (Nat.castRingHom ℤ), ?_⟩
+  rw [hf, ← Polynomial.aeval_eq_aeval_map (by ext; simp)]
+
 /-- For a Jack family, assume every `J_λ` has augmented-monomial coefficients in `ℤ[α]`. Then
 `⟨J_μ J_ν, J_λ⟩_α` lies in `ℤ[α]` for every triple.
 
