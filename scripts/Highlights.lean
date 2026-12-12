@@ -26,6 +26,9 @@ def highlights : List String :=
   [ -- Stanley's Conjecture 8.3 and 8.5
     "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
     "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
+    "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds",
+    "UnionCorr.Zeta.bddNonneg_hook21_of_lShaped",
+    "UnionCorr.Zeta.HookFan.WindowExpansion_holds",
     "stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family",
     "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists",
     "UnionCorr.StanleySmooth.statementS_holds",

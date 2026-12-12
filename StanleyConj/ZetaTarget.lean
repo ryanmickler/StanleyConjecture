@@ -11,12 +11,19 @@ import StanleyConj.WGAAssembly
 
 * `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`: for `ν = (2, 1^k)` and every
   triple with `λ/μ` a vertical strip of `k + 2` boxes in at least three columns (`c_T ≥ 2`), the
-  Stanley coefficient `g_T = ⟨J_μ J_ν, J_λ⟩` is a polynomial in `α` with nonnegative integer
+  integral Jack pairing `g_T = g_{μν;λ} = ⟨J_μ J_ν, J_λ⟩_α` is a polynomial in `α` with nonnegative integer
   coefficients.
 * `jackLink`: the Jack link `g_T = F^J_T · O^J · P_C` at every L-shaped triple (zeta report
   Theorem 6.1).
 
-Both theorems take no hypothesis. They are
+The Jack proof uses the signed multidegree of the window. In a monomial
+degeneration its top-dimensional components contribute products of linear
+weights with positive multiplicities. Intersections of lower dimension
+do not contribute to that degree. The full Macdonald pairing can detect
+those intersections. `Hook21BddTarget` uses a disjoint partition of lattice
+points to compute all degrees. See `notes/bdd_hook_comparison.md`.
+
+Both theorems discharge the intermediate geometric hypotheses. They are
 `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w` and
 `jackLink_of_wga` at the window germ theorem `WGA.windowGermTCw` (`WGAAssembly.lean`). The
 conditional forms record the inputs of
@@ -108,16 +115,19 @@ theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc
   stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w_and_hook_model hW
     KTT.hookModel
 
-/-- **The Jack link `g_T = F^J_T · O^J · P_C`** at every L-shaped triple (zeta report Theorem 6.1),
-with the window germ theorem `WGA.windowGermTCw` (`WGAAssembly.lean`). -/
+/-- **The Jack link at L-shaped triples** (zeta report, Theorem 6.1).
+The integral Jack pairing is the product of the exterior hooks `extProdJ`,
+the observer hooks `obsJ` and the signed window multidegree `PCat` evaluated
+at the strip characters. The window germ input is `WGA.windowGermTCw`. -/
 theorem jackLink : JackLink :=
   jackLink_of_wga WGA.windowGermTCw
 
-/-- **Stanley's Conjecture 8.3 at the L-shaped triples**: for `ν = (2, 1^k)` and every triple with
-`λ/μ` a vertical strip of `k + 2` boxes in at least three columns (`c_T ≥ 2`), the Stanley
-coefficient `g_T = ⟨J_μ J_ν, J_λ⟩` is a polynomial in `α` with nonnegative integer coefficients.
-The proof uses the six external results and the three admissions with local arguments
-described in the module docstring. -/
+/-- **Stanley's Conjecture 8.3 at L-shaped triples.** For `ν = (2, 1^k)` and a
+vertical strip `λ/μ` of `k+2` boxes in at least three columns, the integral
+Jack pairing belongs to `ℕ[α]`. The sign counts in `Geo.classP_nonneg` give
+products of linear hooks in the window. The exterior and observer hooks
+are already nonnegative. This proof uses the six external results and
+three admissions with local arguments described above. -/
 theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds :
     stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=
   stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w WGA.windowGermTCw
