@@ -43,6 +43,30 @@ passed for all 5,241 unique tableaux through output size ten. The check covers
 transposition, the axis formulas, alternate split choices and the product
 at q = 2 and t = 3 against an independent calculation over the rationals.
 
+## Rigid honeycomb formula
+
+Local commit `6d4d07781532ceb2626a3105c75036e783792240` gives the
+[diagram rule](../stanley_honeycomb_formula.md) for a single pair or a
+full physical diagram. It starts with one box, takes sums of intersections
+at horizontal splits and uses a signed incidence matrix under duality.
+The [interval theorem](../stanley_honeycomb_hooks.md) proves the row
+filtration identity and shows how the counts vary with the root densities.
+The computation uses no interpolation or other LR coefficients.
+These are written proofs using the smoothness and Lagrangian arguments.
+They add no Lean declarations or admissions.
+
+The implementation consists of `scripts/stanley_honeycomb_pair.py`
+and `scripts/stanley_honeycomb_hooks.py`. The check
+`sage -python -B scripts/check_stanley_honeycomb_hooks.py 10` passed
+for all 5,241 unique tableaux through size ten. It compared the physical
+diagrams and single-pair counts with interpolation, checked the full
+homogeneous spaces, and reused the interval rule at new densities.
+The local audit, layer check and Markdown checks passed.
+
+The honeycomb work remains local for Ryan's review. The remote PR is
+unchanged. The main proof steps to review are the signed trace identity
+and the simultaneous splitting of all root filtrations.
+
 ## Bounded changes to the tableau
 
 The [tableau formula](../stanley_tableau_rule.md) gives a written proof
@@ -87,6 +111,6 @@ The eight published inputs below are inherited. This work adds no admissions.
 - `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` gave the dependencies above. The only axioms reported beyond `propext`, `Classical.choice` and `Quot.sound` were instances of `sorryAx` from the listed inputs.
 
 The Lean theorem on canonical counts is complete under the listed inputs.
-Review the two written tableau arguments separately. For the direct algorithm,
+Review the written combinatorial arguments separately. For the direct algorithm,
 the key steps are the decomposition of the fixed locus and the retention of
 the full pivot weight block at a collision.
