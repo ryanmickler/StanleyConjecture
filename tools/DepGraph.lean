@@ -41,8 +41,7 @@ def headlines : List (String × List Name) :=
     ("Uniqueness (Injectivity, Monomial, Uniqueness, MacdonaldUnique)",
       [``SymFun.toPoly_injective_of_homogeneous, ``SymFun.eq_zero_of_monCoeff,
        ``SymFun.finite_monSupport, ``SymFun.mem_span_of_monCoeff, ``SymFun.IsOrthoTriangular.unique,
-       ``SymFun.macForm_anisotropic, ``SymFun.macdonald1995_vi_eq_4_7_uniqueness,
-       ``SymFun.macdonald1995_vi_eq_4_7_exists_unique]),
+       ``SymFun.macForm_anisotropic, ``SymFun.macdonald1995_vi_eq_4_7_uniqueness]),
     ("MonomialBasis",
       [``SymFun.monomialSF, ``SymFun.eq_of_expVec_mem_orbit, ``SymFun.monCoeff_monomialSF,
        ``SymFun.eq_sum_monomialSF]),
@@ -217,8 +216,9 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.tangentSpaceKNonzero_of_kPoly,
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish_of_mac_norm_formula,
        ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish,
-       ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds,
+       ``UnionCorr.coefK_eq_shiftedLR_of_tor_restriction,
        ``UnionCorr.coefK_eq_shiftedLR, ``UnionCorr.unionMacAll,
+       ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds,
        ``UnionCorr.unionMac, ``UnionCorr.offUnionVanish]),
     ("The ordered resolution and tangent-cone comparison for Statement F_K",
       [``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
@@ -226,11 +226,14 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.nonempty_unionResolutionChart,
        ``UnionCorr.Isospectral.monomialLocalUnionResolution,
        ``UnionCorr.Isospectral.monomialLocalDualSpecialization,
+       ``UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology,
+       ``UnionCorr.Isospectral.fixedDualHomology_eulerTrace_eq_terms,
        ``UnionCorr.FilteredTrace.difference_jetTraces_euler,
        ``UnionCorr.Isospectral.difference_unionJetTrace,
        ``UnionCorr.FilteredTrace.jetTraces_eq_conePrefix,
        ``UnionCorr.Isospectral.difference_conePrefix,
        ``UnionCorr.UnionResolutionChart.torEuler_mul_kTS,
+       ``UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS,
        ``UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK,
        ``UnionCorr.union_correspondence_k_product_iff_tor_restriction]),
     ("Smoothness at multiplicity one and Stanley’s Conjecture 8.5",
@@ -629,13 +632,13 @@ def texInline (s : String) : String := Id.run do
     i := i + 1
   return out
 
-/-- A Markdown docstring as LaTeX: paragraphs, bulleted lists (by indentation), headings. -/
+/-- Render paragraphs, indented bullet lists and headings from a Markdown docstring as LaTeX. -/
 def mdToTex (doc : String) : String := Id.run do
   let mut out := ""
   let mut depth := 0
   for raw in doc.splitOn "\n" do
-    let indent := (raw.takeWhile (· == ' ')).length
-    let line := raw.trim
+    let indent := (raw.takeWhile (· == ' ')).positions.length
+    let line := raw.trimAscii.toString
     if line.startsWith "* " || line.startsWith "- " then
       let lvl := indent / 2 + 1
       while depth < lvl do
@@ -653,7 +656,7 @@ def mdToTex (doc : String) : String := Id.run do
           out := out ++ "\\end{itemize}\n"
           depth := depth - 1
       if line.startsWith "#" then
-        out := out ++ "\\par\\textbf{" ++ texInline (line.dropWhile (· == '#')).trim.toString ++ "}\\par\n"
+        out := out ++ "\\par\\textbf{" ++ texInline (line.dropWhile (· == '#')).trimAscii.toString ++ "}\\par\n"
       else
         out := out ++ texInline line ++ "\n"
   while depth > 0 do

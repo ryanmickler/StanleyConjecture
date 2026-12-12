@@ -108,13 +108,15 @@ in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-g
 along the union correspondence to multiplication of symmetric functions. It holds for
 every Macdonald family and all finitely supported classes. At matching sizes,
 [`UnionCorr.coefK_eq_shiftedLR`][fk-coefficient] identifies the geometric coefficient
-with the coefficient in the shifted integral Macdonald product.
+with the top-degree coefficient in the shifted integral Macdonald product.
 
 The proof uses **three cited results**. Ordered-cover flatness and smoothness near a
 regular point of the ambient chart enter the [Tor comparison][fk-comparison].
 Haiman’s monomial fibre character gives the symmetric-function evaluation.
-[Proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
-and [precise citations](HIGHLIGHTS.md#statement-f_k).
+The [pointwise comparison][fk-pointwise] converts equality of these traces into
+equality of coefficients. See the [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+and [citations](notes/haiman_isospectral_product.md#published-inputs).
+The Lean links in this subsection use the current checkout.
 
 Lean proves [the equivalence][fk-iff] of F_K with Claim K and off-union vanishing
 without `sorry`. [`UnionCorr.unionMacAll`][fk-all] gives the tangent-cone formula
@@ -176,13 +178,14 @@ those statements and to the partial results above where available.
 [petersen-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L763
 [petersen-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L1279
 [union-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L546
-[fk-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L562
-[fk-comparison]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKJetComparison.lean#L120
-[fk-theorem]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L83
-[fk-coefficient]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L96
-[fk-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L112
-[union-mac]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L124
-[union-vanish]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKOffUnion.lean#L116
+[fk-iff]: StanleyConj/TangentSpaceProof.lean#L562
+[fk-comparison]: StanleyConj/UnionFKJetComparison.lean#L122
+[fk-pointwise]: StanleyConj/UnionFKDerivedRestriction.lean#L142
+[fk-theorem]: StanleyConj/UnionFKTheorem.lean#L97
+[fk-coefficient]: StanleyConj/UnionFKTheorem.lean#L46
+[fk-all]: StanleyConj/UnionFKTheorem.lean#L57
+[union-mac]: StanleyConj/UnionFKTheorem.lean#L67
+[union-vanish]: StanleyConj/UnionFKOffUnion.lean#L95
 [weyl-mdeg]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/GenGeometricWeyl.lean#L575
 [weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/ZetaStanleyChambers.lean#L50
 [weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Case2GeometricWeyl.lean#L50
