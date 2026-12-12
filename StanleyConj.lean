@@ -250,6 +250,9 @@ import StanleyConj.BddPairPolynomial
 import StanleyConj.JackIntegrality
 import StanleyConj.CaiJingRectangle
 import StanleyConj.AlexanderssonMicklerRectangle
+import StanleyConj.JackWindow
+import StanleyConj.JackWindowDiagram
+import StanleyConj.AlexanderssonMicklerUnion
 import StanleyConj.JackRodrigues
 import StanleyConj.StanleySmoothS
 import StanleyConj.SmoothLagrangian
