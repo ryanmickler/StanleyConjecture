@@ -1,4 +1,14 @@
-# Canonical Stanley hook counts
+# Canonical Stanley diagram and hook counts
+
+[Draft PR #12](https://github.com/ryanmickler/StanleyConjecture/pull/12)
+on `codex/stanley-arm-leg` gives a weight-zero diagram for the Jack and
+Macdonald integral pairings at every triple of Schur multiplicity one.
+Import `StanleyConj.HoneycombCuts` for
+`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` and
+`UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq`. The second theorem
+identifies the same labelled diagram for every valid decomposition.
+The [eight inherited admissions](#transitive-admissions) are all cited inputs.
+No further Littlewood–Richardson coefficients enter the calculation.
 
 **12 December 2026.** On `codex/stanley-arm-leg`, proof commit
 `7b6c8b8be7704658bb1de3880131cf4c306a1005` determines every effective
@@ -6,6 +16,43 @@ upper and lower count from the three partitions at Schur multiplicity one.
 The [calculation](../stanley_arm_leg_counts.md) uses monomial Gram matrices
 and finite polynomial divisions. It applies to common Jack and Macdonald
 diagrams. The Jack identity alone is outside the uniqueness claim.
+
+## Integration with main
+
+Commit `21605f20030980548f8319072e375ad1be0ff5ec` uses
+`UnionCorr.StanleySmooth.Horn.onUnion_of_one` and
+`UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds` from the smoothness
+simplification in [#9](https://github.com/ryanmickler/StanleyConjecture/pull/9).
+The branch includes `main` through `28375a8`. The binary diagram theorem
+and the hypotheses of Statement (S) are unchanged.
+
+- `lake build` completed all 9,298 jobs. The three Lean examples in the
+  [proof guide](../stanley_honeycomb_proof.md#what-the-theorem-says) elaborated.
+- `#print axioms` and `#sorry_deps` checked the five additions to
+  `scripts/Highlights.lean`. The necessity theorem has no admissions.
+  The canonical count theorem, the product, independence and the count
+  criterion depend on exactly the eight cited results of 8.5.
+  `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
+  All earlier entries are unchanged.
+- `scripts/audit.sh`, `tools/check_layers.sh` and
+  `python3 scripts/sorry_report.py --strict` passed. The inventory has
+  17 cited results and two published results with our part. There are
+  no unclassified declarations or admissions of our own results.
+- The Python and Sage example commands below passed on the five documented
+  triples, including the mixed class in the highlight. The links from the
+  README, results catalog and highlights were checked.
+
+The kernel replay for the 30 proof modules in this PR uses the following command.
+
+```sh
+lake env leanchecker -v StanleyConj.SmoothHornSeparation \
+  StanleyConj.SmoothOneHook StanleyConj.SmoothArmLeg \
+  StanleyConj.MacAtZero StanleyConj.HookExponent \
+  $(printf '%s\n' StanleyConj/Honeycomb*.lean | sed -e 's|/|.|' -e 's/\.lean$//')
+```
+
+The next step is review of the signed incidence pairing and the proof
+that the diagram is independent of the cuts in PR #12.
 
 ## Files and results
 
@@ -45,7 +92,7 @@ at q = 2 and t = 3 against an independent calculation over the rationals.
 
 ## Rigid honeycomb formula
 
-Local commit `6d4d07781532ceb2626a3105c75036e783792240` gives the
+Commit `6d4d07781532ceb2626a3105c75036e783792240` gives the
 [diagram rule](../stanley_honeycomb_formula.md) for a single pair or a
 full physical diagram. It starts with one box, takes sums of intersections
 at horizontal splits and uses a signed incidence matrix under duality.
@@ -64,15 +111,15 @@ diagrams and single-pair counts with interpolation, checked the full
 homogeneous spaces, and reused the interval rule at new densities.
 The local audit, layer check and Markdown checks passed.
 
-The honeycomb work remains local for Ryan's review. The remote PR is
-unchanged. The main proof steps to review are the signed trace identity
-and the simultaneous splitting of all root filtrations.
+The signed trace identity enters the Lean proof of the binary rule.
+The simultaneous splitting of all root filtrations belongs to the
+written proof of the interval theorem.
 
 ## Lean formalization of the binary honeycomb rule
 
-The binary diagram theorem is complete at local Lean commit
+The binary diagram theorem was first complete at Lean commit
 `9243ac408fbd3e4fdb5b22e01273cb990eb78333` on `codex/stanley-arm-leg`.
-Import `StanleyConj.HoneycombCuts`. The earlier local commit
+Import `StanleyConj.HoneycombCuts`. The earlier commit
 `1c22b52c8ca4806a08b8b15bd6ad3ad29be53b3c` reduced both products
 to a single lift. The new proof establishes the lift, both products
 and independence of the calculation from the cuts and the padding.
@@ -130,8 +177,8 @@ The previous smoothness theorem statements are unchanged.
   use classical choice and noncomputable linear algebra. See the
   [proof outline](../stanley_honeycomb_formula.md#lean-proof-status).
 
-At the final Lean commit, `lake build` completed all 9,269 jobs.
-`lake env leanchecker -v` replayed all 25 honeycomb modules and the two
+At `9243ac4`, `lake build` completed all 9,269 jobs.
+`lake env leanchecker -v` replayed 24 honeycomb modules and the two
 refined smoothness modules. `HoneycombCuts` was added and checked
 separately. These commands reproduce the two groups.
 
@@ -218,8 +265,11 @@ the output below the bar. Both fonts loaded offline. `lake build` passed
 all 9,269 jobs. The audit, layer check, strict admission inventory,
 Markdown and SVG checks passed.
 
-The next step is review of the local guide and proof. The remote PR
-is unchanged.
+The [highlight](../../HIGHLIGHTS.md#the-canonical-stanley-diagram) states
+both pairing identities, the rational recursion, the scan order and the
+independence theorem. The checker verifies the two mixed-class equations
+for the rectangle and its three physical L labels. The README links to
+this construction and the existing Petersen sum in the highlights.
 
 ## Bounded changes to the tableau
 
@@ -266,7 +316,7 @@ The eight published inputs below are inherited. This work adds no admissions.
 
 The binary rule and the canonical counts are proved under the listed
 inputs. There is no open hypothesis about a collision or a two-center
-lift. The work is local for review. The separate interval theorem for
+lift. The separate interval theorem for
 simultaneously varying root densities and the extraction of primitive
 roots from a hive have written proofs. Formalizing those would require
 a representation of the root decomposition and its relation to the

@@ -60,6 +60,9 @@ includes an example that specifies the dimension of the tangent cone.
 
 Statement (S) supplies the hypothesis of the [smooth-point implication][85-smoothness].
 The [Macdonald specialization][85-macdonald] gives the Jack product.
+The [canonical diagram theorem](HIGHLIGHTS.md#the-canonical-stanley-diagram)
+selects a particular diagram for every such triple and determines all
+[common hook counts](#canonical-hook-counts).
 
 ## Canonical hook counts
 

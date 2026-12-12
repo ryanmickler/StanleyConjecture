@@ -222,6 +222,10 @@ def example(name, tree, rows, focus, letters, sage=False):
         assert pair(triangle, a, leg) == (len(boxes) - len(equations), len(equations))
         if (a, leg) == focus:
             assert "".join(c[3] for c in cells) == letters
+            if tree == RECTANGLE:
+                # The two equations and the output reversal in HIGHLIGHTS.md.
+                assert equations == [{(0, 0): 1, (2, 0): 1}, {(1, 0): 1, (2, 0): 1}]
+                assert all(physical[s, i, j] == "L" for s, i, j, _, _ in cells)
         classes.append(dict(pair=[a, leg], rows=list(map(row_name, kept)), cells=cells,
                             forms=[{row_name(k): v[k] for k in sorted(v)} for v in equations]))
     # Check the physical summary and every displayed dimension table.
