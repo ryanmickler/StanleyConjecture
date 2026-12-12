@@ -71,7 +71,10 @@ and lower hooks](notes/stanley_arm_leg_counts.md) for every arm and leg in a
 common Jack and Macdonald diagram. After flipping the output states, any
 permutation within a fixed arm and leg gives another common diagram.
 The [tableau algorithm](notes/stanley_tableau_splits.md) and [Python code](scripts/stanley_tableau_hooks.py)
-compute the counts from one filling. The algorithm has a written proof.
+compute the counts from one filling. The [rigid honeycomb formula](notes/stanley_honeycomb_formula.md)
+and [its implementation](scripts/stanley_honeycomb_pair.py) give the
+diagram without interpolation. For each leg the [arm intervals](notes/stanley_honeycomb_hooks.md)
+have endpoints linear in the root densities. These algorithms have written proofs.
 
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.

@@ -22,7 +22,10 @@ The [split and pivot rule](stanley_tableau_splits.md) computes all counts
 directly from the unique LR tableau. Its [Python implementation](../scripts/stanley_tableau_hooks.py)
 uses no other LR coefficients. The [bounded move formula](stanley_tableau_rule.md)
 explains how much of the tableau data matters for a given hook length.
-Both tableau arguments are written proofs.
+The [rigid honeycomb rule](stanley_honeycomb_formula.md) replaces interpolation
+by intersections of row spaces. It gives [intervals](stanley_honeycomb_hooks.md) for each leg that
+work for all root densities on one support. These three combinatorial
+arguments are written proofs.
 
 ## A finite calculation from the partitions
 

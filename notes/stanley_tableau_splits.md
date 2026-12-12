@@ -7,6 +7,10 @@ The new splitting and interpolation arguments have not been formalized
 in Lean. The [Lean theorem on canonical counts](../StanleyConj/SmoothArmLeg.lean#L268)
 uses the [Gram formula](stanley_arm_leg_counts.md).
 
+The [rigid honeycomb formula](stanley_honeycomb_formula.md) gives the
+diagram without polynomial interpolation. The [interval version](stanley_honeycomb_hooks.md)
+gives all arms for each leg with endpoints linear in the root densities.
+
 **Input.** The unique LR tableau of shape $\lambda/\mu$ and content $\nu$,
 including the inner boundary. Write $T=(\mu,\nu;\lambda)$, with
 $c^\lambda_{\mu\nu}=1$. The algorithm takes this hypothesis as given.
