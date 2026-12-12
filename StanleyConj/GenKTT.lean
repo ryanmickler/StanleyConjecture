@@ -149,7 +149,8 @@ def IsEssentialHorn (I J K : Finset ℕ) : Prop :=
 
 /-! ## Cited theorems (published results) -/
 
-/-- **King, Tollu and Toumazet**: for an essential Horn splitting, `c_T = c_{T'} c_{T''}`.
+/-- **Cited theorem.** If the Littlewood–Richardson coefficient `c_T` is positive and an
+essential Horn inequality is an equality, then `c_T = c_{T'} c_{T''}` for the induced splitting.
 
 **Status.** Published, not a result of ours. Left as a cited `sorry`.
 
@@ -176,10 +177,8 @@ this shift `hornPart I`, with the parts `i_a − a`, equals their `part(I)`. `_h
 together with `#I = #J = #K`. `subRows ρ A` is their `ρ_A`.
 
 **Differences.**
-* `_hpos`: the Lean statement keeps their hypothesis `c^ν_{λμ} > 0`. `_hs` follows from `_hpos`
-  and is redundant. Evidence that `c > 0` can be dropped: the exact check with `lrcalc` in
-  `stanley/hidden_structure_2/code/review_checks_ktt/ktt_hyp.py` found no exception. This is not a
-  proof, and the printed theorem has the hypothesis.
+* Lean keeps the positivity hypothesis `_hpos` of King, Tollu and Toumazet. The size
+  equality `_hs` follows from positivity.
 * Numbering: rows from `0` here, from `1` in the paper, as in the translation.
 * The choice of `n`: the Lean statement has no `n`. Take `n ≥ 2 + max` of all row indices in `I`,
   `J`, `K` (numbered from `0`) and `n ≥` the lengths of `μ`, `ν`, `lam`. Then `I, J, K ⊆ N` after
