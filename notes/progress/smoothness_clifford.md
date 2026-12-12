@@ -35,11 +35,11 @@ available earlier, from `StanleyConj.SmoothTangentCriterion` and
 | `StanleyConj.SmoothUnionGraph` | `UnionCorr.StanleySmooth.chart_points_of_chartIdealT_le_ker` projects a solution of the three chart equations over any commutative complex algebra. | None |
 | `StanleyConj.SmoothHornFixedColumns` | `UnionCorr.StanleySmooth.Horn.XFixedTriple.components` projects the fixed-point condition onto the three factors. | None |
 | `StanleyConj.SmoothHornDetection` | `UnionCorr.StanleySmooth.Horn.onUnion_of_one` gives monomial membership from Schur multiplicity one. | The three inputs to `F_K` |
-| `StanleyConj.SmoothHornInduction` | `UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds` bounds both positive coefficients by the coefficient of the row union. | Gutschwager, Lemma 3.1 |
+| `StanleyConj.SmoothHornInduction` | `UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds` bounds both positive coefficients by the coefficient of the row union. | None |
 
 ## Remaining admissions
 
-Each final declaration uses these eight published inputs. The first three
+Each final declaration uses these six published inputs. The first three
 come from the [F_K proof](fk.md). No unpublished result is admitted.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
@@ -54,19 +54,18 @@ come from the [F_K proof](fk.md). No unpublished result is admitted.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`.
 - [Knutson, Tao and Woodward v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) proves preservation of multiplicity one under positive stretching.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`.
-- [Gutschwager v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records conjugation symmetry as a known identity without proof.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`.
-- [Gutschwager v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) bounds the coefficient of each positive summand by that of the row union.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`.
 
-## Verification and next step
+The [classical LR proofs](enumerative_combinatorics.md) now supply
+Gutschwager's conjugation identity and row-union bound without admissions.
+
+## Verification at the readability commit
 
 - `lake build` passed all 9,242 jobs. The source audit, import check and
   `python3 scripts/sorry_report.py --strict` passed. The library still has
   19 classified admissions.
 - `lake env lean scripts/Highlights.lean` reproduced `scripts/highlights.expected`
   unchanged. `#print axioms` and `#sorry_deps` confirmed the same eight cited
-  inputs for each final theorem and the dependencies in the table above.
+  inputs for each final theorem at that commit. The dependency list above reflects the subsequent integration.
 - `lake env lean --stdin` checked the guide example and nine theorem statements
   from `51c71ba` against the revised proofs. The compiled environment contains
   documentation for all 455 named declarations and all 40 smoothness modules.

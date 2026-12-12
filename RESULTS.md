@@ -40,7 +40,7 @@ Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conj
 When the Schur coefficient is one, the integral Jack pairing is a product of one
 hook per box of the three diagrams. [Stanley's statement][85-statement] requires
 as many upper hooks as boxes in the output partition and the same number of lower
-hooks. All five proofs use [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
+hooks. All five proofs use [six published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
 including the three in [Statement F_K](#the-k-theoretic-product-identity).
 
 [<img src="docs/six-hooks.svg" alt="The same six hooks give the Macdonald and Jack pairings for (1), (2) and (2,1)" width="450">](HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
@@ -86,6 +86,9 @@ transpose and the horizontal sum compute the tangent relations.
 [`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`](StanleyConj/HoneycombProduct.lean)
 proves that the binary rule gives a weight-zero diagram for both
 norm-cleared pairings whenever the Schur coefficient is one.
+Equivalently, there is exactly one LR tableau of shape $\lambda/\mu$ and
+content $\nu$. [`honeycomb_formula_of_unique_tableau`](StanleyConj/HoneycombProduct.lean#L169)
+takes that hypothesis directly.
 [`UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff`](StanleyConj/HoneycombCuts.lean)
 characterizes all such diagrams by rational row codimensions from any
 tree of boundary cuts. The calculation needs no child LR coefficients.
@@ -95,7 +98,7 @@ includes the two-center lift and independence of the cuts and padding.
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.
 [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
-proves existence and the converse using the [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+proves existence and the converse using the [six published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 of the multiplicity-one proof.
 
 ## Jack and Macdonald polynomials

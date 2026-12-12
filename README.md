@@ -19,7 +19,7 @@ Its hook products are the integral Macdonald and Jack pairings.
 $$ G_{T}=[D_{T}]=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad g_{\mu\nu;\lambda}=[D_{T}]_\alpha=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
 The product uses one hook per box of the three shapes, with equally many
-upper and lower hooks. The Lean proof uses [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+upper and lower hooks. The Lean proof uses [six cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 left as `sorry`.
 
 [Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
@@ -148,6 +148,10 @@ a literal `sorry`, since `#print axioms` alone only shows that `sorryAx` is reac
 
 Install Lean 4 with `elan` and `lake`. The checkout pins Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) to `v4.33.1` in
 `lean-toolchain` and `lakefile.toml`. `lake-manifest.json` records the exact dependency revisions.
+We use [Axiom Math’s EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
+for [classical Schur coefficients and LR tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
+Lake builds the imported modules with the same Lean and Mathlib versions.
+
 [Lean installation](https://leanprover-community.github.io/get_started.html) ·
 [Toolchain pin](lean-toolchain) · [Mathlib pin](lakefile.toml) ·
 [Dependency revisions](lake-manifest.json)

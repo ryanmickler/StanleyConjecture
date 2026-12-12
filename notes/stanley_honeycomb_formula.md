@@ -194,7 +194,10 @@ greedy prescription for the individual boxes.
 ## Lean proof status
 
 [**`honeycomb_formula`**](../StanleyConj/HoneycombProduct.lean) proves
-the binary formula for every triple with Schur coefficient one. The
+the binary formula for every triple with Schur coefficient one.
+[`honeycomb_formula_of_unique_tableau`](../StanleyConj/HoneycombProduct.lean#L169)
+accepts the equivalent hypothesis that exactly one LR tableau has shape
+$\lambda/\mu$ and content $\nu$. The
 [conclusion `Common`](../StanleyConj/HoneycombDiagram.lean) says that
 the physical diagram has weight zero and gives the norm-cleared Jack
 and Macdonald pairings. All declarations below are in
@@ -206,7 +209,8 @@ horizontal sums, transpositions and diagonal leaves of output size
 at most one. It needs no LR data. The leaves have coefficient one.
 At each sum the parent coefficient bounds each child's coefficient
 by [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*,
-v3, §2 and Lemma 3.1, pp. 3–4](https://arxiv.org/pdf/0904.4778v3#page=3).
+v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
+Lean proves this bound by [adding patterns](../StanleyConj/SchurLittlewoodRichardson.lean#L139).
 The proof first propagates the lower bound of one upwards. It then
 propagates equality downwards from the root. Thus just the initial
 multiplicity-one hypothesis suffices.
@@ -277,7 +281,7 @@ rows and permits the same ambient space at every node.
   prove the lift in [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
   and the inclusion after [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean).
   This completes the split rule. Both product identities use the
-  [eight existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+  [six existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
   of the smoothness argument. There are no new admissions.
 
 ## Calculation

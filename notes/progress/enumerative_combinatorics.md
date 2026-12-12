@@ -1,76 +1,60 @@
-# Enumerative Combinatorics integration
+# Classical Littlewood–Richardson coefficients in StanleyConj
 
-Branch `codex/stanley-ec-integration` starts at `a81c246` on `main`.
-The goal is to use Axiom’s classical Littlewood–Richardson theory and
-retain the power-sum coordinates for Jack and Macdonald functions.
+The goal of `codex/stanley-ec-integration` is to use Axiom Math’s
+[EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
+for classical Schur coefficients and tableaux and remove two admissions
+from the proof of Stanley 8.5. The branch starts at `a81c246` and includes
+the documentation updates through `a048580` on `main`.
 
-## Dependency and scope
+## Dependency and conventions
 
-The first change owns `lakefile.toml`, `lake-manifest.json` and this note.
-It pins [Axiom’s EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
-at `21382f1`. Lean and Mathlib stay at 4.33.1. The other nine entries
-in the manifest are unchanged. This change leaves the Lean library,
-including its 19 admissions, unchanged.
+Commit `2e7255a949d159e300808083bf64e1100962a376` pins the package at
+`21382f1a5df31de0b713e59fd2bd0f8318cd6bfa` in `lakefile.toml` and
+`lake-manifest.json`. Upstream uses Lean 4.33.0. We keep Lean and Mathlib
+4.33.1 and all nine previous dependency revisions. We import the library
+modules that prove the results below. No challenge statements enter the build.
 
-## Compatibility check on 12 December 2026
+Commit `6d1e43fba97de4d8d0980a1d30b35ca83578b035` owns the comparison,
+the shared coefficient and the compatibility changes. In
+[`StanleyConj.Schur`](../../StanleyConj/Schur.lean), `lrCoeff μ ν lam`
+is definitionally `EnumerativeCombinatorics.lrCoeff lam μ ν`. Use
+`rw [lrCoeff_eq_hallForm]` to recover the old power-sum formula.
+The Jack and Macdonald functions, their scalar products, and the
+argument order of the conjectures are unchanged.
 
-`lake exe cache get` and the following build passed in this worktree.
+In [`StanleyConj.SchurComparison`](../../StanleyConj/SchurComparison.lean),
+`PowType.partitionEquiv` sends the multiplicities of positive parts to
+a partition with its degree. The factors in `PowType.zee_partitionEquiv`
+agree part by part. In Stanley, *Enumerative Combinatorics*, Vol. 2 (1999),
+[Corollary 7.7.2, p. 298](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/SymmetricFunction/Basis/PowerSum.lean#L308-L313),
+the power sums freely generate the rational symmetric functions.
+`SymFun.powerSumEquiv` uses this equivalence. Newton’s recurrence identifies
+the complete functions. Jacobi–Trudi with empty inner shape gives
+`SymFun.toSeries_schur`, and bilinearity on the power sums gives
+`SymFun.hallInner_toSeries`. This proves `lrCoeff_eq_hallForm` over ℚ.
+The same module identifies dominance at fixed size and the ordinary
+hook length on each cell.
 
-```sh
-lake build EnumerativeCombinatorics.Definitions \
-  EnumerativeCombinatorics.YoungTableau.YoungDiagramOf \
-  EnumerativeCombinatorics.SymmetricFunction.Basis.PowerSum
-```
+[`StanleyConj.SchurLittlewoodRichardson`](../../StanleyConj/SchurLittlewoodRichardson.lean)
+uses the following results from the pinned library.
 
-The examples below elaborated with
-`lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false .lake/CheckEC.lean`.
-The file was a temporary copy of the example block. The power-sum equivalence
-in [Stanley, *Enumerative Combinatorics*, Vol. 2 (1999), Corollary 7.7.2, p. 298](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/SymmetricFunction/Basis/PowerSum.lean#L308-L313)
-has source `SymFun ℚ` by definition. `#print axioms` reported only
-`propext`, `Classical.choice` and `Quot.sound`. The `#sorry_deps`
-command from `tools/SorryDeps.lean` found no admissions for
-`EnumerativeCombinatorics.exists_algEquiv_psumFun`.
+| Lean declaration | Mathematical statement and source in Stanley, Vol. 2 |
+| --- | --- |
+| `SchurFacts.lrCoeff_eq_card_tableaux` | The coefficient counts tableaux of shape λ/μ and content ν with lattice reverse reading word (Theorem A1.3.3, p. 432). The entry 0 represents the first part of ν. |
+| `SchurFacts.lrCoeff_eq_one_iff_unique_tableau` | A count of one is equivalent to a unique element of `SchurFacts.LRTableaux μ ν lam`. |
+| `SchurFacts.lrCoeff_transpose` | The Hall isometry sends each Schur function to the one for its transpose (Proposition 7.9.5 and Theorem 7.14.5). |
+| `SchurFacts.BZ.lrCoeff_eq_card_patterns` | For matching sizes we use Theorem A1.3.11, p. 437, at any rank at least the output size. This suffices to pad all three partitions. |
+| `SchurFacts.lrCoeff_le_of_rowLen_add` | Fix a pattern of a second nonzero triple. Addition of that pattern injects the patterns of the first triple into those of the row sum. All line sums add, the partial sums stay nonnegative and cancellation proves injectivity. |
 
-```lean
-import StanleyConj.Schur
-import EnumerativeCombinatorics.YoungTableau.YoungDiagramOf
-import EnumerativeCombinatorics.SymmetricFunction.Basis.PowerSum
+The last step proves the first inequality of Gutschwager,
+[*Generalised Stretched Littlewood-Richardson Coefficients*, v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
+Conjugation gives the second because multiset union of rows adds column lengths.
 
-open EnumerativeCombinatorics
+## Integration checks on 12 December 2026
 
-example : ∃ e : SymFun ℚ ≃ₐ[ℚ] symmetricFunctions ℚ,
-    ∀ k : ℕ+, (e (SymFun.p k) : MvPowerSeries ℕ ℚ) = psumFun ℚ k :=
-  exists_algEquiv_psumFun
-
-example {n : ℕ} (μ ν : n.Partition) :
-    (youngDiagramOf μ).DomLE (youngDiagramOf ν) ↔ DominanceLE μ ν := by
-  simp only [YoungDiagram.DomLE, YoungDiagram.size, card_cells_youngDiagramOf,
-    rowLen_youngDiagramOf, DominanceLE, true_and]
-
-example {μ : YoungDiagram} {u : ℕ × ℕ} (hu : u ∈ μ) :
-    hookLength μ u = μ.arm u + μ.leg u + 1 := by
-  have hr := YoungDiagram.mem_iff_lt_rowLen.mp hu
-  have hc := YoungDiagram.mem_iff_lt_colLen.mp hu
-  unfold hookLength YoungDiagram.arm YoungDiagram.leg
-  omega
-
-#print axioms EnumerativeCombinatorics.exists_algEquiv_psumFun
-```
-
-## Next proof
-
-Compare the two Schur polynomials in sufficiently many variables by
-identifying their alternants and cancelling the Vandermonde. Apply the
-finite Schur product expansion and extract a coefficient with
-`UnionCorr.StanleySmooth.Horn.coeff_alt_mul`. The required identity is
-`lrCoeff μ ν lam = EnumerativeCombinatorics.lrCoeff lam μ ν`. The earlier
-experiment took Axiom’s comparison inputs as hypotheses. The next check
-must use the imported theorems directly.
-
-Use the Schur involution and Hall isometry for conjugation. For the
-row-union inequality, transpose, add a fixed Berenstein–Zelevinsky
-pattern of the second triple to each pattern of the first, then transpose
-back. These are the two Gutschwager inputs in `SmoothHornDilation.lean`
-and `SmoothHornInduction.lean`. Both remain admitted. Keep the existing
-input order for callers of `lrCoeff` and verify the proof dependencies
-before changing the shared definition.
+`lake exe cache get` and `lake build StanleyConj.SchurLittlewoodRichardson`
+passed. `lake env leanchecker -v StanleyConj.SchurComparison StanleyConj.SchurLittlewoodRichardson StanleyConj.SchurFacts`
+replayed all three modules. `#print axioms` and the `#sorry_deps` command
+from [`tools/SorryDeps.lean`](../../tools/SorryDeps.lean) found only
+`propext`, `Classical.choice` and `Quot.sound` and no admissions in
+the comparisons and LR results above.
