@@ -50,13 +50,29 @@ All nine `sorry` dependencies are in the geometric case. None assumes a case of 
 
 ### Stanley's Conjecture 8.5
 
-**Reduction to smoothness.** If the union correspondence is smooth at every torus-fixed point
-`I_T` with `c^λ_{μν} = 1` (Statement (S)), then Stanley's Conjecture 8.5 holds. The implication
-in [`StanleySmoothFinal.lean`](StanleyConj/StanleySmoothFinal.lean) uses Claim K.
-Its three cited inputs are those of [Statement F_K](#statement-f_k).
+**Proved, up to eight cited results.** For any triple of Schur multiplicity one, the
+integral Jack pairing factors into one hook per box of the three diagrams. Exactly
+`λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
+also give a single weight-zero diagram for the Jack and Macdonald pairings.
 
-At a smooth multiplicity-one point, Claim K gives a Macdonald hook product, and the
-[Jack limit](StanleyConj/MacStanleyC1.lean) gives the Jack hook product for the same diagram.
+The [proof of Statement (S)](notes/smoothness_horn_resolvent.md) establishes smoothness of
+the union correspondence at every such monomial point. A tight Horn inequality excludes
+relative translation in at least one orientation. If the tangent space were nonisotropic,
+a polynomial vector field would produce a fixed point with the same defect and at least
+two support ordinates. Splitting the support reduces the question to smaller triples of
+multiplicity one. The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean)
+and the [Jack limit](StanleyConj/MacStanleyC1.lean) then give both conclusions.
+
+The five final declarations use the three cited inputs of [Statement F_K](#statement-f_k)
+and five more published statements. Their Lean formulations appear in the linked files.
+
+| Published input | Use in the proof |
+| --- | --- |
+| [Fulton, v3, Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) | The [Horn criterion](StanleyConj/SmoothHornSupport.lean) gives Schur positivity and the two allowed perturbations. |
+| [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) detect transversality and give a space of dimension equal to the coefficient. |
+| [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) preserves multiplicity one. |
+| [Gutschwager, v3, §2](https://arxiv.org/pdf/0904.4778v3#page=3) | [Conjugation](StanleyConj/SmoothHornDilation.lean) preserves the coefficient. The source records this known symmetry without proof. |
+| [Gutschwager, v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) | [Row union](StanleyConj/SmoothHornInduction.lean) of positive triples bounds each factor's coefficient by the total coefficient. |
 
 ### Jack Stanley sums
 
@@ -470,11 +486,11 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What remains open or unformalized
 
-* Stanley's Conjecture 8.3 for all triples and Conjecture 8.5 (equivalently, Mickler's
-  Conjecture 1.5) remain open, as do Mickler's general structure conjecture (Conjecture 1.7) and
-  [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2).
-* Statements (S) and (W), `StanleyDegeneration`, and `JackAtOne` remain unproved in Lean. They
-  appear as explicit hypotheses, not as axioms.
+* The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
+  (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
+  remain open.
+* Statement (W), `StanleyDegeneration` and `JackAtOne` remain explicit hypotheses in
+  the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules
@@ -482,7 +498,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-The inventory contains 14 declarations. Twelve are cited results of other authors.
+The inventory contains 19 declarations. Seventeen are cited results of other authors.
 Two are published results with a local translation, the product of the strata
 classes and Nakajima's fixed-point theorem. There are no unpublished admissions.
 CI publishes the generated `sorry-report/SORRIES.md` and

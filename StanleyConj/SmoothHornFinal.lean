@@ -1,0 +1,56 @@
+import StanleyConj.SmoothHornInduction
+import StanleyConj.StanleySmoothFinal
+
+/-!
+# Statement (S) and Stanley's Conjecture 8.5
+
+The last step of §4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+uses the existing smooth-point comparison for the Macdonald pairing and
+the Jack limit. The membership and product steps use the proof of
+Statement `F_K` in `UnionFKTheorem`. The published inputs to the Horn
+and flag arguments are recorded in `SmoothHornSupport`, `SmoothHornSections`,
+`SmoothHornDilation` and `SmoothHornInduction`.
+-/
+
+namespace UnionCorr.StanleySmooth
+
+/-- Statement (S). For every triple of Littlewood–Richardson multiplicity
+one, the union correspondence is smooth at its monomial point. The linear
+tangent cone has dimension twice the number of boxes in the output. -/
+theorem statementS_holds : StatementS := by
+  intro μ ν lam hc
+  exact ⟨2 * lam.size, Horn.smoothAtDim_of_one hc⟩
+
+/-- At Schur multiplicity one the norm-cleared Macdonald pairing is the
+value of a Stanley diagram. This applies the smooth-point comparison to
+the general smoothness theorem. -/
+theorem macdonald_c1_diagram_value_exists_holds : macdonald_c1_diagram_value_exists :=
+  macdonald_c1_diagram_value_exists_of_smoothness statementS_holds
+
+/-- Both conclusions of R. P. Stanley, *Some combinatorial properties of
+Jack symmetric functions* (1989), [Conjecture 8.5, (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36).
+At Schur multiplicity one, the norm-cleared Jack pairing is a product
+of one hook per box of the three diagrams. The number of upper hooks
+and the number of lower hooks each equal the output size. This follows
+from Statement (S) by the Macdonald comparison and the Jack limit. -/
+theorem stanley1989_conj_8_5_c1_hook_product_holds : stanley1989_conj_8_5_c1_hook_product :=
+  stanley1989_conj_8_5_c1_hook_product_of_smoothness statementS_holds
+
+/-- A single diagram of weight zero gives both norm-cleared pairings
+at Schur multiplicity one. This is the common-diagram equivalence of
+`MacStanleyC1` applied to the Macdonald product proved above. -/
+theorem stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds :
+    stanley_conj_8_5_macdonald_c1_common_diagram_exists :=
+  stanley_conj_8_5_macdonald_c1_common_diagram_exists_iff_macdonald_c1_diagram_value_exists.mpr
+    macdonald_c1_diagram_value_exists_holds
+
+/-- R. Mickler, *The Stanley Conjecture Revisited*, [arXiv:2401.01582v3,
+Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3).
+At multiplicity one a weight-zero diagram gives the Jack pairing.
+We use the equivalence in `Conjectures` to switch the output hook states. -/
+theorem mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds :
+    mickler_2401_01582v3_conj_1_5_c1_diagram_exists :=
+  stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists.mp
+    stanley1989_conj_8_5_c1_hook_product_holds
+
+end UnionCorr.StanleySmooth

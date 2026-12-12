@@ -233,6 +233,25 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.UnionResolutionChart.torEuler_mul_kTS,
        ``UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK,
        ``UnionCorr.union_correspondence_k_product_iff_tor_restriction]),
+    ("Smoothness at multiplicity one and Stanley’s Conjecture 8.5",
+      [``UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn,
+       ``UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation,
+       ``UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union,
+       ``UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch,
+       ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
+       ``UnionCorr.StanleySmooth.Horn.positive_of_onUnion,
+       ``UnionCorr.StanleySmooth.Horn.obstruction_or_transpose,
+       ``UnionCorr.StanleySmooth.Horn.separated_of_nonisotropic,
+       ``UnionCorr.StanleySmooth.Horn.fixed_decomposition,
+       ``UnionCorr.StanleySmooth.Horn.etale_split,
+       ``UnionCorr.StanleySmooth.Horn.smoothAtDim_of_one,
+       ``UnionCorr.StanleySmooth.StatementS,
+       ``macdonald_c1_diagram_value_exists,
+       ``UnionCorr.StanleySmooth.statementS_holds,
+       ``UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds,
+       ``UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds,
+       ``UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds,
+       ``UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds]),
     ("Stanley sums from degenerations of the tangent cone: stanley_sums_note.tex (StanleySum*)",
       [``UnionCorr.StanleySum.diagOf, ``UnionCorr.StanleySum.StanleyDegeneration,
        ``UnionCorr.StanleySum.JackAtOne,
@@ -393,6 +412,16 @@ def assumptions : List Name :=
 
 /-- Statements (`Prop`s) that a theorem of the library proves outright, with that theorem. -/
 def provedBy : Name → Option Name
+  | ``UnionCorr.StanleySmooth.StatementS =>
+    some ``UnionCorr.StanleySmooth.statementS_holds
+  | ``macdonald_c1_diagram_value_exists =>
+    some ``UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds
+  | ``stanley1989_conj_8_5_c1_hook_product =>
+    some ``UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds
+  | ``stanley_conj_8_5_macdonald_c1_common_diagram_exists =>
+    some ``UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds
+  | ``mickler_2401_01582v3_conj_1_5_c1_diagram_exists =>
+    some ``UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds
   | ``macdonald1995_vi_eq_6_19_norm_formula => some ``MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds
   | ``macdonald1995_vi_eq_4_9_one_row => some ``macdonald1995_vi_eq_4_9_one_row_holds
   | ``macdonald1995_vi_eq_4_15_d1_eigenvalue => some ``macdonald1995_vi_eq_4_15_d1_eigenvalue_holds
@@ -416,6 +445,11 @@ def provedBy : Name → Option Name
 def externals : List Name :=
   [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds,
    ``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
+   ``UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn,
+   ``UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation,
+   ``UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union,
+   ``UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch,
+   ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
@@ -423,7 +457,7 @@ def externals : List Name :=
    ``UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, ``UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds,
    ``UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, ``UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds]
 
-/-- Readable labels for the open statements. -/
+/-- Labels for statements in the dependency graph. -/
 def statementLabel : Name → Option String
   | ``stanley1989_conj_8_3_nonnegativity =>
     some "stanley1989_conj_8_3_nonnegativity\\nStanley Conj. 8.3"
