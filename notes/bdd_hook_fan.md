@@ -14,9 +14,11 @@ hypothesis. The full hook theorem is open in Lean.
 | Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../StanleyConj/Hook21BddLabels.lean) |
 | Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../StanleyConj/Hook21BddPath.lean) |
 | Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../StanleyConj/Hook21BddSeries.lean) |
+| Uniqueness of the supported solution, (6) | Proved by [`Path.fullPath_unique`](../StanleyConj/Hook21BddSupport.lean) |
+| Independent vertex factors after multiplying by $W$ | Proved by [`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean) |
 | Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean) |
 | Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../StanleyConj/Hook21BddSeries.lean) |
-| Identifying the two series expansions, (6)–(9) | Open in Lean |
+| [Equal-degree summation](bdd_hook_fan.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Open in Lean |
 | Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../StanleyConj/Hook21BddEndpoint.lean) |
 | Common subdivision, balance and half-open summation, §§4–6 | Open in Lean |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
@@ -318,7 +320,7 @@ does not assume convergence.
 
 [`weightedIntegrand_split`](../StanleyConj/Hook21BddConstantTerm.lean)
 proves the rational decomposition in (7) over a field. Put
-$\xi_i:=1/y_i$ and $C_j:=x_j$ in the notation of §2, and rescale
+$\xi_i:=1/y_i$ and $C_j:=x_j$ in the notation of Section 2, and rescale
 the auxiliary variable to give weights $z/\xi_i$ and $1/(C_j z)$.
 Assume $\beta\ne0,1$. Each list of nodes has distinct nonzero
 entries and $\xi_i C_j\ne1$ for all pairs. The proof uses the
@@ -336,14 +338,94 @@ The formal statement gives this rational split away from the poles.
 also verifies the node hypotheses after physical substitution and
 identifies the corrected constant with $H$.
 
-The remaining comparison needs the same expansion convention on
-both sides. In particular, clearing a binomial on unrestricted
-bilateral arrays can lose information. For example, $1-z$ annihilates
-the array with all coefficients equal to one. One way to prove the
-comparison is to restrict supports in the independent variables
-before making the physical substitution. The convergence argument
-above provides another route. The rational split alone does not
-assert convergence at the physical values.
+### A coefficientwise comparison
+
+This argument of 12 December 2026 gives an alternative to the
+annulus calculation. Its first two steps are in Lean. The remaining
+summation is a written proof.
+
+**Support.** Keep $\beta$ formal. At degree $a$ in $\beta$, every
+demand in the full path is at most $a$, and $a$ is nonnegative.
+The empty set and singleton independent sets give these bounds.
+On unrestricted bilateral arrays one cannot in general cancel a
+binomial. For example, $1-z$ annihilates the array with every
+coefficient equal to one. On the indicated support one can invert
+an edge factor by descending in $a$, then invert a vertex factor
+by increasing its demand past $a$.
+[`Path.fullPath_unique`](../StanleyConj/Hook21BddSupport.lean)
+proves uniqueness of the array satisfying the cleared equation
+over the field of Laurent series in $\beta$ with rational coefficients.
+
+**Clear just the edges.** Multiplying by $W$ and then taking the
+two endpoint differences divided by $(1-\beta)^2$ gives the
+following coefficient at full demands $p$.
+
+$$ \frac{1}{1-\beta}\prod_i c(p_i),\qquad c(a):=\begin{cases}1-\beta&a\le0,\\-\beta&a=1,\\0&a>1.\end{cases} $$
+
+[`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean)
+proves this over every field for $\beta\ne0,1$. Indeed clearing
+one edge gives the tail supported on nonpositive demands times
+the shorter array with the next vertex weighted by $1-\beta w$.
+After the last edge, the two endpoint differences give all vertices
+the same weight.
+
+**Match the two sides.** For each nonzero contribution put
+$k_i:=1-p_i$. All $k_i$ are nonnegative. The exponent of $z$
+vanishes exactly when the two sides have equal sums of the $k_i$,
+say $d$, since each side has $n$ vertices. For nodes $X$ define
+
+$$ R_X(u):=\prod_{i=0}^{n-1}\frac{\beta-X_i u}{1-X_i u}=\sum_{d\ge0}r_d(X)u^d. $$
+
+The generating function of $c(1-k)$ for $k\ge0$ is
+$(u-\beta)/(1-u)$. Each vertex thus introduces a minus sign
+relative to the factor in $R_X$. All $2n$ signs cancel. The weights
+$z/\xi_i$ and $1/(C_j z)$ supply the common monomial
+$1/\prod_i(\xi_i C_i)$ and one node for each unit of $k_i$.
+Marking the common degree by $s$, the constant term after
+multiplication by $W$ becomes
+
+$$ \frac{1}{(1-\beta)\prod_i(\xi_i C_i)}\sum_{d\ge0}r_d(\xi)r_d(C)s^d. $$
+
+For each $d$ only finitely many demands occur. This is a power
+series in $s$ with coefficients in the field of the independent
+nodes and $\beta$. To evaluate it, put
+
+$$ A_j(C):=\prod_{\ell\ne j}\frac{\beta C_j-C_\ell}{C_j-C_\ell}. $$
+
+The partial fractions are
+
+$$ R_C(u)=1+(\beta-1)\sum_j\frac{A_j(C)}{1-C_j u}. $$
+
+Both sides have value 1 at infinity. Multiplying by $1-C_j u$
+and evaluating at $u=1/C_j$ gives $(\beta-1)A_j(C)$ on both
+sides. The poles are simple and distinct, proving the identity.
+Consequently
+
+$$ \sum_{d\ge0}r_d(\xi)r_d(C)s^d=\beta^n+(\beta-1)\sum_j A_j(C)R_\xi(C_j s). $$
+
+On the right $R_\xi(C_j s)$ has denominator
+$\prod_i(1-\xi_i C_j s)$. Thus **the rational expression** may
+be evaluated at $s=1$ when the nodes do not collide. No evaluation
+of an arbitrary formal series at 1 is required. For the unmarked
+rational expression one has
+
+$$ \sum_j A_j(C)R_\xi(C_j)=\beta^n\chi. $$
+
+Indeed the other $m$ columns in $A_j(C)$ give the factor $\beta^m$
+in (1), and the $n$ rows give $\beta^n$. Since
+$D=\beta^n/\prod_i(\xi_i C_i)$ the corrected total for the
+weighted integrand is $D/(1-\beta)-D\chi$, as in (7) after
+multiplication by $W$.
+
+This computation compares the expansions before physical
+substitution. More precisely, multiplying all row nodes by $s$
+multiplies the constant-term series by $s^{d-n}$ at total $d$.
+Multiplication by $s^n$ restores the displayed marking. On the
+annulus used above the original series are absolutely convergent,
+so this computation agrees with the constant term there. The
+partial fractions give the same rational expression independently
+of the convergence range. The equal-degree summation and its
+comparison with the rational split remain to be checked in Lean.
 
 ### The endpoint differences and the pivot
 
