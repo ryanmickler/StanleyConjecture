@@ -1,5 +1,6 @@
 import StanleyConj.KernelIdentity
 import StanleyConj.Homogeneity
+import EnumerativeCombinatorics.SymmetricFunction.ScalarProduct.Schur
 
 /-!
 # Schur functions: the bialternant formula and orthonormality (Macdonald I (3.1), (4.8))
@@ -30,7 +31,9 @@ is `x_i^m = Σ_{k < N} c_{ik} h_{m-k}`, with `c_{ik}` the coefficient of `z^k` i
 `α = λ + δ` the second determinant is `± s_λ` by reversing the rows; for `α = δ` it is the same
 sign times `1`.
 
-Proof of orthonormality. Let `N ≥ ℓ(λ), ℓ(μ)`. The Jacobi–Trudi determinant is
+The orthonormality theorem follows from Stanley, Corollary 7.12.2, via
+`SymFun.hallInner_toSeries`. The intermediate coefficient formulas also give a
+direct calculation in power sums. Let `N ≥ ℓ(λ), ℓ(μ)`. The Jacobi–Trudi determinant is
 `s_λ = Σ_σ sign(σ) Π_i h_{λ_i - i + σ(i)}`, and `⟨h_{β_0} ⋯ h_{β_{N-1}}, f⟩` is the coefficient of
 `x^β` in `f(x_1, …, x_N)` (`hallForm_prod_hFun`, the case `q = t` of Macdonald VI (2.11)). The
 exponent `β_i = λ_i - i + σ(i)` has partial sums at least those of `λ`, with equality for all
@@ -189,10 +192,6 @@ theorem length_bot : (⊥ : YoungDiagram).length = 0 := by
   by_contra hne
   have := YoungDiagram.mem_iff_lt_colLen.2 (Nat.pos_of_ne_zero hne)
   exact YoungDiagram.notMem_bot _ this
-
-/-- Every row of the empty partition has length `0`. -/
-theorem rowLen_bot (i : ℕ) : (⊥ : YoungDiagram).rowLen i = 0 :=
-  YoungDiagram.rowLen_eq_zero_of_length_le (by rw [length_bot]; omega)
 
 /-- The Schur function of the empty partition is `1`. -/
 theorem schur_bot : (schur (⊥ : YoungDiagram) : SymFun ℚ) = 1 := by
@@ -565,29 +564,22 @@ theorem eq_of_partial_sums {lam μ : YoungDiagram} {N : ℕ} (hlam : lam.length 
 
 open Classical in
 /-- **Orthonormality** (Macdonald I (4.8)): `⟨s_λ, s_μ⟩ = δ_{λμ}` for the Hall scalar product.
-The printed statement, with `s_λ` the Jacobi–Trudi determinant. Proved from the Jacobi–Trudi
-expansion, the duality `hallForm_prod_hFun` and the triangularity `isDom_of_coeff_schur` (module
-docstring), not by Macdonald's route through the Cauchy identity. -/
+Transport Stanley, Corollary 7.12.2, along the Hall isometry over ℚ. -/
 theorem macdonald1995_i_eq_4_8_schur_orthonormal (lam μ : YoungDiagram) :
     hallForm (schur lam : SymFun ℚ) (schur μ) = if lam = μ then 1 else 0 := by
-  have hlam : lam.length ≤ lam.size + μ.size :=
-    (YoungDiagram.length_le_size lam).trans (Nat.le_add_right _ _)
-  have hμ : μ.length ≤ lam.size + μ.size :=
-    (YoungDiagram.length_le_size μ).trans (Nat.le_add_left _ _)
-  by_cases heq : lam = μ
-  · subst heq
-    rw [if_pos rfl]
-    exact hallForm_schur_self lam hlam
-  · rw [if_neg heq]
-    by_cases h1 : ∀ k ≤ lam.size + μ.size,
-        ∑ i ∈ initSeg (lam.size + μ.size) k, lam.rowLen i ≤
-          ∑ i ∈ initSeg (lam.size + μ.size) k, μ.rowLen i
-    · have h2 : ¬ ∀ k ≤ lam.size + μ.size,
-          ∑ i ∈ initSeg (lam.size + μ.size) k, μ.rowLen i ≤
-            ∑ i ∈ initSeg (lam.size + μ.size) k, lam.rowLen i :=
-        fun h2 => heq (eq_of_partial_sums hlam hμ h1 h2)
-      rw [hallForm_comm]
-      exact hallForm_schur_eq_zero μ lam hμ hlam h2
-    · exact hallForm_schur_eq_zero lam μ hlam hμ h1
+  rw [← hallInner_toSeries, toSeries_schur, toSeries_schur]
+  exact EnumerativeCombinatorics.hallInner_schurFun_schurFun ℚ lam μ
+
+open Classical in
+/-- Multiplication on the left by the empty Schur function fixes the right input. -/
+theorem lrCoeff_bot_left (ν lam : YoungDiagram) :
+    lrCoeff ⊥ ν lam = if ν = lam then 1 else 0 := by
+  rw [lrCoeff_eq_hallForm, schur_bot, one_mul, macdonald1995_i_eq_4_8_schur_orthonormal]
+
+open Classical in
+/-- Multiplication on the right by the empty Schur function fixes the left input. -/
+theorem lrCoeff_bot_right (μ lam : YoungDiagram) :
+    lrCoeff μ ⊥ lam = if μ = lam then 1 else 0 := by
+  rw [lrCoeff_eq_hallForm, schur_bot, mul_one, macdonald1995_i_eq_4_8_schur_orthonormal]
 
 end SchurFacts

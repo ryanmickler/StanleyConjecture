@@ -12,6 +12,8 @@ import StanleyConj.KernelSymmetry
 import StanleyConj.MacdonaldOperator
 import StanleyConj.KernelIdentity
 import StanleyConj.Schur
+import StanleyConj.SchurComparison
+import StanleyConj.SchurLittlewoodRichardson
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
 import StanleyConj.Macdonald

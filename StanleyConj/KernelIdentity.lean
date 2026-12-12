@@ -149,14 +149,14 @@ theorem tens_mul (f g : Fin n → PowerSeries A) : tens (f * g) = tens f * tens 
     (fun p j => (p.1 j, p.2 j)) ?_ ?_ ?_ ?_ ?_
   · intro P hP
     rw [Fintype.mem_piFinset] at hP
-    rw [mem_antidiagonal]
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
     ext j
-    simpa [mem_antidiagonal] using hP j
+    simpa [Finset.HasAntidiagonal.mem_antidiagonal] using hP j
   · intro p hp
-    rw [mem_antidiagonal] at hp
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     rw [Fintype.mem_piFinset]
     intro j
-    rw [mem_antidiagonal, ← Finsupp.add_apply, hp]
+    rw [Finset.HasAntidiagonal.mem_antidiagonal, ← Finsupp.add_apply, hp]
   · intro P _
     funext j
     simp
@@ -312,7 +312,7 @@ def rescaleVar (u : A) (j : σ) : MvPowerSeries σ A →+* MvPowerSeries σ A wh
       MvPowerSeries.coeff b (rescaleVarFun u j f * rescaleVarFun u j g)
     rw [MvPowerSeries.coeff_mul, MvPowerSeries.coeff_mul, mul_sum]
     refine sum_congr rfl fun p hp => ?_
-    rw [mem_antidiagonal] at hp
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     show u ^ (b j) * _ = (u ^ (p.1 j) * _) * (u ^ (p.2 j) * _)
     rw [← hp, Finsupp.add_apply, pow_add]
     ring
@@ -862,7 +862,7 @@ theorem hcomp_mul {a : MvPowerSeries (Fin n) A} {N : ℕ}
   rw [coeff_hcomp, MvPowerSeries.coeff_mul, MvPowerSeries.coeff_mul]
   split_ifs with hb
   · refine sum_congr rfl fun p hp => ?_
-    rw [mem_antidiagonal] at hp
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     rw [coeff_hcomp]
     by_cases hc : p.1.degree = N
     · have hd := congrArg Finsupp.degree hp
@@ -871,7 +871,7 @@ theorem hcomp_mul {a : MvPowerSeries (Fin n) A} {N : ℕ}
     · rw [ha _ hc, zero_mul, zero_mul]
   · symm
     refine sum_eq_zero fun p hp => ?_
-    rw [mem_antidiagonal] at hp
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     rw [coeff_hcomp]
     by_cases hc : p.1.degree = N
     · have hd := congrArg Finsupp.degree hp

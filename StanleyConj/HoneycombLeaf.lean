@@ -154,13 +154,11 @@ theorem tiny_inputs (hc : T.One) (hs : T.lam.size ≤ 1) :
     have : μ.size + ν.size = lam.size := lrCoeff_eq_one_size hc
     omega
   rcases h with rfl | rfl
-  · rw [lrCoeff, SchurFacts.schur_bot, one_mul,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_left] at hc
     split at hc
     · subst ν; exact Or.inl rfl
     · norm_num at hc
-  · rw [lrCoeff, SchurFacts.schur_bot, mul_one,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_right] at hc
     split at hc
     · subst μ; exact Or.inr rfl
     · norm_num at hc

@@ -247,6 +247,7 @@ theorem macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur {P : YoungDiagram → Sy
 theorem hasRes_macForm_macP {Q : YoungDiagram → SymFun QQt}
     (hQ : SymFun.IsMacdonaldP macQ macT Q) (μ ν lam : YoungDiagram) :
     HasRes (SymFun.macForm macQ macT (Q μ * Q ν) (Q lam)) (lrCoeff μ ν lam) := by
+  rw [lrCoeff_eq_hallForm]
   have hreg := reg_macP hQ
   have h := macForm_hasRes ((hreg μ).mul (hreg ν)) (hreg lam)
   rwa [resSym_mul (hreg μ) (hreg ν), macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ,

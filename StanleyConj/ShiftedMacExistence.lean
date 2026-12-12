@@ -464,7 +464,7 @@ theorem degLE_mul {f g : SymFun QQt} {a b : ℕ} (hf : DegLE f a) (hg : DegLE g 
   intro ρ hρ
   rw [coeff_mul] at hρ
   obtain ⟨x, hx, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hρ
-  rw [Finset.mem_antidiagonal] at hx
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   rw [← hx, powType_size_add]
   exact Nat.add_le_add (hf _ (left_ne_zero_of_mul hne)) (hg _ (right_ne_zero_of_mul hne))
 

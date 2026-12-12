@@ -64,12 +64,10 @@ theorem leaf_one (h : T = ⟨⊥,T.lam,T.lam⟩ ∨ T = ⟨T.lam,⊥,T.lam⟩) :
   rcases h with h | h
   · rw [h]
     change lrCoeff ⊥ T.lam T.lam = 1
-    rw [lrCoeff,SchurFacts.schur_bot,one_mul,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal,if_pos rfl]
+    rw [SchurFacts.lrCoeff_bot_left, if_pos rfl]
   · rw [h]
     change lrCoeff T.lam ⊥ T.lam = 1
-    rw [lrCoeff,SchurFacts.schur_bot,mul_one,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal,if_pos rfl]
+    rw [SchurFacts.lrCoeff_bot_right, if_pos rfl]
 
 /-- For two positive summands, the parent coefficient bounds each
 child coefficient. Apply the row union bound to the transposes.

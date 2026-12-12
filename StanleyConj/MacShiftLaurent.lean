@@ -189,7 +189,7 @@ theorem mul_mem_ltSub {f g : SymFun QQt} {a b : ℕ} (hf : f ∈ ltSub a) (hg : 
   intro ρ hρ
   rw [coeff_mul] at hρ
   obtain ⟨x, hx, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hρ
-  rw [Finset.mem_antidiagonal] at hx
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   rw [← hx, ShiftedInterp.powType_size_add]
   have h1 := hf _ (left_ne_zero_of_mul hne)
   have h2 := hg _ (right_ne_zero_of_mul hne)
@@ -362,8 +362,7 @@ theorem eFun_mem_laurentPoly (k : ℕ) : (eFun k : SymFun QQt) ∈ laurentPoly �
     · rw [eFun_eq hk.ne']
       refine smul_mem_laurentPoly ?_
         (mul_mem (pow_mem (neg_mem (one_mem _)) _) (sum_mem fun a ha => ?_))
-      · have h := @Subalgebra.algebraMap_mem ℚ QQt _ _ OreLocalization.instAlgebra laurentQt
-          ((k : ℚ)⁻¹)
+      · have h := laurentQt.algebraMap_mem ((k : ℚ)⁻¹)
         rwa [map_inv₀, map_natCast] at h
       · obtain ⟨_, hlt⟩ := Finset.mem_filter.1 ha
         refine mul_mem (mul_mem (pow_mem (neg_mem (one_mem _)) _) (ih a.1 hlt)) ?_

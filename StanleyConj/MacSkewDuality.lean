@@ -122,8 +122,8 @@ theorem dualAut_dualAut (x : QQt) : dualAut (dualAut x) = x := by
   rw [← RingHom.comp_apply, dualAut_comp_dualAut, RingHom.id_apply]
 
 theorem ratCast_mem' (r : ℚ) : (r : QQt) ∈ laurentQt := by
-  rw [← eq_ratCast (@algebraMap ℚ QQt _ _ OreLocalization.instAlgebra) r]
-  exact @Subalgebra.algebraMap_mem ℚ QQt _ _ OreLocalization.instAlgebra laurentQt r
+  rw [← eq_ratCast (algebraMap ℚ QQt) r]
+  exact laurentQt.algebraMap_mem r
 
 /-- `σ` maps `ℚ[q^±, t^±]` into itself. -/
 theorem dualAut_mem {x : QQt} (hx : x ∈ laurentQt) : dualAut x ∈ laurentQt := by
@@ -135,7 +135,7 @@ theorem dualAut_mem {x : QQt} (hx : x ∈ laurentQt) : dualAut x ∈ laurentQt :
     · rw [dualAut_macT]; exact macQ_inv_mem
     · rw [map_inv₀, dualAut_macT, inv_inv]; exact macQ_mem
   | algebraMap r =>
-    rw [eq_ratCast (@algebraMap ℚ QQt _ _ OreLocalization.instAlgebra) r, map_ratCast]
+    rw [eq_ratCast (algebraMap ℚ QQt) r, map_ratCast]
     exact ratCast_mem' r
   | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
   | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy

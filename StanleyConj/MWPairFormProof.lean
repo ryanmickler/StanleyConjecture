@@ -708,7 +708,7 @@ theorem coeff_prod_esymm_topVec {N : ℕ} (ks : List ℕ) (hks : ∀ k ∈ ks, k
     rw [MvPolynomial.coeff_mul, Finset.sum_eq_single (indicVec N k, (ks.map (indicVec N)).sum)]
     · rw [coeff_esymm_indicVec hk, ih', one_mul]
     · rintro ⟨a, b⟩ hab hne
-      rw [Finset.mem_antidiagonal] at hab
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at hab
       simp only at hab
       by_contra hprod
       have ha : MvPolynomial.coeff a (MvPolynomial.esymm (Fin N) F k) ≠ 0 :=
@@ -732,7 +732,7 @@ theorem coeff_prod_esymm_topVec {N : ℕ} (ks : List ℕ) (hks : ∀ k ∈ ks, k
       rw [Prod.mk.injEq]
       exact ⟨ha', add_left_cancel hab⟩
     · intro h
-      exact (h (Finset.mem_antidiagonal.2 rfl)).elim
+      exact (h (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl)).elim
 
 /-- `e_κ(x_1, …, x_N) = Π_a e_{κ_a}(x_1, …, x_N)`. -/
 theorem toPoly_eProd [CharZero F] (N : ℕ) (κ : YoungDiagram) :
@@ -847,11 +847,11 @@ theorem isHomogeneous_eFun (k : ℕ) : IsHomogeneous (eFun k : SymFun F) k := by
     · rw [eFun_zero]
       exact MvPolynomial.isWeightedHomogeneous_one F _
     · rw [eFun_eq hk.ne']
-      have hsum : IsHomogeneous (∑ a ∈ (Finset.antidiagonal k).filter (fun a => a.1 < k),
+      have hsum : IsHomogeneous (∑ a ∈ (Finset.HasAntidiagonal.antidiagonal k).filter (fun a => a.1 < k),
           (-1 : SymFun F) ^ a.1 * eFun a.1 * pNat a.2) k := by
         refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun a ha => ?_
         obtain ⟨hmem, hlt⟩ := Finset.mem_filter.1 ha
-        have hadd := Finset.mem_antidiagonal.1 hmem
+        have hadd := Finset.HasAntidiagonal.mem_antidiagonal.1 hmem
         have h := ((isHomogeneous_neg_one_pow (F := F) a.1).mul (ih a.1 hlt)).mul
           (isHomogeneous_pNat (F := F) (m := a.2) (by omega))
         rwa [zero_add, hadd] at h
@@ -1483,7 +1483,7 @@ theorem expLE_mul {A B : ℕ} {f g : MvPolynomial (Fin n) F} (hf : ExpLE A f) (h
   apply MvPolynomial.mem_support_iff.1 hδ
   rw [MvPolynomial.coeff_mul]
   refine Finset.sum_eq_zero fun x hx => ?_
-  rw [Finset.mem_antidiagonal] at hx
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   have hsum : x.1 i + x.2 i = δ i := by rw [← hx]; rfl
   by_cases h1 : x.1 i ≤ A
   · have h2 : ¬ x.2 i ≤ B := by omega
@@ -7450,7 +7450,7 @@ open MvPolynomial
 /-- Newton's identity `k e_k = (-1)^{k+1} Σ_{a < k} (-1)^a e_a p_{k-a}`. -/
 theorem natCast_mul_eFun (k : ℕ) (hk : k ≠ 0) :
     ((k : ℕ) : SymFun QQt) * eFun k = (-1) ^ (k + 1) *
-      ∑ a ∈ (Finset.antidiagonal k).filter (fun a => a.1 < k),
+      ∑ a ∈ (Finset.HasAntidiagonal.antidiagonal k).filter (fun a => a.1 < k),
         (-1) ^ a.1 * eFun a.1 * pNat a.2 := by
   rw [eFun_eq hk, smul_eq_C_mul, ← mul_assoc, ← map_natCast (C : QQt →+* SymFun QQt), ← map_mul,
     mul_inv_cancel₀ (Nat.cast_ne_zero.2 hk), map_one, one_mul]
@@ -7462,7 +7462,7 @@ theorem pNat_four : (pNat 4 : SymFun QQt) = p 4 := by rw [pNat, dif_pos (by norm
 
 theorem eFun_one' : (eFun 1 : SymFun QQt) = p 1 := by
   have h := natCast_mul_eFun 1 one_ne_zero
-  rw [show (Finset.antidiagonal 1).filter (fun a : ℕ × ℕ => a.1 < 1) = {(0, 1)} by decide,
+  rw [show (Finset.HasAntidiagonal.antidiagonal 1).filter (fun a : ℕ × ℕ => a.1 < 1) = {(0, 1)} by decide,
     Finset.sum_singleton, eFun_zero, pNat_one] at h
   simp only [Nat.cast_one, one_mul, pow_zero, mul_one] at h
   rw [h]
@@ -7470,7 +7470,7 @@ theorem eFun_one' : (eFun 1 : SymFun QQt) = p 1 := by
 
 theorem eFun_two' : (2 : SymFun QQt) * eFun 2 = p 1 * p 1 - p 2 := by
   have h := natCast_mul_eFun 2 two_ne_zero
-  rw [show (Finset.antidiagonal 2).filter (fun a : ℕ × ℕ => a.1 < 2) = {(0, 2), (1, 1)} by decide,
+  rw [show (Finset.HasAntidiagonal.antidiagonal 2).filter (fun a : ℕ × ℕ => a.1 < 2) = {(0, 2), (1, 1)} by decide,
     Finset.sum_insert (by decide), Finset.sum_singleton, eFun_zero, eFun_one', pNat_two,
     pNat_one] at h
   rw [show ((2 : ℕ) : SymFun QQt) = 2 by norm_num] at h
@@ -7479,7 +7479,7 @@ theorem eFun_two' : (2 : SymFun QQt) * eFun 2 = p 1 * p 1 - p 2 := by
 
 theorem eFun_three' : (6 : SymFun QQt) * eFun 3 = p 1 ^ 3 - 3 * p 1 * p 2 + 2 * p 3 := by
   have h := natCast_mul_eFun 3 (by norm_num)
-  rw [show (Finset.antidiagonal 3).filter (fun a : ℕ × ℕ => a.1 < 3) =
+  rw [show (Finset.HasAntidiagonal.antidiagonal 3).filter (fun a : ℕ × ℕ => a.1 < 3) =
       {(0, 3), (1, 2), (2, 1)} by decide,
     Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton, eFun_zero,
     eFun_one', pNat_three, pNat_two, pNat_one] at h
@@ -7489,7 +7489,7 @@ theorem eFun_three' : (6 : SymFun QQt) * eFun 3 = p 1 ^ 3 - 3 * p 1 * p 2 + 2 * 
 theorem eFun_four' : (24 : SymFun QQt) * eFun 4 =
     p 1 ^ 4 - 6 * p 1 ^ 2 * p 2 + 3 * p 2 ^ 2 + 8 * p 1 * p 3 - 6 * p 4 := by
   have h := natCast_mul_eFun 4 (by norm_num)
-  rw [show (Finset.antidiagonal 4).filter (fun a : ℕ × ℕ => a.1 < 4) =
+  rw [show (Finset.HasAntidiagonal.antidiagonal 4).filter (fun a : ℕ × ℕ => a.1 < 4) =
       {(0, 4), (1, 3), (2, 2), (3, 1)} by decide,
     Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_singleton, eFun_zero, eFun_one', pNat_four, pNat_three, pNat_two, pNat_one] at h

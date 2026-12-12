@@ -254,6 +254,7 @@ def fibreLocEquiv₂ :
       rfl)
   e2.trans (e3.trans e4)
 
+set_option synthInstance.maxHeartbeats 60000 in
 omit [Fintype α] [Fintype β] in
 /-- The local ring of the fibre at `q/𝔪_a S` is `R_0/(f_1(a, ·), …, f_r(a, ·))`. -/
 def fibreLocEquiv :

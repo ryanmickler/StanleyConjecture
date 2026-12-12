@@ -133,9 +133,7 @@ theorem positive_of_onUnion (hs : lam.size = μ.size + ν.size) (hon : OnUnion �
     have he₁ := bot_unique hm
     have he₂ := bot_unique hv
     subst μ ν
-    have hu := SchurFacts.hallForm_schur_self ⊥ (N := 0) SchurFacts.length_bot.le
-    rw [lrCoeff, SchurFacts.schur_bot, one_mul]
-    rw [SchurFacts.schur_bot] at hu
-    exact hu.symm ▸ (show (0 : ℚ) < 1 from zero_lt_one)
+    rw [SchurFacts.lrCoeff_bot_left, if_pos rfl]
+    exact zero_lt_one
 
 end UnionCorr.StanleySmooth.Horn

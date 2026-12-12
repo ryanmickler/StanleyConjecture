@@ -384,6 +384,8 @@ def orderedBlockDenominator [Fintype ι] [Fintype κ]
   (∏ i : ι, (1 - eval (fun d => X (Sum.inl i, d)) b)) *
     ∏ j : κ, eval (fun d => X (Sum.inr j, d)) b
 
+set_option maxHeartbeats 500000 in
+set_option synthInstance.maxHeartbeats 60000 in
 set_option maxSynthPendingDepth 4 in
 /-- The comparison of the reduced total spaces on the principal open obtained
 by inverting all the selector evaluations at once. -/
@@ -424,13 +426,14 @@ theorem map_orderedSpectrum_disjoint_eq_product_away [Fintype ι] [Fintype κ]
     change r.toRingHom (eval p (MvPolynomial.map g.toRingHom a)) = eval (r ∘ p) b
     rw [map_eval, MvPolynomial.map_map]
     rfl
-  have hs : r s = (∏ i : ι, (1 - eval (fun d => r (X (Sum.inl i, d))) b)) *
+  have hs : r s = (∏ i : ι, ((1 : T) - eval (fun d => r (X (Sum.inl i, d))) b)) *
       ∏ j : κ, eval (fun d => r (X (Sum.inr j, d))) b := by
     dsimp only [s, orderedBlockDenominator]
-    simp only [map_mul, map_prod, map_sub, map_one]
+    rw [map_mul, map_prod, map_prod]
     congr 1
     · apply Finset.prod_congr rfl
       intro i _
+      rw [map_sub, map_one]
       exact congrArg (fun x : T => 1 - x) (heval (fun d => X (Sum.inl i, d)))
     · apply Finset.prod_congr rfl
       intro j _
@@ -621,6 +624,7 @@ theorem orderedSpectrumFibreIdeal_eq_chartChowFibre (μ : YoungDiagram)
   rw [hcomp]
   rfl
 
+set_option synthInstance.maxHeartbeats 60000 in
 set_option maxSynthPendingDepth 4 in
 /-- On the selector open for a given splitting of the fixed Hilbert point, the
 output fibre ideal equals the sum of the two factor fibre ideals extended in their

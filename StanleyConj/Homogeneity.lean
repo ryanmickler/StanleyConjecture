@@ -1,4 +1,4 @@
-import StanleyConj.Schur
+import StanleyConj.SchurComparison
 
 /-!
 # Degrees of `h_n` and `s_λ`, and Littlewood–Richardson coefficients between different degrees
@@ -6,7 +6,7 @@ import StanleyConj.Schur
 The grading of `SymFun` gives the power sum `p_k` weight `k` (`SymFun.IsHomogeneous`). This file
 shows that `h_n` and `s_λ` are homogeneous, that the Hall and Jack forms pair different degrees to
 `0`, and that the Schur Littlewood–Richardson coefficient `c^λ_{μν} = ⟨s_μ s_ν, s_λ⟩` (`lrCoeff`,
-`Schur.lean`) is `0` unless `|μ| + |ν| = |λ|`. The proofs are elementary, from the definitions.
+`Schur.lean`) is `0` unless `|μ| + |ν| = |λ|`. The last step uses `lrCoeff_eq_hallForm`.
 
 * `SymFun.isHomogeneous_hFun`: `h_n` is homogeneous of degree `n`.
 * `SymFun.isHomogeneous_schur`: `s_λ` is homogeneous of degree `|λ|`.
@@ -135,7 +135,7 @@ theorem lrCoeff_ne_zero_size {μ ν lam : YoungDiagram} (h : lrCoeff μ ν lam �
     μ.size + ν.size = lam.size := by
   by_contra hne
   apply h
-  unfold lrCoeff hallForm
+  rw [lrCoeff_eq_hallForm, hallForm]
   exact diagForm_eq_zero_of_isHomogeneous _
     (IsWeightedHomogeneous.mul (isHomogeneous_schur μ) (isHomogeneous_schur ν))
     (isHomogeneous_schur lam) hne
