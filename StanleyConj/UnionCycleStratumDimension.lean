@@ -99,10 +99,7 @@ theorem cycleAddition_pointClosure_dimension {α β γ : YoungDiagram}
   have hb := ringKrullDim_cycleStratumChart_le_of_punctual μ ν ρ (fun i => (hout i).1)
     (fun i => (hout i).2) (fun σ _ _ => ringKrullDim_originChowFibre_le_pred σ)
   rw [hsum] at hb
-  let : Algebra.FiniteType ℂ (PairChartRing α β) :=
-    Algebra.FiniteType.trans (S := ChartRing α) inferInstance inferInstance
-  let : Algebra.FiniteType ℂ (TripleChartRing α β γ) :=
-    Algebra.FiniteType.trans (S := PairChartRing α β) inferInstance inferInstance
+  let := tripleChartRing_finiteType α β γ
   let B := punctualProductChart ν
   let C := punctualProductChart ρ
   let D := punctualProductChart μ
