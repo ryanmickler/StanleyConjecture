@@ -2,12 +2,14 @@
 
 On 12 December 2026, the search found an alternating-matrix model with Weyl group
 $S_7$ at three LR-3 triples and a signed action on a hexagon at three LR-4 triples.
-These are exact computations for quadratic ideals over the complex numbers.
-Identifying the ideals with the full tangent-cone ideals of the triples is open.
+For the three alternating examples the full tangent-cone calculation is now
+complete. The [computer-assisted proof](../alternating_tangent_cone.md)
+identifies the additional cubic equations and proves that the groups are
+unchanged. The hexagon calculation still concerns the quadratic model.
 
 Branch `codex/geometric-group-search`, code commit `7749b2ad536c04adeb65fa6203cea05eadd633e0`.
-This effort owns the three `tools/gsg*.py` programs, the three `checks/gsg*.py`
-checks and this note. It adds no Lean statements, proofs or admissions.
+The alternating-cone proof and code are at `1750b75bdb468aea3bedacd2afe5352d2784fbd3`.
+This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the proof and this note. It adds no Lean statements, proofs or admissions.
 
 ## Running the search
 
@@ -80,12 +82,22 @@ the identity component. Thus the model stabilizer is connected and equals
 
 $$ (\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
 
-There is a dimension check for the proposed tangent cone. When A has
+The quadratic model and the full tangent cone have the same dimension. When A has
 rank two, its image is a plane. Choosing the plane and a nonzero bivector
 on it takes 11 parameters. The form B factors through the five-dimensional
 quotient and contributes 10 more. The locus $A=0$ also has dimension 21.
-Including the vertex gives 30, twice the size of λ. This leaves open the
-scheme structure and possible additional initial equations.
+Including the vertex gives 30, twice the size of λ.
+
+**Full ideal.** Running `sage -python -B checks/gsg_alternating_cone.py`
+passed for each ν. The third-order calculation gives all seven order-six
+Pfaffians of B modulo the quadrics. Their addition removes the component
+with arbitrary B at $A=0$. The corrected ideal is prime and the cone has
+degree 1,851. Its stabilizer agrees with that of the quadrics because
+every symmetry of the quadratic ideal preserves its unique nonlinear
+component. The three plane actions and the nine vertex weights in each
+case are in §6 of the proof. The two original regression programs
+`checks/gsg_examples.py` and `checks/gsg_interpolation.py` also passed
+after the change to the common border code.
 
 ## The signed action on a hexagon
 
@@ -191,7 +203,8 @@ they shift a finite set of weights by a fixed nonzero character. Their
 exponentials and the torus generate the identity component. The diagonal
 group and the normalizer lifts then account for every component.
 
-The next step is to compare the full initial ideal of the saturated
-union chart with the alternating ideal, including the component at
-$A=0$. Until that equality is established, the group identifications
-above are candidates for the geometric groups of the triples.
+The next target is the 40-coordinate signed hexagon model. Test cubic
+initial forms on its symplectic quotient and determine the components of
+the ideal they give together with its 119 quadrics. For the other survey
+entries, the table reports the groups of the specified quadratic models.
+The general CLI continues to compute only those models.
