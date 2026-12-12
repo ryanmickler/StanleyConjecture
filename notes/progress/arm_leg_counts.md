@@ -52,8 +52,9 @@ at horizontal splits and uses a signed incidence matrix under duality.
 The [interval theorem](../stanley_honeycomb_hooks.md) proves the row
 filtration identity and shows how the counts vary with the root densities.
 The computation uses no interpolation or other LR coefficients.
-These are written proofs using the smoothness and Lagrangian arguments.
-They add no Lean declarations or admissions.
+The written proofs use the smoothness and Lagrangian arguments.
+The [Lean proof status](#lean-formalization-of-the-binary-honeycomb-rule)
+below refers to the binary calculation.
 
 The implementation consists of `scripts/stanley_honeycomb_pair.py`
 and `scripts/stanley_honeycomb_hooks.py`. The check
@@ -66,6 +67,59 @@ The local audit, layer check and Markdown checks passed.
 The honeycomb work remains local for Ryan's review. The remote PR is
 unchanged. The main proof steps to review are the signed trace identity
 and the simultaneous splitting of all root filtrations.
+
+## Lean formalization of the binary honeycomb rule
+
+The goal is the common weight-zero Jack and Macdonald product for the
+specific rational greedy diagram. Local Lean commit
+`1c22b52c8ca4806a08b8b15bd6ad3ad29be53b3c` on `codex/stanley-arm-leg`
+proves the reduction to a single first-order lift at centers zero and one.
+Import `StanleyConj.HoneycombTwoCenter` for all results in this section.
+This effort owns the `Honeycomb*.lean` modules and the local refinements
+to `SmoothHornSeparation.lean`, `SmoothOneHook.lean` and the umbrella import.
+The previous smoothness theorem statements are unchanged.
+
+- `UnionCorr.StanleySmooth.Horn.separated_of_obstruction` obtains a separated
+  fixed point without assuming a nonisotropic pair. The proof uses
+  stability of the sum of the union and fixed-locus ideals.
+- `UnionCorr.StanleySmooth.Honeycomb.tree_exists` proves termination for
+  every multiplicity-one boundary by a split in one of the two orientations.
+- `UnionCorr.StanleySmooth.Honeycomb.armLegCount_lower` and
+  `UnionCorr.StanleySmooth.Honeycomb.armLegCount_upper` prove the greedy
+  counts over any field. `UnionCorr.StanleySmooth.Honeycomb.diagram_rat`
+  identifies the entire physical diagram over ℚ and ℂ.
+- `UnionCorr.StanleySmooth.ktcLinear_with_tangent_counts` retains the tangent
+  multiplicities in the one-hook argument.
+  `UnionCorr.StanleySmooth.Honeycomb.geometric_dual` proves the signed
+  transpose identity on the geometric row relations for every hook class.
+  `UnionCorr.StanleySmooth.Honeycomb.geometric_split` uses the fixed total
+  lower count and a telescoping dimension bound to deduce equality from
+  the collision inclusion and nesting.
+- `UnionCorr.StanleySmooth.Honeycomb.rowCollision_of_twoCenterLift` proves
+  the passage to the monomial point. The bound on row degrees forces the
+  corresponding weight bound on the entire tangent by injectivity of the
+  row observations. The proof works by polynomial specialization.
+  `UnionCorr.StanleySmooth.Honeycomb.stanleyDiagram_common_of_twoCenterLift`
+  proves both products from the one open hypothesis. See the
+  [proof status](../stanley_honeycomb_formula.md#lean-proof-status).
+
+`TwoCenterLift` is a named proposition, with no admission. The next step
+is to assemble two first-order deformations on disjoint supports in the
+reduced union, then check the row equations from §3 of the
+[honeycomb hooks note](../stanley_honeycomb_hooks.md). The existing
+`UnionCorr.StanleySmooth.Horn.Etale.split_velocity` restricts a parent
+tangent to its children. The new argument needs the converse direction.
+
+At the Lean commit, `lake build` completed all 9,261 jobs. The command
+`lake env leanchecker -v` on both changed smoothness modules and the 17
+honeycomb modules replayed successfully. The audit, layer check, strict
+admission inventory and highlight comparison passed. The inventory still
+contains 19 declarations, 17 cited and two published with our part.
+`#print axioms` and `#sorry_deps` found no admissions in the separation
+lemma, tangent multiplicity refinement, greedy lower count or
+`UnionCorr.StanleySmooth.Honeycomb.lower_rat`. Tree existence, the
+geometric comparisons and the conditional product use the eight existing
+published inputs listed below. No new axiom was introduced.
 
 ## Bounded changes to the tableau
 
@@ -81,7 +135,7 @@ and the Schur expansion of the change of scalar product.
 
 ## Transitive admissions
 
-The last two theorems use the [smoothness and product theorem](smoothness_clifford.md).
+The product and geometric comparison theorems use the [smoothness and product theorem](smoothness_clifford.md).
 The eight published inputs below are inherited. This work adds no admissions.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
@@ -111,6 +165,5 @@ The eight published inputs below are inherited. This work adds no admissions.
 - `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` gave the dependencies above. The only axioms reported beyond `propext`, `Classical.choice` and `Quot.sound` were instances of `sorryAx` from the listed inputs.
 
 The Lean theorem on canonical counts is complete under the listed inputs.
-Review the written combinatorial arguments separately. For the direct algorithm,
-the key steps are the decomposition of the fixed locus and the retention of
-the full pivot weight block at a collision.
+Review the written combinatorial arguments separately. For the direct binary rule,
+the remaining proof target is the two-center lift described above.

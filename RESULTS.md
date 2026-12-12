@@ -74,7 +74,10 @@ The [tableau algorithm](notes/stanley_tableau_splits.md) and [Python code](scrip
 compute the counts from one filling. The [rigid honeycomb formula](notes/stanley_honeycomb_formula.md)
 and [its implementation](scripts/stanley_honeycomb_pair.py) give the
 diagram without interpolation. For each leg the [arm intervals](notes/stanley_honeycomb_hooks.md)
-have endpoints linear in the root densities. These algorithms have written proofs.
+have endpoints linear in the root densities. The [Lean formalization](notes/stanley_honeycomb_formula.md#lean-proof-status)
+proves existence of a binary tree and the signed transpose rule. The proof
+that its rational diagram gives both products assumes the simultaneous
+first-order lift at two centers in [`TwoCenterLift`](StanleyConj/HoneycombTwoCenter.lean).
 
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.

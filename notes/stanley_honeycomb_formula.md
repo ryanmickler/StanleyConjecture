@@ -185,6 +185,47 @@ in $F$. Thus the two row unit vectors agree modulo $H$, with a zero
 class at the end of the list if there is no next row. This proves the
 greedy prescription for the individual boxes.
 
+## Lean proof status
+
+The formalization uses the binary version of the formula. Its declarations
+are in `UnionCorr.StanleySmooth.Honeycomb`. The common padding in Lean is
+a square large enough for both orientations. The choice in
+`stanleyDiagram` uses the output size. This adds zero rows and permits
+the same ambient coordinate space at every node.
+
+- [`tree_exists`](../StanleyConj/HoneycombTree.lean) proves that a finite
+  calculation exists for every multiplicity-one boundary. It uses Horn
+  separation and induction on output size. It does not require the
+  construction of a hive in Lean.
+- [`armLegCount_lower` and `armLegCount_upper`](../StanleyConj/HoneycombDiagram.lean)
+  prove the two count formulas for the greedy diagram of any supplied
+  tree. [`diagram_rat`](../StanleyConj/HoneycombRational.lean) proves that
+  using complex coefficients in the comparison preserves every rational
+  greedy choice.
+- [`geometric_dual`](../StanleyConj/HoneycombIncidence.lean) proves the
+  signed matrix rule on the actual row relations. For each kept column
+  $j$ the [chart calculation](../StanleyConj/HoneycombColumn.lean) changes
+  multiplication by $x$ from column $j+a$ to column $j$, increasing the row
+  by $\ell$. The change of monomial basis contributes commutators to both
+  matrices. These terms cancel in the trace form. Only the border term
+  in column $j$ contributes to the trace. This gives the transposed row
+  coefficient. The Lagrangian property gives the equality of annihilators.
+- [`nested`](../StanleyConj/HoneycombNesting.lean) proves nesting of the
+  calculated spaces by induction together with the shift of the row
+  indices when the leg decreases. [`geometric_split`](../StanleyConj/HoneycombDegree.lean)
+  proves the split equality given nesting and the inclusion from
+  separated supports. It sums the dimension inequalities over all legs
+  and uses weight zero to identify the total as the output size.
+
+The product assertion is **conditional**. Lean proves
+[`stanleyDiagram_common_of_twoCenterLift`](../StanleyConj/HoneycombTwoCenter.lean).
+The remaining input `TwoCenterLift` asks for a single first-order point
+of the reduced union correspondence with the prescribed row equations
+from [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
+at centers zero and one. The [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean)
+and the deduction of both common products are proved. The lift is an
+explicit hypothesis. The proof introduces no new admissions.
+
 ## Calculation
 
 Run `python3 scripts/stanley_honeycomb_pair.py ARM LEG < hive.json`.
@@ -210,5 +251,5 @@ It covered all 5,241 multiplicity-one inputs through output size ten.
 It checked every pair in the output rectangle and the physical diagram
 after flipping the output states back. The counts agreed with the
 [interpolation calculation](stanley_tableau_splits.md) throughout.
-These checks and the written proof add no Lean admissions. The
-honeycomb formula itself has not been formalized in Lean.
+The comparison is an exact computational check. The status of the
+general Lean argument is given [above](#lean-proof-status).
