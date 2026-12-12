@@ -3,39 +3,48 @@
 [![CI](https://github.com/ryanmickler/StanleyConjecture/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanmickler/StanleyConjecture/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](LICENSE)
 
-**We resolve [Stanley’s Conjecture 8.5](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)
-and give a canonical Stanley diagram $D_{T}$ for every triple
-$T=(\mu,\nu;\lambda)$ with Schur coefficient $c_{T}=c^\lambda_{\mu\nu}=1$.** The same diagram
-gives the Jack and Macdonald integral pairings. The Lean proofs use
-[eight cited results](HIGHLIGHTS.md#stanleys-conjecture-85) left as `sorry`.
+[Results catalog](RESULTS.md) · [Proof highlights](HIGHLIGHTS.md)
 
-[Results catalog](RESULTS.md) · [Proof highlights](HIGHLIGHTS.md) ·
-[Diagram construction](HIGHLIGHTS.md#how-to-draw-the-canonical-stanley-diagram) ·
-[Mickler's 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
+## Main results
 
-## Status
+### Conjecture 8.5 at Schur multiplicity one
 
-* **Stanley's Conjecture 8.5 and its Macdonald analogue.** The product has one hook
-  per box in the three shapes, with equally many upper and lower hooks.
-  [Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
-  [Common diagram theorem](StanleyConj/SmoothHornFinal.lean#L51) ·
-  [Smoothness proof](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
-* **[Canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram).**
-  The honeycomb rule determines every hook from the three partitions. For a fixed
-  scan order, every valid tree of boundary cuts gives the same labelled diagram.
-  [Lean theorem](StanleyConj/HoneycombProduct.lean#L162) ·
-  [Formula](notes/stanley_honeycomb_formula.md) · [Proof](notes/stanley_honeycomb_proof.md) ·
-  [Five examples](notes/stanley_honeycomb_examples.md) · [Explorer](notes/stanley_honeycomb_explorer.html)
-* **Stanley's Conjecture 8.3 (Jack).** For `ν = (2, 1^k)`, Lean proves that the integral
-  Jack pairing is a polynomial in `α` with nonnegative integer coefficients, up to nine
-  cited inputs left as `sorry`. For general triples, Lean proves polynomiality over `ℤ`
-  without `sorry`. Nonnegativity for general triples remains open.
-  [Hook-family proof](StanleyConj/Hook21Target.lean) · [Cited inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) ·
-  [General polynomiality](StanleyConj/JackIntegrality.lean#L132)
-* **Ben Dali–D'Adderio's Conjecture 3 (Macdonald analogue of 8.3).** Lean proves polynomiality
-  of the normalized Macdonald pairing in `α = (1 − q)/(1 − t)` and `γ = t − 1` over `ℚ`,
-  without `sorry`. The remaining Lean goal is the conjecture's nonnegative integer coefficient statement.
-  [Conjecture](https://arxiv.org/html/2404.03904v2#S5.SS2) · [Lean polynomiality proof](StanleyConj/BddPairPolynomial.lean#L201)
+We prove [Stanley’s Conjecture 8.5](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)
+in both its Jack and Macdonald forms. For every triple $T=(\mu,\nu;\lambda)$
+with Schur coefficient $c_{T}=c^\lambda_{\mu\nu}=1$, our
+[honeycomb rule](HIGHLIGHTS.md#how-to-draw-the-canonical-stanley-diagram)
+selects a canonical Stanley diagram $D_{T}$ from the three partitions.
+Its hook products are the integral Macdonald and Jack pairings.
+
+$$ G_{T}=[D_{T}]=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad g_{\mu\nu;\lambda}=[D_{T}]_\alpha=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
+
+The product uses one hook per box of the three shapes, with equally many
+upper and lower hooks. The Lean proof uses [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+left as `sorry`.
+
+[Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
+[Common diagram theorem](StanleyConj/SmoothHornFinal.lean#L51) ·
+[Canonical diagram theorem](StanleyConj/HoneycombProduct.lean#L162) ·
+[Worked examples](notes/stanley_honeycomb_examples.md)
+
+### Conjecture 8.3 for $\nu=(2,1^k)$
+
+We prove [Stanley’s Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35)
+for every $k\ge 0$ and all partitions $\mu$ and $\lambda$. The integral Jack
+pairing has nonnegative integer coefficients.
+
+$$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
+
+The Lean proof uses [nine cited inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
+left as `sorry`. For the same family, we give a
+[written proof](notes/bdd_hook_fan.md#1-the-result-and-the-geometric-question)
+of Ben Dali and D’Adderio’s [Macdonald generalization (Conjecture 3)](https://arxiv.org/pdf/2404.03904v2#page=19).
+The [Lean proof](StanleyConj/Hook21BddLabels.lean#L222) still assumes the
+[balanced expansion of the path series](StanleyConj/Hook21BddLabels.lean#L202).
+
+[Hook-family theorem](StanleyConj/Hook21Target.lean#L41) ·
+[Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
+[Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
 
 ## Research program
 
@@ -88,6 +97,12 @@ usual polynomials without assuming their existence.
 | `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald pairings `⟨𝔍_λ 𝔍_μ, 𝔍_ν⟩_{q,t}` are polynomials in `α = (1-q)/(1-t)` and `γ = t-1` with nonnegative integer coefficients | Ben Dali–D'Adderio, arXiv:2404.03904 v2, Conjecture 3 |
 | `mickler_2401_01582v3_conj_1_7_general_structure_jack` | the general structure conjecture, Jack case | Mickler, arXiv:2401.01582 v3, Conjecture 1.7 |
 
+For arbitrary triples, Lean proves without `sorry` that the
+[Jack pairing](StanleyConj/JackIntegrality.lean#L132) lies in $\mathbb Z[\alpha]$
+and the [normalized Macdonald pairing](StanleyConj/BddPairPolynomial.lean#L201)
+lies in $\mathbb Q[\alpha,\gamma]$, where $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$.
+Nonnegativity for arbitrary triples remains open.
+
 Ben Dali–D'Adderio normalize the integral Macdonald form `J_λ` by setting
 `𝔍_λ = J_λ / (1-t)^{|λ|}`. The Macdonald tangent-cone formula uses `J_λ`.
 [Union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence)
@@ -95,6 +110,9 @@ Ben Dali–D'Adderio normalize the integral Macdonald form `J_λ` by setting
 For the canonical choice $D_{T}$, import [`StanleyConj.HoneycombCuts`](StanleyConj/HoneycombCuts.lean).
 The theorem [`honeycomb_formula`](StanleyConj/HoneycombProduct.lean#L162) proves that
 `stanleyDiagram T h` realizes both pairings when `h` witnesses Schur multiplicity one.
+[Proof of smoothness](notes/smoothness_horn_resolvent.md#reading-the-lean-proof) ·
+[Diagram formula](notes/stanley_honeycomb_formula.md) · [Proof](notes/stanley_honeycomb_proof.md) ·
+[Interactive examples](notes/stanley_honeycomb_explorer.html)
 
 For the definitions behind these statements, start with [`SymFun.lean`](StanleyConj/SymFun.lean),
 where the power sums are the generators of the symmetric-function ring, then see
