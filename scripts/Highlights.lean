@@ -148,6 +148,8 @@ def highlights : List String :=
     "UnionCorr.StripCone.leftRight_ker",
     "UnionCorr.StripCone.swapped_factors",
     "UnionCorr.StripCone.stripGSGEquivOfCoeff",
+    "UnionCorr.Zeta.tcYNoLinear",
+    "UnionCorr.StripCone.vertSet_eq_zero",
     "lattice_family_specialization",
     "case2GeometricWeyl",
     "case2GeometricWeyl_card",

@@ -505,7 +505,9 @@ matrix and R is the trace gradient of a linear combination of the 2 × 2 minors
 of A. The [shear isomorphism](StanleyConj/ZetaStripParameters.lean) gives independent
 additive coordinates on these three parameters. [Transposition](StanleyConj/ZetaStripGSG.lean)
 interchanges the two basis changes and takes their inverse transposes. The proof
-uses the nonzero class of ab and works directly with the scheme ideal. The
+uses the nonzero class of ab and works directly with the scheme ideal.
+[`tcYNoLinear` and `vertSet_eq_zero`](StanleyConj/ZetaStripVertex.lean)
+show that for n ≥ 3 the matrix cone spans the ambient space and has zero vertex. The
 [written proof](notes/strip_gsg.md) also discusses the geometric reduction and
 the separate question of generators for the ideal.
 

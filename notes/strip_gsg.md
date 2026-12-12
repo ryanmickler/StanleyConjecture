@@ -141,6 +141,9 @@ differentiates the quadrics into linear forms in I, which must vanish
 identically. Differentiating bA forces its b and A entries to vanish,
 and differentiating the product equations forces its a and B entries to
 vanish. This proves that no further quotient is needed on the matrix side.
+[The Lean proof](../StanleyConj/ZetaStripVertex.lean) works for n ≥ 3.
+It isolates the linear coefficients by their torus weights and uses the
+diagonal product equations alone to detect the vertex directions.
 
 ## 2. The proposed transformations preserve the whole scheme
 

@@ -43,8 +43,8 @@ rows `f_a … ℓ_a` (`0`-based); the papers' `γ = c + 1`, `τ = f + 1`, `ϱ = 
 * **Results of our notes with the weights**: `WGA.WindowGermTCw` (window germ note Thm 1.3 with
   the weights of the free factor, from the proof of its Prop. 2.1; stated in
   `GenWindowGerm.lean`, proved as `WGA.windowGermTCw`), `SchurTCw`
-  (KTT note Lemma 2.2 with the weights, proved as `schurTCw`), `TCYNoLinear` (not proved in the
-  library and not used), `TCYClass` (union note, proof of Cor. 6.3 (ii), (iii), proved as
+  (KTT note Lemma 2.2 with the weights, proved as `schurTCw`), `TCYNoLinear` (proved as
+  `tcYNoLinear` in `ZetaStripVertex.lean`), `TCYClass` (union note, proof of Cor. 6.3 (ii), (iii), proved as
   `tcYClass`).
 * **Statements**: `EqCharFormula` (Theorem 5.1, Step 1), `ExtWeightsTable` (Steps 2–4),
   `ClassStrip` (Cor. 5.2 (1)), `ExtSign` (Cor. 5.2 (2) with the hook values), `CoreStaircase` and
@@ -231,9 +231,10 @@ def SchurTCw : Prop :=
           - qChar (lastBoxes μ lam hn) * conj (qChar (firstBoxes μ lam hn))) ∧
         IsEquivariant (fun m => KTT.hookHom μ lam ι (wY m)) (wYL (KTT.stripHom μ lam hn) L) e
 
-/-- **No linear form in the tangent cone of `Y_n`** (union note, proof of Cor. 6.3 (ii); not
-proved in the library and not used, `ZetaClass.lean`): for `n ≥ 3`, every homogeneous linear form
-in the tangent cone ideal of `Y_n` at `0` is zero, that is, `T_0 Y_n = V'_n ⊕ ℂ`. -/
+/-- **No linear form in the tangent cone of `Y_n`** (union note, proof of Cor. 6.3 (ii)).
+For `n ≥ 3`, every homogeneous linear form in the tangent cone ideal of `Y_n` at `0` is zero,
+so `T_0 Y_n = V'_n ⊕ ℂ`. See `tcYNoLinear` in `ZetaStripVertex.lean`. The proof of the class
+formula in `ZetaClass.lean` is independent of this result. -/
 def TCYNoLinear : Prop :=
   ∀ n : ℕ, 3 ≤ n → ∀ f ∈ tangentConeIdeal (Yideal n), f.IsHomogeneous 1 → f = 0
 

@@ -464,6 +464,14 @@ UnionCorr.StripCone.stripGSGEquivOfCoeff
   kind: definition
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.Zeta.tcYNoLinear
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.vertSet_eq_zero
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.WeylInv.lattice_family_specialization
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

@@ -175,6 +175,7 @@ import StanleyConj.GenGeometricWeyl
 import StanleyConj.ZetaGeometricWeyl
 import StanleyConj.ZetaStripWeyl
 import StanleyConj.ZetaStripGSG
+import StanleyConj.ZetaStripVertex
 import StanleyConj.S6GeometricWeyl
 import StanleyConj.S6ExteriorTorus
 import StanleyConj.Case2GeometricWeyl
