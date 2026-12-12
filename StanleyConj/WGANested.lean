@@ -1,13 +1,13 @@
 import StanleyConj.UnionChart
 
 /-!
-# Window germ note, the cited input: nested pairs in two charts form an irreducible set
+# Irreducibility of nested pairs in two charts
 
-For Young diagrams `μ ⊆ λ`, the set `N ⊆ U_μ × U_λ` of pairs of chart points `(z_1, z_3)` with
-`I(z_3) ⊆ I(z_1)` (`nestedSet`) is irreducible. This is the one cited input of the density
-Proposition 5.2 of the window germ note. The note obtains it from a theorem of Gangopadhyay, Rasul
-and Sebastian on nested Hilbert schemes of a smooth projective surface, Haiman's description of the
-charts, and a passage from the projective plane to the charts that is the note's own step.
+For Young diagrams `μ ⊆ λ` with `0 < |μ| < |λ|`, the set `N ⊆ U_μ × U_λ` of pairs `(z_1, z_3)`
+with `I(z_3) ⊆ I(z_1)` (`nestedSet`) is irreducible. Proposition 5.2 of the window germ note
+uses this input for density. The note combines Gangopadhyay, Rasul and Sebastian's theorem on
+nested Hilbert schemes of a smooth projective surface with Haiman's description of the charts.
+The passage from the projective plane to the charts is the note's own argument.
 Mathlib has no Hilbert schemes, so that passage is not formalized. The whole is the `Prop`
 `gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_chart_irreducible`, left as `sorry` in
 `gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`.
@@ -59,24 +59,28 @@ def gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_chart_irreducible :
       (∀ z ∈ nestedSet μ lam, eval z (f * g) = 0) →
         (∀ z ∈ nestedSet μ lam, eval z f = 0) ∨ (∀ z ∈ nestedSet μ lam, eval z g = 0)
 
-/-- **Cited result: `N ⊆ U_μ × U_λ` is irreducible** (`gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_chart_irreducible`).
+/-- **Irreducibility of the set `N ⊆ U_μ × U_λ` of nested pairs.**
 
-**Status.** The irreducibility of the nested Hilbert scheme is published (Gangopadhyay–Rasul–
-Sebastian, Theorem 3.8), and so is the description of the charts (Haiman, Proposition 2.1). The
-passage from these to the Lean statement in the library's chart coordinates is ours (the window
-germ note's own step, steps 1–5 below; not in either source; not formalized, since Mathlib has no
-Hilbert schemes). It is left as one cited `sorry`.
+**Published:** Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2, Theorem 3.8](https://arxiv.org/pdf/2209.09003v2#page=8),
+prove irreducibility of the nested Hilbert scheme for a smooth projective complex surface.
+Haiman, [Proposition 2.1 (1998), pp. 206–207](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6),
+describes the affine charts on the Hilbert scheme of points of the plane.
 
-**Source 1.** Chandranandan Gangopadhyay, Parvez Rasul, Ronnie Sebastian, *Irreducibility of Some
-Nested Hilbert Schemes*, arXiv:2209.09003v2 (31 October 2023).
+**Ours:** The proof of Proposition 5.2 in `window_germ_algebraic.tex` (8 December 2026,
+lines 716–723) restricts the result for the projective plane to the affine plane and then
+to the two charts. Steps 1–5 below give the passage to primeness of the vanishing ideal
+in our coordinates. The single admission includes this argument.
+
+**Nested Hilbert schemes.** Chandranandan Gangopadhyay, Parvez Rasul, Ronnie Sebastian,
+*Irreducibility of Some Nested Hilbert Schemes*, arXiv:2209.09003v2 (31 October 2023).
 * Setting, §2 "Preliminaries" (TeX lines 247–250), verbatim: "Let S be a smooth projective
   surface over ℂ." For positive integers `n < m`, `S^{[n,m]}` "parametrizes nested subschemes
   ξ_n ⊂ ξ_m of S", with `ξ_i` "a finite scheme of length i".
 * Theorem 3.8 (§3, PDF page 8, TeX lines 572–575), verbatim: "Let n and m be two positive
   integers such that n < m." "Then S^{[n,m,m+1]} and S^{[n,m]} are irreducible."
 
-**Source 2.** Mark Haiman, *t,q-Catalan numbers and the Hilbert scheme*, Discrete Math. 193 (1998),
-201–224 (local scan; PDF page = printed page − 200).
+**Affine charts.** Mark Haiman, *t,q-Catalan numbers and the Hilbert scheme*, Discrete Math.
+193 (1998), 201–224 (PDF page = printed page − 200).
 * Setting, p. 206: `k` algebraically closed, of characteristic zero or greater than `n`; schemes
   identified with their sets of closed points; `Hⁿ = Hilbⁿ(A²)` the set of ideals `I ⊆ k[x,y]`
   with `dim_k(k[x,y]/I) = n`.
@@ -120,7 +124,8 @@ bridged by steps 1–5. The hypotheses `(0,0) ∈ μ` and `|μ| < |λ|` are thos
 **Check.** GRS Theorem 3.8 and §2 checked on 8 and 9 December 2026 against
 the TeX source of arXiv:2209.09003v2, `Nested-Hilb-final.tex` (lines
 247–250, 572–575) and the PDF (page 8); Haiman pp. 206–207 against the page images of
-the journal scan. -/
+the journal scan. On 12 December 2026 the two PDF passages were compared with the proof of
+Proposition 5.2 and the hypotheses of the chart statement above. -/
 theorem gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds : gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_chart_irreducible := by
   sorry
 

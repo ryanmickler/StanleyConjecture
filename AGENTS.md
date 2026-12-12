@@ -116,6 +116,27 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   residual unit, and active factor separately, and present Jack as the
   degeneration of the Macdonald construction.
 
+## Figures and diagrams
+
+- Match the source paper's fonts, mathematical notation, line weights, colours
+  and diagram layout as closely as possible. Check its TeX source when available.
+  Apply the same conventions to plots, worked examples and interactive views.
+- Show only what the reader needs to see the mathematical point. Keep necessary
+  labels, scales and keys. Put explanations in the caption or surrounding text.
+  Omit decorative frames, repeated headings and redundant legends.
+- Use **French notation** for Young diagrams and tableaux. Put the longest row
+  at the bottom. Count rows upwards and columns to the right. An arm counts
+  boxes to the right and a leg counts boxes above. In zero-based code, row
+  zero is the bottom row. Preserve the mathematical indices and reading order
+  when mapping stored rows to screen coordinates.
+- For Stanley diagrams, follow the vertical Pieri example in
+  `hidden_structure_2/wall_factorization.tex` and the typography of `gkm/c3.tex`.
+  Use Latin Modern, adjoining square `ytableau` cells and small upright letters.
+  Use green for L (RGB 153, 211, 80) and blue for U (RGB 80, 153, 211).
+  Draw the two inputs above the bar and the output below it. Distinguish the
+  recorded letters from the product letters, which exchange L and U on the
+  output. See [the figure source](notes/figures/honeycomb/figures.tex).
+
 ## Math in Markdown and chat
 
 - Use `$$ … $$` on one line for simple displays, with blank lines on both sides.

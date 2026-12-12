@@ -173,6 +173,9 @@ import StanleyConj.S6WeylInvariance
 import StanleyConj.Case2Invariance
 import StanleyConj.GenGeometricWeyl
 import StanleyConj.ZetaGeometricWeyl
+import StanleyConj.ZetaStripWeyl
+import StanleyConj.ZetaStripGSG
+import StanleyConj.ZetaStripVertex
 import StanleyConj.S6GeometricWeyl
 import StanleyConj.S6ExteriorTorus
 import StanleyConj.Case2GeometricWeyl
@@ -230,6 +233,10 @@ import StanleyConj.JackStanleyDualityProof
 import StanleyConj.JackVPieriDerive
 import StanleyConj.MacExtraVanishing
 import StanleyConj.GeoZeroLocus
+import StanleyConj.GeoOrbitRank
+import StanleyConj.GeoOrbitRankEquality
+import StanleyConj.StanleySumJackAtOne
+import StanleyConj.UnionOrbitRank
 import StanleyConj.SchurFacts
 import StanleyConj.SchurPieri
 import StanleyConj.MacStanleyC1
@@ -260,6 +267,8 @@ import StanleyConj.SmoothIsotropic
 import StanleyConj.SmoothOneHook
 import StanleyConj.StanleySmoothFinal
 import StanleyConj.SmoothHornFinal
+import StanleyConj.SmoothArmLeg
+import StanleyConj.HoneycombCuts
 import StanleyConj.GeoMacWalls
 import StanleyConj.Hook21MacDefs
 import StanleyConj.Hook21MacBox

@@ -22,7 +22,9 @@ The nodes are the declarations listed in `headlines`. There is an edge `B → A`
 directly or through declarations of `StanleyConj` that are not in the list (Mathlib is not
 followed). The colour of a theorem comes from `Lean.collectAxioms`, as in `#print axioms`:
 - green: proved, no `sorry` anywhere below it;
-- red: its own proof is `sorry`;
+- red: its own proof is `sorry` without a cited input,
+- gray: an external result left as `sorry`,
+- teal: an admission combining a published result with an argument from our notes,
 - orange: proved from statements that are `sorry` somewhere below it.
 Definitions are blue, open statements (a `def … : Prop` stating a conjecture or a theorem not
 proved here) yellow, and assumed hypotheses purple.
@@ -398,7 +400,7 @@ def headlines : List (String × List Name) :=
       [``UnionCorr.WGA.LowFormAdd, ``UnionCorr.WGA.LowFormDisjoint,
        ``UnionCorr.WGA.LowFormRegular, ``UnionCorr.WGA.lowFormAdd,
        ``UnionCorr.WGA.lowFormDisjoint, ``UnionCorr.WGA.lowFormRegular]),
-    ("The window germ theorem, Stage 4: the cited irreducibility of nested pairs in two charts (WGANested)",
+    ("The window germ theorem, Stage 4: irreducibility of nested pairs in two charts (WGANested)",
       [``UnionCorr.WGA.nestedSet, ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_chart_irreducible,
        ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds]),
     ("The window germ theorem, Stage 4: window_germ_algebraic.tex Prop. 5.2, density (WGADenseDefs, WGADenseAlg, WGADensePoints, WGADenseChart, WGADenseOpen, WGADense)",
@@ -443,11 +445,18 @@ def provedBy : Name → Option Name
   | ``UnionCorr.OffUnionVanish => some ``UnionCorr.offUnionVanish
   | _ => none
 
-/-- Results of external papers, stated as `sorry` theorems with their citation (rule of
-6 December 2026). -/
-def externals : List Name :=
-  [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds,
-   ``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
+/-- Admissions with both a published input and an argument from our notes.
+These are the `mixed` entries of `scripts/sorry_report.py`. -/
+def mixedAdmissions : List Name :=
+  [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds,
+   ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds,
+   ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds]
+
+/-- Both kinds of cited admission count when listing transitive dependencies and preferring
+a proved theorem over an admission of the same proposition. -/
+def citedAdmissions : List Name :=
+  mixedAdmissions ++
+  [``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
    ``UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn,
    ``UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation,
    ``UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union,
@@ -456,7 +465,7 @@ def externals : List Name :=
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
-   ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds, ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds,
+   ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds,
    ``UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, ``UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds,
    ``UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, ``UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds]
 
@@ -682,7 +691,7 @@ run_cmd do
         if !inStanleyConj env c then acc
         else match acc.find? s with
           | none => acc.insert s c
-          | some c' => if externals.contains c' && !externals.contains c then acc.insert s c else acc
+          | some c' => if citedAdmissions.contains c' && !citedAdmissions.contains c then acc.insert s c else acc
       | _ => acc
     | _ => acc
   let proverOf : Name → Option Name := fun n => provedBy n <|> provers.find? n
@@ -715,13 +724,16 @@ run_cmd do
           let lbl := (statementLabel n).getD short
           match prover with
           | some p =>
-            if externals.contains p then ("hexagon", "#cfd8dc", lbl, "statement, cited")
+            if mixedAdmissions.contains p then ("hexagon", "#a5ded6", lbl, "statement, mixed")
+            else if citedAdmissions.contains p then ("hexagon", "#cfd8dc", lbl, "statement, cited")
             else if proverSorry then ("hexagon", "#ffcc80", lbl, "statement, proved from sorry")
             else ("hexagon", "#c8e6c9", lbl, "statement, proved")
           | none => ("hexagon", "#fff59d", lbl, "statement")
         else match info with
           | .thmInfo _ =>
-            if directSorry && externals.contains n then
+            if directSorry && mixedAdmissions.contains n then
+              ("box", "#a5ded6", short ++ "\\n(mixed, sorry)", "mixed")
+            else if directSorry && citedAdmissions.contains n then
               ("box", "#cfd8dc", short ++ "\\n(external result, sorry)", "external")
             else if directSorry then ("box", "#ef9a9a", short ++ "\\n(sorry)", "sorry")
             else if usesSorry then ("box", "#ffcc80", short, "inherits sorry")
@@ -736,13 +748,14 @@ run_cmd do
     "    L1 [shape=box, fillcolor=\"#c8e6c9\", label=\"theorem, proved\\n(no sorry below)\"];\n" ++
     "    L2 [shape=box, fillcolor=\"#ef9a9a\", label=\"theorem of ours, proof is sorry\"];\n" ++
     "    L7 [shape=box, fillcolor=\"#cfd8dc\", label=\"external result, cited, sorry\"];\n" ++
+    "    L10 [shape=box, fillcolor=\"#a5ded6\", label=\"mixed, published input and our argument, sorry\"];\n" ++
     "    L3 [shape=box, fillcolor=\"#ffcc80\", label=\"theorem, uses a sorry below\"];\n" ++
     "    L4 [shape=ellipse, fillcolor=\"#e3f2fd\", label=\"definition\"];\n" ++
     "    L5 [shape=hexagon, fillcolor=\"#fff59d\", label=\"statement, not proved here\"];\n" ++
     "    L8 [shape=hexagon, fillcolor=\"#c8e6c9\", label=\"statement, proved\\n(no sorry below)\"];\n" ++
     "    L9 [shape=hexagon, fillcolor=\"#ffcc80\", label=\"statement, proved\\nfrom a sorry below\"];\n" ++
     "    L6 [shape=hexagon, fillcolor=\"#d1c4e9\", label=\"assumed hypothesis\"];\n" ++
-    "    L1 -> L2 -> L7 -> L3 -> L4 -> L5 -> L8 -> L9 -> L6 [style=invis];\n  }\n"
+    "    L1 -> L2 -> L7 -> L10 -> L3 -> L4 -> L5 -> L8 -> L9 -> L6 [style=invis];\n  }\n"
   let mut nEdges := 0
   for n in present do
     for d in (headlineDeps env heads n).toList do
@@ -765,7 +778,7 @@ run_cmd do
         stack := rest
         if seen.contains c then continue
         seen := seen.insert c
-        if externals.contains c then ext := ext.push c
+        if citedAdmissions.contains c then ext := ext.push c
         stack := (depMap.find? c).getD [] ++ stack
     return ext
   let mut tex := "% Generated by tools/DepGraph.lean from the Lean library. Do not edit.\n\n"
@@ -820,7 +833,9 @@ run_cmd do
         | some p =>
           let pTex := "\\texttt{" ++ texEscape p.toString ++ "}"
           let status ←
-            if externals.contains p then
+            if mixedAdmissions.contains p then
+              pure ("A published input with our argument, " ++ pTex ++ ", left as \\texttt{sorry} in Lean.")
+            else if citedAdmissions.contains p then
               pure ("A cited result, " ++ pTex ++ ", left as \\texttt{sorry} in Lean.")
             else if (← Lean.collectAxioms p).contains ``sorryAx then
               let cited := citedBelow p
@@ -835,7 +850,10 @@ run_cmd do
             "\\begin{proof}A statement; not proved in Lean.\\end{proof}\n\n"
       else match info with
         | .thmInfo _ =>
-          if directSorry && externals.contains n then
+          if directSorry && mixedAdmissions.contains n then
+            tex := tex ++ head "theorem" " (mixed)" ++
+              "\\begin{proof}A published input with our argument, left as \\texttt{sorry} in Lean.\\end{proof}\n\n"
+          else if directSorry && citedAdmissions.contains n then
             tex := tex ++ head "theorem" " (cited)" ++
               "\\begin{proof}A cited result, left as \\texttt{sorry} in Lean.\\end{proof}\n\n"
           else if directSorry then
@@ -861,7 +879,7 @@ run_cmd do
         | _ => tex := tex ++ head "definition" "" ++ "\n"
   IO.FS.createDirAll "blueprint/src"
   IO.FS.writeFile "blueprint/src/generated.tex" tex
-  let tally := ["proved", "sorry", "external", "inherits sorry", "definition", "statement",
-      "statement, proved", "statement, proved from sorry", "statement, cited", "assumed"].map
+  let tally := ["proved", "sorry", "external", "mixed", "inherits sorry", "definition", "statement",
+      "statement, proved", "statement, proved from sorry", "statement, cited", "statement, mixed", "assumed"].map
     fun k => s!"{k}: {(counts.filter (·.1 == k)).size}"
   logInfo m!"wrote depgraph/stanleyconj_deps.dot: {present.length} nodes, {nEdges} edges; {tally}"

@@ -29,7 +29,7 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
 
 ### Conjecture 8.3 for `ν = (2, 1^k)`
 
-**Proved, up to nine cited results.** For every `μ`, `λ` and `k`, the integral pairing
+**Proved with nine admissions.** For every `μ`, `λ` and `k`, the integral pairing
 `⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
 (`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
 [`Hook21Target.lean`](StanleyConj/Hook21Target.lean) assembles the cases:
@@ -45,16 +45,31 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
      second (`Hook21.natPoly_domino`).
    * A one-column vertical strip or any other shape: `g^P_T = 0`, also without `sorry`.
 
-All nine `sorry` dependencies are in the geometric case. None assumes a case of Conjecture 8.3:
+All nine admissions occur in the geometric case. None assumes a case of Conjecture 8.3.
 
-* Knutson–Miller 2005, Theorem D and Theorem I.7.1 (multidegrees);
-* Gangopadhyay–Rasul–Sebastian, arXiv:2209.09003v2, Theorem 3.8 (irreducibility of nested Hilbert
-  schemes);
-* four lemmas of the Stacks Project (tags 00MG, 00TF, 00TS, 033B);
-* the product of the strata classes (Statement F: credited to Grojnowski, Math. Res. Lett. 3 (1996),
-  and stated without proof by Costello–Grojnowski, arXiv:math/0310189v1, Theorems 6.1.1 and 6.1.2; the
-  form in the classes of the strata closures, and its proof, are ours) and Nakajima's Jack fixed-point
-  theorem (arXiv:1401.6782v1, Theorem 3.18, through our dictionary).
+**Six are external results.** Knutson and Miller prove additivity and positivity of
+[multidegrees](StanleyConj/GeoExternal.lean) in
+[Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
+The [four commutative algebra lemmas](StanleyConj/WGAFlatStacks.lean) are Stacks Project tags
+[00MG](https://stacks.math.columbia.edu/tag/00MG), [00TF](https://stacks.math.columbia.edu/tag/00TF),
+[00TS](https://stacks.math.columbia.edu/tag/00TS) and [033B](https://stacks.math.columbia.edu/tag/033B).
+
+**Three include arguments from our notes.**
+
+* [Nested pairs in two charts](StanleyConj/WGANested.lean). Gangopadhyay, Rasul and Sebastian
+  [prove irreducibility for a smooth projective surface](https://arxiv.org/pdf/2209.09003v2#page=8)
+  in Theorem 3.8. The window germ note, Proposition 5.2, restricts to pairs supported in the
+  affine plane. [Haiman's Proposition 2.1](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6)
+  supplies the charts for the passage to primeness of the vanishing ideal.
+* [Product of stratum classes](StanleyConj/UnionJackTheorem.lean). Costello and Grojnowski
+  [state the Fock space product](https://arxiv.org/pdf/math/0310189v1#page=18) in Theorems 6.1.1–6.1.2.
+  Mozgovoy uses its equivariant form on Nakajima monomials in the
+  [proof of Theorem 1.4](https://arxiv.org/pdf/2612.06115v1#page=8). The union note, Theorem A.2,
+  proves the binomial formula for stratum closures. Lean admits its fixed-point restrictions.
+* [Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
+  Nakajima gives the monic and integral forms in [Theorem 3.18 and the discussion after
+  Corollary 3.20](https://arxiv.org/pdf/1401.6782v1#page=21). Proposition A.5 and Theorem A.6
+  of the union note identify his map with `Ψ ∘ ς` after exchanging the coordinate weights.
 
 #### Five skew shapes
 
@@ -141,14 +156,119 @@ The displayed factorization gives nonnegative integer coefficients for this
 example. [Polynomiality and specialization](#polynomiality-for-all-triples)
 hold for all triples. The library leaves general nonnegativity open.
 
+### The canonical Stanley diagram
+
+**Proved, up to the [eight cited inputs of 8.5](#stanleys-conjecture-85).**
+Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$.
+The [honeycomb formula](StanleyConj/HoneycombProduct.lean#L162) defines a
+weight-zero Stanley diagram $D_{T}$ from the three partitions alone.
+For the integral Jack and Macdonald forms, respectively, it gives
+
+$$ \langle J_\mu J_\nu,J_\lambda\rangle_\alpha=[D_{T}]_\alpha,\qquad \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}=[D_{T}]_{q,t}. $$
+
+To evaluate the brackets, interchange L and U on the output $\lambda$
+and multiply one factor per box. Here $a$ counts boxes to the right and
+$\ell$ counts boxes above.
+
+| Letter in the product | Jack | Macdonald |
+| --- | --- | --- |
+| L | $a\alpha+\ell+1$ | $1-q^a t^{\ell+1}$ |
+| U | $(a+1)\alpha+\ell$ | $1-q^{a+1}t^\ell$ |
+
+#### How to draw the canonical Stanley diagram
+
+Fix $(a,\ell)$. Number rows from the bottom, starting at zero, and extend
+each list of row lengths by zeros. Let $E_{T}(a,\ell)$ have a basis over
+$\mathbb Q$ consisting of one vector $e_{\rho,i}$ for each shape $\rho$
+and row $0\le i < \lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
+Keep the three lists separate even when two shapes coincide.
+The [boundary cuts](notes/stanley_honeycomb_formula.md)
+define a subspace $H_{T}(a,\ell)$ of row relations.
+
+<details>
+<summary>Recursion for the row relations</summary>
+
+Form $T$ from the triples $\bigl((1),\varnothing;(1)\bigr)$ and
+$\bigl(\varnothing,(1);(1)\bigr)$ by componentwise addition of row lengths and
+simultaneous transposition. [Such a decomposition exists](StanleyConj/HoneycombCuts.lean#L60)
+for every nonempty triple of multiplicity one. Use the same padding at every
+node and set omitted coordinates to zero.
+
+**Leaf.** At $(0,0)$ impose the single equation that the bottom coordinates
+of the nonempty input and the output sum to zero. For other pairs and
+for the empty triple, take $H=E$.
+
+**Sum.** If $T=A+B$, form the intersections in the common row coordinates.
+
+$$ H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr). $$
+
+**Transpose.** If $T=V^t$, let $M$ be the block diagonal matrix of the three
+shapes of $T$, with rows and columns indexed as in their diagrams.
+A box of arm at least $a$ and leg at least $\ell$ gives an entry $+1$
+on either input and $-1$ on the output. All other entries are zero.
+
+$$ H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace. $$
+
+</details>
+
+Read the boxes of arm $a$ and leg $\ell$ in $\mu$, then $\nu$, then
+$\lambda$, from the bottom up in each shape. A box in row $i$ of $\rho$
+contributes L if the image of $e_{\rho,i}$ in $E_{T}/H_{T}$ lies outside
+the span of the preceding images, and U otherwise. These images
+[span the quotient](StanleyConj/HoneycombBasis.lean#L240), so the number
+of lower hooks in this class is
+
+$$ n_L(a,\ell)=\dim_{\mathbb Q}E_{T}(a,\ell)-\dim_{\mathbb Q}H_{T}(a,\ell). $$
+
+Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L156)
+is independent of the cuts and padding. Permuting the product letters
+within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L178).
+The rule requires no further Littlewood–Richardson coefficients.
+
+**[Example](notes/stanley_honeycomb_examples.md#3-two-equal-rows).**
+Let $T=((2,1),(2,1);(3,3))$. Each shape has one box of arm 1 and leg 1,
+in its bottom row. With $x_0,y_0,z_0$ the three bottom row coordinates,
+the [recursion](notes/stanley_honeycomb_examples.md#compute-the-mixed-class-by-hand)
+gives the two defining equations of $H_{T}(1,1)$.
+
+$$ x_0+z_0=0,\qquad y_0+z_0=0. $$
+
+Thus the two input vectors form a basis of the quotient and the output
+vector is their sum. These three boxes contribute L, L, U to the product,
+or $(\alpha+2)^2(2\alpha+1)$ in the Jack case. All three are labelled L
+in $D_{T}$.
+
+![The twelve arm and leg pairs above the product letters and the Stanley diagram obtained by reversing the output.](notes/figures/honeycomb/diagram.svg)
+
+$$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)(3\alpha+1). $$
+
+**Proof dependencies.** The [independent count formula](notes/stanley_arm_leg_counts.md) uses the
+Macdonald pairing to prove necessity without admissions
+([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)).
+[`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268) also gives
+existence and sufficiency using the eight cited inputs. The uniqueness of the
+counts concerns common diagrams. The Jack identity alone is a separate question.
+
+[Five worked examples](notes/stanley_honeycomb_examples.md) ·
+[Offline explorer](notes/stanley_honeycomb_explorer.html) ·
+[Proof and scope of the Lean formalization](notes/stanley_honeycomb_proof.md)
+
 ### Jack Stanley sums
+
+[The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
+proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
+norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
+coefficient times the three hook products. Supplying this proof of
+`JackAtOne` leaves `StanleyDegeneration` as the remaining hypothesis
+in the Stanley sum theorems. The two admissions for `unionJack` include
+the local arguments in Theorems A.2 and A.6 of the merged union note.
 
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every size-matched triple. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
-Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use two cited results left as
-`sorry`: the product of the strata classes and Nakajima's fixed-point theorem.
+Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use the two admissions
+for `unionJack`, the product of stratum classes and the translated Jack fixed-point formula.
 
 ## Macdonald Laurent and pivot congruences
 
@@ -219,9 +339,11 @@ arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v
 \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
 ```
 
-Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
-[reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
-The ten flip labels form the vertex set `B` of the Petersen graph `Θ`. Its
+The ten flip labels form the vertex set $B$ of the Petersen graph $\Theta$.
+For $F\subseteq B$, apply the flips in $F$ to the
+[reference diagram](StanleyConj/S6DirectStanleySum.lean) to obtain $D_{F}$.
+Its Jack hook product $[D_{F}]_\alpha$ uses the displayed letters on the
+inputs and the opposite letters on the output. The
 [fifteen edges](StanleyConj/S6StanleySumsData.lean#L384) select the double flips.
 
 ![The Petersen graph and the reference diagram with b₃, c₁ and c₆ outlined](docs/petersen.svg)
@@ -559,9 +681,10 @@ size-matched triple,
 g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
 ```
 
-The identity (`UnionCorr.unionJack`) uses two cited results left as `sorry`: the product of
-the strata classes and Nakajima's fixed-point theorem. It turns the geometric case of the
-`(2, 1^k)` proof into a multidegree positivity problem.
+The identity (`UnionCorr.unionJack`) uses [two admissions](StanleyConj/UnionJackTheorem.lean).
+The union note proves the product of stratum classes in Theorem A.2 and translates Nakajima's
+fixed-point theorem in Theorem A.6. The identity reduces the geometric case of the `(2, 1^k)`
+proof to multidegree positivity.
 
 **Macdonald tangent-cone formula (Claim K).** Let `G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}` be the integral
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
@@ -655,8 +778,32 @@ weight lattice, Lean proves invariance of the specialized multidegree
 | Model | Proved in Lean | Not proved in Lean |
 |---|---|---|
 | Hook family, `C = 2` | The exterior cube of `GL₆` and signed Plücker duality preserve the cone. The exterior-cube kernel consists of scalar cube roots of unity. Both the full diagonal subgroup and the exterior-cube diagonal torus give GWG `S_6 × Z_2`. The frame WSG is the full group, and the character action gives the zeta substitution. See [`S6GeometricWeyl.lean`](StanleyConj/S6GeometricWeyl.lean), [`S6ExteriorTorus.lean`](StanleyConj/S6ExteriorTorus.lean) and [`frameSymmC2`](StanleyConj/S6StanleySums.lean). | Classification of the full linear stabilizer (`PluckerLinearClassification`). |
-| Hook family, `C > 2`, `n = C + 1` | The lattice group `(S_n × S_n) ⋊ Z_2` embeds in the tangent cone's diagonal normalizer quotient and preserves the frame. The nonidentity element of `Z_2` exchanges the two permutation factors. The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. See [`ZetaGeometricWeyl.lean`](StanleyConj/ZetaGeometricWeyl.lean) and [`ZetaStanleyChambers.lean`](StanleyConj/ZetaStanleyChambers.lean). | The reverse inclusion for the full GWG and WSG. The family theorem does not assert that every Weyl transform is admissible. |
+| Hook family, `C > 2`, `n = C + 1` | [`stripGSGEquivOfCoeff`](StanleyConj/ZetaStripGSG.lean) identifies the full GSG of the matrix cone over ℂ. The group formula appears below. For the matrix cone the GWG relative to the full diagonal subgroup and the WSG of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The graph has the same monomial permutations. The class of the pivot product ab is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. | The identification with the matrix cone for a general triple uses the written germ comparison. The family theorem does not assert that every Weyl transform is admissible. |
 | CASE2, `((3, 2, 1), (2, 2); (4, 3, 2, 1))` | The GWG and WSG of the **explicit quadratic model** are the type `D_6` group of order 23,040. Its action on even-subset labels gives the zeta substitution and preserves the specialized cone class. The proposed zeta weights determine the six family parameters. See [`Case2GeometricWeyl.lean`](StanleyConj/Case2GeometricWeyl.lean) and [`frameSymmCase2`](StanleyConj/Case2StanleySums.lean). | Identification of this model with the reduced tangent cone modulo its vertex space, and realization of the proposed weights by the partition family. |
+
+### The hook matrix cone for C ≥ 3
+
+Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
+common scalar matrices. Write d for the dimension of the shear parameter space.
+The group of complex linear symmetries of the scheme tangent cone of Y at zero is
+
+$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $
+
+[`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
+this group. After removing changes of bases and simultaneous transposition, the map is
+
+$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $
+
+The scalars v and w are nonzero, ℓ is any linear functional, N is any constant
+matrix and R is the trace gradient of a linear combination of the 2 × 2 minors
+of A. The [shear isomorphism](StanleyConj/ZetaStripParameters.lean) gives independent
+additive coordinates on these three parameters. [Transposition](StanleyConj/ZetaStripGSG.lean)
+interchanges the two basis changes and takes their inverse transposes. The proof
+uses the nonzero class of ab and works directly with the scheme ideal.
+[`tcYNoLinear` and `vertSet_eq_zero`](StanleyConj/ZetaStripVertex.lean)
+show that for n ≥ 3 the matrix cone spans the ambient space and has zero vertex. The
+[written proof](notes/strip_gsg.md) also discusses the geometric reduction and
+the separate question of generators for the ideal.
 
 ### Weyl invariance in K-theory
 
@@ -733,8 +880,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
   (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
-* Statement (W), `StanleyDegeneration` and `JackAtOne` remain explicit hypotheses in
-  the results using them.
+* Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules
@@ -742,8 +888,9 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-The inventory contains 19 declarations. Seventeen are cited results of other authors.
-Two are published results with a local translation, the product of the strata
-classes and Nakajima's fixed-point theorem. There are no unpublished admissions.
+Of the 19 declarations, 16 are external results and three include arguments from our notes.
+These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
+[product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
+The report classifies every admission. None is wholly our own.
 CI publishes the generated `sorry-report/SORRIES.md` and
 `sorry-report/sorries.json`, with the statements and sources, as the `sorry-report` artifact.

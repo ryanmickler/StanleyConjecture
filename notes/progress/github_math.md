@@ -1,6 +1,7 @@
 # GitHub math rendering
 
-Branch `codex/github-math` starts at `8dc25dd` on
+[PR #16](https://github.com/ryanmickler/StanleyConjecture/pull/16)
+on `codex/github-math` now targets `main` after the merge of
 [PR #15](https://github.com/ryanmickler/StanleyConjecture/pull/15).
 The goal is to preserve the mathematical notation when GitHub renders the
 Markdown. This effort owns the formatting in the README, highlights, and
@@ -33,6 +34,11 @@ mathematical claims, Lean files and proof dependencies are unchanged.
 
 ## Next step
 
-Review and squash into `codex/documentation-cleanup` before merging PR #15
-into `main`. The new checker uses the GitHub CLI and reads the pushed
-revision. Browser review is still necessary for client-side rendering.
+The merge with `a81c246` keeps the README from `main`. The Petersen formula
+now appears in [the highlights](../../HIGHLIGHTS.md#micklers-26-term-petersen-sum),
+where the math fence preserves its set braces. The new sum and transpose
+equations in the diagram construction were missing from GitHub’s math
+output on `main`. Both now appear outside the list, with explicit brace
+commands for the transpose. The four geometry notes retain their reviewed
+contents. Check the rendered equations on the integrated revision before
+marking the PR ready.

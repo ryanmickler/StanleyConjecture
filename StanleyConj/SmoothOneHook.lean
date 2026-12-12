@@ -905,14 +905,15 @@ theorem altSumM_kPoly_of_isPres {σ τ : Type*} [Fintype σ] [DecidableEq σ] [F
     congr
   rw [hk, ← altSumM_add, add_comm, altSumM_add, hbot]
 
-/-- **At a smooth point the tangent cone has one normal weight for each box.** If
-`|λ| = |μ| + |ν|` and `𝔏` is smooth at `I_T` of dimension `d`, there is a set `A` of boxes with
-`𝒦(TC_T) = 𝒦(V_T) ∏_{b∈A} (1 - e^{U_b + σ}) ∏_{b∉A} (1 - e^{-L_b + σ})`, with `σ` the weight of
-the total degree. The proof is in the header of this file. It reaches no `sorry` (`#sorry_deps`,
-9 December 2026). -/
-theorem ktcLinear_of_lagrangian {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size)
+/-- At a smooth point the one-hook choice records all tangent multiplicities.
+The tangent weights are U on the complement of the upper normal hooks and
+−L on the upper normal hooks. This retains the weight data needed for the
+row calculation in `notes/stanley_honeycomb_formula.md` (6d4d077, §Proof). -/
+theorem ktcLinear_with_tangent_counts {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size)
     {d : ℕ} (h : KTT.SmoothAtDim (μ, ν, lam) d) :
-    ∃ A : Finset (StanleySum.Box μ ν lam), KTCLinear μ ν lam A := by
+    ∃ A : Finset (StanleySum.Box μ ν lam), KTCLinear μ ν lam A ∧
+      ∀ γ, ((Aᶜ).val.map boxU + A.val.map (fun b => -boxL b)).count γ =
+        finrank ℂ ↥(Submodule.span ℂ (tcZero μ ν lam) ⊓ wtPiece (wT μ ν lam) γ) := by
   obtain ⟨W, hWd, hWh, hWI, hWz⟩ := exists_subspace_of_smoothAtDim h
   have hpiece := finrank_tc_piece hs h hWd hWh hWz
   obtain ⟨n, L, Φ, Ψ, hP, hLim, hchar⟩ := exists_isPres_vanishing_char (wT μ ν lam) W hWh _ hWI
@@ -923,9 +924,19 @@ theorem ktcLinear_of_lagrangian {μ ν lam : YoungDiagram} (hs : lam.size = μ.s
   have hcountP := count_eq_finrank_of_char _ _ _ hPchar
   have hcountV := count_vtWts μ ν lam
   rw [vtWts_eq_boxes] at hcountV
-  obtain ⟨A, -, hA⟩ := Isotropic.exists_choice_add boxU (fun b => -boxL b) (wt2 1 1)
+  obtain ⟨A, -, hchoice⟩ := Isotropic.exists_choice boxU (fun b => -boxL b) (wt2 1 1)
     boxU_add_neg_boxL Finset.univ P (fun γ => by rw [hcountP, hcountP, hcountV]; exact hpiece γ)
-  refine ⟨A, ?_⟩
+  refine ⟨A, ?_, fun γ => ?_⟩
+  case refine_2 =>
+    have he : tcZero μ ν lam = (W : Set _) := Set.ext hWz
+    rw [Finset.compl_eq_univ_sdiff, ← hchoice, he, Submodule.span_eq, hcountP]
+  have hA : P + (A.val.map boxU + (Finset.univ \ A).val.map (fun b => -boxL b)) =
+      (Finset.univ : Finset (Box μ ν lam)).val.map boxU +
+        (Finset.univ : Finset (Box μ ν lam)).val.map (fun b => -boxL b) := by
+    have hs' : (Finset.univ : Finset (Box μ ν lam)).val = (Finset.univ \ A).val + A.val := by
+      rw [Finset.sdiff_val, tsub_add_cancel_of_le (Finset.val_le_iff.mpr (Finset.subset_univ _))]
+    rw [hchoice, hs', Multiset.map_add, Multiset.map_add]
+    abel
   -- the weights of `W` and those of `normalWts A` are the weights of `V_T`
   have hM : P.map addDeg + normalWts A = (vtWts μ ν lam).map addDeg := by
     rw [vtWts_eq_boxes, ← hA, Multiset.map_add, normalWts, Finset.compl_eq_univ_sdiff,
@@ -959,6 +970,17 @@ theorem ktcLinear_of_lagrangian {μ ν lam : YoungDiagram} (hs : lam.size = μ.s
     kPoly_support_finite _ (isPositive_of_deg _ hwdeg) _
       (isHomogeneousIdeal_tangentConeIdeal _ _ (wT_deg _ _ _) _ (chartIdealT_homogeneous _ _ _))
   exact Isotropic.altSumM_injective _ hne hfinTC (altSumM_support_finite _ _ hfinTS) heq
+
+/-- **At a smooth point the tangent cone has one normal weight for each box.** If
+`|λ| = |μ| + |ν|` and `𝔏` is smooth at `I_T` of dimension `d`, there is a set `A` of boxes with
+`𝒦(TC_T) = 𝒦(V_T) ∏_{b∈A} (1 - e^{U_b + σ}) ∏_{b∉A} (1 - e^{-L_b + σ})`, with `σ` the weight of
+the total degree. The proof is in the header of this file. It reaches no `sorry` (`#sorry_deps`,
+9 December 2026). -/
+theorem ktcLinear_of_lagrangian {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size)
+    {d : ℕ} (h : KTT.SmoothAtDim (μ, ν, lam) d) :
+    ∃ A : Finset (StanleySum.Box μ ν lam), KTCLinear μ ν lam A := by
+  obtain ⟨A, ha, -⟩ := ktcLinear_with_tangent_counts hs h
+  exact ⟨A, ha⟩
 
 end KPoly
 
