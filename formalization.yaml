@@ -14,7 +14,8 @@ project:
     proved for nu = (2, 1^k), for every mu, lambda and k, with nine admissions. Six are
     external results and three include arguments from our notes. Both forms of Conjecture 8.5
     are proved for every triple of Schur Littlewood–Richardson multiplicity one, up to six
-    published inputs. Lean proves integrality of the ordinary Jack and Macdonald pairings and
+    published inputs. The same six inputs suffice for Ben Dali and D'Adderio’s Conjecture 3
+    for nu = (2, 1^k). Lean proves integrality of the ordinary Jack and Macdonald pairings and
     rational polynomiality in the Ben Dali–D'Adderio parameters. Nonnegativity for general triples
     remains open in both settings. The library also proves the Macdonald results of
     arXiv:2606.17822v3. See HIGHLIGHTS.md.
@@ -89,7 +90,8 @@ status:
     Ben Dali–D'Adderio Conjecture 3 and of Mickler's Conjectures 1.5 and 1.7; a library of Jack and
     Macdonald symmetric functions. Lean proves Conjecture 8.3 for nu = (2, 1^k) with six
     external inputs and three admissions that include arguments from our notes. Both forms of
-    Conjecture 8.5 use six external inputs. HIGHLIGHTS.md gives the scope and dependencies.
+    Conjecture 8.5 use six external inputs. The same inputs prove Ben Dali–D’Adderio
+    nonnegativity for nu = (2, 1^k). HIGHLIGHTS.md gives the scope and dependencies.
   sorry_count: 20                        # Direct admissions listed in HIGHLIGHTS.md and audited by CI
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
@@ -118,6 +120,14 @@ status:
             Nakajima, arXiv:1401.6782v1, Theorem 3.18 and Corollary 3.20, with the identification
             of the map in union_correspondence_note.tex (7 December 2026), Proposition A.5 and
             Theorem A.6.
+    - declaration: "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds"
+      file: "StanleyConj/Hook21BddTarget.lean"
+      sorry_count: 6
+      axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+    - declaration: "UnionCorr.Zeta.bddNonneg_hook21_of_lShaped"
+      file: "StanleyConj/Hook21BddTarget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
     - declaration: "UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds"
       file: "StanleyConj/SmoothHornFinal.lean"
       sorry_count: 6
@@ -190,6 +200,11 @@ alignment:
       lean: "macdonald_c1_diagram_value_exists"
       module: "StanleyConj/Conjectures.lean"
       proof: "UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds"
+      status: "proved up to six published inputs"
+    - source: "Ben Dali–D'Adderio, arXiv:2404.03904v2, Conjecture 3 for nu = (2, 1^k)"
+      lean: "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k"
+      module: "StanleyConj/Hook21Bdd.lean"
+      proof: "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds"
       status: "proved up to six published inputs"
     - source: "Ben Dali–D'Adderio, Conjecture 3"
       lean: "bendali_daddario_2404_03904v2_conj_3_nonnegativity"
