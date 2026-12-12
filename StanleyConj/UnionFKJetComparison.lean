@@ -104,13 +104,15 @@ theorem UnionResolutionChart.torEuler_mul_kTS (U : UnionResolutionChart μ ν la
     (φ : QQt →+* ℂ) :
     U.torEuler (dualPlaneParameter φ) * φ (kEval macQ macT⁻¹ (kTS μ ν lam)) =
       φ (kEval macQ macT⁻¹ (kTC μ ν lam)) := by
-  have he := difference_unionJetTrace U (dualPlaneParameter φ)
-  dsimp only at he
-  rw [unionJetTrace_eq_conePrefix U.split φ, ambientJetTrace_eq_conePrefix μ ν lam φ] at he
-  obtain ⟨n,hn,hA,hU⟩ := (he.and ((difference_conePrefix φ (chartIdealT_homogeneous μ ν lam)).and
-    (difference_conePrefix φ (LinCone.unionIdeal_homogeneous μ ν lam)))).exists
-  rw [hA,hU] at hn
-  exact hn.symm
+  have hTrace := difference_unionJetTrace U (dualPlaneParameter φ)
+  dsimp only at hTrace
+  rw [unionJetTrace_eq_conePrefix U.split φ, ambientJetTrace_eq_conePrefix μ ν lam φ] at hTrace
+  have hAmbient := difference_conePrefix φ (chartIdealT_homogeneous μ ν lam)
+  have hUnion := difference_conePrefix φ (LinCone.unionIdeal_homogeneous μ ν lam)
+  -- Choose a common cutoff for the resolution and both Hilbert series.
+  obtain ⟨_, h, ha, hu⟩ := (hTrace.and (hAmbient.and hUnion)).exists
+  rw [ha, hu] at h
+  exact h.symm
 
 /-- For any resolution chart at a monomial triple with matching sizes
 and nonempty inputs, the Tor Euler trace is the geometric restriction
@@ -119,12 +121,8 @@ in the normalization of Appendix C of the union correspondence note
 comparison of numerators can be divided by it even at a collision. -/
 theorem UnionResolutionChart.torEuler_eq_corrRestrK (U : UnionResolutionChart μ ν lam)
     (φ : QQt →+* ℂ) :
-    U.torEuler (dualPlaneParameter φ) = φ (corrRestrK μ ν lam) := by
-  have hs : lam.size = μ.size + ν.size := by
-    simpa only [Fintype.card_sum, Fintype.card_coe, YoungDiagram.size] using Fintype.card_congr U.split
-  have hd := tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly μ ν lam hs
-  rw [corrRestrK, if_pos hs, map_div₀, eq_div_iff ((map_ne_zero φ).mpr hd)]
-  exact U.torEuler_mul_kTS φ
+    U.torEuler (dualPlaneParameter φ) = φ (corrRestrK μ ν lam) :=
+  (U.torEuler_eq_corrRestrK_iff_mul_kTS φ).mpr (U.torEuler_mul_kTS φ)
 
 end
 end UnionCorr

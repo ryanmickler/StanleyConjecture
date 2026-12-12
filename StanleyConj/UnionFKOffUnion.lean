@@ -1,12 +1,12 @@
-import StanleyConj.UnionFKDerivedRestriction
+import StanleyConj.UnionFKLocalRestriction
 
 /-!
 # Vanishing of the derived restriction outside the union
 
-At an off-union point an equation of the union becomes a unit on a
-smaller resolution chart. The entire derived fibre vanishes there.
-Haiman's character formula then gives the off-union Macdonald vanishing
-without assuming the comparison on the union.
+At an off-union point a defining equation is a unit in the ambient
+local ring. The local union ring is zero, so every derived fibre group
+vanishes. The Hall pairing then gives Macdonald vanishing independently
+of the finite-jet comparison.
 -/
 
 open MvPolynomial SymFun MacCongruence CategoryTheory
@@ -19,61 +19,55 @@ set_option backward.isDefEq.respectTransparency false
 variable {μ ν lam : YoungDiagram}
 local notation "A" => TripleChartRing μ ν lam
 local notation "π" => tripleChartCoordinateMap μ ν lam
-local notation "origin" => tripleChartEvaluation (monomialChartPoint lam) (monomialChartPoint μ) (monomialChartPoint ν)
+local notation "m" => monomialTripleIdeal μ ν lam
+local notation "R" => Localization.AtPrime m
 local notation "L" => orderedFibreDualKoszulComplex (ι := Cell μ) (κ := Cell ν)
   (monomialChartPoint lam) (monomialChartPoint μ) (monomialChartPoint ν)
 
 /-- Every left-derived functor of an additive functor sends a zero module
 to zero. The module is projective, and degree zero agrees with the original
 functor on projectives. -/
-private theorem isZero_leftDerived_of_isZero {R : Type} [Ring R] (F : ModuleCat R ⥤ ModuleCat ℂ)
-    [F.Additive] {X : ModuleCat R} (hz : Limits.IsZero X) (n : ℕ) :
+private theorem isZero_leftDerived_of_isZero {S : Type} [Ring S] (F : ModuleCat S ⥤ ModuleCat ℂ)
+    [F.Additive] {X : ModuleCat S} (hz : Limits.IsZero X) (n : ℕ) :
     Limits.IsZero ((F.leftDerived n).obj X) := by
   let : Projective X := hz.projective
   cases n with
   | zero => exact (F.map_isZero hz).of_iso (asIso (F.fromLeftDerivedZero.app X))
   | succ i => exact F.isZero_leftDerived_obj_projective_succ i X
 
-set_option maxHeartbeats 1000000 in
-/-- Off the union, the homology of the specialized ordered complex
-vanishes in every degree. Inverting a union equation nonzero at the
-point makes the resolved module zero without changing the fixed complex. -/
+/-- At an off-union point the ideal of the union becomes the unit ideal
+in the ambient local ring. A single equation with nonzero constant term
+suffices, without any choice of a smaller free chart. -/
+private theorem localUnionIdeal_eq_top (hoff : ¬ OnUnion μ ν lam) :
+    (unionIdeal μ ν lam).map ((IsScalarTower.toAlgHom ℂ A R).comp π).toRingHom = ⊤ := by
+  obtain ⟨f, hf, h₀⟩ := FKProofs.exists_unionEquation_of_not_onUnion hoff
+  have hu : IsUnit (algebraMap A R (π f)) := by
+    apply (IsLocalization.AtPrime.isUnit_to_map_iff R m (π f)).mpr
+    change tripleChartEvaluation (monomialChartPoint lam) (monomialChartPoint μ)
+      (monomialChartPoint ν) (π f) ≠ 0
+    rwa [origin_coordinateMap_eq_constantCoeff]
+  exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hf) hu
+
+/-- At a matching off-union triple with nonempty inputs the specialized
+ordered complex has zero homology in every degree. The local resolution
+identifies this homology with derived scalar extension of the zero module. -/
 theorem isZero_fixedDualHomology_of_not_onUnion (U : UnionResolutionChart μ ν lam)
     (hoff : ¬ OnUnion μ ν lam) (n : ℕ) : Limits.IsZero ((L).homology n) := by
-  classical
-  unfold OnUnion at hoff
-  push Not at hoff
-  obtain ⟨d, hd, h0⟩ := hoff
-  let p := RingHom.ker (origin).toRingHom
-  have : p.IsPrime := RingHom.ker_isPrime _
-  have hd0 : π d ∉ p := by
-    change origin (π d) ≠ 0
-    rwa [origin_coordinateMap_eq_constantCoeff]
-  obtain ⟨f, hf, hu, ho, hi⟩ := exists_ordered_free_open_inside p (π d) hd0 U.split U.firstCell U.secondCell
-  let V : UnionResolutionChart μ ν lam := ⟨U.split, U.firstCell, U.secondCell, f, hf, ho, hi⟩
-  let S := Localization.Away f
-  let q := (IsScalarTower.toAlgHom ℂ A S).comp π
-  let J := (unionIdeal μ ν lam).map q.toRingHom
-  have hJ : J = ⊤ := Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem q.toRingHom hd) hu
-  have hz : Limits.IsZero (ModuleCat.of S (S ⧸ J)) :=
-    ModuleCat.isZero_iff_subsingleton.mpr (Ideal.Quotient.subsingleton_iff.mpr hJ)
-  let := V.finiteType
-  let := regular_tripleChart_localization (S := S) (.powers f)
-  let := V.freeOutput
-  let := V.freeInputs
-  let F := ModuleCat.extendScalars (monomialPointOnPrincipalOpen (S := S) f hf).toRingHom
-  exact (isZero_leftDerived_of_isZero F hz n).of_iso
-    (unionMonomialFibreIso (S := S) f U.split U.firstCell U.secondCell hf n).symm
+  let J := (unionIdeal μ ν lam).map ((IsScalarTower.toAlgHom ℂ A R).comp π).toRingHom
+  have hz : Limits.IsZero (ModuleCat.of R (R ⧸ J)) :=
+    ModuleCat.isZero_iff_subsingleton.mpr
+      (Ideal.Quotient.subsingleton_iff.mpr (localUnionIdeal_eq_top hoff))
+  let F := ModuleCat.extendScalars (monomialTripleLocalPoint μ ν lam).toRingHom
+  exact (isZero_leftDerived_of_isZero F hz n).of_iso (monomialLocalDerivedFibreIso U n).symm
 
 /-- Outside the union all Tor characters vanish, for every torus element
 and every resolution chart. This includes off-union triples satisfying
 both diagram containments. -/
 theorem UnionResolutionChart.torEuler_of_not_onUnion (U : UnionResolutionChart μ ν lam)
     (hoff : ¬ OnUnion μ ν lam) (z : PlaneTorus) : U.torEuler z = 0 := by
-  unfold UnionResolutionChart.torEuler
+  rw [U.torEuler_eq_fixedHomology]
   apply Finset.sum_eq_zero
   intro n _
-  rw [unionMonomialFibreTorus_trace]
   have : Subsingleton ((L).homology n) := ModuleCat.isZero_iff_subsingleton.mp
     (isZero_fixedDualHomology_of_not_onUnion U hoff n)
   rw [Subsingleton.elim (fixedDualHomologyTorus (ι := Cell μ) (κ := Cell ν) μ ν lam n z) 0, map_zero, mul_zero]
@@ -89,25 +83,10 @@ theorem shiftedLR_eq_zero_of_not_onUnion {Js : YoungDiagram → SymFun QQt}
     d μ ν lam = 0 := by
   have hc : corrRestrK μ ν lam = 0 := by
     rw [corrRestrK, if_pos hs, FKProofs.kEval_kTC_of_not_onUnion hoff, zero_div]
-  have hk := coefK_eq_zero_iff.mpr hc
-  by_cases hμ : μ = ⊥
-  · subst μ
-    rwa [coefK_empty_left, ← shiftedLR_bot hJs hd] at hk
-  by_cases hν : ν = ⊥
-  · subst ν
-    rw [shiftedLR_symm hJs hd μ ⊥ lam, shiftedLR_bot hJs hd]
-    rwa [coefK_empty_right] at hk
-  obtain ⟨U⟩ := nonempty_unionResolutionChart hμ hν hs
   obtain ⟨φ⟩ := nonempty_complexMacdonaldEmbedding
-  obtain ⟨ι, hq, ht⟩ := exists_inversion
-  obtain ⟨P, hP⟩ := macdonald1995_vi_eq_4_7_existence
-  have hi := hP.macdonald1995_vi_eq_4_14_iv_inverse_parameters macQ_ne_zero macT_ne_zero
-  have h := eulerRestriction_iff_coefK_eq_shiftedLR φ ι hq ht hP
-    (monomialFibreMacdonaldCharacter_of_haiman φ hi)
-    (monomialFibreMacdonaldCharacter_of_haiman (φ.comp ι) hi) hJs hd hs
-  have he : FKProofs.coefK μ ν lam = d μ ν lam := h.mp (by
-    rw [← U.torEuler_eq_fixedUnionEulerValue, U.torEuler_of_not_onUnion hoff, hc, map_zero])
-  exact he.symm.trans hk
+  have he := coefK_eq_shiftedLR_of_tor_restriction φ hJs hd hs fun U => by
+    rw [U.torEuler_of_not_onUnion hoff, hc, map_zero]
+  exact he.symm.trans (coefK_eq_zero_iff.mpr hc)
 
 /-- The Macdonald pairing vanishes at every matching-size triple outside
 the union correspondence. This proves the off-union assertion of
@@ -143,9 +122,7 @@ theorem union_correspondence_k_product_iff_onUnion_kernel_numerator (φ : QQt �
   rw [union_correspondence_k_product_iff_kernel_numerator φ]
   constructor
   · intro h μ ν lam U hon
-    have hs : lam.size = μ.size + ν.size := by
-      simpa only [Fintype.card_sum, Fintype.card_coe, YoungDiagram.size] using Fintype.card_congr U.split
-    have hn := diagrams_le_of_onUnion hs hon
+    have hn := diagrams_le_of_onUnion U.size_eq hon
     exact h μ ν lam U hn.1 hn.2
   · intro h μ ν lam U _ _
     by_cases hon : OnUnion μ ν lam
