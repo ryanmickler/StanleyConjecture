@@ -25,8 +25,9 @@ Here `c` is the Schur coefficient.
 
 [<img src="docs/hook-cases.svg" alt="The five skew shapes have Schur coefficients 0, 1, 2, 1 and 0" width="520">](HIGHLIGHTS.md#five-skew-shapes)
 
-The proof uses **nine admitted results** from the literature, including two in the form needed
-by this library. All nine occur in the geometric case of the proof.
+The geometric case uses **nine admissions**. Six are external results. Three include
+arguments from our notes about nested pairs in charts, the product of stratum classes
+and the Jack fixed-point formula. The other cases use no admissions.
 
 [`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`][hook21]
 
@@ -157,8 +158,10 @@ Equation (15). [Formula, diagram conventions, and the window family](HIGHLIGHTS.
 
 For every size-matched triple of partitions, the integral Jack pairing agrees with a signed,
 specialized multidegree of the tangent cone to the union correspondence in the tangent space
-of the ambient product at the corresponding fixed point. [`UnionCorr.unionJack`][union-jack] uses **two admitted results** from the literature
-in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
+of the ambient product at the corresponding fixed point. [`UnionCorr.unionJack`][union-jack]
+uses **two admissions**. Both include arguments from Appendix A of the union note, for the
+product of stratum classes and the translation of Nakajima's fixed-point formula.
+[Tangent-cone formulas and sources](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
 [Two examples with explicit tangent equations](notes/fk_to_claim_k.md#example-with-a-positive-sign).
 
 ### The K-theoretic product identity

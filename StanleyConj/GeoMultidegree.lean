@@ -57,9 +57,9 @@ def IsPositiveGrading (w : σ → G →₀ ℤ) : Prop :=
 abbrev gradedPiece (w : σ → G →₀ ℤ) (γ : G →₀ ℤ) : Submodule ℂ (MvPolynomial σ ℂ) :=
   weightedHomogeneousSubmodule ℂ w γ
 
-/-- An ideal is *homogeneous* for `w` when it contains the homogeneous components of its
-elements; equivalently, its zero set is stable under the torus with character group
-`G →₀ ℤ`. -/
+/-- An ideal is *homogeneous* for `w` when it contains each homogeneous component of each of
+its elements. Equivalently, the torus with character group `G →₀ ℤ` preserves the ideal.
+Stability of the complex zero set alone characterizes homogeneity of the radical. -/
 def IsHomogeneousIdeal (w : σ → G →₀ ℤ) (I : Ideal (MvPolynomial σ ℂ)) : Prop :=
   ∀ f ∈ I, ∀ γ, weightedHomogeneousComponent w γ f ∈ I
 

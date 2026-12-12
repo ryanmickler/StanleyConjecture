@@ -15,13 +15,13 @@ prime ideal. They are used in `GeoDegeneration.lean` and `UnionKPolyAlg.lean`. H
 results may stay `sorry` in this library. Every result of our own papers must be proved from them.
 
 **Sources.** A. Knutson, E. Miller, *Gröbner geometry of Schubert polynomials*, Ann. of Math. 161
-(2005), 1245–1318, arXiv:math/0110058v3, called [KM05] below. The Lean statements are those of
-[KM05, Theorem I.7.1] and [KM05, Theorem D], with the numbering of the arXiv version.
+(2005), 1245–1318, arXiv:math/0110058v3, called [KM05] below. The v3 PDF gives Theorem 1.7.1
+on p. 17 (Theorem I.7.1 in the ar5iv rendering) and Theorem D on p. 18.
 
 The finite support of the `K`-polynomial is proved in `GeoKPolyFinite.lean`
 (`kPoly_support_finite`), by the multigraded Hilbert–Serre induction.
 
-* `knutson_miller2005_thm_i_7_1_additivity_multidegree`: additivity [KM05, Theorem I.7.1]. In the
+* `knutson_miller2005_thm_i_7_1_additivity_multidegree` gives additivity [KM05, Theorem 1.7.1]. In the
   weak form used here, the multiplicities of the components are some natural numbers.
 * `knutson_miller2005_thm_d_positivity_multidegree_prime`: positivity [KM05, Theorem D] for the
   class of a homogeneous prime ideal.
@@ -41,7 +41,7 @@ namespace Geo
 
 variable {σ G : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- **External: additivity of multidegrees** ([KM05, Theorem I.7.1, Additivity], weak form).
+/-- **External: additivity of multidegrees** ([KM05, Theorem 1.7.1, Additivity], weak form).
 
 **Lean statement.** For a positive grading `w` (`IsPositiveGrading`: some additive
 `χ : (G →₀ ℤ) → ℤ` is positive on every weight) and a homogeneous ideal `I ≠ ⊤` of `ℂ[σ]`, there
@@ -52,11 +52,9 @@ are a finite set `s` of ideals and `m : Ideal → ℕ` such that every `P ∈ s`
 (hard external results may stay `sorry`).
 
 **Source.** A. Knutson, E. Miller, *Gröbner geometry of Schubert polynomials*, Ann. of Math. 161
-(2005), no. 3, 1245–1318; arXiv:math/0110058v3 (17 September 2003). Read in the ar5iv HTML
-rendering of the latest arXiv version (https://ar5iv.labs.arxiv.org/html/math/0110058; the page
-prints the date 9 September 2003). In that version the result is Theorem I.7.1 in Part I, §I.7
-"Positivity of multidegrees" (this library's "Thm. 1.7.1" is the same theorem). Journal page
-numbers were not checked.
+(2005), no. 3, 1245–1318. [arXiv:math/0110058v3, Theorem 1.7.1, p. 17](https://arxiv.org/pdf/math/0110058v3#page=17),
+with Definitions 1.2.2 and 1.2.3 on pp. 9–10. The [ar5iv rendering](https://ar5iv.labs.arxiv.org/html/math/0110058)
+numbers these I.7.1, I.2.2 and I.2.3, respectively.
 * Setting (§I.2): a polynomial ring `𝕜[z]` in `m` variables `z_1, …, z_m` over a field `𝕜`, graded
   by `ℤ^d`; `a_i` is "the ordinary weight of z_i". Positive: "the ordinary weights … lie in a
   single open half-space in ℤ^d"; then the Hilbert series is `𝒦(Γ;t)/∏_{i=1}^m (1 − t^{a_i})`.
@@ -90,7 +88,8 @@ numbers were not checked.
 **Check.** Checked on 9 December 2026 against the ar5iv page above (Theorem I.7.1, §I.2,
 Definitions I.2.2, I.2.3), fetched as text. The quotations are those of the text extraction, not
 of a PDF. An earlier check against the compiled TeX source of v3 on 5 December 2026 is in
-`stanley/hidden_structure_2/window_nonnegativity_citation_check.md` ("Second run"). -/
+`stanley/hidden_structure_2/window_nonnegativity_citation_check.md` ("Second run"). On
+12 December 2026 the definitions and the additivity assertion were checked in the v3 PDF. -/
 theorem knutson_miller2005_thm_i_7_1_additivity_multidegree (w : σ → G →₀ ℤ) (hw : IsPositiveGrading w)
     (I : Ideal (MvPolynomial σ ℂ)) (hI : IsHomogeneousIdeal w I) (hne : I ≠ ⊤) :
     ∃ (s : Finset (Ideal (MvPolynomial σ ℂ))) (m : Ideal (MvPolynomial σ ℂ) → ℕ),
@@ -108,34 +107,43 @@ theorem knutson_miller2005_thm_i_7_1_additivity_multidegree (w : σ → G →₀
 (hard external results may stay `sorry`).
 
 **Source.** A. Knutson, E. Miller, *Gröbner geometry of Schubert polynomials*, Ann. of Math. 161
-(2005), no. 3, 1245–1318; arXiv:math/0110058v3, read in the ar5iv HTML rendering
-(https://ar5iv.labs.arxiv.org/html/math/0110058). Theorem D, stated in Part I, §I.7 "Positivity of
-multidegrees" (also announced in the introduction). As printed, it opens "The multidegree of any
+(2005), no. 3, 1245–1318. [arXiv:math/0110058v3, Theorem D, p. 18](https://arxiv.org/pdf/math/0110058v3#page=18),
+§1.7, "Positivity of multidegrees" (§I.7 in the [ar5iv rendering](https://ar5iv.labs.arxiv.org/html/math/0110058)).
+As printed, it opens "The multidegree of any
 module of dimension d−r over a positively" `ℤ^d`-graded ring `𝕜[z]` and says the multidegree "is a
 positive sum of terms" `a_{i_1} ⋯ a_{i_r} ∈ Sym^r_ℤ(ℤ^d)` with `i_1 < ⋯ < i_r`. Here
 `𝕜[z] = 𝕜[z_1, …, z_m]` and `a_i` is the ordinary weight of `z_i` (§I.2).
 
 **Translation.**
-* "dimension d − r": `d` is the rank of the grading group and `m` the number of variables. The
-  Lean form reads it as dimension `m − r`, codimension `r`. Reason, from the source itself: by the
-  normalization part of Theorem I.7.1 the coordinate subspace `{z_i = 0, i ∈ D}`, of dimension
-  `m − |D|`, has multidegree `∏_{i∈D} a_i`, of degree `|D|`; and §I.2 has the same slip, "the
-  ordinary weights a_1, …, a_d" for the `m` weights. The checker of 5 December 2026 read it the
-  same way.
-* `Γ = ℂ[σ]/P` (`𝕜 = ℂ`, `m = |σ|`), of dimension `krullDim P`; `r = |σ| − krullDim P`.
+* Theorem D prints dimension `d − r`, where `d` is the grading rank. Lean takes
+  `r = m − krullDim P` for the quotient `Γ = ℂ[σ]/P` in `m = |σ|` variables. This agrees
+  with Theorem 1.7.1, which assigns a product of `r` weights to a coordinate subspace
+  cut out by `r` variables.
+* To apply Theorem D literally, take the subgroup generated by the `m` weights. It is
+  free of rank at most `m`. Choose a basis and pad its coordinates by zeros to grade by
+  `ℤ^m`. Equalities of degrees are unchanged, and the positive functional restricts to
+  this subgroup and extends by zero on the extra coordinates. Now `d = m`.
+* Map the first basis vectors back to the chosen subgroup basis in `G →₀ ℤ` and the extra
+  vectors to zero. The graded dimensions and `kPoly` coefficients are merely reindexed. The induced
+  map of rational symmetric algebras is injective on the subalgebra generated by the first
+  basis vectors, since their images are linearly independent over `ℚ`. It therefore sends
+  each moment to its original value and preserves the first nonzero degree. This transports
+  both the multidegree and the weight products. For `m = 0` the quotient is `ℂ` and the
+  empty product gives multidegree `1`.
 * A product `a_{i_1} ⋯ a_{i_r}` with `i_1 < ⋯ < i_r` is `∏_{m ∈ T} lin (w m)` for the set
   `T = {i_1, …, i_r}`, `|T| = r`; `lin` is the linear form of a weight in `ℚ[G] ⊇ Sym(ℤ^{G₀})`.
 * "Positive sum": a sum of such terms with positive integer coefficients. The Lean form allows
   `c = 0` (it is weaker) and records `c T ≠ 0 → |T| + krullDim P = |σ|`.
 * Grading group `G →₀ ℤ` instead of `ℤ^d`, `IsPositiveGrading` implies KM05's positivity, and
   `mdeg` equals KM05's `𝒞` (`GeoMultidegree.lean`), as in `knutson_miller2005_thm_i_7_1_additivity_multidegree`.
-* Differences: the Lean form is the case of a prime ideal over `ℂ`, with possibly zero
-  coefficients; it follows from Theorem D under the reading of "d − r" above.
+* The Lean statement uses only a prime quotient over `ℂ` and permits zero coefficients.
 
 **Check.** Checked on 9 December 2026 against the ar5iv page above, fetched as text. The
 quotations are those of the text extraction, not of a PDF. The earlier check (5 December 2026,
 compiled TeX of v3) is in
-`stanley/hidden_structure_2/window_nonnegativity_citation_check.md`. -/
+`stanley/hidden_structure_2/window_nonnegativity_citation_check.md`. On 12 December 2026
+the dimension in Theorem D was compared with the normalization in Theorem 1.7.1 in the
+v3 PDF. The change of grading above is our justification of the specialization. -/
 theorem knutson_miller2005_thm_d_positivity_multidegree_prime (w : σ → G →₀ ℤ) (hw : IsPositiveGrading w)
     (P : Ideal (MvPolynomial σ ℂ)) (hP : P.IsPrime) (hPh : IsHomogeneousIdeal w P) :
     ∃ c : Finset σ → ℕ,

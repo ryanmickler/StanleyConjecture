@@ -41,10 +41,10 @@ noncomputable section
 
 open YnClass
 
-/-- The `p`-th symbolic power of an ideal `P`, in the form of De Concini–Eisenbud–Procesi
-[DEP80, §7, p. 158]: `P^{(p)} = {f | there is s ∉ P with s f ∈ P^p}`. For a prime `P` this is
-the kernel of `R → R_P / P^p R_P`, the definition of the Stacks Project, tag 0313 (Definition
-10.64.1). For a domain `R` it is `P^p R_P ∩ R`, the definition of [BC03, §2]. -/
+/-- For any ideal `P`, the set of `f` such that `s f ∈ P^p` for some `s ∉ P`.
+When `P` is prime this is its `p`-th symbolic power [DEP80, §7, p. 158], the kernel of
+`R → R_P / P^p R_P` (Stacks Project, Definition 10.64.1, tag 0313). If `P` is prime and
+`R` is a domain, this kernel is `P^p R_P ∩ R` as in [BC03, §2]. -/
 def symbPow {R : Type*} [CommRing R] (P : Ideal R) (p : ℕ) : Set R :=
   {f | ∃ s ∉ P, s * f ∈ P ^ p}
 
@@ -223,7 +223,8 @@ theorem detColon_of_published (n : ℕ) (hn : 2 ≤ n) (hD : de_concini_eisenbud
 **Status.** Published. Not a result of ours. Left as a cited `sorry`.
 
 **Source.** C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-Invent. Math. 56 (1980), 129–165. Theorem 7.1, printed p. 158 (PDF page 31 of the GDZ scan).
+Invent. Math. 56 (1980), 129–165. [Theorem 7.1(2), printed p. 158](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0056/LOG_0016.pdf#page=31)
+(PDF page 31 of the GDZ scan).
 * Setting, p. 129: "Let F be a commutative ring and fix integers m ≥ n ≥ 1."
   `R = F[{X_ij}_{1≤i≤n, 1≤j≤m}]`, `X = (X_ij)` "the generic n × m matrix over F"; `I_k` is the
   ideal of the minors of size `k`.

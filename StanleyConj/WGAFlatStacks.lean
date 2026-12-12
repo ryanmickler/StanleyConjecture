@@ -23,7 +23,10 @@ and, for the four `sorry` theorems, the check against the PDF.
 * `stanley/hidden_structure_2/window_germ_algebraic.tex` (version of 8 December 2026), Remark
   `rem:nocompl`, which names the tags 00MG, 00TF and 033B.
 
-**Definitions of the source and of Mathlib, used in all five translations.**
+**Definitions and equivalent criteria.** On 12 December 2026 we compared the Stacks tags
+below with Mathlib v4.33.1, `RingTheory/Flat/{Basic,Tensor}.lean` and
+`RingTheory/Smooth/Basic.lean`, and checked the types of the two equivalences and the
+lifting lemma below in Lean.
 * *Dimension.* The Krull dimension of a ring (Definition 10.60.2, tag 00KE, p. 140) is the
   supremum of the lengths of chains of prime ideals. Mathlib's `ringKrullDim R` is the Krull
   dimension of `PrimeSpectrum R`, the same supremum, with values in `WithBot ℕ∞`.
@@ -37,18 +40,20 @@ and, for the four `sorry` theorems, the check against the PDF.
   `M` if (1) `f_i` is a nonzerodivisor on `M/(f_1, …, f_{i-1})M` for each `i`, and (2)
   `M/(f_1, …, f_r)M ≠ 0`. The Lean forms index the sequence by `Fin r` and write
   `(f_1, …, f_{i-1})` as `Ideal.span (f '' {j | j < i})`.
-* *Flat* (Definition 10.39.1, tag 00HB, p. 86): `M` is flat over `R` if `M ⊗_R -` preserves exact
-  sequences; a ring map `R → S` is flat if `S` is a flat `R`-module. Mathlib's `Module.Flat R M`
-  asks that `I ⊗_R M → M` be injective for every finitely generated ideal `I`, which is condition
-  (4) of Lemma 10.39.5 (tag 00HD, p. 87), equivalent there to flatness.
-* *Smooth* (Definition 10.137.1, tag 00T2, p. 361): finite presentation and a condition on the
-  naive cotangent complex. By Proposition 10.138.13 (tag 00TN, p. 371) this is equivalent to "of
-  finite presentation and formally smooth", with formal smoothness as in Definition 10.138.1
-  (tag 00TI, p. 368): lifting along square-zero ideals. Mathlib's `Algebra.Smooth R S` is
-  `Algebra.FormallySmooth R S` (lifting of `R`-algebra maps along ideals `I` with `I^2 = 0`) and
-  `Algebra.FinitePresentation R S`; so it is smoothness in the sense of the source. *Smooth at a
-  prime* `q` (Definition 10.137.10, tag 00TB, p. 365): there is `g ∈ S`, `g ∉ q`, with `R → S_g`
-  smooth. In Lean, `S_g` is `Localization.Away g`.
+* *Flat.* By Definition 10.39.1 (tag 00HB, p. 86), `M` is flat if tensoring with `M`
+  preserves exact sequences. Mathlib's `Module.Flat R M` asks that `N ⊗_R M → P ⊗_R M` be
+  injective for each finitely generated submodule `N` of a finite `R`-module `P`.
+  `Module.Flat.iff_rTensor_injective` gives the equivalent test on finitely generated
+  ideals of `R`, condition (4) of Lemma 10.39.5 (tag 00HD, p. 87).
+* *Smooth.* Proposition 10.138.13 (tag 00TN, p. 371) identifies smoothness (tag 00T2)
+  with finite presentation and formal smoothness (tag 00TI). These are the two fields of
+  `Algebra.Smooth R S`. Mathlib defines `Algebra.FormallySmooth R S` by projectivity of the
+  module of Kähler differentials and vanishing of `H1Cotangent R S`.
+  `Algebra.FormallySmooth.iff_comp_surjective` gives the equivalent square-zero lifting test.
+  `Algebra.FormallySmooth.exists_lift` supplies lifts for nilpotent ideals in target algebras
+  in an independent universe.
+* *Smooth at a prime* `q` (Definition 10.137.10, tag 00TB, p. 365) means that some `g ∈ S`
+  outside `q` makes `R → S_g` smooth. In Lean, `S_g` is `Localization.Away g`.
 * *Local homomorphism*: Mathlib's `IsLocalHom f` (an element whose image is a unit is a unit) is,
   for local rings, the condition `f(𝔪_R) ⊆ 𝔪_S` of the source.
 * *Reduced*: no nonzero nilpotent elements; Mathlib's `IsReduced`.
@@ -90,9 +95,9 @@ quotients S/(f_1, …, f_i) is flat over R".
   `algebraMap R S`.
 * `IsLocalHom (algebraMap R S)`: for local rings this is the condition `φ(𝔪_R) ⊆ 𝔪_S` of a local
   homomorphism of local rings (Definition 10.18.1, tag 07BI, p. 37).
-* `Module.Flat R S`: Mathlib asks that `I ⊗_R S → S` be injective for every finitely generated
-  ideal `I`, condition (4) of Lemma 10.39.5 (tag 00HD, p. 87), equivalent there to flatness in
-  the sense of Definition 10.39.1 (tag 00HB, p. 86).
+* By `Module.Flat.iff_rTensor_injective`, `Module.Flat R S` is equivalent to injectivity of
+  `I ⊗_R S → S` for every finitely generated ideal `I`. This is condition (4) of Lemma
+  10.39.5 (tag 00HD, p. 87), equivalent to flatness in Definition 10.39.1 (tag 00HB, p. 86).
 * "The images form a regular sequence in `S/𝔪S`" (Definition 10.68.1, tag 00LF, p. 160, with
   module `S/𝔪S`): (1) `f̄_i` is a nonzerodivisor on
   `(S/𝔪S)/(f̄_1, …, f̄_{i−1}) = S/(𝔪S + (f_1, …, f_{i−1}))`. This is the Lean hypothesis
@@ -135,13 +140,10 @@ a finite type k-algebra." "Let m ⊂ S be a maximal ideal. The following are equ
   Definition 10.60.2 (tag 00KE, p. 140).
 
 *Translation of the conclusion.* Condition (4): `∃ g : S, g ∉ m ∧ Algebra.Smooth k (Localization.Away g)`.
-"Smooth" is Definition 10.137.1 (tag 00T2, p. 361). Mathlib's `Algebra.Smooth k A` is
-`Algebra.FormallySmooth k A` and `Algebra.FinitePresentation k A`. By Proposition 10.138.13 (tag
-00TN, p. 371) Stacks smoothness is "finite presentation and formally smooth", with formal
-smoothness as in Definition 10.138.1 (tag 00TI, p. 368): lifting along square-zero ideals of every
-ring. Mathlib's `FormallySmooth` asks for lifts only into rings in the universe of `A`, here `Type`.
-So Stacks-smooth implies Mathlib-smooth. Difference: only the implication (1) ⟹ (4) is stated;
-(2), (3) and the converse are omitted.
+By Proposition 10.138.13 (tag 00TN, p. 371), smoothness is equivalent to finite presentation
+and formal smoothness. The square-zero lifting property of Definition 10.138.1 (tag 00TI)
+gives `Algebra.FormallySmooth` by `Algebra.FormallySmooth.iff_comp_surjective`. Together with
+finite presentation this gives `Algebra.Smooth`. Lean uses only the implication (1) ⟹ (4).
 
 *Check.* Checked on 8 and 9 December 2026 against
 the PDF `algebra.pdf` of the Stacks Project (text extracted with
@@ -172,17 +174,12 @@ S ⊗_R κ(p) is smooth over κ(p) at the prime corresponding to q". "Then R →
   there is `ḡ ∈ S/𝔭S`, `ḡ ∉ q/𝔭S`, with `(S/𝔭S)_ḡ` smooth over `R/𝔭`. This is the Lean
   hypothesis, with `R/𝔭 → S/𝔭S` Mathlib's `Ideal.Quotient.algebraQuotientMapQuotient`, the map
   induced by `R → S`.
-* Smoothness in (3): the Lean hypothesis is Mathlib's `Algebra.Smooth`, that is
-  `Algebra.FormallySmooth` (lifts into rings in the universe of the algebra, here `Type`) and
-  `Algebra.FinitePresentation`. Stacks smoothness (Definition 10.137.1, tag 00T2, p. 361) is
-  "finite presentation and formally smooth" by Proposition 10.138.13 (tag 00TN, p. 371), with
-  formal smoothness for every ring (Definition 10.138.1, tag 00TI, p. 368). Mathlib's weaker
-  formal smoothness suffices: the proof of Lemma 10.138.7 (tag 031I, p. 369), on which
-  Proposition 10.138.8 (tag 031J, p. 370) and hence 00TN rest, lifts only into `P/J^2` for a
-  polynomial ring `P` over `R/𝔭` mapping onto the algebra, a ring in `Type`.
-* The conclusion, smooth at `q` (Definition 10.137.10, tag 00TB): there is `g ∈ S`, `g ∉ q`, with
-  `S_g = Localization.Away g` smooth over `R`, read as Mathlib's `Algebra.Smooth`, which is implied
-  by Stacks smoothness.
+* In (3), `Algebra.Smooth` gives finite presentation and formal smoothness.
+  `Algebra.FormallySmooth.exists_lift` gives lifts along every square-zero ideal, since
+  such ideals are nilpotent. This gives smoothness by Proposition 10.138.13 (tag 00TN).
+* Smoothness at `q` (tag 00TB) gives `g ∈ S` outside `q` with `S_g = Localization.Away g`
+  smooth over `R`. In this direction tag 00TN and `Algebra.FormallySmooth.iff_comp_surjective`
+  give the two fields of `Algebra.Smooth`.
 * Differences: the Lean form assumes `𝔭` maximal and `R → S` of finite presentation, so it is a
   special case of the printed lemma and follows from it.
 
@@ -225,15 +222,12 @@ theorem stacks_00kq_prop_dim_le_generators_maximal_ideal_holds : stacks_00kq_pro
 *As printed* (verbatim from the PDF). "Let φ : R → S be a ring map. Assume (1) φ is smooth,
 (2) R is reduced. Then S is reduced."
 
-*Translation to `stacks_033b_lem_smooth_over_reduced_is_reduced`.* `φ` is `algebraMap R S` for rings `R S : Type`. "Reduced" (no
-nonzero nilpotents) is Mathlib's `IsReduced`. "Smooth" is Definition 10.137.1 (tag 00T2, p. 361);
-the Lean hypothesis is Mathlib's `Algebra.Smooth R S`, that is `Algebra.FormallySmooth R S` (lifts
-into rings in the universe of `S`, here `Type`) and `Algebra.FinitePresentation R S`. By
-Proposition 10.138.13 (tag 00TN, p. 371) Stacks smoothness is "finite presentation and formally
-smooth" (Definition 10.138.1, tag 00TI, p. 368, lifts into every ring). Mathlib's hypothesis
-implies it: the proof of Lemma 10.138.7 (tag 031I, p. 369), on which Proposition 10.138.8 (tag
-031J, p. 370) and hence 00TN rest, lifts only into `P/J^2` with `P = R[S]` a polynomial ring, a
-ring in `Type`. With this reading the Lean form is the lemma as printed, with no difference.
+*Translation to `stacks_033b_lem_smooth_over_reduced_is_reduced`.* The map `φ` is
+`algebraMap R S`. The hypothesis `Algebra.Smooth R S` gives finite presentation and formal
+smoothness. By `Algebra.FormallySmooth.exists_lift` we have lifts along every square-zero
+ideal (tag 00TI), so Proposition 10.138.13 (tag 00TN) gives smoothness in the sense of
+the source. Reducedness of both rings is expressed by `IsReduced`. The lemma and the Lean
+statement apply without a Noetherian hypothesis.
 
 *Check.* Checked on 8 and 9 December 2026 against
 the PDF `algebra.pdf` of the Stacks Project (text extracted with
