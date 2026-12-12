@@ -1,19 +1,24 @@
 # Geometric symmetry groups of union cones
 
 The [catalogue](../geometric_symmetry_catalogue.md) of 12 December 2026
-gives 159 triples and 18 sets of invariants. The goal is to identify
+gives 159 triples. The [group identifications](../geometric_symmetry_groups.md)
+give the 18 conjugacy classes, their central quotients and the actions
+on their unipotent radicals. The goal is to identify
 geometric symmetry groups and their Weyl actions, with explicit checks
 of when the calculated equations suffice for the tangent cone. The
 [CSV](../../checks/geometric_symmetry_catalogue.csv) records the result
 for each triple. The group calculation is complete on all 159 quadratic
 models. Full cone proofs apply to the 29 selected LR-two examples and
-the three alternating examples. The other 127 entries remain open at
-the level of the full cone.
+the three alternating examples. Seven more full identifications use
+Theorem 2.3 of the 8 December factorization note. This leaves 120
+entries open at the level of the full cone.
 
 Branch `codex/geometric-group-search`, code commit `7749b2ad536c04adeb65fa6203cea05eadd633e0`.
 The alternating-cone proof and code are at `1750b75bdb468aea3bedacd2afe5352d2784fbd3`.
 The catalogue and checks are at `65bb8986aa3db94ad675644d71301dbc87e693cb`.
-This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, both proof
+The group presentations, updated CSV and strip proofs are at
+`79b0e3719bd78266d820d5d72987109963d8c356`.
+This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, the proof
 notes and this progress note. It adds no Lean statements, proofs or
 admissions. The results use SageMath 10.9 and written proofs.
 
@@ -190,6 +195,41 @@ Each bidegree reserves 32 evaluations to test the relations. The linear
 and quadratic spaces agreed after restriction in both characteristics,
 with ranks (2,35) and (3,91). These are finite-field checks. They give
 no certificate of generation in higher degrees.
+
+## Group identifications
+
+A fresh four-batch calculation in the same order reproduced every
+original column of the catalogue. The new fields give the Levi group,
+the dimensions of the lower central series of the unipotent radical
+and the group formula. The following checks passed in SageMath 10.9
+with the four input batches named as above.
+
+```sh
+sage -python -B tools/gsg_groups.py --from-jsonl gsgpart*.jsonl > groups.json
+sage -python -B checks/gsg_group_presentations.py groups.json --from-jsonl gsgpart*.jsonl
+sage -python -B checks/gsg_strip_cones.py
+```
+
+All 159 substitutions into the representative ideals were invertible
+and preserved the quadratic row spaces. The independent check
+regenerated the Lie algebras and enumerated the finite matrix
+complements in all 18 cases. Replaying the original batches gave the
+same matrices as the fresh calculation. The actions check passed for
+all 159. Two Weyl generating sets changed after reordering the graph
+colors. Direct comparison of the generated permutation groups gave
+equality in both cases. The examples and hexagon checks, Ruff and
+`bash scripts/audit.sh` passed.
+
+For the vertical strips in four and five occupied columns the scheme
+check verified equality of the two leading ideals over the rationals,
+with 147 and 379 minimal monomials respectively. This gives the full
+ideals at the origins of the graph closures. The passage to triples
+uses the written Theorem 2.3(i)–(iii) of
+`hidden_structure_2/ktt_tangent_cones_note.tex` (8 December 2026).
+The resulting formulas apply to the whole stated hook and vertical-strip
+families. Six catalogue entries have four columns and one has five.
+The other 55 entries at 34/83 only have model identifications. The
+group note records the source digests, precise theorem input and proof.
 
 ## Method and open question
 
