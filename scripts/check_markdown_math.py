@@ -68,6 +68,9 @@ def compare(path, source, document):
     for line, _, tex in source:
         if re.search(r"\\operatorname\b", tex):
             errors.append(f"{path}:{line} GitHub rejects \\operatorname")
+        # A tag-like sequence can reach the renderer intact and then be truncated.
+        if re.search(r"<[A-Za-z]", tex):
+            errors.append(f"{path}:{line} use spaces around < in inequalities")
     matcher = difflib.SequenceMatcher(None, want, got, autojunk=False)
     for kind, i, j, k, end in matcher.get_opcodes():
         if kind == "equal":

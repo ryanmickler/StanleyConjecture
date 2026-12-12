@@ -145,8 +145,10 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   (``$`J_\mu\,J_\nu`$``) or a fenced `math` block for a display. This
   overrides the one-line display rule for those blocks. In particular,
   protect thin spaces, escaped braces, number signs and matrix or alignment
-  row breaks. Keep math out of link labels. In lists, use a short protected
-  inline expression or move the display outside the list.
+  row breaks. Put spaces around less-than signs, as in `k < n`. GitHub
+  can drop the upper bound when it reads `<n` as markup. Keep math out of
+  link labels. In lists, use a short protected inline expression or move
+  the display outside the list.
 - Use supported commands such as `\mathrm{tr}` for named operators and
   `\lVert` and `\rVert` for norms. GitHub rejects `\operatorname`.
   See [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions).

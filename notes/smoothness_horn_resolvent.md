@@ -59,9 +59,9 @@ has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../StanleyConj/SmoothHornSupport.lean#L125)
 using the Horn criterion.
 
-For a $k$-subset $`I=\{i_1<\cdots<i_k\}`$ of $`\{1,\ldots,n\}`$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
+For a $k$-subset $`I=\{i_1 < \cdots < i_k\}`$ of $`\{1,\ldots,n\}`$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
 
-$$ \lambda(K)\le\mu(I)+\nu(J),\qquad c^{\pi(K)}_{\pi(I),\pi(J)}>0,\quad 1\le k<n. $$
+$$ \lambda(K)\le\mu(I)+\nu(J),\qquad c^{\pi(K)}_{\pi(I),\pi(J)}>0,\quad 1\le k < n. $$
 
 We use [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (10), Theorems 11–12, (18) and Theorem 17, pp. 5, 14–15, 32](https://arxiv.org/pdf/math/9908012v3#page=14). For partitions of length at most $n$ satisfying the size equality, these inequalities characterize positivity of the Littlewood–Richardson coefficient and equivalently existence of Hermitian matrices with spectra $\mu,\nu,\lambda$ such that the first two sum to the third. The involution on symmetric functions gives simultaneous conjugation invariance. [Gutschwager, v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records this known symmetry without proof. We also use [Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II*, v2, §6.1, p. 26](https://arxiv.org/pdf/math/0107011v2#page=26). They prove Fulton's conjecture that stretching every part by the same positive integer preserves multiplicity one. By transposing, repeating every row the same number of times also preserves multiplicity one.
 
@@ -76,7 +76,7 @@ deformations.
 On a chart let $R$ be the output tautological algebra, locally free of rank $N$. In its $k$-fold tensor power over the chart ring write $x_j,y_j$ for the two coordinate classes in slot $j$. Choose $k$ polynomials $f_i$ in the first input ideal and $k$ polynomials $g_i$ in the second, with coefficients regular on the chart. Use an indeterminate $t$ and independent variables $z_j$. Form the polynomial
 
 ```math
-B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i<j}(z_j-z_i)}.
+B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i < j}(z_j-z_i)}.
 ```
 
 Each determinant is divisible by the Vandermonde, so $B$ still contains one Vandermonde factor. Division is performed before evaluation. Consider the Laurent expansion at infinity
@@ -95,9 +95,9 @@ $$ \prod_{r\in K}p_{\lambda,r}(t)\ \mid\ \prod_{i\in I}p_{\mu,i}(t)\prod_{j\in J
 
 **Proof.** In Lemma 1 use the selected row relations of the two inputs. These are restrictions of chart sections obtained by subtracting the normal form of each boundary monomial, so Lemma 1 applies even to a nonreduced base. After factoring the row polynomials out of the determinants, the remaining polynomial is
 
-$$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i<j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
+$$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i < j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
 
-Here $`J=\{j_1<\cdots<j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1<\cdots<r_k\}`$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
+Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
 
 $$ \bigotimes_{s=1}^k x^{\lambda_{r_s}-1}y^{r_s-1}. $$
 
