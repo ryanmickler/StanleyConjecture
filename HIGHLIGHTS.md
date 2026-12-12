@@ -200,14 +200,18 @@ for the empty triple, take $H=E$.
 
 **Sum.** If $T=A+B$, form the intersections in the common row coordinates.
 
-$$ H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr). $$
+```math
+H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr).
+```
 
 **Transpose.** If $T=V^t$, let $M$ be the block diagonal matrix of the three
 shapes of $T$, with rows and columns indexed as in their diagrams.
 A box of arm at least $a$ and leg at least $\ell$ gives an entry $+1$
 on either input and $-1$ on the output. All other entries are zero.
 
-$$ H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace. $$
+```math
+H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace.
+```
 
 </details>
 
@@ -787,12 +791,12 @@ Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
 common scalar matrices. Write d for the dimension of the shear parameter space.
 The group of complex linear symmetries of the scheme tangent cone of Y at zero is
 
-$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $
+$$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $$
 
 [`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
 this group. After removing changes of bases and simultaneous transposition, the map is
 
-$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $
+$$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $$
 
 The scalars v and w are nonzero, ℓ is any linear functional, N is any constant
 matrix and R is the trace gradient of a linear combination of the 2 × 2 minors

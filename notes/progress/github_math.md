@@ -38,7 +38,9 @@ The merge with `a81c246` keeps the README from `main`. The Petersen formula
 now appears in [the highlights](../../HIGHLIGHTS.md#micklers-26-term-petersen-sum),
 where the math fence preserves its set braces. The new sum and transpose
 equations in the diagram construction were missing from GitHub’s math
-output on `main`. Both now appear outside the list, with explicit brace
-commands for the transpose. The four geometry notes retain their reviewed
-contents. Check the rendered equations on the integrated revision before
-marking the PR ready.
+output on `main`. At `3cffb7b`, GitHub Preview still showed the raw TeX
+inside the disclosure, so the two equations now use math fences. The two
+displays in the hook matrix cone section also need double delimiters.
+The four geometry notes retain their reviewed contents. The comparison
+also finds discrepancies in other notes added to `main` since #15.
+Keep those separate from the README conflict resolution.
