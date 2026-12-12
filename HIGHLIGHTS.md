@@ -237,12 +237,20 @@ counts concerns common diagrams. The Jack identity alone is a separate question.
 
 ### Jack Stanley sums
 
+[The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
+proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
+norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
+coefficient times the three hook products. Supplying this proof of
+`JackAtOne` leaves `StanleyDegeneration` as the remaining hypothesis
+in the Stanley sum theorems. The two admissions for `unionJack` include
+the local arguments in Theorems A.2 and A.6 of the merged union note.
+
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every size-matched triple. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
-Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use two cited results left as
-`sorry`: the product of the strata classes and Nakajima's fixed-point theorem.
+Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use the two admissions
+for `unionJack`, the product of stratum classes and the translated Jack fixed-point formula.
 
 ## Macdonald Laurent and pivot congruences
 
@@ -835,8 +843,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
   (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
-* Statement (W), `StanleyDegeneration` and `JackAtOne` remain explicit hypotheses in
-  the results using them.
+* Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules
