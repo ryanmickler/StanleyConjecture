@@ -18,9 +18,40 @@ The alternating-cone proof and code are at `1750b75bdb468aea3bedacd2afe5352d2784
 The catalogue and checks are at `65bb8986aa3db94ad675644d71301dbc87e693cb`.
 The group presentations, updated CSV and strip proofs are at
 `79b0e3719bd78266d820d5d72987109963d8c356`.
+The [uniform strip proof](../strip_gsg.md) and the additional checks are at
+`f9ffd46e558a9efe66b835887a99368d0876a7ed`.
 This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, the proof
 notes and this progress note. It adds no Lean statements, proofs or
 admissions. The results use SageMath 10.9 and written proofs.
+
+## Uniform GSG theorem, 12 December 2026
+
+For the hook input and every LR coefficient C ≥ 3 the group formula
+of the catalogue holds with n = C + 1. The proof uses Lemma 5.2 and
+Theorem 2.3 of the 8 December factorization note for the strip criterion
+and the reduction from triples to the matrix cone. It proves the matrix
+result directly. The class of ab detected over the dual numbers forces
+the relation between the scalar actions. The shears preserve the full
+ideal by the Poisson bracket and the equations of the two linear
+components. The proof also gives the full quadratic ideal, the four
+filtration quotients and the K-polynomial identity of §7 of the zeta
+report. These are written arguments. There is no new Lean result,
+admission or change of status for the 120 other catalogue entries.
+
+The following SageMath 10.9 checks passed.
+
+```sh
+sage -python -B checks/gsg_strip_groups.py
+sage -python -B checks/gsg_strip_cones.py
+```
+
+The first computes the stabilizers of the quadrics for n from 4 through
+7, giving dimensions 101, 201, 370 and 638 and ranks 9, 11, 13 and 15.
+All four Weyl orders and weight orbit sizes matched. The second rechecked
+the scheme calculations at n = 4 and 5. Ruff, the repository audit and
+the Markdown checks passed. For review the group argument in §§1–3 is
+independent of the incidence lemma in §4. The latter is needed for
+the stronger scheme presentation and filtration in §§4–5.
 
 ## Running the search
 
@@ -270,7 +301,7 @@ they shift a finite set of weights by a fixed nonzero character. Their
 exponentials and the torus generate the identity component. The diagonal
 group and the normalizer lifts then account for every component.
 
-The next target is the 40-coordinate signed hexagon case. Determine
+The next catalogue target is the 40-coordinate signed hexagon case. Determine
 whether the additional quadric in the radical belongs to the actual
 initial ideal. Independently, compute the first missing equations for
 `311 4321 54321` and test which elements of the order-115,200 group
