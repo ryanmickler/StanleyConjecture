@@ -11,6 +11,7 @@ case in two ways. The direct formulation uses only the Macdonald Pieri rule.
 The factorized formulation uses `macPair_hook21_eq_window` and leaves just
 the sign of a normalized lattice polynomial. It uses a combined product for
 the exterior and observers and thus does not require `MacLink`.
+`Hook21BddTarget` proves the window sign and assembles the family theorem.
 -/
 
 open SymFun

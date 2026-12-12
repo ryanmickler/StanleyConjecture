@@ -321,6 +321,13 @@ import StanleyConj.Hook21BddPieces
 import StanleyConj.Hook21BddMonomial
 import StanleyConj.Hook21BddConeTotal
 import StanleyConj.Hook21BddPartition
+import StanleyConj.Hook21BddExchange
+import StanleyConj.Hook21BddExclusions
+import StanleyConj.Hook21BddPivotExchange
+import StanleyConj.Hook21BddRank
+import StanleyConj.Hook21BddMatching
+import StanleyConj.Hook21BddBalance
+import StanleyConj.Hook21BddTarget
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21Pieri

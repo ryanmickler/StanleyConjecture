@@ -196,9 +196,10 @@ theorem PMacF_eq_pathSeries (hL : LShaped μ lam k) :
   field_simp
   ring
 
-/-- The remaining character identity for the specific rational function
-(2) and its physical labels. This asks for the expansion of §3–6 in
-`notes/bdd_hook_fan.md` before multiplying by the ambient product. -/
+/-- The balanced expansion of (2) with the physical labels, before
+multiplying by the ambient product. `HookFan.WindowExpansion_holds` in
+`Hook21BddTarget` proves this identity by §§3–6 of our
+`notes/bdd_hook_fan.md`, commit `fd0360d`. -/
 def WindowExpansion : Prop :=
   ∀ (μ lam : YoungDiagram) (k m : ℕ) (hn : (KTT.stripCols μ lam).card = m + 1),
     LShaped μ lam k → Nonempty (ConeSum m (physicalLabel hn k) (pathSeries hn k))

@@ -11,8 +11,9 @@ negative characters gives ordinary monomials. No unimodularity is needed.
 
 We use ordinary hooks `1-h` throughout. The ambient product in this
 convention is `(-1)^m ∏ (1-h)`, where `m = n-1`. Inside the cone exactly
-`m` reversed labels change the sign back. The construction of the cones
-and the identity with the residue sum remain explicit hypotheses.
+`m` reversed labels change the sign back. The construction in
+`Hook21BddPartition` and the sign counts in `Hook21BddBalance` provide
+this expansion for the physical labels in `Hook21BddTarget`.
 -/
 
 open SymFun
