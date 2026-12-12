@@ -9,7 +9,8 @@ Claim K at every size-matched triple (`UnionMacAll`, Proposition C.2 of
 with `corrRestrK`, the specialized cone numerator relative to the chart tangent space.
 Two triples have the same normalized pairing if their `corrRestrK` values are specializations
 of the same weighted ideal and their specializations differ by a compatible Weyl action.
-The comparisons with that ideal are explicit hypotheses.
+The comparisons with that ideal are explicit hypotheses. The proof of
+`UnionMacAll` is available as `unionMacAll` from `UnionFKTheorem.lean`.
 -/
 
 open MvPolynomial SymFun
@@ -17,12 +18,6 @@ open MvPolynomial SymFun
 namespace UnionCorr
 
 noncomputable section
-
-/-- Claim K at every size-matched triple, including off the union.
-This uses the existing proof of Claim K and off-union vanishing from Statement `F_K`. -/
-theorem unionMacAll : UnionMacAll :=
-  (unionMacAllIff (tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly)).mpr
-    ⟨unionMac, offUnionVanish⟩
 
 /-- The signed monomial in Claim K. -/
 def macClaimKFactor (μ ν lam : YoungDiagram) : QQt :=

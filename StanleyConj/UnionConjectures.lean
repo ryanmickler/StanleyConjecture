@@ -27,7 +27,8 @@ charts of `UnionChart.lean`. For a triple `T = (μ, ν; λ)` with `N = |λ| = |�
   (`jackForm_jackJ_self`, `JackLimitMain.lean`), both proved.
 * **Conjecture 2** (`UnionMac`; Claim K, note eq. (2.2)): for every triple with `I_T ∈ 𝔏`,
   `G_T = (-1)^N ∏_{b∈μ} q^{arm b} ∏_{b∈ν} q^{arm b} ∏_{b∈λ} t^{leg b + 1} · 𝒦(TC_T)` at `u = q`,
-  `v = 1/t`. The sign and the monomial were read off from five triples.
+  `v = 1/t`. `unionMac` in `UnionFKTheorem.lean` proves this from Statement F_K via
+  Proposition C.2 of the note. `unionMacAll` gives the same identity at every size-matched triple.
 * **Claim D** (`UnionDim`; note §10): for every line `ℓ` the triples of `𝔏_{r,s}` whose three
   subschemes are supported on `ℓ` form a set of dimension at most `r + s`. A subscheme with ideal
   `I` is supported on `ℓ = {a x + b y + c = 0}` exactly when `a x + b y + c` is nilpotent on

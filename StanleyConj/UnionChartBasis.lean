@@ -3,8 +3,8 @@ import StanleyConj.UnionChart
 /-!
 # Haiman's chart: ideals with a monomial basis and commuting matrices
 
-This file proves that the points of Haiman's chart `U_μ` of the Hilbert scheme are the ideals with
-a monomial basis, described by pairs of commuting matrices. The source is
+This file identifies the `R`-points of Haiman's chart `U_μ` with ideals in `R[x, y]` with a
+prescribed monomial basis, for a commutative ring `R`. For `R = ℂ` the source is
 `union_correspondence_note.tex` (`stanley/hidden_structure_2/`, version of 7 December 2026, ours and
 unpublished), Proposition 10.1, Step 2, and M. Haiman, *t,q-Catalan numbers and the Hilbert
 scheme*, Discrete Math. 193 (1998), Propositions 2.1 and 2.4. Let `U_μ` be the set of the ideals
@@ -32,13 +32,15 @@ namespace UnionCorr
 
 noncomputable section
 
-/-- The monomial `x^j y^i` of the cell `(i, j)`. -/
-def cellMono (c : ℕ × ℕ) : Plane := X 0 ^ c.2 * X 1 ^ c.1
+variable {R : Type*} [CommRing R]
 
-/-- The monomials of `μ` form a basis of `ℂ[x, y]/I`. -/
-def MonomialBasisOf (μ : YoungDiagram) (I : Ideal Plane) : Prop :=
-  LinearIndependent ℂ (fun c : Cell μ => Ideal.Quotient.mk I (cellMono c.1)) ∧
-    Submodule.span ℂ (Set.range fun c : Cell μ => Ideal.Quotient.mk I (cellMono c.1)) = ⊤
+/-- The monomial `x^j y^i` of the cell `(i, j)`. -/
+def cellMono (c : ℕ × ℕ) : MvPolynomial (Fin 2) R := X 0 ^ c.2 * X 1 ^ c.1
+
+/-- The monomials of `μ` form a basis of `R[x, y]/I`. -/
+def MonomialBasisOf (μ : YoungDiagram) (I : Ideal (MvPolynomial (Fin 2) R)) : Prop :=
+  LinearIndependent R (fun c : Cell μ => Ideal.Quotient.mk I (cellMono c.1)) ∧
+    Submodule.span R (Set.range fun c : Cell μ => Ideal.Quotient.mk I (cellMono c.1)) = ⊤
 
 namespace ChartBasis
 
@@ -50,16 +52,18 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- For square matrices `A`, `B`, the monomial `a x^{d_0} y^{d_1}` evaluates to
 `a A^{d_0} B^{d_1}`. -/
-theorem evalPair_monomial (A B : Matrix n n ℂ) (d : Fin 2 →₀ ℕ) (a : ℂ) :
+theorem evalPair_monomial (A B : Matrix n n R) (d : Fin 2 →₀ ℕ) (a : R) :
     evalPair A B (monomial d a) = a • (A ^ d 0 * B ^ d 1) :=
   sum_monomial_eq (zero_smul _ _)
 
 /-- Evaluation at a pair of square matrices is additive: `(f + g)(A, B) = f(A, B) + g(A, B)`. -/
-theorem evalPair_add (A B : Matrix n n ℂ) (f g : Plane) :
+theorem evalPair_add (A B : Matrix n n R) (f g : MvPolynomial (Fin 2) R) :
     evalPair A B (f + g) = evalPair A B f + evalPair A B g :=
   Finsupp.sum_add_index' (fun _ => zero_smul _ _) (fun _ _ _ => add_smul _ _ _)
 
-theorem evalPair_mul {A B : Matrix n n ℂ} (h : Commute A B) (f g : Plane) :
+/-- For commuting matrices, substitution into a plane polynomial respects multiplication. This
+supplies the multiplicative part of the chart evaluation homomorphism. -/
+theorem evalPair_mul {A B : Matrix n n R} (h : Commute A B) (f g : MvPolynomial (Fin 2) R) :
     evalPair A B (f * g) = evalPair A B f * evalPair A B g := by
   refine induction_on' f (fun d a => ?_) (fun p q hp hq => ?_)
   · refine induction_on' g (fun e b => ?_) (fun p q hp hq => ?_)
@@ -72,8 +76,9 @@ theorem evalPair_mul {A B : Matrix n n ℂ} (h : Commute A B) (f g : Plane) :
     · rw [mul_add, evalPair_add, evalPair_add, hp, hq, mul_add]
   · rw [add_mul, evalPair_add, evalPair_add, hp, hq, add_mul]
 
-/-- For commuting matrices `A`, `B`, the map `f ↦ f(A, B)` as a homomorphism of `ℂ`-algebras. -/
-def evalHom {A B : Matrix n n ℂ} (h : Commute A B) : Plane →ₐ[ℂ] Matrix n n ℂ where
+/-- For commuting matrices `A`, `B`, the map `f ↦ f(A, B)` as a homomorphism of `R`-algebras. -/
+def evalHom {A B : Matrix n n R} (h : Commute A B) :
+    MvPolynomial (Fin 2) R →ₐ[R] Matrix n n R where
   toFun := evalPair A B
   map_one' := by
     rw [← C_1, C_apply, evalPair_monomial]; simp
@@ -83,38 +88,42 @@ def evalHom {A B : Matrix n n ℂ} (h : Commute A B) : Plane →ₐ[ℂ] Matrix 
     exact Finsupp.sum_zero_index
   map_add' := evalPair_add A B
   commutes' a := by
-    show evalPair A B (algebraMap ℂ Plane a) = _
+    show evalPair A B (algebraMap R (MvPolynomial (Fin 2) R) a) = _
     rw [MvPolynomial.algebraMap_eq, C_apply, evalPair_monomial, Algebra.algebraMap_eq_smul_one]
     simp
 
 /-- The homomorphism `evalHom h` sends `f` to `f(A, B)`. -/
-theorem evalHom_apply {A B : Matrix n n ℂ} (h : Commute A B) (f : Plane) :
+theorem evalHom_apply {A B : Matrix n n R} (h : Commute A B) (f : MvPolynomial (Fin 2) R) :
     evalHom h f = evalPair A B f := rfl
 
 /-- For commuting `A`, `B`, the evaluation `f ↦ f(A, B)` sends `x` to `A`. -/
-theorem evalHom_X0 {A B : Matrix n n ℂ} (h : Commute A B) : evalHom h (X 0) = A := by
+theorem evalHom_X0 {A B : Matrix n n R} (h : Commute A B) : evalHom h (X 0) = A := by
   rw [evalHom_apply, X, evalPair_monomial]; simp
 
 /-- For commuting `A`, `B`, the evaluation `f ↦ f(A, B)` sends `y` to `B`. -/
-theorem evalHom_X1 {A B : Matrix n n ℂ} (h : Commute A B) : evalHom h (X 1) = B := by
+theorem evalHom_X1 {A B : Matrix n n R} (h : Commute A B) : evalHom h (X 1) = B := by
   rw [evalHom_apply, X, evalPair_monomial]; simp
 
 end EvalPair
 
 section Chart
 
-variable {μ : YoungDiagram} {z : ChartVar μ → ℂ}
+variable {μ : YoungDiagram} {z : ChartVar μ → R}
 
 /-- The coordinate `x` or `y` of the plane. -/
-def dirVar : Dir → Plane
+def dirVar : Dir → MvPolynomial (Fin 2) R
   | .x => X 0
   | .y => X 1
 
-theorem cellMono_step (d : Dir) (c : ℕ × ℕ) : cellMono (step d c) = dirVar d * cellMono c := by
+/-- Stepping one cell in a coordinate direction multiplies its monomial by the corresponding plane
+variable. -/
+theorem cellMono_step (d : Dir) (c : ℕ × ℕ) :
+    cellMono (R := R) (step d c) = dirVar d * cellMono c := by
   cases d <;> simp only [cellMono, step, dirVar] <;> ring
 
 /-- The map `f ↦ f(X(z), Y(z))` for a point `z` of the chart. -/
-abbrev ev (hz : IsChartPoint μ z) : Plane →ₐ[ℂ] Matrix (Cell μ) (Cell μ) ℂ := evalHom hz
+abbrev ev (hz : IsChartPoint μ z) : MvPolynomial (Fin 2) R →ₐ[R] Matrix (Cell μ) (Cell μ) R :=
+  evalHom hz
 
 /-- At a point `z` of the chart `U_μ`, the evaluation `f ↦ f(X(z), Y(z))` sends the coordinate
 `x` (or `y`) to the matrix `X(z)` (or `Y(z)`). -/
@@ -171,18 +180,19 @@ theorem ev_cellMono_mulVec (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (
   exact hx j hc
 
 /-- The linear map `f ↦ f(X(z), Y(z)) e_{(0,0)}`. -/
-def phi (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) : Plane →ₗ[ℂ] (Cell μ → ℂ) where
+def phi (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) :
+    MvPolynomial (Fin 2) R →ₗ[R] (Cell μ → R) where
   toFun f := ev hz f *ᵥ Pi.single ⟨(0, 0), h0⟩ 1
   map_add' f g := by simp only [map_add, Matrix.add_mulVec]
   map_smul' a f := by simp only [map_smul, Matrix.smul_mulVec, RingHom.id_apply]
 
 /-- The map `phi` sends `f` to `f(X(z), Y(z)) e_{(0,0)}`. -/
-theorem phi_apply (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (f : Plane) :
+theorem phi_apply (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (f : MvPolynomial (Fin 2) R) :
     phi hz h0 f = ev hz f *ᵥ Pi.single ⟨(0, 0), h0⟩ 1 := rfl
 
 /-- At a point `z` of the chart `U_μ`, the map `phi` sends the combination `Σ_c g_c m_c` of the
 monomials of `μ` to the vector `g`. -/
-theorem phi_sum (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (g : Cell μ → ℂ) :
+theorem phi_sum (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (g : Cell μ → R) :
     phi hz h0 (∑ c, g c • cellMono c.1) = g := by
   rw [map_sum]
   simp only [map_smul, phi_apply, ev_cellMono_mulVec]
@@ -191,7 +201,8 @@ theorem phi_sum (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (g : Cell μ
 
 /-- The kernel of `phi` is `I(z)`: if `f(X, Y) e_{(0,0)} = 0`, then
 `f(X, Y) e_c = m_c(X, Y) f(X, Y) e_{(0,0)} = 0` for every cell `c`. -/
-theorem mem_pointIdeal_iff (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (f : Plane) :
+theorem mem_pointIdeal_iff (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells)
+    (f : MvPolynomial (Fin 2) R) :
     f ∈ pointIdeal μ z ↔ phi hz h0 f = 0 := by
   rw [pointIdeal_eq_ker hz, RingHom.mem_ker, phi_apply]
   constructor
@@ -208,10 +219,10 @@ theorem mem_pointIdeal_iff (hz : IsChartPoint μ z) (h0 : (0, 0) ∈ μ.cells) (
 
 /-- The class modulo `I` of a combination `Σ_c g_c m_c` of the monomials of `μ` is the
 combination `Σ_c g_c [m_c]` of their classes. -/
-theorem mk_sum (I : Ideal Plane) (g : Cell μ → ℂ) :
+theorem mk_sum (I : Ideal (MvPolynomial (Fin 2) R)) (g : Cell μ → R) :
     Ideal.Quotient.mk I (∑ c, g c • cellMono c.1) =
       ∑ c, g c • Ideal.Quotient.mk I (cellMono c.1) := by
-  rw [← Ideal.Quotient.mkₐ_eq_mk ℂ, map_sum]
+  rw [← Ideal.Quotient.mkₐ_eq_mk R, map_sum]
   simp only [map_smul]
 
 /-- `x · m_c ≡ Σ_b X(z)_{bc} m_b` and `y · m_c ≡ Σ_b Y(z)_{bc} m_b` modulo `I(z)`. -/
@@ -230,29 +241,35 @@ end Chart
 
 section Quotient
 
-variable {μ : YoungDiagram} {I : Ideal Plane}
+variable {μ : YoungDiagram} {I : Ideal (MvPolynomial (Fin 2) R)}
 
-/-- The matrix of multiplication by `x` or `y` on `ℂ[x, y]/I` in the basis `bas`. -/
-def multMat (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)) (d : Dir) : Matrix (Cell μ) (Cell μ) ℂ :=
-  LinearMap.toMatrixAlgEquiv bas (Algebra.lmul ℂ (Plane ⧸ I) (Ideal.Quotient.mk I (dirVar d)))
+/-- The matrix of multiplication by `x` or `y` on `R[x, y]/I` in the basis `bas`. -/
+def multMat (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I)) (d : Dir) :
+    Matrix (Cell μ) (Cell μ) R :=
+  LinearMap.toMatrixAlgEquiv bas
+    (Algebra.lmul R (MvPolynomial (Fin 2) R ⧸ I) (Ideal.Quotient.mk I (dirVar d)))
 
-theorem multMat_apply (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)) (d : Dir) (b c : Cell μ) :
+/-- The entry in row `b`, column `c` of the multiplication matrix is the `b`-coordinate of the
+variable times the `c`-th basis element. -/
+theorem multMat_apply (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I))
+    (d : Dir) (b c : Cell μ) :
     multMat bas d b c = bas.repr (Ideal.Quotient.mk I (dirVar d) * bas c) b := by
   rw [multMat, LinearMap.toMatrixAlgEquiv_apply]
   rfl
 
-theorem multMat_commute (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)) :
+/-- Multiplication by the two plane variables commutes in any basis of the quotient algebra. -/
+theorem multMat_commute (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I)) :
     Commute (multMat bas .x) (multMat bas .y) := by
   show multMat bas .x * multMat bas .y = multMat bas .y * multMat bas .x
   simp only [multMat, ← map_mul, mul_comm]
 
 /-- The point of the chart space whose coordinates are the free entries of `multMat bas`. -/
-def multZ (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)) : ChartVar μ → ℂ :=
+def multZ (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I)) : ChartVar μ → R :=
   fun v => multMat bas v.1.1 v.1.2.1 v.1.2.2
 
 /-- For the basis of the classes of the monomials of `μ`, `mulMat μ (multZ bas)` is the matrix of
 multiplication by `x` or `y`. -/
-theorem mulMat_multZ (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I))
+theorem mulMat_multZ (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I))
     (hbas : ∀ c, bas c = Ideal.Quotient.mk I (cellMono c.1)) (d : Dir) :
     mulMat μ (multZ bas) d = multMat bas d := by
   ext b c
@@ -264,7 +281,9 @@ theorem mulMat_multZ (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I))
   · simp only [mulMat, dif_pos h]
     rfl
 
-theorem ext_of_mulMat {z z' : ChartVar μ → ℂ} (h : ∀ d, mulMat μ z d = mulMat μ z' d) :
+/-- The two multiplication matrices determine all chart coordinates, since each free coordinate
+occurs as a specified matrix entry. -/
+theorem ext_of_mulMat {z z' : ChartVar μ → R} (h : ∀ d, mulMat μ z d = mulMat μ z' d) :
     z = z' := by
   funext ⟨⟨d, b, c⟩, hv⟩
   have := congrFun (congrFun (h d) b) c
@@ -272,11 +291,12 @@ theorem ext_of_mulMat {z z' : ChartVar μ → ℂ} (h : ∀ d, mulMat μ z d = m
 
 /-- If the matrices of `z` are the matrices of `x` and `y` on `ℂ[x, y]/I`, then `I(z) = I`: both
 are the kernel of `f ↦` (the matrix of multiplication by `f` on `ℂ[x, y]/I`). -/
-theorem pointIdeal_of_eq_multMat (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)) {z : ChartVar μ → ℂ}
+theorem pointIdeal_of_eq_multMat (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I))
+    {z : ChartVar μ → R}
     (hz : IsChartPoint μ z) (h : ∀ d, mulMat μ z d = multMat bas d) : pointIdeal μ z = I := by
   rw [pointIdeal_eq_ker hz]
   have key : ev hz = (LinearMap.toMatrixAlgEquiv bas).toAlgHom.comp
-      ((Algebra.lmul ℂ (Plane ⧸ I)).comp (Ideal.Quotient.mkₐ ℂ I)) := by
+      ((Algebra.lmul R (MvPolynomial (Fin 2) R ⧸ I)).comp (Ideal.Quotient.mkₐ R I)) := by
     apply MvPolynomial.algHom_ext
     intro i
     fin_cases i
@@ -290,8 +310,8 @@ theorem pointIdeal_of_eq_multMat (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I)
 
 /-- If `I(z) = I`, then the matrices of `z` are the matrices of `x` and `y` on `ℂ[x, y]/I` in the
 basis of the classes of the monomials of `μ`. -/
-theorem mulMat_eq_multMat (bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I))
-    (hbas : ∀ c, bas c = Ideal.Quotient.mk I (cellMono c.1)) {z : ChartVar μ → ℂ}
+theorem mulMat_eq_multMat (bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I))
+    (hbas : ∀ c, bas c = Ideal.Quotient.mk I (cellMono c.1)) {z : ChartVar μ → R}
     (hz : IsChartPoint μ z) (hzI : pointIdeal μ z = I) (d : Dir) :
     mulMat μ z d = multMat bas d := by
   ext b c
@@ -307,9 +327,9 @@ end Quotient
 end ChartBasis
 
 /-- **Step 2, from the matrices to the ideal.** For a point `z` of the chart `U_μ`, the monomials
-of `μ` form a basis of `ℂ[x, y]/I(z)`, and `x · m_c ≡ Σ_b X(z)_{bc} m_b`,
+of `μ` form a basis of `R[x, y]/I(z)`, and `x · m_c ≡ Σ_b X(z)_{bc} m_b`,
 `y · m_c ≡ Σ_b Y(z)_{bc} m_b` modulo `I(z)`. -/
-theorem chart_monomialBasis (μ : YoungDiagram) (z : ChartVar μ → ℂ) (hz : IsChartPoint μ z) :
+theorem chart_monomialBasis (μ : YoungDiagram) (z : ChartVar μ → R) (hz : IsChartPoint μ z) :
     MonomialBasisOf μ (pointIdeal μ z) ∧
       ∀ c : Cell μ,
         X 0 * cellMono c.1 - ∑ b : Cell μ, C (mulMat μ z .x b c) * cellMono b.1 ∈
@@ -336,7 +356,7 @@ theorem chart_monomialBasis (μ : YoungDiagram) (z : ChartVar μ → ℂ) (hz : 
       exact Submodule.sum_mem _ fun c _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨c, rfl⟩)
     · have : IsEmpty (Cell μ) :=
         ⟨fun c => h0 (μ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) c.2)⟩
-      have h1 : (1 : Plane) ∈ pointIdeal μ z :=
+      have h1 : (1 : MvPolynomial (Fin 2) R) ∈ pointIdeal μ z :=
         Ideal.subset_span (show evalPair _ _ 1 = 0 from Subsingleton.elim _ _)
       have hf : Ideal.Quotient.mk (pointIdeal μ z) f = 0 := by
         rw [Ideal.Quotient.eq_zero_iff_mem, ← mul_one f]
@@ -346,10 +366,11 @@ theorem chart_monomialBasis (μ : YoungDiagram) (z : ChartVar μ → ℂ) (hz : 
 
 /-- **Step 2, from the ideal to the matrices.** Every ideal for which the monomials of `μ` form a
 basis of the quotient is the ideal of exactly one point of the chart `U_μ`. -/
-theorem chart_of_monomialBasis (μ : YoungDiagram) (I : Ideal Plane)
+theorem chart_of_monomialBasis (μ : YoungDiagram) (I : Ideal (MvPolynomial (Fin 2) R))
     (hI : MonomialBasisOf μ I) :
-    ∃! z : ChartVar μ → ℂ, IsChartPoint μ z ∧ pointIdeal μ z = I := by
-  let bas : Module.Basis (Cell μ) ℂ (Plane ⧸ I) := Module.Basis.mk hI.1 hI.2.ge
+    ∃! z : ChartVar μ → R, IsChartPoint μ z ∧ pointIdeal μ z = I := by
+  let bas : Module.Basis (Cell μ) R (MvPolynomial (Fin 2) R ⧸ I) :=
+    Module.Basis.mk hI.1 hI.2.ge
   have hbas : ∀ c, bas c = Ideal.Quotient.mk I (cellMono c.1) := fun c =>
     Module.Basis.mk_apply _ _ _
   have hM := ChartBasis.mulMat_multZ bas hbas

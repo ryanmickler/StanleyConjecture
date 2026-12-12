@@ -27,6 +27,14 @@ scope, proof status, citations, and links to the exact Lean declarations.
 * **Proved without `sorry`:** existence and uniqueness of the Jack and Macdonald families, the
   Pieri rules and norm formulas, Laurentness of the normalized shifted Macdonald coefficients,
   and Mickler's [pivot congruences](https://arxiv.org/abs/2606.17822v3).
+* **The K-theoretic product identity [`F_K`](StanleyConj/UnionFKTheorem.lean)** is proved
+  up to three cited results. The normalized fixed-point map sends convolution along the
+  union correspondence to multiplication of Macdonald integral forms. The
+  [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k) explains
+  the treatment of collisions and lists the published inputs.
+* **Stanley's Conjecture 8.5** remains open in this library. Lean
+  [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean) of the union
+  correspondence at multiplicity-one fixed points using Claim K, a consequence of `F_K`.
 * **Polynomiality for all triples.** Lean proves that the integral Macdonald pairing belongs to
   `ℤ[q,t]`, the Ben Dali–D'Adderio normalized pairing to `ℚ[α,γ]`, and the integral Jack
   pairing to `ℤ[α]`. These theorems and Lapointe–Vinet's ordinary monomial integrality

@@ -95,7 +95,12 @@ theorem corrRestrK_of_ne {μ ν lam : YoungDiagram} (h : lam.size ≠ μ.size + 
     corrRestrK μ ν lam = 0 :=
   if_neg h
 
-/-- The coefficient `q^{n(μ')+n(ν')-n(λ')} (t/q)^N K^∨_T / E_λ` of `J_λ` in form (ii). -/
+/-- The geometric coefficient at the triple of monomial ideals indexed by `μ, ν, λ`.
+For `N = |λ| = |μ| + |ν|`, take the tangent-cone restriction `K^∨_T` of the
+union correspondence, divide by the output fixed-point Euler factor `E_λ`, and
+multiply by `q^{n(μ')+n(ν')-n(λ')} (t/q)^N`. In other degrees it vanishes.
+Form (ii) of Statement F_K asserts that this is the coefficient of `J_λ` in
+the ordinary integral Macdonald product `J_μ J_ν`. -/
 def coefK (μ ν lam : YoungDiagram) : QQt :=
   macQ ^ (armSum μ + armSum ν) / macQ ^ armSum lam * (macT / macQ) ^ lam.size *
     corrRestrK μ ν lam / eulerK lam

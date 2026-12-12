@@ -35,7 +35,7 @@ the integral Jack pairing with equally many upper and lower hooks. Lean gives tw
 | Route | Hypothesis and proof status | Lean declaration |
 | --- | --- | --- |
 | Macdonald specialization | Assume that every multiplicity-one integral Macdonald pairing is the value of a Stanley diagram. The implication uses no `sorry`. | [`stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists`][85-macdonald] |
-| Smoothness of the union correspondence | Assume smoothness at the torus-fixed points indexed by multiplicity-one triples, as in Statement (S). The implication uses the admitted K-theoretic product identity `F_K`. | [`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness`][85-smoothness] |
+| Smoothness of the union correspondence | Assume smoothness at the torus-fixed points indexed by multiplicity-one triples, as in Statement (S). The implication uses [Statement F_K](#the-k-theoretic-product-identity) and its three cited inputs. | [`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness`][85-smoothness] |
 
 [R. P. Stanley, Conjecture 8.5][stanley]. [Proof outline](HIGHLIGHTS.md#stanleys-conjecture-85).
 
@@ -92,17 +92,28 @@ Equation (15). [Formula, diagram conventions, and the window family](HIGHLIGHTS.
 
 For every size-matched triple of partitions, the integral Jack pairing agrees with a signed,
 specialized multidegree of the tangent cone to the union correspondence at the corresponding
-fixed point. In K-theory, Lean proves that the product identity `F_K` is equivalent to the
-Macdonald tangent-cone formula on the correspondence together with vanishing off it.
+fixed point. [`UnionCorr.unionJack`][union-jack] uses **two admitted results** from the literature
+in the form needed here. [Tangent-cone formulas and sources](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
 
-The Jack formula uses **two admitted results** from the literature in the form needed
-here. The K-theoretic equivalence is proved without `sorry`. The two consequences are obtained
-using the one admission `F_K` in this revision.
+### The K-theoretic product identity
 
-[`UnionCorr.unionJack`][union-jack], [the K-theoretic equivalence][fk-iff],
-[`UnionCorr.unionMac`][union-mac], and [`UnionCorr.offUnionVanish`][union-vanish].
+[Statement F_K][fk-theorem] says that the normalized fixed-point map takes convolution
+along the union correspondence to multiplication of symmetric functions. It holds for
+every Macdonald family and all finitely supported classes. At matching sizes,
+[`UnionCorr.coefK_eq_shiftedLR`][fk-coefficient] identifies the geometric coefficient
+with the coefficient in the shifted integral Macdonald product.
 
-[Union correspondence, tangent-cone formulas, and cited inputs](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
+The proof uses **three cited results**. Ordered-cover flatness and smoothness near a
+regular point of the ambient chart enter the [Tor comparison][fk-comparison].
+Haiman’s monomial fibre character gives the symmetric-function evaluation.
+[Proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
+and [precise citations](HIGHLIGHTS.md#statement-f_k).
+
+Lean proves [the equivalence][fk-iff] of F_K with Claim K and off-union vanishing
+without `sorry`. [`UnionCorr.unionMacAll`][fk-all] gives the tangent-cone formula
+at all matching triples and [`UnionCorr.unionMac`][union-mac] restricts it to the
+correspondence. [`UnionCorr.offUnionVanish`][union-vanish] also follows directly
+by vanishing of the derived fibre, independently of the jet calculation.
 
 ### Geometric Weyl symmetries
 
@@ -135,38 +146,42 @@ those statements and to the partial results above where available.
 | [Mickler][hidden], Conjecture 1.7, Equation (11) | [Seven-parameter Petersen window statement][petersen-window] and [verified base triple](#the-petersen-sum) |
 
 [Highlights]: HIGHLIGHTS.md
-[revision]: https://github.com/ryanmickler/StanleyConjecture/tree/9db94ab8ca7f8426f220d88377a621eee99186e0
+[revision]: https://github.com/ryanmickler/StanleyConjecture/tree/7c26c592cb0cdaf394a5ed26916effe068e9b118
 [stanley]: https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf
 [macdonald]: https://academic.oup.com/book/52932
 [congruences]: https://arxiv.org/abs/2606.17822v3
 [revisited]: https://arxiv.org/abs/2401.01582v3
 [hidden]: https://arxiv.org/abs/2605.10608v1
 [bdd]: https://arxiv.org/abs/2404.03904v2
-[hook21]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Hook21Target.lean#L41
-[85-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacStanleyC1.lean#L257
-[85-smoothness]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/StanleySmoothFinal.lean#L85
-[jack-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/JackLimitMain.lean#L78
-[macdonald-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacdonaldExists.lean#L36
-[jack-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/JackLimitMain.lean#L42
-[macdonald-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacNormFormula.lean#L377
-[vertical-pieri]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacVPieri.lean#L409
-[horizontal-pieri]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacPieriHolds.lean#L46
-[shifted-laurent]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacCongruenceMain.lean#L102
-[pivot-mu]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacCongruenceMain.lean#L202
-[pivot-nu]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacCongruenceMain.lean#L189
-[pivot-lambda]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacCongruenceMain.lean#L177
-[shift-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/MacShiftLaurentMain.lean#L204
-[petersen-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/S6DirectStanleySum.lean#L763
-[petersen-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/S6DirectStanleySum.lean#L1279
-[union-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/TangentSpaceProof.lean#L546
-[fk-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/TangentSpaceProof.lean#L562
-[union-mac]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/UnionFKTheorem.lean#L109
-[union-vanish]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/UnionFKTheorem.lean#L116
-[weyl-mdeg]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/GenGeometricWeyl.lean#L575
-[weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/ZetaStanleyChambers.lean#L50
-[weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Case2GeometricWeyl.lean#L50
-[83-all]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Conjectures.lean#L75
-[85-open]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Conjectures.lean#L84
-[bdd-open]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Conjectures.lean#L126
-[structure-open]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/Conjectures.lean#L136
-[petersen-window]: https://github.com/ryanmickler/StanleyConjecture/blob/9db94ab8ca7f8426f220d88377a621eee99186e0/StanleyConj/S6MicklerWindows.lean#L138
+[hook21]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Hook21Target.lean#L41
+[85-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacStanleyC1.lean#L257
+[85-smoothness]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/StanleySmoothFinal.lean#L85
+[jack-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L78
+[macdonald-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacdonaldExists.lean#L36
+[jack-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L42
+[macdonald-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacNormFormula.lean#L377
+[vertical-pieri]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacVPieri.lean#L409
+[horizontal-pieri]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacPieriHolds.lean#L46
+[shifted-laurent]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacCongruenceMain.lean#L102
+[pivot-mu]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacCongruenceMain.lean#L202
+[pivot-nu]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacCongruenceMain.lean#L189
+[pivot-lambda]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacCongruenceMain.lean#L177
+[shift-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacShiftLaurentMain.lean#L204
+[petersen-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L763
+[petersen-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6DirectStanleySum.lean#L1279
+[union-jack]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L546
+[fk-iff]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/TangentSpaceProof.lean#L562
+[fk-comparison]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKJetComparison.lean#L120
+[fk-theorem]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L83
+[fk-coefficient]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L96
+[fk-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L112
+[union-mac]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKTheorem.lean#L124
+[union-vanish]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/UnionFKOffUnion.lean#L116
+[weyl-mdeg]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/GenGeometricWeyl.lean#L575
+[weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/ZetaStanleyChambers.lean#L50
+[weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Case2GeometricWeyl.lean#L50
+[83-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L75
+[85-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L84
+[bdd-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L126
+[structure-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L136
+[petersen-window]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6MicklerWindows.lean#L138
