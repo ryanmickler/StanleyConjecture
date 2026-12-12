@@ -1,7 +1,7 @@
 # Results catalog
 
 This catalog gives the scope of selected results, their proof status, and where to find them in
-Lean. Declaration links are pinned to [the cataloged revision][revision]. See [Highlights]
+Lean. The new 8.5 proofs link to this checkout. Older links use [the cataloged revision][revision]. See [Highlights]
 for proof outlines and the [checked dependency report](scripts/highlights.expected) for the
 axioms, named hypotheses, and transitive admissions of the highlighted declarations.
 
@@ -27,17 +27,24 @@ by this library. All nine occur in the geometric case of the proof.
 R. P. Stanley states the conjecture for all triples in [*Some combinatorial properties of Jack symmetric functions*][stanley],
 Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 
-### Two reductions of Conjecture 8.5
+### Conjecture 8.5
 
-At Schur Littlewood–Richardson multiplicity one, Conjecture 8.5 asks for a hook product for
-the integral Jack pairing with equally many upper and lower hooks. Lean gives two implications.
+At Schur Littlewood–Richardson multiplicity one, the integral Jack pairing is a product of
+one hook per box, with equally many upper and lower hooks. [Stanley's statement][85-statement]
+sets both counts equal to the size of the output partition. The proof relies on [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
+including the three in [Statement F_K](#the-k-theoretic-product-identity).
 
-| Route | Hypothesis and proof status | Lean declaration |
-| --- | --- | --- |
-| Macdonald specialization | Assume that every multiplicity-one integral Macdonald pairing is the value of a Stanley diagram. The implication uses no `sorry`. | [`stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists`][85-macdonald] |
-| Smoothness of the union correspondence | Assume smoothness at the torus-fixed points indexed by multiplicity-one triples, as in Statement (S). The implication uses [Statement F_K](#the-k-theoretic-product-identity) and its three cited inputs. | [`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness`][85-smoothness] |
+| Result | Declaration in [`UnionCorr.StanleySmooth`](StanleyConj/SmoothHornFinal.lean) |
+| --- | --- |
+| Smoothness at each multiplicity-one monomial point | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L20) |
+| Macdonald product | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L27) |
+| [Stanley, Conjecture 8.5, (58)][stanley] and both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
+| One weight-zero diagram for Jack and Macdonald pairings | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L42) |
+| [Mickler, Conjecture 1.5][revisited] | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
 
-[R. P. Stanley, Conjecture 8.5][stanley]. [Proof outline](HIGHLIGHTS.md#stanleys-conjecture-85).
+The [proof of smoothness](notes/smoothness_horn_resolvent.md) supplies the hypothesis of the
+[smooth-point implication][85-smoothness]. The [Macdonald specialization][85-macdonald]
+then gives the Jack product.
 
 ## Jack and Macdonald polynomials
 
@@ -140,7 +147,6 @@ those statements and to the partial results above where available.
 | Statement | Lean and related results |
 | --- | --- |
 | [Stanley][stanley], Conjecture 8.3 for general triples | [General statement][83-all] and [proof for the hook family](#conjecture-83-for-the-hook-family) |
-| [Stanley][stanley], Conjecture 8.5 | [Statement][85-open] and [the two reductions](#two-reductions-of-conjecture-85) |
 | [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open] |
 | [Mickler][revisited], Conjecture 1.7, Jack case | [General structure statement][structure-open] and [conditional Jack diagram expansions](HIGHLIGHTS.md#jack-stanley-sums) |
 | [Mickler][hidden], Conjecture 1.7, Equation (11) | [Seven-parameter Petersen window statement][petersen-window] and [verified base triple](#the-petersen-sum) |
@@ -181,7 +187,7 @@ those statements and to the partial results above where available.
 [weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/ZetaStanleyChambers.lean#L50
 [weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Case2GeometricWeyl.lean#L50
 [83-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L75
-[85-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L84
+[85-statement]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L84
 [bdd-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L126
 [structure-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L136
 [petersen-window]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6MicklerWindows.lean#L138

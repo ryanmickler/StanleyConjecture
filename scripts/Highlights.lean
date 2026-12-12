@@ -28,6 +28,11 @@ def highlights : List String :=
     "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
     "stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family",
     "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists",
+    "UnionCorr.StanleySmooth.statementS_holds",
+    "UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds",
+    "UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds",
+    "UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds",
+    "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
     -- Jack and Macdonald polynomials

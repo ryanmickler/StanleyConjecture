@@ -32,9 +32,11 @@ scope, proof status, citations, and links to the exact Lean declarations.
   union correspondence to multiplication of Macdonald integral forms. The
   [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k) explains
   the treatment of collisions and lists the published inputs.
-* **Stanley's Conjecture 8.5** remains open in this library. Lean
-  [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean) of the union
-  correspondence at multiplicity-one fixed points using Claim K, a consequence of `F_K`.
+* **Stanley's Conjecture 8.5.** [Lean proves both conclusions](StanleyConj/SmoothHornFinal.lean)
+  up to [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85). For every Schur
+  multiplicity-one triple, the integral Jack pairing is a product of one hook per box,
+  with equally many upper and lower hooks. The proof establishes smoothness at the
+  corresponding union point and gives one diagram for both Jack and Macdonald pairings.
 * **Polynomiality for all triples.** Lean proves that the integral Macdonald pairing belongs to
   `ℤ[q,t]`, the Ben Dali–D'Adderio normalized pairing to `ℚ[α,γ]`, and the integral Jack
   pairing to `ℤ[α]`. These theorems and Lapointe–Vinet's ordinary monomial integrality
@@ -43,10 +45,7 @@ scope, proof status, citations, and links to the exact Lean declarations.
   [Theorem 5.1](StanleyConj/JackTableau.lean) for arbitrary compositions and
   deduces augmented-monomial positivity (Theorem 1.1) without `sorry`.
   [Proofs and references](HIGHLIGHTS.md#polynomiality-for-all-triples).
-* **Stanley's Conjecture 8.5** is open. Lean [reduces it to smoothness](StanleyConj/StanleySmoothFinal.lean)
-  of the union correspondence at multiplicity-one fixed points, using the K-theoretic identity
-  `F_K` left as `sorry`.
-* **Also open:** Conjecture 8.3 for general triples, Ben Dali–D'Adderio's Conjecture 3, and
+* **Open problems** include Conjecture 8.3 for general triples, Ben Dali–D'Adderio's Conjecture 3, and
   Mickler's general structure conjecture. Mickler's maximal-filling theorem is stated, but its full
   proof is not yet formalized here.
 
