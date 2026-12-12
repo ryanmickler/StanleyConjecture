@@ -139,6 +139,102 @@ The displayed factorization gives nonnegative integer coefficients for this
 example. [Polynomiality and specialization](#polynomiality-for-all-triples)
 hold for all triples. The library leaves general nonnegativity open.
 
+### The canonical Stanley diagram
+
+**Proved, up to the [eight cited inputs of 8.5](#stanleys-conjecture-85).**
+Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$.
+The [honeycomb formula](StanleyConj/HoneycombProduct.lean#L162) defines a
+weight-zero Stanley diagram $D_{T}$ from the three partitions alone.
+For the integral Jack and Macdonald forms, respectively, it gives
+
+$$ \langle J_\mu J_\nu,J_\lambda\rangle_\alpha=[D_{T}]_\alpha,\qquad \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}=[D_{T}]_{q,t}. $$
+
+To evaluate the brackets, interchange L and U on the output $\lambda$
+and multiply one factor per box. Here $a$ counts boxes to the right and
+$\ell$ counts boxes above.
+
+| Letter in the product | Jack | Macdonald |
+| --- | --- | --- |
+| L | $a\alpha+\ell+1$ | $1-q^a t^{\ell+1}$ |
+| U | $(a+1)\alpha+\ell$ | $1-q^{a+1}t^\ell$ |
+
+#### How to draw the canonical Stanley diagram
+
+Fix $(a,\ell)$. Number rows from the bottom, starting at zero, and extend
+each list of row lengths by zeros. Let $E_{T}(a,\ell)$ have a basis over
+$\mathbb Q$ consisting of one vector $e_{\rho,i}$ for each shape $\rho$
+and row $0\le i<\lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
+Keep the three lists separate even when two shapes coincide.
+The [boundary cuts](notes/stanley_honeycomb_formula.md)
+define a subspace $H_{T}(a,\ell)$ of row relations.
+
+<details>
+<summary>Recursion for the row relations</summary>
+
+Form $T$ from the triples $\bigl((1),\varnothing;(1)\bigr)$ and
+$\bigl(\varnothing,(1);(1)\bigr)$ by componentwise addition of row lengths and
+simultaneous transposition. [Such a decomposition exists](StanleyConj/HoneycombCuts.lean#L60)
+for every nonempty triple of multiplicity one. Use the same padding at every
+node and set omitted coordinates to zero.
+
+* **Leaf.** At $(0,0)$ impose the single equation that the bottom coordinates
+  of the nonempty input and the output sum to zero. For other pairs and
+  for the empty triple, take $H=E$.
+* **Sum.** If $T=A+B$, form the intersections in the common row coordinates.
+
+  $$ H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr). $$
+
+* **Transpose.** If $T=V^t$, let $M$ be the block diagonal matrix of the three
+  shapes of $T$, with rows and columns indexed as in their diagrams.
+  A box of arm at least $a$ and leg at least $\ell$ gives an entry $+1$
+  on either input and $-1$ on the output. All other entries are zero.
+
+  $$ H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\}. $$
+
+</details>
+
+Read the boxes of arm $a$ and leg $\ell$ in $\mu$, then $\nu$, then
+$\lambda$, from the bottom up in each shape. A box in row $i$ of $\rho$
+contributes L if the image of $e_{\rho,i}$ in $E_{T}/H_{T}$ lies outside
+the span of the preceding images, and U otherwise. These images
+[span the quotient](StanleyConj/HoneycombBasis.lean#L240), so the number
+of lower hooks in this class is
+
+$$ n_L(a,\ell)=\dim_{\mathbb Q}E_{T}(a,\ell)-\dim_{\mathbb Q}H_{T}(a,\ell). $$
+
+Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L156)
+is independent of the cuts and padding. Permuting the product letters
+within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L178).
+The rule requires no further Littlewood–Richardson coefficients.
+
+**[Example](notes/stanley_honeycomb_examples.md#3-two-equal-rows).**
+Let $T=((2,1),(2,1);(3,3))$. Each shape has one box of arm 1 and leg 1,
+in its bottom row. With $x_0,y_0,z_0$ the three bottom row coordinates,
+the [recursion](notes/stanley_honeycomb_examples.md#compute-the-mixed-class-by-hand)
+gives the two defining equations of $H_{T}(1,1)$.
+
+$$ x_0+z_0=0,\qquad y_0+z_0=0. $$
+
+Thus the two input vectors form a basis of the quotient and the output
+vector is their sum. These three boxes contribute L, L, U to the product,
+or $(\alpha+2)^2(2\alpha+1)$ in the Jack case. All three are labelled L
+in $D_{T}$.
+
+![The twelve arm and leg pairs above the product letters and the Stanley diagram obtained by reversing the output.](notes/figures/honeycomb/diagram.svg)
+
+$$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)(3\alpha+1). $$
+
+**Proof dependencies.** The [independent count formula](notes/stanley_arm_leg_counts.md) uses the
+Macdonald pairing to prove necessity without admissions
+([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)).
+[`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268) also gives
+existence and sufficiency using the eight cited inputs. The uniqueness of the
+counts concerns common diagrams. The Jack identity alone is a separate question.
+
+[Five worked examples](notes/stanley_honeycomb_examples.md) ·
+[Offline explorer](notes/stanley_honeycomb_explorer.html) ·
+[Proof and scope of the Lean formalization](notes/stanley_honeycomb_proof.md)
+
 ### Jack Stanley sums
 
 For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
@@ -213,9 +309,11 @@ arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v
 
 $$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
 
-Here `[D]_α` is the Jack hook-product value of a diagram. `D_F` is obtained from the
-[reference diagram](StanleyConj/S6DirectStanleySum.lean) by applying the flips in `F`.
-The ten flip labels form the vertex set `B` of the Petersen graph `Θ`. Its
+The ten flip labels form the vertex set $B$ of the Petersen graph $\Theta$.
+For $F\subseteq B$, apply the flips in $F$ to the
+[reference diagram](StanleyConj/S6DirectStanleySum.lean) to obtain $D_{F}$.
+Its Jack hook product $[D_{F}]_\alpha$ uses the displayed letters on the
+inputs and the opposite letters on the output. The
 [fifteen edges](StanleyConj/S6StanleySumsData.lean#L384) select the double flips.
 
 ![The Petersen graph and the reference diagram with b₃, c₁ and c₆ outlined](docs/petersen.svg)

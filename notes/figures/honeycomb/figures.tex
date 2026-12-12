@@ -1,0 +1,158 @@
+% Run python3 scripts/render_stanley_honeycomb.py from the repository root.
+% Tableau convention and colours from Mickler, wall_factorization.tex
+% (0b204e6, vertical Pieri example), and gkm/c3.tex (same revision).
+\documentclass[10pt]{amsart}
+\usepackage{lmodern,bm,tikz}
+\usepackage[centertableaux]{ytableau}
+\definecolor{boxL}{RGB}{153,211,80}
+\definecolor{boxU}{RGB}{80,153,211}
+\definecolor{boxG}{RGB}{240,240,240}
+\newcommand{\sL}{{\scriptscriptstyle\mathrm L}}
+\newcommand{\sU}{{\scriptscriptstyle\mathrm U}}
+\ytableausetup{boxsize=1em}
+
+% One tightly cropped page per display, without a standalone class dependency.
+\newsavebox{\panel}
+\newcommand{\plate}[3]{%
+  \begingroup
+  \sbox{\panel}{$\displaystyle #3$}%
+  \pdfhorigin=2pt \pdfvorigin=2pt
+  \pdfpagewidth=\dimexpr\wd\panel+4pt\relax
+  \pdfpageheight=\dimexpr\ht\panel+\dp\panel+4pt\relax
+  \shipout\box\panel
+  \endgroup}
+% Rows in TeX run from the top of the page to the bottom. The last row is row zero.
+\newcommand{\cellL}{\begin{ytableau}*(boxL)\sL\end{ytableau}}
+\newcommand{\cellU}{\begin{ytableau}*(boxU)\sU\end{ytableau}}
+\newcommand{\pairL}{\begin{ytableau}\\ *(boxL)\sL & \end{ytableau}}
+\newcommand{\pairU}{\begin{ytableau}\\ *(boxU)\sU & \end{ytableau}}
+\newcommand{\muT}{\begin{ytableau}*(boxL)\sL \\ *(boxL)\sL & *(boxL)\sL\end{ytableau}}
+\newcommand{\nuT}{\begin{ytableau}*(boxU)\sU \\ *(boxL)\sL & *(boxL)\sL\end{ytableau}}
+\newcommand{\inputAL}{\begin{ytableau}
+  \scriptstyle(0,0) \\ \scriptstyle(1,1)&\scriptstyle(0,0)
+\end{ytableau}}
+
+% The six hive entries are listed from the apex, left to right within a level.
+\newcommand{\hive}[6]{%
+  \begin{tikzpicture}[baseline=-.25em,x=1.65em,y=1.429em,
+      every node/.style={inner sep=1.2pt,font=\scriptsize}]
+    \node (a) at (0,1) {$#1$};
+    \node (b) at (-.5,0) {$#2$}; \node (c) at (.5,0) {$#3$};
+    \node (d) at (-1,-1) {$#4$}; \node (e) at (0,-1) {$#5$}; \node (f) at (1,-1) {$#6$};
+    \draw[thin] (a)--(b)--(d)--(e)--(f)--(c)--(a) (b)--(c)--(e)--(b);
+  \end{tikzpicture}}
+\begin{document}
+
+\plate{mixed}{Effective letters in the three classes of arm one and leg one.}{
+  \begin{array}{ccc}
+    \mu & \nu & \lambda \\[3pt]
+    \pairL & \pairL & \begin{ytableau}[]&&\\ &*(boxU)\sU& \end{ytableau} \\\noalign{\vskip 6pt}
+    \pairL & \pairU & \begin{ytableau}[]&\\ *(boxU)\sU &\\ & \end{ytableau} \\\noalign{\vskip 6pt}
+    \pairU & \begin{ytableau}[]&\\ *(boxL)\sL &\end{ytableau} &
+      \begin{ytableau}\\ &&\\ &*(boxU)\sU &\end{ytableau}
+  \end{array}
+}
+
+\plate{small}{Product letters at left and the two physical diagrams at right.}{
+  \begin{array}{ccl}
+     \cellL\quad\cellL\quad\begin{ytableau}*(boxU)\sU & *(boxU)\sU\end{ytableau}
+     &\longmapsto& \displaystyle\bm D_R=\frac{\cellL\quad\cellL}
+        {\begin{ytableau}*(boxL)\sL & *(boxL)\sL\end{ytableau}} \\[9pt]
+     \cellL\quad\cellU\quad\begin{ytableau}*(boxU)\sU \\ *(boxL)\sL\end{ytableau}
+     &\longmapsto& \displaystyle\bm D_C=\frac{\cellL\quad\cellU}
+        {\begin{ytableau}*(boxL)\sL \\ *(boxU)\sU\end{ytableau}}
+  \end{array}
+}
+
+\plate{hives}{The French filling and the sum of the hives for P, Q and C.}{
+  \begin{ytableau}
+    *(boxG) & \scriptstyle 1 & \scriptstyle 2\\ *(boxG) & *(boxG) & \scriptstyle 1
+  \end{ytableau}
+  \ \longmapsto\ \hive023356
+  \ =\ \underset{P}{\hive011222}+\underset{Q}{\hive001012}+\underset{C}{\hive011122}
+}
+
+\plate{tree}{The two cuts of T and the three transposed sums of leaves.}{
+  \begin{tikzpicture}[x=1.6em,y=1.65em,every node/.style={inner sep=2pt}]
+    \node (T) at (5,4) {$T$};
+    \node (S) at (3,3) {$S$}; \node (C) at (9,3) {$C$};
+    \node (P) at (1,2) {$P$}; \node (Q) at (5,2) {$Q$};
+    \draw (T)--(S) (T)--(C) (S)--(P) (S)--(Q);
+    \foreach \parent/\x/\y/\lft/\rgt in {P/1/1/A/A,Q/5/1/B/B,C/9/2/A/B}{
+      \node (sum) at (\x,\y) {$\lft+\rgt$};
+      \node (l) at (\x-1,\y-1) {$\lft$};
+      \node (r) at (\x+1,\y-1) {$\rgt$};
+      \draw (\parent)--node[right] {$\scriptstyle t$} (sum) (sum)--(l) (sum)--(r);
+    }
+  \end{tikzpicture}
+}
+
+\plate{honeycomb}{One finite edge separates the two distinct vertices. The output ray has multiplicity two.}{
+  \begin{tikzpicture}[baseline=-.25em,x=2.8em,y=2.425em,
+    every node/.style={inner sep=1.6pt,font=\small}]
+    \node (a) at (0,1) {$0$};
+    \node (b) at (-.5,0) {$2$}; \node (c) at (.5,0) {$3$};
+    \node (d) at (-1,-1) {$3$}; \node (e) at (0,-1) {$5$}; \node (f) at (1,-1) {$6$};
+    \draw (a)--(b)--(d)--(e)--(f)--(c)--(a) (b)--(c)--(e);
+    \draw[very thick] (b)--(e);
+    \foreach \x/\y in {0/.333,0/-.333,.5/-.667} \node at (\x,\y) {$p$};
+    \node at (-.5,-.667) {$r$};
+  \end{tikzpicture}
+  \qquad\longleftrightarrow\qquad
+  \begin{tikzpicture}[baseline=-.25em,x=2.8em,y=2.8em,
+    every node/.style={inner sep=2pt,font=\small}]
+    \coordinate (r) at (0,-.38); \coordinate (p) at (1.316,.38);
+    \draw (r)--++(150:1) node[above] {$1$}
+          (p)--++(150:1) node[above] {$2$}
+          (r)--(0,-1.05) node[below] {$2$}
+          (p)--(1.316,-1.05) node[below] {$1$};
+    \draw[very thick] (r)--(p);
+    \draw[double,double distance=1.1pt] (p)--++(30:1) node[above] {$-3$};
+    \fill (p) circle(1pt) node[below right] {$p$}
+          (r) circle(1pt) node[below left] {$r$};
+  \end{tikzpicture}
+}
+
+\plate{diagram}{Arm and leg pairs, product letters and the physical diagram for T.}{
+  \begin{gathered}
+    \ytableausetup{boxsize=2em}
+    \inputAL\quad \inputAL\quad
+    \begin{ytableau}
+      \scriptstyle(2,0)&\scriptstyle(1,0)&\scriptstyle(0,0)\\
+      \scriptstyle(2,1)&\scriptstyle(1,1)&\scriptstyle(0,1)
+    \end{ytableau}\\[7pt]
+    \ytableausetup{boxsize=1em}
+    \muT\quad\nuT\quad
+    \begin{ytableau}
+      *(boxU)\sU & *(boxU)\sU & *(boxU)\sU\\
+      *(boxU)\sU & *(boxU)\sU & *(boxL)\sL
+    \end{ytableau}
+    \quad\longmapsto\quad
+    \bm D_T=\frac{\muT\quad\nuT}{
+      \begin{ytableau}
+        *(boxL)\sL & *(boxL)\sL & *(boxL)\sL\\
+        *(boxL)\sL & *(boxL)\sL & *(boxU)\sU
+      \end{ytableau}}
+  \end{gathered}
+}
+
+\plate{matrix}{The signed incidence matrix maps the vector with entries one, one and minus one to four ones.}{
+  \begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\\0&0&-1\end{pmatrix}
+  \begin{pmatrix}1\\1\\-1\end{pmatrix}
+  =\begin{pmatrix}1\\1\\1\\1\end{pmatrix}
+}
+
+\plate{proof}{Two row relations give the correction xy at the origin.}{
+  \begin{tikzpicture}[x=1em,y=1em,every node/.style={inner sep=2pt}]
+    \node (a) at (-4.8,4.5) {$x^2+\varepsilon xy$};
+    \node (b) at (4.8,4.5) {$x-1-\varepsilon y$};
+    \node (c) at (0,2.5) {$x^2(x-1)-\varepsilon xy$};
+    \node (d) at (0,0) {$x^2(x-\tau)-\varepsilon xy$};
+    \node (e) at (0,-2.5) {$x^3-\varepsilon xy$};
+    \draw[->] (a.south)--(c.north west);
+    \draw[->] (b.south)--(c.north east);
+    \draw[->] (c)--node[right] {$\scriptstyle 1\mapsto\tau$} (d);
+    \draw[->] (d)--node[right] {$\scriptstyle \tau\to0$} (e);
+  \end{tikzpicture}
+}
+\end{document}

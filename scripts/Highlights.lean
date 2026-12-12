@@ -35,6 +35,12 @@ def highlights : List String :=
     "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- Canonical hook counts and the ordered Stanley diagram
+    "UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value",
+    "UnionCorr.StanleySmooth.canonical_arm_leg_counts",
+    "UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula",
+    "UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq",
+    "UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff",
     -- Jack and Macdonald polynomials
     "macPair_is_polynomial",
     "macPair_integral",
