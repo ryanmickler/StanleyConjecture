@@ -1,8 +1,9 @@
 # Canonical Stanley diagram and hook counts
 
-[Draft PR #12](https://github.com/ryanmickler/StanleyConjecture/pull/12)
-on `codex/stanley-arm-leg` gives a weight-zero diagram for the Jack and
-Macdonald integral pairings at every triple of Schur multiplicity one.
+[PR #12](https://github.com/ryanmickler/StanleyConjecture/pull/12) merged
+at `423f42d61ea3d4190967838ed87b3b843b70407f`. It gives a weight-zero
+diagram for the Jack and Macdonald integral pairings at every triple of
+Schur multiplicity one.
 Import `StanleyConj.HoneycombCuts` for
 `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` and
 `UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq`. The second theorem
@@ -42,17 +43,24 @@ and the hypotheses of Statement (S) are unchanged.
   triples, including the mixed class in the highlight. The links from the
   README, results catalog and highlights were checked.
 
-The kernel replay for the 30 proof modules in this PR uses the following command.
+The kernel replay passed for all 30 proof modules in batches of three.
 
 ```sh
 lake env leanchecker -v StanleyConj.SmoothHornSeparation \
-  StanleyConj.SmoothOneHook StanleyConj.SmoothArmLeg \
-  StanleyConj.MacAtZero StanleyConj.HookExponent \
-  $(printf '%s\n' StanleyConj/Honeycomb*.lean | sed -e 's|/|.|' -e 's/\.lean$//')
+  StanleyConj.SmoothOneHook StanleyConj.SmoothArmLeg
+printf '%s\n' StanleyConj/MacAtZero.lean StanleyConj/HookExponent.lean StanleyConj/Honeycomb*.lean \
+  | sed -e 's|/|.|' -e 's/\.lean$//' | lake env xargs -n 3 leanchecker -v
 ```
 
-The next step is review of the signed incidence pairing and the proof
-that the diagram is independent of the cuts in PR #12.
+The README follow-up in [#22](https://github.com/ryanmickler/StanleyConjecture/pull/22)
+and [#20](https://github.com/ryanmickler/StanleyConjecture/pull/20) presents 8.5
+and the hook case of 8.3 as the two main results. Integration with `a81c246`
+preserves the classification from #19. Six of the nine admissions for 8.3
+are external and three include arguments from our notes. Both branches
+link to the same [written proof](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/notes/bdd_hook_fan.md)
+and [remaining Lean hypothesis](https://github.com/ryanmickler/StanleyConjecture/blob/942bfa0728c0d6f88589ff4398f6d0d99a1acd02/StanleyConj/Hook21BddLabels.lean#L202).
+Neither headline theorem depends on that hypothesis. Check the status
+of the Macdonald proof again before merging #20.
 
 ## Files and results
 
