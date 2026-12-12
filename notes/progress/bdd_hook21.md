@@ -49,6 +49,13 @@ numerator in temporary examples. The geometric illustration remains
 a written calculation. The audit, layer check, strict admission report
 and highlights comparison passed again.
 
+GitHub's Markdown preview preserved all 759 expressions in the three
+hook guides and the first 37 in `HIGHLIGHTS.md` through the six-hook
+example. The check used `source_math` and `compare` from
+`scripts/check_markdown_math.py` at `b8ee4da` on the output of
+`gh api markdown` in GFM mode. It checks the TeX supplied to the
+browser. It does not evaluate the client-side math or diagram layout.
+
 ## Owned files and verified interfaces
 
 The first set of results is at `baaa2b0582638ee5a1637be96c295af0e56cdb83`.

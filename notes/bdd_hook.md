@@ -78,11 +78,11 @@ $$ (qt^{k-1}-1)(t-1)\prod_{r=1}^{k-2}(t^r-1). $$
 
 Consequently the full integral pairing equals
 
-$$ D\,(q-1)\prod_{r=1}^{k-2}(t^r-1)\left((qt^{k-1}-1)\frac{t-1}{q-1} Z-(t^k-1)\right). \tag{3} $$
+$$ D\cdot (q-1)\prod_{r=1}^{k-2}(t^r-1)\left((qt^{k-1}-1)\frac{t-1}{q-1} Z-(t^k-1)\right). \tag{3} $$
 
 ## 3. The lattice and the physical hooks
 
-Index the added intervals from left to right by $0\le i<n$.
+Index the added intervals from left to right by $0\le i < n$.
 Interval $i$ occupies column $c_i$ and rows $a_i$ through $b_i$
 counted from the top. Put $h_i:=b_i-a_i+1$ and
 
@@ -94,14 +94,15 @@ gaps. The physical substitutions are
 
 $$ \frac{x_i}{y_i}=q l_i,\qquad l_i=t^{h_i-1},\qquad \frac{y_{i-1}}{x_i}=t w_i,\qquad w_i=q^{c_i-c_{i-1}-1}t^{a_{i-1}-b_i-1}\quad(i>0\text{ for the gaps}). $$
 
-In this section $l_i$ denotes a monomial, not a leg length. Define
-the lattice monomial $A_{ij}$ and its alternative $A'_{ij}$ by
+In this section $l_i$ denotes a monomial. Put $e_{ij}:=1$ when
+$i\ge j$ and $e_{ij}:=-1$ when $i < j$. The lattice monomial
+and its alternative are
 
-$$ (A_{ij},A'_{ij}):=\begin{cases}(M_{ij},B M_{ij}),&i\ge j,\\ (1/M_{ij},1/(B M_{ij})),&i<j.\end{cases} $$
+$$ A_{ij}:=M_{ij}^{e_{ij}},\qquad A'_{ij}:=(B M_{ij})^{e_{ij}}. $$
 
 These are all ordinary monomials with nonnegative exponents in
 $q,t,l_i,w_i$. Indeed $M_{ij}$ for $i\ge j$ is a consecutive
-product of ratios above including at least one $q l_s$. For $i<j$
+product of ratios above including at least one $q l_s$. For $i < j$
 its inverse includes at least one $t w_s$. Set
 
 $$ U^+:=\prod_{i,j}(A_{ij}-1),\qquad d:=B^n\prod_i M_{ii}=t^n\prod_i l_i,\qquad p:=d/B. $$
@@ -115,7 +116,7 @@ input. Its `chainRatio` includes the scalar $(t-1)/(q-1)$.
 
 **Physical product.** The factor $U^+$ divides $D$ as a subproduct.
 For $i\ge j$ take the new upper hook at $(a_i,c_j)$, and for
-$i<j$ take the old lower hook at $(b_j,c_i)$. The arm and leg
+$i < j$ take the old lower hook at $(b_j,c_i)$. The arm and leg
 give exactly $A_{ij}-1$ in both cases. The chosen cells are
 distinct within each endpoint. None has the switch defining $D$.
 We therefore have $n^2$ factors, including all diagonals.
@@ -133,7 +134,7 @@ replaced by lower hooks of the same legs in $\lambda$. The corner of $\lambda$ t
 Equivalently the two lists of values agree by the following
 product split.
 
-$$ F^+\,\mathcal O^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad \mathcal O^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \tag{4} $$
+$$ F^+\cdot \mathcal O^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad \mathcal O^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \tag{4} $$
 
 The observer factor $\mathcal O^+$ uses the two corner observers
 and the first-column boxes of legs $h_0-1+i$ for $1\le i\le n-3$.
@@ -171,7 +172,7 @@ The changed leg in column $c_j$ gives the product
 
 $$ \frac{\omega(M_{ij})}{\omega(M_{ij}/t^{h_i})}=B^{-1}\omega(M_{ij})\omega(x_i/x_j). $$
 
-For $i<j$ the bottom row of interval $j$ is unchanged at the
+For $i < j$ the bottom row of interval $j$ is unchanged at the
 first step. In column $c_i$ its upper monomial before that step
 is $1/(B M_{ij})$, and afterwards it is $x_i/x_j$. This gives
 

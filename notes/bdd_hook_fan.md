@@ -137,7 +137,7 @@ positive hook monomial $h_z$ of each label $z$ as follows.
 | Sign | Labels | $h_z$ |
 | --- | --- | --- |
 | Positive | $A_{ij}$ with $i\ge j$, and $s_i$ | $z$ |
-| Negative | $A_{ij}$ with $i<j$, and $d_i,\pi$ | $z^{-1}$ |
+| Negative | $A_{ij}$ with $i < j$, and $d_i,\pi$ | $z^{-1}$ |
 
 Every $h_z$ has nonnegative exponents in $q,t,l_i,w_i$. This
 follows from the adjacent ratios, including $d_i^{-1}=t l_i$,
@@ -168,7 +168,7 @@ $$ P_n^+=(-1)^{c_+}\prod_{z\text{ negative}}h_z\ H\prod_{z\in\mathcal L}(1-z). \
 Indeed multiplying (2) by the last product gives
 $\prod_{i,j}(1-A_{ij})$ times $-D\pi$ times the bracket in
 (1). The product over all $A$ equals $U^+$ times
-$(-1)^{c_++1}\prod_{i<j} A_{ij}$. This proves (3).
+$(-1)^{c_++1}\prod_{i < j} A_{ij}$. This proves (3).
 
 ## 3. An identity on a path
 
@@ -247,7 +247,7 @@ $T_{R}\le U$. Conversely if some even $\sigma_{2j}$ exceeds some
 odd $\sigma_{2k-1}$, then for $j\ge k$ replace vertices
 $2k,2k+2,\ldots,2j$ of the even set by
 $2k+1,2k+3,\ldots,2j-1$. This increases its sum by the difference
-and still avoids vertex 1. For $j<k$ replace the odd vertices
+and still avoids vertex 1. For $j < k$ replace the odd vertices
 $2j+1,\ldots,2k-1$ of the odd set by the even vertices strictly
 between them. The increase is the same and the set avoids
 vertex $2m$. This proves the equivalence. Taking all odd vertices
@@ -259,7 +259,7 @@ value $z\ge0$. Its final value is $T-T_{R}$ at zero and $T_{L}-T_{LR}$
 for sufficiently large $z$. The function is continuous and
 piecewise linear. On each open linearity interval its slope
 is zero if any step has truncated to zero, and is 1 where every step was strictly positive, since
-there are $2m$ steps. This last condition is $l<z<h$ away from
+there are $2m$ steps. This last condition is $l < z < h$ away from
 breakpoints. The increase is $g$, as claimed.
 
 The Lean proof of (5) uses the discrete update that appends two
@@ -374,7 +374,10 @@ over the field of Laurent series in $\beta$ with rational coefficients.
 two endpoint differences divided by $(1-\beta)^2$ gives the
 following coefficient at full demands $p$.
 
-$$ \frac{1}{1-\beta}\prod_i c(p_i),\qquad c(a):=\begin{cases}1-\beta&a\le0,\\-\beta&a=1,\\0&a>1.\end{cases} $$
+$$ \frac{1}{1-\beta}\prod_i c(p_i). $$
+
+Each factor is $c(a):=1-\beta$ for $a\le0$, $c(1):=-\beta$ and
+$c(a):=0$ for $a>1$.
 
 [`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean)
 proves this over every field for $\beta\ne0,1$. Indeed clearing
@@ -471,7 +474,7 @@ Fix interior demands $r$. For the constant term the total demands
 on each side of the bipartition must agree after the endpoint
 factors are included. Call the common total $\delta$. Before
 taking the two differences, the endpoint demands are
-$\delta-V,\delta-U$ respectively. For $i,j\in\{0,1\}$ put
+$\delta-V,\delta-U$ respectively. For $i,j\in\lbrace 0,1\rbrace$ put
 
 $$ M_{ij}:=T_{\rm full}(\delta-V-i,r,\delta-U-j)=\max(T,\delta+a-i,\delta+c-j,2\delta+f-i-j),\qquad f:=T_{LR}-U-V. $$
 
@@ -667,7 +670,7 @@ $|I|+|J|-1$. With one endpoint present this follows by dropping
 that zero coordinate, and with neither present their two side
 sums agree.
 
-Each $i\in I$ with $i<m$ forbids $s_{i+1}$ and each $j\in J$
+Each $i\in I$ with $i < m$ forbids $s_{i+1}$ and each $j\in J$
 with $j>0$ forbids $s_j$, by the replacements
 
 $$ A_{ij}s_{i+1}=A_{i+1,j}d_{i+1},\qquad A_{ij}s_j=A_{i,j-1}d_{j-1}. $$
@@ -690,7 +693,7 @@ For these strictly upper entries we have $\max I<\min J$ by
 the same exchange of column indices. Each $i\in I$ and $j\in J$
 forbids $d_i$ and $d_j$ respectively, since
 
-$$ A_{ij} d_i=A_{i-1,j}s_i\quad(i>0),\qquad A_{ij}d_j=A_{i,j+1}s_{j+1}\quad(j<m). $$
+$$ A_{ij} d_i=A_{i-1,j}s_i\quad(i>0),\qquad A_{ij}d_j=A_{i,j+1}s_{j+1}\quad(j < m). $$
 
 At $i=0$ the projected vector of $A_{0j}d_0$ is just $-v_j$
 and $A_{mj}$ gives it at smaller first cost. At $j=m$ use
@@ -722,7 +725,7 @@ $m$ sums for the negative labels as well.
 
 The [pivot exclusion](../StanleyConj/Hook21BddPivotExchange.lean)
 also has a direct proof. In the projection of $\pi A_{ij}$ with
-$i<j$, replace $s_{i+1},\ldots,s_j$ in the odd matching by
+$i < j$, replace $s_{i+1},\ldots,s_j$ in the odd matching by
 $d_{i+1},\ldots,d_{j-1}$. This leaves the two missing demands at
 $u_i,v_j$ and costs one fewer edge.
 
@@ -759,9 +762,10 @@ The number of positive labels in $\mathcal L$ is $c_++m$.
 Consequently exactly $c_+$ positive labels are outside $F$ by
 the balance lemma. In (3) their factors contribute the common
 sign $(-1)^{c_+}$. Each negative label outside $F$ uses its
-prefactor $h_z$ to give $h_z-1$. We obtain
+prefactor $h_z$ to give $h_z-1$. Let $F_+$ and $F_-$ be the
+positive and negative labels of $F$, respectively. We obtain
 
-$$ P_n^+=\sum_{F}\sum_{r_0\in\Pi_{F}} M(F,r_0)\prod_{z\notin F}(h_z-1),\qquad M(F,r_0):=\prod_{\substack{z\in F\\z\text{ positive}}}h_z^{\lambda_z}\prod_{\substack{z\in F\\z\text{ negative}}}h_z^{1-\lambda_z}. \tag{10} $$
+$$ P_n^+=\sum_{F}\sum_{r_0\in\Pi_{F}} M(F,r_0)\prod_{z\notin F}(h_z-1),\qquad M(F,r_0):=\prod_{z\in F_+}h_z^{\lambda_z}\prod_{z\in F_-}h_z^{1-\lambda_z}. \tag{10} $$
 
 Every exponent in the indicated sum of hook exponent vectors
 is nonnegative. It is integral in $q,t,l_i,w_i$ because the same
@@ -792,7 +796,7 @@ in [`cone_term`](../StanleyConj/Hook21BddFan.lean).
 
 **Half-open summation in Lean.** Fix a rational displacement $b$
 outside all proper spans. Some support occurs for arbitrarily large
-rational $s$ in the minimizer of $s\,r+b$. Two such values determine
+rational $s$ in the minimizer of $s\cdot r+b$. Two such values determine
 the coefficients of $r$ and $b$ on it. For each coordinate the
 coefficient of $r$ is nonnegative, and when it is zero the coefficient
 of $b$ is positive. Conversely these conditions give that support for

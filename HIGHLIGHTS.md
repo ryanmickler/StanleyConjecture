@@ -181,7 +181,7 @@ $1-q^{a+1}t^\ell$ and the lower one is $1-q^a t^{\ell+1}$.
 For example, the bottom-left output cell has $a=\ell=1$. Its lower hook
 is $1-qt^2$. Multiplication over all six cells gives the integral pairing
 
-$$ G_{T}(q,t) := \langle J_{(1)}\,J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
+$$ G_{T}(q,t) := \langle J_{(1)}\cdot J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
 
 Use [Ben Dali and D'Adderio, v2, equations (35)–(36) and Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2)
 with $q=1+\alpha\gamma$ and $t=1+\gamma$. Cancelling one factor of $1-t$
