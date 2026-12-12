@@ -90,6 +90,33 @@ These counts follow Mickler's $L$ rule in *Macdonald Littlewood–Richardson coe
 via congruences* (`wall_factorization_2.tex`, 7 December 2026, Lemma 2.3,
 pp. 1–2). Proposition 2.5 gives the double Pieri formula.
 
+#### Macdonald nonnegativity for the hook family
+
+**Proved, up to eight cited results.** For every $\mu$, $\lambda$ and
+$k\ge 0$, the normalized Macdonald pairing with input $\nu=(2,1^k)$
+is a polynomial with nonnegative integer coefficients in $\alpha$ and
+$\gamma$. Ben Dali and D’Adderio, [*Macdonald characters from a new
+formula for Macdonald polynomials*, arXiv:2404.03904v2, (35)–(36)
+and Conjecture 3, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19),
+divide each integral form by one factor of $1-t$ per box and set
+$q=1+\alpha\gamma$, $t=1+\gamma$.
+
+The [family theorem](StanleyConj/Hook21BddTarget.lean#L60) and its
+[input exchange](StanleyConj/Hook21BddTarget.lean#L66) cover all outputs.
+The [Schur count](StanleyConj/Hook21Schur.lean) separates two cases.
+
+* At multiplicity zero or one, [vanishing or a single Stanley diagram](StanleyConj/BddSmallMultiplicity.lean)
+  gives the result. This uses the same [eight cited inputs as Conjecture 8.5](#stanleys-conjecture-85).
+* At higher multiplicity the skew shape is a vertical strip in at least
+  three columns. This [case](StanleyConj/Hook21BddTarget.lean#L45) uses
+  only the standard Lean axioms. The [double Pieri calculation](notes/bdd_hook.md)
+  reduces the pairing to a window factor. The [path calculation](notes/bdd_hook_fan.md#lean-proof-map)
+  expresses the window by a sum over lattice points. For $m+1$ active
+  columns every full cone has $m$ labels of each sign. Reversing the
+  negative labels cancels the common sign and gives nonnegative powers
+  of both parameters in each numerator. The remaining normalized hook
+  factors have nonnegative coefficients in $\alpha,\gamma$.
+
 ### Stanley's Conjecture 8.5
 
 **Proved, up to eight cited results.** For any triple of Schur multiplicity one, the
@@ -610,8 +637,9 @@ the given partition. [JackRodrigues.lean](StanleyConj/JackRodrigues.lean).
 
 Coefficientwise nonnegativity of the pairing is the additional claim in Stanley's
 Conjecture 8.3. The Ben Dali–D'Adderio conjecture asks for nonnegative integer
-coefficients of the normalized Macdonald pairing. The Lean statement here for that
-pairing proves polynomiality over `ℚ`.
+coefficients of the normalized Macdonald pairing. For arbitrary inputs Lean proves
+polynomiality over `ℚ`. For [the hook family](#macdonald-nonnegativity-for-the-hook-family)
+Lean also proves the nonnegative integer coefficients.
 [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
 [Ben Dali–D'Adderio, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2).
 
@@ -857,7 +885,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 ## What remains open or unformalized
 
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
-  (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
+  (Conjecture 1.7) and the general form of [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
 * Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not

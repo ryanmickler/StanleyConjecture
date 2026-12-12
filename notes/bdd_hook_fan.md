@@ -1,10 +1,16 @@
 # BDD for the input $(2,1^k)$ in all sizes
 
-**Written proof, 12 December 2026.** This version of the argument
-at `888bde9` includes its Lean status. The [Pieri calculation](bdd_hook.md)
-and the algebraic steps at either end of the fan proof are formalized.
-The balanced expansion of the path series is still an explicit
-hypothesis. The full hook theorem is open in Lean.
+**Lean proof, 12 December 2026.** [The family theorem](../StanleyConj/Hook21BddTarget.lean#L60)
+proves Ben Dali and D’Adderio’s Conjecture 3 for either input
+$(2,1^k)$ and every output, including the zero pairing for a size
+mismatch. The Lean conclusion is the normalized polynomial in
+$\alpha,\gamma$. The separate shifted statement in $X,Y$ has a
+written proof below.
+
+The [Pieri calculation](bdd_hook.md) reduces Schur multiplicities above
+one to a window. The proof for this range, including its balanced
+expansion, uses no admissions. The multiplicity-zero and one cases
+use [eight cited inputs](progress/bdd_hook21.md#proof-dependencies-and-checks).
 
 ### Lean proof map
 
@@ -22,19 +28,18 @@ hypothesis. The full hook theorem is open in Lean.
 | Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../StanleyConj/Hook21BddEndpoint.lean) |
 | Integer lower bounds and simultaneous attainment, §4 | Proved by [`Feasible.bounds`](../StanleyConj/Hook21BddFeasible.lean) and [`attain`](../StanleyConj/Hook21BddAttain.lean) |
 | Rational minimization and independent supports, §§4–5 | Proved by [`minimizing_costs`](../StanleyConj/Hook21BddChoice.lean) and [`Optimal.independent` and `Optimal.restrict`](../StanleyConj/Hook21BddOptimal.lean) |
-| Balance and half-open summation, §§5–6 | Open in Lean |
+| Exchange exclusions and balance, §5 | [Square exchanges](../StanleyConj/Hook21BddExchange.lean), [edge exclusions](../StanleyConj/Hook21BddExclusions.lean) and [pivot replacements](../StanleyConj/Hook21BddPivotExchange.lean) give [`signCounts_holds`](../StanleyConj/Hook21BddBalance.lean) |
+| Assignment to one full cone, §6 | [`exists_assigned` and `Assigned.unique`](../StanleyConj/Hook21BddCells.lean), [`unique_piece`](../StanleyConj/Hook21BddPieces.lean) and [`Piece.full`](../StanleyConj/Hook21BddPartition.lean) |
+| Integral numerator and geometric denominator, §6 | [`lift_exponents`](../StanleyConj/Hook21BddMonomial.lean) and [`portion_total`](../StanleyConj/Hook21BddConeTotal.lean) |
+| Sum over all full supports, §6 | [`pathSeries_expansion`](../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../StanleyConj/Hook21BddTarget.lean#L27) |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
-| All hook triples assuming `WindowExpansion` | Proved by [`bdd_hook21_of_expansion`](../StanleyConj/Hook21BddLabels.lean) |
+| Normalized pairing, all hook triples | [Higher multiplicities](../StanleyConj/Hook21BddTarget.lean#L45), [multiplicity zero and one](../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../StanleyConj/Hook21BddTarget.lean#L60) |
 
-The [remaining statement](../StanleyConj/Hook21BddLabels.lean)
-asks for the finite rational expansion of $H$ with the physical
-labels of §2, the two sign counts, and integral lifts of lattice
-points. The endpoint calculation gives the coefficients needed
-for this construction. The [Lean proof of (6) and (7)](bdd_hook_fan.md#the-two-lean-identities)
-works separately on coefficient arrays and on rational functions.
-The [equal-degree comparison](bdd_hook_fan.md#a-coefficientwise-comparison)
-identifies any rational sum of the graph with the required path series.
-The construction of such a sum on balanced cones is still open in Lean.
+The [equal-degree comparison](bdd_hook_fan.md#a-coefficientwise-comparison) identifies
+any rational sum of the lattice graph with the path series $H$.
+The [partition](../StanleyConj/Hook21BddPartition.lean) constructs such
+a sum. Its identity is independent of the sign count. The count is
+needed to clear the geometric denominators with the correct sign.
 
 ## 1. The result and the geometric question
 
@@ -699,6 +704,24 @@ is a replacement by both signs. This proves the bound of $m$
 in the last case. Since a full-dimensional cone has $2m$
 independent columns the two bounds are equalities. ∎
 
+**The rank count in Lean.** For a fixed sign, add the coordinates in
+each pair of the corresponding matching. If its edge occurs, both
+coordinates agree because the incident squares are excluded. If the
+edge is absent, at most one coordinate can occur, by the order of the
+row and column sets. Thus the sums determine both coordinates. The
+[odd matching](../StanleyConj/Hook21BddMatching.lean) gives $m$ sums
+for positive labels. When an upper square occurs in row $i$, its
+column coordinate at index $i$ is zero on every negative label. For
+the even matching one can therefore [omit that pair](../StanleyConj/Hook21BddBalance.lean)
+and recover its row by equality of the two side totals. This gives
+$m$ sums for the negative labels as well.
+
+The [pivot exclusion](../StanleyConj/Hook21BddPivotExchange.lean)
+also has a direct proof. In the projection of $\pi A_{ij}$ with
+$i<j$, replace $s_{i+1},\ldots,s_j$ in the odd matching by
+$d_{i+1},\ldots,d_{j-1}$. This leaves the two missing demands at
+$u_i,v_j$ and costs one fewer edge.
+
 ## 6. The positive expansion
 
 Fix a vector off all the hyperplanes spanned by facets of the
@@ -762,6 +785,18 @@ $$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in\mathcal L}(1-h_z)\right)H. $$
 The sign cancels the $m$ negative labels in each basis upon
 clearing its geometric denominators. This is the convention
 in [`cone_term`](../StanleyConj/Hook21BddFan.lean).
+
+**Half-open summation in Lean.** Fix a rational displacement $b$
+outside all proper spans. Some support occurs for arbitrarily large
+rational $s$ in the minimizer of $s\,r+b$. Two such values determine
+the coefficients of $r$ and $b$ on it. For each coordinate the
+coefficient of $r$ is nonnegative, and when it is zero the coefficient
+of $b$ is positive. Conversely these conditions give that support for
+all sufficiently large $s$, proving uniqueness. The [ray differences](../StanleyConj/Hook21BddCut.lean)
+then impose the upper endpoints of the intervals. After all differences
+[only finitely many integral points remain](../StanleyConj/Hook21BddPieces.lean),
+because every coordinate is bounded by the sum of its absolute values
+on the generators.
 
 The construction proves the sign for the explicit Macdonald
 window factor. It does not show that these cones give an initial

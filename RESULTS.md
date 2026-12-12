@@ -35,6 +35,18 @@ and the Jack fixed-point formula. The other cases use no admissions.
 R. P. Stanley states the conjecture for all triples in [*Some combinatorial properties of Jack symmetric functions*][stanley],
 Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 
+### Macdonald nonnegativity for the hook family
+
+[Ben Dali and D’Adderio][bdd], Conjecture 3, holds for every pair of
+partitions `μ`, `λ` and every `k ≥ 0` with input `ν = (2, 1^k)`. The normalized
+pairing belongs to `ℕ[α,γ]`. Either input may be the hook.
+
+[`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L60)
+
+The [proof at Schur multiplicity above one](notes/bdd_hook_fan.md#lean-proof-map)
+has no admissions. The other cases use the [eight cited inputs of the
+multiplicity-one theorem](HIGHLIGHTS.md#stanleys-conjecture-85).
+
 ### Conjecture 8.5
 
 When the Schur coefficient is one, the integral Jack pairing is a product of one
@@ -249,7 +261,7 @@ those statements and to the partial results above where available.
 | Statement | Lean and related results |
 | --- | --- |
 | [Stanley][stanley], Conjecture 8.3 for general triples | [General statement][83-all] and [proof for the hook family](#conjecture-83-for-the-hook-family) |
-| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open] and [rational polynomiality](#polynomiality-and-integrality-of-the-pairings) |
+| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open], [proof for the hook family](#macdonald-nonnegativity-for-the-hook-family) and [rational polynomiality](#polynomiality-and-integrality-of-the-pairings) |
 | [Mickler][revisited], Conjecture 1.7, Jack case | [General structure statement][structure-open] and [conditional Jack diagram expansions](HIGHLIGHTS.md#jack-stanley-sums) |
 | [Mickler][hidden], Conjecture 1.7, Equation (11) | [Seven-parameter Petersen window statement][petersen-window] and [verified base triple](#the-petersen-sum) |
 

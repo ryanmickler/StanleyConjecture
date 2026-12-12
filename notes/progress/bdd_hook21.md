@@ -1,6 +1,6 @@
 # BDD for the hook input
 
-**12 December 2026 · `codex/bdd-hook21` · Lean through `adf5a8eea1de5e5d0a79c2b387d6ba0a2cb0d5d5`**
+**12 December 2026 · `codex/bdd-hook21` · Lean through `053c9c8ea46affa28cef1d26b80c68d9a6909a4a`**
 
 The goal is [Ben Dali and D'Adderio, *Macdonald characters from a new
 formula for Macdonald polynomials*, arXiv:2404.03904v2, Conjecture 3,
@@ -10,12 +10,14 @@ on p. 18 set $q=1+\alpha\gamma$ and $t=1+\gamma$. Each integral form
 is divided by $(1-t)^{|\rho|}$. The general-triple investigation on
 `codex/stanley-83` is paused.
 
-**The full hook claim remains open in Lean.** Its [written proof](../bdd_hook_fan.md)
-uses a finite expansion of the path series. The remaining Lean statement
-is `UnionCorr.Zeta.HookFan.WindowExpansion` in
-[`StanleyConj.Hook21BddLabels`](../../StanleyConj/Hook21BddLabels.lean).
-It is an explicit hypothesis, with no admission. The [Pieri calculation](../bdd_hook.md)
-uses the hook size as its parameter, so its $k$ is Lean's `k + 2`.
+**Proved in Lean up to eight cited results.** Import
+[`StanleyConj.Hook21BddTarget`](../../StanleyConj/Hook21BddTarget.lean)
+for `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`.
+The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L66) is
+`UnionCorr.Zeta.bddNonneg_hook21_first`. Neither theorem takes a window
+or cone hypothesis. The [Pieri calculation](../bdd_hook.md) uses the
+hook size as its parameter, so its $k$ is Lean's `k + 2`. The
+[proof map](../bdd_hook_fan.md#lean-proof-map) lists the lattice steps.
 
 ## Owned files and verified interfaces
 
@@ -27,12 +29,16 @@ The generating function and interpolation results are at
 `0ea84f668ebdb09d95822ac8cd860953c5a32344`. The physical graph theorem is
 at `d3e0367d9c75975e52c5ac909e7394acf794d696`. After the integration at
 `328c68b`, the integral minima and the rational support theorems are at
-`7f85a4251a0695bf0844356df7b1fb38a90466ff`. The latest code commit adds
-the rational hook minimizer and proves both cost identities.
+`7f85a4251a0695bf0844356df7b1fb38a90466ff`. The rational hook minimizer and both
+cost identities are at `adf5a8eea1de5e5d0a79c2b387d6ba0a2cb0d5d5`.
+The finite rational expansion is at `ec11f507148fe26b429c17f8804678258bddfd03`.
+The final proof commit `053c9c8` adds the balance lemma and the family theorem.
 The only edits to existing
 Lean modules generalize `UnionCorr.Hook21Mac.sum_rho` to an additive
 commutative monoid and include the new modules in `StanleyConj.lean`.
-The two linked notes and this check-in accompany the code.
+The two linked notes and this check-in accompany the code. The result
+also appears in `README.md`, `HIGHLIGHTS.md`, `RESULTS.md`,
+`formalization.yaml` and the checked `scripts/Highlights.lean` list.
 
 | Import under `StanleyConj` | Result and scope |
 | --- | --- |
@@ -57,6 +63,12 @@ The two linked notes and this check-in accompany the code.
 | `Hook21BddObjective`, `Hook21BddOptimal` | `UnionCorr.Zeta.HookFan.Subdivision.exists_optimal`, `Optimal.unique`, `Optimal.independent` and `Optimal.restrict` prove the existence, uniqueness and support properties of the rational minimizer. |
 | `Hook21BddRational`, `Hook21BddChoice` | `UnionCorr.Zeta.HookFan.Lattice.minimizing` gives a representation of every rational hook demand. `UnionCorr.Zeta.HookFan.Lattice.minimizing_costs` proves its two costs for integral demands. |
 | `Hook21BddFan`, `Hook21BddLabels` | `UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries` proves (3) in ordinary signs. `UnionCorr.Zeta.HookFan.ConeSum.nonneg` and `UnionCorr.Zeta.HookFan.window_of_expansion` prove the finite sign step. `UnionCorr.Zeta.HookFan.bdd_hook21_of_expansion` takes the expansion as input. |
+| `Hook21BddSupportSpace`, `Hook21BddCells`, `Hook21BddCut` | `UnionCorr.Zeta.HookFan.Subdivision.exists_assigned`, `Assigned.unique`, `Generic.card` and `cut_insert` assign boundaries to full cells and describe clearing a ray. |
+| `Hook21BddRealization`, `Hook21BddPieces`, `Hook21BddMonomial` | `UnionCorr.Zeta.HookFan.Lattice.Realizes.evaluate`, `unique_piece`, `finite_piece` and `lift_exponents` prove that every term has the required integral exponents and the representative set is finite. |
+| `Hook21BddConeTotal`, `Hook21BddPartition` | `UnionCorr.Zeta.HookFan.Lattice.portion_total` sums a cone. `UnionCorr.Zeta.HookFan.Lattice.pathSeries_expansion` proves the rational identity on all L-shaped triples. |
+| `Hook21BddExchange`, `Hook21BddExclusions`, `Hook21BddPivotExchange` | `UnionCorr.Zeta.HookFan.Lattice.Balance.Valid.swap`, the four edge exclusions, `Valid.no_pivot` and `Valid.missing_even` restrict the possible labels. |
+| `Hook21BddRank`, `Hook21BddMatching`, `Hook21BddBalance` | `UnionCorr.Zeta.HookFan.Lattice.Balance.positive_card` and `negative_card` give both upper bounds. `UnionCorr.Zeta.HookFan.Lattice.signCounts_holds` proves equality on full supports. |
+| `Hook21BddTarget` | `UnionCorr.Zeta.HookFan.WindowExpansion_holds` proves the expansion. `UnionCorr.Zeta.BddHook21Window_holds` and `UnionCorr.Zeta.bddNonneg_hook21_of_lShaped` prove the higher-multiplicity case. The family theorem combines this with the zero and one cases. |
 
 The main reduction uses the combined product `outsideProduct` in equation
 (4) of the Pieri calculation. It directly selects the top box in each
@@ -65,19 +77,22 @@ in `UnionCorr.Zeta.MacLink` and does not need that statement.
 
 ## Proof dependencies and checks
 
-`lake build` passed (9,341 jobs). `lake env leanchecker -v` passed on all
-40 affected component modules in batches. `scripts/audit.sh`, `tools/check_layers.sh`
+`lake build` passed (9,356 jobs). `lake env leanchecker -v` passed on all
+55 affected component modules in batches. `scripts/audit.sh`, `tools/check_layers.sh`
 and `python3 scripts/sorry_report.py --strict` passed. The inventory has
 19 direct admissions, unchanged, and the layer check found zero offending
 imports. `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
 The extra `#print axioms` and `#sorry_deps` checks used the command from
-`tools/SorryDeps.lean` on 85 declarations, including those above.
+`tools/SorryDeps.lean` on 119 declarations across the proof batches.
+Two additional Lean examples unfolded the result to the explicit
+`MvPolynomial (Fin 2) ℕ` witness for each input order.
 
 The Schur count, direct Pieri calculation, normalized products, path
-identities, rational decomposition, finite cone sign and L-shaped implication use only
+identities, rational expansion, balance lemma and L-shaped theorem use only
 `propext`, `Classical.choice` and `Quot.sound`. The geometric small-multiplicity
-argument and the combined hook reductions depend on eight existing
-external results. The strict report classifies each as cited.
+argument and the two full hook theorems depend on eight existing
+[external results](../../HIGHLIGHTS.md#stanleys-conjecture-85). The strict report
+classifies each as cited.
 
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre`
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
@@ -88,13 +103,11 @@ external results. The strict report classifies each as cited.
 - `UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`
 - `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`
 
-## Next proof work
+## Handoff
 
-1. Partition the projected demands by the optimal support after a generic
-   displacement. Prove the two sign counts on each full support using
-   the exchanges of §5.
-2. Sum the half-open pieces by differences along their rays. Identify
-   the integral numerator exponents and use the [comparison in §3](../bdd_hook_fan.md#a-coefficientwise-comparison)
-   to recover the value of the graph sum.
-3. Package the resulting equality as `ConeSum` for `physicalLabel` and
-   `pathSeries`. Apply `bdd_hook21_of_expansion` to prove the hook statement.
+The hook proof has no remaining local hypotheses. [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20)
+includes the two headline results from #22. The README and results catalog
+distinguish the eight cited BDD inputs from the nine admissions of the
+earlier Jack proof. The highlight checks include the expansion, higher
+multiplicities and the full BDD theorem. The next step is review and CI.
+Arbitrary non-hook inputs are outside this effort.
