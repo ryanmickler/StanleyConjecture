@@ -4,7 +4,7 @@ The goal of `codex/stanley-ec-integration` is to use Axiom Math’s
 [EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
 for classical Schur coefficients and tableaux and remove two admissions
 from the proof of Stanley 8.5. The branch starts at `a81c246` and includes
-the documentation updates through `a048580` on `main`.
+the shifted Jack and Ben Dali–D’Adderio hook results through `bea58f3` and the API guide at `7d4544d` on `main`.
 
 ## Dependency and conventions
 
@@ -50,6 +50,32 @@ The last step proves the first inequality of Gutschwager,
 [*Generalised Stretched Littlewood-Richardson Coefficients*, v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
 Conjugation gives the second because multiset union of rows adds column lengths.
 
+## Smoothness, the canonical diagram and the hook theorem
+
+Commit `38dd785d40711de1f14b3f7d69475e65c4eb70c1` replaces the two
+Gutschwager admissions. In `StanleyConj.SmoothHornDilation` the declaration
+`UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`
+uses `SchurFacts.lrCoeff_transpose`. In `StanleyConj.SmoothHornInduction`
+the declaration `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`
+uses the pattern injection on the three transposes. The same file deduces
+integrality from the LR tableau count. These steps have no admissions.
+
+For `StanleyConj.HoneycombProduct`, uniqueness of the LR tableau now suffices
+as the hypothesis of `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula_of_unique_tableau`.
+It gives the same diagram as `honeycomb_formula`. Its calculation uses the
+three boundary partitions. The theorem does not extract binary cuts from
+the entries of a supplied tableau. In `StanleyConj.HoneycombCuts`,
+`UnionCorr.StanleySmooth.Honeycomb.Split.bounds` uses the pattern injection
+in both orders.
+
+The upstream definitions import Mathlib. The compatibility changes at
+`1d3f618` and `a025c78` specify the intended algebra and scalar actions in
+the geometric proofs. In particular the local instance in
+`StanleyConj.UnionFKLocalRestriction` uses the module action of the ring on
+itself. In the [merge of the hook theorem](https://github.com/ryanmickler/StanleyConjecture/pull/20)
+at `9253481` on this branch, `StanleyConj.Hook21Schur` uses
+`lrCoeff_eq_hallForm` before the Pieri calculation.
+
 ## Integration checks on 12 December 2026
 
 `lake exe cache get` and `lake build StanleyConj.SchurLittlewoodRichardson`
@@ -58,3 +84,47 @@ replayed all three modules. `#print axioms` and the `#sorry_deps` command
 from [`tools/SorryDeps.lean`](../../tools/SorryDeps.lean) found only
 `propext`, `Classical.choice` and `Quot.sound` and no admissions in
 the comparisons and LR results above.
+
+At `658aa813e46fe5e080885442c2c55010e675bbf0`, the code includes all four
+merged PRs [#22](https://github.com/ryanmickler/StanleyConjecture/pull/22),
+[#24](https://github.com/ryanmickler/StanleyConjecture/pull/24),
+[#26](https://github.com/ryanmickler/StanleyConjecture/pull/26) and
+[#20](https://github.com/ryanmickler/StanleyConjecture/pull/20), plus the
+[API index](https://github.com/ryanmickler/StanleyConjecture/pull/25).
+This effort owns the package pins, the two Schur comparison modules, the
+LR callers and compatibility changes, the proof status in the reader guides
+and API index, and the dependency snapshot.
+
+- `lake build` completed all 9,526 jobs. `lake env leanchecker -v` replayed
+  all 53 changed component modules in three batches.
+- `scripts/audit.sh` found no user-declared axioms or absolute local paths.
+  `tools/check_layers.sh` found zero offending imports. The strict report
+  `python3 scripts/sorry_report.py --strict` classified 20 direct admissions,
+  17 external and three published with a local argument. This removes two
+  from the 22 on the integrated base, which includes the three shifted Jack inputs.
+- `lake env lean scripts/Highlights.lean > highlights.out` and
+  `diff -u scripts/highlights.expected highlights.out` passed for 170 entries.
+  Ten existing entries lose precisely the two Gutschwager dependencies.
+  Six new entries have no admissions. The new tableau formulation of the
+  canonical diagram has the same six inputs as the original product.
+- `#print axioms` and `#sorry_deps` also checked the two Gutschwager
+  declarations, `UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds`,
+  `UnionCorr.StanleySmooth.Honeycomb.Cuts.positive` and the final products.
+  The coefficient bound and cut positivity have no admissions.
+  All 103 distinct Lean names in `scripts/docs_index.html` passed `#check`.
+
+## Handoff
+
+The [six remaining inputs](smoothness_clifford.md#remaining-admissions)
+are Haiman’s two theorems, Stacks 00TS, Fulton’s Horn criterion,
+Belkale’s flag sections and Knutson–Tao–Woodward’s stretching theorem.
+The linked list gives their full names and sources. All are external.
+They occur in (S), both forms of 8.5, the canonical diagram and the
+[Ben Dali–D’Adderio hook proof](bdd_hook21.md#proof-dependencies-and-checks).
+The independent Jack hook proof still uses nine admissions. There are
+no new admissions or unresolved hypotheses from the comparison.
+
+Review the input order, the reversed output gaps in the pattern count,
+and the use of the size bound for the common rank. For a later upgrade
+of EnumerativeCombinatorics, rerun the proof snapshot against the pinned
+Mathlib version.

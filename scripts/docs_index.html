@@ -82,9 +82,11 @@
     <em>full</em> tangent space.</p>
   <p><strong>First handle separated support.</strong> Split the support into two nonempty
     groups. The local union problem <a href="lean:UnionCorr.StanleySmooth.Horn.of_split">splits into two smaller ones</a>,
-    and their tangent pairings add. Induction gives two positive integer coefficients.
-    The original diagrams are row unions of the smaller diagrams, so the row-union
-    inequality bounds each coefficient by c. Since c = 1, both equal one. Both tangent
+    and their tangent pairings add. Induction gives two positive coefficients.
+    Each counts <a href="lean:SchurFacts.lrCoeff_eq_card_tableaux">LR tableaux</a>.
+    The original diagrams are row unions of the smaller diagrams, so the
+    <a href="lean:UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union">row-union inequality</a>
+    bounds each coefficient by c. Since c = 1, both equal one. Both tangent
     pairings therefore vanish. We have settled every split point of this size before
     treating the origin.</p>
   <p><strong>Now force a separation.</strong> An empty input gives a diagonal. Otherwise a
@@ -149,9 +151,9 @@
     next row vector increases the rank. The relation space is independent of the cuts,
     so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same labelled diagram</a>.
     <a href="../stanley_honeycomb_explorer.html">Follow the rank calculation</a>.</p>
-  <p class="status">The proofs use <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">eight cited results admitted with <code>sorry</code></a>.
-    Three enter the K-theoretic comparison. The other five concern Horn inequalities,
-    flag sections, stretching, conjugation and row union.</p>
+  <p class="status">The proofs use <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">six cited results admitted with <code>sorry</code></a>.
+    Three enter the K-theoretic comparison. The other three concern Horn inequalities,
+    flag sections and stretching.</p>
 </section>
 
 <section>
