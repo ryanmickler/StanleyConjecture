@@ -47,14 +47,49 @@ is [§§1–3 of the uniform proof](../strip_gsg.md) at
   `UnionCorr.StripCone.mem_linSymm_iff_of_quadrics` also proves the
   converse under `UnionCorr.StripCone.QuadricPresentation`, the
   generation assertion in §4.
+* At `a54a2ea6759adf56f304bce6ca443b36c9747bf8`, import
+  `StanleyConj.ZetaStripClassification`. For n ≥ 4,
+  `UnionCorr.StripCone.mem_linSymm_iff_normalForm` gives both
+  implications for the full scheme ideal without the hypothesis
+  `QuadricPresentation`. The lower bound uses
+  `UnionCorr.StripCone.bracket_mem`, `UnionCorr.StripCone.b_pderiv_mem`,
+  `UnionCorr.StripCone.velocity_mem` and `UnionCorr.StripCone.pivot_mem`.
+* At `8fd7c6e83a1b1ef39b19af584694e5e56ce9e809`, import
+  `StanleyConj.ZetaStripGSG`. For C ≥ 3, n = C + 1,
+  `UnionCorr.StripCone.stripGSGEquivOfCoeff` identifies the full
+  complex matrix stabilizer with the two semidirect products of
+  [the group formula](../strip_gsg.md). The isomorphism for n ≥ 4
+  is `UnionCorr.StripCone.stripGSGEquiv`.
+  `UnionCorr.StripCone.shearEquiv` identifies the normal subgroup as
+  the additive parameter space. `UnionCorr.StripCone.finrank_shearParameters`
+  computes its dimension. `UnionCorr.StripCone.leftRight_ker` identifies the
+  common scalar kernel. `UnionCorr.StripCone.swapped_factors` proves
+  the involution on the quotient representatives.
+* At `66bb6d9eb119431fafcb7b58b838fb75edb1383b`, import
+  `StanleyConj.ZetaStripVertex`. `UnionCorr.Zeta.tcYNoLinear` closes
+  the previous statement `UnionCorr.Zeta.TCYNoLinear` in `ZetaLink`
+  for n ≥ 3. This is the tangent-space assertion in the proof of
+  Corollary 6.3(ii) of the union correspondence note (6–7 December 2026).
+  `UnionCorr.StripCone.vertSet_eq_zero` proves that the matrix cone
+  already has zero vertex for n ≥ 3, by polarizing the diagonal product
+  equations.
 
-Both checkpoints passed `lake build`. The named results have no
-`sorry` dependencies, checked with `#print axioms` and `#sorry_deps`
-from `tools/SorryDeps.lean`. The only axioms were `propext`,
-`Classical.choice` and `Quot.sound`. The converse without the
-presentation is the next proof target, using the bracket argument
-in §2. The passage from a triple to the matrix model is separate.
+The final `lake build` passed. For the results above, `#print axioms` and
+`#sorry_deps` from `tools/SorryDeps.lean` returned only `propext`,
+`Classical.choice` and `Quot.sound` and no admissions. The audit,
+layer check and `python3 scripts/sorry_report.py --strict` passed with
+19 existing admissions, 17 cited and two published with a local part.
+The output of `lake env lean scripts/Highlights.lean` matched the updated
+`scripts/highlights.expected`. The two Sage strip checks below were rerun
+successfully for this handoff.
 
+The matrix stabilizer is proved as a group of complex points. The
+identification of an arbitrary hook triple with that model modulo the
+vertex uses the written KTT input below. The statements about the
+unipotent radical, connected components, full group dimension and rank
+are written results. The next geometric step is to transport the group
+along the comparison of cones modulo their vertex spaces. The presentation
+and filtration in §§4–5 remain separate proof targets.
 
 ## Uniform GSG theorem, 12 December 2026
 
@@ -67,7 +102,8 @@ the relation between the scalar actions. The shears preserve the full
 ideal by the Poisson bracket and the equations of the two linear
 components. The proof also gives the full quadratic ideal, the four
 filtration quotients and the K-polynomial identity of §7 of the zeta
-report. These are written arguments. The matrix proofs above leave the
+report. The additional presentation and filtration arguments are written proofs.
+The matrix proofs above leave the
 status of the 120 other catalogue entries unchanged.
 
 The following SageMath 10.9 checks passed.
