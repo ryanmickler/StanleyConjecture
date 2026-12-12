@@ -281,6 +281,8 @@ import StanleyConj.Hook21BddResidue
 import StanleyConj.Hook21BddPath
 import StanleyConj.Hook21BddEndpoint
 import StanleyConj.Hook21BddSeries
+import StanleyConj.Hook21BddSupport
+import StanleyConj.Hook21BddEdges
 import StanleyConj.Hook21Bdd
 import StanleyConj.Hook21BddFan
 import StanleyConj.Hook21BddLabels
