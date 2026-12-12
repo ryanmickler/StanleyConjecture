@@ -18,7 +18,7 @@ hypothesis. The full hook theorem is open in Lean.
 | Independent vertex factors after multiplying by $W$ | Proved by [`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean) |
 | Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean) |
 | Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../StanleyConj/Hook21BddSeries.lean) |
-| [Equal-degree summation](bdd_hook_fan.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Open in Lean |
+| [Equal-degree summation](bdd_hook_fan.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Proved for every rational sum by [`physicalGraph_total`](../StanleyConj/Hook21BddPhysical.lean) |
 | Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../StanleyConj/Hook21BddEndpoint.lean) |
 | Common subdivision, balance and half-open summation, §§4–6 | Open in Lean |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
@@ -30,7 +30,9 @@ labels of §2, the two sign counts, and integral lifts of lattice
 points. The endpoint calculation gives the coefficients needed
 for this construction. The [Lean proof of (6) and (7)](bdd_hook_fan.md#the-two-lean-identities)
 works separately on coefficient arrays and on rational functions.
-Identifying their expansions and summing on cones remain open.
+The [equal-degree comparison](bdd_hook_fan.md#a-coefficientwise-comparison)
+identifies any rational sum of the graph with the required path series.
+The construction of such a sum on balanced cones is still open in Lean.
 
 ## 1. The result and the geometric question
 
@@ -341,8 +343,9 @@ identifies the corrected constant with $H$.
 ### A coefficientwise comparison
 
 This argument of 12 December 2026 gives an alternative to the
-annulus calculation. Its first two steps are in Lean. The remaining
-summation is a written proof.
+annulus calculation. Lean now proves this comparison for any rational
+sum of the graph of (4). The cone construction in §§4–6 must supply
+existence.
 
 **Support.** Keep $\beta$ formal. At degree $a$ in $\beta$, every
 demand in the full path is at most $a$, and $a$ is nonnegative.
@@ -424,8 +427,32 @@ Multiplication by $s^n$ restores the displayed marking. On the
 annulus used above the original series are absolutely convergent,
 so this computation agrees with the constant term there. The
 partial fractions give the same rational expression independently
-of the convergence range. The equal-degree summation and its
-comparison with the rational split remain to be checked in Lean.
+of the convergence range. The Lean proof makes the last comparison using finite differences.
+
+**Rational sums in Lean.** For an array of weights on a lattice,
+[`HasTotal`](../StanleyConj/Hook21BddTotal.lean) specifies its rational
+sum by applying differences until only finitely many terms remain.
+The difference sending $f(p)$ to $f(p)-c f(p-v)$ multiplies the
+sum by $1-c$. Only nonzero factors can be used for division. These
+operators commute, so the total is independent of the differences.
+[Affine projection](../StanleyConj/Hook21BddProject.lean) preserves the
+total when the support meets each fiber in a finite set.
+
+The formal proof starts with a rational sum of the array in (4).
+It undoes the final difference and uses the
+[exact covers](../StanleyConj/Hook21BddExact.lean) and
+[pivot correction](../StanleyConj/Hook21BddPivot.lean) to obtain a
+rational sum for the endpoint array. Multiplying by $W$ now gives
+the independent vertex coefficients above. The
+[finite degree fibers](../StanleyConj/Hook21BddFiber.lean) give
+the matched series. [Partial fractions](../StanleyConj/Hook21BddEqualDegree.lean)
+and the [sum of each geometric sequence](../StanleyConj/Hook21BddDegreeTotal.lean)
+determine its rational value. This proves
+[`endpoint_total`](../StanleyConj/Hook21BddEndpointTotal.lean).
+Solving the resulting identity gives
+[`graph_total`](../StanleyConj/Hook21BddGraph.lean), which specializes
+to [`physicalGraph_total`](../StanleyConj/Hook21BddPhysical.lean).
+This avoids using convergence of an infinite sum after specialization.
 
 ### The endpoint differences and the pivot
 
