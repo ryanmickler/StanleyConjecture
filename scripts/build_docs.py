@@ -7,10 +7,12 @@ from html import escape
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
 import tempfile
+from urllib.parse import unquote
 
 
 def redirect(page: Path, target: str) -> None:
@@ -23,6 +25,55 @@ def redirect(page: Path, target: str) -> None:
         f'<a href="{url}">Open the documentation</a>\n',
         encoding="utf-8",
     )
+
+
+def install_guides(site: Path, declarations: dict, source: str) -> None:
+    """Keep doc-gen4's search, navigation and theme around the project index."""
+    def repo_url(path: str) -> str:
+        if not Path(path.split("#", 1)[0]).is_file():
+            raise SystemExit(f"Missing guide reference: {path}")
+        return escape(source + path)
+
+    def link(match: re.Match) -> str:
+        kind, target = match.groups()
+        if kind == "repo":
+            url = repo_url(target)
+        else:
+            # docLink includes the actual module path and encoded declaration ID.
+            if target not in declarations:
+                raise SystemExit(f"Missing Lean declaration in proof guides: {target}")
+            href = declarations[target]["docLink"]
+            path, _, anchor = href.partition("#")
+            page = (site / "docs" / unquote(path)).read_text(encoding="utf-8")
+            if not anchor or f'id="{escape(unquote(anchor))}"' not in page:
+                raise SystemExit(f"Missing proof guide anchor: {href}")
+            url = escape(href)
+        return f'href="{url}"'
+
+    template = Path("scripts/docs_index.html").read_text(encoding="utf-8")
+    guides = re.sub(r'href="(lean|repo):([^"]+)"', link, template)
+    index = site / "docs/index.html"
+    page = index.read_text(encoding="utf-8")
+    before, _, rest = page.partition("<main>")
+    stock, end, after = rest.partition("</main>")
+    if not end or "<title>Index</title>" not in before:
+        raise SystemExit("Unexpected doc-gen4 index layout. Check the proof guide template.")
+    before = before.replace(
+        "<title>Index</title>",
+        '<title>Stanley’s conjectures in Lean 4</title><link rel="stylesheet" href="../guides.css">',
+    )
+    # Keep the generator's link to the exact Lean revision below the guides.
+    credits = stock.partition("</h1>")[2]
+    index.write_text(f'{before}<main class="guides">{guides}{credits}</main>{after}', encoding="utf-8")
+
+    # Publish the self-contained explorer. Its three sibling notes stay on GitHub.
+    explorer = Path("notes/stanley_honeycomb_explorer.html")
+    html = re.sub(
+        r'href="([^"/]+\.md)"',
+        lambda m: f'href="{repo_url("notes/" + m[1])}"',
+        explorer.read_text(encoding="utf-8"),
+    )
+    (site / explorer.name).write_text(html, encoding="utf-8")
 
 
 def build(docgen: Path, work: Path, site: Path) -> None:
@@ -69,6 +120,7 @@ def build(docgen: Path, work: Path, site: Path) -> None:
 
     shutil.copytree("docs", site)
     shutil.copytree(api, site / "docs")
+    install_guides(site, index["declarations"], source)
     redirect(site / "index.html", "docs/")
     print(f"Built {len(modules)} modules, {len(index['declarations'])} declarations, "
           f"{len(external)} external imports.")

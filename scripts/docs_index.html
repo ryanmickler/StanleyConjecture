@@ -1,0 +1,161 @@
+<h1 id="top">Stanley’s conjectures in Lean 4</h1>
+<p>For partitions μ, ν and λ, write
+  <span class="formula">⟨J<sub>μ</sub> J<sub>ν</sub>, J<sub>λ</sub>⟩</span> for the pairing of
+  integral <a href="lean:SymFun.jackPair">Jack</a> or <a href="lean:SymFun.macPair">Macdonald</a>
+  polynomials. When does this pairing factor into hooks, and when are its coefficients nonnegative?</p>
+<p>Select a theorem to read its Lean statement. Its <strong>source</strong> link opens the proof.</p>
+
+<nav class="internal_nav guide-nav" aria-label="Proof guides and references">
+  <h3>Proof guides</h3>
+  <a href="#stanley-85">8.5 · Hook products</a>
+  <a href="#stanley-83">8.3 · Hook family</a>
+  <a href="#bdd">8.3 · Macdonald (BDD)</a>
+  <a href="#geometry">Union correspondence</a>
+  <a href="#examples">Further results</a>
+  <h3>Reference</h3>
+  <a href="repo:RESULTS.md">Results catalog</a>
+  <a href="repo:HIGHLIGHTS.md">Proof highlights</a>
+  <a href="repo:scripts/highlights.expected">Proof dependencies</a>
+  <a href="../stanley_honeycomb_explorer.html">Diagram explorer</a>
+</nav>
+
+<section>
+  <h2 id="stanley-85">Stanley 8.5 · One diagram for both pairings</h2>
+  <p>Suppose the <a href="lean:lrCoeff">Schur coefficient</a> of the triple is one.
+    <a href="lean:stanley1989_conj_8_5_c1_hook_product">Stanley’s Conjecture 8.5</a>
+    asks for one hook per box of μ, ν and λ. Exactly |λ| hooks must be upper and |λ| lower,
+    where |λ| counts the boxes in λ.
+    The <a href="lean:UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds">Jack product theorem</a>
+    proves this. For the <a href="lean:stanley_conj_8_5_macdonald_c1_common_diagram_exists">Macdonald analogue</a>,
+    the <a href="lean:UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds">common diagram theorem</a>
+    gives both products from one weight-zero diagram.</p>
+
+  <figure>
+    <a href="../six-hooks.svg"><img src="../six-hooks.svg" width="656" height="242"
+      alt="Three upper and three lower factors for inputs (1), (2) and output (2,1), with each Macdonald hook above its Jack limit."></a>
+    <figcaption>The output labels are already reversed for the integral pairing.
+      Each arrow gives the Jack limit after division by 1 − t. The product is 2α³(α + 2).
+      <a href="repo:HIGHLIGHTS.md#six-hooks-and-the-jack-limit">Work through the limit</a>.</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong>Prove smoothness.</strong> The <a href="lean:UnionCorr.StanleySmooth.Horn.fixed_conclusion">Horn induction</a>
+      shows that the trace pairing vanishes on the tangent space. This gives
+      <a href="lean:UnionCorr.StanleySmooth.Horn.smoothAtDim_of_one">smoothness at the monomial point</a>
+      of the union correspondence. The tangent space has dimension 2|λ|.</li>
+    <li><strong>Recover the hooks.</strong> At a smooth point the normal weights select
+      one hook per box. The <a href="lean:UnionCorr.StanleySmooth.macdonald_weight_zero_diagram_value_of_smooth_triple">Macdonald comparison</a>
+      gives a weight-zero diagram. The <a href="lean:SymFun.jackPair_eq_value_of_macPair_eq_value">Jack limit</a>
+      retains the same diagram.</li>
+    <li><strong>Choose a diagram.</strong> The <a href="lean:UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula">honeycomb formula</a>
+      constructs it from the partitions. Group boxes by arm and leg and scan μ, ν, then λ from the bottom up.
+      In the <a href="repo:notes/stanley_honeycomb_formula.md">quotient by the row relations</a>,
+      a row unit vector that increases the rank gives a lower hook in the product. Otherwise the hook is upper.
+      For a fixed scan order, every
+      <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">valid tree of cuts</a>
+      gives the same labels. <a href="../stanley_honeycomb_explorer.html">Try the rank test on five examples</a>.</li>
+  </ol>
+  <p class="status">Both theorems use <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">eight cited inputs</a>
+    admitted with <code>sorry</code>.
+    <a href="repo:notes/smoothness_horn_resolvent.md#reading-the-lean-proof">Read the smoothness proof</a>.</p>
+</section>
+
+<section>
+  <h2 id="stanley-83">Stanley 8.3 · Nonnegativity for the hook family</h2>
+  <p>For every triple, <a href="lean:SymFun.jackPair_integral">the Jack pairing lies in ℤ[α]</a>.
+    <a href="lean:stanley1989_conj_8_3_nonnegativity">Conjecture 8.3</a> asks whether every
+    coefficient is nonnegative. The
+    <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">hook-family theorem</a>
+    proves this for every μ and λ when ν = (2, 1<sup>k</sup>) with k ≥ 0.</p>
+
+  <figure>
+    <a href="../hook-cases.svg"><img src="../hook-cases.svg" width="700" height="231" loading="lazy"
+      alt="Five skew shapes with Schur coefficients 0, 1, 2, 1 and 0, in order."></a>
+    <figcaption>With μ = ν = (2, 1), the plus signs mark the boxes of λ/μ.
+      The middle shape has Schur coefficient two, so 8.5 does not apply.</figcaption>
+  </figure>
+
+  <p>The <a href="lean:UnionCorr.Hook21.jackPair_hook21">double Pieri rule</a> reduces
+    the calculation to five cases. Only skew shapes λ/μ with k + 2 boxes can contribute.</p>
+  <ul>
+    <li>For a vertical strip in <a href="lean:UnionCorr.Hook21.gP_oneCol">one column</a>
+      the pairing vanishes. In <a href="lean:UnionCorr.Hook21.natPoly_twoCol">two columns</a>
+      the hook factors cancel the denominators.</li>
+    <li>For a vertical strip in <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds">three or more columns</a>,
+      the <a href="lean:UnionCorr.Zeta.jackLink">geometric factorization</a> expresses the pairing
+      as the product of the exterior factor, the observer factor and a specialized multidegree.
+      <a href="lean:UnionCorr.Zeta.Assembly.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_jack_link">Each factor lies in ℕ[α]</a>.</li>
+    <li>If <a href="lean:UnionCorr.Hook21.natPoly_domino">one row contains a domino</a> and the
+      remaining k boxes lie in distinct other rows, the pairing is a hook product.
+      In <a href="lean:UnionCorr.Hook21.gP_eq_zero">all other cases</a>
+      the pairing vanishes.</li>
+  </ul>
+  <p class="status">Only the geometric case uses
+    <a href="repo:HIGHLIGHTS.md#stanleys-conjectures">nine admissions</a>.
+    Six are external results and three include arguments from our notes.
+    Nonnegativity for general triples remains open.</p>
+</section>
+
+<section>
+  <h2 id="bdd">Ben Dali–D’Adderio · The Macdonald analogue of 8.3</h2>
+  <p><a href="lean:bendali_daddario_2404_03904v2_conj_3_nonnegativity">Conjecture 3</a>
+    asks for nonnegative integer coefficients of the
+    <a href="lean:SymFun.bddPair">normalized Macdonald pairing</a> in α and γ.
+    The change of variables is q = 1 + αγ and t = 1 + γ.</p>
+  <ol>
+    <li>Start with the <a href="lean:SymFun.macPair_integral">ordinary pairing in ℤ[q,t]</a>.
+      If N = |λ| = |μ| + |ν|, the <a href="lean:SymFun.bddPair_eq_macPair_div">normalization</a>
+      divides the substituted polynomial by γ<sup>2N</sup>. In mismatched degrees the pairing vanishes.</li>
+    <li>The <a href="lean:JackLimit.macPair_limit">Jack limit</a> forces all powers of γ
+      below degree 2N to have zero coefficient. The quotient is a
+      <a href="lean:SymFun.bddPair_is_polynomial">polynomial in ℚ[α, γ]</a>.</li>
+    <li><a href="lean:SymFun.bddPair_polynomial_with_jack_specialization">Set γ = 0</a>
+      to recover the integral Jack pairing. In the six-hook example above, this gives 2α³(α + 2).</li>
+  </ol>
+  <p class="status">The <a href="repo:HIGHLIGHTS.md#polynomiality-for-all-triples">polynomiality and specialization proofs</a>
+    use no <code>sorry</code>. Nonnegativity in Conjecture 3 remains open.</p>
+</section>
+
+<section>
+  <h2 id="geometry">The union correspondence</h2>
+  <p><strong>Macdonald.</strong> At matching sizes, comparing the
+    <a href="lean:UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK">Tor character</a>
+    with the Hall pairing gives the
+    <a href="lean:UnionCorr.coefK_eq_shiftedLR">top-degree shifted coefficient</a>.
+    Multiplying by the output norm yields the
+    <a href="lean:UnionCorr.unionMacAll">tangent-cone formula</a> used in 8.5.
+    <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">Statement F<sub>K</sub></a>
+    identifies convolution with multiplication of symmetric functions.
+    The <a href="repo:notes/haiman_isospectral_product.md">proof guide</a> explains its three cited inputs.</p>
+  <p><strong>Jack.</strong> The <a href="lean:UnionCorr.unionJack">Jack tangent-cone formula</a>
+    identifies the pairing with a signed specialized multidegree at matching sizes.
+    Its two admissions include local arguments.
+    The <a href="lean:UnionCorr.JackConeModel.jackPair_natPoly_of_orbitRank">orbit rank criterion</a>
+    gives a sufficient condition for nonnegativity under explicit geometric and sign hypotheses.
+    See the <a href="repo:notes/gsg_positivity.md">rank argument</a>.</p>
+</section>
+
+<section>
+  <h2 id="examples">Further results</h2>
+  <ul>
+    <li><strong>Foundations.</strong> Orthogonality and triangularity determine the
+      <a href="lean:SymFun.macdonald1995_vi_eq_4_7_exists_unique">Macdonald</a> and
+      <a href="lean:SymFun.macdonald1995_vi_sec_10_jack_exists_unique">Jack</a> families uniquely.</li>
+    <li><strong>Rectangles.</strong> Start with the
+      <a href="lean:SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing">Cai–Jing formula</a>
+      for rectangular output. Windowing reduces the
+      <a href="lean:SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_7_rectangular_union">Alexandersson–Mickler union case</a>
+      to a rectangle and an exterior hook factor.</li>
+    <li><strong>Shifted coefficients.</strong> Follow
+      <a href="lean:MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent">Laurent polynomiality</a>
+      to the <a href="lean:MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_lambda">output pivot congruence</a>
+      and <a href="repo:HIGHLIGHTS.md#a-pivot-at-the-petersen-triple">a one-box example</a>.</li>
+    <li><strong>The Petersen sum.</strong> For ((2, 1), (2, 1); (3, 2, 1)), compare Mickler’s
+      <a href="lean:MacStanleySums.C2.jackPair_eq_petersenJackValue">Jack</a> and
+      <a href="lean:MacStanleySums.C2.phiPetersen_represents">Macdonald</a>
+      evaluations on the same 26 diagrams.
+      <a href="repo:HIGHLIGHTS.md#micklers-26-term-petersen-sum">See the diagram flips</a>.</li>
+  </ul>
+</section>
+<footer><a href="#top">Back to top</a> · <a href="repo:README.md">Project overview</a> ·
+  <a href="repo:scripts/highlights.expected">Checked proof dependencies</a></footer>

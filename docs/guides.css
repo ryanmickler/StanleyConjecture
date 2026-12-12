@@ -1,0 +1,57 @@
+/* Use doc-gen4's colors and column layout in both themes. */
+main.guides {
+    margin-bottom: 4rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.guides h1, .guides h2 {
+    line-height: 1.22;
+    text-wrap: balance;
+    margin: 0 0 .6em;
+}
+
+.guides h1 { font-size: clamp(1.7em, 3vw, 2.25em); }
+.guides h2 { font-size: 1.45em; }
+.guides a { text-underline-offset: .17em; }
+.guides .formula { white-space: nowrap; }
+
+.guides section, .guides footer {
+    border-top: 1px solid var(--tags-border-color);
+    margin-top: 1.6em;
+    padding-top: 1.25em;
+}
+
+.guides ol, .guides ul { padding-left: 1.5em; }
+.guides li + li { margin-top: .6em; }
+.guides li::marker { color: var(--link-color); font-weight: bold; }
+
+.guides figure { margin: 1.3em auto; max-width: 700px; }
+.guides img { display: block; max-width: 100%; height: auto; margin: auto; }
+.guides figcaption { margin-top: .6em; }
+.guides figcaption, .guides footer, .guides .status { font-size: .93em; }
+.guides .status {
+    border-left: .2em solid var(--link-color);
+    background: var(--code-bg);
+    padding: .6em 1em;
+}
+
+.guide-nav a { display: block; padding: .25em 0; }
+.guide-nav h3 { font-size: 1em; margin: 1.5em 0 .4em; }
+.guide-nav h3:first-child { margin-top: .35em; }
+
+@media (max-width: 1000px) {
+    main.guides { padding: 0 .6em; }
+    .guide-nav.internal_nav {
+        display: block;
+        position: static;
+        float: none;
+        width: auto;
+        height: auto;
+        max-width: none;
+        margin: 1em 0;
+        line-height: 1.5;
+    }
+    .guide-nav a { display: inline-block; margin-right: 1em; }
+    .guide-nav h3 { margin: .65em 0 .1em; }
+}
