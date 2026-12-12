@@ -4,8 +4,9 @@
 [exact Python algorithm](../scripts/stanley_honeycomb_hooks.py).
 The input is a rigid integral hive, equivalently the unique LR tableau
 with its inner shape. The algorithm uses no interpolation, additional
-LR coefficients or symmetric function pairings. The simultaneous interval formula remains a written proof. Lean proves
-the [binary rule under a two-center lift hypothesis](stanley_honeycomb_formula.md#lean-proof-status).
+LR coefficients or symmetric function pairings. Lean proves the
+[binary rule for every multiplicity-one triple](stanley_honeycomb_formula.md#lean-proof-status).
+The simultaneous interval formula below has a written proof.
 
 For a single hook or a complete labeling of the boxes, the
 [short formula for the diagram](stanley_honeycomb_formula.md) uses just

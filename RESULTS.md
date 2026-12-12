@@ -74,10 +74,16 @@ The [tableau algorithm](notes/stanley_tableau_splits.md) and [Python code](scrip
 compute the counts from one filling. The [rigid honeycomb formula](notes/stanley_honeycomb_formula.md)
 and [its implementation](scripts/stanley_honeycomb_pair.py) give the
 diagram without interpolation. For each leg the [arm intervals](notes/stanley_honeycomb_hooks.md)
-have endpoints linear in the root densities. The [Lean formalization](notes/stanley_honeycomb_formula.md#lean-proof-status)
-proves existence of a binary tree and the signed transpose rule. The proof
-that its rational diagram gives both products assumes the simultaneous
-first-order lift at two centers in [`TwoCenterLift`](StanleyConj/HoneycombTwoCenter.lean).
+have endpoints linear in the root densities.
+
+[`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`](StanleyConj/HoneycombProduct.lean)
+proves that the binary rule gives a weight-zero diagram for both
+norm-cleared pairings whenever the Schur coefficient is one.
+[`UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff`](StanleyConj/HoneycombCuts.lean)
+characterizes all such diagrams by rational row codimensions from any
+tree of boundary cuts. The calculation needs no child LR coefficients.
+The [proof outline](notes/stanley_honeycomb_formula.md#lean-proof-status)
+includes the two-center lift and independence of the cuts and padding.
 
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.

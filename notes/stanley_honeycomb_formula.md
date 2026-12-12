@@ -187,11 +187,44 @@ greedy prescription for the individual boxes.
 
 ## Lean proof status
 
-The formalization uses the binary version of the formula. Its declarations
-are in `UnionCorr.StanleySmooth.Honeycomb`. The common padding in Lean is
-a square large enough for both orientations. The choice in
-`stanleyDiagram` uses the output size. This adds zero rows and permits
-the same ambient coordinate space at every node.
+[**`honeycomb_formula`**](../StanleyConj/HoneycombProduct.lean) proves
+the binary formula for every triple with Schur coefficient one. The
+[conclusion `Common`](../StanleyConj/HoneycombDiagram.lean) says that
+the physical diagram has weight zero and gives the norm-cleared Jack
+and Macdonald pairings. All declarations below are in
+`UnionCorr.StanleySmooth.Honeycomb`.
+
+Import `StanleyConj.HoneycombCuts` to use the rule from a given
+decomposition. [`Cuts`](../StanleyConj/HoneycombCuts.lean) records
+horizontal sums, transpositions and diagonal leaves of output size
+at most one. It needs no LR data. The leaves have coefficient one.
+At each sum the parent coefficient bounds each child's coefficient
+by [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*,
+v3, §2 and Lemma 3.1, pp. 3–4](https://arxiv.org/pdf/0904.4778v3#page=3).
+The proof first propagates the lower bound of one upwards. It then
+propagates equality downwards from the root. Thus just the initial
+multiplicity-one hypothesis suffices.
+
+- `Cuts.diagram` reads the labels from rational row spaces.
+  `Cuts.counts` proves the two count formulas and `Cuts.common_iff`
+  characterizes all common diagrams by these counts.
+- `Cuts.diagram_eq` identifies the result with `stanleyDiagram`,
+  which uses classical choice of a tree. The theorem
+  [`honeycomb_diagram_eq`](../StanleyConj/HoneycombProduct.lean)
+  proves independence of the cuts and of the square padding. The
+  scan order is fixed. A box defines the same linear functional on
+  the tangent space for any padding, so each test for an increase
+  in span gives the same answer.
+- The Lean definitions use noncomputable submodules and dimensions.
+  The [Python calculation](#calculation) is separate. The formalization
+  concerns binary boundary cuts. The primitive root shortcut and the
+  simultaneous interval formula have written proofs.
+
+### How the proof works
+
+The proof uses a common square large enough for both orientations.
+The choice in `stanleyDiagram` uses the output size. This adds zero
+rows and permits the same ambient space at every node.
 
 - [`tree_exists`](../StanleyConj/HoneycombTree.lean) proves that a finite
   calculation exists for every multiplicity-one boundary. It uses Horn
@@ -216,15 +249,30 @@ the same ambient coordinate space at every node.
   proves the split equality given nesting and the inclusion from
   separated supports. It sums the dimension inequalities over all legs
   and uses weight zero to identify the total as the output size.
+- [`join_tangents`](../StanleyConj/HoneycombJoin.lean) forms the
+  three disjoint unions over a common reduced affine base. The graph
+  equations hold on a dense open, so they hold on the specialization
+  to dual numbers. [Translation](../StanleyConj/HoneycombTranslate.lean)
+  and [row division](../StanleyConj/HoneycombPolynomial.lean) put the
+  two child supports at zero and one in the required charts.
+- [`local_polynomial`](../StanleyConj/HoneycombLocal.lean) constructs
+  the prescribed first-order change from the available lower weights.
+  In a row of child widths $p,q$, write $i+j=a+1$. For a nonzero
+  prescribed coefficient $u$ we have $i\le p$ and $j\le q$.
+  [Bézout's identity](../StanleyConj/HoneycombBezout.lean) gives the
+  two local changes simultaneously. Their common row equation is
 
-The product assertion is **conditional**. Lean proves
-[`stanleyDiagram_common_of_twoCenterLift`](../StanleyConj/HoneycombTwoCenter.lean).
-The remaining input `TwoCenterLift` asks for a single first-order point
-of the reduced union correspondence with the prescribed row equations
-from [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
-at centers zero and one. The [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean)
-and the deduction of both common products are proved. The lift is an
-explicit hypothesis. The proof introduces no new admissions.
+  $$ x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0. $$
+
+  When $u=0$ the second term is omitted. Two [monic divisions](../StanleyConj/HoneycombNormal.lean)
+  give the required weights. On a kept row the correction is already
+  standard, so its leading coefficient is $u$.
+- [`twoCenterLift_holds` and `rowCollision_holds`](../StanleyConj/HoneycombProduct.lean)
+  prove the lift in [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
+  and the inclusion after [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean).
+  This completes the split rule. Both product identities use the
+  [eight existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+  of the smoothness argument. There are no new admissions.
 
 ## Calculation
 

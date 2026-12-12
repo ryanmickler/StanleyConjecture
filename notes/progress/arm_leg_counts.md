@@ -70,11 +70,12 @@ and the simultaneous splitting of all root filtrations.
 
 ## Lean formalization of the binary honeycomb rule
 
-The goal is the common weight-zero Jack and Macdonald product for the
-specific rational greedy diagram. Local Lean commit
-`1c22b52c8ca4806a08b8b15bd6ad3ad29be53b3c` on `codex/stanley-arm-leg`
-proves the reduction to a single first-order lift at centers zero and one.
-Import `StanleyConj.HoneycombTwoCenter` for all results in this section.
+The binary diagram theorem is complete at local Lean commit
+`9243ac408fbd3e4fdb5b22e01273cb990eb78333` on `codex/stanley-arm-leg`.
+Import `StanleyConj.HoneycombCuts`. The earlier local commit
+`1c22b52c8ca4806a08b8b15bd6ad3ad29be53b3c` reduced both products
+to a single lift. The new proof establishes the lift, both products
+and independence of the calculation from the cuts and the padding.
 This effort owns the `Honeycomb*.lean` modules and the local refinements
 to `SmoothHornSeparation.lean`, `SmoothOneHook.lean` and the umbrella import.
 The previous smoothness theorem statements are unchanged.
@@ -99,27 +100,59 @@ The previous smoothness theorem statements are unchanged.
   the passage to the monomial point. The bound on row degrees forces the
   corresponding weight bound on the entire tangent by injectivity of the
   row observations. The proof works by polynomial specialization.
-  `UnionCorr.StanleySmooth.Honeycomb.stanleyDiagram_common_of_twoCenterLift`
-  proves both products from the one open hypothesis. See the
-  [proof status](../stanley_honeycomb_formula.md#lean-proof-status).
+- `UnionCorr.StanleySmooth.Honeycomb.join_tangents` assembles two
+  tangents into a tangent on the reduced parent union in compatible
+  charts. `UnionCorr.StanleySmooth.Honeycomb.shift_tangent` translates
+  a tangent to the second center. Both results are free of admissions.
+  `UnionCorr.StanleySmooth.Honeycomb.separate_tangents` verifies chart
+  compatibility by monic division for all horizontal cuts.
+- `UnionCorr.StanleySmooth.Honeycomb.local_polynomial` constructs the two
+  local corrections. `UnionCorr.StanleySmooth.Honeycomb.simultaneous_rows`
+  uses Bézout's identity to obtain the row equations from
+  [§3 of the honeycomb hooks note](../stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags).
+  `UnionCorr.StanleySmooth.Honeycomb.weights_of_rows` obtains the
+  weights on both chart matrices by two divisions over the dual numbers.
+- `UnionCorr.StanleySmooth.Honeycomb.twoCenterLift_holds` proves the
+  earlier open input. `UnionCorr.StanleySmooth.Honeycomb.rowCollision_holds`
+  proves the required collision inclusion. The conclusion of
+  `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` is a weight-zero
+  physical diagram realizing the norm-cleared Jack and Macdonald
+  products for every Schur multiplicity-one triple.
+- `UnionCorr.StanleySmooth.Honeycomb.honeycomb_diagram_eq` proves
+  equality of the greedy physical diagrams for two trees with arbitrary
+  valid padding bounds, using the same ordered list of labelled boxes.
+  `UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq` identifies the
+  direct calculation on a tree of cuts with the boundary diagram.
+  `UnionCorr.StanleySmooth.Honeycomb.Cuts.counts` gives the two counts.
+  `UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff` characterizes all
+  common diagrams. Only the root multiplicity is assumed. The cuts and
+  the rational evaluation contain no child LR data. The Lean definitions
+  use classical choice and noncomputable linear algebra. See the
+  [proof outline](../stanley_honeycomb_formula.md#lean-proof-status).
 
-`TwoCenterLift` is a named proposition, with no admission. The next step
-is to assemble two first-order deformations on disjoint supports in the
-reduced union, then check the row equations from §3 of the
-[honeycomb hooks note](../stanley_honeycomb_hooks.md). The existing
-`UnionCorr.StanleySmooth.Horn.Etale.split_velocity` restricts a parent
-tangent to its children. The new argument needs the converse direction.
+At the final Lean commit, `lake build` completed all 9,269 jobs.
+`lake env leanchecker -v` replayed all 25 honeycomb modules and the two
+refined smoothness modules. `HoneycombCuts` was added and checked
+separately. These commands reproduce the two groups.
 
-At the Lean commit, `lake build` completed all 9,261 jobs. The command
-`lake env leanchecker -v` on both changed smoothness modules and the 17
-honeycomb modules replayed successfully. The audit, layer check, strict
-admission inventory and highlight comparison passed. The inventory still
-contains 19 declarations, 17 cited and two published with our part.
-`#print axioms` and `#sorry_deps` found no admissions in the separation
-lemma, tangent multiplicity refinement, greedy lower count or
-`UnionCorr.StanleySmooth.Honeycomb.lower_rat`. Tree existence, the
-geometric comparisons and the conditional product use the eight existing
-published inputs listed below. No new axiom was introduced.
+```sh
+lake env leanchecker -v StanleyConj.SmoothOneHook StanleyConj.SmoothHornSeparation \
+  $(printf '%s\n' StanleyConj/Honeycomb*.lean | grep -v HoneycombCuts | \
+    sed -e 's|/|.|' -e 's/\.lean$//')
+lake env leanchecker -v StanleyConj.HoneycombCuts
+```
+
+`scripts/audit.sh`, `tools/check_layers.sh`, the strict admission inventory
+and the comparison of `lake env lean scripts/Highlights.lean` with the
+snapshot all passed. The inventory still contains 19 declarations,
+17 cited and two published with our part. No honeycomb module has
+a direct admission. `#print axioms` and `#sorry_deps` from
+`tools/SorryDeps.lean` found no admissions in the separation lemma,
+tangent multiplicity refinement, greedy counts or rational comparison.
+The proof of `UnionCorr.StanleySmooth.Honeycomb.Cuts.positive` uses just
+the two Gutschwager inputs. The final product, count criterion and
+choice independence use the eight published inputs listed below.
+No new axiom was introduced.
 
 ## Bounded changes to the tableau
 
@@ -155,7 +188,7 @@ The eight published inputs below are inherited. This work adds no admissions.
 - [Gutschwager v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) bounds the coefficient of each positive summand by that of the row union.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`.
 
-## Local verification and next step
+## Earlier canonical count verification and current scope
 
 - `lake build` completed all 9,244 jobs with the pinned Lean and Mathlib v4.33.1.
 - `lake env leanchecker -v StanleyConj.HookExponent StanleyConj.MacAtZero StanleyConj.SmoothArmLeg` replayed the three changed proof modules successfully.
@@ -164,6 +197,10 @@ The eight published inputs below are inherited. This work adds no admissions.
 - `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected` exactly.
 - `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` gave the dependencies above. The only axioms reported beyond `propext`, `Classical.choice` and `Quot.sound` were instances of `sorryAx` from the listed inputs.
 
-The Lean theorem on canonical counts is complete under the listed inputs.
-Review the written combinatorial arguments separately. For the direct binary rule,
-the remaining proof target is the two-center lift described above.
+The binary rule and the canonical counts are proved under the listed
+inputs. There is no open hypothesis about a collision or a two-center
+lift. The work is local for review. The separate interval theorem for
+simultaneously varying root densities and the extraction of primitive
+roots from a hive have written proofs. Formalizing those would require
+a representation of the root decomposition and its relation to the
+binary cuts. The Python implementation is checked separately.
