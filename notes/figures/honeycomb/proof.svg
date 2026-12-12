@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="502" viewBox="0 0 960 502" role="img" aria-labelledby="title desc">
+<title id="title">Collision of the two supports in the top output row</title>
+<desc id="desc">The first-order factors at zero and one multiply to x²(x−1)−εxy. Their product specializes to x³−εxy. The chart proof ensures that the full tangent specializes as well.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="500" rx="15" fill="#fff" stroke="#cbd8d9" stroke-width="1.5"/>
+<text x="32" y="37" text-anchor="start" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">WHY THE SPLIT WORKS</text>
+<text x="927" y="37" text-anchor="end" font-size="18" fill="#455e6d">One row of the rectangle</text>
+<path d="M32 59 L928 59" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="104" text-anchor="start" font-size="15" fill="#455e6d" font-weight="700" letter-spacing="1.6">01</text>
+<text x="82" y="105" text-anchor="start" font-size="22" fill="#152e42" font-weight="600">Separate</text>
+<text x="291" y="105" text-anchor="middle" font-size="26" fill="#07675e" font-family="Georgia, Times New Roman, serif">x² + εxy</text>
+<text x="710" y="105" text-anchor="middle" font-size="26" fill="#8a460c" font-family="Georgia, Times New Roman, serif">(x − 1) − εy</text>
+<path d="M194 147 L816 147" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="291" cy="147" r="15" fill="#d4f0e6" stroke="#07675e" stroke-width="2.5"/>
+<circle cx="291" cy="147" r="7" fill="#07675e" stroke="#07675e" stroke-width="1.5"/>
+<circle cx="710" cy="147" r="9" fill="#8a460c" stroke="#8a460c" stroke-width="1.5"/>
+<text x="291" y="192" text-anchor="middle" font-size="18" fill="#455e6d">Center 0 · width 2</text>
+<text x="710" y="192" text-anchor="middle" font-size="18" fill="#455e6d">Center 1 · width 1</text>
+<path d="M291 207 V225 H710 V207 M500 225 V248 M494 242 L500 248 L506 242" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="295" text-anchor="start" font-size="15" fill="#455e6d" font-weight="700" letter-spacing="1.6">02</text>
+<text x="82" y="296" text-anchor="start" font-size="22" fill="#152e42" font-weight="600">Multiply</text>
+<rect x="251" y="259" width="498" height="60" rx="7" fill="#f2f6f5" stroke="#cbd8d9" stroke-width="1"/>
+<text x="500" y="298" text-anchor="middle" font-size="28" fill="#152e42" font-family="Georgia, Times New Roman, serif">x²(x − 1) − εxy</text>
+<text x="844" y="298" text-anchor="middle" font-size="22" fill="#455e6d" font-family="Georgia, Times New Roman, serif">ε² = 0</text>
+<path d="M500 324 V370 M494 364 L500 370 L506 364" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="533" y="352" text-anchor="start" font-size="21" fill="#455e6d" font-family="Georgia, Times New Roman, serif">1 → τ → 0</text>
+<text x="32" y="412" text-anchor="start" font-size="15" fill="#455e6d" font-weight="700" letter-spacing="1.6">03</text>
+<text x="82" y="413" text-anchor="start" font-size="22" fill="#152e42" font-weight="600">Specialize</text>
+<rect x="251" y="379" width="498" height="60" rx="7" fill="#d4f0e6" stroke="#07675e" stroke-width="1"/>
+<text x="500" y="418" text-anchor="middle" font-size="28" fill="#07675e" font-family="Georgia, Times New Roman, serif">x³ − εxy</text>
+<text x="500" y="477" text-anchor="middle" font-size="19" fill="#455e6d">The leading correction is xy, with weight (2, −1).</text>
+</g>
+</svg>

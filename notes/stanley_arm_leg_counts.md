@@ -23,9 +23,11 @@ directly from the unique LR tableau. Its [Python implementation](../scripts/stan
 uses no other LR coefficients. The [bounded move formula](stanley_tableau_rule.md)
 explains how much of the tableau data matters for a given hook length.
 The [rigid honeycomb rule](stanley_honeycomb_formula.md) replaces interpolation
-by intersections of row spaces. It gives [intervals](stanley_honeycomb_hooks.md) for each leg that
-work for all root densities on one support. These three combinatorial
-arguments are written proofs.
+by intersections of row spaces. Lean proves that every valid tree of binary
+cuts gives the same ordered diagram. See the [five worked examples](stanley_honeycomb_examples.md)
+and the [proof companion](stanley_honeycomb_proof.md). The split and pivot
+algorithm, the bounded move formula and the extension to [intervals](stanley_honeycomb_hooks.md)
+for all root densities on one support have written proofs.
 
 ## A finite calculation from the partitions
 

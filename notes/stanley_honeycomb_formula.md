@@ -4,6 +4,11 @@ Let $T=(\mu,\nu;\lambda)$ have Schur coefficient one. Number rows and
 columns from zero and pad widths by zeros. Treat the three shapes as
 separate even when equal. Fix an arm $a$ and leg $\ell$.
 
+The [illustrated examples](stanley_honeycomb_examples.md) start from
+one-box leaves and use only the binary rule. The [offline explorer](stanley_honeycomb_explorer.html)
+shows the equations and the rank test for each box. The [proof companion](stanley_honeycomb_proof.md)
+derives the rule from smoothness and explains the Lean theorems.
+
 ## The formula
 
 Pad all three shapes to the output height. Keep the rows $(\rho,i)$

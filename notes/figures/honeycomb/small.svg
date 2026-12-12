@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="404" viewBox="0 0 960 404" role="img" aria-labelledby="title desc">
+<title id="title">The output convention</title>
+<desc id="desc">Both input labels are copied. On the row output, U U becomes L L. On the column output, L above U becomes U above L. The number of physical lower labels agrees on the two sides.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="402" rx="15" fill="#fff" stroke="#cbd8d9" stroke-width="1.5"/>
+<text x="30" y="39" text-anchor="start" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">TWO BOXES IN THE OUTPUT</text>
+<text x="728" y="39" text-anchor="middle" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">RECORD λ</text>
+<text x="860" y="39" text-anchor="middle" font-size="16" fill="#455e6d">flip once</text>
+<path d="M30 61 L930 61" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M642 76 L642 365" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="141" text-anchor="start" font-size="27" fill="#152e42" font-family="Georgia, Times New Roman, serif">Row</text>
+<text x="234" y="89" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">μ</text>
+<rect x="212" y="99" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="233.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<text x="362" y="89" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">ν</text>
+<rect x="340" y="99" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="361.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<text x="492" y="89" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">λ</text>
+<rect x="516" y="99" width="43" height="43" rx="4" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.8"/><text x="537.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#8a460c" font-weight="650">U</text>
+<rect x="470" y="99" width="43" height="43" rx="4" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.8"/><text x="491.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#8a460c" font-weight="650">U</text>
+<text x="638" y="133" text-anchor="middle" font-size="30" fill="#152e42" font-family="Georgia, Times New Roman, serif">→</text>
+<rect x="758" y="99" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="779.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<rect x="712" y="99" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="733.5" y="127.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<text x="904" y="130" text-anchor="end" font-size="18" fill="#152e42">1 + 1 = 2</text>
+<text x="35" y="293" text-anchor="start" font-size="27" fill="#152e42" font-family="Georgia, Times New Roman, serif">Column</text>
+<text x="234" y="241" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">μ</text>
+<rect x="212" y="251" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="233.5" y="279.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<text x="362" y="241" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">ν</text>
+<rect x="340" y="251" width="43" height="43" rx="4" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.8"/><text x="361.5" y="279.952" text-anchor="middle" font-size="22.08" fill="#8a460c" font-weight="650">U</text>
+<text x="492" y="241" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">λ</text>
+<rect x="470" y="297" width="43" height="43" rx="4" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.8"/><text x="491.5" y="325.952" text-anchor="middle" font-size="22.08" fill="#8a460c" font-weight="650">U</text>
+<rect x="470" y="251" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="491.5" y="279.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<text x="638" y="285" text-anchor="middle" font-size="30" fill="#152e42" font-family="Georgia, Times New Roman, serif">→</text>
+<rect x="712" y="297" width="43" height="43" rx="4" fill="#d4f0e6" stroke="#07675e" stroke-width="1.8"/><text x="733.5" y="325.952" text-anchor="middle" font-size="22.08" fill="#07675e" font-weight="650">L</text>
+<rect x="712" y="251" width="43" height="43" rx="4" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.8"/><text x="733.5" y="279.952" text-anchor="middle" font-size="22.08" fill="#8a460c" font-weight="650">U</text>
+<text x="904" y="282" text-anchor="end" font-size="18" fill="#152e42">1 + 0 = 1</text>
+<path d="M30 222 L609 222" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M669 222 L930 222" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="382" text-anchor="start" font-size="18" fill="#455e6d">Product hooks on the three shapes</text>
+<text x="930" y="382" text-anchor="end" font-size="18" fill="#455e6d">Physical lower counts</text>
+</g>
+</svg>

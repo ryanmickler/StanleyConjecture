@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="495" viewBox="0 0 960 495" role="img" aria-labelledby="title desc">
+<title id="title">The nonzero block of the transpose calculation</title>
+<desc id="desc">The incidence matrix has rows (1,0,0), (0,1,0), (0,0,−1), (0,0,−1). Multiplication by (1,1,−1) gives four ones, hence one equation on the new rows.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="493" rx="15" fill="#fff" stroke="#cbd8d9" stroke-width="1.5"/>
+<text x="32" y="36" text-anchor="start" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">SIGNED TRANSPOSE</text>
+<text x="928" y="36" text-anchor="end" font-size="18" fill="#455e6d">Mixed class (1, 1)</text>
+<path d="M32 58 L928 58" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="96" text-anchor="middle" font-size="26" fill="#152e42" font-family="Georgia, Times New Roman, serif">M</text>
+<text x="453" y="96" text-anchor="middle" font-size="26" fill="#152e42" font-family="Georgia, Times New Roman, serif">v</text>
+<text x="629" y="96" text-anchor="middle" font-size="26" fill="#152e42" font-family="Georgia, Times New Roman, serif">Mv</text>
+<text x="821" y="96" text-anchor="middle" font-size="26" fill="#152e42" font-family="Georgia, Times New Roman, serif">u</text>
+<text x="145" y="138" text-anchor="middle" font-size="22" fill="#455e6d" font-family="Georgia, Times New Roman, serif">x₀</text>
+<text x="227" y="138" text-anchor="middle" font-size="22" fill="#455e6d" font-family="Georgia, Times New Roman, serif">y₀</text>
+<text x="309" y="138" text-anchor="middle" font-size="22" fill="#455e6d" font-family="Georgia, Times New Roman, serif">z₀</text>
+<text x="68" y="184" text-anchor="middle" font-size="23" fill="#455e6d" font-family="Georgia, Times New Roman, serif">x₀</text>
+<rect x="106" y="151" width="77" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="145" y="184" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<rect x="188" y="151" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="227" y="184" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="270" y="151" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="309" y="184" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="593" y="151" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="629" y="184" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<text x="821" y="184" text-anchor="middle" font-size="24" fill="#152e42" font-family="Georgia, Times New Roman, serif">x₀</text>
+<text x="68" y="238" text-anchor="middle" font-size="23" fill="#455e6d" font-family="Georgia, Times New Roman, serif">y₀</text>
+<rect x="106" y="205" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="145" y="238" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="188" y="205" width="77" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="227" y="238" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<rect x="270" y="205" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="309" y="238" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="593" y="205" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="629" y="238" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<text x="821" y="238" text-anchor="middle" font-size="24" fill="#152e42" font-family="Georgia, Times New Roman, serif">y₀</text>
+<text x="68" y="292" text-anchor="middle" font-size="23" fill="#455e6d" font-family="Georgia, Times New Roman, serif">z₀</text>
+<rect x="106" y="259" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="145" y="292" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="188" y="259" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="227" y="292" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="270" y="259" width="77" height="49" rx="5" fill="#ffe3bb" stroke="none" stroke-width="1"/>
+<text x="309" y="292" text-anchor="middle" font-size="23" fill="#8a460c">−1</text>
+<rect x="593" y="259" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="629" y="292" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<text x="821" y="292" text-anchor="middle" font-size="24" fill="#8a460c" font-family="Georgia, Times New Roman, serif">z₀</text>
+<text x="68" y="346" text-anchor="middle" font-size="23" fill="#455e6d" font-family="Georgia, Times New Roman, serif">z₁</text>
+<rect x="106" y="313" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="145" y="346" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="188" y="313" width="77" height="49" rx="5" fill="#f2f6f5" stroke="none" stroke-width="1"/>
+<text x="227" y="346" text-anchor="middle" font-size="23" fill="#455e6d">0</text>
+<rect x="270" y="313" width="77" height="49" rx="5" fill="#ffe3bb" stroke="none" stroke-width="1"/>
+<text x="309" y="346" text-anchor="middle" font-size="23" fill="#8a460c">−1</text>
+<rect x="593" y="313" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="629" y="346" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<text x="821" y="346" text-anchor="middle" font-size="24" fill="#8a460c" font-family="Georgia, Times New Roman, serif">z₁</text>
+<rect x="417" y="177" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="453" y="210" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<rect x="417" y="231" width="72" height="49" rx="5" fill="#d4f0e6" stroke="none" stroke-width="1"/>
+<text x="453" y="264" text-anchor="middle" font-size="23" fill="#07675e">1</text>
+<rect x="417" y="285" width="72" height="49" rx="5" fill="#ffe3bb" stroke="none" stroke-width="1"/>
+<text x="453" y="318" text-anchor="middle" font-size="23" fill="#8a460c">−1</text>
+<text x="384" y="267" text-anchor="middle" font-size="33" fill="#152e42" font-family="Georgia, Times New Roman, serif">×</text>
+<text x="539" y="267" text-anchor="middle" font-size="34" fill="#152e42" font-family="Georgia, Times New Roman, serif">=</text>
+<path d="M780 151 h-8 v211 h8 M862 151 h8 v211 h-8" fill="none" stroke="#455e6d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 391 L928 391" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="430" text-anchor="middle" font-size="26" fill="#152e42" font-family="Georgia, Times New Roman, serif">uᵀ Mv = x₀ + y₀ + z₀ + z₁ = 0</text>
+<text x="480" y="468" text-anchor="middle" font-size="19" fill="#455e6d">Both output rows enter with a minus sign. The last entry of v reverses it.</text>
+</g>
+</svg>

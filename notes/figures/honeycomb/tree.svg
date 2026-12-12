@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="562" viewBox="0 0 960 562" role="img" aria-labelledby="title desc">
+<title id="title">A binary cut tree for the rectangle</title>
+<desc id="desc">T is S plus C, S is P plus Q. P, Q and C are the transposes of A plus A, B plus B, and A plus B. The leaves each have one output box.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="958" height="560" rx="15" fill="#fff" stroke="#cbd8d9" stroke-width="1.5"/>
+<text x="32" y="36" text-anchor="start" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">THE BINARY CUTS</text>
+<text x="928" y="36" text-anchor="end" font-size="17" fill="#455e6d">A sum adds row widths. A transpose exchanges the axes.</text>
+<rect x="438" y="65" width="198" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="537" y="96" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">T = S + C</text>
+<path d="M537 112 V130 H340 V153 M537 130 H774 V153" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="243" y="153" width="194" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="340" y="184" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">S = P + Q</text>
+<rect x="667" y="153" width="214" height="47" rx="7" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.4"/>
+<text x="774" y="184" text-anchor="middle" font-size="21" fill="#8a460c" font-family="Georgia, Times New Roman, serif">C = (A + B)ᵗ</text>
+<path d="M340 200 V218 H177 V241 M340 218 H495 V241" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="241" width="222" height="47" rx="7" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.4"/>
+<text x="177" y="272" text-anchor="middle" font-size="21" fill="#8a460c" font-family="Georgia, Times New Roman, serif">P = (A + A)ᵗ</text>
+<path d="M177 288 L177 329" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="106" y="329" width="142" height="47" rx="7" fill="#d4f0e6" stroke="#07675e" stroke-width="1.4"/>
+<text x="177" y="360" text-anchor="middle" font-size="21" fill="#07675e" font-family="Georgia, Times New Roman, serif">A + A</text>
+<path d="M177 376 V394 H117 V417 M177 394 H237 V417" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="81" y="417" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="117" y="448" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">A</text>
+<rect x="201" y="417" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="237" y="448" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">A</text>
+<rect x="384" y="241" width="222" height="47" rx="7" fill="#ffe3bb" stroke="#8a460c" stroke-width="1.4"/>
+<text x="495" y="272" text-anchor="middle" font-size="21" fill="#8a460c" font-family="Georgia, Times New Roman, serif">Q = (B + B)ᵗ</text>
+<path d="M495 288 L495 329" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="424" y="329" width="142" height="47" rx="7" fill="#d4f0e6" stroke="#07675e" stroke-width="1.4"/>
+<text x="495" y="360" text-anchor="middle" font-size="21" fill="#07675e" font-family="Georgia, Times New Roman, serif">B + B</text>
+<path d="M495 376 V394 H435 V417 M495 394 H555 V417" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="399" y="417" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="435" y="448" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">B</text>
+<rect x="519" y="417" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="555" y="448" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">B</text>
+<path d="M774 200 L774 241" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="703" y="241" width="142" height="47" rx="7" fill="#d4f0e6" stroke="#07675e" stroke-width="1.4"/>
+<text x="774" y="272" text-anchor="middle" font-size="21" fill="#07675e" font-family="Georgia, Times New Roman, serif">A + B</text>
+<path d="M774 288 V306 H714 V329 M774 306 H834 V329" fill="none" stroke="#455e6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="678" y="329" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="714" y="360" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">A</text>
+<rect x="798" y="329" width="72" height="47" rx="7" fill="#f2f6f5" stroke="#152e42" stroke-width="1.4"/>
+<text x="834" y="360" text-anchor="middle" font-size="21" fill="#152e42" font-family="Georgia, Times New Roman, serif">B</text>
+<path d="M32 491 L928 491" fill="none" stroke="#cbd8d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="531" text-anchor="start" font-size="15" fill="#07675e" font-weight="700" letter-spacing="1.6">LEAVES</text>
+<text x="291" y="531" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">A = ((1), ∅ ; (1))</text>
+<text x="634" y="531" text-anchor="middle" font-size="22" fill="#152e42" font-family="Georgia, Times New Roman, serif">B = (∅, (1) ; (1))</text>
+</g>
+</svg>

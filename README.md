@@ -37,6 +37,9 @@ scope, proof status, citations, and links to the exact Lean declarations.
   multiplicity-one triple, the integral Jack pairing is a product of one hook per box,
   with equally many upper and lower hooks. The proof establishes smoothness at the
   corresponding union point and gives one diagram for both Jack and Macdonald pairings.
+  [Draw the diagram in five worked examples](notes/stanley_honeycomb_examples.md),
+  [inspect the boxes interactively](notes/stanley_honeycomb_explorer.html) or
+  [follow the proof of the rule](notes/stanley_honeycomb_proof.md).
 * **Polynomiality for all triples.** Lean proves that the integral Macdonald pairing belongs to
   `ℤ[q,t]`, the Ben Dali–D'Adderio normalized pairing to `ℚ[α,γ]`, and the integral Jack
   pairing to `ℤ[α]`. These theorems and Lapointe–Vinet's ordinary monomial integrality

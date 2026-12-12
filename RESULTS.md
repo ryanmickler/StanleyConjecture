@@ -76,6 +76,12 @@ and [its implementation](scripts/stanley_honeycomb_pair.py) give the
 diagram without interpolation. For each leg the [arm intervals](notes/stanley_honeycomb_hooks.md)
 have endpoints linear in the root densities.
 
+The [illustrated guide](notes/stanley_honeycomb_examples.md) works out five diagrams
+from one-box leaves. The [offline explorer](notes/stanley_honeycomb_explorer.html)
+shows the equations and the rank change for each box. The
+[proof companion](notes/stanley_honeycomb_proof.md) explains why the signed
+transpose and the horizontal sum compute the tangent relations.
+
 [`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`](StanleyConj/HoneycombProduct.lean)
 proves that the binary rule gives a weight-zero diagram for both
 norm-cleared pairings whenever the Schur coefficient is one.

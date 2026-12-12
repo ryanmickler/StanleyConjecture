@@ -11,7 +11,9 @@ The simultaneous interval formula below has a written proof.
 For a single hook or a complete labeling of the boxes, the
 [short formula for the diagram](stanley_honeycomb_formula.md) uses just
 the root decomposition, intersections and a signed matrix read from
-the shapes. The interval version below describes variation with density.
+the shapes. The [worked examples](stanley_honeycomb_examples.md) show
+the binary rule at fixed densities. The interval version below describes
+variation with density.
 
 ## The interval rule
 
