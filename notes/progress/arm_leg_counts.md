@@ -26,6 +26,18 @@ normalizations of Macdonald (1995), I (2.1), VI (1.5), (4.7), (8.1) and (8.3).
 The coefficient formula is ours. The optional formal-series derivation in that
 note is a written proof. Lean proves the finite division formula.
 
+## Tableau calculation
+
+The [tableau formula](../stanley_tableau_rule.md) gives a written proof
+for every hook length. At length $h$ only boundary moves of total cost
+at most $h$ enter. A determinant bound shows that sufficiently large
+tableau slacks can be truncated for fixed row count and hook length.
+The argument uses [Pak and Vallejo, §3, Lemma 3.1](https://www.math.ucla.edu/~pak/papers/liri91.pdf#page=5)
+and [Knutson, Tao and Woodward v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26).
+The tableau argument is separate from the Lean proof and does not change
+its dependencies. A future formalization would need the tableau model
+and the Schur expansion of the change of scalar product.
+
 ## Transitive admissions
 
 The last two theorems use the [smoothness and product theorem](smoothness_clifford.md).

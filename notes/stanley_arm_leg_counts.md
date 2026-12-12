@@ -18,6 +18,11 @@ The theorem [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](../StanleyConj/
 takes only the multiplicity-one hypothesis. The uniqueness argument uses the
 Macdonald identity. It does not assert uniqueness for the Jack identity alone.
 
+The [tableau rule](stanley_tableau_rule.md) gives a second, written proof
+of how to compute these counts. For hook length $h$ it uses changes of
+at most $h$ boxes in the three boundaries and bounded changes to the
+unique Littlewood–Richardson tableau.
+
 ## A finite calculation from the partitions
 
 Write $m(a,\ell)$ for the total number of boxes of type $(a,\ell)$ in the
