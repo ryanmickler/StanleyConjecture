@@ -27,6 +27,18 @@ left as `sorry`.
 [Canonical diagram theorem](StanleyConj/HoneycombProduct.lean#L162) ·
 [Worked examples](notes/stanley_honeycomb_examples.md)
 
+### The shifted strong Stanley conjecture
+
+We prove [Alexandersson–Mickler Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
+for monic shifted Schur multiplicity one. The norm-cleared shifted Jack
+coefficient has one hook per cell, with exactly $|\lambda|$ upper hooks
+and $|\mu|+|\nu|$ lower hooks. In positive defect, deleting the unique
+common corner reduces the problem to ordinary multiplicity one.
+
+[Lean theorem](StanleyConj/ShiftedStrongStanley.lean) ·
+[Proof and normalization](notes/shifted_strong_stanley.md) ·
+[Ten cited inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+
 ### Conjecture 8.3 for $\nu=(2,1^k)$
 
 We prove [Stanley’s Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35)

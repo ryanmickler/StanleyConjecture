@@ -647,6 +647,37 @@ have disjoint [published inputs admitted in Lean](StanleyConj/ShiftedJackCited.l
   Each nonempty input contributes at least one power of α after clearing its
   denominator. This proves the stronger exponent bound directly.
 
+### The shifted strong Stanley conjecture
+
+**Proved up to ten cited results.** [Alexandersson–Mickler, v3,
+Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
+asks for a hook product when the monic shifted Schur coefficient is one.
+The [Lean theorem](StanleyConj/ShiftedStrongStanley.lean) gives one factor
+per cell, exactly $|\lambda|$ upper hooks and $|\mu|+|\nu|$ lower hooks.
+[Monic multiplication](StanleyConj/ShiftedNormalization.lean) gives the
+denominator $H_\mu H_\nu$ in the change of basis. Repeating $H_\mu$ as
+printed would give a false test, already for the triple ((2),(1),(2)).
+
+The [barred-tableau argument](StanleyConj/ShiftedMolev.lean) forces the
+size defect to be zero or one. In defect zero the ordinary theorem applies.
+In defect one the three shapes have a unique common removable box, and
+[deleting it](StanleyConj/ShiftedSchurCut.lean) gives an ordinary
+multiplicity-one triple. The converse holds as well.
+
+The [Jack deletion identity](StanleyConj/ShiftedJackCut.lean) works at
+arbitrary multiplicity with a common corner in defect one. A finite
+difference and vertical Pieri give the hook ratios along its row and column.
+[Simultaneous prescription](StanleyConj/ShiftedAssignment.lean) puts all
+denominator factors into one ordinary diagram. Restore the corner with
+two lower input hooks and one upper output hook.
+
+The [proof note](notes/shifted_strong_stanley.md) gives the identity and
+the incidence calculation. The [ten admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
+are Molev’s double Schur rule, Lassalle’s shift and the eight inputs of
+ordinary Stanley 8.5. The shift alone now suffices for the degree bound,
+the integral-basis expansion and agreement in top degree. The interpolation
+proof of Laurent integrality still uses Naqvi–Sahi–Sergel.
+
 ## Jack and Macdonald polynomials
 
 All proved, with no `sorry`:
