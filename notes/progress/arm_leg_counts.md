@@ -1,0 +1,62 @@
+# Canonical Stanley hook counts
+
+**12 December 2026.** On `codex/stanley-arm-leg`, proof commit
+`7b6c8b8be7704658bb1de3880131cf4c306a1005` determines every effective
+upper and lower count from the three partitions at Schur multiplicity one.
+The [calculation](../stanley_arm_leg_counts.md) uses monomial Gram matrices
+and finite polynomial divisions. It applies to common Jack and Macdonald
+diagrams. The Jack identity alone is outside the uniqueness claim.
+
+## Files and results
+
+This effort owns the Gram system extracted from `StanleyConj/MacAtZero.lean`
+at `b1985ab2d00ce12c67f585925b9ca979a946a56b`, the two new proof modules,
+the import in `StanleyConj.lean`, the entry in `RESULTS.md` and the proof and
+progress notes. No existing theorem statement changed.
+
+Import `StanleyConj.SmoothArmLeg` at the proof commit for the following results.
+
+- `UnionCorr.StanleySmooth.countFromTriple` takes only μ, ν, λ, the arm and leg pair and the hook state. `UnionCorr.StanleySmooth.gramP_eq` verifies monic normalization. `UnionCorr.StanleySmooth.removeBinomials_prod` from `StanleyConj.HookExponent` verifies the exponent calculation.
+- `UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value` proves necessity from a diagram realizing the Macdonald pairing. This theorem, the count definition, the Gram comparison and the binomial calculation have no transitive admissions.
+- `UnionCorr.StanleySmooth.macPair_eq_value_iff_armLegCount` gives the converse when the Schur coefficient is one.
+- `UnionCorr.StanleySmooth.canonical_arm_leg_counts` proves existence and characterizes all weight-zero common diagrams at multiplicity one. The counts combine all three shapes after flipping the output states.
+
+The [calculation](../stanley_arm_leg_counts.md#building-the-polynomial) specifies the
+normalizations of Macdonald (1995), I (2.1), VI (1.5), (4.7), (8.1) and (8.3).
+The coefficient formula is ours. The optional formal-series derivation in that
+note is a written proof. Lean proves the finite division formula.
+
+## Transitive admissions
+
+The last two theorems use the [smoothness and product theorem](smoothness_clifford.md).
+The eight published inputs below are inherited. This work adds no admissions.
+
+- [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
+  The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.
+- [Haiman v2, Theorem 2 and §3.9, (53), (55)–(56)](https://arxiv.org/pdf/math/0010246v2#page=22) gives the monomial fibre character.
+  The admitted declaration is `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+- [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) gives a smooth neighborhood at a regular closed point.
+  The admitted declaration is `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`.
+- [Fulton v3, (10), Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) characterizes Schur positivity by the Horn inequalities.
+  The admitted declaration is `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`.
+- [Belkale v1, Definition 2.4, (2.2) and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) gives the sections, the incidence test and diagonal evaluations. The matrix formulation uses [Fulton v3, (21)–(23) and Proposition 3](https://arxiv.org/pdf/math/9908012v3#page=16) for the Schur multiplicity.
+  The admitted declaration is `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`.
+- [Knutson, Tao and Woodward v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) proves preservation of multiplicity one under positive stretching.
+  The admitted declaration is `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`.
+- [Gutschwager v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records conjugation symmetry as a known identity without proof.
+  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`.
+- [Gutschwager v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) bounds the coefficient of each positive summand by that of the row union.
+  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`.
+
+## Local verification and next step
+
+- `lake build` completed all 9,244 jobs with the pinned Lean and Mathlib v4.33.1.
+- `lake env leanchecker -v StanleyConj.HookExponent StanleyConj.MacAtZero StanleyConj.SmoothArmLeg` replayed the three changed proof modules successfully.
+- `scripts/audit.sh` found no user-declared axioms or local paths. `tools/check_layers.sh` found no forbidden imports.
+- `python3 scripts/sorry_report.py --strict` found the existing 19 declarations, 17 cited and two published with our part. None was unclassified.
+- `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected` exactly.
+- `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` gave the dependencies above. The only axioms reported beyond `propext`, `Classical.choice` and `Quot.sound` were instances of `sorryAx` from the listed inputs.
+
+There is no remaining proof obligation for the stated theorem. The next step
+is review of the output flip, the polynomial representative before specialization
+and the scope of the uniqueness assertion in the draft PR.

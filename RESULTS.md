@@ -7,6 +7,7 @@ axioms, named hypotheses, and transitive admissions of the highlighted declarati
 
 - [Stanley’s conjectures](#stanleys-conjectures)
 - [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
+- [Canonical hook counts](#canonical-hook-counts)
 - [Shifted Macdonald coefficients](#shifted-macdonald-coefficients)
 - [The Petersen sum](#the-petersen-sum)
 - [Union correspondence and geometric symmetry](#union-correspondence-and-geometric-symmetry)
@@ -62,6 +63,19 @@ dependencies**.
 
 [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald], 2nd ed.,
 Chapter VI, §§4, 6 and 10. [Related results and proof outline](HIGHLIGHTS.md#jack-and-macdonald-polynomials).
+
+## Canonical hook counts
+
+At Schur multiplicity one, the [three partitions determine the number of upper
+and lower hooks](notes/stanley_arm_leg_counts.md) for every arm and leg in a
+common Jack and Macdonald diagram. After flipping the output states, any
+permutation within a fixed arm and leg gives another common diagram.
+
+[`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
+proves necessity from the Macdonald identity without admissions.
+[`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
+proves existence and the converse using the [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+of the multiplicity-one proof.
 
 ## Shifted Macdonald coefficients
 
