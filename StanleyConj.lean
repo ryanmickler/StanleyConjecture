@@ -257,6 +257,7 @@ import StanleyConj.BddPairPolynomial
 import StanleyConj.BddNonneg
 import StanleyConj.JackIntegrality
 import StanleyConj.ShiftedJackMain
+import StanleyConj.ShiftedStrongStanley
 import StanleyConj.CaiJingRectangle
 import StanleyConj.AlexanderssonMicklerRectangle
 import StanleyConj.JackWindow

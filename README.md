@@ -27,6 +27,18 @@ left as `sorry`.
 [Canonical diagram theorem](StanleyConj/HoneycombProduct.lean#L162) ·
 [Worked examples](notes/stanley_honeycomb_examples.md)
 
+### The shifted strong Stanley conjecture
+
+We prove [Alexandersson–Mickler Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
+for monic shifted Schur multiplicity one. The norm-cleared shifted Jack
+coefficient has one hook per cell, with exactly $|\lambda|$ upper hooks
+and $|\mu|+|\nu|$ lower hooks. In positive defect, deleting the unique
+common corner reduces the problem to ordinary multiplicity one.
+
+[Lean theorem](StanleyConj/ShiftedStrongStanley.lean) ·
+[Proof and normalization](notes/shifted_strong_stanley.md) ·
+[Ten cited inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+
 ### Conjecture 8.3 for $\nu=(2,1^k)$
 
 We prove [Stanley’s Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35)
@@ -93,7 +105,8 @@ The papers below trace the development of the program, in order of first arXiv p
 
 ## The statements
 
-The conjectures are stated in [`StanleyConj/Conjectures.lean`](StanleyConj/Conjectures.lean). Each
+The ordinary conjectures are stated in [`StanleyConj/Conjectures.lean`](StanleyConj/Conjectures.lean)
+and the shifted conjecture in [`StanleyConj/ShiftedStrongStanley.lean`](StanleyConj/ShiftedStrongStanley.lean). Each
 is a `def … : Prop`, quantified over families satisfying the Jack or Macdonald characterization.
 The library proves that each family exists and is unique, so this quantification describes the
 usual polynomials without assuming their existence.
@@ -104,6 +117,7 @@ usual polynomials without assuming their existence.
 | `stanley1989_conj_8_5_c1_hook_product` | if the Schur coefficient `c^λ_{μν}` is `1`, then `⟨J_μ J_ν, J_λ⟩_α` factors as a product of one hook per cell, with equally many upper and lower hooks | Stanley (1989), Conjecture 8.5 |
 | `mickler_2401_01582v3_conj_1_5_c1_diagram_exists` | the same, phrased with Stanley diagrams of weight `0`; proved equivalent to the previous one | Mickler, arXiv:2401.01582 v3, Conjecture 1.5 |
 | `stanley_conj_8_5_macdonald_c1_common_diagram_exists` | if `c^λ_{μν} = 1`, a single weight-zero Stanley diagram evaluates to the integral pairing in both the Jack and Macdonald cases | Macdonald version of 8.5, `wall_factorization_2.tex`, Conjectures 2.7 and 2.8 |
+| `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley` | At monic shifted Schur multiplicity one the shifted pairing has one hook per cell and exactly as many upper hooks as output cells. | Alexandersson–Mickler, arXiv:2309.13870v3, Conjecture 4.1 |
 | `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald pairings `⟨𝔍_λ 𝔍_μ, 𝔍_ν⟩_{q,t}` are polynomials in `α = (1-q)/(1-t)` and `γ = t-1` with nonnegative integer coefficients | Ben Dali–D'Adderio, arXiv:2404.03904 v2, Conjecture 3 |
 | `mickler_2401_01582v3_conj_1_7_general_structure_jack` | the general structure conjecture, Jack case | Mickler, arXiv:2401.01582 v3, Conjecture 1.7 |
 

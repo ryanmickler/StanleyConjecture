@@ -254,7 +254,7 @@ private theorem cf_shift {c : ℕ × ℕ} (hc : c ∈ (crop a b ρ).cells) (μ :
   simp only [cf, he, box_shift]
 
 /-- The Pieri product padded by factors of one over the full outer diagram. -/
-private theorem pieri_cf (μ ρ : YoungDiagram) :
+theorem pieri_cf (μ ρ : YoungDiagram) :
     jackVPieriCoeff jackAlpha μ ρ = ∏ c ∈ ρ.cells, cf μ ρ c := by
   unfold cf
   rw [← prod_filter, filter_mem_eq_inter, inter_eq_right.mpr
@@ -323,7 +323,7 @@ open scoped Classical
 
 /-- The coefficient of the monic output, obtained by dividing the monic
 pairing by the squared norm of the output. -/
-private def monic (P : YoungDiagram → SymFun K) (μ ν lam : YoungDiagram) : K :=
+def monic (P : YoungDiagram → SymFun K) (μ ν lam : YoungDiagram) : K :=
   jackForm jackAlpha (P μ * P ν) (P lam) * jackC jackAlpha lam / jackCU jackAlpha lam
 
 /-- The upper-hook product never vanishes over the rational function field. -/
@@ -331,7 +331,7 @@ theorem upper_ne (μ : YoungDiagram) : jackCU jackAlpha μ ≠ 0 :=
   prod_ne_zero_iff.mpr fun c _ => jackUpper_alpha_ne_zero μ c
 
 /-- Multiplication by the empty diagram gives the identity matrix. -/
-private theorem monic_bot (hP : IsJackP jackAlpha P) (μ lam : YoungDiagram) :
+theorem monic_bot (hP : IsJackP jackAlpha P) (μ lam : YoungDiagram) :
     monic P μ ⊥ lam = if μ = lam then 1 else 0 := by
   have hbot : P ⊥ = 1 := by
     have he := eq_rect_one_of_rowLen_zero_le_one (μ := ⊥) (by rw [MacPieri.rowLen_bot]; decide)
@@ -360,7 +360,7 @@ private theorem transfer (hP : IsJackP jackAlpha P) (μ ν lam : YoungDiagram) (
 
 /-- An equality of families of coefficients follows from its empty case and
 the equality of all vertical Pieri sums, using dominance for the other terms. -/
-private theorem pieri_ext (S : YoungDiagram → Prop) (f g : YoungDiagram → YoungDiagram → K)
+theorem pieri_ext (S : YoungDiagram → Prop) (f g : YoungDiagram → YoungDiagram → K)
     (hb : ∀ μ, S μ → f μ ⊥ = g μ ⊥)
     (hs : ∀ ν k, 1 ≤ k → (∀ μ, S μ → f μ ν = g μ ν) → ∀ μ, S μ →
       ∑ τ ∈ vStrips ν k, jackVPieriCoeff jackAlpha ν τ * f μ τ =
@@ -387,7 +387,7 @@ private theorem pieri_ext (S : YoungDiagram → Prop) (f g : YoungDiagram → Yo
 
 /-- A nonzero coefficient requires the first input to be contained in the
 output. Every vertical Pieri step enlarges that input. -/
-private theorem monic_zero (hP : IsJackP jackAlpha P) (hn : ¬ μ ≤ lam) (ν : YoungDiagram) :
+theorem monic_zero (hP : IsJackP jackAlpha P) (hn : ¬ μ ≤ lam) (ν : YoungDiagram) :
     monic P μ ν lam = 0 := by
   refine pieri_ext (fun ρ => ¬ ρ ≤ lam) (fun ρ τ => monic P ρ τ lam)
     (fun _ _ => 0) ?_ ?_ ν μ hn
@@ -401,7 +401,7 @@ private theorem monic_zero (hP : IsJackP jackAlpha P) (hn : ¬ μ ≤ lam) (ν :
     rw [ih τ (fun h => hρ (hle.trans h)), mul_zero]
 
 /-- It suffices to keep the vertical strips contained in the output. -/
-private theorem transfer_inside (hP : IsJackP jackAlpha P) (μ ν lam : YoungDiagram)
+theorem transfer_inside (hP : IsJackP jackAlpha P) (μ ν lam : YoungDiagram)
     (hk : 1 ≤ k) (x : K) :
     ∑ τ ∈ vStrips ν k, jackVPieriCoeff jackAlpha ν τ * (monic P μ τ lam * x) =
       ∑ ρ ∈ (vStrips μ k).filter (fun ρ => ρ ≤ lam),
