@@ -26,7 +26,24 @@ normalizations of Macdonald (1995), I (2.1), VI (1.5), (4.7), (8.1) and (8.3).
 The coefficient formula is ours. The optional formal-series derivation in that
 note is a written proof. Lean proves the finite division formula.
 
-## Tableau calculation
+## Direct calculation on a single tableau
+
+Code commit `b81675c57110ebbd44078d2131a2ed7db22e4aa3` adds
+[`scripts/stanley_tableau_hooks.py`](../../scripts/stanley_tableau_hooks.py)
+and [`scripts/check_stanley_tableau_hooks.py`](../../scripts/check_stanley_tableau_hooks.py).
+The [proof](../stanley_tableau_splits.md) uses the smooth fixed locus to prove
+unique decomposition into primitive LR triangles, then interpolates at two
+centers and counts pivots at each collision. No additional LR coefficient is
+an input or an intermediate calculation. The algorithm assumes the supplied
+filling is the unique LR tableau. This argument is a written proof. It adds
+no Lean declaration or admission.
+
+`DOT_SAGE=/private/tmp/arm-hook-sage sage -python -B scripts/check_stanley_tableau_hooks.py 10`
+passed for all 5,241 unique tableaux through output size ten. The check covers
+transposition, the axis formulas, alternate split choices and the product
+at q = 2 and t = 3 against an independent calculation over the rationals.
+
+## Bounded changes to the tableau
 
 The [tableau formula](../stanley_tableau_rule.md) gives a written proof
 for every hook length. At length $h$ only boundary moves of total cost
@@ -69,6 +86,7 @@ The eight published inputs below are inherited. This work adds no admissions.
 - `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected` exactly.
 - `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` gave the dependencies above. The only axioms reported beyond `propext`, `Classical.choice` and `Quot.sound` were instances of `sorryAx` from the listed inputs.
 
-There is no remaining proof obligation for the stated theorem. The next step
-is review of the output flip, the polynomial representative before specialization
-and the scope of the uniqueness assertion in the draft PR.
+The Lean theorem on canonical counts is complete under the listed inputs.
+Review the two written tableau arguments separately. For the direct algorithm,
+the key steps are the decomposition of the fixed locus and the retention of
+the full pivot weight block at a collision.

@@ -70,6 +70,8 @@ At Schur multiplicity one, the [three partitions determine the number of upper
 and lower hooks](notes/stanley_arm_leg_counts.md) for every arm and leg in a
 common Jack and Macdonald diagram. After flipping the output states, any
 permutation within a fixed arm and leg gives another common diagram.
+The [tableau algorithm](notes/stanley_tableau_splits.md) and [Python code](scripts/stanley_tableau_hooks.py)
+compute the counts from one filling. The algorithm has a written proof.
 
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.

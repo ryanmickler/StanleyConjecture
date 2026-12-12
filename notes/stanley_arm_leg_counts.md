@@ -18,10 +18,11 @@ The theorem [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](../StanleyConj/
 takes only the multiplicity-one hypothesis. The uniqueness argument uses the
 Macdonald identity. It does not assert uniqueness for the Jack identity alone.
 
-The [tableau rule](stanley_tableau_rule.md) gives a second, written proof
-of how to compute these counts. For hook length $h$ it uses changes of
-at most $h$ boxes in the three boundaries and bounded changes to the
-unique Littlewood–Richardson tableau.
+The [split and pivot rule](stanley_tableau_splits.md) computes all counts
+directly from the unique LR tableau. Its [Python implementation](../scripts/stanley_tableau_hooks.py)
+uses no other LR coefficients. The [bounded move formula](stanley_tableau_rule.md)
+explains how much of the tableau data matters for a given hook length.
+Both tableau arguments are written proofs.
 
 ## A finite calculation from the partitions
 

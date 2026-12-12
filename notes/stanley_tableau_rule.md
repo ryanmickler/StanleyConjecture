@@ -4,6 +4,8 @@
 The [Lean theorem](../StanleyConj/SmoothArmLeg.lean#L268) proves that the
 counts are canonical by [a different finite calculation](stanley_arm_leg_counts.md).
 The tableau recursion and the bound below have not been formalized.
+For a direct calculation without any other LR coefficients, use the
+[split and pivot rule](stanley_tableau_splits.md).
 
 Let $T=(\mu,\nu;\lambda)$ have $c^\lambda_{\mu\nu}=1$. Take the unique
 Littlewood–Richardson tableau of shape $\lambda/\mu$ and content $\nu$,
