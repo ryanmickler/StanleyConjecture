@@ -23,6 +23,16 @@ main.guides {
     text-wrap: balance;
 }
 
+.guides .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.guides .fraction span { padding-inline: .25em; }
+.guides .fraction span:first-child { border-bottom: 1px solid currentColor; }
+.guides .guide-formula + .guide-formula { margin-top: -.65em; }
+
 .guides section, .guides footer {
     border-top: 1px solid var(--tags-border-color);
     margin-top: 1.8em;
