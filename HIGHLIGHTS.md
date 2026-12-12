@@ -170,6 +170,25 @@ In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as dr
 See [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean) for the shapes and the
 locations of the marked cells at arbitrary parameters.
 
+## Jack pairings with rectangular output
+
+**Proved.** Let $\lambda = (r^s)$ have width $r$ and height $s$. The integral pairing
+of the product $J_\mu\,J_\nu$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
+$\mu$ is the diagram obtained by rotating the remaining cells through 180°.
+For these inputs the pairing factors into four hook products.
+
+$$ g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu) $$
+
+Here $c_\mu$ and $c'_\nu$ are the lower and upper hook products. With rows and
+columns numbered from zero, the factor of $h_1^\lambda(\mu)$ at cell $(i,j)$ is
+the leg in $\mu$ plus $\left(r-j\right)\,\alpha$. The factor of $h_2^\lambda(\nu)$ is $s-i+j\,\alpha$.
+
+W. Cai and N. Jing, *Jack vertex operators and realization of Jack functions*,
+[arXiv:1108.2007v2](https://arxiv.org/pdf/1108.2007v2#page=13), Theorem 4.7,
+pp. 13–14, use a horizontal Pieri expansion. The Lean proof uses vertical
+Pieri and induction on columns. See
+[`cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`](StanleyConj/CaiJingRectangle.lean).
+
 ## Polynomiality for all triples
 
 For arbitrary partitions `μ, ν, λ`, Lean proves that the integral Macdonald pairing

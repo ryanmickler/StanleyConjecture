@@ -60,6 +60,7 @@ def highlights : List String :=
     "knop_sahi1996_thm_1_1_augmented_monomial",
     "macdonald1995_vi_remark_10_33_jackPair_integral_of_augmented",
     "jackPair_integral",
+    "SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing",
     "macdonald1995_vi_sec_10_jack_exists_unique",
     "macdonald1995_vi_eq_4_7_exists_unique",
     "macdonald1995_vi_eq_4_15_d1_eigenvalue_holds",

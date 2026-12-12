@@ -248,6 +248,7 @@ import StanleyConj.MacAtZero
 import StanleyConj.MacPairPolynomial
 import StanleyConj.BddPairPolynomial
 import StanleyConj.JackIntegrality
+import StanleyConj.CaiJingRectangle
 import StanleyConj.JackRodrigues
 import StanleyConj.StanleySmoothS
 import StanleyConj.SmoothLagrangian

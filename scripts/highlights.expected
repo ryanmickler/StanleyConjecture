@@ -140,6 +140,10 @@ SymFun.jackPair_integral
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 SymFun.macdonald1995_vi_sec_10_jack_exists_unique
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
