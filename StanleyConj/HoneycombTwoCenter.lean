@@ -194,11 +194,12 @@ def TwoCenterEquations (T A B : Triple) (a l i j : ℕ) (u : Rows ℂ n)
       (rowPoly (A.d r.1 r.2) (B.d r.1 r.2))
       (rowPoly (A.d r.1 r.2-i) (B.d r.1 r.2-j)) (u r)
 
-/-- **Open geometric input at two centers.** For a common row vector
+/-- **Lift at two centers.** For a common row vector
 available at all lower first weights on both children, the two-center
 row corrections can be made simultaneously on the reduced union.
 The statement concerns one dual number point. It includes the required
-weight of the corrections under ordinate scaling. -/
+weight of the corrections under ordinate scaling. `twoCenterLift_holds`
+in `StanleyConj.HoneycombProduct` proves this statement. -/
 def TwoCenterLift : Prop :=
   ∀ {n : ℕ} {T A B : Triple}, T.One → A.One → B.One → T.Fits n → Split T A B →
     ∀ (a l i j : ℕ) (u : Rows ℂ n), i+j = a+1 →

@@ -190,10 +190,10 @@ def CollisionAt (n : ℕ) (T A B : Triple) : Prop :=
       flag (fun b => geometric n A b l) i ⊓ flag (fun b => geometric n B b l) j ≤
         (geometric n T a l).dualAnnihilator
 
-/-- At a horizontal split the output sizes add. -/
-theorem Split.size (cut : Split T A B) (fit : T.Fits n) :
-    T.lam.size = A.lam.size + B.lam.size := by
-  have he (i : ℕ) : T.lam.rowLen i = A.lam.rowLen i + B.lam.rowLen i := cut.widths 2 i
+/-- At a horizontal split the sizes add on each side. -/
+theorem Split.side_size (cut : Split T A B) (fit : T.Fits n) (s : Fin 3) :
+    (T.part s).size = (A.part s).size + (B.part s).size := by
+  have he (i : ℕ) : (T.part s).rowLen i = (A.part s).rowLen i + (B.part s).rowLen i := cut.widths s i
   have hg (ρ : YoungDiagram) (h : ∀ i, n ≤ i → ρ.rowLen i = 0) :
       ρ.size = ∑ i ∈ range n, ρ.rowLen i := by
     have hi (c : ℕ × ℕ) (hc : c ∈ ρ.cells) : c.1 ∈ range n := by
@@ -205,12 +205,16 @@ theorem Split.size (cut : Split T A B) (fit : T.Fits n) :
     simp only [rowLen_eq_card, YoungDiagram.row, card_filter]
     rw [sum_comm, show ρ.size = ∑ _ ∈ ρ.cells, 1 by simp [YoungDiagram.size]]
     exact sum_congr rfl fun c hc => by simp [hi c hc]
-  have ht (i : ℕ) (hi : n ≤ i) : T.lam.rowLen i = 0 := (fit 2 i hi).1
-  have hz (i : ℕ) (hi : n ≤ i) : A.lam.rowLen i + B.lam.rowLen i = 0 :=
+  have ht (i : ℕ) (hi : n ≤ i) : (T.part s).rowLen i = 0 := (fit s i hi).1
+  have hz (i : ℕ) (hi : n ≤ i) : (A.part s).rowLen i + (B.part s).rowLen i = 0 :=
     (he i).symm.trans (ht i hi)
-  rw [hg _ ht, hg A.lam (fun i hi => (Nat.add_eq_zero_iff.mp (hz i hi)).1),
-    hg B.lam (fun i hi => (Nat.add_eq_zero_iff.mp (hz i hi)).2), ← sum_add_distrib]
+  rw [hg _ ht, hg (A.part s) (fun i hi => (Nat.add_eq_zero_iff.mp (hz i hi)).1),
+    hg (B.part s) (fun i hi => (Nat.add_eq_zero_iff.mp (hz i hi)).2), ← sum_add_distrib]
   exact sum_congr rfl fun i _ => he i
+
+/-- At a horizontal split the output sizes add. -/
+theorem Split.size (cut : Split T A B) (fit : T.Fits n) :
+    T.lam.size = A.lam.size + B.lam.size := cut.side_size fit 2
 
 /-- A one-sided collision inclusion already forces equality at every
 arm and leg. The sum of tangent dimensions is the output size, so the

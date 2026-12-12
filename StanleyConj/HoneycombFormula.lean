@@ -6,10 +6,10 @@ import StanleyConj.HoneycombTree
 # The Stanley diagram of a multiplicity-one boundary
 
 This module formalizes the binary version of the rule in
-`notes/stanley_honeycomb_formula.md` (6d4d077). The one remaining geometric
-hypothesis is `RowCollision`, the inclusion in §3 of
-`notes/stanley_honeycomb_hooks.md`. It concerns tangent vectors and makes
-no reference to counts, diagrams, or products.
+`notes/stanley_honeycomb_formula.md` (6d4d077). The induction uses
+`RowCollision`, the tangent inclusion in §3 of `notes/stanley_honeycomb_hooks.md`.
+`StanleyConj.HoneycombProduct` proves the inclusion and applies the induction
+to the diagram chosen by `boundaryTree`.
 -/
 
 noncomputable section
@@ -29,7 +29,7 @@ def Realized (T : Triple) (l : ℕ) (v : Rows ℂ n) : ℕ → Prop
   | 0 => True
   | a+1 => ∃ z : Piece T a l, ∀ r, Kept T a l r → observe T n a l z r = v r
 
-/-- **Open geometric input.** At a horizontal cut, if the same row
+/-- **Row collision.** At a horizontal cut, if the same row
 vector occurs through weights (i,−l) and (j,−l) on the two children,
 it occurs at (i+j,−l) on the parent. This is the inclusion by separation
 and collision in §3 of the honeycomb hooks note. -/
