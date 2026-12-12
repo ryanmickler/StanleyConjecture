@@ -6,7 +6,9 @@ Lean statements without knowing their names. This effort owns
 `scripts/docs_index.html`, `scripts/build_docs.py` and `docs/guides.css`.
 The generator integration is in `f75b405`. The narrative revision is in
 `0707b67e0ada6dd662ec43aec99db754b245c7ea`. It removes both illustrations
-from the index. The Lean sources, proof snapshot, workflow and original
+from the index. Commit `c682927040013da3cac25f44bfa7a60112e1e74b` starts
+with the Macdonald pairing and uses monic Macdonald columns throughout the
+Pieri calculation. The Lean sources, proof snapshot, workflow and original
 figures are unchanged.
 
 ## Proof routes
@@ -16,7 +18,10 @@ figures are unchanged.
   isotropy at the origin to isotropy at split support and then to two
   smaller triples. Inversion fixes the hook counts and the Jack limit
   gives the same diagram. The rank calculation chooses the labels.
-- For the hook family in 8.3, double Pieri isolates the vertical strips in
+- For the hook family in 8.3, Macdonald VI (6.24)(iv) gives the two terms
+  in the column product. `UnionCorr.Hook21Mac.cKM_eq` gives the Macdonald
+  correction. The Jack limit agrees with `UnionCorr.Hook21.cK_eq`.
+  Double Pieri isolates the vertical strips in
   at least three columns. The window and Schur complement reduce the
   remaining class to a matrix calculation. Slice dimensions, degeneration
   and specialization of lattice hooks give nonnegative coefficients.
@@ -31,7 +36,7 @@ The [highlights](../../HIGHLIGHTS.md) give their provenance.
 ## Verification and handoff
 
 On 12 December 2026, installing the guide on the [artifact from a81c246](https://github.com/ryanmickler/StanleyConjecture/actions/runs/49010267225)
-resolved all 89 links to 88 Lean declarations, 11 page jumps and 15 repository
+resolved all 102 links to 101 Lean declarations, 11 page jumps and 15 repository
 references across the index and standalone diagram explorer. Tests with a
 missing declaration and an invalid anchor both failed as intended. Headless
 Chrome checked widths of 320, 390, 820, 1050 and 1440 pixels, light and dark
