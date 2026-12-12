@@ -6,6 +6,7 @@ Lean. Declaration links point to this checkout or to [a pinned revision][revisio
 lists the axioms, named hypotheses, and transitive admissions of the highlighted declarations.
 
 - [Stanley’s conjectures](#stanleys-conjectures)
+- [Canonical hook counts](#canonical-hook-counts)
 - [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
 - [Rectangular Jack pairings and unions](#rectangular-jack-pairings-and-unions)
 - [Shifted Macdonald coefficients](#shifted-macdonald-coefficients)
@@ -59,6 +60,42 @@ includes an example that specifies the dimension of the tangent cone.
 
 Statement (S) supplies the hypothesis of the [smooth-point implication][85-smoothness].
 The [Macdonald specialization][85-macdonald] gives the Jack product.
+The [canonical diagram theorem](HIGHLIGHTS.md#the-canonical-stanley-diagram)
+selects a particular diagram for every such triple and determines all
+[common hook counts](#canonical-hook-counts).
+
+## Canonical hook counts
+
+At Schur multiplicity one, the [three partitions determine the number of upper
+and lower hooks](notes/stanley_arm_leg_counts.md) for every arm and leg in a
+common Jack and Macdonald diagram. After flipping the output states, any
+permutation within a fixed arm and leg gives another common diagram.
+The [tableau algorithm](notes/stanley_tableau_splits.md) and [Python code](scripts/stanley_tableau_hooks.py)
+compute the counts from one filling. The [rigid honeycomb formula](notes/stanley_honeycomb_formula.md)
+and [its implementation](scripts/stanley_honeycomb_pair.py) give the
+diagram without interpolation. For each leg the [arm intervals](notes/stanley_honeycomb_hooks.md)
+have endpoints linear in the root densities.
+
+The [illustrated guide](notes/stanley_honeycomb_examples.md) works out five diagrams
+from one-box leaves. The [offline explorer](notes/stanley_honeycomb_explorer.html)
+shows the equations and the rank change for each box. The
+[proof companion](notes/stanley_honeycomb_proof.md) explains why the signed
+transpose and the horizontal sum compute the tangent relations.
+
+[`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`](StanleyConj/HoneycombProduct.lean)
+proves that the binary rule gives a weight-zero diagram for both
+norm-cleared pairings whenever the Schur coefficient is one.
+[`UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff`](StanleyConj/HoneycombCuts.lean)
+characterizes all such diagrams by rational row codimensions from any
+tree of boundary cuts. The calculation needs no child LR coefficients.
+The [proof outline](notes/stanley_honeycomb_formula.md#lean-proof-status)
+includes the two-center lift and independence of the cuts and padding.
+
+[`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
+proves necessity from the Macdonald identity without admissions.
+[`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
+proves existence and the converse using the [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+of the multiplicity-one proof.
 
 ## Jack and Macdonald polynomials
 
