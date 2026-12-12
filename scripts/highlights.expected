@@ -444,6 +444,26 @@ UnionCorr.StripCone.mem_linSymm_iff_normalForm
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.StripCone.finrank_shearParameters
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.shearEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.leftRight_ker
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.swapped_factors
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StripCone.stripGSGEquivOfCoeff
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.WeylInv.lattice_family_specialization
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

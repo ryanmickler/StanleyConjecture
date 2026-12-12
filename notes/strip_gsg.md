@@ -50,7 +50,13 @@ Section 5 determines the filtration proposed after Consequence 7.2
 of the report. The Lean theorem
 [`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../StanleyConj/ZetaStripClassification.lean)
 proves the matrix group membership criterion of §§2–3 in both directions
-for every n ≥ 4. It uses the scheme ideal directly. The passage from
+for every n ≥ 4. It uses the scheme ideal directly.
+[`UnionCorr.StripCone.stripGSGEquivOfCoeff`](../StanleyConj/ZetaStripGSG.lean)
+proves the two semidirect products on complex points.
+[`finrank_shearParameters`](../StanleyConj/ZetaStripCoefficients.lean)
+counts the independent additive parameters. The statements about the
+unipotent radical, connected components, dimension of the full algebraic
+group and maximal torus rank are written arguments. The passage from
 triples to the matrix model and the additional assertions in §§4–5
 are separate from that theorem.
 

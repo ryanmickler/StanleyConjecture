@@ -484,8 +484,30 @@ weight lattice, Lean proves invariance of the specialized multidegree
 | Model | Proved in Lean | Not proved in Lean |
 |---|---|---|
 | Hook family, `C = 2` | The exterior cube of `GL₆` and signed Plücker duality preserve the cone. The exterior-cube kernel consists of scalar cube roots of unity. Both the full diagonal subgroup and the exterior-cube diagonal torus give GWG `S_6 × Z_2`. The frame WSG is the full group, and the character action gives the zeta substitution. See [`S6GeometricWeyl.lean`](StanleyConj/S6GeometricWeyl.lean), [`S6ExteriorTorus.lean`](StanleyConj/S6ExteriorTorus.lean) and [`frameSymmC2`](StanleyConj/S6StanleySums.lean). | Classification of the full linear stabilizer (`PluckerLinearClassification`). |
-| Hook family, `C > 2`, `n = C + 1` | [`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) classifies every complex linear symmetry of the scheme cone by changes of bases, simultaneous transpose, two pivot scalars and three shear terms. For the matrix cone the GWG relative to the full diagonal subgroup and the WSG of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The graph has the same monomial permutations. The class of the pivot product ab is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. | The identification with the matrix cone for a general triple uses the written germ comparison. The family theorem does not assert that every Weyl transform is admissible. |
+| Hook family, `C > 2`, `n = C + 1` | [`stripGSGEquivOfCoeff`](StanleyConj/ZetaStripGSG.lean) identifies the full GSG of the matrix cone over ℂ. The group formula appears below. For the matrix cone the GWG relative to the full diagonal subgroup and the WSG of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The graph has the same monomial permutations. The class of the pivot product ab is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. | The identification with the matrix cone for a general triple uses the written germ comparison. The family theorem does not assert that every Weyl transform is admissible. |
 | CASE2, `((3, 2, 1), (2, 2); (4, 3, 2, 1))` | The GWG and WSG of the **explicit quadratic model** are the type `D_6` group of order 23,040. Its action on even-subset labels gives the zeta substitution and preserves the specialized cone class. The proposed zeta weights determine the six family parameters. See [`Case2GeometricWeyl.lean`](StanleyConj/Case2GeometricWeyl.lean) and [`frameSymmCase2`](StanleyConj/Case2StanleySums.lean). | Identification of this model with the reduced tangent cone modulo its vertex space, and realization of the proposed weights by the partition family. |
+
+### The hook matrix cone for C ≥ 3
+
+Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
+common scalar matrices. Write d for the dimension of the shear parameter space.
+The group of complex linear symmetries of the scheme tangent cone of Y at zero is
+
+$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $
+
+[`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
+this group. After removing changes of bases and simultaneous transposition, the map is
+
+$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $
+
+The scalars v and w are nonzero, ℓ is any linear functional, N is any constant
+matrix and R is the trace gradient of a linear combination of the 2 × 2 minors
+of A. The [shear isomorphism](StanleyConj/ZetaStripParameters.lean) gives independent
+additive coordinates on these three parameters. [Transposition](StanleyConj/ZetaStripGSG.lean)
+interchanges the two basis changes and takes their inverse transposes. The proof
+uses the nonzero class of ab and works directly with the scheme ideal. The
+[written proof](notes/strip_gsg.md) also discusses the geometric reduction and
+the separate question of generators for the ideal.
 
 ### Weyl invariance in K-theory
 
