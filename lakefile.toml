@@ -14,5 +14,10 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.1"
 
+[[require]]
+name = "EnumerativeCombinatorics"
+git = "https://github.com/AxiomMath/EnumerativeCombinatorics.git"
+rev = "21382f1a5df31de0b713e59fd2bd0f8318cd6bfa"
+
 [[lean_lib]]
 name = "StanleyConj"
