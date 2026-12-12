@@ -1,4 +1,5 @@
 import StanleyConj.SmoothHornFixedSplit
+import StanleyConj.SmoothUnionGraph
 
 /-!
 # A common binary split for the three sides
@@ -15,22 +16,6 @@ namespace UnionCorr.StanleySmooth.Horn
 open MvPolynomial Isospectral
 
 variable {μ ν lam : YoungDiagram}
-
-/-- A point of the closed union correspondence belongs to each of the
-three ambient Hilbert charts. -/
-theorem chart_points_of_closed_union {z : TVar μ ν lam → ℂ}
-    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) :
-    IsChartPoint μ (comp1 z) ∧ IsChartPoint ν (comp2 z) ∧ IsChartPoint lam (comp3 z) := by
-  have hc : chartIdealT μ ν lam ≤ WGA.ptIdeal z :=
-    fun f hf => WGA.mem_ptIdeal.mpr (hz f (chartIdealT_le_unionIdeal μ ν lam hf))
-  rw [chartIdealT, sup_le_iff, sup_le_iff, Ideal.map_le_iff_le_comap,
-    Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap] at hc
-  have chart {ρ : YoungDiagram} {ι : ChartVar ρ → TVar μ ν lam}
-      (h : chartIdeal ρ ≤ (WGA.ptIdeal z).comap (rename ι)) : IsChartPoint ρ (z ∘ ι) := by
-    apply WGA.isChartPoint_of_eval
-    intro f hf
-    simpa only [eval_rename] using WGA.mem_ptIdeal.mp (h hf)
-  exact ⟨chart hc.1.1,chart hc.1.2,chart hc.2⟩
 
 /-- Expressing a chart point via the chart family equivalence gives its
 original plane ideal, over ℂ. -/
@@ -67,7 +52,7 @@ theorem union_spectra {z : TVar μ ν lam → ℂ}
 the required vanishing of nonzero abscissa weights. -/
 theorem fixed_sum {x : ChartVar μ → ℂ} {y : ChartVar ν → ℂ} {z : ChartVar lam → ℂ}
     (hx : XFixed μ x) (hy : XFixed ν y) (hz : XFixed lam z) :
-    ∀ i, wT μ ν lam i .e1 ≠ 0 → Sum.elim x (Sum.elim y z) i = 0 := by
+    XFixedTriple (μ := μ) (ν := ν) (lam := lam) (Sum.elim x (Sum.elim y z)) := by
   rintro (i|i|i)
   · exact hx i
   · exact hy i
@@ -77,7 +62,7 @@ theorem fixed_sum {x : ChartVar μ → ℂ} {y : ChartVar ν → ℂ} {z : Chart
 determines disjoint factors on all three sides. Multiplicity addition
 holds both at this ordinate and on its complement. -/
 theorem fixed_split_many {z : TVar μ ν lam → ℂ}
-    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) (hf : ∀ i, wT μ ν lam i .e1 ≠ 0 → z i = 0)
+    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) (hf : XFixedTriple z)
     {n : ℕ} {P : Fin (n+1) → Fin 2 → ℂ} {a b : Fin (n+1) → ℕ}
     (hn : 0 < n) (hy : Function.Injective (fun i => P i 1))
     (hpos : ∀ i, 0 < a i + b i)
@@ -92,11 +77,11 @@ theorem fixed_split_many {z : TVar μ ν lam → ℂ}
   obtain ⟨h₁,h₂,h₃⟩ := chart_points_of_closed_union hz
   have hsep (i : Fin n) : P 0 1 ≠ P i.succ 1 :=
     fun he => Fin.succ_ne_zero i (hy he).symm
-  obtain ⟨A⟩ := split_chart h₁ (fun i => hf (.inl i)) (grouped_succ ha) (fun _ j => hsep j.1)
-  obtain ⟨B⟩ := split_chart h₂ (fun i => hf (.inr (.inl i))) (grouped_succ hb)
+  obtain ⟨hf₁, hf₂, hf₃⟩ := hf.components
+  obtain ⟨A⟩ := split_chart h₁ hf₁ (grouped_succ ha) (fun _ j => hsep j.1)
+  obtain ⟨B⟩ := split_chart h₂ hf₂ (grouped_succ hb) (fun _ j => hsep j.1)
+  obtain ⟨C⟩ := split_chart h₃ hf₃ (grouped_succ (a := fun i => a i + b i) hc)
     (fun _ j => hsep j.1)
-  obtain ⟨C⟩ := split_chart h₃ (fun i => hf (.inr (.inr i)))
-    (grouped_succ (a := fun i => a i + b i) hc) (fun _ j => hsep j.1)
   refine ⟨A.left,B.left,C.left,A.right,B.right,C.right,
     Sum.elim A.x (Sum.elim B.x C.x),Sum.elim A.y (Sum.elim B.y C.y),
     ⟨A.sizes,B.sizes,C.sizes,?_,?_,?_,?_,fixed_sum A.hx B.hx C.hx,
@@ -118,7 +103,7 @@ theorem fixed_split_many {z : TVar μ ν lam → ℂ}
 and is translated from the chart origin, or splits into two nonempty
 outputs with disjoint support and additive columns. -/
 theorem fixed_decomposition {z : TVar μ ν lam → ℂ} (hp : 0 < lam.size)
-    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) (hf : ∀ i, wT μ ν lam i .e1 ≠ 0 → z i = 0) :
+    (hz : z ∈ zeroLocus ℂ (unionIdeal μ ν lam)) (hf : XFixedTriple z) :
     (∃ P : Fin 2 → ℂ, P 0 = 0 ∧ relativeTrace μ ν lam z = 0 ∧
       (pointIdeal μ (comp1 z)).map (planeTranslation P).toRingEquiv.toRingHom = pointIdeal μ 0 ∧
       (pointIdeal ν (comp2 z)).map (planeTranslation P).toRingEquiv.toRingHom = pointIdeal ν 0 ∧
@@ -126,9 +111,10 @@ theorem fixed_decomposition {z : TVar μ ν lam → ℂ} (hp : 0 < lam.size)
       ∃ (μ₁ ν₁ lam₁ μ₂ ν₂ lam₂ : YoungDiagram) (x : TVar μ₁ ν₁ lam₁ → ℂ)
         (y : TVar μ₂ ν₂ lam₂ → ℂ), FixedSplit z x y := by
   obtain ⟨h₁,h₂,h₃⟩ := chart_points_of_closed_union hz
-  have hd₁ := (fixed_iff_doubling h₁).mp (fun i => hf (.inl i))
-  have hd₂ := (fixed_iff_doubling h₂).mp (fun i => hf (.inr (.inl i)))
-  have hd₃ := (fixed_iff_doubling h₃).mp (fun i => hf (.inr (.inr i)))
+  obtain ⟨hf₁, hf₂, hf₃⟩ := hf.components
+  have hd₁ := (fixed_iff_doubling h₁).mp hf₁
+  have hd₂ := (fixed_iff_doubling h₂).mp hf₂
+  have hd₃ := (fixed_iff_doubling h₃).mp hf₃
   have b₁ := (chart_monomialBasis _ _ h₁).1
   have b₂ := (chart_monomialBasis _ _ h₂).1
   have b₃ := (chart_monomialBasis _ _ h₃).1

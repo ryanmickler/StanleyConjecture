@@ -35,8 +35,9 @@ scope, proof status, citations, and links to the exact Lean declarations.
 * **Stanley's Conjecture 8.5.** [Lean proves both conclusions](StanleyConj/SmoothHornFinal.lean)
   up to [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85). For every Schur
   multiplicity-one triple, the integral Jack pairing is a product of one hook per box,
-  with equally many upper and lower hooks. The proof establishes smoothness at the
-  corresponding union point and gives one diagram for both Jack and Macdonald pairings.
+  with equally many upper and lower hooks. The same diagram works for Jack and Macdonald.
+  The [guide to Statement (S)](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
+  explains the smoothness proof and gives a Lean example.
 * **Polynomiality for all triples.** Lean proves that the integral Macdonald pairing belongs to
   `ℤ[q,t]`, the Ben Dali–D'Adderio normalized pairing to `ℚ[α,γ]`, and the integral Jack
   pairing to `ℤ[α]`. These theorems and Lapointe–Vinet's ordinary monomial integrality

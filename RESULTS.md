@@ -1,7 +1,8 @@
 # Results catalog
 
 This catalog gives the scope of selected results, their proof status, and where to find them in
-Lean. The new 8.5 proofs link to this checkout. Older links use [the cataloged revision][revision]. See [Highlights]
+Lean. The links for Conjecture 8.5 use this checkout. Older links use
+[the cataloged revision][revision]. See [Highlights]
 for proof outlines and the [checked dependency report](scripts/highlights.expected) for the
 axioms, named hypotheses, and transitive admissions of the highlighted declarations.
 
@@ -29,22 +30,26 @@ Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conj
 
 ### Conjecture 8.5
 
-At Schur Littlewood–Richardson multiplicity one, the integral Jack pairing is a product of
-one hook per box, with equally many upper and lower hooks. [Stanley's statement][85-statement]
-sets both counts equal to the size of the output partition. The proof relies on [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
+When the Schur coefficient is one, the integral Jack pairing is a product of one
+hook per box of the three diagrams. [Stanley's statement][85-statement] requires
+as many upper hooks as boxes in the output partition and the same number of lower
+hooks. All five proofs use [eight published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
 including the three in [Statement F_K](#the-k-theoretic-product-identity).
 
-| Result | Declaration in [`UnionCorr.StanleySmooth`](StanleyConj/SmoothHornFinal.lean) |
-| --- | --- |
-| Smoothness at each multiplicity-one monomial point | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L20) |
-| Macdonald product | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L27) |
-| [Stanley, Conjecture 8.5, (58)][stanley] and both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
-| One weight-zero diagram for Jack and Macdonald pairings | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L42) |
-| [Mickler, Conjecture 1.5][revisited] | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
+Import [`StanleyConj.SmoothHornFinal`](StanleyConj/SmoothHornFinal.lean) and open
+`UnionCorr.StanleySmooth`. The [guide to the proof](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
+includes an example that specifies the dimension of the tangent cone.
 
-The [proof of smoothness](notes/smoothness_horn_resolvent.md) supplies the hypothesis of the
-[smooth-point implication][85-smoothness]. The [Macdonald specialization][85-macdonald]
-then gives the Jack product.
+| Result | Declaration |
+| --- | --- |
+| Statement (S) at every multiplicity-one monomial point | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L29) |
+| Macdonald product | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
+| [Stanley, Conjecture 8.5, (58)][stanley] and both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L45) |
+| One weight-zero diagram for Jack and Macdonald pairings | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
+| [Mickler, Conjecture 1.5][revisited] | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L60) |
+
+Statement (S) supplies the hypothesis of the [smooth-point implication][85-smoothness].
+The [Macdonald specialization][85-macdonald] gives the Jack product.
 
 ## Jack and Macdonald polynomials
 
@@ -160,8 +165,8 @@ those statements and to the partial results above where available.
 [hidden]: https://arxiv.org/abs/2605.10608v1
 [bdd]: https://arxiv.org/abs/2404.03904v2
 [hook21]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Hook21Target.lean#L41
-[85-macdonald]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacStanleyC1.lean#L257
-[85-smoothness]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/StanleySmoothFinal.lean#L85
+[85-macdonald]: StanleyConj/MacStanleyC1.lean#L257
+[85-smoothness]: StanleyConj/StanleySmoothFinal.lean#L85
 [jack-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L78
 [macdonald-unique]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/MacdonaldExists.lean#L36
 [jack-norm]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/JackLimitMain.lean#L42
@@ -187,7 +192,7 @@ those statements and to the partial results above where available.
 [weyl-frame]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/ZetaStanleyChambers.lean#L50
 [weyl-case2]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Case2GeometricWeyl.lean#L50
 [83-all]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L75
-[85-statement]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L84
+[85-statement]: StanleyConj/Conjectures.lean#L84
 [bdd-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L126
 [structure-open]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/Conjectures.lean#L136
 [petersen-window]: https://github.com/ryanmickler/StanleyConjecture/blob/7c26c592cb0cdaf394a5ed26916effe068e9b118/StanleyConj/S6MicklerWindows.lean#L138

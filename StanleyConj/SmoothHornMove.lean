@@ -1,6 +1,7 @@
 import StanleyConj.UnionChartBasis
 import StanleyConj.UnionCycleStrata
 import StanleyConj.SmoothHornTranslation
+import StanleyConj.SmoothUnionGraph
 
 /-!
 # Moving a punctual union point to the chart origin
@@ -19,6 +20,13 @@ namespace UnionCorr.StanleySmooth.Horn
 open MvPolynomial Matrix WGA Isospectral
 
 namespace Move
+
+/-! ## Translation in the monomial basis
+
+A shift in the ordinate only decreases the ordinate exponent in each
+monomial expansion. The diagram already contains these smaller monomials,
+so the same change of basis works throughout the chart.
+-/
 
 open ChartBasis
 variable {ρ : YoungDiagram} {P : Fin 2 → ℂ}
@@ -230,6 +238,8 @@ theorem pointIdeal_move (hP : P 0 = 0) (hz : IsChartPoint ρ z) :
   · intro he
     rw [he, Matrix.mul_zero, Matrix.zero_mul]
 
+/-! ## The linear part preserves the trace pairing -/
+
 /-- Differences between chart multiplication matrices are the tangent
 matrices of the coordinate differences. -/
 theorem tanMat_sub (x y : ChartVar ρ → ℂ) (d : Dir) :
@@ -283,6 +293,8 @@ theorem symp_linear (hP : P 0 = 0) (v w : ChartVar ρ → ℂ) :
     basisChange_mul_rev ρ hP, Matrix.one_mul]
 
 variable {μ ν lam : YoungDiagram}
+
+/-! ## Simultaneous translation of the two inputs and the output -/
 
 /-- Simultaneous ordinate translation in all three monomial charts. -/
 def triple (P : Fin 2 → ℂ) (p : TVar μ ν lam → ℂ) : TVar μ ν lam → ℂ :=
@@ -353,27 +365,18 @@ theorem triple_zero {x : TVar μ ν lam → ℂ} (hx : x ∈ zeroLocus ℂ (unio
     (hn : (pointIdeal ν (comp2 x)).map (planeTranslation P).toRingEquiv.toRingHom = pointIdeal ν 0)
     (hl : (pointIdeal lam (comp3 x)).map (planeTranslation P).toRingEquiv.toRingHom =
       pointIdeal lam 0) : triple P x = 0 := by
-  have h (f) (hf : f ∈ chartIdealT μ ν lam) : eval x f = 0 :=
-    mem_zeroLocus_iff.mp hx f (chartIdealT_le_unionIdeal μ ν lam hf)
-  have hm' : IsChartPoint μ (comp1 x) := by
-    apply isChartPoint_of_eval
-    intro g hg
-    exact (eval_rename Sum.inl x g).symm.trans (h _ (Ideal.mem_sup_left (Ideal.mem_sup_left
-      (Ideal.mem_map_of_mem (rename Sum.inl) hg))))
-  have hn' : IsChartPoint ν (comp2 x) := by
-    apply isChartPoint_of_eval
-    intro g hg
-    exact (eval_rename (Sum.inr ∘ Sum.inl) x g).symm.trans
-      (h _ (Ideal.mem_sup_left (Ideal.mem_sup_right
-        (Ideal.mem_map_of_mem (rename (Sum.inr ∘ Sum.inl)) hg))))
-  have hl' : IsChartPoint lam (comp3 x) := by
-    apply isChartPoint_of_eval
-    intro g hg
-    exact (eval_rename (Sum.inr ∘ Sum.inr) x g).symm.trans
-      (h _ (Ideal.mem_sup_right (Ideal.mem_map_of_mem (rename (Sum.inr ∘ Sum.inr)) hg)))
+  obtain ⟨hm', hn', hl'⟩ := chart_points_of_closed_union hx
   rw [triple, move_zero hP hm' hm, move_zero hP hn' hn, move_zero hP hl' hl]
   funext i
   rcases i with i | i | i <;> rfl
+
+/-! ## Pulling back the union equations
+
+The translated triple is zero at the chosen point `p`. Thus the affine
+map has the form `q ↦ L (q - p)`. Its pullback sends union equations to
+union equations, so its linear part sends tangent vectors to the tangent
+space at the origin.
+-/
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
 
@@ -442,11 +445,7 @@ theorem move_to_origin {z : TVar μ ν lam → ℂ} {P : Fin 2 → ℂ}
     (hn : (pointIdeal ν (comp2 z)).map (planeTranslation P).toRingEquiv.toRingHom = pointIdeal ν 0)
     (hl : (pointIdeal lam (comp3 z)).map (planeTranslation P).toRingEquiv.toRingHom =
       pointIdeal lam 0) :
-    OnUnion μ ν lam ∧
-      ((∀ v ∈ tanAt (unionIdeal μ ν lam) 0, ∀ w ∈ tanAt (unionIdeal μ ν lam) 0,
-          sympT μ ν lam v w = 0) →
-        ∀ v ∈ tanAt (unionIdeal μ ν lam) z, ∀ w ∈ tanAt (unionIdeal μ ν lam) z,
-          sympT μ ν lam v w = 0) := by
+    OnUnion μ ν lam ∧ (IsotropicAt μ ν lam 0 → IsotropicAt μ ν lam z) := by
   have he := Move.triple_zero hz hP hm hn hl
   constructor
   · intro f hf
