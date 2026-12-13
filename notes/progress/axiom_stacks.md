@@ -45,7 +45,7 @@ documented in the modules below.
   over an algebraically closed field.
 - `StanleyConj.WGAFlatStacks` uses 00MG, 00TF and 033B. For 00TF the
   maximality of the contracted prime identifies its residue field with
-  the field R/p. The induced equivalence of closed fibres identifies
+  the field $R/\mathfrak p$. The induced equivalence of closed fibres identifies
   the two local rings and respects contraction to the given prime.
 - `GeoKrullProofs`, `UnionAffineCodimension` and `WGADimLowerBound` apply
   00OJ, 00OK, 00OY, 00P0, 00OS and the dimension equality used for 00P1.
@@ -71,14 +71,60 @@ On this pin, `UnionIsospectralFibre` simplifies coordinate images
 before using the tensor comparison. `UnionTripleChartRegularity` uses
 `aeval_X` directly. The nested quotient equivalence in `WGAFlatT2`
 and the two finite adjugate computations in `UnionYnDetColon3` use
-local elaboration budgets. None changes a hypothesis or conclusion.
+local elaboration budgets.
+`HoneycombNormal` rewrites the actions of zero and one as multiplication by
+constant polynomials. Each compatibility edit preserves the statement.
 
-## Checks to date
+## Verification and handoff
 
-`lake build StanleyConj.WGAFlatStacks` passed. `#print axioms` and
-`#sorry_deps` found no admissions in the seven applications or the
-dimension bound. `leanchecker -v` replayed all 15 directly imported
-Stacks modules and all 23 changed project modules. The geometric hook proof and `UnionCorr.Zeta.jackLink`
-use five admissions. Of these, only the nested-pair result occurs in
-`UnionCorr.WGA.windowGermTCw`. The full build and the remaining
-dependency checks are in progress.
+- Commit `fbcfea346dac082c7c257caadbf9cca93050ee90` pins the dependencies.
+  Commit `8c478da05a5a7db3fbe3636410714365bdd972b6` contains the Stacks
+  applications. Commit `ee7615704249d8a54b97facc1062d9dc9531668a` completes
+  the compatibility changes.
+- `lake build StanleyConj.WGAFlatStacks` and `lake build` passed, the latter
+  with 10,337 jobs. `lake env leanchecker -v` replayed all 15 directly
+  imported Stacks modules and all 24 changed project modules.
+- `#print axioms` and `#sorry_deps` checked 38 declarations. The seven
+  applications above, `UnionCorr.WGA.dimLowerBound_proved`, and
+  `UnionCorr.Isospectral.regular_tripleChart` have no admissions.
+- `lake env lean scripts/Highlights.lean` checked 196 entries. Of the
+  original 190 entries, the two geometric hook results and the window germ
+  lose exactly the three Stacks admissions. All other entries agree.
+- `bash scripts/audit.sh`, `bash tools/check_layers.sh` and
+  `python3 scripts/sorry_report.py --strict` on the build log passed.
+  Of the 17 direct admissions, 14 are cited results and three include
+  local deductions.
+- `lake env lean tools/DepGraph.lean` in a scratch directory produced
+  662 entries. All 31 references from the introduction resolve.
+  `python3 scripts/build_docs.py` generated 682 module pages with 13,533
+  declarations. Doc-gen4 timed out computing optional equation displays
+  for eight definitions. All eight declaration anchors are present.
+
+### Remaining dependencies
+
+In `StanleyConj.Hook21Combined`,
+`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
+still uses only the standard Lean axioms. The geometric proof
+`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`
+in `StanleyConj.Hook21Target` and `UnionCorr.Zeta.jackLink` use five
+admissions. Two are the Knutson–Miller multidegree theorems. The other
+three combine published results with local deductions on nested charts
+(Gangopadhyay–Rasul–Sebastian and Haiman), products of stratum classes
+(Costello–Grojnowski) and Jack fixed points (Nakajima). Only the first of
+these three remains in `UnionCorr.WGA.windowGermTCw`. The
+[highlight snapshot](../../scripts/highlights.expected) lists each dependency
+by its declaration name.
+
+Statement (S), both versions of 8.5, the equality
+`UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq` and the Macdonald
+hook result retain the same five cited inputs. These are Haiman’s
+Theorems 1 and 2, Fulton’s Horn theorem, Knutson–Tao–Woodward on
+stretching and Belkale on sections. The first two are precisely the
+admissions in the proof of $F_{K}$.
+
+## Next step
+
+Review the closed-fibre comparison for 00TF and the ordered prefix
+argument for 00NQ. Integrate [#28](https://github.com/ryanmickler/StanleyConjecture/pull/28)
+and [#33](https://github.com/ryanmickler/StanleyConjecture/pull/33) first.
+Check the full kernel replay in CI before merging the Stacks changes.
