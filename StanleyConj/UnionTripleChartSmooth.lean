@@ -1,18 +1,17 @@
 import StanleyConj.UnionTripleChartRegularity
 import StanleyConj.WGAFlatStacks
 import StanleyConj.WGAFlatReg41
-import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import Mathlib.RingTheory.Unramified.LocalStructure
-import Mathlib.RingTheory.Unramified.LocalRing
+import StacksFrontier.RingTheory.Smooth.RegularLocalRing.LocalDimensionCriterion
+import StacksFrontier.RingTheory.Smooth.RegularRing
 
 /-!
 # Regularity on the whole triple Hilbert chart
 
 The closed-point tangent computation gives smooth principal neighborhoods by
-Stacks, Tag 00TS. A smooth algebra admits étale coordinates near each prime.
-Unramifiedness carries generators of the maximal ideal up from affine space,
-and flatness supplies the reverse height bound. This proves regularity at
-the nonclosed primes used by the restriction-kernel resolution.
+Stacks Project, Lemma 10.140.2 (00TS). Smoothness over the field then
+gives regularity at all primes, including those used by the restriction
+kernel. We use the Axiom Math proofs of [00TT](https://stacks.math.columbia.edu/tag/00TT)
+and [07NF](https://stacks.math.columbia.edu/tag/07NF).
 -/
 
 open scoped TensorProduct
@@ -22,53 +21,22 @@ noncomputable section
 set_option maxSynthPendingDepth 6
 
 /-- On an étale algebra over a Noetherian regular ring, the local ring at
-each prime is regular. The maximal ideal extends from the local base by
-unramifiedness (Stacks Project, Lemma 41.11.2). Going down for flat maps
-bounds the dimension of the base local ring by that of the target. -/
+each prime is regular. Étale maps are smooth, so regularity ascends by
+Stacks Project, Lemma 10.163.10 (07NF). -/
 theorem regularLocalRing_etale_atPrime (R S : Type) [CommRing R] [CommRing S]
     [IsRegularRing R] [Algebra R S] [Algebra.Etale R S] (q : Ideal S) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by
-  let p := q.under R
-  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing R S
-  let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
-    Localization.AtPrime.algebraOfLiesOver p q
-  have hmax : (maximalIdeal (Localization.AtPrime p)).map
-      (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)) =
-      maximalIdeal (Localization.AtPrime q) := by
-    rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
-    exact ((Algebra.isUnramifiedAt_iff_map_eq R p q).mp inferInstance).2
-  have hht : p.height ≤ q.height := by
-    rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p q]
-    exact le_self_add
-  apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
-  calc
-    _ ≤ ((maximalIdeal (Localization.AtPrime p)).spanFinrank : WithBot ℕ∞) := by
-      rw [← hmax]
-      exact_mod_cast Ideal.spanFinrank_map_le_of_fg _ (maximalIdeal (Localization.AtPrime p)).fg_of_isNoetherianRing
-    _ = ringKrullDim (Localization.AtPrime p) := IsRegularLocalRing.spanFinrank_maximalIdeal
-    _ ≤ _ := by
-      rw [IsLocalization.AtPrime.ringKrullDim_eq_height p, IsLocalization.AtPrime.ringKrullDim_eq_height q]
-      exact WithBot.coe_le_coe.mpr hht
+  have := Algebra.isRegularRing_of_smooth R S
+  infer_instance
 
 /-- A finite type algebra over a field has a regular local ring at every
-smooth prime. Standard étale coordinates reduce the assertion to a
-localization of affine space. Compare Stacks Project, Lemma 10.140.3. -/
+smooth prime. This is the final assertion of Stacks Project, Lemma
+10.140.3 (00TT), which also applies over imperfect fields. -/
 theorem regularLocalRing_of_smoothAt (k B : Type) [Field k] [CommRing B] [Algebra k B]
     [Algebra.FiniteType k B] (p : Ideal B) [p.IsPrime] [Algebra.IsSmoothAt k p] :
     IsRegularLocalRing (Localization.AtPrime p) := by
-  let : Algebra.FinitePresentation k B := Algebra.FinitePresentation.of_finiteType.mp inferInstance
-  obtain ⟨f, hf, n, a, tower, et⟩ := Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := k) (p := p)
-  let S := Localization.Away f
-  let q := p.map (algebraMap B S)
-  have hd := (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
-  have : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (.powers f) S p inferInstance hd
-  have : IsLocalization.AtPrime (Localization.AtPrime q) p := by
-    have he := IsLocalization.under_map_of_isPrime_disjoint (.powers f) S (I := p) inferInstance hd
-    convert IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (.powers f) (Localization.AtPrime q) q using 1
-    exact he.symm
-  let := regularLocalRing_etale_atPrime (MvPolynomial (Fin n) k) S q
-  exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime q) (Localization.AtPrime p)).toRingEquiv
+  exact (Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing
+    (k := k) (⟨p, inferInstance⟩ : PrimeSpectrum B) (Localization.AtPrime p)).2 inferInstance
 
 /-- The triple Hilbert chart is smooth over the complex numbers. Through
 a maximal ideal containing the given prime, choose a smooth principal
@@ -93,10 +61,8 @@ theorem smooth_tripleChart (μ ν lam : YoungDiagram) :
 including the generic points of the collision strata. This supplies the
 ambient depth input to the ordered restriction kernel in every length. -/
 theorem regular_tripleChart (μ ν lam : YoungDiagram) : IsRegularRing (TripleChartRing μ ν lam) := by
-  let A := TripleChartRing μ ν lam
-  let := smooth_tripleChart μ ν lam
-  let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
-  exact isRegularRing_iff.mpr fun p _ => regularLocalRing_of_smoothAt ℂ A p
+  have := smooth_tripleChart μ ν lam
+  exact Algebra.isRegularRing_of_smooth ℂ (TripleChartRing μ ν lam)
 
 /-- Every localization of a triple Hilbert chart is a regular ring. In
 particular this supplies regularity on any principal open chosen to

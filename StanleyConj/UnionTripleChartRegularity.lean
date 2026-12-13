@@ -66,11 +66,11 @@ theorem finrank_tripleChart_tangent_le (x : A →ₐ[ℂ] ℂ) :
         exact mem_tanAt.mp v.2 _ (chart_relations_in_triple_kernel j p hj hf)⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  let L := restrictTan μ Sum.inl (tripleChartFirst μ ν lam) (fun i => by simp [tripleChartCoordinateMap]; rfl)
+  let L := restrictTan μ Sum.inl (tripleChartFirst μ ν lam) (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let M := restrictTan ν (Sum.inr ∘ Sum.inl) (tripleChartSecond μ ν lam)
-    (fun i => by simp [tripleChartCoordinateMap]; rfl)
+    (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let N := restrictTan lam (Sum.inr ∘ Sum.inr) (tripleChartOutput μ ν lam)
-    (fun i => by simp [tripleChartCoordinateMap]; rfl)
+    (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let F := L.prod (M.prod N)
   have hinj : Function.Injective F := by
     intro v w h

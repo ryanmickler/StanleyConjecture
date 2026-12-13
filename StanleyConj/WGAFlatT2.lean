@@ -264,8 +264,10 @@ def fibreLocEquiv :
       (Localization.AtPrime (ptIdealQ (fibIdeal 𝔠 f a) b)) (fibreEquiv 𝔧 𝔠 f a h𝔧.out)
       (map_primeCompl_primeF 𝔧 𝔠 f a b)).trans (fibreLocEquiv₂ 𝔠 f a b)
 
--- In Mathlib v4.33.1, applying `span_range_ringEquiv` to `e.symm` needs the `CommRing` instance of
--- `Localization.AtPrime (primeF 𝔧 𝔠 f a b)` as a nested instance problem of depth 4.
+-- Transporting generators across the fibre localization equivalence requires
+-- the scalar actions on two nested quotients and their localizations.
+set_option maxHeartbeats 500000 in
+set_option synthInstance.maxHeartbeats 60000 in
 set_option maxSynthPendingDepth 4 in
 omit [Fintype α] [Fintype β] in
 /-- **The local ring of the fibre at `q/𝔪_a S` is regular** (Stacks 00NQ: `R_0/(f̄_1, …, f̄_r)` is

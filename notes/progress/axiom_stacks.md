@@ -32,10 +32,53 @@ typeclass search budget only for the comparison on the principal open.
 All three modules built with the new pins. The matching doc-gen4 executable
 also built, and 27 API redirects were checked against the manifest.
 
-## Work in progress
+## Proofs
 
-The window proofs are uncommitted. The build of `StanleyConj.WGAFlatStacks`
-passed. The seven Stacks applications had no admissions under
-`#print axioms` and `#sorry_deps` in the initial check. A full build is in
-progress with the public helper declarations retained. Next, recheck the
-two hook proofs and regenerate the CI proof-dependency snapshot.
+The source is the Stacks Project, *Commutative Algebra*, version ed88ff78,
+14 July 2026. The numbered applications and their Lean translations are
+documented in the modules below.
+
+- `StanleyConj.WGARegularLocal` applies 00KQ, 00NP and 00NQ. The span of
+  each prefix of the ordered list agrees with the indexed span in the
+  window argument. The regular quotient is a domain of dimension d − c.
+- `StanleyConj.WGASmoothAtRegular` uses 00TS (1) ⇒ (4) at a maximal ideal
+  over an algebraically closed field.
+- `StanleyConj.WGAFlatStacks` uses 00MG, 00TF and 033B. For 00TF the
+  maximality of the contracted prime identifies its residue field with
+  the field R/p. The induced equivalence of closed fibres identifies
+  the two local rings and respects contraction to the given prime.
+- `GeoKrullProofs`, `UnionAffineCodimension` and `WGADimLowerBound` apply
+  00OJ, 00OK, 00OY, 00P0, 00OS and the dimension equality used for 00P1.
+  `UnionTripleChartSmooth` uses 00TT and 07NF. The support and tensor
+  arguments in `UnionKernelLocalSupport` and
+  `UnionIsospectralDisjointChart` apply 00L5 and 034N.
+- `UnionKernelRegularity` applies the regular-sequence theorem directly.
+  The Ext vanishing conclusion for degree-zero homology in
+  `UnionKernelAcyclicity` goes beyond the upstream statement of 00N0.
+  We retain the local theorem.
+
+The seven declarations checked in `scripts/Highlights.lean` are
+
+- `UnionCorr.WGA.Stacks00NQProof.stacks_00np_lem_regular_local_ring_is_domain`
+- `UnionCorr.WGA.stacks_00nq_lem_regular_system_of_parameters_regular_sequence_holds`
+- `UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds`
+- `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`
+- `UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds`
+- `UnionCorr.WGA.stacks_00kq_prop_dim_le_generators_maximal_ideal_holds`
+- `UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds`
+
+On this pin, `UnionIsospectralFibre` simplifies coordinate images
+before using the tensor comparison. `UnionTripleChartRegularity` uses
+`aeval_X` directly. The nested quotient equivalence in `WGAFlatT2`
+and the two finite adjugate computations in `UnionYnDetColon3` use
+local elaboration budgets. None changes a hypothesis or conclusion.
+
+## Checks to date
+
+`lake build StanleyConj.WGAFlatStacks` passed. `#print axioms` and
+`#sorry_deps` found no admissions in the seven applications or the
+dimension bound. `leanchecker -v` replayed all 15 directly imported
+Stacks modules and all 23 changed project modules. The geometric hook proof and `UnionCorr.Zeta.jackLink`
+use five admissions. Of these, only the nested-pair result occurs in
+`UnionCorr.WGA.windowGermTCw`. The full build and the remaining
+dependency checks are in progress.

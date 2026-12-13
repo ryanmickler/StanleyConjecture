@@ -49,13 +49,12 @@ ideals `pointIdeal`. For a bijection `e : Cell λ ≃ Cell μ ⊕ Cell ν`, `P_T
    (`comap_le_Pid`), and `trdeg_ℂ ℂ[TVar]/I(YT) ≥ trdeg_ℂ ℂ[ChartVar λ ⊕ ∅]/Pid ≥ 2|λ|`
    (`WGA.DimLB.le_trdeg`).
 5. `I(YT)` is a prime with `unionIdeal ⊆ I(YT) ⊆ 𝔪_0` and transcendence degree at least `2|λ|`. The
-   general bound `WGA.DimLB.le_ringKrullDim_locQuot` (Noether normalization and going down) gives
-   the statement.
+   general bound `WGA.DimLB.le_ringKrullDim_locQuot` (Stacks 00P0 and 00OS) gives the statement.
 
 Comparison with the passage in the docstring of `unionDimLowerBound`: its steps 1 and 3 use Haiman's
 Proposition 2.4 to make `U_μ × U_ν` irreducible. Here only the component `W_μ × W_ν` through the
-origin is used, together with `OnUnion` in step 3. The equality of the dimension with `2|λ|` and
-Stacks 00OS are neither proved nor used.
+origin is used, together with `OnUnion` in step 3. We only need the lower bound at the origin.
+Stacks 00OS applies to the affine domain cut out by `I(YT)`.
 -/
 
 open MvPolynomial

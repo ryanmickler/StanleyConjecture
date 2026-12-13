@@ -1,7 +1,7 @@
 import StanleyConj.UnionIsospectralCycle
 import StanleyConj.UnionFKProductIdeals
 import StanleyConj.UnionEtaleReduction
-import Mathlib.LinearAlgebra.TensorProduct.Basis
+import StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.RingTheory.Localization.Ideal
 
@@ -168,41 +168,17 @@ theorem eq_zero_of_algHom_eval_zero [Algebra.FiniteType K B] [IsReduced B]
   have hm := Ideal.le_radical (I := Ideal.span {x}) (Ideal.mem_span_singleton_self x)
   rwa [he, Ideal.mem_bot] at hm
 
-/-- The tensor product of reduced affine finite-type algebras over an algebraically
-closed field is reduced. Compare Stacks Project, Lemmas 10.43.5 (tag 034N) and 33.6.7
-(tag 035Z). Here only one factor needs finite type, so its closed points suffice to
-detect the tensor coordinates of a nilpotent. -/
-private theorem tensor_isReduced [IsReduced A] [IsReduced B] [Algebra.FiniteType K B] :
+/-- Over an algebraically closed field a reduced algebra is geometrically
+reduced. Apply Stacks Project, Lemma 10.43.5
+([034N](https://stacks.math.columbia.edu/tag/034N)) to the two factors. -/
+private theorem tensor_isReduced [IsReduced A] [IsReduced B] :
     IsReduced (A ⊗[K] B) := by
-  refine ⟨fun x hx => ?_⟩
-  let b := Module.Free.chooseBasis K A
-  let c := Module.Free.chooseBasis K B
-  let p i := (TensorProduct.lid K B).toLinearMap.comp
-    (TensorProduct.map (b.coord i) (LinearMap.id : B →ₗ[K] B))
-  have hp (i : Module.Free.ChooseBasisIndex K A) : p i x = 0 := by
-    apply eq_zero_of_algHom_eval_zero (K := K)
-    intro f
-    let e : A ⊗[K] B →ₐ[K] A := Algebra.TensorProduct.lift (AlgHom.id K A)
-      ((Algebra.ofId K A).comp f) (fun _ _ => Commute.all _ _)
-    have hh : f.toLinearMap.comp (p i) = (b.coord i).comp e.toLinearMap := by
-      apply TensorProduct.ext'
-      intro a y
-      simp only [p, e, LinearMap.comp_apply, AlgHom.toLinearMap_apply, TensorProduct.map_tmul,
-        LinearMap.id_coe, id_eq, LinearEquiv.coe_coe, TensorProduct.lid_tmul, map_smul,
-        Algebra.TensorProduct.lift_tmul, AlgHom.id_apply, AlgHom.comp_apply, Algebra.ofId_apply]
-      rw [mul_comm a, ← Algebra.smul_def, map_smul, smul_eq_mul, smul_eq_mul, mul_comm]
-    change (f.toLinearMap.comp (p i)) x = 0
-    rw [hh, LinearMap.comp_apply, AlgHom.toLinearMap_apply, (hx.map e).eq_zero, map_zero]
-  apply (b.tensorProduct c).repr.injective
-  ext ⟨i, j⟩
-  have he : (b.tensorProduct c).coord (i, j) = (c.coord j).comp (p i) := by
-    apply TensorProduct.ext'
-    intro a y
-    simp only [Module.Basis.coord_apply, Module.Basis.tensorProduct_repr_tmul_apply, p,
-      LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.id_coe, id_eq,
-      LinearEquiv.coe_coe, TensorProduct.lid_tmul, map_smul, smul_eq_mul, mul_comm]
-  change ((b.tensorProduct c).coord (i, j)) x = (b.tensorProduct c).repr 0 (i, j)
-  rw [he, LinearMap.comp_apply, hp, map_zero, map_zero, Finsupp.zero_apply]
+  have : Algebra.IsGeometricallyReduced K B := by
+    apply (Algebra.isGeometricallyReduced_field_iff K B).mpr
+    let e := (Algebra.TensorProduct.congr (IsAlgClosure.equiv K (AlgebraicClosure K) K)
+      (AlgEquiv.refl : B ≃ₐ[K] B)).trans (Algebra.TensorProduct.lid K B)
+    exact isReduced_of_injective _ e.injective
+  exact Algebra.IsGeometricallyReduced.isReduced_tensorProduct K A B
 
 /-- Over an algebraically closed field, the reduction of the product of two affine
 finite-type closed subschemes is the product of the two reductions. -/

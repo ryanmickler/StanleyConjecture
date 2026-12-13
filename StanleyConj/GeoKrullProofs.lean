@@ -3,9 +3,10 @@ import StanleyConj.GeoDet
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.KrullDimension.Field
-import Mathlib.RingTheory.NoetherNormalization
-import Mathlib.RingTheory.Ideal.HasGoingUp
-import Mathlib.RingTheory.Ideal.GoingUp
+import StacksFrontier.RingTheory.KrullDimension.FiniteTypeOverField
+import StacksFrontier.RingTheory.KrullDimension.GoingUpGoingDown
+import StacksFrontier.RingTheory.KrullDimension.IntegralExtension
+import StacksFrontier.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
@@ -44,7 +45,9 @@ The statement `isPrime_extSum` is proved in `GeoKrullPrime.lean` (it needs `IsAl
 Lemma 10.112.3 (tag 00OJ) and Lemma 10.112.4 (tag 00OK) on the dimension and integral ring
 maps, Lemma 10.115.4 (tag 00OY, Noether normalization, with `dim S = r`, and for `I = 0` the
 dimension of a polynomial ring), Lemma 10.116.1 (tag 00P0, `dim S = trdeg` for a finite type
-domain over a field). The statements are proved here from Mathlib and these facts.
+domain over a field). We use the [Axiom Math proofs](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125/StacksFrontier/RingTheory)
+with ring maps as structure maps and identify the transcendence degree of a domain with
+that of its fraction field.
 
 The section variables include `[DecidableEq σ]`. That instance is unused in some of them, so the
 linter for unused section variables is switched off in this file.
@@ -62,43 +65,26 @@ section Integral
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- An integral ring map `f : R → S` gives `dim S ≤ dim R` (Stacks Project, Lemma 10.112.3, tag
-00OJ). A strict chain of primes of `S` contracts to a strict chain of primes of `R`
-(incomparability, Mathlib's `Ideal.IsIntegral.comap_lt_comap`), and
-`Order.krullDim_le_of_strictMono` applies. -/
+/-- Stacks Project, Lemma 10.112.3 (00OJ). An integral ring map
+`R → S` gives `dim S ≤ dim R`. -/
 theorem ringKrullDim_le_of_isIntegral (f : R →+* S) (hf : f.IsIntegral) :
-    ringKrullDim S ≤ ringKrullDim R := by
-  let := f.toAlgebra
-  have : Algebra.IsIntegral R S := ⟨hf⟩
-  refine Order.krullDim_le_of_strictMono (PrimeSpectrum.comap f) fun p q hpq => ?_
-  rw [← PrimeSpectrum.asIdeal_lt_asIdeal] at hpq ⊢
-  exact Ideal.IsIntegral.comap_lt_comap (R := R) (A := S) hpq
+    ringKrullDim S ≤ ringKrullDim R :=
+  (integral_dim_up f hf).1
 
-/-- An injective integral ring map `f : R → S` gives `dim R ≤ dim S`, one inequality of Stacks
-Project, Lemma 10.112.4 (tag 00OK). The first prime of a chain of `R` has a prime of `S` over it
-(`Ideal.exists_ideal_over_prime_of_isIntegral`, lying over), and the chain lifts to a chain of `S`
-of the same length (`Ideal.exists_ltSeries_of_hasGoingUp`, going up). -/
-theorem ringKrullDim_le_of_isIntegral_of_injective (f : R →+* S) (hf : f.IsIntegral)
-    (hinj : Function.Injective f) : ringKrullDim R ≤ ringKrullDim S := by
-  let := f.toAlgebra
-  have : Algebra.IsIntegral R S := ⟨hf⟩
-  refine iSup_le fun l => ?_
-  have hker : (⊥ : Ideal S).comap (algebraMap R S) ≤ l.head.asIdeal := by
-    rw [← RingHom.ker_eq_comap_bot]
-    change RingHom.ker f ≤ _
-    rw [(RingHom.injective_iff_ker_eq_bot _).1 hinj]; exact bot_le
-  obtain ⟨P, -, hP, hPl⟩ := Ideal.exists_ideal_over_prime_of_isIntegral l.head.asIdeal ⊥ hker
-  have : P.LiesOver l.head.asIdeal := ⟨hPl.symm⟩
-  obtain ⟨L, hL, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingUp (S := S) l P
-  rw [← hL]
-  exact Order.LTSeries.length_le_krullDim L
-
-/-- An injective integral ring map `f : R → S` gives `dim S = dim R` (Stacks Project,
-Lemma 10.112.4, tag 00OK, for `R ⊂ S`). -/
+/-- Stacks Project, Lemma 10.112.4 (00OK). For an injective integral
+map the dimensions agree. Injectivity gives the faithful scalar action
+required by the algebra statement. -/
 theorem ringKrullDim_eq_of_isIntegral_of_injective (f : R →+* S) (hf : f.IsIntegral)
-    (hinj : Function.Injective f) : ringKrullDim S = ringKrullDim R :=
-  le_antisymm (ringKrullDim_le_of_isIntegral f hf)
-    (ringKrullDim_le_of_isIntegral_of_injective f hf hinj)
+    (hinj : Function.Injective f) : ringKrullDim S = ringKrullDim R := by
+  let := f.toAlgebra
+  have : Algebra.IsIntegral R S := ⟨hf⟩
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  exact (Algebra.IsIntegral.ringKrullDim_eq R S).symm
+
+/-- The reverse dimension bound for an injective integral map (00OK). -/
+theorem ringKrullDim_le_of_isIntegral_of_injective (f : R →+* S) (hf : f.IsIntegral)
+    (hinj : Function.Injective f) : ringKrullDim R ≤ ringKrullDim S :=
+  (ringKrullDim_eq_of_isIntegral_of_injective f hf hinj).ge
 
 end Integral
 
@@ -109,19 +95,32 @@ theorem ringKrullDim_mvPolynomial_field (k : Type*) [Field k] (ι : Type*) [Fini
     ringKrullDim (MvPolynomial ι k) = Nat.card ι := by
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
 
-/-- Noether normalization with the dimension (Stacks Project, Lemma 10.115.4, tag 00OY, stated
-there for a quotient of a polynomial ring): a nonzero finitely generated algebra `A` over a field
-`k` has an injective integral `k`-algebra map `g : k[x_1, …, x_s] → A`
-(Mathlib's `exists_integral_inj_algHom_of_fg`), and then `dim A = s`
-(`ringKrullDim_eq_of_isIntegral_of_injective`). -/
+/-- Stacks Project, Lemma 10.115.4 (00OY). A nonzero finite type
+algebra over a field is integral over a polynomial subalgebra in
+`dim A` variables. Apply Noether normalization to a finite generating
+set and use integrality of the finite map. -/
 theorem exists_noether (k A : Type*) [Field k] [CommRing A] [Nontrivial A] [Algebra k A]
     [Algebra.FiniteType k A] :
     ∃ s : ℕ, ∃ g : MvPolynomial (Fin s) k →ₐ[k] A, Function.Injective g ∧ g.IsIntegral ∧
       ringKrullDim A = s := by
-  obtain ⟨s, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k A
-  refine ⟨s, g, hinj, hint, ?_⟩
-  rw [ringKrullDim_eq_of_isIntegral_of_injective g.toRingHom hint hinj,
-    ringKrullDim_mvPolynomial_field, Nat.card_eq_fintype_card, Fintype.card_fin]
+  obtain ⟨s, hs⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra k A).FG)
+  obtain ⟨r, y, _, hi, hf, hd⟩ :=
+    exists_finite_inj_aeval_ringKrullDim_eq_of_adjoin_eq_top k s.finite_toSet hs
+  exact ⟨r, aeval y, hi, RingHom.Finite.to_isIntegral hf, hd⟩
+
+/-- Stacks Project, Lemma 10.116.1 (00P0), in the convention used for
+the affine charts. Passing to the fraction field does not change the
+transcendence degree of the domain. -/
+theorem ringKrullDim_eq_trdeg (k A : Type*) [Field k] [CommRing A] [IsDomain A]
+    [Algebra k A] [Algebra.FiniteType k A] :
+    ringKrullDim A = (Cardinal.toENat (Algebra.trdeg k A) : WithBot ℕ∞) := by
+  have : Algebra.IsAlgebraic A (FractionRing A) :=
+    IsLocalization.isAlgebraic _ (nonZeroDivisors A)
+  have ht := trdeg_add_eq k A (A := FractionRing A)
+  rw [trdeg_eq_zero (R := A) (A := FractionRing A), add_zero] at ht
+  rw [ht]
+  exact (ringKrullDim_eq_trdeg_and_ringKrullDim_localization_eq_trdeg.{_, _, _, 0}
+    k A (FractionRing A)).1
 
 /-- For a domain `A` over a field `k` and an injective integral `k`-algebra map
 `g : k[x_1, …, x_s] → A`, `trdeg_k A = s`. With `dim A = s` (`exists_noether`) this is the
