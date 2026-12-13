@@ -222,6 +222,7 @@ import StanleyConj.WGACor44
 import StanleyConj.WGAAssembly
 import StanleyConj.WindowDEval
 import StanleyConj.MacdonaldFlowClearing
+import StanleyConj.MacdonaldPhysicalWalls
 import StanleyConj.MacdonaldPairingWalls
 import StanleyConj.MacdonaldDiagonalWall
 import StanleyConj.MacdonaldRouteSeries
