@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exact checks for notes/macdonald_flow_tangent_cone.md.
+"""Exact tangent cone, flow stabilization and generator count checks.
 
-Run python3 -B tools/check_flow_tangent_cone.py --size 12.
+Run python3 -B tools/check_flow_tangent_cone.py --size 13.
 All exponents use q,u with u=t^{-1}. The three-corner example
 retains three independent endpoint characters as well. No external packages.
 """
@@ -405,6 +405,66 @@ def square_flows():
     return out, through
 
 
+def square_resolution(templates, normals):
+    """Apply the stabilization proof on all 4,624 square fibres.
+
+    Record module ranks and the exact Euler characters. Each inserted term
+    is the lower copy of a two-term identity, with its upper copy assigned
+    to the saturated fibre. The unlabelled resolution is the Koszul complex
+    of the twelve linear equations. No large polynomial matrices are needed.
+    """
+    margins = {(r, c) for r, c, _ in square_masks()}
+    top = ((4, 4), (4, 4))
+    common = mon(2, -10)
+    ranks, remainder = Counter(), Counter()
+    for bits in product(range(2), repeat=len(normals)):
+        w = tuple(sum(bit*v[j] for v, bit in zip(normals, bits)) for j in range(5))
+        ranks[sum(bits)] += 1
+        remainder[w] += (-1)**sum(bits)
+    assert sum(ranks.values()) == 4096
+    fibres = lower_bound = 0
+    for r, c in margins:
+        physical = mon(sum(r)+r[1]-c[1], -sum(r))
+        for bits in product(range(2), repeat=8):
+            a, b, d, e = [sum(bits[i:i+2]) for i in range(0, 8, 2)]
+            R, C = sub(r, (a+b, d+e)), sub(c, (a+d, b+e))
+            if min(R+C) < 0:
+                continue
+            fibres += 1
+            # A generator contributes a single signed monomial. Neither
+            # the physical node monomial nor the mask changes this norm.
+            lower_bound += sum(map(abs, templates[R, C].values()))
+            if (R, C) == top:
+                assert sum(bits) == 0
+                continue
+            # The template uses degrees 0 and 1 according to the sign.
+            # Translating it by the mask adds its cardinality and weight.
+            slots = sum(bits)
+            lev = sum(bits[1::2])
+            mask = mon(slots+d-b, lev-slots)
+            node = mon(sum(R)+R[1]-C[1], -sum(R))
+            assert add(node, mask) == add(physical, mon(0, lev))
+            for w, val in templates[R, C].items():
+                degree = (val < 0) + slots
+                lower = add(sub(add(w, node), common), mask)
+                mult = abs(val)
+                ranks[degree] += mult
+                ranks[degree+1] += mult
+                signed = mult*(-1)**degree
+                assert signed == (-1)**slots*val
+                remainder[lower] -= signed
+    assert fibres == 4624
+    # The entire residual character belongs to the remaining top fibre.
+    expected = shift(templates[top], mon(8, -8))
+    assert shift(combine((1, remainder)), common) == expected
+    assert sum(map(abs, expected.values())) == 41226 > 4096
+    assert lower_bound == 6331634
+    assert sum(ranks.values()) == 4096 + 2*6290408
+    print("Square generator lower bound", lower_bound, "including 41226 at saturation")
+    print("Square resolution ranks", [ranks[i] for i in range(max(ranks)+1)])
+    print("Square identity pairs", (sum(ranks.values())-4096)//2)
+
+
 def check_square():
     """Compare both sides at the double overlap, after clearing block scalars."""
     eta = euler(Z)
@@ -478,6 +538,7 @@ def check_square():
     # Divide by 2*(1-z)^2*(1+z) in descending q degree. Its leading
     # coefficient is 2. A nonzero quotient has minimum q degree exactly
     # three above the minimum degree of the numerator.
+    templates = {}
     for margins, paths in through.items():
         num = combine(*((count, factor(*key)) for key, count in paths.items()))
         rem, quotient = num.copy(), Counter()
@@ -488,6 +549,7 @@ def check_square():
             quotient[w] = rem[w]//2
             rem = combine((1, rem), (-quotient[w], shift(den, w)))
         assert mul(quotient, den) == num
+        templates[margins] = quotient
     print("Every square fibre is integral Laurent")
 
     def evaluate(poly):
@@ -503,6 +565,7 @@ def check_square():
                for w in (mon(a+1, -l), mon(-a, l+1))]
     orbit_dual = [mon(1, 1), mon(1, 2), U, mon(0, 2)]
     cone = times(*(euler(w) for w in tangent+orbit_dual))
+    square_resolution(templates, tangent+orbit_dual)
     numerator = shift(cone, mon(2, -10))
     assert combine((1, total)) == mul(numerator, den)
     value = evaluate(numerator)

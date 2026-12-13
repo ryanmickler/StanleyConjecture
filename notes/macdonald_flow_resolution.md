@@ -706,9 +706,11 @@ checks these values and exact division by $2(1-z)^2(1+z)$
 over the integers for each of 85 pairs of through margins.
 Restoring a mask and the node monomial multiplies by a signed
 monomial, so this checks all 4,624 fibres of the 194,878 points.
-This test establishes a necessary integrality condition in the
-example. The chosen grouping and the exterior condition in higher
-rank remain conjectural.
+The [stabilization proof](macdonald_flow_stabilization.md) uses
+this integrality to construct the required exterior labels in the
+square. It proves the general statement from the written ambient
+and kernel formulas and the existence of graded free resolutions.
+The explicit construction permits contractible summands.
 
 **Lean implications.** In
 [MacdonaldFlowResolution](../StanleyConj/MacdonaldFlowResolution.lean)
@@ -725,6 +727,11 @@ polynomial for every fibre from the assumed fibre identities.
 `ambientSpaceTheorem_of_flowResolutionConjecture` proves the
 implication to `AmbientSpaceTheorem`. It only needs exactness
 and the fibre identities. The exterior condition is a further
-requirement on the proposed construction. Existence of the
-resolution and the unconditional ambient identity both remain
-open in Lean.
+requirement on the proposed construction.
+
+The converse under two additional hypotheses is now
+`flowResolutionConjecture_iff_ambientSpaceTheorem` in
+[MacdonaldFlowDiagramCriterion](../StanleyConj/MacdonaldFlowDiagramCriterion.lean).
+The hypotheses are the finite graded resolution theorem and the
+free diagram coefficient formula. Both and the ambient theorem
+remain open in Lean. See the [proof and precise scope](macdonald_flow_stabilization.md).
