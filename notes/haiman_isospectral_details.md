@@ -800,7 +800,9 @@ and preserves the invariant subspace. For the dual of the invariant
 complex, $L$, the theorem `fixedDualHomology_eulerTrace_eq_block_average`
 proves
 
-$$ \sum_{j=0}^{2N}(-1)^j\operatorname{tr}(z\mid H_j(L)) = \frac{1}{|G|}\sum_{g\in G}\sum_{j=0}^{2N}(-1)^j \operatorname{tr}\bigl(T_j(z^{-1}) B_j(g)\mid C^j\bigr). $$
+```math
+\sum_{j=0}^{2N}(-1)^j\mathrm{tr}(z\mid H_j(L)) = \frac{1}{|G|}\sum_{g\in G}\sum_{j=0}^{2N}(-1)^j \mathrm{tr}\bigl(T_j(z^{-1}) B_j(g)\mid C^j\bigr).
+```
 
 Projection by averaging gives the trace on invariants. Duality accounts
 for the inverse parameter, and the Hopf trace formula cancels the
@@ -827,12 +829,14 @@ $h=g_1\sqcup g_2$. On the $2N$ coordinate directions let $D(z,h^{-1})$
 scale each plane direction and permute the labels by $h^{-1}$.
 The theorem `fixedDualHomology_eulerTrace_eq_fibreCharacters` gives
 
-$$ \frac{1}{|G|}\sum_{g\in G} \det(1-D(z,h^{-1}))\,\chi_\lambda(z,h^{-1})\, \chi_\mu(z^{-1},g_1)\,\chi_\nu(z^{-1},g_2) $$
+```math
+\frac{1}{|G|}\sum_{g\in G} \det(1-D(z,h^{-1}))\,\chi_\lambda(z,h^{-1})\, \chi_\mu(z^{-1},g_1)\,\chi_\nu(z^{-1},g_2)
+```
 
 for the Euler trace of the fixed dual complex. The two inversions have different
 origins. The dual complex inverts the torus action on the input fibres. The
 coefficient Hom pulls back the output fibre by the inverse permutation.
-The identity $\sum_j(-1)^j\operatorname{tr}(\wedge^j D)=\det(1-D)$ follows in
+The identity $`\sum_j(-1)^j\mathrm{tr}(\wedge^j D)=\det(1-D)`$ follows in
 Lean by evaluating the characteristic polynomial at one.
 
 The determinant times the output character depends only on the cycle partition
@@ -866,7 +870,9 @@ type. This follows from Frobenius averaging and the size of the conjugacy class.
 Consequently, for $z=(x,y)$ and $|\mu|+|\nu|=|\lambda|$, the fixed-complex
 Euler trace is exactly
 
-$$ \left\langle F_\mu(z^{-1})F_\nu(z^{-1}),\, F_\lambda(z)[(1-x)(1-y)X]\right\rangle_{\rm Hall}. $$
+```math
+\left\langle F_\mu(z^{-1})F_\nu(z^{-1}),\, F_\lambda(z)[(1-x)(1-y)X]\right\rangle_{\rm Hall}.
+```
 
 Here each substitution $X\mapsto (1-a)X$ acts on $p_k$ by $1-a^k$.
 The checked statements are `orderedKoszulDet_eq_cycleFactors`,
@@ -897,9 +903,9 @@ comparison at every matching triple with nonempty inputs.
 
 Fix a torus element. Let $I$ be the maximal ideal of the ambient local
 ring $R$ at the point. Write $w_i$ for the character
-value of the $i$th border coordinate, $J_{M}(n)$ for the trace on $M/I^nM$,
-and $E$ for forward shift in $n$. Use the same operator for every module,
-including the ambient ring and its union quotient.
+value of the border coordinate indexed by $i$, $J_{M}(n)$ for the trace
+on $M/I^nM$, and $E$ for forward shift in $n$. Use the same operator for
+every module, including the ambient ring and its union quotient.
 
 $$ D=\prod_i(E-w_i). $$
 
@@ -910,10 +916,10 @@ $(N\cap I^nM)/I^nN$.
 $$ J_M(n)=J_N(n)+J_{M/N}(n)-e(n). $$
 
 Artin–Rees makes the upper filtration stable. For any such quotient of
-filtrations with finite-dimensional pieces, multiplication by the $i$th
-coordinate gives the trace of the cokernel minus $w_i$ times the trace
-of the kernel after applying $E-w_i$. Both new quotients are killed by
-that coordinate. Induction gives $De(n)=0$ for all sufficiently large
+filtrations with finite-dimensional pieces, multiplication by the
+coordinate indexed by $i$ gives the trace of the cokernel minus $w_i$ times
+the trace of the kernel after applying $E-w_i$. Both new quotients are
+killed by that coordinate. Induction gives $De(n)=0$ for all sufficiently large
 $n$. This keeps the coordinate characters in the induction on degree-one
 generators of the Stacks Project, [Proposition 10.58.7](https://stacks.math.columbia.edu/tag/00K1).
 The stability input is [Artin–Rees, Lemma 10.51.2](https://stacks.math.columbia.edu/tag/00IN).

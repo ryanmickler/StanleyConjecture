@@ -259,13 +259,12 @@ $\ell$ counts boxes above.
 Fix $(a,\ell)$. Number rows from the bottom, starting at zero, and extend
 each list of row lengths by zeros. Let $E_{T}(a,\ell)$ have a basis over
 $\mathbb Q$ consisting of one vector $e_{\rho,i}$ for each shape $\rho$
-and row $0\le i<\lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
+and row $0\le i < \lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
 Keep the three lists separate even when two shapes coincide.
 The [boundary cuts](notes/stanley_honeycomb_formula.md)
 define a subspace $H_{T}(a,\ell)$ of row relations.
 
-<details>
-<summary>Recursion for the row relations</summary>
+##### Recursion for the row relations
 
 Form $T$ from the triples $\bigl((1),\varnothing;(1)\bigr)$ and
 $\bigl(\varnothing,(1);(1)\bigr)$ by componentwise addition of row lengths and
@@ -273,21 +272,26 @@ simultaneous transposition. [Such a decomposition exists](StanleyConj/HoneycombC
 for every nonempty triple of multiplicity one. Use the same padding at every
 node and set omitted coordinates to zero.
 
-* **Leaf.** At $(0,0)$ impose the single equation that the bottom coordinates
-  of the nonempty input and the output sum to zero. For other pairs and
-  for the empty triple, take $H=E$.
-* **Sum.** If $T=A+B$, form the intersections in the common row coordinates.
+**Leaf.** At $(0,0)$ impose the single equation that the bottom coordinates
+of the nonempty input and the output sum to zero. For other pairs and
+for the empty triple, take $H=E$.
 
-  $$ H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr). $$
+**Sum.** If $T=A+B$, form the intersections in the common row coordinates.
 
-* **Transpose.** If $T=V^t$, let $M$ be the block diagonal matrix of the three
-  shapes of $T$, with rows and columns indexed as in their diagrams.
-  A box of arm at least $a$ and leg at least $\ell$ gives an entry $+1$
-  on either input and $-1$ on the output. All other entries are zero.
+```math
+H_{T}(a,\ell)=\sum_{b=0}^{a}\bigl(H_{A}(b,\ell)\cap H_{B}(a-b,\ell)\bigr).
+```
 
-  $$ H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\}. $$
+**Transpose.** If $T=V^t$, let $M$ be the block diagonal matrix of the three
+shapes of $T$, with rows and columns indexed as in their diagrams.
+A box of arm at least $a$ and leg at least $\ell$ gives an entry $+1$
+on either input and $-1$ on the output. All other entries are zero.
 
-</details>
+```math
+H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{\mathsf T}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace.
+```
+
+##### Assigning the hook letters
 
 Read the boxes of arm $a$ and leg $\ell$ in $\mu$, then $\nu$, then
 $\lambda$, from the bottom up in each shape. A box in row $i$ of $\rho$
@@ -362,7 +366,9 @@ A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`,
 `σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
 the three congruences in `R` are:
 
-$$ \begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned} $$
+```math
+\begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned}
+```
 
 See [`MacCongruenceMain.lean`](StanleyConj/MacCongruenceMain.lean).
 
@@ -411,7 +417,9 @@ Littlewood–Richardson coefficient 2. The formula is given in
 Lean uses the equivalent form in [*Hidden Structure of Jack Littlewood–Richardson Coefficients*,
 arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v1#page=4):
 
-$$ \left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha. $$
+```math
+\left\langle J_{(2,1)}J_{(2,1)}, J_{(3,2,1)}\right\rangle_\alpha = 7[D_{\varnothing}]_\alpha - 2\sum_{b\in B}[D_{\{b\}}]_\alpha + \sum_{\{b,c\}\in E(\Theta)}[D_{\{b,c\}}]_\alpha.
+```
 
 The ten flip labels form the vertex set $B$ of the Petersen graph $\Theta$.
 For $F\subseteq B$, apply the flips in $F$ to the
@@ -510,15 +518,17 @@ locations of the marked cells at arbitrary parameters.
 ## Jack pairings with rectangular output
 
 **Proved.** Let $\lambda = (r^s)$ have width $r$ and height $s$. The integral pairing
-of the product $J_\mu\,J_\nu$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
+of the product $`J_\mu\,J_\nu`$ with $J_\lambda$ is nonzero exactly when $\nu$ fits inside $\lambda$ and
 $\mu$ is the diagram obtained by rotating the remaining cells through 180°.
 For these inputs the pairing factors into four hook products.
 
-$$ g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu) $$
+```math
+g_{\mu\nu;\lambda} := \langle J_\mu\,J_\nu, J_\lambda\rangle = c_\mu(\alpha)\,c'_\nu(\alpha)\,h_1^\lambda(\mu)\,h_2^\lambda(\nu)
+```
 
 Here $c_\mu$ and $c'_\nu$ are the lower and upper hook products. With rows and
 columns numbered from zero, the factor of $h_1^\lambda(\mu)$ at cell $(i,j)$ is
-the leg in $\mu$ plus $\left(r-j\right)\,\alpha$. The factor of $h_2^\lambda(\nu)$ is $s-i+j\,\alpha$.
+the leg in $\mu$ plus $`\left(r-j\right)\,\alpha`$. The factor of $h_2^\lambda(\nu)$ is $`s-i+j\,\alpha`$.
 
 W. Cai and N. Jing, *Jack vertex operators and realization of Jack functions*,
 [arXiv:1108.2007v2](https://arxiv.org/pdf/1108.2007v2#page=13), Theorem 4.7,
@@ -544,7 +554,9 @@ output hooks in the denominator. Write $D_\rho$ for their product when
 $\rho$ determines the reflection. Lean proves both expressions from
 [Corollary 2.8 and equation (21), pp. 14–15](https://arxiv.org/pdf/2309.13870v3#page=14).
 
-$$ g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu} $$
+```math
+g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu}
+```
 
 ## Union with a rectangle
 
@@ -561,7 +573,9 @@ Corollary 3.6 and Figure 26, pp. 22–23. Let $K$ be the smallest rectangle
 containing the skew shape. Translate $K$ and $\mu\cap K$ to the origin to
 obtain $(k^\ell)$ and $\mu_2$. The Jack coefficient satisfies
 
-$$ g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma} $$
+```math
+g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma}
+```
 
 The factor $F$ uses lower hooks to the left of $K$ and upper hooks below
 it, with the hooks of $\mu$ in the numerator and those of $\lambda$ in the
@@ -592,11 +606,15 @@ from each diagram. The dotted cells have identical hooks and cancel.
 The first fraction comes from the three hooks to the left of the window.
 The second comes from the two hooks below it.
 
-$$ F = \frac{2(\alpha+4)(\alpha+3)}{(2\alpha+4)(2\alpha+3)(2\alpha+2)}\,\frac{2\alpha(3\alpha+2)}{(3\alpha+3)(2\alpha+3)}. $$
+```math
+F = \frac{2(\alpha+4)(\alpha+3)}{(2\alpha+4)(2\alpha+3)(2\alpha+2)}\,\frac{2\alpha(3\alpha+2)}{(3\alpha+3)(2\alpha+3)}.
+```
 
 The resulting identity is for the **coefficient** in the integral Jack basis.
 
-$$ g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}. $$
+```math
+g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}.
+```
 
 ## Polynomiality for all triples
 
@@ -704,7 +722,9 @@ coefficient of `J#_λ` in `J#_μ J#_ν` multiplied by the output norm `j_λ`.
 For **every triple**, `G#` is an integer Laurent polynomial in α. If both
 inputs are nonempty, the size defect $d:=|\mu|+|\nu|-|\lambda|$ gives
 
-$$ \alpha^{d-2} G^\# \in \mathbb Z[\alpha]. $$
+```math
+\alpha^{d-2} G^\# \in \mathbb Z[\alpha].
+```
 
 This strengthens [Alexandersson–Féray, v1, Proposition 2, p. 4](https://arxiv.org/pdf/1912.05203v1#page=4)
 from rational to integer coefficients. Coefficientwise positivity in their
@@ -805,7 +825,9 @@ See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
 let `[TC_T]_{V_T}` be the torus-equivariant multidegree of the cone in `V_T`. For every
 size-matched triple,
 
-$$ g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}. $$
+```math
+g_T = (-1)^N\,[TC_T]_{V_T}\big|_{\epsilon_1=\alpha,\ \epsilon_2=-1}.
+```
 
 The identity (`UnionCorr.unionJack`) uses [two admissions](StanleyConj/UnionJackTheorem.lean).
 The union note proves the product of stratum classes in Theorem A.2 and translates Nakajima's
@@ -816,7 +838,9 @@ proof to multidegree positivity.
 Macdonald pairing and let `𝒦_{V_T}(TC_T)` be the cone's torus-equivariant `K`-polynomial in
 `V_T`. At a fixed point on `𝔏`,
 
-$$ G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}}, $$
+```math
+G_{T} = (-1)^N \left(\prod_{s\in\mu} q^{a_\mu(s)}\right) \left(\prod_{s\in\nu} q^{a_\nu(s)}\right) \left(\prod_{s\in\lambda} t^{\ell_\lambda(s)+1}\right) \mathcal{K}_{V_T}(TC_T)\big|_{u=q,\,v=t^{-1}},
+```
 
 where `a_σ(s)` and `ℓ_σ(s)` are the arm and leg lengths of the box `s` in `σ`, and `u, v` are
 the two torus characters. The companion vanishing statement is `G_T = 0` off the
@@ -911,12 +935,12 @@ Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
 common scalar matrices. Write d for the dimension of the shear parameter space.
 The group of complex linear symmetries of the scheme tangent cone of Y at zero is
 
-$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $
+$$ (\mathbb C^d,+)\rtimes\left((P(n,n)\times(\mathbb C^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $$
 
 [`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
 this group. After removing changes of bases and simultaneous transposition, the map is
 
-$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $
+$$ (a,A,B,b)\longmapsto(va+\ell(A), A, vwB+R(A)+bN, wb). $$
 
 The scalars v and w are nonzero, ℓ is any linear functional, N is any constant
 matrix and R is the trace gradient of a linear combination of the 2 × 2 minors

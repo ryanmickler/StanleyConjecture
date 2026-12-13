@@ -62,14 +62,109 @@ has no `sorry` dependencies.
 [Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
 [Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
 
+## The geometric approach
+
+Our geometric approach began with a symmetry that Mickler found while
+computing Jack Littlewood–Richardson coefficients. Windowing relates
+different triples by factoring out hooks outside a smaller diagram.
+In the family based on
+$T_\star:=((2,1),(2,1);(3,2,1))$, the ten free hooks correspond to the
+ten vertices of the [Petersen graph](HIGHLIGHTS.md#micklers-26-term-petersen-sum).
+The graph has symmetry group $S_5$. Yet Mickler
+([*Hidden Structure*, §5.4, Lemma 5.12](https://arxiv.org/pdf/2605.10608v1#page=33))
+proved that the degree-ten polynomial in the window is invariant under
+the larger group $S_6\times\mathbb Z_2$.
+
+Where did the extra symmetries come from? We looked for a variety whose
+equivariant class gives the polynomial and whose symmetries induce the
+substitutions Mickler found.
+
+### One tangent cone for each triple
+
+The construction works for every triple $T=(\mu,\nu;\lambda)$ with
+$N=|\mu|+|\nu|=|\lambda|$. Write $H_n$ for the Hilbert scheme of $n$
+points in $\mathbb C^2$. Two subschemes with disjoint supports determine
+a third by taking their union. The closure of the graph of this map
+includes limits in which the points collide. We call this closure the
+[union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence).
+
+$$ \mathfrak L\subset H_{|\mu|}\times H_{|\nu|}\times H_N. $$
+
+Each partition specifies a monomial ideal. Together the three ideals give
+a fixed point $I_{T}$ of the torus scaling the two coordinates of the plane.
+Let $V_{T}$ be the tangent space of the ambient product at $I_{T}$. Our
+central object is the **tangent cone** $`\mathrm{TC}_{T}`$ of $\mathfrak L$
+at $I_{T}$, defined by the lowest-degree terms of all local equations
+of $\mathfrak L$. If the point lies off the correspondence, the cone is
+empty and both pairings vanish.
+
+Why take unions? Under the [fixed-point correspondence](HIGHLIGHTS.md#statement-f_k),
+convolution along $\mathfrak L$ becomes multiplication of symmetric
+functions. We can therefore compute the pairing of a product with a
+third integral form from the cone at the corresponding triple.
+
+The [Macdonald pairing](StanleyConj/UnionFKTheorem.lean#L57) is given by the
+cone’s equivariant $K$-polynomial in $V_{T}$. Write $\rho'$ for the transpose of
+$\rho$ and set $n(\rho):=\sum_{i\ge 1}(i-1)\rho_i$.
+
+$$ G_{T}(q,t)=(-1)^N q^{n(\mu')+n(\nu')}t^{n(\lambda)+N}\mathcal K_{V_{T}}(\mathrm{TC}_{T})(q,t^{-1}). $$
+
+In the Jack limit, the equivariant multidegree of the same cone at weights
+$\alpha$ and $-1$ gives the [Jack pairing](StanleyConj/TangentSpaceProof.lean#L546)
+$g_{T}:=g_{\mu\nu;\lambda}$ with the same sign.
+
+$$ g_{T}(\alpha)=(-1)^N [\mathrm{TC}_{T}]_{V_{T}}(\alpha,-1). $$
+
+The [normalization calculation](notes/fk_to_claim_k.md) explains the sign
+and the powers of $q$ and $t$. The Macdonald comparison
+uses three cited results. The independent [Jack comparison](StanleyConj/UnionJackTheorem.lean)
+uses two admissions that include arguments from our notes.
+
+### Where the extra symmetries come from
+
+Return to the family of $T_\star$. When $\nu=(2,1^k)$ and $\lambda/\mu$
+is a vertical strip in exactly three columns, the
+[window reduction](StanleyConj/ZetaTarget.lean#L122) separates the exterior
+hook product $F^{J}_{T}$ and the observer hook product $O^{J}$ from a
+polynomial in the window weights $\zeta$.
+
+$$ g_{T}=F^{J}_{T}\cdot O^{J}\cdot P_2(\zeta). $$
+
+In our [hook convention](StanleyConj/ZetaLink.lean#L153), $P_2(\zeta)$
+is minus the multidegree of the affine cone over the Grassmannian
+$\mathrm{Gr}(3,6)$. The cone has dimension ten in a space of dimension
+twenty. Its codimension explains the degree of the polynomial.
+
+The 20 Plücker coordinates are indexed by the three-element subsets of
+a six-element set. Permuting the six labels gives $S_6$. Duality exchanges
+each subset with its complement, giving the extra $\mathbb Z_2$.
+The action of this [geometric Weyl group](StanleyConj/S6GeometricWeyl.lean#L354)
+on the weights recovers Mickler’s substitutions. It
+[fixes the window polynomial](StanleyConj/S6WeylInvariance.lean#L181).
+The exterior and observer factors can change.
+
+### From the cone to Stanley’s conjectures
+
+- **Conjecture 8.5.** At Schur multiplicity one we
+  [prove smoothness](StanleyConj/SmoothHornFinal.lean#L29) of the union
+  correspondence at $I_{T}$. The cone is then a linear space. Its normal
+  weights select one hook per box, giving the same diagram for the
+  Macdonald pairing and its Jack limit.
+- **Conjecture 8.3.** For $\nu=(2,1^k)$ at higher multiplicity, the window
+  reduction gives a matrix cone. In a
+  [monomial degeneration](StanleyConj/GeoTheorem1.lean#L172), each
+  top-dimensional component contributes a product of hooks with positive
+  multiplicity. This gives nonnegative coefficients in the Jack pairing.
+  The [Macdonald proof](notes/bdd_hook_comparison.md#how-the-macdonald-proof-controls-the-higher-coefficients)
+  controls every power of $\gamma$ by counting lattice points in disjoint
+  parts of a cone subdivision.
+
 ## Research program
 
-This formalization builds on Ryan Mickler's research on Stanley's conjectures since 2021. The work
-developed from the spectral theory of Jack functions and explicit hook-product formulas to conjectures
-about windowing, symmetry, and congruences. The library also develops a geometric approach to
-nonnegativity.
-
-The papers below trace the development of the program, in order of first arXiv posting:
+Since 2021, Ryan Mickler’s work on Stanley’s conjectures has developed
+from the spectral theory of Jack functions and explicit hook products to
+questions about windowing, symmetry, and congruences. The papers below
+appear in order of first arXiv posting.
 
 * Ryan Mickler and Alexander Moll (2022).
   [Spectral Theory of the Nazarov–Sklyanin Lax Operator](https://arxiv.org/abs/2211.01586).
