@@ -687,3 +687,90 @@ The ambient comparison and the general graded resolution theorem
 remain independent proof targets. A geometric strengthening would
 specify which labels a differential can join. The current proof
 allows identity maps from the saturated fibre to every other fibre.
+
+## Lattice flags and the union cone
+
+Local commit `6eef56ec4342095d0b02642eb926005c8f5bdd7e` adds
+[the lattice flag argument](../macdonald_flow_jets.md),
+`tools/check_flow_jets.py` and shared templates in
+`tools/check_flow_tangent_cone.py`. For each elementary word the
+incidence bundle and its critical equations recover the signed flow
+character. The bounds on homology at the origin and the two wall
+products are in §§3–4. Sections 5–6 identify a Koszul model for the
+choice of first input determined by occupied rows and successive
+column overlaps. The argument uses the written ambient theorem and
+smoothness in this family. It does not prove a comparison of complexes
+for an arbitrary supported triple.
+
+`python3 -B tools/check_flow_jets.py --size 13` passed for 14,316
+skew pairs, including 2,609 of capacity at least two and 1,881
+with nonempty G as defined in §6. The square comparison includes
+all 85 through-margin polynomials from 194,878 projected flows.
+These are written arguments and exact computations.
+
+## The three-corner example and the Plücker resolution
+
+This work integrates the independent proof work on `codex/gr36-resolution`
+through `97d93b780980871066659e39eab6bb644176479e`. See the
+[subagent handoff](gr36_resolution.md) for the original module names and
+checks on that branch. In this checkout the six modules depending on
+`UnionCorr.S6` and the final selection proof have the `S6Gr36` prefix.
+The general algebra stays under `Gr36`. The following changes are local
+to `codex/macdonald-flow-polytope`.
+
+* `c5d12831c2d06b27c1d3adc3d408d8c4d3c02aa4` adds homogeneous
+  division, lifting, the two lists of pair leads and the numerical
+  consequences of the residue minors. Import `StanleyConj.Gr36Frame`
+  for `Gr36.Schreyer.IsBasis.lift_pair` and
+  `Gr36.Short.InsideLe.nine_steps`. Import `StanleyConj.Gr36Minors`
+  for `Gr36.Betti.grusonSamWeyman2013_sec_6_3_of_minors`. This last
+  implication requires the raw sizes, residue minors and the signed
+  character with its strand bounds.
+* `ea63b83eb25808fb99208990151886d50993d6d9` adds the umbrella
+  imports. Import `StanleyConj.S6Gr36ConeResolution` for
+  `Gr36.cone_free_resolution`. The bound of ten on the length of a
+  multigraded free resolution of the actual cone is unconditional.
+  Import `StanleyConj.S6Gr36Selection` for
+  `Gr36.Resolution.grusonSamWeyman2013_sec_6_3_of_selection`.
+  This proves the implication from `Gr36.Resolution.Selection` to
+  the minimal resolution with the torus characters of Gruson, Sam and
+  Weyman, [arXiv:1203.2575v2, §6.3, pp. 30–31](https://arxiv.org/pdf/1203.2575v2#page=30).
+  `Gr36.Resolution.Characters.minimal` removes the earlier residue
+  rank hypothesis using the disjoint degrees of adjacent terms.
+* `adb03f681fc8cfe255da75126386564806c0ebe4` adds
+  [the proof and computation](../macdonald_flow_schreyer.md) and
+  `tools/check_gr36_schreyer.py`. The command below checked all ten
+  raw and minimal polynomial maps, 2,133 disjoint pivot pairs, twenty
+  minors, the two small-characteristic tables in Remark 6.11 and
+  the exact match of all 1,432 degree and weight pairs with the
+  26,732-flow calculation. Use a fresh dump path on each run.
+
+```sh
+python3 -B tools/check_gr36_schreyer.py --flows --dump /private/tmp/gr36-selection.json
+```
+
+The full `lake build` passed with 10,389 jobs on the branch's pinned
+Lean 4.34.0-rc2. The layer check passed with zero offending imports.
+`bash scripts/audit.sh` and `python3 -B scripts/sorry_report.py --strict`
+passed with the existing 17 direct admissions, 14 cited and 3 published
+with our part. The 25 declarations checked below use only the standard
+axioms and have no transitive admissions. The selection hypothesis
+is explicit. The existing admissions are outside these proofs.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.S6Gr36ConeResolution\nimport StanleyConj.S6Gr36Selection/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Resolution.grusonSamWeyman2013_sec_6_3_of_selection Resolution.Selection.certificate Resolution.bijective_of_full_minor Resolution.shifts_disjoint Resolution.Characters.degree Resolution.Characters.minimal Cancellation.exists_normalized cone_free_resolution Short.inside_le Short.permuted_basis Short.InsideLe.nine_steps Short.first_pass Short.second_pass Short.third_bounded Schreyer.IsBasis.divide Schreyer.IsBasis.lift_pair Schreyer.IsBasis.lift_list Schreyer.IsBasis.freeSteps first_minimal quad_groebner Cancellation.Blocks.exact Cancellation.Blocks.graded Cancellation.Blocks.minimal Resolution.grusonSamWeyman2013_sec_6_3_of_certificate Betti.grusonSamWeyman2013_sec_6_3_of_minors
+do
+  printf '#print axioms Gr36.%s\n#sorry_deps Gr36.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
+
+The remaining Lean proof must construct `Gr36.Resolution.Selection`.
+The generator order in the unconditional bound differs from the
+computed order. Start with the exported sparse columns in the latter
+order, certify the relations and lead lists, then verify the coordinate
+choices, integral residue determinants and retained grade counts.
+The dump is an exact computational witness, with no trusted import into
+Lean. The general geometric question is still how to compare the flag
+complex to the actual cone when several flags contribute.
