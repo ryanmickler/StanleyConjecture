@@ -8,8 +8,8 @@ This gives both conclusions of [Stanley (1989), Conjecture 8.5, equation (58), p
 The norm-cleared Jack pairing has one hook per box of the three diagrams,
 with $|\lambda|$ upper and $|\lambda|$ lower hooks. A single diagram of weight
 zero gives the Jack and Macdonald pairings. The [five Lean proofs](../StanleyConj/SmoothHornFinal.lean)
-use [eight published inputs](../HIGHLIGHTS.md#stanleys-conjecture-85), three
-through Statement $F_{K}$ ([proof](../StanleyConj/UnionFKTheorem.lean)).
+use the [published inputs listed in Highlights](../HIGHLIGHTS.md#stanleys-conjecture-85).
+Three enter through Statement $F_{K}$ ([proof](../StanleyConj/UnionFKTheorem.lean)).
 
 ## Reading the Lean proof
 
