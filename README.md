@@ -45,7 +45,7 @@ The [proof in Lean](StanleyConj/Hook21Combined.lean) **uses no admissions**.
 For a vertical strip occupying at least three columns, take the constant
 term of the normalized Macdonald expansion. Jack double Pieri handles
 the other shapes. The [independent geometric proof](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
-uses eight admissions.
+uses five admissions.
 
 For the same family we also prove [Ben Dali and D’Adderio’s Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19).
 Divide each integral Macdonald form by $1-t$ per box, then set
@@ -260,8 +260,10 @@ a literal `sorry`, since `#print axioms` alone only shows that `sorryAx` is reac
 
 ## Building
 
-Install Lean 4 with `elan` and `lake`. The checkout pins Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) to `v4.33.1` in
-`lean-toolchain` and `lakefile.toml`. `lake-manifest.json` records the exact dependency revisions.
+Install Lean 4 with `elan` and `lake`. We use Lean `v4.34.0-rc2` and the [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
+pinned by [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+We import individual Stacks modules for the [commutative algebra of the charts](HIGHLIGHTS.md#commutative-algebra-of-the-charts).
+These imports include the full `StacksCore` library. The first build compiles it locally.
 We use [Axiom Math’s EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
 for [classical Schur coefficients and LR tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
 Our [power-sum presentation](HIGHLIGHTS.md#the-power-sum-presentation-over-a-field-of-characteristic-zero)

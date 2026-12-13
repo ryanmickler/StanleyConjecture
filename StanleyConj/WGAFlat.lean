@@ -9,7 +9,7 @@ ours, unpublished, called the note below) by the route of Remark `rem:nocompl`, 
 `ReducedTransfer` and `NzdTransfer` (`WGAFlatDefs.lean`) used by the proof of Proposition 6.1. The
 proof uses five lemmas of the Stacks Project in `WGAFlatStacks.lean` (Stacks Project,
 version of 14 July 2026: Lemmas 10.106.3, 10.99.3, 10.140.2, 10.137.16, 10.163.7).
-The library proves the forms of 00NQ and 00TS used here. It admits 00MG, 00TF and 033B.
+All five proofs apply Axiom Math’s Stacks results in the forms stated in `WGAFlatDefs`.
 
 * `nzdTransfer : NzdTransfer` (`WGAFlatT1.lean`), from Stacks 00NQ and 00MG.
 * `reducedTransfer : ReducedTransfer`, from `reducedTransfer_of_isAlgClosed` (`WGAFlatT2.lean`;

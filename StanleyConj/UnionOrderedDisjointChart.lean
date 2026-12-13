@@ -385,7 +385,7 @@ def orderedBlockDenominator [Fintype ι] [Fintype κ]
     ∏ j : κ, eval (fun d => X (Sum.inr j, d)) b
 
 set_option maxHeartbeats 500000 in
-set_option synthInstance.maxHeartbeats 60000 in
+set_option synthInstance.maxHeartbeats 120000 in
 set_option maxSynthPendingDepth 4 in
 /-- The comparison of the reduced total spaces on the principal open obtained
 by inverting all the selector evaluations at once. -/

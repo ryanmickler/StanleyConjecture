@@ -1,7 +1,6 @@
 import StanleyConj.WGAFlatDefs
 import StanleyConj.GeoKrullProofs
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import StacksFrontier.RingTheory.KrullDimension.FiniteTypeOverField
 
 /-!
 # Window germ note: the lower bound on the dimension of the chart at the monomial ideal
@@ -33,15 +32,10 @@ by algebra.
    (`DimLB.MGam_eq_zero_of_not_mem`). So the specialized coordinates are polynomials in `t` with
    value `0` at `t = 0`. The matrix `E(Γ_μ)` is invertible (`DimLB.EGam_isUnit`).
 5. For a prime `P ⊇ J` of `ℂ[σ]` whose elements vanish at `p`,
-   `dim ℂ[σ]_p/J ≥ trdeg_ℂ ℂ[σ]/P` (`DimLB.le_ringKrullDim_locQuot`). With a Noether
-   normalization `ℂ[y_1, …, y_s] → ℂ[σ]/P` (`Geo.KrullAux.exists_noether`; `s` is the
-   transcendence degree by `Geo.KrullAux.trdeg_eq_of_integral`), the chain of primes
-   `(y_1 - a_1, …, y_k - a_k)`, `0 ≤ k ≤ s`, ends at the contraction of the maximal ideal `𝔐` of
-   `p` in `ℂ[σ]/P`. Going down for the integral extension of the integrally closed domain `ℂ[y]`
-   (Mathlib's instance in `Mathlib.RingTheory.IntegralClosure.GoingDown`, Stacks 00H8, and
-   `Ideal.exists_ltSeries_of_hasGoingDown`) gives a chain of length `s` in `ℂ[σ]/P` ending at
-   `𝔐`, so `ht 𝔐 ≥ s`. The local ring `ℂ[σ]_p/J` maps onto `(ℂ[σ]/P)_𝔐`, whose dimension is
-   `ht 𝔐` (`IsLocalization.AtPrime.ringKrullDim_eq_height`).
+   `dim ℂ[σ]_p/J ≥ trdeg_ℂ ℂ[σ]/P` (`DimLB.le_ringKrullDim_locQuot`). By Stacks 00P0 the latter
+   transcendence degree is the dimension of the affine domain `ℂ[σ]/P`. By Stacks 00OS
+   this equals the height of the maximal ideal `𝔐` of `p`. The local ring `ℂ[σ]_p/J` maps
+   onto `(ℂ[σ]/P)_𝔐`, whose dimension is `ht 𝔐`.
 
 The set `Ω_μ` of the note, the dimension of the fibres of a morphism, and the closure of its
 image are not used: step 3 replaces the finiteness of the fibres, step 4 the closure, and step 5
@@ -53,7 +47,7 @@ the local dimension of an affine variety at a point.
 * J. Fogarty, *Algebraic families on an algebraic surface*, Amer. J. Math. 90 (1968), 511–521,
   Theorem 2.4, and M. Haiman, *t,q-Catalan numbers and the Hilbert scheme*, Discrete Math. 193
   (1998), 201–224, Proposition 2.4 (see `WGADimCited.lean` for the statements and pages).
-* Stacks Project (version of 14 July 2026), Proposition 10.38.7 (tag 00H8, going down).
+* Stacks Project (version of 14 July 2026), Lemmas 10.116.1 (00P0) and 10.114.4 (00OS).
 -/
 
 open MvPolynomial
@@ -161,45 +155,20 @@ theorem evQ_mk (P : Ideal (MvPolynomial σ ℂ)) (p : σ → ℂ) (hPp : P ≤ p
 
 /-- **Height of the maximal ideal of a point.** For a prime `P` of `ℂ[σ]` (`σ` finite) whose
 elements vanish at `p`, the maximal ideal `𝔐 = ker evQ` of `p` in `ℂ[σ]/P` has height at least
-`d` whenever `d ≤ trdeg_ℂ ℂ[σ]/P`. Proof: a Noether normalization
-`g : ℂ[y_1, …, y_s] → ℂ[σ]/P` (`Geo.KrullAux.exists_noether`) has `s = trdeg_ℂ ℂ[σ]/P`
-(`Geo.KrullAux.trdeg_eq_of_integral`). The contraction of `𝔐` is the kernel of evaluation at
-`a = evQ ∘ g ∘ y`, the last prime of `chainSeries a`, of length `s`. Since `ℂ[σ]/P` is a domain
-integral over the integrally closed `ℂ[y]` (Mathlib's instance `Algebra.HasGoingDown` of
-`Mathlib.RingTheory.IntegralClosure.GoingDown`), `Ideal.exists_ltSeries_of_hasGoingDown` gives a
-chain of length `s` in `ℂ[σ]/P` ending at `𝔐`, and `Order.length_le_height`,
-`PrimeSpectrum.height_eq_orderHeight` conclude. -/
+`d` whenever `d ≤ trdeg_ℂ ℂ[σ]/P`. Evaluation is onto, so its kernel is maximal.
+Apply the closed-point dimension equality (00OS) and the transcendence degree
+formula (00P0) to the quotient domain. -/
 theorem le_height_ker_evQ [Fintype σ] (P : Ideal (MvPolynomial σ ℂ)) [hP : P.IsPrime]
     (p : σ → ℂ) (hPp : P ≤ ptIdeal p) (d : ℕ)
     (hd : (d : Cardinal) ≤ Algebra.trdeg ℂ (MvPolynomial σ ℂ ⧸ P)) :
     (d : ℕ∞) ≤ (RingHom.ker (evQ P p hPp)).height := by
-  have : Nontrivial (MvPolynomial σ ℂ ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr hP.ne_top
-  have hker : (RingHom.ker (evQ P p hPp)).IsPrime := RingHom.ker_isPrime _
-  obtain ⟨s, g, hinj, hint, -⟩ := Geo.KrullAux.exists_noether ℂ (MvPolynomial σ ℂ ⧸ P)
-  have htr := Geo.KrullAux.trdeg_eq_of_integral s g hinj hint
-  have hds : d ≤ s := by
-    rw [htr] at hd; exact_mod_cast hd
-  set a : Fin s → ℂ := fun j => evQ P p hPp (g (X j)) with ha
-  have hcomp : (evQ P p hPp).comp g = aeval a := MvPolynomial.algHom_ext fun j => by
-    rw [AlgHom.comp_apply, aeval_X]
-  let _ : Algebra (MvPolynomial (Fin s) ℂ) (MvPolynomial σ ℂ ⧸ P) := g.toRingHom.toAlgebra
-  have : FaithfulSMul (MvPolynomial (Fin s) ℂ) (MvPolynomial σ ℂ ⧸ P) :=
-    (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  have : Algebra.IsIntegral (MvPolynomial (Fin s) ℂ) (MvPolynomial σ ℂ ⧸ P) := ⟨hint⟩
-  have hlo : (RingHom.ker (evQ P p hPp)).LiesOver (chainSeries a).last.asIdeal := by
-    constructor
-    rw [chainSeries_last]
-    ext f
-    simp only [Ideal.under, Ideal.mem_comap, RingHom.mem_ker]
-    change aeval a f = 0 ↔ evQ P p hPp (g f) = 0
-    rw [← hcomp]; rfl
-  obtain ⟨L, hlen, hlast, -⟩ :=
-    Ideal.exists_ltSeries_of_hasGoingDown (chainSeries a) (RingHom.ker (evQ P p hPp))
-  calc (d : ℕ∞) ≤ s := by exact_mod_cast hds
-    _ = L.length := by rw [hlen, chainSeries_length]
-    _ ≤ Order.height (⟨RingHom.ker (evQ P p hPp), inferInstance⟩ :
-          PrimeSpectrum (MvPolynomial σ ℂ ⧸ P)) := Order.length_le_height (le_of_eq hlast)
-    _ = _ := (PrimeSpectrum.height_eq_orderHeight _).symm
+  have : (RingHom.ker (evQ P p hPp)).IsMaximal :=
+    RingHom.ker_isMaximal_of_surjective _ (fun z => ⟨algebraMap ℂ _ z, (evQ P p hPp).commutes z⟩)
+  have h := (Algebra.FiniteType.ringKrullDim_eq_height_of_isMaximal_and_length_eq_ringKrullDim
+    ℂ (MvPolynomial σ ℂ ⧸ P)).1 (RingHom.ker (evQ P p hPp))
+  rw [Geo.KrullAux.ringKrullDim_eq_trdeg ℂ] at h
+  rw [← WithBot.coe_eq_coe.mp h]
+  exact Cardinal.natCast_le_toENat.mpr hd
 
 /-- **From the height to the local ring.** For ideals `J ≤ P` of `ℂ[σ]`, `P` prime, whose
 elements vanish at `p`, `ht 𝔐 ≤ dim ℂ[σ]_p/J` for the maximal ideal `𝔐 = ker evQ` of `p` in
@@ -1104,9 +1073,7 @@ of `E⁻¹ D_x E`, `E⁻¹ D_y E` (`E` the matrix of the values of the `m_b` at 
 indeterminate coordinates) and the coordinates of `γ` to further indeterminates. It is a prime
 (`DimLB.Pid.isPrime`) that contains `𝔠_μ` (`DimLB.chartIdeal_le_Pid`), all its elements vanish at
 `(0, c)` (`DimLB.Pid_le_ptIdeal`), and `trdeg_ℂ ℂ[ChartVar μ ⊕ γ]/P ≥ 2|μ| + |γ|`
-(`DimLB.le_trdeg`). The general bound `DimLB.le_ringKrullDim_locQuot` (Noether normalization,
-going down, and a chain of primes of length `s` in `ℂ[y_1, …, y_s]` ending at a point) gives the
-statement. -/
+(`DimLB.le_trdeg`). The general bound `DimLB.le_ringKrullDim_locQuot` gives the statement. -/
 theorem dimLowerBound_proved : UnionCorr.WGA.DimLowerBound := by
   intro μ γ _ c
   exact DimLB.le_ringKrullDim_locQuot _ (DimLB.Pid μ γ) (DimLB.chartIdeal_le_Pid μ γ)

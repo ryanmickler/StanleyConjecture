@@ -1,5 +1,5 @@
 import StanleyConj.UnionKernelHomotopy
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+import StacksFrontier.RingTheory.Support.Finite
 import Mathlib.RingTheory.Spectrum.Prime.Module
 
 /-!
@@ -19,19 +19,17 @@ namespace UnionCorr.Isospectral
 noncomputable section
 
 /-- If the maximal ideal of a Noetherian local ring is minimal over an ideal
-annihilating a finite module, the module has finite length. The quotient by
-that ideal is Artinian and the action on the module factors through it. -/
+annihilating a finite module, the module has finite length. By Stacks 00L5 it suffices
+to check that each prime in the support equals the maximal ideal. -/
 theorem finiteLength_of_annihilatingIdeal_minimal {R M : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
     (I : Ideal R) (hI : I ≤ Module.annihilator R M) (hm : maximalIdeal R ∈ I.minimalPrimes) :
     IsFiniteLength R M := by
-  have h : Module.IsTorsionBySet R M I := (Module.isTorsionBySet_iff_subset_annihilator R M).mpr hI
-  let := h.module
-  let : IsScalarTower R (R ⧸ I) M := h.isScalarTower
-  let := Module.Finite.of_restrictScalars_finite R (R ⧸ I) M
-  let := quotient_artinian_of_mem_minimalPrimes_of_isLocalRing I hm
-  exact isFiniteLength_iff_isNoetherian_isArtinian.mpr
-    ⟨inferInstance, isArtinian_of_surjective_algebraMap (Ideal.Quotient.mk_surjective (I := I))⟩
+  apply isFiniteLength_of_support_subset
+  intro q hq
+  have hle := le_maximalIdeal q.isPrime.ne_top
+  have hge := hm.2 ⟨q.isPrime, hI.trans (Module.annihilator_le_of_mem_support hq)⟩ hle
+  exact PrimeSpectrum.ext (le_antisymm hle hge)
 
 /-- A finite module over a Noetherian local ring has finite length if its
 support is contained in the closed point. This version includes the zero
@@ -40,16 +38,8 @@ minimal point of their union of supports.
 [Stacks Project, Lemma 10.62.3](https://stacks.math.columbia.edu/tag/00L5). -/
 theorem finiteLength_of_support_subset_closedPoint {R M : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hs : Module.support R M ⊆ {closedPoint R}) : IsFiniteLength R M := by
-  cases subsingleton_or_nontrivial M with
-  | inl _ => exact .of_subsingleton
-  | inr _ =>
-    apply finiteLength_of_annihilatingIdeal_minimal (Module.annihilator R M) le_rfl
-    refine ⟨⟨inferInstance, Module.annihilator_le_of_mem_support (closedPoint_mem_support R M)⟩, ?_⟩
-    intro q hq _
-    have he : (⟨q, hq.1⟩ : PrimeSpectrum R) = closedPoint R :=
-      hs (Module.mem_support_iff_of_finite.mpr hq.2)
-    exact (congrArg PrimeSpectrum.asIdeal he).ge
+    (hs : Module.support R M ⊆ {closedPoint R}) : IsFiniteLength R M :=
+  isFiniteLength_of_support_subset hs
 
 /-- A finite module has finite length after localization at a prime with no
 strictly smaller prime in its support. The localization may be zero, as happens

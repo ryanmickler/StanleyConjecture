@@ -472,9 +472,7 @@ def citedAdmissions : List Name :=
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
-   ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds,
-   ``UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds,
-   ``UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, ``UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds]
+   ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds]
 
 /-- Labels for statements in the dependency graph. -/
 def statementLabel : Name → Option String

@@ -280,6 +280,7 @@ theorem fis_Ecol (i j : Fin 3) (f g : R3) : fis (Ecol i j f) g = fis f (Ecol j i
 /-- The entry `(j, i)` of the generic matrix is the variable `B_ji`. -/
 theorem Bgen_apply (j i : Fin 3) : Bgen 3 j i = X (j, i) := rfl
 
+set_option maxHeartbeats 400000 in
 /-- `E^{row}_{ij} adj(B)_{kl} = -δ_{il} adj(B)_{kj}` for `i ≠ j`. By `Matrix.adjugate_fin_three`
 and computation in each of the `81` cases. -/
 theorem Erow_adj (i j k l : Fin 3) (hij : i ≠ j) :
@@ -289,6 +290,7 @@ theorem Erow_adj (i j k l : Fin 3) (hij : i ≠ j) :
     simp (config := { decide := true }) [Bgen_apply, Fin.sum_univ_three, pderiv_X,
       Pi.single_apply] at hij ⊢ <;> ring
 
+set_option maxHeartbeats 400000 in
 /-- `E^{col}_{ij} adj(B)_{kl} = -δ_{ki} adj(B)_{jl}` for `i ≠ j`. By `Matrix.adjugate_fin_three`
 and computation in each of the `81` cases. -/
 theorem Ecol_adj (i j k l : Fin 3) (hij : i ≠ j) :

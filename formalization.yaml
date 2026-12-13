@@ -74,6 +74,13 @@ sources:
   # The CI admission report gives the complete inventory of cited inputs and their sources.
 
 related_formalizations:
+  - id: "https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125"
+    relationship: "builds-on"
+    note: >-
+      We apply the proofs of Stacks Project tags 00NP, 00NQ, 00MG, 00TS,
+      00TF, 00KQ and 033B in the window germ argument. We also use the
+      dimension formulas for affine domains, regularity at smooth primes,
+      reduced tensor products and the finite-length criterion at a closed point.
   - id: "https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa"
     relationship: "builds-on"
     note: >-
@@ -97,7 +104,7 @@ status:
     nonnegativity for nu = (2, 1^k). Alexandersson and Mickler's Conjecture 4.1 in
     monic normalization uses those five inputs and results of Molev and Lassalle.
     HIGHLIGHTS.md gives the scope and dependencies.
-  sorry_count: 20                        # Direct admissions in the CI report
+  sorry_count: 17                        # Direct admissions in the CI report
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
   main_results:
@@ -107,13 +114,11 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
     - declaration: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"
       file: "StanleyConj/Hook21Target.lean"
-      sorry_count: 8
+      sorry_count: 5
       axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
       literature_dependencies:
         - statement: "Additivity and positivity of multidegrees"
           source: "Knutson–Miller, arXiv:math/0110058v3, Theorems 1.7.1 and D"
-        - statement: "Three lemmas of commutative algebra (tags 00MG, 00TF, 033B)"
-          source: "The Stacks Project"
         - statement: "Irreducibility of nested pairs in two charts"
           source: >-
             Gangopadhyay–Rasul–Sebastian, arXiv:2209.09003v2, Theorem 3.8, and Haiman (1998),
