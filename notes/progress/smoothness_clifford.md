@@ -40,7 +40,7 @@ available earlier, from `StanleyConj.SmoothTangentCriterion` and
 ## Remaining admissions
 
 Each final declaration uses these five published inputs. The first two
-come from the [F_K proof](fk.md). No unpublished result is admitted.
+come from the [F_K proof](../grojnowski_union/k_theoretic_union_theorem.md#published-inputs). No unpublished result is admitted.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.

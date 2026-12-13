@@ -34,7 +34,7 @@
   admitted result and how the library uses it.</p>
 <p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
   in the plane. <a href="#story">How it was found</a> is a story of windows, symmetries and
-  factorization. The <a href="#fk">union product theorem</a> turns each pairing into an invariant
+  factorization. The <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each pairing into an invariant
   of a tangent cone of the correspondence. The Schur coefficient then selects the argument.
   For c = 1 the correspondence is smooth at the point indexed by T, and its normal weights give
   the single hook product in <a href="#stanley-85">Stanley 8.5</a>. For
@@ -48,7 +48,7 @@
   <h3>The geometry</h3>
   <a href="#story">How it was found</a>
   <a href="#geometry">The union correspondence</a>
-  <a href="#fk">The union product theorem</a>
+  <a href="#fk">The K-theoretic Grojnowski union theorem</a>
   <h3>Proof guides</h3>
   <a href="#stanley-85">8.5 · The hook product</a>
   <a href="#smoothness">Why smoothness holds</a>
@@ -124,13 +124,15 @@
     TC<sub>T</sub> ⊂ V<sub>T</sub> for the tangent cone of 𝔏 there. Each box contributes two
     coordinates to V<sub>T</sub>, whose torus weights correspond to its upper and lower hooks.</p>
 
-  <h3 id="fk">The union product theorem · Why is the pairing an invariant of the cone?</h3>
+  <h3 id="fk">The K-theoretic Grojnowski union theorem · Why is the pairing an invariant of the cone?</h3>
   <p>Expand classes on the Hilbert schemes in the basis of classes supported at fixed
     points. <a href="lean:UnionCorr.toSymK">Send</a> the class of the point of ρ to a normalized
-    J<sub>ρ</sub>. The <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">union product
-    theorem</a>, Statement F<sub>K</sub> of our notes, says that this map turns
+    J<sub>ρ</sub>. The <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">K-theoretic Grojnowski union theorem</a>,
+    Statement F<sub>K</sub> of our notes, says that this map turns
     <a href="lean:UnionCorr.corrProdK">convolution along 𝔏</a> into multiplication of symmetric
-    functions. Taking one coefficient, the Macdonald pairing is, up to a sign and a monomial,
+    functions. Grojnowski announced the same statement in homology in 1996, which strongly
+    suggests the K-theoretic one; our notes are the first place we know of where the
+    K-theoretic version is stated. Taking one coefficient, the Macdonald pairing is, up to a sign and a monomial,
     the equivariant K-polynomial of TC<sub>T</sub> relative to V<sub>T</sub>, evaluated at
     (q, t<sup>−1</sup>). This holds at
     <a href="lean:UnionCorr.unionMacAll">every triple with matching sizes</a>. Off the
@@ -156,7 +158,7 @@
   <p>Equating the two traces identifies the
     <a href="lean:UnionCorr.coefK_eq_shiftedLR">top-degree shifted multiplication coefficient</a>.
     The empty-input case follows from the diagonal. The
-    <a href="repo:notes/union_product/proof_map.md">proof of the comparison</a> explains the
+    <a href="repo:notes/grojnowski_union/k_theoretic_union_theorem.md">proof of the comparison</a> explains the
     two cited inputs. We use this calculation twice in 8.5, first to locate the monomial point
     and then to evaluate the linear cone there.</p>
 
@@ -191,7 +193,7 @@
     <a href="lean:UnionCorr.offUnionVanish">Off the correspondence</a> the Macdonald pairing
     would vanish. Its <a href="lean:UnionCorr.StanleySmooth.macAtZero">value at q = t = 0</a>
     is c = 1. This proves <a href="lean:UnionCorr.StanleySmooth.Horn.onUnion_of_one">membership</a>.</p>
-  <p>The <a href="#fk">union product theorem</a> computes the pairing
+  <p>The <a href="#fk">K-theoretic Grojnowski union theorem</a> computes the pairing
     from the tangent cone there. If the point is smooth, the cone is a linear space.
     Its defining linear equations give a product of factors, one for each normal weight.
     The ambient weights occur in complementary pairs indexed by boxes. The tangent space
@@ -298,7 +300,7 @@
     so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same labelled diagram</a>.
     <a href="../stanley_honeycomb_explorer.html">Follow the rank calculation</a>.</p>
   <p class="status">The proof admits two theorems of Haiman, which enter
-    the union product theorem, and published results of Fulton on Horn inequalities, Belkale on
+    the K-theoretic Grojnowski union theorem, and published results of Fulton on Horn inequalities, Belkale on
     flag sections, and Knutson, Tao and Woodward on stretching. See the
     <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">guide to Conjecture 8.5</a>.</p>
 </section>

@@ -100,7 +100,7 @@ writing, and automated formalization in Lean.
 * GPT Astra 6.2 and Claude Opus 5.5 found the proof of
   [Statement (S)](HIGHLIGHTS.md#how-s-is-proved), the smoothness theorem behind
   Conjecture 8.5.
-* AI found the proof of [the union product theorem](HIGHLIGHTS.md#the-union-product-theorem)
+* AI found the proof of [the K-theoretic Grojnowski union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem)
   (Statement F_K of our notes), which expresses the Macdonald pairing through a tangent cone.
 * The explicit product for Conjecture 8.5
   ([the canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram)) was found

@@ -1,0 +1,489 @@
+# The K-theoretic Grojnowski union theorem
+
+**Proved in Lean, up to two theorems of Haiman.** The Lean theorem is
+[`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97).
+The union correspondence note (`union_correspondence_note.tex`, commit `a0b4982`,
+9 December 2026) states the result in Appendix C and proves it in Appendix F, Theorem F.2.
+The note and the Lean files call it Statement F_K. Grojnowski announced the cohomological
+version in 1996, and it strongly suggests the K-theoretic one. We claim no credit for the
+theorem beyond this: as far as our searches found, the union note is the first place where
+the K-theoretic version is stated. See
+[Grojnowski's theorem and the K-theoretic version](#grojnowskis-theorem-and-the-k-theoretic-version).
+
+## The statement
+
+Write $H_n$ for the Hilbert scheme of $n$ points of $\mathbb C^2$. The torus
+$(\mathbb C^\times)^2$ scales the two coordinates, and its fixed points on $H_n$ are the
+monomial ideals $I_\rho$, one for each partition $\rho$ of $n$. For $r,s\ge 0$ the **union
+correspondence**
+
+$$ \mathfrak L_{r,s}\subset H_r\times H_s\times H_{r+s} $$
+
+is the closure of the set of triples $(Z_1,Z_2,Z_1\cup Z_2)$ with $Z_1$ and $Z_2$ disjoint.
+In terms of ideals, these are the triples $(I_1,I_2,I_1\cap I_2)$ with
+$I_1+I_2=\mathbb C[x,y]$. Fix a triple $T=(\mu,\nu;\lambda)$ of partitions with
+$N=|\mu|+|\nu|=|\lambda|$, and write $I_{T}$ for the fixed point $(I_\mu,I_\nu,I_\lambda)$.
+
+**Classes.** A class is a finitely supported function on partitions with values in
+$\mathbb Q(q,t)$. It records the restrictions to the fixed points of a class in the
+localized equivariant K-theory of the Hilbert schemes. Write $E_\rho$ for the cotangent
+Euler factor at $I_\rho$ ([`eulerK`](../../StanleyConj/UnionFK.lean#L57)). The class
+$\delta_\rho$ of the point $I_\rho$ ([`fixedClassK`](../../StanleyConj/UnionFK.lean#L83))
+has the value $E_\rho$ at $\rho$ and zero elsewhere.
+
+**Convolution.** Let $V_{T}$ be the tangent space of $H_{|\mu|}\times H_{|\nu|}\times H_N$
+at $I_{T}$, and $`\mathrm{TC}_{T}\subset V_{T}`$ the tangent cone of $\mathfrak L$ at
+$I_{T}$. Write $K^\vee_{T}$ for the K-polynomial of $`\mathrm{TC}_{T}`$ divided by that of
+$V_{T}$, evaluated at $(q,t^{-1})$ ([`corrRestrK`](../../StanleyConj/UnionFK.lean#L69)).
+Off $\mathfrak L$ the cone is empty and $K^\vee_{T}=0$. The convolution
+$a\star b$ ([`corrProdK`](../../StanleyConj/UnionFK.lean#L76)) is the localization formula,
+equation (C.4) of the note, for pulling $a$ and $b$ back to $\mathfrak L$ and pushing the
+product forward to $H_N$,
+
+```math
+(a\star b)(\lambda)=\sum_{\mu,\nu}\left(\frac tq\right)^N K^\vee_{(\mu,\nu;\lambda)}\,\frac{a(\mu)\,b(\nu)}{E_\mu E_\nu}.
+```
+
+The kernel of this convolution is $e^{-N\beta}[\mathcal O_{\mathfrak L}]^\vee$, the dual of
+the structure sheaf of $\mathfrak L$ twisted by the character $e^{-N\beta}$, where $\beta$
+is the sum of the two weights of the torus.
+
+**The fixed-point map.** Let $J_\rho$ be Macdonald's integral form and let $A(\rho)$ and
+$L(\rho)$ be the sums of the arm lengths and of the leg lengths of the boxes of $\rho$.
+These are $n(\rho')$ and $n(\rho)$ in Macdonald's notation. The map $\iota$
+([`toSymK`](../../StanleyConj/UnionFK.lean#L89)) sends $\delta_\rho$ to
+$`n_\rho\,J_\rho`$, where
+
+$$ n_\rho:=(-1)^{|\rho|}q^{-A(\rho)}t^{-|\rho|}. $$
+
+Composed with the substitution $p_k\mapsto p_k/(1-t^{-k})$, it is Haiman's identification
+of the fixed-point classes with modified Macdonald polynomials (Lemma C.1 of the note).
+
+**Theorem.** For every Macdonald family and all classes $a$ and $b$,
+
+```math
+\iota(a\star b)=\iota(a)\,\iota(b).
+```
+
+In words, under Haiman's identification the multiplication of symmetric functions is
+induced by the dual structure sheaf of the union correspondence.
+
+## Grojnowski's theorem and the K-theoretic version
+
+Grojnowski, *Instantons and affine algebras I: the Hilbert scheme and vertex operators*,
+Math. Res. Lett. 3 (1996), 275–291 ([arXiv:alg-geom/9506020](https://arxiv.org/abs/alg-geom/9506020)),
+§3, defines the union correspondence for a smooth surface $X$. He states that it is
+Lagrangian (Lemma 1), that its class defines a product on the homology of the Hilbert
+schemes, and that this product makes it a commutative and cocommutative Hopf algebra
+(Theorem 2, pp. 282–283), identified with a Fock space (Theorem 7, p. 285). The paper is an
+announcement. It gives no proof, and no longer version has been found. Costello and
+Grojnowski, *Hilbert schemes, Hecke algebras and the Calogero–Sutherland system*,
+[arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), §6.1, Theorem 6.1.1, restate
+the product and credit it to Grojnowski, without proof. Mozgovoy,
+[arXiv:2612.06115v1](https://arxiv.org/abs/2612.06115v1), proof of Theorem 1.4, uses the
+equivariant form $p_\lambda\star p_\mu=p_{\lambda\cup\mu}$ on Nakajima monomials and cites
+Grojnowski §3.
+
+**The Grojnowski union theorem.** For the plane, in equivariant cohomology, with the
+fixed-point classes identified with Jack polynomials, Grojnowski's product statement is
+Statement F of the union note. We call it the Grojnowski union theorem. The note proves it
+in Appendix A. In Lean it is [`UnionCorr.statementF`](../../StanleyConj/UnionJackTheorem.lean),
+proved from two admitted inputs, the product of stratum classes (Theorem A.2 of the note)
+and Nakajima's fixed-point formula for Jack polynomials (Theorem A.6). Its consequence for
+Jack pairings, $g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]$, is `UnionCorr.unionJack`.
+
+**K-theory.** Grojnowski's footnote 3 states a Hopf structure on the equivariant K-theory
+of the symmetric products, where the product is induction from $S_r\times S_s$ to
+$S_{r+s}$ (proved by Wang, [arXiv:math/9907151](https://arxiv.org/abs/math/9907151)). To
+move this product to the Hilbert schemes one needs the kernel of the induction functor
+under the equivalence of Bridgeland, King and Reid and Haiman. Cautis and Licata,
+[arXiv:1009.5147](https://arxiv.org/abs/1009.5147), §8.2, say that this kernel is not known
+when both factors have more than one point. The case $s=1$ is in print in K-theory, with
+other normalizations (Schiffmann and Vasserot, arXiv:0905.2555, Lemma 4.3 and Corollary 4.4;
+Feigin and Tsymbaliuk, arXiv:0904.1679, Lemma 6.5).
+
+Theorem F.1 of the union note identifies the kernel of the restriction functor with the
+structure sheaf of $\mathfrak L_{r,s}$ and shows that $\mathfrak L_{r,s}$ is Cohen–Macaulay.
+Theorem F.2 deduces the K-theoretic statement above by passing to adjoints. The searches of
+6 and 9 December 2026 found neither statement in print for $r,s\ge 2$.
+
+The cohomological theorem strongly suggests the K-theoretic one, so we do not claim the
+result as ours. We say only that, as far as these searches found, the union note is the
+first place where the K-theoretic version is stated. The name records Grojnowski's
+statement.
+
+## From the theorem to Claim K
+
+Write $`G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}`$ for the Macdonald pairing.
+**Claim K** is the formula for $G_{T}$ at a point of the correspondence,
+
+```math
+\boxed{G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}\,\mathcal K_{V_T}(\mathrm{TC}_{T})\big|_{u=q,\,v=t^{-1}}}
+```
+
+and off the correspondence $G_{T}=0$. The deduction below is Proposition C.2,
+(i) ⇒ (ii) ⇒ (iii), p. 36, of the note. It needs only the theorem on two fixed classes,
+orthogonality and the norm formula. Lean proves the equivalence of the theorem with Claim K
+in both directions, and proves the theorem from the other direction
+([How the theorem is proved](#how-the-theorem-is-proved)).
+
+### 1. Evaluate the product on two fixed classes
+
+In the convolution formula only the pair $(\mu,\nu)$ contributes. The values of the two
+fixed classes cancel both input Euler factors.
+
+```math
+(\delta_\mu\star\delta_\nu)(\lambda)=\left(\frac tq\right)^N K^\vee_{T}\,\frac{E_\mu E_\nu}{E_\mu E_\nu}=\left(\frac tq\right)^N K^\vee_{T}.
+```
+
+This is a **value** at the output point. To obtain the **coefficient** of $\delta_\lambda$,
+divide by $\delta_\lambda(\lambda)=E_\lambda$. This is why one Euler factor remains.
+
+### 2. Read off the coefficient of the integral form
+
+Let $c^\lambda_{\mu\nu}$ denote the coefficient of $J_\lambda$ in $`J_\mu\,J_\nu`$. Apply
+the theorem to the two fixed classes and compare the coefficients of $J_\lambda$ on both
+sides of
+
+```math
+\iota(\delta_\mu\star\delta_\nu)=\iota(\delta_\mu)\,\iota(\delta_\nu).
+```
+
+Step 1 gives the left coefficient. The right coefficient comes from multiplying
+$`n_\mu\,J_\mu`$ by $`n_\nu\,J_\nu`$.
+
+```math
+\frac{n_\lambda}{E_\lambda}\left(\frac tq\right)^N K^\vee_{T}=n_\mu n_\nu\,c^\lambda_{\mu\nu}.
+```
+
+The signs and powers of $t$ cancel in $`n_\lambda/(n_\mu\,n_\nu)`$ because the sizes add.
+This gives Proposition C.2(ii).
+
+$$ c^\lambda_{\mu\nu}=q^{A(\mu)+A(\nu)-A(\lambda)}\left(\frac tq\right)^N\frac{K^\vee_{T}}{E_\lambda}. $$
+
+### 3. Pair with the output and cancel the norm
+
+Write $j_\lambda:=\langle J_\lambda,J_\lambda\rangle_{q,t}$. Orthogonality removes every
+term of the product except the one indexed by $\lambda$. Thus
+$`G_{T}=c^\lambda_{\mu\nu}\,j_\lambda`$.
+
+The remaining scalar is $j_\lambda/E_\lambda$. Macdonald, *Symmetric Functions and Hall
+Polynomials*, 2nd ed. (1995), VI (6.19), p. 339, and (8.7), p. 353, give the
+[integral norm](../../StanleyConj/MacSkewDuality.lean#L766). Compare its two factors per box
+with those of the [Euler class](../../StanleyConj/UnionFK.lean#L57). For a box of arm $a$
+and leg $\ell$, both products contain $`1-q^a\,t^{\ell+1}`$. The other Euler factor is
+
+$$ 1-q^{-(a+1)}t^{-\ell}=-q^{-(a+1)}t^{-\ell}\left(1-q^{a+1}t^\ell\right). $$
+
+The factor in parentheses is the other norm factor. Multiplying over the $N$ boxes gives
+equation (C.1) and its reciprocal form.
+
+$$ E_\lambda=(-1)^N q^{-A(\lambda)-N}t^{-L(\lambda)}j_\lambda,\qquad \frac{j_\lambda}{E_\lambda}=(-1)^N q^{A(\lambda)+N}t^{L(\lambda)}. $$
+
+Substitute into the coefficient from Step 2.
+
+```math
+G_{T}=\underbrace{q^{A(\mu)+A(\nu)-A(\lambda)}}_{\text{fixed classes}}\,\underbrace{t^N q^{-N}}_{\text{convolution}}\,\underbrace{(-1)^N q^{A(\lambda)+N}t^{L(\lambda)}}_{\text{norm divided by Euler class}}\,K^\vee_{T}.
+```
+
+The output arm sum cancels, as do the two powers $q^{\pm N}$. The sign comes from the $N$
+inverted Euler factors. What remains is Proposition C.2(iii), with exactly the signed
+monomial of Claim K.
+
+$$ G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}K^\vee_{T}. $$
+
+### 4. The ambient denominator in Lean
+
+The note takes the cone inside $V_{T}$. Lean computes two K-polynomials in the larger space
+of chart coordinates. Denote these by $K_{\mathrm{chart}}$, evaluated at $(q,t^{-1})$. The
+[relative restriction](../../StanleyConj/UnionFK.lean#L69) is
+
+$$ K^\vee_{T}:=\frac{K_{\mathrm{chart}}(\mathrm{TC}_{T})}{K_{\mathrm{chart}}(V_{T})}. $$
+
+To see why this ratio occurs, choose coordinates of definite torus weights adapted to
+$V_{T}$. The [chart equations](../../StanleyConj/SmoothOneHook.lean#L289) hold on the
+union, so [taking lowest forms](../../StanleyConj/SmoothOneHook.lean#L305) places the cone
+inside $V_{T}$. Each extra coordinate is zero on both the cone and $V_{T}$. For a
+coordinate of character $w$, the Hilbert series stays the same while the numerator acquires
+a factor $1-w$. These common factors form the
+[tangent-space numerator](../../StanleyConj/TangentSpaceProof.lean#L513). Cancelling them
+leaves the K-polynomial in $V_{T}$.
+
+The [ambient factor is nonzero](../../StanleyConj/UnionFKProofs.lean#L460) in
+$\mathbb Q(q,t)$. Multiplying through gives the Lean statement
+[`UnionCorr.UnionMacAll`](../../StanleyConj/UnionFK.lean#L115).
+
+```math
+G_{T}\,K_{\mathrm{chart}}(V_{T})=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}K_{\mathrm{chart}}(\mathrm{TC}_{T}).
+```
+
+The Euler factor $E_\lambda$ already cancelled against the norm in Step 3.
+[Outside the union](../../StanleyConj/UnionFKProofs.lean#L413) a defining equation has a
+nonzero constant term, so its lowest form is a unit. The numerator vanishes and the same
+identity forces $G_{T}=0$.
+
+### Example with a positive sign
+
+For $T=((1),(1);(2))$, Example 2.5 of the note (pp. 4–5) gives a chart calculation. Write
+$(x_i,y_i)$ for the two points, $i=1,2$. Near the ideal $(x^2,y)$, a length-two subscheme
+has ideal
+
+$$ \bigl(x^2-\sigma_1 x+\sigma_2,\ y-\eta_0-\eta_1 x\bigr). $$
+
+For distinct $x_1,x_2$, the quadratic has roots $x_1,x_2$ and the line passes through both
+points. Thus $\sigma_1=x_1+x_2$, $\sigma_2=x_1 x_2$ and $y_i=\eta_0+\eta_1 x_i$. The graph
+extends over $x_1=x_2$ with free coordinates $(x_1,x_2,\eta_0,\eta_1)$. It is smooth, so
+its tangent cone at the origin is the space cut out by the four linear terms
+
+$$ \sigma_1=x_1+x_2,\qquad \sigma_2=0,\qquad y_1=\eta_0,\qquad y_2=\eta_0. $$
+
+Let $u,v$ be the characters of the two coordinate directions and $\epsilon_1,\epsilon_2$
+their additive weights. Each equation of character $w$ contributes $1-w$ to the
+K-polynomial. The four characters are $u,u^2,v,v$. Here $N=2$ and the prefactor in Claim K
+is $t^2$, so
+
+$$ G_{T}=t^2(1-q)(1-q^2)(1-t^{-1})^2=(1-q)(1-q^2)(1-t)^2. $$
+
+Equivalently, the coefficient of $J_{(2)}$ in $J_{(1)}^2$ is $(1-t)/(1-qt)$.
+Multiplication by the norm $j_{(2)}=(1-q^2)(1-qt)(1-q)(1-t)$ gives the same product. The
+multidegree is the product of the four additive weights, $2\epsilon_1^2\epsilon_2^2$. The
+[Jack formula](../../HIGHLIGHTS.md#the-geometry-the-union-correspondence) substitutes
+$(\alpha,-1)$ and multiplies by $(-1)^N$, giving $2\alpha^2$.
+
+### Example with a negative sign
+
+Take $\mu=(1)$, $\nu=(2)$ and $\lambda=(3)$. The input arm sums are zero and one, the
+output leg sum is zero, and $N=3$. The prefactor is therefore $`-q\,t^3`$. In Example 2.6
+of the note (p. 5), keep the point $(x_1,y_1)$ and the length-two ideal above. Near
+$(x^3,y)$ the output ideal has the form
+
+$$ \bigl(x^3-\pi_1 x^2+\pi_2 x-\pi_3,\ y-\chi_0-\chi_1 x-\chi_2 x^2\bigr). $$
+
+The cubic is the product of $x-x_1$ and the quadratic. The polynomial giving $y$ agrees
+with the line modulo the quadratic and takes the value $y_1$ at $x_1$. These equations give
+a graph over $(x_1,\sigma_1,\sigma_2,\chi_0,\chi_1,\chi_2)$. Their linear parts are
+
+```math
+\begin{aligned} \pi_1&=x_1+\sigma_1, & \pi_2&=\sigma_2, & \pi_3&=0,\\ \eta_0&=\chi_0, & \eta_1&=\chi_1, & y_1&=\chi_0. \end{aligned}
+```
+
+The slope equation has character $vu^{-1}$ because a slope is a change in $y$ divided by a
+change in $x$. The six characters in order are $u,u^2,u^3,v,vu^{-1},v$, giving
+
+$$ \mathcal K_{V_T}(\mathrm{TC}_{T})=(1-u)(1-u^2)(1-u^3)(1-v)^2(1-vu^{-1}). $$
+
+At $u=q$ and $v=t^{-1}$ the last three factors satisfy
+
+$$ -qt^3(1-t^{-1})^2(1-q^{-1}t^{-1})=(1-t)^2(1-qt). $$
+
+The cone formula therefore predicts
+
+$$ G_{T}=(1-q)(1-q^2)(1-q^3)(1-t)^2(1-qt). $$
+
+The product calculation in the same example confirms this. The coefficient of $J_{(3)}$ in
+$`J_{(1)}\,J_{(2)}`$ is $(1-t)/(1-q^2t)$. The three boxes of $(3)$ have arms 2, 1 and 0 and
+legs zero, so the [norm formula](../../StanleyConj/Macdonald.lean#L69) gives
+
+```math
+j_{(3)}=(1-q^3)(1-q^2t)\,(1-q^2)(1-qt)\,(1-q)(1-t).
+```
+
+Multiplying by the coefficient cancels $1-q^2t$ and gives exactly the predicted pairing.
+Both the minus sign and the inversion of $t$ matter.
+
+The product of the six additive weights is $6\epsilon_1^3\epsilon_2^2(\epsilon_2-\epsilon_1)$.
+At $(\alpha,-1)$ it equals $-6\alpha^3(\alpha+1)$. This time $(-1)^N=-1$, so the integral
+Jack pairing is $6\alpha^3(\alpha+1)$.
+
+### The deduction in Lean
+
+| Calculation | Lean proof in `UnionCorr` |
+| --- | --- |
+| Evaluate on fixed classes | [`FKProofs.corrProdK_fixedClassK`](../../StanleyConj/UnionFKProofs.lean#L192) and [`FKProofs.toSymK_fixedClassK`](../../StanleyConj/UnionFKProofs.lean#L181) |
+| Pass from the theorem to the product coefficient | [`FKProofs.normK_eq_mul`](../../StanleyConj/UnionFKProofs.lean#L85) and [Proposition C.2(i) ⇒ (ii)](../../StanleyConj/UnionFKProofs.lean#L209) |
+| Pair with the output | [`FKProofs.macPair_of_basis`](../../StanleyConj/UnionFKProofs.lean#L325) |
+| Compute the signed monomial | [`eulerK_eq`](../../StanleyConj/UnionFKProofs.lean#L38), [`macMono_eq`](../../StanleyConj/UnionFKProofs.lean#L61) and [`FKProofs.coefK_mul`](../../StanleyConj/UnionFKProofs.lean#L314) |
+| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L562) |
+
+The [equivalence](../../StanleyConj/UnionFKProofs.lean#L433) holds in both directions. With
+the theorem as a hypothesis, `.mp` gives Claim K at every matching triple, without any
+`sorry`.
+
+```lean
+import StanleyConj.TangentSpaceProof
+
+open UnionCorr
+
+example (hF : union_correspondence_k_product_eq_macdonald_j_product) : UnionMacAll :=
+  (union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_at_every_triple_holds
+    (tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly)
+    MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds).mp hF
+```
+
+## How the theorem is proved
+
+The note proves the theorem globally. Theorem F.1 shows, by the argument of Bridgeland,
+King and Reid applied to the restriction from $S_N$ to $S_r\times S_s$, that the kernel of
+the restriction functor on the Hilbert schemes is the structure sheaf of
+$\mathfrak L_{r,s}$. Theorem F.2 passes to the adjoint functor, induction, whose kernel has
+the class $e^{-N\beta}[\mathcal O_{\mathfrak L}]^\vee$. Induction is multiplication of
+symmetric functions under the Frobenius characteristic, which gives the theorem.
+
+Lean proves the theorem one triple at a time. It proves Claim K at every matching triple
+([`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57)) without assuming the
+theorem, and then deduces the theorem by Proposition C.2, (iii) ⇒ (i)
+([proof](../../StanleyConj/UnionFKTheorem.lean#L97)). The local calculation at a triple
+computes one torus character in two ways. It is the pointwise form of Theorem F.1: the
+derived fibre of the kernel at $I_{T}$ is the Tor of the local ring of $\mathfrak L$.
+
+### The fixed-point reduction
+
+Both sides of the theorem are bilinear, so it suffices to take $a=\delta_\mu$ and
+$b=\delta_\nu$. Two numbers in $\mathbb Q(q,t)$ are compared at each triple.
+
+**Geometric coefficient.** In $\delta_\mu\star\delta_\nu$ the two input values cancel the
+two input Euler factors. Expanding in fixed classes divides by $E_\lambda$. Passing to the
+$J$ basis contributes $n_\lambda/(n_\mu n_\nu)$. Thus
+[`FKProofs.coefK`](../../StanleyConj/UnionFKProofs.lean) is
+
+$$ q^{A(\mu)+A(\nu)-A(\lambda)} \left(\frac{t}{q}\right)^N \frac{K^\vee_{T}}{E_\lambda}. $$
+
+**Shifted product coefficient.** For the shifted integral Macdonald basis $`J^\#_\rho`$,
+define $`d^\rho_{\mu\nu}`$ by
+
+```math
+J^\#_\mu J^\#_\nu = \sum_{|\rho|\le N} d^\rho_{\mu\nu}\,J^\#_\rho.
+```
+
+Taking degree $N$ gives the product of the ordinary integral forms. Consequently
+$d^\lambda_{\mu\nu}$ is the coefficient of $J_\lambda$ in $J_\mu J_\nu$
+([top-degree argument](../../StanleyConj/UnionFKNested.lean)).
+
+The [coefficient theorem](../../StanleyConj/UnionFKTheorem.lean#L46),
+`UnionCorr.coefK_eq_shiftedLR`, equates these numbers at every triple with
+$|\lambda|=|\mu|+|\nu|$. It makes no assertion about lower degrees of the shifted product.
+
+### One character, two computations
+
+For two nonempty inputs, the two calculations below compute the same alternating trace on
+the homology of the ordered complex. One uses the tangent cone and the other the Hall
+pairing.
+
+```mermaid
+flowchart TD
+    R["Ordered resolution of the local union ring"] --> T["Alternating Tor character"]
+    T --> J["Finite differences of jet traces"]
+    J --> K["Union numerator divided by ambient numerator"]
+    T --> H["Permutation average and Hall pairing"]
+    F["Haiman's monomial fibre formula"] --> H
+    H --> M["Normalized Macdonald pairing"]
+    K --> C["Geometric coefficient equals top-degree shifted coefficient"]
+    M --> C
+    U["Empty input gives the unit"] --> C
+    C --> A["Claim K at every matching triple"]
+    A --> P["The theorem, by Proposition C.2"]
+```
+
+1. **Resolve the union locally.** Haiman's flatness theorem gives a common free chart for
+   the ordered input and output algebras. The cycle height bound gives acyclicity. The
+   stronger bound at collisions rules out additional associated primes there. This gives a
+   [projective resolution](../../StanleyConj/UnionFKLocalRestriction.lean). Its zeroth
+   homology has the [union ideal as its annihilator](../../StanleyConj/UnionKernelUnion.lean).
+   This is an equality of ideals on the regular principal free open, including collisions.
+   The [details](affine_calculations.md#scheme-theoretic-comparison-and-projective-resolution)
+   explain why equality after taking radicals alone would not suffice.
+2. **Compute the geometric trace.** Write $K$ for the chart K-polynomial at $(q,t^{-1})$ and
+   $`\mathrm{Tr}_{\mathrm{Tor}}`$ for the alternating trace on the derived fibre. Applying
+   the same [finite differences](affine_calculations.md#finite-jets) to the local
+   resolution and to both cone characters gives
+   $`\mathrm{Tr}_{\mathrm{Tor}}\,K(V_T)=K(\mathrm{TC}_T)`$.
+
+   [Cancelling the nonzero ambient factor](../../StanleyConj/UnionFKJetComparison.lean)
+   gives $`\mathrm{Tr}_{\mathrm{Tor}}=K^\vee_{T}`$, also at a collision.
+3. **Compute the character by the Hall pairing.** The
+   [fixed complex](../../StanleyConj/UnionFixedKernelCharacter.lean) has the same
+   alternating trace on terms and homology. Averaging over permutations of the two input
+   blocks gives the fibre Frobenius series. Duality evaluates the inputs at $(q^{-1},t)$
+   and the output at $(q,t^{-1})$. The
+   [Hall calculation](../../StanleyConj/UnionFKHallComparison.lean) supplies the
+   normalization relating that trace to the Macdonald pairing.
+4. **Compare at one triple.**
+   [`coefK_eq_shiftedLR_of_tor_restriction`](../../StanleyConj/UnionFKDerivedRestriction.lean)
+   turns the trace identity into the coefficient equality. If either input is empty,
+   [the diagonal calculation](../../StanleyConj/UnionFKDiagonal.lean) gives the same
+   Kronecker delta on both sides, and no resolution chart is needed.
+
+### Off the union
+
+Outside the union, some [defining equation](../../StanleyConj/UnionFKProofs.lean) has
+nonzero constant term. Its lowest homogeneous part is a unit, so the tangent cone is empty.
+The equation itself is a unit in the ambient local ring, so the local union ring and all
+its derived fibre groups are zero. The same pointwise comparison then proves
+[`offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean), the vanishing assertion of
+Corollary F.3. This proof uses the two inputs below through the ordered resolution and the
+Hall pairing. The vanishing of the derived fibre replaces the finite-jet calculation.
+
+## Published inputs
+
+These are the two transitive `sorry` dependencies of the theorem, of the coefficient
+theorem, of Claim K and of the vanishing off the union. Only flatness enters the geometric
+trace comparison. The two identifications of jets with cones have no admissions.
+
+| Source | Input in Lean |
+| --- | --- |
+| [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Theorem 1 and §5.1, p. 57](https://arxiv.org/pdf/math/0010246v2#page=57) | [Flatness of the ordered cover over a Hilbert chart](../../StanleyConj/UnionProcesiFreeOpen.lean), `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`. The total space is reduced before base change. Individual fibres can have nilpotents. |
+| [Haiman, v2, §3.9, (53), (55)–(56) and Theorem 2, pp. 22–23](https://arxiv.org/pdf/math/0010246v2#page=22) | [The Frobenius series of the monomial fibre is the modified Macdonald function](../../StanleyConj/UnionFKHaimanCited.lean), `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The Hall pairing and the coefficient comparison are proved in Lean. |
+
+For the ambient chart, [the proof of Stacks 00TS](../../StanleyConj/WGASmoothAtRegular.lean)
+gives a smooth principal neighborhood of each regular closed point
+([affine calculations](affine_calculations.md#commutative-algebra-from-the-stacks-project)).
+
+## Lean declarations
+
+| Result | Lean declaration | Import | Admitted inputs |
+| --- | --- | --- | --- |
+| The theorem | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](../../StanleyConj/UnionFKTheorem.lean#L46) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Claim K at every matching triple | [`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Claim K at triples on the correspondence | [`UnionCorr.unionMac`](../../StanleyConj/UnionFKTheorem.lean#L67) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Vanishing of the pairing off the correspondence | [`UnionCorr.offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean#L96) | `StanleyConj.UnionFKOffUnion` | Haiman, Theorems 1 and 2 |
+| Tor character equals the normalized cone restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](../../StanleyConj/UnionFKJetComparison.lean) | `StanleyConj.UnionFKJetComparison` | Haiman, Theorem 1 |
+| The theorem is equivalent to Claim K at every triple | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_at_every_triple_holds`](../../StanleyConj/UnionFKProofs.lean#L433) | `StanleyConj.UnionFKProofs` | none |
+
+```lean
+import StanleyConj.UnionFKTheorem
+
+#check UnionCorr.coefK_eq_shiftedLR
+#check UnionCorr.unionMacAll
+#check UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
+```
+
+Statement (S) and Conjecture 8.5 use the theorem through the membership criterion
+`UnionCorr.StanleySmooth.onUnion_of_lrCoeff`: at matching sizes, a nonzero Schur
+Littlewood–Richardson coefficient puts $I_{T}$ on $\mathfrak L$
+([Statement (S) and Conjecture 8.5](../stanley_8_5/smoothness_and_8_5.md)). The chart
+results used there are listed in the
+[affine calculations](affine_calculations.md#chart-interfaces).
+
+## Checks
+
+The proof merged in [PR #7](https://github.com/ryanmickler/StanleyConjecture/pull/7). The
+present proof order, through `coefK_eq_shiftedLR_of_tor_restriction` and `unionMacAll`, is
+from commit `707a9712774da8c59750a129c4dd7b901c84f464`. At that commit:
+
+- `lake build` passed (9,242 jobs), including the downstream proof of Statement (S).
+- `#print axioms` and `#sorry_deps` (from `tools/SorryDeps.lean`) on 24 declarations, among
+  them the six chart interfaces, found only the two Haiman admissions above.
+  `UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology` and
+  `UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS` then used only a
+  Stacks Project admission, which Lean now proves.
+- `lake env leanchecker -v` replayed the 16 changed modules.
+- The deduction example in [The deduction in Lean](#the-deduction-in-lean) elaborated with
+  `lake env lean`, and `#sorry_deps` confirmed that it uses only the standard axioms. For
+  Example 2.6, Lean checked the two scalar simplifications over a field with nonzero
+  denominators. The cone polynomial and the product coefficient there are taken from the
+  note.
+
+The current dependency record of each declaration is in
+[`scripts/highlights.expected`](../../scripts/highlights.expected), which CI compares with
+the output of `scripts/Highlights.lean`.

@@ -1,11 +1,25 @@
-# Affine calculations for Statement F_K
+# Affine calculations for the K-theoretic Grojnowski union theorem
 
-The [proof guide](proof_map.md) states the two coefficient
-formulas, identifies the two cited admissions and follows the Lean proof
-from the local calculation to multiplicativity. This companion records the
-intermediate results, hypotheses and references. The manuscript is
-`union_correspondence_note.tex`, Appendices C and F, commit `a0b4982`
-(9 December 2026). References to steps refer to Theorem F.1.
+The [main note](k_theoretic_union_theorem.md) states the theorem, identifies the two
+admitted theorems of Haiman and follows the Lean proof from the local calculation to
+multiplicativity. This note records the intermediate results, their hypotheses and their
+references. The manuscript is `union_correspondence_note.tex`, Appendices C and F, commit
+`a0b4982` (9 December 2026).
+
+Theorem F.1 of that note proves that the kernel of the restriction functor from $H_N$ to
+$H_r\times H_s$ is the structure sheaf of the union correspondence. Its proof has seven
+steps, and the Lean proof uses local versions of them. The sections below refer to the
+steps by number.
+
+| Step of Theorem F.1 | What it proves |
+| --- | --- |
+| 1. Derived fibres | The derived fibre of the kernel at $(I_1,I_2,I)$ is dual to the $S_r\times S_s$-invariant Ext groups from the fibre of the ordered cover over $I$ to the product of the fibres over $I_1$ and $I_2$. The kernel is locally a complex of free modules of length at most $2N$. |
+| 2. Support | These groups vanish unless the cycle of $I$ is the sum of the cycles of $I_1$ and $I_2$. By Briançon's theorem this locus has dimension $2N$, and its part where the two supports meet has dimension at most $2N-1$. |
+| 3. Cohen–Macaulay | By the acyclicity lemma of Peskine and Szpiro the complex is a sheaf, and by the Auslander–Buchsbaum formula it is Cohen–Macaulay with support of pure dimension $2N$. |
+| 4. Fibres | An equivariant homomorphism between the two fibre algebras is determined by the image of 1. The fibre of the kernel is one-dimensional when the product of the input fibres lies in the output fibre and zero otherwise, so the kernel is a quotient of the structure sheaf. |
+| 5. Support is the union correspondence | Where the input supports are disjoint, the containment of fibres holds exactly when $I=I_1\cap I_2$. With Step 3 the support is the union correspondence. |
+| 6. Reducedness | At reduced points the kernel is the structure sheaf of a graph, and the Cohen–Macaulay property excludes embedded components. |
+| 7. A generator | The section 1 vanishes nowhere on the union correspondence, so the kernel is its structure sheaf. |
 
 | Question | Section |
 | --- | --- |
@@ -94,7 +108,7 @@ gives the same result. `specialize_chartChowFibreIdeal_radical` compares the ima
 ideals under base change, so it also compares the scheme-theoretic fibre ideals of the reduced
 total spaces.
 
-### Theorem F.1, Steps 4 and 5
+### Fibres and containment (Theorem F.1, Steps 4 and 5)
 
 - `existsUnique_disjointFactors_of_radical` in [`UnionIsospectralSplit.lean`](../../StanleyConj/UnionIsospectralSplit.lean) proves that if the support of a
   quotient is the union of two prescribed disjoint supports, there is a unique ordered
@@ -433,7 +447,7 @@ calculate the equivariant Hom between two clusters by evaluating at one.
 [Bridgeland–King–Reid, §6, equation (5) and Step 3](https://arxiv.org/pdf/math/9908027#page=17).
 
 [`UnionFibreIncidence.lean`](../../StanleyConj/UnionFibreIncidence.lean) connects this calculation to the reduced
-correspondence used in Statement F_K. The chart intertwiner sends the output
+correspondence used in the theorem. The chart intertwiner sends the output
 unit to the units of both inputs, even when it is singular. Consequently
 the output ideal is contained in both input ideals at every point of the
 correspondence of compatible lengths. For disjoint inputs their intersection
@@ -989,7 +1003,7 @@ pairing independently. Taking the leading homogeneous part of the shifted
 product recovers the integral Macdonald product. By extra vanishing, the
 shifted coefficient is zero when an input lies outside the output. Orthogonality
 then gives zero for the required pairing. Therefore
-`union_correspondence_k_product_iff_nested` reduces Statement F_K to
+`union_correspondence_k_product_iff_nested` reduces the theorem to
 matching-size triples satisfying both diagram inclusions. The off-union theorem
 further restricts these triples to points of the union. In scalar form,
 `coefK_eq_shiftedLR` gives `FKProofs.coefK μ ν lam = d μ ν lam` for
@@ -1013,7 +1027,7 @@ use of the ordered resolution for nonempty inputs.
 
 ### Testing only points on the union
 
-The geometric trace comparison in the [main proof](proof_map.md)
+The geometric trace comparison in the [main proof](k_theoretic_union_theorem.md#one-character-two-computations)
 holds for every resolution chart at matching sizes with nonempty inputs.
 To deduce multiplicativity, `union_correspondence_k_product_iff_tor_restriction`
 requires the comparison only when both input diagrams lie inside the output.
@@ -1063,3 +1077,63 @@ $(1-t)/(1-qt)$ and $(1-q)/(1-qt)$ in `shiftedLR_one_box_square`.
 
 The second label is determined by its sum with the first in this calculation.
 The general character calculation uses Haiman’s fibre theorem in higher degrees.
+
+## Chart interfaces
+
+These results about the charts are used outside the proof of the theorem, in particular by
+the proof of [Statement (S)](../stanley_8_5/smoothness_and_8_5.md). Import the linked module
+with prefix `StanleyConj.` and open `UnionCorr.Isospectral`. At commit
+`707a9712774da8c59750a129c4dd7b901c84f464`, `#sorry_deps` found only the standard Lean
+axioms for all six.
+
+| Declaration | Statement |
+| --- | --- |
+| [`chartDistinctPointsDense μ`](../../StanleyConj/UnionChartDensity.lean) | For a chart function, vanishing at all complex points with an injective ordered spectrum implies vanishing at every complex point. |
+| [`ker_genericConfigurationChart_eq_nilradical μ`](../../StanleyConj/UnionChartComponent.lean) | The kernel of generic evaluation is the nilradical of the chart ring. This alone gives equality only after reduction. |
+| [`isUnit_map_pairChartDet_iff e f`](../../StanleyConj/UnionDisjointChart.lean) | Over any commutative ring the determinant is invertible exactly when the input ideals are comaximal and their intersection has the output monomial basis. |
+| [`disjointUnionChart_etale`](../../StanleyConj/UnionDisjointEtale.lean) | The map from the output chart ring to the determinant localization of the pair chart is étale. |
+| [`mem_unionZeroLocus_iff_eq_inf_of_disjoint e h₁ h₂ h hc`](../../StanleyConj/UnionFibreIncidence.lean) | For three complex chart points with comaximal inputs, membership in the zero locus of the union ideal is equivalent to the output ideal being the intersection. |
+| [`unionIdeal_le_ker_of_disjoint_family`](../../StanleyConj/UnionDisjointEquations.lean) | The graph equations imply all union equations over an affine complex base when the inputs are comaximal and factor through the reduced charts. |
+
+Here `e : Cell lam ≃ Cell μ ⊕ Cell ν` specifies the splitting. The definitions
+`IsChartPoint`, `pointIdeal`, `evalPair` and `cellMono` allow an arbitrary commutative
+coefficient ring. Write `cellMono (R := ℂ)` when the expected type does not determine the
+coefficient ring.
+
+## Commutative algebra from the Stacks Project
+
+The commutative algebra of the charts uses lemmas of the Stacks Project, *Commutative
+Algebra* (version ed88ff78, 14 July 2026), from the Lean library
+[Axiom Math Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125)
+(release v4.34.0-rc2, built on the same Lean and Mathlib as this library). The declarations
+used come from its `StacksFrontier` modules, where Axiom Math records kernel checking
+separately from human review. No Stacks lemma is admitted. Each module documents the
+translation from the tag to its Lean application.
+
+| Module | Tags | Used for |
+| --- | --- | --- |
+| [`UnionAffineCodimension`](../../StanleyConj/UnionAffineCodimension.lean) | 00P0, 00P1 | dimension and codimension on the affine charts |
+| [`UnionTripleChartSmooth`](../../StanleyConj/UnionTripleChartSmooth.lean) | 00TT, 07NF | smoothness of the triple chart |
+| [`UnionKernelLocalSupport`](../../StanleyConj/UnionKernelLocalSupport.lean) | 00L5 | support of the local kernel |
+| [`UnionIsospectralDisjointChart`](../../StanleyConj/UnionIsospectralDisjointChart.lean) | 034N | tensor products on the disjoint chart |
+| [`UnionKernelRegularity`](../../StanleyConj/UnionKernelRegularity.lean) | 00NQ | regular sequences in the ambient local ring |
+| [`UnionKernelAcyclicity`](../../StanleyConj/UnionKernelAcyclicity.lean) | 00LW, 00N0 | depth and Ext vanishing in the acyclicity argument |
+| [`WGASmoothAtRegular`](../../StanleyConj/WGASmoothAtRegular.lean) | 00TS, (1) ⇒ (4) | a smooth principal neighborhood of a regular closed point of the ambient chart |
+
+`UnionKernelAcyclicity` needs Ext vanishing for the zeroth homology, which goes beyond the
+statement of 00N0 in the library, so the module keeps its own local proof of that step.
+
+**Stacks 00TS.** Lemma 10.140.2 of the Stacks Project (tag 00TS) gives equivalent criteria
+for smoothness at a maximal ideal of a finite type algebra over an algebraically closed
+field. Lean uses the implication (1) ⇒ (4): if the maximal ideal of the local ring at a
+closed point has a set of generators whose size is the dimension, then some principal open
+containing the point is smooth over the base field
+(`UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`).
+The proof shows that the local ring is regular (`regularLocalRing_of_parameters`) and applies
+the Axiom Math proof of the lemma.
+
+The window argument of the geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ uses
+further tags, in `WGARegularLocal` (00KQ, 00NP, 00NQ) and `WGAFlatStacks` (00MG, 00TF,
+033B). Two points deserve review: the comparison of closed fibres in the application of
+00TF, and the order of the parameters in the application of 00NQ.
+
