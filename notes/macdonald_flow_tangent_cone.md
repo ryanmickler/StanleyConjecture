@@ -61,9 +61,10 @@ interaction factor, and $C_{h,s}$ is the endpoint correction.
 Their exact contributions are computed in §4. In particular
 $\mathcal N_s(T)$ excludes both factors.
 
-**Theorem.** There is a torus-equivariant linear re-embedding of the
-scheme-theoretic cone into the representation $\mathcal V_s$ of §3.
-Its codimension there is $k+n^2s$, and
+**Theorem.** There is a torus-equivariant linear map from $V_{T}$
+to the representation $\mathcal V_s$ of §3 whose restriction to the
+scheme-theoretic cone is a closed embedding. The cone has
+codimension $k+n^2s$ there, and
 
 ```math
 \boxed{\mathcal N_s(T)=q^{a(\mu)}t^{\tau(k)} K_{\mathcal V_s}(\mathrm{TC}_{T}).} \tag{4}
@@ -139,7 +140,8 @@ The sites in $J_s$ have no corresponding chain map. They will be
 added as zero coordinates. This is already meaningful for a vertical
 strip with two-column first input. The matrix coefficients of the
 determinant graph in `bdf12e8:notes/bdd_two_column_germ.md`, Theorems
-1 and 4, have weights $\beta/m_{ijp}$ and their duals have weights
+1 and 4, have weights $\beta/m_{ijp}$. Their ordinary duals have
+weights $m_{ijp}/\beta$, so the $\beta$-twisted duals have weights
 $m_{ijp}$, with exactly the cutoff $\min(s,h_i,h_j)$.
 
 ## 3. Changing the ambient space of the actual cone
@@ -233,7 +235,8 @@ ambient Hilbert tangent, which has no trivial weights. A trivial
 $m_{ijp}$ requires $j=i+1$ and $L_j-V_i=p+1$, so it is below
 both chain lengths and cannot occur in $J_s$. Finally H has no
 weight $\beta$. A map of that weight would move a generator one
-column left and one row up, at a row index smaller than the first index in the target chain.
+column left and one row down to row $V_i-1$, below the start
+of the target chain since $V_{i-1}\ge V_i$.
 This excludes a trivial weight in $`\beta I^*`$.
 
 ## 4. The exact endpoint identity
@@ -311,61 +314,46 @@ already meeting i. Hence
 
 $$ G_i(\lambda)-G_i(\nu)=u^{V_i}[h_i]+(1-q^{-1})\sum_{j>i}q^{j-i}u^{V_j}[h_j]. $$
 
-Write $D_{ij}^0$ for the character of the maps from the first
-generator of chain i to arbitrary cells of chain j, and $H_{ij}$
-for those respecting y. Thus $T_0=q\sum D_{ij}^0$ and
+Use the trace identity $`H-uH^*=(1-u)D`$ from §3. The extra
+term in (10) after removing $M-D_s$ is simply $q(1-u)D$.
+In $T_0-T_0/\beta-q(1-u)D$ the contribution from chain i to
+chain j is
 
-$$ D_{ij}^0=q^{i-j}u^{V_i-L_j+1}[h_j],\qquad H_{ij}=q^{i-j}u^{V_i-L_j+1}[\min(h_i,h_j)]. $$
+$$ R_{ij}:=\sum_{r=V_j}^{L_j-1} q^{i-j}(q u^{L_i-r}-u^{V_i-r-1}). $$
 
-The terms with $i=j$ in $\mathcal B-M^\circ$ are
-$(u^{-h_i}-\beta)[h_i]$. They cancel the diagonal terms of
-$`T_0-T_0/\beta-qH+\beta H^*`$.
+Indeed $T_0$ starts from the bottom generator of i, and multiplying
+the whole source chain by $1-u$ leaves its two endpoints. For
+$i=j$ this cancels $(u^{-h_i}-\beta)[h_i]$ in $\mathcal B-M^\circ$.
 
-For $i < j$ set $a:=h_i$, $b:=h_j$, $f:=\min(a,b)$ and
-$g:=q^{j-i}u^{V_j-V_i}$. Define
-
-```math
-R_{ij}:=(q-u^{-1})D_{ij}^0-qH_{ij}+\beta H_{ji}^*.
-```
-
-The contribution of this unordered pair to
-$\mathcal B-M^\circ-\mathcal A+R_{ij}+R_{ji}$ is
-$`R_{ij}-R_{ij}^*`$. Indeed, after moving this last difference to
-the left and dividing by g, the part from $\mathcal B-M^\circ-\mathcal A$ gives
+For $i < j$ put $a:=h_i$, $b:=h_j$ and $g:=q^{j-i}u^{V_j-V_i}$.
+Then $R_{ij}=g^{-1}u^{-b}[b](\beta u^a-1)$. The contribution of
+this pair to $\mathcal B-M^\circ-\mathcal A$, divided by g, is
 
 $$ (1-q^{-1})(u^{-a}-\beta)[b]+(\beta-1)[b-a]. $$
 
-The sum $`(R_{ji}+R_{ij}^*)/g`$ gives
+On the other hand,
 
-$$ (\beta-1)u^{-a}[a]+(q^{-1}-u)[b]-(\beta-q^{-1})(u^{-a}-u^{b-f})[f]. $$
+```math
+(R_{ji}+R_{ij}^*)/g=(\beta u^b-1)u^{-a}[a]+(q^{-1}u^{-a}-u)[b].
+```
 
-The two displays sum to zero by
-$[b-a]+u^{-a}[a]=u^{-a}[b]$ and
-
-$$ (u^{-a}-u^{b-f})[f]=(u^{-a}-1)[b]. $$
-
-The latter identity follows by taking the two possible values of f.
-Consequently (9) minus (10) is exactly
+These sum to zero by $[b-a]=u^{-a}([b]-[a])$ and
+$(1-u^b)[a]=(1-u^a)[b]$. Consequently (9) minus (10) is
 
 ```math
 M^\circ-M+\sum_{i < j}(R_{ij}-R_{ij}^*). \tag{11}
 ```
 
-**Recovering the unit.** Inverting a binomial changes it by a
-signed monomial. For a virtual character R with no trivial weights,
-the Euler contribution of $`R-R^*`$ is $(-1)^{\dim R}\det R$,
-with determinant interpreted multiplicatively. In our application
-each $R_{ij}$ has rank zero.
-For $i < j$, $R_{ij}$ has no trivial weight. Indeed the only
-possible one in $qD_{ij}^0$ is already in $qH_{ij}$, and the
-other terms have nontrivial weights. Hence
+**Recovering the unit.** For a virtual character R with no trivial
+weights, the Euler contribution of $`R-R^*`$ is
+$(-1)^{\dim R}\det R$, by inverting each binomial. For $i < j$
+the negative terms in $R_{ij}$ have nonzero q exponent and the
+positive ones have $L_i-r\ge1$. Each pair of terms has rank zero
+and determinant $\beta u^a$, so
 
-$$ \det R_{ij}=\beta^b u^{f(a+b-f)}=\beta^b u^{ab}. $$
+$$ \det R_{ij}=(\beta u^a)^b. $$
 
-The first summand in $R_{ij}$ gives $\beta^b$. For the other
-two, pair the f levels in $H_{ij}$ and $H_{ji}$ in the determinant.
-Their contribution is the product of $u^{a+b-1-2p}$ for
-$0\le p < f$. Meanwhile the contribution of $M^\circ-M$ is
+Meanwhile the contribution of $M^\circ-M$ is
 
 $$ (-1)^{|\nu|}q^{a(\nu)}u^{\sum_i\sum_{0\le r < V_i}(r-L_i)}, $$
 
@@ -411,9 +399,15 @@ multidegree of this embedding at $(\alpha,-1)$, with all lower
 terms zero. The sign uses the negative-exponential convention of
 [mdegF](../StanleyConj/GenTangentConeDefs.lean). A single zero
 coordinate of weight $q^a u^b$ contributes $b-a\alpha$ in degree
-one. The order bound also follows directly from (8), since its
-order is $2N-c$ and the [pairing has order at least
-2N](../StanleyConj/BddPairPolynomial.lean). To recover the norm-cleared Jack pairing
+one. The order is exactly c for indeterminate $\alpha$. Indeed (8)
+has order $2N-c$ by (7) and the absence of trivial weights.
+The [pairing has order at least 2N](../StanleyConj/BddPairPolynomial.lean).
+At $q=t$ the scalar product is the Hall product and monic Macdonald
+functions specialize to Schur functions by triangularity and
+orthogonality. The pairing is then the positive Schur coefficient
+times three integral hook products, with exactly $2N$ simple
+vanishing factors. Thus the leading coefficient is nonzero already
+at $\alpha=1$ for the pairing. To recover the norm-cleared Jack pairing
 $g_{\mu\nu;\lambda}$, restore (8) and take degree $2N$ in
 the whole pairing. The endpoint ratio may have a pole.
 
@@ -578,10 +572,9 @@ has the hypotheses in the [polytope progress note](progress/macdonald_flow_polyt
 The geometric comparison (1) in Lean uses the two Haiman inputs
 listed in [UnionFKTheorem](../StanleyConj/UnionFKTheorem.lean).
 
-A further question is whether one can compute the Tor character in
-(6) by a complex indexed by flows. The direct edges already have the
-exterior degrees, modulo the change of frame and the zero coordinates
-described above. A construction would also have to explain the
-internal edge weights, block normalizations and cancellation outside
-the margin polytope. The equality of alternating characters in (4)
-does not give such a complex.
+The [one-vertex resolution](macdonald_flow_resolution.md)
+explains the internal weights and the cancellation outside the
+margin polytope for the vertical-strip hook with $R=1$. It gives
+the minimal Tor character for the three corners of §6. A complex
+for the general block weights and for the change of frame in (6)
+remains open.
