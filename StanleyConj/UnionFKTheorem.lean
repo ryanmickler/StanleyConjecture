@@ -88,10 +88,10 @@ The fixed class `fixedClassK λ` has value `eulerK λ` at `λ` and maps to
 **Published inputs.** Haiman, *Hilbert schemes, polygraphs and the Macdonald
 positivity conjecture* (2001), arXiv:math/0010246v2, Theorem 1 and §5.1,
 p. 57, supply ordered-cover flatness. Section 3.9, equations (53), (55)–(56)
-and Theorem 2, pp. 22–23, supply the monomial fibre character. The Stacks
-Project, Lemma 10.140.2 (00TS), (1) ⇒ (4), supplies a smooth principal
-neighborhood at a regular closed point of a finite type complex algebra.
-The proof uses these three cited admissions. It proves the comparison
+and Theorem 2, pp. 22–23, supply the monomial fibre character. These are the two
+admissions. `WGASmoothAtRegular` proves the smooth neighborhood result
+at a regular closed point (Stacks Project, Lemma 10.140.2, (1) ⇒ (4)).
+The proof establishes the comparison
 with the normalized tangent-cone class by finite jets, including at
 collisions, without assuming smoothness of the union. -/
 theorem union_correspondence_k_product_eq_macdonald_j_product_holds :

@@ -17,7 +17,7 @@ note that the proof of Proposition 6.1 (`prop:ideal`) uses: `LocalRegular` (Lemm
 `NzdTransfer` (Lemma 4.2 (iii)) and `ReducedTransfer` (Lemma 4.2 (ii)), the last two with the
 proofs of Remark `rem:nocompl`, which avoid completions. It also states the geometric step
 `DimLowerBound` of the proof of Lemma 4.1 and six lemmas of the Stacks Project, as `Prop`s. In
-`WGAFlatStacks.lean`, Stacks 00NQ and 00KQ are proved, and 00MG, 00TS, 00TF and 033B are cited
+`WGAFlatStacks.lean`, Stacks 00NQ, 00KQ and 00TS (1) ⇒ (4) are proved. 00MG, 00TF and 033B are cited
 `sorry` theorems. The proofs of `NzdTransfer` and `ReducedTransfer` are in `WGAFlatT1.lean`,
 `WGAFlatT2.lean` and `WGAFlat.lean`. `LocalRegular` is proved from `DimLowerBound` in
 `WGAFlatReg41.lean`, and `DimLowerBound` is proved in `WGADimLowerBound.lean`.
@@ -225,7 +225,7 @@ def DimLowerBound : Prop :=
 
 /-! ## The cited lemmas of the Stacks Project (version ed88ff78, 14 July 2026)
 
-Each is a theorem in `WGAFlatStacks.lean` (00NQ and 00KQ proved, the other four cited `sorry`s),
+Each is available from `WGAFlatStacks.lean` (00NQ, 00KQ and 00TS proved, the other three admitted),
 whose docstring gives the tag, the number, the statement as printed and the translation into the
 Lean form. The docstrings here give the Lean form and its difference from the printed statement.
 

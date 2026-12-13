@@ -1,5 +1,5 @@
 import StanleyConj.WGAFlatDefs
-import StanleyConj.WGARegularLocal
+import StanleyConj.WGASmoothAtRegular
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 /-!
@@ -9,10 +9,11 @@ The five lemmas of the Stacks Project that the proofs of `NzdTransfer` and `Redu
 (Lemma 4.2 (iii) and (ii) of `window_germ_algebraic.tex`, by the route of its Remark `rem:nocompl`)
 cite: 00NQ, 00MG, 00TS, 00TF, 033B. A sixth, 00KQ, is used for the reduction of Lemma 4.1 to
 `DimLowerBound` (`WGAFlatReg41.lean`). 00KQ is proved here from Krull's height theorem in Mathlib,
-and 00NQ is proved in `WGARegularLocal.lean`. The other four are cited `sorry` theorems. The
-docstring of each gives the tag, the lemma number and page in the version used, the statement as
-printed, the translation into the Lean form (the `Prop` of the same name in `WGAFlatDefs.lean`),
-and, for the four `sorry` theorems, the check against the PDF.
+and 00NQ is proved in `WGARegularLocal.lean`. `WGASmoothAtRegular.lean` proves
+`stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds` by
+a local étale presentation. The three remaining admissions are 00MG, 00TF and 033B.
+Their docstrings give the source statements, the translations to the propositions
+in `WGAFlatDefs.lean` and the checks against the PDF.
 
 **Sources.**
 * The Stacks Project authors, *The Stacks Project*, chapter "Commutative Algebra" (tag 00AO),
@@ -116,39 +117,6 @@ Lean form omits that the `f_i` form a regular sequence in `S` and the flatness o
 the PDF `algebra.pdf` of the Stacks Project (text extracted with
 `pdftotext -layout`). -/
 theorem stacks_00mg_lem_flat_quotient_regular_sequence_holds : stacks_00mg_lem_flat_quotient_regular_sequence := by
-  sorry
-
-/-- **Cited: Stacks Project, Lemma 10.140.2 (tag 00TS), version ed88ff78, PDF p. 375, the
-implication (1) ⟹ (4).**
-
-*Status.* Published (the Stacks Project, chapter "Commutative Algebra"). Not a result of ours.
-
-*As printed* (quotations verbatim from the PDF). "Let k be an algebraically closed field. Let S be
-a finite type k-algebra." "Let m ⊂ S be a maximal ideal. The following are equivalent:"
-(1) "The ring S_m is a regular local ring." (2) `dim_{κ(m)} Ω_{S/k} ⊗_S κ(m) ≤ dim(S_m)`.
-(3) the same with `=`. (4) "There exists a g ∈ S, g ∉ m such that S_g is smooth over k."
-
-*Translation to `stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local`, hypothesis by hypothesis.*
-* `Field k`, `IsAlgClosed k`, `Algebra.FiniteType k S`, `m.IsMaximal`: the setting of the lemma.
-* Condition (1), written out by Definition 10.60.10 (2) (tag 00KU, p. 143): `S_m` is a Noetherian
-  local ring of some dimension `d` with `x_1, …, x_d ∈ 𝔪_{S_m}` generating `𝔪_{S_m}`. The Lean
-  hypotheses are `x : Fin d → Localization.AtPrime m` with
-  `Ideal.span (Set.range x) = maximalIdeal (Localization.AtPrime m)` and
-  `ringKrullDim (Localization.AtPrime m) = d`. Noetherianity is not a Lean hypothesis because it
-  holds: `S` is a quotient of a polynomial ring in finitely many variables over a field, and a
-  localization of a Noetherian ring is Noetherian. `ringKrullDim` is the Krull dimension of
-  Definition 10.60.2 (tag 00KE, p. 140).
-
-*Translation of the conclusion.* Condition (4): `∃ g : S, g ∉ m ∧ Algebra.Smooth k (Localization.Away g)`.
-By Proposition 10.138.13 (tag 00TN, p. 371), smoothness is equivalent to finite presentation
-and formal smoothness. The square-zero lifting property of Definition 10.138.1 (tag 00TI)
-gives `Algebra.FormallySmooth` by `Algebra.FormallySmooth.iff_comp_surjective`. Together with
-finite presentation this gives `Algebra.Smooth`. Lean uses only the implication (1) ⟹ (4).
-
-*Check.* Checked on 8 and 9 December 2026 against
-the PDF `algebra.pdf` of the Stacks Project (text extracted with
-`pdftotext -layout`). -/
-theorem stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds : stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local := by
   sorry
 
 /-- **Cited: Stacks Project, Lemma 10.137.16 (tag 00TF), version ed88ff78, PDF p. 367, for a
