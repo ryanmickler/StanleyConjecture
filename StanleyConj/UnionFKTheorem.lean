@@ -10,7 +10,10 @@ import StanleyConj.UnionFKJetComparison
 
 For finitely supported classes on Young diagrams, the normalized fixed-point
 map takes convolution along the union correspondence to ordinary multiplication
-of symmetric functions. See `union_correspondence_note.tex` (commit `a0b4982`),
+of symmetric functions. This is the K-theoretic form of Grojnowski's union theorem
+(I. Grojnowski, *Instantons and affine algebras I: the Hilbert scheme and vertex
+operators*, Math. Res. Lett. 3 (1996), 275–291, §3, Theorems 2 and 7), and the result
+is his. See `union_correspondence_note.tex` (commit `a0b4982`),
 Appendix C, Proposition C.2 and Appendix F, Theorem F.2 and Corollary F.3.
 
 ## Two computations of the same character
@@ -67,11 +70,19 @@ and tangent-cone normalization at `(u,v) = (q,t⁻¹)`. -/
 theorem unionMac : UnionMac :=
   fun P hP μ ν lam hs _ => unionMacAll P hP μ ν lam hs
 
-/-- **Statement F_K.** For any Macdonald family at `(q,t)` and any
-finitely supported classes `a` and `b` on Young diagrams,
-`toSymK P (corrProdK a b) = toSymK P a * toSymK P b`.
+/-- **Statement F_K**, the K-theoretic form of Grojnowski's union theorem. For any
+Macdonald family at `(q,t)` and any finitely supported classes `a` and `b` on Young
+diagrams, `toSymK P (corrProdK a b) = toSymK P a * toSymK P b`.
 
-*Ours, not published.* The source is `stanley/hidden_structure_2/union_correspondence_note.tex`,
+**Attribution.** The result is Grojnowski's. I. Grojnowski, *Instantons and affine
+algebras I: the Hilbert scheme and vertex operators*, Math. Res. Lett. 3 (1996), 275–291,
+§3, Theorems 2 and 7, announces without proof that the class of the union correspondence
+defines a product on the cohomology of the Hilbert schemes, and that the Fock space
+identification takes it to multiplication of symmetric functions. This theorem is its
+form in equivariant K-theory.
+
+**Source of the K-theoretic statement and its proof.** Our unpublished
+`stanley/hidden_structure_2/union_correspondence_note.tex`,
 Appendix C, equation (C.4) and Proposition C.2 (7–8 December 2026),
 and Appendix F, Theorem F.2 (commit `a0b4982`, 9 December 2026).
 See also `positivity_notes.md`, §75, Theorem 75.5 (9 December 2026).

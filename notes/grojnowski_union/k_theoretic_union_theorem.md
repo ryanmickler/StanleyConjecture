@@ -1,14 +1,16 @@
 # The K-theoretic Grojnowski union theorem
 
-**Proved in Lean, up to two theorems of Haiman.** The Lean theorem is
-[`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97).
-The union correspondence note (`union_correspondence_note.tex`, commit `a0b4982`,
-9 December 2026) states the result in Appendix C and proves it in Appendix F, Theorem F.2.
-The note and the Lean files call it Statement F_K. Grojnowski announced the cohomological
-version in 1996, and it strongly suggests the K-theoretic one. We claim no credit for the
-theorem beyond this: as far as our searches found, the union note is the first place where
-the K-theoretic product is identified with multiplication of symmetric functions. See
+**This is Grojnowski's result, not ours.** Grojnowski announced the union theorem in 1996
+(Math. Res. Lett. 3, §3, Theorems 2 and 7). The theorem below is its form in the equivariant
+K-theory of the Hilbert schemes of the plane, which his cohomological statement strongly
+suggests. We do not claim it. See
 [Grojnowski's theorem and the K-theoretic version](#grojnowskis-theorem-and-the-k-theoretic-version).
+
+**Proved in Lean, up to two theorems of Haiman.** The union correspondence note
+(`union_correspondence_note.tex`, commit `a0b4982`, 9 December 2026) writes down the
+K-theoretic form in Appendix C, where it is called Statement F_K, and gives a proof in
+Appendix F, Theorem F.2. The Lean theorem is
+[`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97).
 
 ## The statement
 
@@ -59,7 +61,7 @@ $$ n_\rho:=(-1)^{|\rho|}q^{-A(\rho)}t^{-|\rho|}. $$
 Composed with the substitution $p_k\mapsto p_k/(1-t^{-k})$, it is Haiman's identification
 of the fixed-point classes with modified Macdonald polynomials (Lemma C.1 of the note).
 
-**Theorem.** For every Macdonald family and all classes $a$ and $b$,
+**Theorem (Grojnowski, in K-theory).** For every Macdonald family and all classes $a$ and $b$,
 
 ```math
 \iota(a\star b)=\iota(a)\,\iota(b).
@@ -138,11 +140,12 @@ Theorem F.1 of the union note identifies the kernel of the restriction functor w
 structure sheaf of $\mathfrak L_{r,s}$ and shows that $\mathfrak L_{r,s}$ is Cohen–Macaulay.
 Theorem F.2 deduces the K-theoretic statement above by passing to adjoints.
 
-**Credit.** The cohomological theorem strongly suggests the K-theoretic one, so we do not
-claim the result as ours. We say only that, as far as the searches below found, the union
-note is the first place where the union product in the equivariant K-theory of the Hilbert
-schemes of the plane is identified with multiplication of symmetric functions. The name
-records Grojnowski's statement.
+**Credit.** The theorem is Grojnowski's. His cohomological statement strongly suggests the
+K-theoretic form, and we do not claim the result. The only fact recorded here is
+bibliographic: as far as the searches below found, the union note is the first place where
+the K-theoretic form, the identification of the union product in equivariant K-theory with
+multiplication of symmetric functions, is written down. The name records that the result is
+Grojnowski's.
 
 **Searches.** Searches on 6, 9 and 13 December 2026 covered the arXiv, forward citations of
 Grojnowski's paper, of Costello and Grojnowski and of Cautis and Licata (through Semantic

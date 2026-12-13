@@ -91,7 +91,9 @@ def toSymK (P : YoungDiagram → SymFun QQt) (a : YoungDiagram → QQt) : SymFun
 
 /-! ## Statement F_K and its forms -/
 
-/-- **Statement F_K** (note Appendix C). For any Macdonald family and any two finitely
+/-- **Statement F_K** (note Appendix C), the K-theoretic form of Grojnowski's union theorem
+(Grojnowski, Math. Res. Lett. 3 (1996), §3, Theorems 2 and 7, stated there in cohomology
+without proof). The result is Grojnowski's. For any Macdonald family and any two finitely
 supported classes, the normalized fixed-point map sends convolution by the union
 correspondence to multiplication of symmetric functions. The proof of Theorem F.2
 is `union_correspondence_k_product_eq_macdonald_j_product_holds` in `UnionFKTheorem.lean`. -/

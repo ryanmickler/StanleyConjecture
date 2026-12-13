@@ -12,9 +12,9 @@ are still separate files and will be combined with the main note of their folder
 ## The K-theoretic Grojnowski union theorem
 
 [`grojnowski_union/`](grojnowski_union/). Convolution along the union correspondence in
-equivariant K-theory is multiplication of integral Macdonald polynomials. Grojnowski
-announced the cohomological form in 1996. Our notes and the Lean files call the K-theoretic
-result Statement F_K. See the [guide's section](../HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem).
+equivariant K-theory is multiplication of integral Macdonald polynomials. This is
+Grojnowski's result, which he announced in cohomology in 1996. Our notes and the Lean files
+call its K-theoretic form Statement F_K. See the [guide's section](../HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem).
 
 - [The K-theoretic Grojnowski union theorem](grojnowski_union/k_theoretic_union_theorem.md): the statement, its relation
   to Grojnowski's theorem, the derivation of Claim K with two worked examples, the steps of

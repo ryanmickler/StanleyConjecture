@@ -213,7 +213,9 @@ this ideal contains 1 and the cone is empty. See [`UnionChart.lean`](StanleyConj
 
 **The K-theoretic Grojnowski union theorem.** Matching the fixed point of each partition $\rho$ with the integral
 form $J_\rho$, suitably normalized, turns convolution along $\mathfrak L$ into
-multiplication of symmetric functions. As a result the pairings are invariants of the cone. Write
+multiplication of symmetric functions. This is Grojnowski's union theorem in equivariant
+K-theory, and the result is his ([below](#the-k-theoretic-grojnowski-union-theorem)). It makes
+the pairings invariants of the cone. Write
 $n(\rho)=\sum_{i\ge 1}(i-1)\rho_i$ and $\rho'$ for the transpose of $\rho$. The equivariant
 K-polynomial of the cone, the numerator of the torus-graded Hilbert series of its
 coordinate ring, gives the Macdonald pairing,
@@ -282,7 +284,7 @@ products of hooks with positive multiplicities
 
 ### The K-theoretic Grojnowski union theorem
 
-**Proved, up to two cited results.** A class here is a finitely supported function on
+**Grojnowski's result, proved in Lean up to two cited results.** A class here is a finitely supported function on
 partitions with values in $\mathbb Q(q,t)$. It records the restrictions to the torus-fixed
 points of a class in the equivariant K-theory of the Hilbert schemes. The class
 $\delta_\rho$ of the point $I_\rho$ has the value $E_\rho$, the cotangent Euler factor, at
@@ -296,21 +298,22 @@ says that for every Macdonald family and all classes $a$ and $b$,
 \iota(a\star b)=\iota(a)\,\iota(b).
 ```
 
-Grojnowski announced the cohomological form in 1996. In *Instantons and affine algebras I:
-the Hilbert scheme and vertex operators*, Math. Res. Lett. 3 (1996), §3, Theorem 2, he states
+The result is Grojnowski's, not ours. He announced it in cohomology in 1996. In *Instantons
+and affine algebras I: the Hilbert scheme and vertex operators*, Math. Res. Lett. 3 (1996),
+§3, Theorem 2, he states
 without proof that the class of the union correspondence defines a product on the homology
 of the Hilbert schemes of a surface. Costello and Grojnowski restate it in
 [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.1. For the plane,
 with the fixed points identified with Jack polynomials, this is the **Grojnowski union
 theorem**, Statement F of the union note, which Lean proves as `UnionCorr.statementF` from
-the two admissions of the Jack formula above. The cohomological theorem strongly suggests the
-K-theoretic one, and we claim no credit for the K-theoretic statement. Grojnowski's Theorem 2
-already gives a Hopf algebra structure on the topological K-theory of the Hilbert schemes of a
-projective surface, but it does not identify the product with multiplication of symmetric
-functions. As far as our searches found, the union correspondence note is the first place
-where the product in the equivariant K-theory of the Hilbert schemes of the plane is
-identified with multiplication of symmetric functions. The note,
-Appendix F, and the Lean files (`UnionFK*`) call it Statement $F_K$.
+the two admissions of the Jack formula above. The theorem of this section is the same
+statement in equivariant K-theory, which the cohomological one strongly suggests, and we do
+not claim it. Grojnowski's Theorem 2 already gives a Hopf algebra structure on the
+topological K-theory of the Hilbert schemes of a projective surface, but it does not
+identify the product with multiplication of symmetric functions. As far as our searches
+found, the union correspondence note is the first place where this K-theoretic form is
+written down. The note, Appendix F, and the Lean files (`UnionFK*`) call it Statement
+$F_K$.
 [Grojnowski's theorem and the K-theoretic version](notes/grojnowski_union/k_theoretic_union_theorem.md#grojnowskis-theorem-and-the-k-theoretic-version)
 compares the two and lists the searches of the literature.
 
