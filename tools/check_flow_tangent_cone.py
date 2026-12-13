@@ -571,6 +571,7 @@ def check_square():
     value = evaluate(numerator)
     assert value == Fraction(8377600, 3) and value*Fraction(18603, 56) == 927669600
     print("Square Laurent identity verified, numerator at q=2, t=3", value)
+    return templates
 
 
 if __name__ == "__main__":
