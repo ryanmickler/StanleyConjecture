@@ -37,8 +37,7 @@ uses the Horn inequalities and the fixed-point induction of
 `notes/smoothness_horn_resolvent.md`, §§1–4 (11 December 2026).
 
 **Admitted inputs.** The proof of `unionMac` in `UnionFKTheorem.lean` uses
-Haiman (2001), Theorems 1 and 2, and Stacks Project Lemma 10.140.2
-(00TS), (1) ⇒ (4). The Jack argument through `StanleySmoothJack`
+Haiman (2001), Theorems 1 and 2. The Jack argument through `StanleySmoothJack`
 also uses two admissions in `UnionJackTheorem.lean`. The first gives the product of stratum
 classes from the union note, Theorem A.2. The second combines Nakajima's fixed-point theorem
 with the note's identification of his map with `Ψ ∘ ς` (Proposition A.5 and Theorem A.6).

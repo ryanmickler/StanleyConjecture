@@ -7,8 +7,9 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 Proves parts (ii) and (iii) of Lemma 4.2 of `window_germ_algebraic.tex` (version of 8 December 2026,
 ours, unpublished, called the note below) by the route of Remark `rem:nocompl`, in the forms
 `ReducedTransfer` and `NzdTransfer` (`WGAFlatDefs.lean`) used by the proof of Proposition 6.1. The
-cited inputs are the five lemmas of the Stacks Project in `WGAFlatStacks.lean` (Stacks Project,
+proof uses five lemmas of the Stacks Project in `WGAFlatStacks.lean` (Stacks Project,
 version of 14 July 2026: Lemmas 10.106.3, 10.99.3, 10.140.2, 10.137.16, 10.163.7).
+The library proves the forms of 00NQ and 00TS used here. It admits 00MG, 00TF and 033B.
 
 * `nzdTransfer : NzdTransfer` (`WGAFlatT1.lean`), from Stacks 00NQ and 00MG.
 * `reducedTransfer : ReducedTransfer`, from `reducedTransfer_of_isAlgClosed` (`WGAFlatT2.lean`;

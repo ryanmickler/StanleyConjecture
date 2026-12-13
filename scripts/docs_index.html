@@ -158,8 +158,8 @@
     next row vector increases the rank. The relation space is independent of the cuts,
     so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same labelled diagram</a>.
     <a href="../stanley_honeycomb_explorer.html">Follow the rank calculation</a>.</p>
-  <p class="status">The proofs use <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">six cited results admitted with <code>sorry</code></a>.
-    Three enter the K-theoretic comparison. The other three concern Horn inequalities,
+  <p class="status">The proofs use <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">five cited results admitted with <code>sorry</code></a>.
+    Two enter the K-theoretic comparison. The other three concern Horn inequalities,
     flag sections and stretching.</p>
 </section>
 
@@ -168,8 +168,11 @@
   <p><a href="lean:stanley1989_conj_8_3_nonnegativity">Conjecture 8.3</a> asks whether the
     Jack pairing has nonnegative integer coefficients in α. At multiplicity one this
     follows from 8.5 because every Jack hook has nonnegative coefficients.
-    The <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
-    allows any μ and λ and every k ≥ 0. Its difficulty is already visible for
+    The <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
+    allows any μ and λ and every k ≥ 0. It uses no admissions. For c &gt; 1,
+    <a href="lean:SymFun.jack_nonneg_of_bdd">setting γ = 0</a> in the normalized
+    Macdonald expansion proves the Jack result. Double Pieri gives the other cases.
+    Its difficulty is already visible for
     μ = ν = (2, 1) and λ = (3, 2, 1). Here c = 2. A single hook product cannot work,
     since at <a href="lean:UnionCorr.StanleySum.jackAtOne_holds">α = 1</a> it would give
     the ordinary hook product only once, whereas the pairing gives twice that product.</p>
@@ -265,9 +268,9 @@
     This proves <a href="lean:UnionCorr.Zeta.Assembly.isNat_PCat">nonnegativity of the remaining factor</a>,
     which completes the <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds">geometric case</a>.
     The five cases exhaust the possibilities for the hook family.</p>
-  <p class="status">Only the geometric case uses
-    <a href="repo:HIGHLIGHTS.md#stanleys-conjectures">nine admissions</a>.
-    Six are external results on multidegrees and commutative algebra. Three include
+  <p class="status">The independent <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">geometric proof</a> uses
+    <a href="repo:HIGHLIGHTS.md#stanleys-conjectures">eight admissions</a>.
+    Five are external results on multidegrees and commutative algebra. Three include
     local arguments on nested charts, stratum multiplication and the Jack fixed-point map.
     Nonnegativity for general triples remains open.</p>
 </section>
@@ -463,7 +466,7 @@
     <a href="lean:UnionCorr.unionMacAll">cone formula at all matching sizes</a>
     and hence <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">Statement F<sub>K</sub></a>.
     The <a href="repo:notes/haiman_isospectral_product.md">proof of the comparison</a>
-    explains the three cited inputs. We use this calculation twice in 8.5, first
+    explains the two cited inputs. We use this calculation twice in 8.5, first
     to locate the monomial point and then to evaluate the linear cone there.</p>
   <h3>Jack · Change the basis before localizing</h3>
   <p>Start instead with classes of stratum closures indexed by partitions.

@@ -273,13 +273,14 @@ The next check is CI on [PR #28](https://github.com/ryanmickler/StanleyConjectur
 
 ## Handoff
 
-The [six remaining inputs](smoothness_clifford.md#remaining-admissions)
-are Haiman’s two theorems, Stacks 00TS, Fulton’s Horn criterion,
+The [five remaining inputs](smoothness_clifford.md#remaining-admissions)
+are Haiman’s two theorems, Fulton’s Horn criterion,
 Belkale’s flag sections and Knutson–Tao–Woodward’s stretching theorem.
 The linked list gives their full names and sources. All are external.
 They occur in (S), both forms of 8.5, the canonical diagram and the
 [Ben Dali–D’Adderio hook proof](bdd_hook21.md#proof-dependencies-and-checks).
-The independent Jack hook proof still uses nine admissions. There are
+The [proof of 00TS](hook_proof_and_00ts.md) leaves eight admissions in the
+independent Jack proof. The combined proof of the same result has none. There are
 no new admissions or unresolved hypotheses from the comparison.
 
 Review the input order, the reversed output gaps in the pattern count,

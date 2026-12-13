@@ -24,6 +24,9 @@ namespace Highlights
 /-- The highlighted declarations, by full name or by the last component. -/
 def highlights : List String :=
   [ -- Stanley's Conjecture 8.3 and 8.5
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri",
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd",
+    "SymFun.jack_nonneg_of_bdd",
     "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
     "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
     "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds",
@@ -31,6 +34,7 @@ def highlights : List String :=
     "UnionCorr.Zeta.HookFan.WindowExpansion_holds",
     "stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family",
     "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists",
+    "UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds",
     "UnionCorr.StanleySmooth.statementS_holds",
     "UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds",
     "UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds",
@@ -157,6 +161,8 @@ def highlights : List String :=
     "mickler_2606_17822v3_lem_8_skew_sum_dual_laurent",
     -- the geometry
     "unionJack",
+    "UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology",
+    "UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS",
     "torEuler_eq_corrRestrK",
     "coefK_eq_shiftedLR",
     "unionMacAll",

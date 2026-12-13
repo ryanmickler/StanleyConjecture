@@ -43,33 +43,33 @@ Each group builds on the preceding commits. Import
   and `ShiftedStrongStanley`, together with the umbrella import and
   dependency snapshot. `ShiftedJack.Incidence.simultaneous` prescribes the
   effective hooks at any common addable site of an ordinary multiplicity-one
-  triple, using the six geometric inputs below. The same diagram works
+  triple, using the five geometric inputs below. The same diagram works
   for the Jack and Macdonald pairings. The final theorem
   `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds`
   assumes an ordinary monic Jack family and shifted Schur multiplicity one.
   It gives exactly one factor per cell, with as many upper hooks as output
-  cells and as many lower hooks as input cells. It uses all eight inputs.
+  cells and as many lower hooks as input cells. It uses all seven inputs.
 - This effort also owns the proof note, `checks/shifted_schur.py`, and
   the corresponding entries in the README, catalog, highlights and project metadata.
 
 ## Published inputs
 
-All eight transitive admissions are cited results. The [ordinary proof
+All seven transitive admissions are cited results. The [ordinary proof
 handoff](smoothness_clifford.md#remaining-admissions) gives the source
-locations for the last six. There are no admitted local results.
+locations for the last five. There are no admitted local results.
 
 - `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr` is the only new admission. [Molev, v3, Theorem 2.1 and (2.2), pp. 6–7](https://arxiv.org/pdf/0704.0065v3#page=7) and [Corollary 2.9, p. 13](https://arxiv.org/pdf/0704.0065v3#page=13) give input symmetry of the double sum and its ordinary value in top degree.
 - `ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part` supplies the leading part of the shift from [Lassalle, v2, §3, Theorem and Proposition 2, pp. 7–8](https://arxiv.org/pdf/math/0703487v2#page=7).
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` gives flatness of the ordered chart.
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre` gives the fibre character.
-- `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds` gives a smooth neighborhood of a regular closed point.
 - `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` gives the Horn criterion.
 - `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections` supplies sections and incidence evaluations.
 - `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch` gives positive stretching at multiplicity one.
 
 The [comparison with Axiom Math](enumerative_combinatorics.md) proves simultaneous
 transposition and the row-union bound. This reduces the shifted theorem's
-published inputs from ten to eight.
+published inputs from ten to eight. The [proof of Stacks 00TS](hook_proof_and_00ts.md)
+reduces the count to seven.
 
 ## Verification and next step
 
@@ -79,7 +79,7 @@ published inputs from ten to eight.
   `python3 scripts/sorry_report.py --strict` passed. At the original check the library had
   23 direct admissions, 20 cited and three published with a local part.
 - `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` confirmed
-  the dependencies above. `lake env lean scripts/Highlights.lean`
+  the dependencies at that commit. `lake env lean scripts/Highlights.lean`
   matched `scripts/highlights.expected`.
 - `python3 -B checks/shifted_schur.py --max-output 10` verified 50,785
   ordered triples and 488,132 tableaux. The 721 common-corner deletions

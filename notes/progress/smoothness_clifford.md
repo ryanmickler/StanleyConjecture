@@ -34,20 +34,18 @@ available earlier, from `StanleyConj.SmoothTangentCriterion` and
 | --- | --- | --- |
 | `StanleyConj.SmoothUnionGraph` | `UnionCorr.StanleySmooth.chart_points_of_chartIdealT_le_ker` projects a solution of the three chart equations over any commutative complex algebra. | None |
 | `StanleyConj.SmoothHornFixedColumns` | `UnionCorr.StanleySmooth.Horn.XFixedTriple.components` projects the fixed-point condition onto the three factors. | None |
-| `StanleyConj.SmoothHornDetection` | `UnionCorr.StanleySmooth.Horn.onUnion_of_one` gives monomial membership from Schur multiplicity one. | The three inputs to `F_K` |
+| `StanleyConj.SmoothHornDetection` | `UnionCorr.StanleySmooth.Horn.onUnion_of_one` gives monomial membership from Schur multiplicity one. | The two inputs to `F_K` |
 | `StanleyConj.SmoothHornInduction` | `UnionCorr.StanleySmooth.Horn.FixedSplit.coeff_bounds` bounds both positive coefficients by the coefficient of the row union. | None |
 
 ## Remaining admissions
 
-Each final declaration uses these six published inputs. The first three
+Each final declaration uses these five published inputs. The first two
 come from the [F_K proof](fk.md). No unpublished result is admitted.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.
 - [Haiman v2, Theorem 2 and §3.9, (53), (55)–(56)](https://arxiv.org/pdf/math/0010246v2#page=22) gives the monomial fibre character.
   The admitted declaration is `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
-- [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) gives a smooth neighborhood at a regular closed point.
-  The admitted declaration is `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`.
 - [Fulton v3, (10), Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) characterizes Schur positivity by the Horn inequalities.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`.
 - [Belkale v1, Definition 2.4, (2.2) and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) gives the sections, the incidence test and diagonal evaluations. The matrix formulation uses [Fulton v3, (21)–(23) and Proposition 3](https://arxiv.org/pdf/math/9908012v3#page=16) for the Schur multiplicity.

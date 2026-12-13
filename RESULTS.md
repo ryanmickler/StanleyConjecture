@@ -27,14 +27,18 @@ Here `c` is the Schur coefficient.
 
 [<img src="docs/hook-cases.svg" alt="The five skew shapes have Schur coefficients 0, 1, 2, 1 and 0" width="520">](HIGHLIGHTS.md#five-skew-shapes)
 
-The geometric case uses **nine admissions**. Six are external results. Three include
+[`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`](StanleyConj/Hook21Combined.lean)
+has **no admissions**. At multiplicity greater than one it specializes the normalized
+Macdonald expansion. At multiplicity zero or one it uses Jack double Pieri.
+
+The independent geometric proof uses **eight admissions**. Five are external results. Three include
 arguments from our notes about nested pairs in charts, the product of stratum classes
 and the Jack fixed-point formula. The other cases use no admissions.
 
 [`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`][hook21]
 
 R. P. Stanley states the conjecture for all triples in [*Some combinatorial properties of Jack symmetric functions*][stanley],
-Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+Conjecture 8.3, p. 110. [Both proofs and their dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 
 ### Macdonald nonnegativity for the hook family
 
@@ -49,7 +53,7 @@ Schur multiplicity.
 [`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L77)
 
 The [proof at Schur multiplicity above one](notes/bdd_hook_fan.md#lean-proof-map)
-has no admissions. The other cases use the [six cited inputs of the
+has no admissions. The other cases use the [five cited inputs of the
 multiplicity-one theorem](HIGHLIGHTS.md#stanleys-conjecture-85).
 
 ### Conjecture 8.5
@@ -57,8 +61,8 @@ multiplicity-one theorem](HIGHLIGHTS.md#stanleys-conjecture-85).
 When the Schur coefficient is one, the integral Jack pairing is a product of one
 hook per box of the three diagrams. [Stanley's statement][85-statement] requires
 as many upper hooks as boxes in the output partition and the same number of lower
-hooks. All five proofs use [six published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
-including the three in [Statement F_K](#the-k-theoretic-product-identity).
+hooks. All five proofs use [five published inputs](HIGHLIGHTS.md#stanleys-conjecture-85),
+including the two in [Statement F_K](#the-k-theoretic-product-identity).
 
 [<img src="docs/six-hooks.svg" alt="The same six hooks give the Macdonald and Jack pairings for (1), (2) and (2,1)" width="450">](HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
 
@@ -115,7 +119,7 @@ includes the two-center lift and independence of the cuts and padding.
 [`UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)
 proves necessity from the Macdonald identity without admissions.
 [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
-proves existence and the converse using the [six published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+proves existence and the converse using the [five published inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 of the multiplicity-one proof.
 
 ## Jack and Macdonald polynomials
@@ -175,8 +179,8 @@ the corresponding weight-zero diagram. These Lean theorems have **no `sorry` dep
 
 The [shifted strong Stanley theorem](StanleyConj/ShiftedStrongStanley.lean)
 proves [Alexandersson–Mickler, v3, Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
-with the monic product convention. Its [eight published inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
-include the six used for ordinary Stanley 8.5.
+with the monic product convention. Its [seven published inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+include the five used for ordinary Stanley 8.5.
 The [normalization proof](StanleyConj/ShiftedNormalization.lean) explains
 the two distinct input factors in the denominator and checks a counterexample
 to the repeated factor in the displayed change of basis.
@@ -246,9 +250,10 @@ every Macdonald family and all finitely supported classes. At matching sizes,
 [`UnionCorr.coefK_eq_shiftedLR`][fk-coefficient] identifies the geometric coefficient
 with the top-degree coefficient in the shifted integral Macdonald product.
 
-The proof uses **three cited results**. Ordered-cover flatness and smoothness near a
-regular point of the ambient chart enter the [Tor comparison][fk-comparison].
-Haiman’s monomial fibre character gives the symmetric-function evaluation.
+The proof uses **two cited results** from Haiman. Flatness of the ordered cover
+enters the [Tor comparison][fk-comparison]. The monomial fibre character gives
+the symmetric-function evaluation. Lean proves the [smoothness criterion for
+the ambient chart](StanleyConj/WGASmoothAtRegular.lean) without admissions.
 The [pointwise comparison][fk-pointwise] converts equality of these traces into
 equality of coefficients. See the [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
 and [citations](notes/haiman_isospectral_product.md#published-inputs).
@@ -257,7 +262,7 @@ The Lean links in this subsection use the current checkout.
 Lean proves [the equivalence][fk-iff] of F_K with Claim K and off-union vanishing
 without `sorry`. [`UnionCorr.unionMacAll`][fk-all] gives the tangent-cone formula
 at all matching triples and [`UnionCorr.unionMac`][union-mac] restricts it to the
-correspondence. [`UnionCorr.offUnionVanish`][union-vanish] uses the same three
+correspondence. [`UnionCorr.offUnionVanish`][union-vanish] uses the same two
 cited inputs, through the ordered resolution and the Hall pairing. Off the
 correspondence the derived fibre vanishes, so the finite-jet calculation is unnecessary.
 
