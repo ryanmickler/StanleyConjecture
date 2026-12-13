@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripGroup
 /-!
 # Reduction to the action on A
 
-In §3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026), the component
+In §3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026), the component
 argument gives several invariant spaces. It suffices to determine the action
 on A. Once A is fixed, the two arcs, the first component and singular
 adjugates force all other zero blocks. No presentation of the ideal is needed.

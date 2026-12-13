@@ -4,7 +4,7 @@ import StanleyConj.HoneycombTwoCenter
 # Assembling tangent vectors on separate supports
 
 This is the direction of the product construction needed by §3 of
-`notes/stanley_honeycomb_hooks.md` (6d4d077). Given two families on
+`notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077). Given two families on
 a reduced base, form the three unions on determinant opens and test
 the reduced parent equations on the dense open of disjoint graphs.
 -/

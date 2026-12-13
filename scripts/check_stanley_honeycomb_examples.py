@@ -1,4 +1,4 @@
-"""Reproduce the five examples in notes/stanley_honeycomb_examples.md.
+"""Reproduce the five examples in notes/stanley_8_5/canonical_diagram/examples.md.
 
 Run python3 -B scripts/check_stanley_honeycomb_examples.py from the repository.
 The examples use the binary boundary rule, with no root density shortcut.
@@ -37,7 +37,8 @@ CASES = [
     ("A dependent first box", EXTENDED, [[0, 0, 1], [0, 1, 2], [2]], (1, 1), "ULU"),
 ]
 
-READER = Path(__file__).resolve().parents[1] / "notes" / "stanley_honeycomb_explorer.html"
+READER = (Path(__file__).resolve().parents[1] / "notes" / "stanley_8_5" / "canonical_diagram"
+          / "explorer.html")
 
 
 @cache
@@ -229,7 +230,7 @@ def example(name, tree, rows, focus, letters, sage=False):
         classes.append(dict(pair=[a, leg], rows=list(map(row_name, kept)), cells=cells,
                             forms=[{row_name(k): v[k] for k in sorted(v)} for v in equations]))
     # Check the physical summary and every displayed dimension table.
-    guide = READER.with_name("stanley_honeycomb_examples.md").read_text(encoding="utf8")
+    guide = READER.with_name("examples.md").read_text(encoding="utf8")
     number = next(k for k, case in enumerate(CASES, 1) if case[0] == name)
     labels = ["/".join("".join(physical[s, i, j] for j in range(d))
                        for i, d in enumerate(shape)) for s, shape in enumerate(boundary)]

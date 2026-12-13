@@ -1,6 +1,6 @@
 # The shifted strong Stanley conjecture
 
-**12 December 2026** [The Lean theorem](../StanleyConj/ShiftedStrongStanley.lean)
+**12 December 2026** [The Lean theorem](../../StanleyConj/ShiftedStrongStanley.lean)
 proves the monic form of Alexandersson–Mickler Conjecture 4.1. There
 are two cases. In top degree use Stanley 8.5. In positive defect,
 multiplicity one determines a unique common corner. Deleting it reduces
@@ -8,7 +8,7 @@ the problem to an ordinary multiplicity-one triple. The main geometric
 step is to prescribe all hooks affected by the deletion in a single
 ordinary diagram.
 
-The proof has [seven cited inputs](progress/shifted_strong_stanley.md#published-inputs).
+The proof has [seven cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
 The Schur classification uses only Molev. The Jack deletion identity
 uses only Lassalle. The simultaneous prescription uses the five
 published inputs of the ordinary proof. We give the mathematical
@@ -27,7 +27,7 @@ Let $P^\#_\rho$ be the monic shifted Jack function with top part $P_\rho$,
 and set $J^\#_\rho:=H_\rho P^\#_\rho$. For $T=(\mu,\nu;\lambda)$ set
 $n:=|\lambda|$ and $d:=|\mu|+|\nu|-n$. For ordinary Jacks the norm formula is $\langle J_\rho,J_\rho\rangle_\alpha=j_\rho$
 (Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
-VI (10.16), (10.21)–(10.22), [Lean proof](../StanleyConj/JackLimitMain.lean)).
+VI (10.16), (10.21)–(10.22), [Lean proof](../../StanleyConj/JackLimitMain.lean)).
 The two product coefficients and the norm-cleared quantity are
 
 $$ P^\#_\mu P^\#_\nu=\sum_\lambda c^{\#,\lambda}_{\mu\nu}P^\#_\lambda,\qquad J^\#_\mu J^\#_\nu=\sum_\lambda d^{\#,\lambda}_{\mu\nu}J^\#_\lambda, $$
@@ -71,17 +71,17 @@ $$ [s_{\lambda-b}]\,s_{\mu-b}s_{\nu-b}=1. $$
 In that case the common removable box is unique. If $d<0$ the product
 coefficient is zero by degree. For $d=0$ passage to the highest
 homogeneous part gives the ordinary case of Stanley 8.5, proved in
-[the smoothness argument](smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product).
+[the smoothness argument](../stanley_8_5/smoothness_and_8_5.md#4-smoothness-and-stanleys-product).
 Sections 2–4 prove the remaining assertions.
 
-[ShiftedNormalization](../StanleyConj/ShiftedNormalization.lean) proves
+[ShiftedNormalization](../../StanleyConj/ShiftedNormalization.lean) proves
 the monic product expansion, the formula for the norm-cleared coefficient
 and the counterexample at one. In the formal statement, the shifted Schur
 coefficient at one is defined by Molev’s specialized tableau formula in
 §2. The identification with shifted Schur multiplication uses his
 Corollary 3.3. We do not take a rational-function limit of shifted Jacks
 inside Lean. The shifted Jack product itself uses
-[degree projections](../StanleyConj/ShiftedJack.lean) as in Mickler,
+[degree projections](../../StanleyConj/ShiftedJack.lean) as in Mickler,
 [*Congruences of shifted Jack Littlewood–Richardson coefficients*, v3,
 §§2.1–2.3, pp. 5–7](https://arxiv.org/html/2606.17822v3#S2.SS1).
 
@@ -208,10 +208,10 @@ In particular, for any multiplicity at defect one with a common corner,
 
 $$ C(T)=[s_\gamma]\,s_\eta s_\beta. $$
 
-[ShiftedTableau](../StanleyConj/ShiftedTableau.lean) proves the bar moves.
-[ShiftedMolev](../StanleyConj/ShiftedMolev.lean) proves finiteness,
+[ShiftedTableau](../../StanleyConj/ShiftedTableau.lean) proves the bar moves.
+[ShiftedMolev](../../StanleyConj/ShiftedMolev.lean) proves finiteness,
 positivity of each specialized factor and uniqueness of the corner.
-[ShiftedSchurCut](../StanleyConj/ShiftedSchurCut.lean) proves the bijection
+[ShiftedSchurCut](../../StanleyConj/ShiftedSchurCut.lean) proves the bijection
 and the equivalence in §1. Lean uses zero-based labels and coordinates.
 Subtracting one from both coordinates leaves the difference index unchanged.
 
@@ -259,14 +259,14 @@ interval from $\nu$ to $\lambda$ the second factor vanishes. Within it,
 $b$ is removable and $J^\#_\theta(\rho-b)=0$ by extra vanishing.
 This also treats an empty interval.
 
-[ShiftedOneBox](../StanleyConj/ShiftedOneBox.lean) proves extra vanishing
+[ShiftedOneBox](../../StanleyConj/ShiftedOneBox.lean) proves extra vanishing
 using the one-box Pieri identity and the action of multiplication by
-the first power sum on shifted values. [ShiftedDifference](../StanleyConj/ShiftedDifference.lean)
+the first power sum on shifted values. [ShiftedDifference](../../StanleyConj/ShiftedDifference.lean)
 proves the degree calculation. In Lean the variables are translated by
-$N/\alpha$ to match the interpolation nodes. [ShiftedJackTop](../StanleyConj/ShiftedJackTop.lean)
+$N/\alpha$ to match the interpolation nodes. [ShiftedJackTop](../../StanleyConj/ShiftedJackTop.lean)
 uses Lassalle, [*A positivity conjecture for Jack polynomials*, v2,
 §3, Theorem and Proposition 2, pp. 7–8](https://arxiv.org/pdf/math/0703487v2#page=7),
-to identify the projected leading term. [ShiftedCutProjection](../StanleyConj/ShiftedCutProjection.lean)
+to identify the projected leading term. [ShiftedCutProjection](../../StanleyConj/ShiftedCutProjection.lean)
 applies this to the product after the difference.
 
 For $\theta=\mu$ the new product has degree at most $n$. Taking its top
@@ -324,10 +324,10 @@ $H'_\lambda/H'_\gamma$ times $R(\lambda)/R(\gamma)$ to change the
 output row hooks to lower hooks. The corner factors excluded from
 $R$ are one on the input and $\alpha$ on the output.
 
-[ShiftedDerivative](../StanleyConj/ShiftedDerivative.lean) gives the
-first ratio. [ShiftedCutPieri](../StanleyConj/ShiftedCutPieri.lean)
-and [ShiftedCutTransfer](../StanleyConj/ShiftedCutTransfer.lean) prove the
-chain comparison by induction with vertical Pieri. [ShiftedJackCut](../StanleyConj/ShiftedJackCut.lean)
+[ShiftedDerivative](../../StanleyConj/ShiftedDerivative.lean) gives the
+first ratio. [ShiftedCutPieri](../../StanleyConj/ShiftedCutPieri.lean)
+and [ShiftedCutTransfer](../../StanleyConj/ShiftedCutTransfer.lean) prove the
+chain comparison by induction with vertical Pieri. [ShiftedJackCut](../../StanleyConj/ShiftedJackCut.lean)
 combines them in `ShiftedJack.pairing_common_corner`, proving (1).
 
 ## 4. Making the ordinary diagram compatible with the deletion
@@ -354,7 +354,7 @@ $\eta,\beta\subseteq\gamma$.
 
 **The ordinary input.** At the monomial triple of the three ideals
 the union correspondence is smooth by
-[Statement (S)](../StanleyConj/SmoothHornFinal.lean#L29).
+[Statement (S)](../../StanleyConj/SmoothHornFinal.lean#L29).
 Write $V$ for the tangent space of the ambient product of Hilbert
 schemes and $W$ for the tangent space of the correspondence. For each
 arm and leg pair $(a,\ell)$ put
@@ -370,14 +370,14 @@ the following upper and lower counts in this class,
 $$ n_{U}=N-\dim W_u,\qquad n_{L}=N-\dim W_v,\qquad n_{U}+n_{L}=N. $$
 
 Indeed the Lagrangian identity gives $\dim W_u+\dim W_v=N$.
-The [tangent multiplicity theorem](../StanleyConj/SmoothOneHook.lean#L912)
-and the [lower count formula](../StanleyConj/HoneycombTangent.lean#L68)
-give $n_{L}=\dim W_u$. The [canonical counts theorem](../StanleyConj/SmoothArmLeg.lean#L268)
+The [tangent multiplicity theorem](../../StanleyConj/SmoothOneHook.lean#L912)
+and the [lower count formula](../../StanleyConj/HoneycombTangent.lean#L68)
+give $n_{L}=\dim W_u$. The [canonical counts theorem](../../StanleyConj/SmoothArmLeg.lean#L268)
 allows **any** assignment with those counts. Here and throughout
 we count the hooks in the integral pairing. This includes the flip
 of the output state in the library's diagram convention. The ordinary
 results and their five published inputs are listed in the
-[smoothness handoff](progress/smoothness_clifford.md#remaining-admissions).
+[smoothness handoff](../progress/smoothness_clifford.md#remaining-admissions).
 
 **Incidence at first order.** Write $I_\sigma$ for the monomial ideal
 with standard monomials indexed by the diagram $\sigma$. In the union
@@ -388,13 +388,13 @@ reductions of $m$ agree between those charts on $W$. Indeed reduce
 first modulo the output ideal and then modulo the input ideal. At the
 monomial point the first reduction is zero and the second fixes every
 common standard monomial. Differentiating this composite proves the
-claim. [ShiftedIncidence](../StanleyConj/ShiftedIncidence.lean) proves
+claim. [ShiftedIncidence](../../StanleyConj/ShiftedIncidence.lean) proves
 it even for a source far beyond the boundary of the input.
 
 **Three directions in the ambient space.** Fix $(a,\ell)$. Each
 prescribed input row contains at most one cell of this type. The same
 holds for the output column. For every such cell in row $r$ and column
-$k$, use the [column tangent vector](../StanleyConj/HoneycombColumn.lean)
+$k$, use the [column tangent vector](../../StanleyConj/HoneycombColumn.lean)
 of weight $u$ in that factor. Its border coefficient is one from the
 monomial just beyond row $r$ to the last cell of column $k$. It vanishes
 at sources of column at most $k+a$. This is a chart tangent since the
@@ -411,8 +411,8 @@ the end of column $j$, belongs to the first input too. With that input
 zero, incidence sets the output scalar to zero. Empty selections
 contribute no directions.
 
-[ShiftedProbes](../StanleyConj/ShiftedProbes.lean) and
-[ShiftedCapacity](../StanleyConj/ShiftedCapacity.lean) thus give a
+[ShiftedProbes](../../StanleyConj/ShiftedProbes.lean) and
+[ShiftedCapacity](../../StanleyConj/ShiftedCapacity.lean) thus give a
 subspace disjoint from $W_u$ of dimension the prescribed upper count.
 That count is at most $n_{U}$. Transpose all three diagrams. Swapping
 coordinates sends the complementary tangent weight into the transposed
@@ -423,7 +423,7 @@ This is exactly the original lower demand.
 In each class choose a set of $n_{L}$ boxes containing all prescribed
 lower boxes and disjoint from all prescribed upper boxes. This is
 possible by the two bounds and disjointness of the affected row and
-column. [ShiftedAssignment](../StanleyConj/ShiftedAssignment.lean)
+column. [ShiftedAssignment](../../StanleyConj/ShiftedAssignment.lean)
 proves that the resulting assignment realizes the ordinary Jack and
 Macdonald products simultaneously. ∎
 
@@ -442,7 +442,7 @@ when the reduced triple consists of three empty shapes. ∎
 ## 5. Independent finite check
 
 Run `python3 -B checks/shifted_schur.py --max-output 10` at the repository
-root. [The script](../checks/shifted_schur.py) compares the tableau
+root. [The script](../../checks/shifted_schur.py) compares the tableau
 formula with triangular evaluation of the determinants in
 Okounkov–Olshanski, [*Shifted Schur functions*, v1, (0.3), p. 3](https://arxiv.org/pdf/q-alg/9605042v1#page=3).
 It also computes the ranks of the incidence equations directly from

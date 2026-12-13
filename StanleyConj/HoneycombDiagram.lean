@@ -3,7 +3,7 @@ import StanleyConj.HoneycombBasis
 /-!
 # The greedy Stanley diagram
 
-This is the choice of boxes in `notes/stanley_honeycomb_formula.md`
+This is the choice of boxes in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (6d4d077, §The formula). The count theorem uses only the tree. The
 product comparison also needs the identification of the row codimensions
 with the tangent dimensions. We give the exact criterion in both directions.

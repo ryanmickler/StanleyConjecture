@@ -14,7 +14,7 @@ No further Littlewood–Richardson coefficients enter the calculation.
 **12 December 2026.** On `codex/stanley-arm-leg`, proof commit
 `7b6c8b8be7704658bb1de3880131cf4c306a1005` determines every effective
 upper and lower count from the three partitions at Schur multiplicity one.
-The [calculation](../stanley_arm_leg_counts.md) uses monomial Gram matrices
+The [calculation](../stanley_8_5/canonical_diagram/arm_leg_counts.md) uses monomial Gram matrices
 and finite polynomial divisions. It applies to common Jack and Macdonald
 diagrams. The Jack identity alone is outside the uniqueness claim.
 
@@ -28,7 +28,7 @@ The branch includes `main` through `28375a8`. The binary diagram theorem
 and the hypotheses of Statement (S) are unchanged.
 
 - `lake build` completed all 9,298 jobs. The three Lean examples in the
-  [proof guide](../stanley_honeycomb_proof.md#what-the-theorem-says) elaborated.
+  [proof guide](../stanley_8_5/canonical_diagram/proof_guide.md#what-the-theorem-says) elaborated.
 - `#print axioms` and `#sorry_deps` checked the five additions to
   `scripts/Highlights.lean`. The necessity theorem has no admissions.
   The canonical count theorem, the product, independence and the count
@@ -76,7 +76,7 @@ Import `StanleyConj.SmoothArmLeg` at the proof commit for the following results.
 - `UnionCorr.StanleySmooth.macPair_eq_value_iff_armLegCount` gives the converse when the Schur coefficient is one.
 - `UnionCorr.StanleySmooth.canonical_arm_leg_counts` proves existence and characterizes all weight-zero common diagrams at multiplicity one. The counts combine all three shapes after flipping the output states.
 
-The [calculation](../stanley_arm_leg_counts.md#building-the-polynomial) specifies the
+The [calculation](../stanley_8_5/canonical_diagram/arm_leg_counts.md#building-the-polynomial) specifies the
 normalizations of Macdonald (1995), I (2.1), VI (1.5), (4.7), (8.1) and (8.3).
 The coefficient formula is ours. The optional formal-series derivation in that
 note is a written proof. Lean proves the finite division formula.
@@ -86,7 +86,7 @@ note is a written proof. Lean proves the finite division formula.
 Code commit `b81675c57110ebbd44078d2131a2ed7db22e4aa3` adds
 [`scripts/stanley_tableau_hooks.py`](../../scripts/stanley_tableau_hooks.py)
 and [`scripts/check_stanley_tableau_hooks.py`](../../scripts/check_stanley_tableau_hooks.py).
-The [proof](../stanley_tableau_splits.md) uses the smooth fixed locus to prove
+The [proof](../stanley_8_5/canonical_diagram/tableau_splits.md) uses the smooth fixed locus to prove
 unique decomposition into primitive LR triangles, then interpolates at two
 centers and counts pivots at each collision. No additional LR coefficient is
 an input or an intermediate calculation. The algorithm assumes the supplied
@@ -101,10 +101,10 @@ at q = 2 and t = 3 against an independent calculation over the rationals.
 ## Rigid honeycomb formula
 
 Commit `6d4d07781532ceb2626a3105c75036e783792240` gives the
-[diagram rule](../stanley_honeycomb_formula.md) for a single pair or a
+[diagram rule](../stanley_8_5/canonical_diagram/canonical_diagram.md) for a single pair or a
 full physical diagram. It starts with one box, takes sums of intersections
 at horizontal splits and uses a signed incidence matrix under duality.
-The [interval theorem](../stanley_honeycomb_hooks.md) proves the row
+The [interval theorem](../stanley_8_5/canonical_diagram/interval_rule.md) proves the row
 filtration identity and shows how the counts vary with the root densities.
 The computation uses no interpolation or other LR coefficients.
 The written proofs use the smoothness and Lagrangian arguments.
@@ -164,7 +164,7 @@ The previous smoothness theorem statements are unchanged.
 - `UnionCorr.StanleySmooth.Honeycomb.local_polynomial` constructs the two
   local corrections. `UnionCorr.StanleySmooth.Honeycomb.simultaneous_rows`
   uses Bézout's identity to obtain the row equations from
-  [§3 of the honeycomb hooks note](../stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags).
+  [§3 of the honeycomb hooks note](../stanley_8_5/canonical_diagram/interval_rule.md#3-why-a-sum-gives-intersections-of-flags).
   `UnionCorr.StanleySmooth.Honeycomb.weights_of_rows` obtains the
   weights on both chart matrices by two divisions over the dual numbers.
 - `UnionCorr.StanleySmooth.Honeycomb.twoCenterLift_holds` proves the
@@ -183,7 +183,7 @@ The previous smoothness theorem statements are unchanged.
   common diagrams. Only the root multiplicity is assumed. The cuts and
   the rational evaluation contain no child LR data. The Lean definitions
   use classical choice and noncomputable linear algebra. See the
-  [proof outline](../stanley_honeycomb_formula.md#lean-proof-status).
+  [proof outline](../stanley_8_5/canonical_diagram/canonical_diagram.md#lean-proof-status).
 
 At `9243ac4`, `lake build` completed all 9,269 jobs.
 `lake env leanchecker -v` replayed 24 honeycomb modules and the two
@@ -213,9 +213,9 @@ No new axiom was introduced.
 
 Documentation commit `aff75946a3c48a95cd39018a88057663ac4a51c5` on
 `codex/stanley-arm-leg` explains how to draw the canonical diagram and why
-the rational equations compute both pairings. The [worked examples](../stanley_honeycomb_examples.md),
-[proof companion](../stanley_honeycomb_proof.md), [interactive page](../stanley_honeycomb_explorer.html),
-eight figures in `notes/figures/honeycomb/` and
+the rational equations compute both pairings. The [worked examples](../stanley_8_5/canonical_diagram/examples.md),
+[proof companion](../stanley_8_5/canonical_diagram/proof_guide.md), [interactive page](../stanley_8_5/canonical_diagram/explorer.html),
+eight figures in `notes/stanley_8_5/canonical_diagram/figures/` and
 [example checker](../../scripts/check_stanley_honeycomb_examples.py) belong
 to this effort. The README, results index and earlier formula notes link
 to the guides.
@@ -258,7 +258,7 @@ also updates the comments on the Python transposition and the Lean
 docstrings in `HoneycombBasis`, `HoneycombDiagram` and `HoneycombNesting`.
 The proof and its dependencies are unchanged.
 
-The [figure source](../figures/honeycomb/figures.tex) follows Mickler's
+The [figure source](../stanley_8_5/canonical_diagram/figures/figures.tex) follows Mickler's
 vertical Pieri example in `hidden_structure_2/wall_factorization.tex`
 and the typography in `gkm/c3.tex` at research commit `0b204e6`.
 `python3 scripts/render_stanley_honeycomb.py` generated the eight SVGs.
@@ -281,7 +281,7 @@ this construction and the existing Petersen sum in the highlights.
 
 ## Bounded changes to the tableau
 
-The [tableau formula](../stanley_tableau_rule.md) gives a written proof
+The [tableau formula](../stanley_8_5/canonical_diagram/truncation_bound.md) gives a written proof
 for every hook length. At length $h$ only boundary moves of total cost
 at most $h$ enter. A determinant bound shows that sufficiently large
 tableau slacks can be truncated for fixed row count and hook length.

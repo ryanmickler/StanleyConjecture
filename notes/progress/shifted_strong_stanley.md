@@ -5,7 +5,7 @@
 The branch also includes [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20) at `bea58f3`.
 The goal was to prove [Alexandersson–Mickler, *New cases of the Strong Stanley
 Conjecture*, v3, §4, Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
-in the monic convention. The [proof note](../shifted_strong_stanley.md)
+in the monic convention. The [proof note](../shifted_jack/shifted_strong_stanley.md)
 updates §§1–4 of the written argument at `a953364`. The Schur deletion
 now has a direct tableau bijection, and the geometric argument constructs
 explicit chart vectors.

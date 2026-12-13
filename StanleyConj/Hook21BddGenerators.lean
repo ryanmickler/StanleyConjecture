@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddFeasible
 /-!
 # The full demand vectors of the hook labels
 
-The table in our `notes/bdd_hook_fan.md`, §4, commit `2407701`, records
+The table in our `notes/hook_family/hook_family_nonnegativity.md`, §4, commit `2407701`, records
 the projections to the interior. We keep both endpoint coordinates.
 The first cost counts the number of edges, with the pivot costing
 `m`. Subtracting the common total from this cost gives the second cost.

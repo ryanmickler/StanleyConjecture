@@ -5,7 +5,7 @@ import StanleyConj.UnionChartBasis
 /-!
 # Switching the two coordinate orientations
 
-For §4 of `notes/smoothness_horn_resolvent.md` (11 December 2026), exchanging
+For §4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), exchanging
 abscissa and ordinate acts by a permutation on each chart. It transports
 the disjoint graph and the tangent equations of its reduced closure.
 The trace pairing changes sign, which preserves isotropy.

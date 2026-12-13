@@ -5,7 +5,7 @@ import StanleyConj.SmoothLagUnion
 /-!
 # The union correspondence on two separated support blocks
 
-For §3, Lemma 5 of `notes/smoothness_horn_resolvent.md` (11 December 2026),
+For §3, Lemma 5 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026),
 apply the disjoint étale chart to all three Hilbert schemes. A tangent
 vector then gives two local tangent vectors after restriction to the
 cross-disjoint open. The trace pairing is additive by isotropy of each

@@ -33,7 +33,7 @@ Below, `coefK_eq_shiftedLR` combines these two steps. Multiplication by
 the output norm gives `unionMacAll`, and Proposition C.2 gives Statement
 F_K. The separate proof of `offUnionVanish` in `UnionFKOffUnion` uses
 only the vanishing of the derived fibre for the geometric step. The proof
-map in `notes/haiman_isospectral_product.md` gives the intermediate results.
+map in `notes/union_product/proof_map.md` gives the intermediate results.
 -/
 
 open SymFun MacCongruence

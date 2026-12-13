@@ -85,7 +85,7 @@ dimension, so the criterion is exact for the dimension test. For smaller
 r the estimate may be too weak. For instance $2r-m=-5$ for the
 seven-index alternating cone.
 
-**Lean proof.** [GeoOrbitRank](../StanleyConj/GeoOrbitRank.lean) works
+**Lean proof.** [GeoOrbitRank](../../StanleyConj/GeoOrbitRank.lean) works
 with a prime polynomial ideal and rational character spans. It uses
 the homogeneous grading for the rank calculation and a positive grading
 with a chamber for the degeneration. These can be different gradings
@@ -110,12 +110,12 @@ $$ m+r_++r_-=2r,\qquad D'_+=r-r_-,\qquad D'_-=r-r_+. $$
 
 These identities follow from `Geo.slice_dimensions_of_orbitRank`.
 In particular strict inequality in the sufficient test is impossible.
-[GeoOrbitRankEquality](../StanleyConj/GeoOrbitRankEquality.lean) proves
+[GeoOrbitRankEquality](../../StanleyConj/GeoOrbitRankEquality.lean) proves
 the converse for the dimension test when $m=r$ by bounding orbit
 closures on the possibly reducible slices. Neither dimension proof
 uses an admission.
 
-[UnionOrbitRank](../StanleyConj/UnionOrbitRank.lean) states the required
+[UnionOrbitRank](../../StanleyConj/UnionOrbitRank.lean) states the required
 class comparison in `UnionCorr.JackConeModel`. At the Jack specialization
 one must identify the tangent-cone class with the chart tangent class
 times the signed exterior factor and the model multidegree. The
@@ -124,7 +124,7 @@ $\mathbb N[\alpha]$. The proof uses the library's degeneration theorem
 on the model itself, so it needs no comparison with dimensions of cells.
 One can fix the sign by parity computed from ranks, or by nonnegativity
 of the Schur coefficient using
-[the proof of JackAtOne](../StanleyConj/StanleySumJackAtOne.lean).
+[the proof of JackAtOne](../../StanleyConj/StanleySumJackAtOne.lean).
 The latter specialization is proved for all triples without admissions.
 The pairing results use the two Knutson–Miller inputs for multidegrees
 and the two inputs for the union identity, the product of stratum classes
@@ -365,7 +365,7 @@ calculation](alternating_tangent_cone.md).
 
 **An obstruction within actual triples.** For the hook-family
 vertical strips in n columns, $n\ge4$, the [strip proof, §§1–3
-and 5](strip_gsg.md) gives rank $2n+1$ and quotient cone dimension
+and 5](hook_matrix_cone.md) gives rank $2n+1$ and quotient cone dimension
 $n^2+1$. The support contains two linear spaces, one with B and a
 free and one with B and b free. The two pivot weights sum to the symplectic
 weight, which vanishes on $\xi$. Each pivot weight is nonzero there.
@@ -373,15 +373,15 @@ We can take all positive B entries and the positive pivot
 in one space, and all negative B entries and the negative pivot in
 the other. The two slice dimensions sum to at least $n^2+2$.
 So even for genuine triples of unbounded rank this particular sufficient
-test can fail. The [existing hook-family positivity argument](../HIGHLIGHTS.md)
+test can fail. The [existing hook-family positivity argument](../../HIGHLIGHTS.md)
 uses different varieties, as in
-[the positive](../StanleyConj/GeoDimsPlus.lean) and
-[negative dimension bounds](../StanleyConj/GeoDimsMinus.lean).
+[the positive](../../StanleyConj/GeoDimsPlus.lean) and
+[negative dimension bounds](../../StanleyConj/GeoDimsMinus.lean).
 
 ## 5. Checks and the remaining question
 
-Run the [SageMath check](../checks/gsg_positivity.py) from the project
-root with the detailed records of the [catalogue survey](progress/geometric_group_search.md).
+Run the [SageMath check](../../checks/gsg_positivity.py) from the project
+root with the detailed records of the [catalogue survey](../progress/geometric_group_search.md).
 Omit the final option and file names to check only the alternating cone.
 Use `--catalogue` instead to regenerate the records.
 
@@ -395,7 +395,7 @@ including the cubic equations, and checked the three plane actions.
 The counts by dimension sum were 4 at 21, 24 at 23, 24 at 25, 8 at 27
 and 4 at 29. It also checked the bidegree above.
 
-Of the [159 quadratic models](geometric_symmetry_catalogue.md), 27
+Of the [159 quadratic models](quadratic_models.md), 27
 examples of type A₅ and two of type D₆ passed. All 130 others had excess.
 For (221,4321;54321), coordinate spaces of dimensions 13 and 17
 already exceed the target 27 in sum. The other 158 comparisons used

@@ -1,11 +1,11 @@
 # Computing the common diagram from the unique LR tableau
 
 **12 December 2026.** This is a written proof of a tableau formula.
-The [Lean theorem](../StanleyConj/SmoothArmLeg.lean#L268) proves that the
-counts are canonical by [a different finite calculation](stanley_arm_leg_counts.md).
+The [Lean theorem](../../../StanleyConj/SmoothArmLeg.lean#L268) proves that the
+counts are canonical by [a different finite calculation](arm_leg_counts.md).
 The tableau recursion and the bound below have not been formalized.
 For a direct calculation without any other LR coefficients, use the
-[split and pivot rule](stanley_tableau_splits.md).
+[split and pivot rule](tableau_splits.md).
 
 Let $T=(\mu,\nu;\lambda)$ have $c^\lambda_{\mu\nu}=1$. Take the unique
 Littlewood–Richardson tableau of shape $\lambda/\mu$ and content $\nu$,
@@ -229,7 +229,7 @@ $$ L_j=j f_j-\sum_{i=1}^{j-1}L_i f_{j-i},\qquad U_j(y)=\frac{L_j-\sum_{d\mid j,\
 
 Indeed $L_j$ is the degree $j$ coefficient of $zF'/F$ for
 $F=\sum_j f_j z^j$, with the derivative taken in $z$. In the
-[multiplicity-one product](stanley_arm_leg_counts.md#why-the-counts-are-forced),
+[multiplicity-one product](arm_leg_counts.md#why-the-counts-are-forced),
 divide out the lower hook at every box. An upper hook at arm $a$ and
 hook length $d$ contributes the ratio
 

@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripArcs
 /-!
 # Quadratic equations and the two pivot coordinates
 
-For the matrix model in §1 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+For the matrix model in §1 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 we obtain the product equations from the open graph and bA by taking lowest
 forms. The two pivots are individually fixed by every monomial symmetry.
 -/

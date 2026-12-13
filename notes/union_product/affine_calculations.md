@@ -1,6 +1,6 @@
 # Affine calculations for Statement F_K
 
-The [proof guide](haiman_isospectral_product.md) states the two coefficient
+The [proof guide](proof_map.md) states the two coefficient
 formulas, identifies the two cited admissions and follows the Lean proof
 from the local calculation to multiplicativity. This companion records the
 intermediate results, hypotheses and references. The manuscript is
@@ -29,15 +29,15 @@ of the corresponding universal families.
 
 ### The monomial basis and ordered spectrum
 
-- In [`UnionChartFamily.lean`](../StanleyConj/UnionChartFamily.lean), `chartFamilyEquiv` identifies maps from the commutator chart ring
+- In [`UnionChartFamily.lean`](../../StanleyConj/UnionChartFamily.lean), `chartFamilyEquiv` identifies maps from the commutator chart ring
   with plane quotient ideals whose prescribed monomials are a basis, over any commutative complex
   algebra. `chartFamilyEquiv_eq_map` proves specialization of the universal ideal. The proof
   uses the relations for multiplication of each basis monomial by the two plane coordinates.
-- In [`UnionIsospectralSplit.lean`](../StanleyConj/UnionIsospectralSplit.lean), the two restrictions are obtained by adjoining one equation
+- In [`UnionIsospectralSplit.lean`](../../StanleyConj/UnionIsospectralSplit.lean), the two restrictions are obtained by adjoining one equation
   each, and `splitQuotientAlgEquiv` proves the Chinese remainder isomorphism of the quotient
   algebras. Extending coefficients commutes with each of the two restrictions
   (`map_clusterIdeal`) and with their disjoint union (`map_inf_of_isCoprime`).
-- In [`UnionIsospectralProduct.lean`](../StanleyConj/UnionIsospectralProduct.lean), `orderedSpectrumProductOfDisjoint` proves a product
+- In [`UnionIsospectralProduct.lean`](../../StanleyConj/UnionIsospectralProduct.lean), `orderedSpectrumProductOfDisjoint` proves a product
   equivalence over local algebras over an infinite field. The input is a finite free plane
   quotient and ordered points prescribing the characteristic polynomial of multiplication
   by every plane polynomial. Points in distinct blocks must be distinct in the residue
@@ -46,14 +46,14 @@ of the corresponding universal families.
   multiplication on each summand. The inverse map is intersection of the two factor ideals.
   `orderedSpectrumProductEquiv_eq` proves that the equivalence is independent of the
   separating coordinate.
-- In [`UnionIsospectralChart.lean`](../StanleyConj/UnionIsospectralChart.lean), `OrderedSpectrumChart` imposes characteristic-polynomial
+- In [`UnionIsospectralChart.lean`](../../StanleyConj/UnionIsospectralChart.lean), `OrderedSpectrumChart` imposes characteristic-polynomial
   coefficient equations on the monomial-basis chart with the ordered coordinates adjoined.
   The universal quotient satisfies the ordered-spectrum conditions. This construction does
   not take the reduction of the chart ring.
 
 ### Reduced chart comparison
 
-[`UnionIsospectralCycle.lean`](../StanleyConj/UnionIsospectralCycle.lean) proves that over an algebraically closed field the
+[`UnionIsospectralCycle.lean`](../../StanleyConj/UnionIsospectralCycle.lean) proves that over an algebraically closed field the
 characteristic polynomial of multiplication by a plane polynomial is determined by the
 support points, each with multiplicity the dimension of its local factor.
 In characteristic zero the sums of evaluations of plane polynomials determine this
@@ -70,12 +70,12 @@ The proof uses the closed points of the finite-type ambient chart. The isomorphi
 and the ordered coordinates. After any specialisation of that ring the images of the two
 radicals are equal. Neither image is required to be radical.
 
-[`UnionMultisymmetric.lean`](../StanleyConj/UnionMultisymmetric.lean) proves generation of the symmetric-power coordinate ring by the
+[`UnionMultisymmetric.lean`](../../StanleyConj/UnionMultisymmetric.lean) proves generation of the symmetric-power coordinate ring by the
 multisymmetric power sums. Compare Vaccarino, [*The ring of multisymmetric functions*,
 Theorem 1](https://arxiv.org/abs/math/0405490v2), in characteristic zero. The Lean proof uses
 all exponents and does not need the degree bound.
 
-[`UnionHilbertChow.lean`](../StanleyConj/UnionHilbertChow.lean) constructs `chartChowHom` on reduced finite-type complex chart bases.
+[`UnionHilbertChow.lean`](../../StanleyConj/UnionHilbertChow.lean) constructs `chartChowHom` on reduced finite-type complex chart bases.
 At a closed point, the multiplication traces are the power sums of the support cycle.
 Nullstellensatz implies that these traces satisfy all relations among the generators on the
 reduced base. This implements the closed-point description in Haiman's Proposition 3.2.3,
@@ -96,15 +96,15 @@ total spaces.
 
 ### Theorem F.1, Steps 4 and 5
 
-- `existsUnique_disjointFactors_of_radical` in [`UnionIsospectralSplit.lean`](../StanleyConj/UnionIsospectralSplit.lean) proves that if the support of a
+- `existsUnique_disjointFactors_of_radical` in [`UnionIsospectralSplit.lean`](../../StanleyConj/UnionIsospectralSplit.lean) proves that if the support of a
   quotient is the union of two prescribed disjoint supports, there is a unique ordered
   decomposition with those supports, including when the quotient is not reduced.
-- `existsUnique_planeDisjointLift` in [`UnionDisjointLift.lean`](../StanleyConj/UnionDisjointLift.lean) shows that across a surjective base
+- `existsUnique_planeDisjointLift` in [`UnionDisjointLift.lean`](../../StanleyConj/UnionDisjointLift.lean) shows that across a surjective base
   change with nil kernel, a given lift of the union determines the unique lift of a specified
   disjoint decomposition. `finite_projective_of_disjoint` proves that the summands of a
   finite projective quotient are finite projective. These are the affine infinitesimal
   lifting and projectivity assertions for the disjoint-union map.
-- `hasOrderedSpectrum_inf_on_open_iff` in [`UnionIsospectralProduct.lean`](../StanleyConj/UnionIsospectralProduct.lean) concerns a disjoint
+- `hasOrderedSpectrum_inf_on_open_iff` in [`UnionIsospectralProduct.lean`](../../StanleyConj/UnionIsospectralProduct.lean) concerns a disjoint
   decomposition of a plane quotient and a polynomial that is zero on the first factor
   and one on the second. Impose the open condition that labels in the first block avoid the
   value one and labels in the second block avoid the value zero. For any local base ring
@@ -112,7 +112,7 @@ total spaces.
   on that open is equivalent to the two factor conditions. The proof applies to
   nonreduced local bases. An equation of the family vanishes at each label modulo
   nilpotents. The value in the base ring can be nonzero.
-- `exists_equivariant_quotientHom_ne_zero_iff_le` in [`UnionFKSupport.lean`](../StanleyConj/UnionFKSupport.lean) proves the
+- `exists_equivariant_quotientHom_ne_zero_iff_le` in [`UnionFKSupport.lean`](../../StanleyConj/UnionFKSupport.lean) proves the
   quotient-module calculation in Step 4, assuming the target quotient is nonzero and
   its invariants are the constants. In the containment case the quotient map generates
   the homomorphisms with a unique scalar coefficient.
@@ -122,14 +122,14 @@ total spaces.
 
 ### Disjoint union on affine charts
 
-[`UnionDisjointChart.lean`](../StanleyConj/UnionDisjointChart.lean) gives a principal open on the product of two monomial-basis
+[`UnionDisjointChart.lean`](../../StanleyConj/UnionDisjointChart.lean) gives a principal open on the product of two monomial-basis
 charts. Its determinant tests whether the output monomials are a basis in the direct
 product of the quotient algebras. If they span, a plane polynomial lifts `(0, 1)`,
 so the factor ideals are comaximal. Chinese remaindering then identifies the quotient
 by the intersection with that product. The determinant specializes with the coefficients,
 and `disjointUnionChartHom` is the morphism to the chart of the union on this open.
 
-[`UnionIsospectralDisjointChart.lean`](../StanleyConj/UnionIsospectralDisjointChart.lean) proves `spectrumIdeal_disjoint_eq_sup` on a common
+[`UnionIsospectralDisjointChart.lean`](../../StanleyConj/UnionIsospectralDisjointChart.lean) proves `spectrumIdeal_disjoint_eq_sup` on a common
 chart base for the union and its two factors, with the ordered labels on the open
 specified by the selector. The union spectrum ideal is the sum of the factor spectrum
 ideals before reduction. The proof applies to nonreduced bases and uses the finite free
@@ -145,7 +145,7 @@ and [tag 035Z](https://stacks.math.columbia.edu/tag/035Z).
 
 ### Disjoint union and the affine fibre comparison
 
-[`UnionDisjointEtale.lean`](../StanleyConj/UnionDisjointEtale.lean) proves that the determinant-chart map is étale. The square-zero
+[`UnionDisjointEtale.lean`](../../StanleyConj/UnionDisjointEtale.lean) proves that the determinant-chart map is étale. The square-zero
 lifting proof uses `existsUnique_planeDisjointLift` for the factor ideals and
 `monomialBasisOf_of_squareZero` for their prescribed bases. The latter uses Nakayama
 and the projective splitting of the coefficient map, as in Stacks Project
@@ -153,7 +153,7 @@ and the projective splitting of the coefficient map, as in Stacks Project
 [tag 0BC6](https://stacks.math.columbia.edu/tag/0BC6). The lifting criterion is
 [tag 00UQ](https://stacks.math.columbia.edu/tag/00UQ).
 
-[`UnionEtaleReduction.lean`](../StanleyConj/UnionEtaleReduction.lean) proves that étale pullback over a Noetherian base commutes with
+[`UnionEtaleReduction.lean`](../../StanleyConj/UnionEtaleReduction.lean) proves that étale pullback over a Noetherian base commutes with
 reduction, and that adjoining ordered coordinates preserves étaleness. The reducedness
 proof uses the finite family of minimal-prime residue fields of a reduced Noetherian ring,
 flat base change, and reducedness of étale algebras over fields. Compare Stacks Project
@@ -163,7 +163,7 @@ flat base change, and reducedness of étale algebras over fields. Compare Stacks
 ordered output chart and identifies its pullback with the radical of the spectrum
 equations on the common chart.
 
-[`UnionOrderedDisjointChart.lean`](../StanleyConj/UnionOrderedDisjointChart.lean) gives `orderedChartProductEquiv`, identifying the tensor
+[`UnionOrderedDisjointChart.lean`](../../StanleyConj/UnionOrderedDisjointChart.lean) gives `orderedChartProductEquiv`, identifying the tensor
 product of the two ordered factor chart rings with the polynomial ring in both ordered
 blocks over the product Hilbert chart. `map_orderedSpectrum_disjoint_eq_product_away`
 compares the ideal of the pulled-back reduced output chart with the ideal of the product
@@ -195,7 +195,7 @@ product of the two fibres of the prescribed splitting.
 
 `eval_mem_spectrumIdeal_radical_of_mem_pointIdeal` gives the equations for the inclusion
 in the product of copies of the tautological family, as in [Haiman, §3.7, eq. (37)](https://arxiv.org/pdf/math/0010246v2#page=17).
-[`UnionIsospectralFibre.lean`](../StanleyConj/UnionIsospectralFibre.lean) specializes this inclusion to the fixed fibres. It proves
+[`UnionIsospectralFibre.lean`](../../StanleyConj/UnionIsospectralFibre.lean) specializes this inclusion to the fixed fibres. It proves
 finiteness, nonemptiness when the label count equals the colength, and the tensor-product
 description of the product fibre rings. Contraction to the coordinates of one label
 lies between the plane ideal and its radical, so it recovers every reduced input ideal.
@@ -221,7 +221,7 @@ gives an ordered spectrum of the output. `HasOrderedSpectrum.exists_split_with_r
 splits this output into two ideals with the prescribed supports and colengths, following
 [Haiman, Lemma 3.3.1](https://arxiv.org/pdf/math/0010246v2#page=9).
 
-[`UnionChartCover.lean`](../StanleyConj/UnionChartCover.lean) proves that any finite plane quotient over a field has a
+[`UnionChartCover.lean`](../../StanleyConj/UnionChartCover.lean) proves that any finite plane quotient over a field has a
 Young-diagram monomial basis. In lexicographic order, a monomial is selected when its
 class is outside the span of the earlier classes. Multiplication by a monomial shows
 that the selected set is closed under taking divisors. This is the chart-cover step of
@@ -235,7 +235,7 @@ discharges the contraction assumptions for reduced input ideals.
 
 ### Contraction on charts with dense distinct points
 
-[`UnionFibreAlternant.lean`](../StanleyConj/UnionFibreAlternant.lean) implements the alternating pairing of
+[`UnionFibreAlternant.lean`](../../StanleyConj/UnionFibreAlternant.lean) implements the alternating pairing of
 [Haiman, Proposition 3.7.2](https://arxiv.org/pdf/math/0010246v2#page=17) in the chosen chart
 basis. Its coefficient map commutes with specialization. On a distinct-point
 configuration, multiplying the coefficient by the determinant of the basis evaluations
@@ -255,11 +255,11 @@ is `orderedSpectrumFibreIdeal_le_product_iff_eq_inf_of_isDomain_charts`.
 
 ### Distinct-point density and the affine support criterion
 
-`chartDistinctPointsDense` in [`UnionChartDensity.lean`](../StanleyConj/UnionChartDensity.lean) proves density in every complex
+`chartDistinctPointsDense` in [`UnionChartDensity.lean`](../../StanleyConj/UnionChartDensity.lean) proves density in every complex
 monomial-basis chart. This is the chart consequence of Fogarty's theorem recorded in
 [Haiman, Proposition 3.2.2](https://arxiv.org/pdf/math/0010246v2#page=8).
 
-[`UnionCyclicEndomorphism.lean`](../StanleyConj/UnionCyclicEndomorphism.lean) decomposes the finite torsion polynomial module of
+[`UnionCyclicEndomorphism.lean`](../../StanleyConj/UnionCyclicEndomorphism.lean) decomposes the finite torsion polynomial module of
 one matrix and shifts its cyclic blocks to pairwise distinct eigenvalues. The Chinese
 remainder theorem gives a cyclic endomorphism in its centralizer. The first pencil
 deforms the other matrix toward that endomorphism. There is a cyclic vector outside
@@ -284,7 +284,7 @@ has dimension zero.
 
 ### Invariant functions on the fixed fibres
 
-[`UnionIsospectralInvariants.lean`](../StanleyConj/UnionIsospectralInvariants.lean) proves that renaming labels preserves the
+[`UnionIsospectralInvariants.lean`](../../StanleyConj/UnionIsospectralInvariants.lean) proves that renaming labels preserves the
 scheme-theoretic fibre ideal. The trace equations make every multisymmetric
 power sum scalar after specialization. Averaging a polynomial lift of an
 invariant function gives an invariant polynomial lift, and the power sums generate
@@ -295,7 +295,7 @@ Step 4 for the product of the two fibres.
 
 ### Where the two fibres meet
 
-In [`UnionFibreExt.lean`](../StanleyConj/UnionFibreExt.lean), the cycle of a complex chart point is a multiset of
+In [`UnionFibreExt.lean`](../../StanleyConj/UnionFibreExt.lean), the cycle of a complex chart point is a multiset of
 plane points. Summing any polynomial over it gives the trace of multiplication
 on the plane quotient. These traces distinguish multiplicities, including when
 the two inputs share support. The closed points of the ordered fibre are the
@@ -310,7 +310,7 @@ are comaximal. An element of either ideal kills every ambient module Ext group
 by acting on its source or its target. Writing one as a sum of such elements
 proves `subsingleton_orderedFibreExt_of_cycle_ne` in every degree.
 
-[`UnionFibreAmplitude.lean`](../StanleyConj/UnionFibreAmplitude.lean) proves the other Ext vanishing in Step 1. For
+[`UnionFibreAmplitude.lean`](../../StanleyConj/UnionFibreAmplitude.lean) proves the other Ext vanishing in Step 1. For
 `N = r + s`, the ordered plane has `2N` coordinates. Finite-length modules
 over its coordinate ring have projective dimension at most `2N`. To see
 this, filter by simple modules and resolve a point by imposing its coordinate
@@ -322,7 +322,7 @@ identification of the universal clusters.
 [Stacks Project, Tag 062F](https://stacks.math.columbia.edu/tag/062F) and
 [Haiman, Theorem 6](https://arxiv.org/pdf/math/0010246v2#page=57).
 
-[`UnionCycleLocus.lean`](../StanleyConj/UnionCycleLocus.lean) writes this cycle condition in the polynomial ring of
+[`UnionCycleLocus.lean`](../../StanleyConj/UnionCycleLocus.lean) writes this cycle condition in the polynomial ring of
 the triple chart. For each plane polynomial take its output trace minus the
 sum of its input traces. Their common zeros on the chart are exactly the
 cycle-addition locus. Each equation belongs to `unionIdeal` by the Chinese
@@ -330,7 +330,7 @@ remainder decomposition on the disjoint graph. This proves the closed-locus
 part of Step 2. The all-degree annihilator calculation below also places the
 homology of the affine dual complex on this locus scheme-theoretically.
 
-[`UnionCycleStrata.lean`](../StanleyConj/UnionCycleStrata.lean) enumerates the union of the supports of two complex
+[`UnionCycleStrata.lean`](../../StanleyConj/UnionCycleStrata.lean) enumerates the union of the supports of two complex
 chart points and records their multiplicities `aᵢ, bᵢ`. The output cycle
 equals the sum exactly when its multiplicities on these points are
 `aᵢ + bᵢ`. Over any local complex test algebra with specified sections
@@ -392,7 +392,7 @@ generic point of every component of dimension `2N` on the disjoint-input open.
 
 ### Acyclicity at a point of the homology support
 
-[`UnionKernelAcyclicity.lean`](../StanleyConj/UnionKernelAcyclicity.lean) proves the local algebra in Step 3. Let a finite
+[`UnionKernelAcyclicity.lean`](../../StanleyConj/UnionKernelAcyclicity.lean) proves the local algebra in Step 3. Let a finite
 flat complex over a Noetherian local ring have terms in degrees `0,…,n`.
 Suppose its positive homology has finite length and the maximal ideal contains
 a ring regular sequence of length `d ≥ n`. Then
@@ -412,15 +412,15 @@ For the affine dual complex, the local-support calculation below proves the
 finite-length assertion at a minimal prime. On a regular localization of the
 triple chart with both ordered algebras free, the height bound on the cycle
 locus gives the required regular sequence even at collisions.
-[`localizedTripleKernel_exact_of_regular`](../StanleyConj/UnionChartCodimension.lean)
+[`localizedTripleKernel_exact_of_regular`](../../StanleyConj/UnionChartCodimension.lean)
 then proves exactness in positive degrees. At a matching monomial triple
-with nonempty inputs, [`monomialLocalDerivedFibreIso`](../StanleyConj/UnionFKLocalRestriction.lean)
+with nonempty inputs, [`monomialLocalDerivedFibreIso`](../../StanleyConj/UnionFKLocalRestriction.lean)
 identifies the homology of the specialized complex with the derived fibre
 of the local union ring in each degree.
 
 ### The equivariant Hom, its unit, and the disjoint graph
 
-[`UnionFibreHom.lean`](../StanleyConj/UnionFibreHom.lean) realizes the two block permutations on the actual
+[`UnionFibreHom.lean`](../../StanleyConj/UnionFibreHom.lean) realizes the two block permutations on the actual
 quotient rings. The image of one under an equivariant module map is invariant,
 so it is scalar. If that scalar is nonzero it is a unit, which forces every
 output relation to vanish on the product fibre. In the containment case
@@ -432,7 +432,7 @@ is one. These are `finrank_orderedFibreHom` and
 calculate the equivariant Hom between two clusters by evaluating at one.
 [Bridgeland–King–Reid, §6, equation (5) and Step 3](https://arxiv.org/pdf/math/9908027#page=17).
 
-[`UnionFibreIncidence.lean`](../StanleyConj/UnionFibreIncidence.lean) connects this calculation to the reduced
+[`UnionFibreIncidence.lean`](../../StanleyConj/UnionFibreIncidence.lean) connects this calculation to the reduced
 correspondence used in Statement F_K. The chart intertwiner sends the output
 unit to the units of both inputs, even when it is singular. Consequently
 the output ideal is contained in both input ideals at every point of the
@@ -449,7 +449,7 @@ repetitions within either block.
 The ordered cover has degree `n!` in length `n`. For the geometric
 description, see [Haiman, §3.7, Propositions 3.7.2–3.7.4](https://arxiv.org/pdf/math/0010246v2#page=17)
 and [§5.1, Theorem 6](https://arxiv.org/pdf/math/0010246v2#page=57).
-Lean proves finiteness. The [flatness input](../StanleyConj/UnionProcesiFreeOpen.lean)
+Lean proves finiteness. The [flatness input](../../StanleyConj/UnionProcesiFreeOpen.lean)
 and base change give flatness of both ordered algebras on the triple chart.
 At every prime, `exists_ordered_free_open` puts them on one principal
 neighborhood where both are free.
@@ -464,7 +464,7 @@ Proposition 5.4.6 and equation (95)](https://math.berkeley.edu/~mhaiman/ftp/cdm/
 ### The ordered complex and its generator
 
 The affine complex uses the Koszul
-resolution of the diagonal of the ordered plane. In [`UnionKoszulComplex.lean`](../StanleyConj/UnionKoszulComplex.lean),
+resolution of the diagonal of the ordered plane. In [`UnionKoszulComplex.lean`](../../StanleyConj/UnionKoszulComplex.lean),
 `coordinateKoszulComplex` acts on alternating forms valued in base-linear maps
 between two polynomial modules. The differential alternately omits each direction
 and applies its coordinate commutator. Pairs of omitted directions cancel because
@@ -605,7 +605,7 @@ cycle-addition ideal. This uses the all-degree annihilator inclusion.
 [Stacks Project, Lemma 10.62.3](https://stacks.math.columbia.edu/tag/00L5) and
 [Peskine–Szpiro, I, Lemma 1.8](https://numdam.org/articles/10.1007/BF02685877/).
 
-[`UnionKernelLocalization.lean`](../StanleyConj/UnionKernelLocalization.lean) identifies localization of the affine dual
+[`UnionKernelLocalization.lean`](../../StanleyConj/UnionKernelLocalization.lean) identifies localization of the affine dual
 complex with the complex of the localized families when both ordered
 algebras are free. Exactness of localization compares their homology in every
 degree. Consequently, on a Noetherian free chart,
@@ -636,10 +636,10 @@ vector and its commutators on the interior columns. Together these give
 `finrank_chart_tangent_le`. Restriction of the three blocks then bounds the
 cotangent dimension by the displayed local dimension, proving
 `regular_tripleChart_atMaximal`. At these closed points,
-[the Lean proof](../StanleyConj/WGASmoothAtRegular.lean) of
+[the Lean proof](../../StanleyConj/WGASmoothAtRegular.lean) of
 [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS)
 gives smooth principal neighborhoods. Étale coordinates at arbitrary primes then yield
-[`regular_tripleChart_localization`](../StanleyConj/UnionTripleChartSmooth.lean).
+[`regular_tripleChart_localization`](../../StanleyConj/UnionTripleChartSmooth.lean).
 The triple chart has dimension $4N$ at matching sizes. A prime on the cycle
 locus has height at least $2N$. The lower bound at a collision is $2N+1$
 when $N>0$.
@@ -738,8 +738,8 @@ is the pulled-back union ring, with one corresponding to normalized trace.
 The same linear isomorphism identifies all powers of the position ideal
 acting on those two modules. Strictness of the filtered resolution and normality of
 the position normal cone require further arguments.
-See [base change of the defining ideals](../StanleyConj/UnionFKDerivedRestriction.lean)
-and [the filtered module in degree zero](../StanleyConj/UnionFKSpecializedUnion.lean).
+See [base change of the defining ideals](../../StanleyConj/UnionFKDerivedRestriction.lean)
+and [the filtered module in degree zero](../../StanleyConj/UnionFKSpecializedUnion.lean).
 
 ## Character calculation
 
@@ -761,11 +761,11 @@ augmentation is equivariant on representatives. If a cochain represents
 a scalar multiple of trace, its translate represents the translated scalar
 times trace. Evaluating these local dual terms at the closed point then
 gives the fixed complex with its specified action.
-[Local action](../StanleyConj/UnionFixedLocalTorus.lean),
-[jet actions](../StanleyConj/UnionFKJetTorus.lean),
-[dual action and fixed-fibre comparison](../StanleyConj/UnionRelativeDualTorus.lean),
-[equivariant base change](../StanleyConj/UnionRelativeTorusBaseChange.lean),
-and [specialization at the monomial triple](../StanleyConj/UnionFKLocalRestriction.lean).
+[Local action](../../StanleyConj/UnionFixedLocalTorus.lean),
+[jet actions](../../StanleyConj/UnionFKJetTorus.lean),
+[dual action and fixed-fibre comparison](../../StanleyConj/UnionRelativeDualTorus.lean),
+[equivariant base change](../../StanleyConj/UnionRelativeTorusBaseChange.lean),
+and [specialization at the monomial triple](../../StanleyConj/UnionFKLocalRestriction.lean).
 
 The relative cochain and dual actions, their boundary and trace identities,
 and equivariant dual specialization on a given free base have no `sorry`
@@ -775,9 +775,9 @@ also use the Stacks smoothness criterion for the ambient chart.
 
 ### The torus character of the fixed complex
 
-The [trace on fixed homology](../StanleyConj/UnionFKDerivedRestriction.lean)
+The [trace on fixed homology](../../StanleyConj/UnionFKDerivedRestriction.lean)
 is independent of the resolution chart. The block average here and the jet
-computation both use [`fixedDualHomology_eulerTrace_eq_terms`](../StanleyConj/UnionFixedKernelCharacter.lean).
+computation both use [`fixedDualHomology_eulerTrace_eq_terms`](../../StanleyConj/UnionFixedKernelCharacter.lean).
 This is Hopf's trace formula through degree `2N` for the fixed dual complex.
 
 The ordered fibre at a monomial ideal can have nilpotents. To prove its
@@ -895,7 +895,7 @@ $$ n_\mu n_\nu t^{-L(\lambda)} \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}. $$
 about tangent cones. At each matching-size triple,
 `eulerRestriction_iff_coefK_eq_shiftedLR` identifies the Euler-restriction
 comparison with equality of the normalized product coefficients. Applying the fibre
-formula at both embeddings gives the [pointwise comparison](../StanleyConj/UnionFKDerivedRestriction.lean)
+formula at both embeddings gives the [pointwise comparison](../../StanleyConj/UnionFKDerivedRestriction.lean)
 `coefK_eq_shiftedLR_of_tor_restriction`. The diagonal calculation supplies
 the unit cases. The [finite-jet argument](#finite-jets) supplies the Tor
 comparison at every matching triple with nonempty inputs.
@@ -925,8 +925,8 @@ killed by that coordinate. Induction gives $De(n)=0$ for all sufficiently large
 $n$. This keeps the coordinate characters in the induction on degree-one
 generators of the Stacks Project, [Proposition 10.58.7](https://stacks.math.columbia.edu/tag/00K1).
 The stability input is [Artin–Rees, Lemma 10.51.2](https://stacks.math.columbia.edu/tag/00IN).
-Lean proves the [trace recurrence](../StanleyConj/UnionFilteredHilbert.lean)
-and the [defect and additivity formulas](../StanleyConj/UnionFilteredExact.lean).
+Lean proves the [trace recurrence](../../StanleyConj/UnionFilteredHilbert.lean)
+and the [defect and additivity formulas](../../StanleyConj/UnionFilteredExact.lean).
 
 The boundary characters of a finite resolution now cancel after applying
 $D$. For a finite free term $P$, choose any basis over $R$. Cyclicity of
@@ -934,26 +934,26 @@ trace reduces the jet trace to its diagonal contributions. The difference
 between a diagonal coefficient and its value at the point raises the
 filtration when composed with the base action. It gives a nilpotent
 operator on each jet. Hence $J_{P}(n)=J_{P}(1)J_{R}(n)$ for every $n$.
-See the [free-module computation](../StanleyConj/UnionFilteredFree.lean)
-and the [resolution formula](../StanleyConj/UnionFilteredResolution.lean).
+See the [free-module computation](../../StanleyConj/UnionFilteredFree.lean)
+and the [resolution formula](../../StanleyConj/UnionFilteredResolution.lean).
 
 **Converting jets to numerators.** Every denominator used in the localization
 has nonzero constant term, so it is invertible modulo the degree cutoff.
-The [polynomial jet presentation](../StanleyConj/UnionFilteredPresentation.lean)
+The [polynomial jet presentation](../../StanleyConj/UnionFilteredPresentation.lean)
 therefore has kernel equal to the defining ideal plus all monomials of
-degree at least $n$. The [triple chart presentation](../StanleyConj/UnionFKChartPresentation.lean)
+degree at least $n$. The [triple chart presentation](../../StanleyConj/UnionFKChartPresentation.lean)
 identifies the ambient equations before localization. The [trace of the
-weight projections](../StanleyConj/UnionFilteredWeights.lean) and the
-[sum of the layers](../StanleyConj/UnionFilteredLayers.lean) give
-[`jetTraces_eq_conePrefix`](../StanleyConj/UnionFilteredCone.lean).
+weight projections](../../StanleyConj/UnionFilteredWeights.lean) and the
+[sum of the layers](../../StanleyConj/UnionFilteredLayers.lean) give
+[`jetTraces_eq_conePrefix`](../../StanleyConj/UnionFilteredCone.lean).
 Expanding $D$ by subsets gives the sum of the weighted numerator
 coefficients in degrees below $n+d$, where $d$ counts the border
 coordinates. Finite support makes this the full numerator for large $n$.
-Compare [the difference formula](../StanleyConj/UnionFilteredNumerator.lean)
-and [its dual-parameter evaluation](../StanleyConj/UnionFKJetNumerator.lean) with
+Compare [the difference formula](../../StanleyConj/UnionFilteredNumerator.lean)
+and [its dual-parameter evaluation](../../StanleyConj/UnionFKJetNumerator.lean) with
 [Knutson–Miller, Definition 1.2.2 and the subsequent Hilbert series formula](https://arxiv.org/pdf/math/0110058#page=9).
 
-The [ordered resolution calculation](../StanleyConj/UnionFKJetEuler.lean)
+The [ordered resolution calculation](../../StanleyConj/UnionFKJetEuler.lean)
 and the two numerator identities each hold for all sufficiently large $n$.
 Choose a single $n$ beyond all three cutoffs. Substitution proves
 `UnionResolutionChart.torEuler_mul_kTS`. The ambient numerator is nonzero,
@@ -970,9 +970,9 @@ space $V_{T}$. The chart equations give cone containment by
 `chartIdealT_le_unionIdeal` and `tangentConeIdeal_mono`.
 `wT_ne_zero` checks the ambient coordinate weights, and `tangentSpaceKPoly`
 computes the tangent-space numerator. The jet calculation proves the product
-formula directly in the project’s `kEval` convention. [Cone containment](../StanleyConj/SmoothOneHook.lean),
-[chart weights](../StanleyConj/GenTangentConeDefs.lean),
-[tangent numerator](../StanleyConj/TangentSpaceProof.lean), and
+formula directly in the project’s `kEval` convention. [Cone containment](../../StanleyConj/SmoothOneHook.lean),
+[chart weights](../../StanleyConj/GenTangentConeDefs.lean),
+[tangent numerator](../../StanleyConj/TangentSpaceProof.lean), and
 [Graham–Kreiman, *Cominuscule points and Schubert varieties*, §3.1, Propositions 3.1–3.2](https://arxiv.org/pdf/1701.05956#page=7).
 
 ## Other reductions and checks
@@ -984,7 +984,7 @@ precisely when the box is outside the Young diagram. Specializing the incidence
 inclusion proves `diagrams_le_of_onUnion` and the vanishing of `corrRestrK`
 if either input fails to fit in the output.
 
-[`UnionFKNested.lean`](../StanleyConj/UnionFKNested.lean) proves the corresponding vanishing for the Macdonald
+[`UnionFKNested.lean`](../../StanleyConj/UnionFKNested.lean) proves the corresponding vanishing for the Macdonald
 pairing independently. Taking the leading homogeneous part of the shifted
 product recovers the integral Macdonald product. By extra vanishing, the
 shifted coefficient is zero when an input lies outside the output. Orthogonality
@@ -997,7 +997,7 @@ every matching size, where `d` is the shifted product coefficient.
 [Okounkov, Proposition 4.6](https://arxiv.org/pdf/q-alg/9605013v2) and
 [Ben Dali–D'Adderio, Theorem 4.1](https://arxiv.org/pdf/2404.03904v2#page=13).
 
-For an empty input, [`UnionFKDiagonal.lean`](../StanleyConj/UnionFKDiagonal.lean) proves the full unit calculation of
+For an empty input, [`UnionFKDiagonal.lean`](../../StanleyConj/UnionFKDiagonal.lean) proves the full unit calculation of
 Appendix C and Theorem F.2. The graph is the diagonal, since each chart point
 is determined by its plane ideal. Its tangent cone is the diagonal copy of the
 chart tangent space. Cancelling one copy of the tangent weights against the two
@@ -1013,11 +1013,11 @@ use of the ordered resolution for nonempty inputs.
 
 ### Testing only points on the union
 
-The geometric trace comparison in the [main proof](haiman_isospectral_product.md)
+The geometric trace comparison in the [main proof](proof_map.md)
 holds for every resolution chart at matching sizes with nonempty inputs.
 To deduce multiplicativity, `union_correspondence_k_product_iff_tor_restriction`
 requires the comparison only when both input diagrams lie inside the output.
-By [off-union vanishing](../StanleyConj/UnionFKOffUnion.lean), one can restrict
+By [off-union vanishing](../../StanleyConj/UnionFKOffUnion.lean), one can restrict
 the test further to the incidence locus. The numerator version,
 `union_correspondence_k_product_iff_onUnion_kernel_numerator`, follows
 from `UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS` and

@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornSections
 /-!
 # Counting the equations in the mixed block
 
-The mixed block of §2 in `notes/smoothness_horn_resolvent.md` (11 December 2026)
+The mixed block of §2 in `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026)
 has one equation for every input box and every missing output box.
 It cannot be transverse if the output has more boxes than both inputs
 together.

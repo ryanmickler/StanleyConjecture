@@ -3,7 +3,7 @@ import StanleyConj.Hook21MacFamily
 /-!
 # The integral pairing on a vertical hook strip
 
-This is §2, equation (3), of our `notes/bdd_hook.md` at `95456f6`,
+This is §2, equation (3), of our `notes/hook_family/double_pieri.md` at `95456f6`,
 with `k+2` in place of the note's hook size and ordinary hooks `1-q^a t^b`.
 We use I. G. Macdonald, [*Symmetric Functions and Hall Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=351),
 2nd ed. (1995), VI (6.23), (6.24)(iv), pp. 340–341 and VI (8.1), p. 352,

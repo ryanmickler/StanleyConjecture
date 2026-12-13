@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornSections
 /-!
 # Splitting the repeated row and column labels
 
-In §2 of `notes/smoothness_horn_resolvent.md` (11 December 2026), copies of each
+In §2 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), copies of each
 positive row are divided between two blocks. Padding by empty rows lets
 both blocks have the same rank. We construct the required permutations by
 counting the occurrences of each row index, including a single label for

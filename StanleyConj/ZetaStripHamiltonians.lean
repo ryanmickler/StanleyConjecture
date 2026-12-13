@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripTranslations
 /-!
 # The shear subgroup of the strip cone
 
-Section 2 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+Section 2 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 obtains the shears from translations and the Hamiltonians bA and
 the 2 × 2 minors of A. Separate skew symmetry in the two pairs of
 indices gives the required linear combination of minor Hamiltonians.

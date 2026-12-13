@@ -1,14 +1,14 @@
 # Hook counts by splitting the unique LR tableau
 
 **12 December 2026.** This note gives a written proof and an
-[exact algorithm in Python](../scripts/stanley_tableau_hooks.py). It uses
+[exact algorithm in Python](../../../scripts/stanley_tableau_hooks.py). It uses
 the smoothness theorem and the comparison of tangent weights with hooks.
 The new splitting and interpolation arguments have not been formalized
-in Lean. The [Lean theorem on canonical counts](../StanleyConj/SmoothArmLeg.lean#L268)
-uses the [Gram formula](stanley_arm_leg_counts.md).
+in Lean. The [Lean theorem on canonical counts](../../../StanleyConj/SmoothArmLeg.lean#L268)
+uses the [Gram formula](arm_leg_counts.md).
 
-The [rigid honeycomb formula](stanley_honeycomb_formula.md) gives the
-diagram without polynomial interpolation. The [interval version](stanley_honeycomb_hooks.md)
+The [rigid honeycomb formula](canonical_diagram.md) gives the
+diagram without polynomial interpolation. The [interval version](interval_rule.md)
 gives all arms for each leg with endpoints linear in the root densities.
 
 **Input.** The unique LR tableau of shape $\lambda/\mu$ and content $\nu$,
@@ -27,7 +27,7 @@ labels when recording the diagram.
 Record a tableau by its triangle $X$. In row $j$, enter $\mu_j$ followed
 by the numbers of letters $1,\ldots,j$ in that row. The first number in
 each row counts the inner boxes. Use the
-[nonnegativity, column and lattice-word inequalities](stanley_tableau_rule.md#1-changes-to-a-single-tableau)
+[nonnegativity, column and lattice-word inequalities](truncation_bound.md#1-changes-to-a-single-tableau)
 of [Pak and Vallejo, 13 November 2003, §3, Lemma 3.1](https://www.math.ucla.edu/~pak/papers/liri91.pdf#page=5).
 We include nonnegativity of all entries. Write the list of left sides,
 with right sides zero, as $AX$.
@@ -143,7 +143,7 @@ in every slot before returning.
 
 Use the reduced union correspondence $\mathfrak L$ on the monomial
 chart of $T$. We use three results from the
-[proof of smoothness](smoothness_horn_resolvent.md).
+[proof of smoothness](../smoothness_and_8_5.md).
 
 1. The monomial point lies on the correspondence exactly for Schur-positive triples. The forward implication follows from the Horn inequalities in §1 there. The reverse uses $F_K$.
 2. At multiplicity one the point is smooth, by Statement (S).
@@ -258,9 +258,9 @@ leg $\ell$, the ambient weights are $(a+1,-\ell)$ and $(-a,\ell+1)$.
 They pair perfectly, and the normal multiplicity of either weight equals
 the tangent multiplicity of the other. The normal factors are the hooks
 in the product. In particular a positive first pivot coordinate counts
-a lower hook. This is the [one-hook argument](../StanleyConj/SmoothOneHook.lean#L913)
-and [Macdonald comparison](../StanleyConj/StanleySmoothMac.lean#L550)
-in the proof of 8.5. The [uniqueness theorem](../StanleyConj/SmoothArmLeg.lean#L268)
+a lower hook. This is the [one-hook argument](../../../StanleyConj/SmoothOneHook.lean#L913)
+and [Macdonald comparison](../../../StanleyConj/StanleySmoothMac.lean#L550)
+in the proof of 8.5. The [uniqueness theorem](../../../StanleyConj/SmoothArmLeg.lean#L268)
 identifies the resulting counts with the canonical common diagram.
 
 ## Running the calculation
@@ -271,7 +271,7 @@ zeros and write the positive letters of the skew tableau after them.
 The program prints `arm leg upper lower`. It assumes uniqueness and does
 not enumerate alternative fillings.
 
-The [independent Sage test](../scripts/check_stanley_tableau_hooks.py)
+The [independent Sage test](../../../scripts/check_stanley_tableau_hooks.py)
 uses `sage -python -B scripts/check_stanley_tableau_hooks.py 10`. It
 enumerated the inputs with a unique filling through output size ten and
 checked all 5,241, including the empty triple. It tested the axis formulas,

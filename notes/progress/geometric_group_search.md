@@ -1,7 +1,7 @@
 # Geometric symmetry groups of union cones
 
-The [catalogue](../geometric_symmetry_catalogue.md) of 12 December 2026
-gives 159 triples. The [group identifications](../geometric_symmetry_groups.md)
+The [catalogue](../geometric_symmetries/quadratic_models.md) of 12 December 2026
+gives 159 triples. The [group identifications](../geometric_symmetries/symmetry_groups.md)
 give the 18 conjugacy classes, their central quotients and the actions
 on their unipotent radicals. The goal is to identify
 geometric symmetry groups and their Weyl actions, with explicit checks
@@ -18,7 +18,7 @@ The alternating-cone proof and code are at `1750b75bdb468aea3bedacd2afe5352d2784
 The catalogue and checks are at `65bb8986aa3db94ad675644d71301dbc87e693cb`.
 The group presentations, updated CSV and strip proofs are at
 `79b0e3719bd78266d820d5d72987109963d8c356`.
-The [uniform strip proof](../strip_gsg.md) and the additional checks are at
+The [uniform strip proof](../geometric_symmetries/hook_matrix_cone.md) and the additional checks are at
 `f9ffd46e558a9efe66b835887a99368d0876a7ed`.
 This effort owns `tools/gsg*.py`, `checks/gsg*.py`, the CSV, the proof
 notes and this progress note. The catalogue uses SageMath 10.9 and written proofs.
@@ -26,7 +26,7 @@ notes and this progress note. The catalogue uses SageMath 10.9 and written proof
 ## Lean results for the matrix cone, 12 December 2026
 
 This effort also owns the `StanleyConj/ZetaStrip*.lean` modules. The source
-is [§§1–3 of the uniform proof](../strip_gsg.md) at
+is [§§1–3 of the uniform proof](../geometric_symmetries/hook_matrix_cone.md) at
 `f9ffd46e558a9efe66b835887a99368d0876a7ed`.
 
 * At `930d4ec2cdc73284c94b70ae781f601aef3a145f`, import
@@ -58,7 +58,7 @@ is [§§1–3 of the uniform proof](../strip_gsg.md) at
   `StanleyConj.ZetaStripGSG`. For C ≥ 3, n = C + 1,
   `UnionCorr.StripCone.stripGSGEquivOfCoeff` identifies the full
   complex matrix stabilizer with the two semidirect products of
-  [the group formula](../strip_gsg.md). The isomorphism for n ≥ 4
+  [the group formula](../geometric_symmetries/hook_matrix_cone.md). The isomorphism for n ≥ 4
   is `UnionCorr.StripCone.stripGSGEquiv`.
   `UnionCorr.StripCone.shearEquiv` identifies the normal subgroup as
   the additive parameter space. `UnionCorr.StripCone.finrank_shearParameters`
@@ -226,7 +226,7 @@ The degree-three border calculation found no new cubic after
 restriction and reduction by the 119 quadrics in these three cases.
 The ideal is nonreduced of degree 372. Adjoining a single quadric
 gives its radical, of degree 336, with the same stabilizer. The
-[catalogue](../geometric_symmetry_catalogue.md) gives the argument.
+[catalogue](../geometric_symmetries/quadratic_models.md) gives the argument.
 The output 5421 is the transpose of 43221 and is omitted from the CSV.
 
 ## Survey and verification
@@ -378,7 +378,7 @@ preserve them.
 ## Written argument and catalogue checks, 12 December 2026
 
 The goal is to extract sufficient conditions for nonnegativity from the
-GSG and the plane action. On this branch the [written proof](../gsg_positivity.md)
+GSG and the plane action. On this branch the [written proof](../geometric_symmetries/orbit_rank.md)
 and [SageMath check](../../checks/gsg_positivity.py) give a rank inequality
 for irreducible cones and classify the sign chambers with complementary
 slice dimensions for alternating cones of every size n ≥ 4. The argument
@@ -411,7 +411,7 @@ the sign patterns of §3 of the proof.
 
 Branch `codex/gsg-rank-criterion` starts from main after PR #18.
 The goal is to prove the sufficient criterion in
-[§1 of the positivity note](../gsg_positivity.md) and deduce the Jack
+[§1 of the positivity note](../geometric_symmetries/orbit_rank.md) and deduce the Jack
 conclusion under an explicit identification of the class. The written
 argument and catalogue tests start at `3dbab7d0b0f35d58dfe25ed4274376eaae3712e6`.
 

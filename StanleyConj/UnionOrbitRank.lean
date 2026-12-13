@@ -6,7 +6,7 @@ import StanleyConj.TangentSpaceProof
 /-!
 # The rank criterion for Jack pairings
 
-Source for the criterion and proof: `notes/gsg_positivity.md`, §1 (12 December
+Source for the criterion and proof: `notes/geometric_symmetries/orbit_rank.md`, §1 (12 December
 2026, commit `3dbab7d`). We apply the library's signed class expansion to the
 cone. The geometric input for a given triple is the comparison of the cone class
 with the chart tangent-cone class after restoring the exterior factor. This

@@ -3,7 +3,7 @@
 The stdin format is the Pak–Vallejo hive, starting with [0] at the apex.
 Use --tableau for the row format of stanley_tableau_hooks.py instead.
 The caller supplies the multiplicity-one hypothesis. See
-notes/stanley_honeycomb_hooks.md for the formula and proof.
+notes/stanley_8_5/canonical_diagram/interval_rule.md for the formula and proof.
 """
 
 from argparse import ArgumentParser

@@ -18,6 +18,11 @@
 
 <!-- Link prerequisite or related PRs and explain any merge order. Note changes to imports, public declarations, proof snapshots, toolchain, or dependencies when relevant. -->
 
+## Notes and guide
+
+<!-- List the notes this PR adds or changes and what each now records, or say why the notes need no change. -->
+<!-- List the HIGHLIGHTS.md sections that changed, or say why the guide needs no change. Note any change to README.md or scripts/docs_index.html. -->
+
 ## Verification and review
 
 <!-- Give the commands or checks actually run and their outcomes. State what remains unchecked. -->

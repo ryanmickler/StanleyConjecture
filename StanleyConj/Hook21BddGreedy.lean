@@ -7,7 +7,7 @@ import Mathlib.Algebra.BigOperators.Group.List.Basic
 # A minimum edge cover of a path with integer demands
 
 We implement the greedy construction in §3 of our
-`notes/bdd_hook_fan.md`, commit `2407701`, on a list of distinct
+`notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, on a list of distinct
 vertices. The edge list may repeat an edge. Its length is exactly the
 maximum weight of an independent set. Demands may be negative.
 -/

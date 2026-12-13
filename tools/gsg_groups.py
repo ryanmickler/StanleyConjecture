@@ -2,7 +2,7 @@
 
 Run sage -python -B tools/gsg_groups.py > groups.json, optionally with
 --from-jsonl as in gsg_catalogue.py. The group laws and the sparse matrix
-format are described in notes/geometric_symmetry_groups.md.
+format are described in notes/geometric_symmetries/symmetry_groups.md.
 """
 
 import argparse

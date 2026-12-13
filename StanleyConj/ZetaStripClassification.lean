@@ -4,7 +4,7 @@ import StanleyConj.ZetaStripHamiltonians
 # The full linear stabilizer of the hook matrix cone
 
 For every n ≥ 4, we prove both implications of the normal form in
-§§2–3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026). The lower
+§§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026). The lower
 bound uses a dilation of the graph and the shear derivations. This
 proves a statement about all complex linear symmetries of the scheme
 cone without using the proposed generators of the ideal in §4.
@@ -150,7 +150,7 @@ bases and optional simultaneous transposition. In the normalized map A
 is fixed, a ↦ va + ℓ(A), b ↦ wb and B ↦ vwB + R(A) + bN. Both pivot
 scalars are nonzero and the tensor of R alternates separately in the row
 and column pairs. This is the matrix classification of §§2–3 of
-`notes/strip_gsg.md` (f9ffd46e, 12 December 2026), with n = C + 1 for strips. -/
+`notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026), with n = C + 1 for strips. -/
 theorem mem_linSymm_iff_normalForm (hn : 4 ≤ n) (F : GLY) :
     F ∈ linSymm I ↔ StripNormalForm F :=
   ⟨stripNormalForm_of_mem hn, StripNormalForm.sufficient hn⟩

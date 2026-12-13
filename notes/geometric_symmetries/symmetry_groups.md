@@ -1,7 +1,7 @@
 # Linear groups of the 18 quadratic models
 
 **Computer-assisted result, 12 December 2026.** The 159 triples in the
-[catalogue](geometric_symmetry_catalogue.md) give exactly 18 conjugacy
+[catalogue](quadratic_models.md) give exactly 18 conjugacy
 classes of linear stabilizers, comparing groups in the same ambient
 dimension after removing the vertex. The class is determined in this
 sample by the pair n/q of the number of coordinates and the number of
@@ -10,7 +10,7 @@ of coordinates from each quadratic ideal to its representative.
 
 For 39 triples these are the geometric symmetry groups (GSGs) in the sense of
 `hidden_structure_2/positivity_notes.md`, §58.1, working note of
-9 December 2026. The [catalogue](geometric_symmetry_catalogue.md) and
+9 December 2026. The [catalogue](quadratic_models.md) and
 [alternating-cone proof](alternating_tangent_cone.md) explain why.
 Seven identifications use the vertical-strip theorem below. For the 120 remaining triples we identify the group of the stated model.
 In particular, 52/49 needs more equations, and its actual GSG is open.
@@ -35,7 +35,7 @@ linear groups modulo **one common scalar**. Thus
 $$ P(m_1,\ldots,m_k):=\left(\prod_i GL_{m_i}\right)/\{(tI_{m_1},\ldots,tI_{m_k}): t\in T\}. $$
 
 The notation Dih(6) means the dihedral group of order 12. Each digit in
-a partition represents a part. See the [CSV](../checks/geometric_symmetry_catalogue.csv)
+a partition represents a part. See the [CSV](../../checks/geometric_symmetry_catalogue.csv)
 for all triples, their vertex dimensions and the individual formulas.
 
 | n/q | Representative μ ν λ | Scope | L | F | U |
@@ -104,7 +104,7 @@ $$ (g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right). $$
 Let ν be the hook consisting of a row of length two and s − 2 further
 rows of length one. Suppose λ/μ is a vertical strip of s boxes in
 n distinct columns, with n ≥ 4. Inputs may be exchanged.
-The [uniform proof](strip_gsg.md) gives the **full GSG**
+The [uniform proof](hook_matrix_cone.md) gives the **full GSG**
 
 $$ G\simeq \mathbb G_a^{d_n}\rtimes\left((P(n,n)\times T^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
 
@@ -140,7 +140,7 @@ $$ J=(bA,\ AB+abI,\ BA+abI,\ \text{all 2 × 2 minors of } A). $$
 
 It reports a rational check for n = 4 and checks modulo 32003 for
 n = 4, 5. Its automorphism calculation concerns vector fields preserving
-the three components. Our [scheme check](../checks/gsg_strip_cones.py)
+the three components. Our [scheme check](../../checks/gsg_strip_cones.py)
 works over the rationals for both n. It computes the group preserving J
 and verifies linear equivalence with the respective representatives.
 
@@ -192,7 +192,7 @@ by multiples of bA. These shears commute, their parameters are independent,
 and L and transposition normalize them. Their intersection with L is
 trivial. The dimension of this connected subgroup is
 $2n^2+1+d_n$, equal to the checked Lie dimension in both finite cases.
-For general n the [classification](strip_gsg.md#3-exhaustion-of-the-group)
+For general n the [classification](hook_matrix_cone.md#3-exhaustion-of-the-group)
 proves equality by determining all possible linear transformations. The
 transposition exchanges the simple factors of the connected reductive
 quotient and hence lies outside the identity component. The order of
@@ -227,8 +227,8 @@ on the central torus and on U.
 
 ### Conjugating the models
 
-The [group program](../tools/gsg_groups.py) canonically labels the
-colored graphs of the [catalogue](geometric_symmetry_catalogue.md).
+The [group program](../../tools/gsg_groups.py) canonically labels the
+colored graphs of the [catalogue](quadratic_models.md).
 For multiplicity-one weights a graph correspondence specifies a
 permutation. We solve for all scalar multipliers by Smith reduction.
 For the five cases with repeated weights we solve the projected
@@ -266,7 +266,7 @@ Multiplication is ordinary matrix multiplication after exponentiation.
 
 ### Determining L beyond isogeny
 
-The [connected group calculation](../tools/gsg_levi.py) uses the integral
+The [connected group calculation](../../tools/gsg_levi.py) uses the integral
 cocharacter lattice of S. In type A let B be the product of the simply
 connected special linear factors, and let Z be the connected center of L.
 Write H for the matrix of simple coroot columns and J for an integral
@@ -343,7 +343,7 @@ them in all 18 cases, using at most rational square roots in the recorded
 run. The program verifies the relations and preservation of the
 quadratic ideal by exact matrix substitution.
 
-[The separate check](../checks/gsg_group_presentations.py) enumerates
+[The separate check](../../checks/gsg_group_presentations.py) enumerates
 the finite matrix group and verifies that it acts faithfully on the
 weights and preserves the simple system. Its intersection with the
 identity component is trivial because the connected Weyl group acts
@@ -364,7 +364,7 @@ sage -python -B checks/gsg_strip_groups.py
 ```
 
 The first two commands also accept `--from-jsonl` with the same complete set
-of detailed records used by the catalogue. The [progress note](progress/geometric_group_search.md)
+of detailed records used by the catalogue. The [progress note](../progress/geometric_group_search.md)
 gives the batch procedure. The computations are over the rationals and
 the group identifications are over ℂ. These are computer-assisted proofs,
 with no Lean formalization.

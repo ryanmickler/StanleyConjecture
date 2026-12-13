@@ -5,7 +5,7 @@ import StanleyConj.UnionCycleCollision
 # Separation of the two support blocks
 
 This implements the disjoint-support condition in §3, Lemma 5 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). At a split point we may
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). At a split point we may
 shrink to a principal open where each output factor stays disjoint from
 the two opposite input factors. On that open each disjoint global union
 restricts to a disjoint union in each block.

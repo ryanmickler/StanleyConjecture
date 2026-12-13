@@ -5,7 +5,7 @@ import StanleyConj.HoneycombNesting
 
 We use the Horn obstruction and the fixed-point decomposition from the
 proof of smoothness. This proves the existence needed for the binary
-rule of `notes/stanley_honeycomb_formula.md` (6d4d077) directly on
+rule of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077) directly on
 boundaries. It does not require a uniqueness result about measures.
 -/
 

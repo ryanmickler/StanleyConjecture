@@ -6,7 +6,7 @@ import StanleyConj.SmoothHornFixedColumns
 # A fixed point with separated ordinates
 
 This is the algebraic separation step in §3, Lemma 4 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). We only seek a point
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). We only seek a point
 on the same chart. The nonzero relative trace will exclude a single
 support ordinate. Nonisotropy is retained by transporting a pair of
 tangent vectors along the polynomial Hamiltonian field.

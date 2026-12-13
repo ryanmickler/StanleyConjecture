@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # Common flags for two transverse incidence problems
 
-For the two decompositions in §2 of `notes/smoothness_horn_resolvent.md`
+For the two decompositions in §2 of `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026), each pair of smaller problems must have a common choice of
 complementary flags. We exhibit a polynomial nonvanishing condition by
 choosing a left inverse for the coefficient matrix at one transverse pair.

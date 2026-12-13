@@ -4,7 +4,7 @@ import StanleyConj.HoneycombFlags
 /-!
 # A total rank test for the split rule
 
-The degree argument of `notes/stanley_honeycomb_hooks.md` (6d4d077, §3)
+The degree argument of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077, §3)
 can be summed over all leg indices. The total dimension of the positive
 first weights is then the output size by the weight-zero theorem. This
 avoids using a separate result about the ranks of the y-weight subbundles.

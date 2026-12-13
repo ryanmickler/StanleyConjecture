@@ -5,7 +5,7 @@ import StanleyConj.StanleySmoothS
 /-!
 # Rectangular dilation and Littlewood–Richardson multiplicities
 
-The two-block argument of §2 of `notes/smoothness_horn_resolvent.md`
+The two-block argument of §2 of `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026) uses positive horizontal and vertical dilations. We distinguish
 stretching a multiplicity-one triple from preserving positivity.
 -/

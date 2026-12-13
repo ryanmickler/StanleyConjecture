@@ -6,7 +6,7 @@ import Mathlib.RingTheory.Flat.TorsionFree
 /-!
 # Étale base change for splitting one chart
 
-For §3, Lemma 5 of `notes/smoothness_horn_resolvent.md` (11 December 2026), a
+For §3, Lemma 5 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), a
 decomposition into disjoint factors must lift along a tangent vector.
 We further keep a reduced finite type base on which a specified
 non-zero-divisor stays regular. This lets us test smaller union equations

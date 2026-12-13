@@ -3,7 +3,7 @@
 Run sage -python -B checks/gsg_positivity.py from the project root.
 Add --catalogue for the 159 quadratic models. Pass --from-jsonl gsgpart*.jsonl
 to replay the detailed records described in notes/progress/geometric_group_search.md.
-See notes/gsg_positivity.md for the proof and scope of each check.
+See notes/geometric_symmetries/orbit_rank.md for the proof and scope of each check.
 """
 
 import argparse

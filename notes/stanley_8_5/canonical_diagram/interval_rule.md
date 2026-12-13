@@ -1,17 +1,17 @@
 # Mixed Stanley hook counts from a rigid honeycomb
 
 **12 December 2026.** This is a written proof and an
-[exact Python algorithm](../scripts/stanley_honeycomb_hooks.py).
+[exact Python algorithm](../../../scripts/stanley_honeycomb_hooks.py).
 The input is a rigid integral hive, equivalently the unique LR tableau
 with its inner shape. The algorithm uses no interpolation, additional
 LR coefficients or symmetric function pairings. Lean proves the
-[binary rule for every multiplicity-one triple](stanley_honeycomb_formula.md#lean-proof-status).
+[binary rule for every multiplicity-one triple](canonical_diagram.md#lean-proof-status).
 The simultaneous interval formula below has a written proof.
 
 For a single hook or a complete labeling of the boxes, the
-[short formula for the diagram](stanley_honeycomb_formula.md) uses just
+[short formula for the diagram](canonical_diagram.md) uses just
 the root decomposition, intersections and a signed matrix read from
-the shapes. The [worked examples](stanley_honeycomb_examples.md) show
+the shapes. The [worked examples](examples.md) show
 the binary rule at fixed densities. The interval version below describes
 variation with density.
 
@@ -53,7 +53,7 @@ The three multisets are canonical. A matching between them need not be.
 An interval need not represent boxes of a single row. Pool the boxes of
 each arm and leg across the three partitions, assign these **effective**
 counts in any order, then reverse the output states to record $D_T$.
-The [one-hook and uniqueness argument](stanley_tableau_splits.md#4-why-the-pivot-signs-are-reversed)
+The [one-hook and uniqueness argument](tableau_splits.md#4-why-the-pivot-signs-are-reversed)
 gives $G_T=[D_T]$ for the common Jack and Macdonald diagram.
 
 ## 1. Which honeycomb and which roots
@@ -79,7 +79,7 @@ root and express the original measure as their sum weighted by the
 root densities. This is the published input about roots.
 
 Here is the identification with the
-[horizontal atoms](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
+[horizontal atoms](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
 Weight and boundary add. Every summand satisfies $\gamma_r\le w$ with
 its own weight. Equality in the original measure forces equality for
 each summand. Thus each weight is its output width and there is no
@@ -100,7 +100,7 @@ $h_{00}=0$. Take successive differences of the list
 $$ 0,\quad h_{0j}-h_{0,j-1},\quad\ldots,\quad h_{j-1,j}-h_{j-1,j-1},\quad h_{jj}-h_{j-1,j-1}. $$
 
 This inverts their linear map and gives row $j$ of the LR triangle.
-Find a primitive ray by [making further inequalities tight](stanley_tableau_splits.md#how-to-find-a-split).
+Find a primitive ray by [making further inequalities tight](tableau_splits.md#how-to-find-a-split).
 Subtract the largest multiple allowed by the entries and slacks. This
 extracts the whole root density in one operation. Repeat until zero.
 
@@ -137,10 +137,10 @@ $(0,0)$. All remaining entries are zero.
 **A larger primitive component.** Transpose it, split into primitive
 components, and apply this same construction to the sum as described
 below. Exchange row and column in both source and target of the resulting
-vectors. The [termination argument](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
+vectors. The [termination argument](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
 shows that the transposed sum has at least two terms counting repetitions.
 Every child therefore has smaller output size. The
-[transposition algorithm](stanley_tableau_splits.md#how-to-find-a-split)
+[transposition algorithm](tableau_splits.md#how-to-find-a-split)
 uses only the given triangle.
 
 **From corner vectors to subspaces.** A vector of weight $(k,s)$ records
@@ -193,7 +193,7 @@ inequality give the claimed intervals.
 We prove the calculation using the tangent of the reduced union
 correspondence over the complex numbers. All the spaces constructed in
 §2 have rational bases. We use [Statement (S), the product of germs at
-separated supports and the description of the fixed locus](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
+separated supports and the description of the fixed locus](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
 No tangent space has to be supplied as input.
 
 **The row filtration.** For a triple $A$, let $W^A_{k,s}$ be its tangent
@@ -383,7 +383,7 @@ Subtracting gives the effective upper count. This proves the theorem.
 
 Run `python3 scripts/stanley_honeycomb_hooks.py < hive.json` with the
 hive rows in §1, or pass `--tableau` for the
-[tableau format](stanley_tableau_splits.md#running-the-calculation).
+[tableau format](tableau_splits.md#running-the-calculation).
 The input is assumed to have Schur coefficient one. Pass `--leg 2` to
 print the coefficient triples and their evaluations just for leg two,
 without expanding the arms. For a single pair use the following calls
@@ -400,11 +400,11 @@ upper, lower = hook_count(triples, model.densities, arm)
 `model.boundaries` identifies the primitive components in density order.
 One can reuse `triples` at any other integral densities in that order.
 
-The [test](../scripts/check_stanley_honeycomb_hooks.py) ran with
+The [test](../../../scripts/check_stanley_honeycomb_hooks.py) ran with
 `sage -python -B scripts/check_stanley_honeycomb_hooks.py 10` on all
 5,241 unique tableaux through output size ten including the empty
 triple. It compared every homogeneous corner space and both hook counts
-with the [interpolation method](stanley_tableau_splits.md). It also
+with the [interpolation method](tableau_splits.md). It also
 checked the componentwise interval inequalities, reversal of root order
 and specialization to each primitive ray. For every input with multiple
 roots it compared the reused intervals against fresh calculations at

@@ -5,7 +5,7 @@ import Mathlib.Data.Pi.Interval
 /-!
 # Lattice points of the half-open pieces
 
-For §6 of our `notes/bdd_hook_fan.md`, commit `2407701`, membership
+For §6 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, membership
 records an integral demand vector at the graph exponent and rational
 coordinates in the cell. After clearing all the rays the remaining
 lattice points form a finite set. We bound each full coordinate by

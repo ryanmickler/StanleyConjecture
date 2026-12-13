@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornDilation
 /-!
 # The two positive blocks in one orientation
 
-We implement the row split of §2 of `notes/smoothness_horn_resolvent.md`
+We implement the row split of §2 of `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026). Starting with the two perturbations of the transposed triple,
 we transpose them back and dilate horizontally. The two resulting positive
 triples give transverse patterns whose rows interleave on all three sides.

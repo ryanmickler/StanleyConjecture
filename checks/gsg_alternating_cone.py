@@ -1,7 +1,7 @@
 """Exact checks for the tangent cones with geometric Weyl group S7.
 
 Run sage -python -B checks/gsg_alternating_cone.py. The proof in
-notes/alternating_tangent_cone.md explains why these finite checks suffice.
+notes/geometric_symmetries/alternating_tangent_cone.md explains why these finite checks suffice.
 All indices in this file are zero-based. The first 21 variables belong
 to A, the others to B, in lexicographic order on pairs.
 """

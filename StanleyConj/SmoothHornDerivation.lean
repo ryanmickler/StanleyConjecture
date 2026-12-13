@@ -5,7 +5,7 @@ import Mathlib.RingTheory.Nullstellensatz
 # Polynomial vector fields on closed sets
 
 We use an algebraic form of the separation argument of §3, Lemma 4 in
-`notes/smoothness_horn_resolvent.md` (11 December 2026). A derivation preserving
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). A derivation preserving
 an ideal also preserves its radical over ℂ. At a point where the derivative
 of a polynomial is nonzero the polynomial therefore cannot vanish on the
 entire closed set. This argument will be applied to a point and two tangent

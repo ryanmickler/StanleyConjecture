@@ -37,7 +37,7 @@ of points*, merged note of 9 December 2026 in
 p. 3. The local arguments below use the disjoint graph directly. We use the definitions of
 the vertex, GSG and GWG in `hidden_structure_2/positivity_notes.md`,
 §58.1 and Lemma 58.2, terminology of 9 December. The construction of the
-quadratic model is documented in the [survey](progress/geometric_group_search.md).
+quadratic model is documented in the [survey](../progress/geometric_group_search.md).
 The cubic calculation and identification of the entire ideal are additional
 steps.
 
@@ -47,10 +47,10 @@ From the repository root, with SageMath 10.9, run
 sage -python -B checks/gsg_alternating_cone.py
 ```
 
-[The check](../checks/gsg_alternating_cone.py) runs all three triples.
-It invokes [the alternating change of basis](../checks/gsg_alternating.py),
-[the border calculation](../tools/gsg_jets.py) and
-[the stabilizer calculation](../tools/gsg.py). The code verifies the finite
+[The check](../../checks/gsg_alternating_cone.py) runs all three triples.
+It invokes [the alternating change of basis](../../checks/gsg_alternating.py),
+[the border calculation](../../tools/gsg_jets.py) and
+[the stabilizer calculation](../../tools/gsg.py). The code verifies the finite
 matrix computations and the Gröbner basis assertions.
 
 ## 1. The monomial triples and the local form
@@ -249,7 +249,7 @@ It is a maximal torus since its centralizer in the full linear group is
 diagonal. Every element of its normalizer permutes the coordinate lines.
 The code bounds these permutations by the graph of monomial supports of
 the intrinsic direct-sum blocks of the quadratic row space, as explained
-in the [survey](progress/geometric_group_search.md). The bound is 5,040.
+in the [survey](../progress/geometric_group_search.md). The bound is 5,040.
 Permuting the seven indices simultaneously on both matrices, with the
 sign from reordering each pair, realizes this order. This gives the
 geometric Weyl group $S_7$.

@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddGenerators
 /-!
 # Attainment of the two costs on integral hook demands
 
-This implements the construction in our `notes/bdd_hook_fan.md`, §4,
+This implements the construction in our `notes/hook_family/hook_family_nonnegativity.md`, §4,
 commit `2407701`. We first handle a zero cover gap by a greedy edge
 cover on the full path. Its surplus demands can be paired without
 using the missing corner, since otherwise both endpoint demands could

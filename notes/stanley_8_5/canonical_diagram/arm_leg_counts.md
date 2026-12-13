@@ -13,20 +13,20 @@ the three partitions. To write down a diagram, assign the prescribed number
 of upper hooks in each class, make the rest lower, then flip the output
 states back.
 
-Import [`StanleyConj.SmoothArmLeg`](../StanleyConj/SmoothArmLeg.lean).
-The theorem [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](../StanleyConj/SmoothArmLeg.lean#L268)
+Import [`StanleyConj.SmoothArmLeg`](../../../StanleyConj/SmoothArmLeg.lean).
+The theorem [`UnionCorr.StanleySmooth.canonical_arm_leg_counts`](../../../StanleyConj/SmoothArmLeg.lean#L268)
 takes only the multiplicity-one hypothesis. The uniqueness argument uses the
 Macdonald identity. It does not assert uniqueness for the Jack identity alone.
 
-The [split and pivot rule](stanley_tableau_splits.md) computes all counts
-directly from the unique LR tableau. Its [Python implementation](../scripts/stanley_tableau_hooks.py)
-uses no other LR coefficients. The [bounded move formula](stanley_tableau_rule.md)
+The [split and pivot rule](tableau_splits.md) computes all counts
+directly from the unique LR tableau. Its [Python implementation](../../../scripts/stanley_tableau_hooks.py)
+uses no other LR coefficients. The [bounded move formula](truncation_bound.md)
 explains how much of the tableau data matters for a given hook length.
-The [rigid honeycomb rule](stanley_honeycomb_formula.md) replaces interpolation
+The [rigid honeycomb rule](canonical_diagram.md) replaces interpolation
 by intersections of row spaces. Lean proves that every valid tree of binary
-cuts gives the same ordered diagram. See the [five worked examples](stanley_honeycomb_examples.md)
-and the [proof companion](stanley_honeycomb_proof.md). The split and pivot
-algorithm, the bounded move formula and the extension to [intervals](stanley_honeycomb_hooks.md)
+cuts gives the same ordered diagram. See the [five worked examples](examples.md)
+and the [proof companion](proof_guide.md). The split and pivot
+algorithm, the bounded move formula and the extension to [intervals](interval_rule.md)
 for all root densities on one support have written proofs.
 
 ## A finite calculation from the partitions
@@ -62,7 +62,7 @@ $$ A_{ij}=\langle m_i,m_j\rangle_{q,t},\qquad b_i=-\langle m_i,m_\rho\rangle_{q,
 At the origin the matrix is the positive definite Hall Gram matrix, hence
 $A$ is invertible over $\mathbb Q(q,t)$. Orthogonality and monicity give
 $v_\rho=P_\rho$ in VI (4.7). This is
-[`gramP_eq`](../StanleyConj/SmoothArmLeg.lean#L45). The empty system gives
+[`gramP_eq`](../../../StanleyConj/SmoothArmLeg.lean#L45). The empty system gives
 $v_\rho=m_\rho$.
 
 Here is a way to perform all the scalar operations using partitions. In
@@ -104,27 +104,27 @@ The Lean definitions are noncomputable and specify an exact finite formula.
 
 ## Why the counts are forced
 
-The [multiplicity-one product theorem](../StanleyConj/SmoothHornFinal.lean)
+The [multiplicity-one product theorem](../../../StanleyConj/SmoothHornFinal.lean)
 gives at least one diagram for $G_T$, so the denominators cancel. In that
 diagram the substitution sends a lower hook to $1-x^k$ and an upper hook
 to $1-x^{k+1}$. At stage $j$, all remaining exponents are at least $j$.
 Only a single nonconstant term of exponent $j$ can contribute to degree
 $j$. Thus $e_j$ counts exactly those factors and the division is exact.
-[`removeBinomials_prod`](../StanleyConj/HookExponent.lean#L55) proves this
+[`removeBinomials_prod`](../../../StanleyConj/HookExponent.lean#L55) proves this
 for every finite product of positive-exponent binomials.
 
 Compared with the all-lower product, the only factors that cross a cutoff
 $k$ are upper choices with lower exponent exactly $k$. The residue of $k$
 modulo $B$ gives the arm, and its quotient gives the hook length.
 Consequently the difference of cumulative counts gives precisely $n_U$.
-This proves [necessity](../StanleyConj/SmoothArmLeg.lean#L220) for any
+This proves [necessity](../../../StanleyConj/SmoothArmLeg.lean#L220) for any
 realizing diagram, without the smoothness hypothesis or admitted inputs.
 
 Conversely, grouping by arm, leg and effective state shows that any assignment
 with those counts has the same bivariate product. The existing weight-zero
 and Jack degeneration theorems apply to every such assignment. This proves
-[sufficiency](../StanleyConj/SmoothArmLeg.lean#L254) at multiplicity one.
-Existence and sufficiency use the [five published inputs](../HIGHLIGHTS.md#stanleys-conjecture-85)
+[sufficiency](../../../StanleyConj/SmoothArmLeg.lean#L254) at multiplicity one.
+Existence and sufficiency use the [five published inputs](../../../HIGHLIGHTS.md#stanleys-conjecture-85)
 of the smoothness and product proof.
 
 ## A generating function for the same answer

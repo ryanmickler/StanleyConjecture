@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornDerivation
 /-!
 # Separation while preserving a failure of isotropy
 
-For §3, Lemma 4 of `notes/smoothness_horn_resolvent.md` (11 December 2026), enlarge
+For §3, Lemma 4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), enlarge
 the affine space by two tangent vectors. The equations constrain the base
 point to a fixed coordinate subspace. Both tangent vectors are taken in
 the full variety. The differential of a polynomial vector field transports

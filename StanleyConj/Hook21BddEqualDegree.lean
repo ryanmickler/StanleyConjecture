@@ -8,7 +8,7 @@ import Mathlib.RingTheory.Localization.FractionRing
 # Summation over equal degrees on the two sides of the path
 
 We prove the partial fraction and equal-degree identities of our
-`notes/bdd_hook_fan.md`, §3, “A coefficientwise comparison”, commit
+`notes/hook_family/hook_family_nonnegativity.md`, §3, “A coefficientwise comparison”, commit
 `2407701`. The variable of the power series records the common sum of
 `1-pᵢ` on each side of the path. The original constant term in `z`
 requires the two degrees to agree. Equality of power series lets us

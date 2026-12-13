@@ -6,7 +6,7 @@ import StanleyConj.SmoothHornPerturbation
 
 We use the invariant sections in Belkale, *Geometric proof of a conjecture
 of Fulton*, arXiv:math/0511664v1, §3.5, for the two-block argument in
-§2 of `notes/smoothness_horn_resolvent.md` (11 December 2026). The output partition
+§2 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). The output partition
 is complemented in the rectangle. We reverse both lists of output labels
 so that exactly the entries outside the original diagram are tested.
 -/

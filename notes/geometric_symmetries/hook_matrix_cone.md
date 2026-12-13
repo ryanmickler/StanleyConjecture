@@ -48,12 +48,12 @@ n ≥ 4. Sections 1–3 prove the group formula directly. Section 4 proves
 the stronger assertion that the quadrics generate the full ideal.
 Section 5 determines the filtration proposed after Consequence 7.2
 of the report. The Lean theorem
-[`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../StanleyConj/ZetaStripClassification.lean)
+[`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../../StanleyConj/ZetaStripClassification.lean)
 proves the matrix group membership criterion of §§2–3 in both directions
 for every n ≥ 4. It uses the scheme ideal directly.
-[`UnionCorr.StripCone.stripGSGEquivOfCoeff`](../StanleyConj/ZetaStripGSG.lean)
+[`UnionCorr.StripCone.stripGSGEquivOfCoeff`](../../StanleyConj/ZetaStripGSG.lean)
 proves the two semidirect products on complex points.
-[`finrank_shearParameters`](../StanleyConj/ZetaStripCoefficients.lean)
+[`finrank_shearParameters`](../../StanleyConj/ZetaStripCoefficients.lean)
 counts the independent additive parameters. The statements about the
 unipotent radical, connected components, dimension of the full algebraic
 group and maximal torus rank are written arguments. The passage from
@@ -141,7 +141,7 @@ differentiates the quadrics into linear forms in I, which must vanish
 identically. Differentiating bA forces its b and A entries to vanish,
 and differentiating the product equations forces its a and B entries to
 vanish. This proves that no further quotient is needed on the matrix side.
-[The Lean proof](../StanleyConj/ZetaStripVertex.lean) works for n ≥ 3.
+[The Lean proof](../../StanleyConj/ZetaStripVertex.lean) works for n ≥ 3.
 It isolates the linear coefficients by their torus weights and uses the
 diagonal product equations alone to detect the vertex directions.
 
@@ -430,9 +430,9 @@ sage -python -B checks/gsg_strip_cones.py
 sage -python -B checks/gsg_strip_groups.py
 ```
 
-The [cone check](../checks/gsg_strip_cones.py) compares initial ideals
-over the rationals at n = 4, 5 and checks the [catalogue](geometric_symmetry_groups.md)
-representatives. The [group check](../checks/gsg_strip_groups.py)
+The [cone check](../../checks/gsg_strip_cones.py) compares initial ideals
+over the rationals at n = 4, 5 and checks the [catalogue](symmetry_groups.md)
+representatives. The [group check](../../checks/gsg_strip_groups.py)
 constructs J directly in the graph coordinates, solves for its linear
 stabilizer Lie algebra and computes the Weyl order by lifting
 permutations. These finite checks are separate from the proof.

@@ -26,7 +26,7 @@ for the evaluated cone factor, with value zero off the correspondence.
 
 The argument is Proposition C.2, (i) ⇒ (ii) ⇒ (iii), p. 36, of
 `union_correspondence_note.tex` (commit `a0b4982`, 9 December 2026).
-Corollary F.3, p. 48, applies it to Theorem F.2. The [proof of F_K](haiman_isospectral_product.md#proof-map-for-statement-f_k)
+Corollary F.3, p. 48, applies it to Theorem F.2. The [proof of F_K](proof_map.md#proof-map-for-statement-f_k)
 explains the geometry behind the hypothesis. The deduction below needs only
 the fixed-point product, orthogonality and the norm formula.
 
@@ -80,8 +80,8 @@ by $\lambda$. Thus $`G_{T}=c^\lambda_{\mu\nu}\,j_\lambda`$.
 
 The remaining scalar is $j_\lambda/E_\lambda$. Macdonald,
 *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), VI (6.19),
-p. 339, and (8.7), p. 353, give the [integral norm](../StanleyConj/MacSkewDuality.lean#L766).
-Compare its two factors per box with those of the [Euler class](../StanleyConj/UnionFK.lean#L57).
+p. 339, and (8.7), p. 353, give the [integral norm](../../StanleyConj/MacSkewDuality.lean#L766).
+Compare its two factors per box with those of the [Euler class](../../StanleyConj/UnionFK.lean#L57).
 For a box of arm $a$ and leg $\ell$, both products contain
 $`1-q^a\,t^{\ell+1}`$. The other Euler factor is
 
@@ -109,30 +109,30 @@ $$ G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}K^\vee_{T}. $$
 The manuscript takes the cone inside $V_{T}$. Lean computes two
 K-polynomials in the same larger space of chart coordinates. Denote
 these by $K_{\mathrm{chart}}$, evaluated at $(q,t^{-1})$.
-The [relative restriction](../StanleyConj/UnionFK.lean#L69) is
+The [relative restriction](../../StanleyConj/UnionFK.lean#L69) is
 
 $$ K^\vee_{T}:=\frac{K_{\mathrm{chart}}(\mathrm{TC}_{T})}{K_{\mathrm{chart}}(V_{T})}. $$
 
 To see why this ratio occurs, choose coordinates of definite torus
-weights adapted to $V_{T}$. The [chart equations](../StanleyConj/SmoothOneHook.lean#L289)
-hold on the union, so [taking lowest forms](../StanleyConj/SmoothOneHook.lean#L305)
+weights adapted to $V_{T}$. The [chart equations](../../StanleyConj/SmoothOneHook.lean#L289)
+hold on the union, so [taking lowest forms](../../StanleyConj/SmoothOneHook.lean#L305)
 places the cone inside $V_{T}$.
 Each extra coordinate is zero on both the cone and $V_{T}$. For a coordinate
 of character $w$, the Hilbert series stays the same while the numerator
 acquires a factor $1-w$. These common factors form the
-[tangent-space numerator](../StanleyConj/TangentSpaceProof.lean#L513).
+[tangent-space numerator](../../StanleyConj/TangentSpaceProof.lean#L513).
 Cancelling them leaves the K-polynomial in $V_{T}$.
 
-The [ambient factor is nonzero](../StanleyConj/UnionFKProofs.lean#L460)
+The [ambient factor is nonzero](../../StanleyConj/UnionFKProofs.lean#L460)
 in $\mathbb Q(q,t)$. Multiplying through gives the precise Lean statement
-[`UnionCorr.UnionMacAll`](../StanleyConj/UnionFK.lean#L115).
+[`UnionCorr.UnionMacAll`](../../StanleyConj/UnionFK.lean#L115).
 
 ```math
 G_{T}\,K_{\mathrm{chart}}(V_{T})=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}K_{\mathrm{chart}}(\mathrm{TC}_{T}).
 ```
 
 The Euler factor $E_\lambda$ already cancelled against the norm in Step 3.
-[Outside the union](../StanleyConj/UnionFKProofs.lean#L413) a defining
+[Outside the union](../../StanleyConj/UnionFKProofs.lean#L413) a defining
 equation has a nonzero constant term, so its lowest form is a unit.
 The numerator vanishes and the same identity forces $G_{T}=0$.
 
@@ -164,7 +164,7 @@ Equivalently, the coefficient of $J_{(2)}$ in $J_{(1)}^2$ is
 $(1-t)/(1-qt)$. Multiplication by the norm
 $j_{(2)}=(1-q^2)(1-qt)(1-q)(1-t)$ gives the same product.
 The multidegree is the product of the four additive weights,
-$2\epsilon_1^2\epsilon_2^2$. The [Jack formula](../HIGHLIGHTS.md#the-geometry-the-union-correspondence)
+$2\epsilon_1^2\epsilon_2^2$. The [Jack formula](../../HIGHLIGHTS.md#the-geometry-the-union-correspondence)
 substitutes $(\alpha,-1)$ and multiplies by $(-1)^N$, giving $2\alpha^2$.
 
 ## Example with a negative sign
@@ -203,7 +203,7 @@ $$ G_{T}=(1-q)(1-q^2)(1-q^3)(1-t)^2(1-qt). $$
 Check this against the product calculation in the same example.
 The coefficient of $J_{(3)}$ in $`J_{(1)}\,J_{(2)}`$ is
 $(1-t)/(1-q^2t)$. The three boxes of $(3)$ have arms 2, 1 and 0
-and legs zero, so the [norm formula](../StanleyConj/Macdonald.lean#L69) gives
+and legs zero, so the [norm formula](../../StanleyConj/Macdonald.lean#L69) gives
 
 ```math
 j_{(3)}=(1-q^3)(1-q^2t)\,(1-q^2)(1-qt)\,(1-q)(1-t).
@@ -221,13 +221,13 @@ This time $(-1)^N=-1$, so the integral Jack pairing is $6\alpha^3(\alpha+1)$.
 
 | Calculation | Lean proof in `UnionCorr` |
 | --- | --- |
-| Evaluate on fixed classes | [`FKProofs.corrProdK_fixedClassK`](../StanleyConj/UnionFKProofs.lean#L192) and [`FKProofs.toSymK_fixedClassK`](../StanleyConj/UnionFKProofs.lean#L181) |
-| Pass from F_K to the product coefficient | [`FKProofs.normK_eq_mul`](../StanleyConj/UnionFKProofs.lean#L85) and [Proposition C.2(i) ⇒ (ii)](../StanleyConj/UnionFKProofs.lean#L209) |
-| Pair with the output | [`FKProofs.macPair_of_basis`](../StanleyConj/UnionFKProofs.lean#L325) |
-| Compute the signed monomial | [`eulerK_eq`](../StanleyConj/UnionFKProofs.lean#L38), [`macMono_eq`](../StanleyConj/UnionFKProofs.lean#L61) and [`FKProofs.coefK_mul`](../StanleyConj/UnionFKProofs.lean#L314) |
-| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../StanleyConj/TangentSpaceProof.lean#L562) |
+| Evaluate on fixed classes | [`FKProofs.corrProdK_fixedClassK`](../../StanleyConj/UnionFKProofs.lean#L192) and [`FKProofs.toSymK_fixedClassK`](../../StanleyConj/UnionFKProofs.lean#L181) |
+| Pass from F_K to the product coefficient | [`FKProofs.normK_eq_mul`](../../StanleyConj/UnionFKProofs.lean#L85) and [Proposition C.2(i) ⇒ (ii)](../../StanleyConj/UnionFKProofs.lean#L209) |
+| Pair with the output | [`FKProofs.macPair_of_basis`](../../StanleyConj/UnionFKProofs.lean#L325) |
+| Compute the signed monomial | [`eulerK_eq`](../../StanleyConj/UnionFKProofs.lean#L38), [`macMono_eq`](../../StanleyConj/UnionFKProofs.lean#L61) and [`FKProofs.coefK_mul`](../../StanleyConj/UnionFKProofs.lean#L314) |
+| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L562) |
 
-The [equivalence](../StanleyConj/UnionFKProofs.lean#L433) works in both
+The [equivalence](../../StanleyConj/UnionFKProofs.lean#L433) works in both
 directions. With F_K as a hypothesis, `.mp` gives Claim K at every matching
 triple. Lean proves this implication without any `sorry`.
 
@@ -242,8 +242,8 @@ example (hF : union_correspondence_k_product_eq_macdonald_j_product) : UnionMacA
     MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds).mp hF
 ```
 
-The [Lean proof of `unionMacAll`](../StanleyConj/UnionFKTheorem.lean#L57)
+The [Lean proof of `unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57)
 starts from the coefficient comparison. It does not assume F_K.
-The [proof of F_K](../StanleyConj/UnionFKTheorem.lean#L97) then uses `.mpr`.
-The [two cited admissions](haiman_isospectral_product.md#published-inputs)
+The [proof of F_K](../../StanleyConj/UnionFKTheorem.lean#L97) then uses `.mpr`.
+The [two cited admissions](proof_map.md#published-inputs)
 enter that proof. They are unnecessary when F_K is given.

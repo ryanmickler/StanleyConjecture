@@ -1,6 +1,6 @@
 """Compute the connected Levi factor and lower central series for the survey.
 
-See notes/geometric_symmetry_groups.md for the central kernel argument.
+See notes/geometric_symmetries/symmetry_groups.md for the central kernel argument.
 """
 
 from collections import defaultdict

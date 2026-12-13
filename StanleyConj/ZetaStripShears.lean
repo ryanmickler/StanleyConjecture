@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripBlocks
 /-!
 # The matrix shear in the hook symmetry group
 
-In the notation of §3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026),
+In the notation of §3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026),
 we verify the two skew symmetries of the tensor of a normalized shear
 on the scheme cone. The tests require only matrix units and sums in a
 single row or column. These are realized by explicit singular adjugates.

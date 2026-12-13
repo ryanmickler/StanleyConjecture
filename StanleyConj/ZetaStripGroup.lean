@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripPresentation
 /-!
 # The block description of the hook matrix symmetry group
 
-The normal form in §§2–3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+The normal form in §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 is written as a product in the library's linear symmetry group. The basis
 change uses the graph convention of `Zeta.Group.actY` with s = 1. Its
 determinant factors on a and b are reciprocal, so the two remaining pivot

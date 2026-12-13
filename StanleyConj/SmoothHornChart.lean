@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornRows
 /-!
 # The Horn constraints on the union chart
 
-The chart-level argument of §1 of `notes/smoothness_horn_resolvent.md`
+The chart-level argument of §1 of `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026) uses the vanishing ideal defining the reduced union. Its only
 density step is isolated as `GraphDensity`.
 -/
