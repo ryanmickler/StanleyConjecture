@@ -86,6 +86,13 @@ Fock space, and so with symmetric functions, is stated only in cohomology (Propo
 Theorem 7, p. 285, with middle-degree Borel–Moore homology when $X$ is affine). The paper is
 an announcement. It gives no proofs, and no longer version has been found.
 
+**Why this correspondence.** Grojnowski's theorem is what made the union correspondence the
+most likely candidate for a geometric construction of the Littlewood–Richardson
+coefficients. Since its class induces the product of symmetric functions, each coefficient
+should be an invariant of the correspondence at the torus-fixed point of its triple. The
+guide describes this in
+[How the geometry was found](../../HIGHLIGHTS.md#how-the-geometry-was-found).
+
 The cohomological statement is repeated without proof by Lehn
 ([arXiv:math/9803091](https://arxiv.org/abs/math/9803091), Introduction, p. 2), by Costello
 and Grojnowski ([arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), §6.1,

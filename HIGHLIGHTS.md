@@ -187,9 +187,14 @@ group $(S_n\times S_n)\rtimes\mathbb Z_2$. This suggested a variety of matrices 
 action of $GL_n\times GL_n$, which we then found.
 
 **The union correspondence.** In October 2026 these examples became one construction,
-described next, in which KTT factorization also has a geometric form. After the window
-factor is removed, its tangent cones give the cone over
-Gr(3,6) for $T_\star$ and the matrix varieties for $\nu=(2,1^k)$.
+described next, in which KTT factorization also has a geometric form. Grojnowski's union
+theorem made the union correspondence the most likely candidate for this geometrization.
+By his theorem, the class of the union correspondence induces the product of symmetric
+functions, so each Littlewood–Richardson coefficient should be an invariant of the
+correspondence at the torus-fixed point of its triple
+([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). After
+the window factor is removed, its tangent cones give the cone over Gr(3,6) for $T_\star$
+and the matrix varieties for $\nu=(2,1^k)$.
 
 ## The geometry: the union correspondence
 
