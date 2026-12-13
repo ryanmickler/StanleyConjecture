@@ -370,7 +370,7 @@ Hence the scanned rows span the quotient. The number of rank
 increases is exactly its dimension.
 
 This proves [`honeycomb_formula`](../StanleyConj/HoneycombProduct.lean#L162).
-The general proof uses the [six existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+The general proof uses the [five existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
 of the smoothness argument. The finite tree in `stanleyDiagram` is
 chosen by classical choice. The [executable calculation](../scripts/stanley_honeycomb_pair.py)
 takes a tableau or hive and chooses cuts separately. Lean proves the

@@ -245,5 +245,5 @@ example (hF : union_correspondence_k_product_eq_macdonald_j_product) : UnionMacA
 The [Lean proof of `unionMacAll`](../StanleyConj/UnionFKTheorem.lean#L57)
 starts from the coefficient comparison. It does not assume F_K.
 The [proof of F_K](../StanleyConj/UnionFKTheorem.lean#L97) then uses `.mpr`.
-The [three cited admissions](haiman_isospectral_product.md#published-inputs)
+The [two cited admissions](haiman_isospectral_product.md#published-inputs)
 enter that proof. They are unnecessary when F_K is given.

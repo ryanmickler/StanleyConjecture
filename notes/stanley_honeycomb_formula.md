@@ -281,7 +281,7 @@ rows and permits the same ambient space at every node.
   prove the lift in [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
   and the inclusion after [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean).
   This completes the split rule. Both product identities use the
-  [six existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+  [five existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
   of the smoothness argument. There are no new admissions.
 
 ## Calculation

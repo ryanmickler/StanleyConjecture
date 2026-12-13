@@ -1,7 +1,7 @@
 # Affine calculations for Statement F_K
 
 The [proof guide](haiman_isospectral_product.md) states the two coefficient
-formulas, identifies the three cited admissions and follows the Lean proof
+formulas, identifies the two cited admissions and follows the Lean proof
 from the local calculation to multiplicativity. This companion records the
 intermediate results, hypotheses and references. The manuscript is
 `union_correspondence_note.tex`, Appendices C and F, commit `a0b4982`
@@ -635,8 +635,10 @@ An infinitesimal change of basis is determined by its variation of the cyclic
 vector and its commutators on the interior columns. Together these give
 `finrank_chart_tangent_le`. Restriction of the three blocks then bounds the
 cotangent dimension by the displayed local dimension, proving
-`regular_tripleChart_atMaximal`. The [smooth neighborhood criterion](https://stacks.math.columbia.edu/tag/00TS)
-at these closed points and étale coordinates at arbitrary primes yield
+`regular_tripleChart_atMaximal`. At these closed points,
+[the Lean proof](../StanleyConj/WGASmoothAtRegular.lean) of
+[Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS)
+gives smooth principal neighborhoods. Étale coordinates at arbitrary primes then yield
 [`regular_tripleChart_localization`](../StanleyConj/UnionTripleChartSmooth.lean).
 The triple chart has dimension $4N$ at matching sizes. A prime on the cycle
 locus has height at least $2N$. The lower bound at a collision is $2N+1$

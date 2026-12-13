@@ -14,7 +14,7 @@ Here $k$ counts parts equal to one, as in Lean.
 The [Pieri calculation](bdd_hook.md) reduces Schur multiplicities above
 one to a window. The proof for this range, including its balanced
 expansion, uses no admissions. The multiplicity-zero and one cases
-use [six cited inputs](progress/bdd_hook21.md#proof-dependencies-and-checks).
+use [five cited inputs](progress/bdd_hook21.md#proof-dependencies-and-checks).
 
 ### Lean proof map
 

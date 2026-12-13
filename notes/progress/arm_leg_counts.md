@@ -8,7 +8,7 @@ Import `StanleyConj.HoneycombCuts` for
 `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` and
 `UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq`. The second theorem
 identifies the same labelled diagram for every valid decomposition.
-The [six inherited admissions](#transitive-admissions) are all cited inputs.
+The [five inherited admissions](#transitive-admissions) are all cited inputs.
 No further Littlewood–Richardson coefficients enter the calculation.
 
 **12 December 2026.** On `codex/stanley-arm-leg`, proof commit
@@ -294,14 +294,12 @@ and the Schur expansion of the change of scalar product.
 ## Transitive admissions
 
 The product and geometric comparison theorems use the [smoothness and product theorem](smoothness_clifford.md).
-The six published inputs below are inherited. This work adds no admissions.
+The five published inputs below are inherited. This work adds no admissions.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.
 - [Haiman v2, Theorem 2 and §3.9, (53), (55)–(56)](https://arxiv.org/pdf/math/0010246v2#page=22) gives the monomial fibre character.
   The admitted declaration is `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
-- [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) gives a smooth neighborhood at a regular closed point.
-  The admitted declaration is `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`.
 - [Fulton v3, (10), Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) characterizes Schur positivity by the Horn inequalities.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`.
 - [Belkale v1, Definition 2.4, (2.2) and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) gives the sections, the incidence test and diagonal evaluations. The matrix formulation uses [Fulton v3, (21)–(23) and Proposition 3](https://arxiv.org/pdf/math/9908012v3#page=16) for the Schur multiplicity.

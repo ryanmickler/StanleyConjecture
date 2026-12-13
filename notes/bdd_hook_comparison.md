@@ -339,13 +339,13 @@ $\gamma$.
 
 ## Proof status and reading order
 
-The following counts describe transitive `sorry` dependencies of the
-two Lean proofs. Neither proof assumes the corresponding conjecture.
+The table lists the transitive `sorry` dependencies of the Macdonald
+proof and the independent Jack proof by Schur multiplicity $c$.
 
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
-| $c\le 1$ | [Six cited results](progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
-| $c>1$ | [No admissions](../StanleyConj/Hook21BddTarget.lean#L60) | [Six external results and three admissions with local arguments](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
+| $c\le 1$ | [Five cited results](progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
+| $c>1$ | [No admissions](../StanleyConj/Hook21BddTarget.lean#L60) | [Five external results and three admissions with local arguments](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
 
 The [second Jack proof](../StanleyConj/Hook21Combined.lean) combines the
 two entries with no admissions. It uses the direct Jack calculation when

@@ -28,14 +28,15 @@ From the repository root, run \texttt{lake env lean tools/DepGraph.lean}, then
 \section*{Overview: Stanley's Conjecture 8.3 for $\nu=(2,1^k)$}
 
 Let $k\ge 0$, let $\mu$ and $\lambda$ be partitions, let $\nu=(2,1^k)$ and let $T=(\mu,\nu;\lambda)$.
-The coefficient $g_T=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha$, where $J_\mu$ are the Jack
-symmetric functions of parameter $\alpha$, is a polynomial in $\alpha$ with coefficients in
-$\mathbb N$. This is Stanley's Conjecture 8.3 (Stanley, Adv. Math.~77, 1989) for $\nu=(2,1^k)$. In Lean it
-is the theorem
-\texttt{UnionCorr.Zeta.stanley1989\_conj\_8\_3\_nonnegativity\_for\_nu\_eq\_2\_1k\_holds}
-(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds}). A
-vertical $r$-strip $\lambda/\mu$ is a skew shape of $r$ boxes with at most one box in each row. The
-proof has three parts.
+The integral Jack pairing $g_T=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha$ belongs to
+$\mathbb N[\alpha]$. This is Stanley's Conjecture~8.3 (Adv. Math.~77, 1989, p.~110)
+for this hook family. The proof in \texttt{Hook21Combined}
+(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri})
+has no admissions. The independent proof in \texttt{Hook21Target}
+(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds})
+uses the geometric calculation below. The proofs differ only for vertical strips
+in at least three columns. A vertical $r$-strip $\lambda/\mu$ has $r$ boxes
+and at most one box in each row.
 
 \begin{enumerate}
 \item \emph{The double Pieri rule.} The theorem \texttt{Hook21.jackPair\_hook21}
@@ -67,14 +68,24 @@ partition $\rho$, the correction term is $0$, and $g_T$ is a product of Jack hoo
 row (\texttt{Hook21.natPoly\_domino}, \ref{UnionCorr.Hook21.natPoly_domino}).
 \item $\lambda/\mu$ has any other shape. There is no $\rho$ and no correction term, so $g^P_T=0$
 (\texttt{Hook21.gP\_eq\_zero}, \ref{UnionCorr.Hook21.gP_eq_zero}).
-\item $\lambda/\mu$ is a vertical $(k+2)$-strip in $n\ge 3$ columns, an L-shaped triple. This is the
-theorem
-\texttt{UnionCorr.Zeta.stanley1989\_conj\_8\_3\_nonnegativity\_at\_l\_shaped\_triples\_holds}
-(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds}), and part 3
-proves it.
+\item $\lambda/\mu$ is a vertical $(k+2)$-strip in $n\ge 3$ columns, an L-shaped triple.
+Here there are two proofs.
 \end{itemize}
 
-\item \emph{L-shaped triples.} The proof is geometric. Let $N=|\lambda|$, and let $TC_T$ be the
+\item \emph{L-shaped triples by specialization.} Put $N=|\lambda|$, $q=1+\alpha\gamma$
+and $t=1+\gamma$. By \ref{UnionCorr.Zeta.bddNonneg_hook21_of_lShaped},
+the integral Macdonald pairing divided by $(1-t)^{2N}$ lies in
+$\mathbb N[\alpha,\gamma]$. This is the normalization of Ben Dali and
+D'Adderio, arXiv:2404.03904v2, (35)--(36), pp.~18--19.
+The denominator equals $\gamma^{2N}$. Taking the constant term in $\gamma$
+preserves nonnegative integer coefficients and gives $g_T$
+(\ref{SymFun.jack_nonneg_of_bdd}). This proves
+\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd}
+without any geometric inputs.
+
+\item \emph{L-shaped triples by the geometric argument}
+(\ref{UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds}).
+Let $N=|\lambda|$, and let $TC_T$ be the
 tangent cone, at the fixed point $I_T$, of the union correspondence in
 $H_{|\mu|}\times H_{|\nu|}\times H_{|\lambda|}$, a product of Hilbert schemes of points of the plane. Let $V_T$ be the tangent space of the chart at
 $I_T$. Every class below is an equivariant class at $\varepsilon_1=\alpha$, $\varepsilon_2=-1$.
@@ -111,11 +122,13 @@ characters $\mathrm{strip}_T$, lies in $\mathbb N[\alpha]$.
 Hence $P_C(T)$, $F^J_T$ and $O^J$ lie in $\mathbb N[\alpha]$, and so does their product $g_T$.
 \end{enumerate}
 
-\emph{Admissions.} The command \texttt{\#sorry\_deps} lists nine admissions for the hook
-family, all in the geometric case. None assumes a case of Conjecture~8.3.
-Six are external results. Knutson and Miller, Theorems~1.7.1 and~D of
+\emph{Admissions.} The command \texttt{\#sorry\_deps} lists eight admissions for the
+independent geometric proof. None assumes a case of Conjecture~8.3.
+Five are external results. Knutson and Miller, Theorems~1.7.1 and~D of
 arXiv:math/0110058v3, give additivity and positivity of multidegrees.
-The four commutative algebra lemmas are Stacks Project tags 00MG, 00TF, 00TS and 033B.
+The three commutative algebra lemmas are Stacks Project tags 00MG, 00TF and 033B.
+The implication (1) to (4) of Tag 00TS is proved in Lean
+(\ref{UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds}).
 
 Three admissions include arguments from our notes.
 \begin{itemize}

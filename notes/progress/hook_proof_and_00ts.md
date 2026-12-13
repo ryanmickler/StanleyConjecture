@@ -4,6 +4,7 @@ Branch `codex/hook-proof-and-00ts` starts at `cbac109`, the head of PR #28.
 
 ## Stanley 8.3 for one hook input
 
+At `16cc08af44ca0e1365581d11044bed697b1b23d3`,
 `StanleyConj.BddJackSpecialization` proves `SymFun.jack_nonneg_of_bdd` in
 matching degree. The substitution sends the two coordinates to α and ε.
 Reduction modulo ε preserves natural coefficients. In
@@ -24,5 +25,40 @@ the dependencies of any existing result.
 
 ## Regular closed points
 
-The next step is to replace the admission of Stacks 00TS, (1) ⇒ (4) in
-`WGAFlatStacks` and recheck its uses in the geometric proof and Statement F_K.
+At `9b75fd7cb5116af3ab2b727a056f4b6c02a7a557`, import
+`StanleyConj.WGASmoothAtRegular`, also imported by `StanleyConj.WGAFlatStacks`.
+`UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`
+proves [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
+At a regular closed point of a finite type algebra over an algebraically closed
+field, choose local parameters. Their numerators give an unramified map to
+affine space. The local standard étale presentation has zero kernel because
+the source is a regular local domain of the same dimension as the target.
+This proves smoothness on a principal neighborhood without admissions.
+
+`lake build StanleyConj.WGAFlatStacks` and `lake build` passed on Lean 4.33.1
+(9,547 jobs for the full build). `lake env leanchecker -v` replayed the 00TS
+proof and its importing module. `#print axioms` and `#sorry_deps` checked
+35 declarations, including both hook proofs and the two Tor identities
+`UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology` and
+`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS` in
+`StanleyConj.UnionFKDerivedRestriction`. Both Tor identities have no admissions.
+
+`lake env lean scripts/Highlights.lean` gave identical output on two runs.
+Against `cbac109`, 23 results lost exactly 00TS, 161 were unchanged and
+six entries were added with no admissions. The geometric hook proof now has
+[five external and three mixed admissions](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+[F_K](fk.md#remaining-admissions) uses only Haiman's Theorems 1 and 2.
+[Statement (S), 8.5 and the diagram](smoothness_clifford.md#remaining-admissions)
+also use Fulton, Belkale and Knutson–Tao–Woodward. The full Macdonald hook
+proof uses those five inputs. The shifted result adds Molev and Lassalle.
+
+`scripts/audit.sh` and `tools/check_layers.sh` passed.
+`python3 scripts/sorry_report.py --strict` on the saved full build log
+reported 17 external and three mixed admissions, all classified.
+The updated `tools/DepGraph.lean` generated the graph and TeX in a scratch
+directory. All 31 references in `blueprint/src/content.tex` resolved.
+The overview compiled with `pdflatex`. Lean checked the 132 distinct
+declarations linked by `scripts/docs_index.html`.
+
+The next step is CI and review after [PR #28](https://github.com/ryanmickler/StanleyConjecture/pull/28).
+The remaining Stacks admissions are 00MG, 00TF and 033B.

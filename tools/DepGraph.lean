@@ -347,14 +347,19 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w,
        ``UnionCorr.Zeta.jackLink,
        ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds]),
-    ("Stanley's 8.3 for every triple with ν = (2, 1^k): the double Pieri rule and the five shapes (NatPoly, JackPieri, JackLimitMain, Hook21Pieri, Hook21Zero, Hook21TwoCol, Hook21Domino, Hook21Target)",
+    ("Stanley's 8.3 for every triple with ν = (2, 1^k): the double Pieri rule and the five shapes (NatPoly, JackPieri, JackLimitMain, Hook21Pieri, Hook21Zero, Hook21TwoCol, Hook21Domino, Hook21Target, Hook21BddTarget, BddJackSpecialization, Hook21Combined)",
       [``SymFun.NatPoly, ``SymFun.jackVPieriCoeff, ``knop_sahi1996_thm_6_3_jack_vertical_pieri, ``knop_sahi1996_thm_6_3_jack_vertical_pieri_holds,
        ``UnionCorr.Hook21.cK, ``UnionCorr.Hook21.gP, ``UnionCorr.Hook21.jackPair_hook21,
        ``UnionCorr.Hook21.gP_eq_zero, ``UnionCorr.Hook21.gP_oneCol,
        ``UnionCorr.Hook21.twoColF, ``UnionCorr.Hook21.gP_twoCol,
        ``UnionCorr.Hook21.natPoly_twoCol,
        ``UnionCorr.Hook21.gP_domino, ``UnionCorr.Hook21.natPoly_domino,
-       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds]),
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples,
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds,
+       ``SymFun.BddNonneg, ``SymFun.bddNonneg_residue, ``SymFun.jack_nonneg_of_bdd,
+       ``UnionCorr.Zeta.bddNonneg_hook21_of_lShaped,
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd,
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri]),
     ("KTT note Lemma 2.1 for tangent cones (HookModel): hook_model_algebraic.tex (KTTHookModel*)",
       [``UnionCorr.KTT.hookModel]),
     ("The Schur complement at y_T with weights: KTT note Lemma 2.2 (KTTSchurTCBlock, KTTSchurTCForm, KTTSchurTCMaps, KTTSchurTCStrip, KTTSchurTC)",
@@ -417,6 +422,10 @@ def assumptions : List Name :=
 
 /-- Statements (`Prop`s) that a theorem of the library proves outright, with that theorem. -/
 def provedBy : Name → Option Name
+  | ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples =>
+    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd
+  | ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k =>
+    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri
   | ``UnionCorr.StanleySmooth.StatementS =>
     some ``UnionCorr.StanleySmooth.statementS_holds
   | ``macdonald_c1_diagram_value_exists =>
@@ -458,15 +467,13 @@ def citedAdmissions : List Name :=
   mixedAdmissions ++
   [``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
    ``UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn,
-   ``UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation,
-   ``UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union,
    ``UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch,
    ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
    ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds,
-   ``UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, ``UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds,
+   ``UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds,
    ``UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, ``UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds]
 
 /-- Labels for statements in the dependency graph. -/

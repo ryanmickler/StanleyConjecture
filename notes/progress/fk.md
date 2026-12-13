@@ -51,29 +51,28 @@ The same code commit includes the following shared results from
 
 ## Remaining admissions
 
-The product, coefficient, Claim K, vanishing and membership results use exactly these three inputs.
+The product, coefficient, Claim K, vanishing and membership results use exactly these two inputs.
 
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` gives ordered-cover flatness
   by [Haiman, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57).
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre` gives the fibre character
   by [Haiman, §3.9, equations (53), (55)–(56) and Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22).
-- `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`
-  supplies smooth neighborhoods at regular closed points of the ambient chart
-  by [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
 
-The Tor comparison uses only flatness and the Stacks criterion. The jet-to-cone
-identifications have no `sorry` dependencies.
+The Tor comparison now depends only on Haiman’s flatness theorem.
+The [proof of Stacks 00TS](../../StanleyConj/WGASmoothAtRegular.lean) gives
+smooth neighborhoods at regular closed points of the ambient chart.
+The jet-to-cone identifications have no `sorry` dependencies.
 
 ## Checks and next step
 
 At the code commit above, `lake build` passed all 9,242 jobs, including the
 [downstream smoothness proof](smoothness_clifford.md). The example in the guide
 elaborates with `lake env lean`. Running `#print axioms` and `#sorry_deps`
-from `tools/SorryDeps.lean` on 24 declarations confirmed the dependencies
-above, including the six chart interfaces in the guide. Both
+from `tools/SorryDeps.lean` on 24 declarations checked the dependencies
+at that commit, including the six chart interfaces in the guide. Both
 `UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology` and
 `UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS`
-use the Stacks input alone.
+used only the Stacks input, now proved in Lean.
 
 The kernel check (`lake env leanchecker -v` on the 16 modules under
 `StanleyConj/` changed since `51c71ba`) replayed every edited module.
