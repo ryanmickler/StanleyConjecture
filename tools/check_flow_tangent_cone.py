@@ -373,12 +373,18 @@ def square_flows():
     masks = square_masks()
     margins = {(r, c) for r, c, _ in masks}
     out = Counter()
-    count = 0
+    count = fibres = 0
+    through = {}
     for r, c in margins:
         for (x, y, level), mult in masks.items():
             R, C = sub(r, x), sub(c, y)
             if min(R+C) < 0:
                 continue
+            fibres += mult
+            # Masks with the same through margins translate the same list
+            # of internal paths by a signed monomial. Count the list once.
+            new = (R, C) not in through
+            paths = through.setdefault((R, C), Counter())
             for split in product(*(range(l+1) for l in R+C)):
                 d, b = split[:2], split[2:]
                 transfer = sum(b)-sum(d)
@@ -389,10 +395,14 @@ def square_flows():
                 for a in range(transfer+1):
                     count += mult
                     key = (first, second, used, a, transfer-a)
+                    if new:
+                        paths[key] += 1
                     out[key, sum(r), r[1]-c[1], level] += (-1)**sum(x)*mult
     assert len(margins) == 65 and count == 194878
+    assert fibres == 4624 and len(through) == 85
     print("Square flows", count, "margins", len(margins))
-    return out
+    print("Mask and margin fibres", fibres, "distinct through margins", len(through))
+    return out, through
 
 
 def check_square():
@@ -439,14 +449,46 @@ def check_square():
             poly = combine((-1, shift(poly, tuple((a-1)*k for k in Z))))
         return shift(poly, mon(0, b))
 
+    # Empty direct mask, one unit between a source and the sink of the
+    # same column. There are four paths. At q=2, t=-2 we have z=-1.
+    # Evaluate (1+z) times the physical summand by removing this factor
+    # from the common denominator before substituting. M_ii=q*t.
+    def pole(first, second, a, b):
+        poly = factor(first, second, 2, a, b)
+        numerator = sum(c * Fraction(2)**i * Fraction(-1, 2)**j
+                        for (i, j, *_), c in poly.items())
+        return -4*numerator/8  # 2*(1-z)^2 = 8
+
+    paths = [pole(True, False, 0, 0), pole(False, True, 0, 0),
+             pole(True, True, 1, 0), pole(True, True, 0, 1)]
+    print("Square (1+z) times single-unit path weights at q=2, t=-2:", paths)
+    assert paths == [-1260, -1260, 2520, 0] and sum(paths) == 0
+
     total, separated = Counter(), Counter()
-    for (key, size, diff, level), coeff in square_flows().items():
+    all_flows, through = square_flows()
+    for (key, size, diff, level), coeff in all_flows.items():
         if coeff:
             square_w = mon(size+diff, level-size)
             separate_w = mon(size+2*diff, level-size-2*diff)
             for degree, val in factor(*key).items():
                 total[add(square_w, degree)] += val*coeff
                 separated[add(separate_w, degree)] += val*coeff
+
+    # Check integrality for each fibre before specializing the node weights.
+    # Divide by 2*(1-z)^2*(1+z) in descending q degree. Its leading
+    # coefficient is 2. A nonzero quotient has minimum q degree exactly
+    # three above the minimum degree of the numerator.
+    for margins, paths in through.items():
+        num = combine(*((count, factor(*key)) for key, count in paths.items()))
+        rem, quotient = num.copy(), Counter()
+        lower = min((w[0] for w in num), default=0) + 3
+        while rem:
+            w = max(rem)
+            assert w[0] >= lower and rem[w] % 2 == 0, (margins, w, rem[w])
+            quotient[w] = rem[w]//2
+            rem = combine((1, rem), (-quotient[w], shift(den, w)))
+        assert mul(quotient, den) == num
+    print("Every square fibre is integral Laurent")
 
     def evaluate(poly):
         return sum(c * Fraction(2)**a * Fraction(1, 3)**b

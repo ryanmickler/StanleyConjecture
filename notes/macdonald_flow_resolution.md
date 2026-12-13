@@ -615,5 +615,116 @@ steps include an analogue of the critical equations in §3
 giving the block weights, and a proof of the analogue of (8)
 for its homology. The change of frame in the general ambient
 theorem must also be incorporated for horizontal overlaps.
-These are written and computational results. No part of the
-new resolution has been formalized in Lean.
+The constructions in §§3–7 are written and computational results.
+The next section records the Lean statement and the implications
+proved without assuming a construction.
+
+## 9. The flow resolution conjecture
+
+Take nonempty inputs with positive ordinary Littlewood–Richardson
+coefficient. In [MacdonaldFlowCone](../StanleyConj/MacdonaldFlowCone.lean)
+the predicate `MacdonaldFlow.Supported` is positivity alone.
+`MacdonaldFlow.Cone.FlowResolutionConjecture` adds the two
+nonemptiness conditions. Schur support already implies matched sizes.
+
+**Which cone and which ambient space.** Let W be the skew module
+of the [ambient note, §§2–4](macdonald_flow_tangent_cone.md).
+In this paragraph use the notation of that note, so D is the
+character of the endomorphism space of W over $\mathbb C$.
+Let M denote the mixed hook character and $D_s$ the character
+of the direct slots. Equation (10) and the trace identity in
+§3 of that note give an equality of actual characters,
+
+$$ \mathcal V_s+M+qD=V_{T}+D_s+\beta D. $$
+
+`Cone.Presentation` prescribes this character and the dimension
+of $\mathcal V_s$. It requires an isomorphism of its homogeneous
+quotient ring with the chart quotient by the lowest forms of
+the union ideal. The maps in both directions preserve the two torus
+weights and ordinary degree. In particular the presentation must
+retain the scheme structure.
+
+**Which terms are grouped.** A fibre b fixes the entire direct
+mask P with its levels, and the two total margins r and c. Keep
+all intermediate routings in that fibre. Denote its physical
+sum by
+
+$$ N_b:=\sum_{F\in b}W_\mu(F)Z^r X^c. $$
+
+The conjecture asks for a finite equivariant free resolution
+of this cone ring over the ambient polynomial ring. Assign each
+free generator g to a feasible fibre $b(g)$. Write $i_g$ for its
+homological degree, and $a_g,d_g$ for its two torus exponents.
+At the physical nodes each fibre must satisfy
+
+```math
+N_b=q^{a(\mu)}t^{k(k+1)/2}\sum_{g:\,b(g)=b}(-1)^{i_g}q^{a_g}u^{d_g}.
+```
+
+The proposed condition `Cone.ExteriorLabels` also compares
+generator lists **before** taking the alternating character.
+Subtract the contributions of the direct mask from the margins.
+For each resulting pair of through margins, one multiset of
+homological degrees and refined weights must work for all feasible
+masks. Each occupied direct slot adds one to the homological
+degree, its physical weight to the torus character in additive
+notation, and one to the ordinary grading. This is how the
+exterior generators in §3 act. For one intermediate vertex
+`MacdonaldFlow.fibre_injective_one` proves that the mask and
+margins determine every forward coordinate.
+
+**Why the grouping is necessary.** Use the supported square
+$T=((2,2),(2);(2,2,2))$ of the ambient note, §7. Take no direct
+edges and send one unit from a source to the sink of the same
+column. There are four routings. Write $z=t/q$. Multiply each
+physical summand by $1+z$ before setting $q=2$ and $t=-2$.
+
+| Routing | Value after multiplication |
+| --- | ---: |
+| First vertex only | −1260 |
+| Second vertex only | −1260 |
+| Both vertices with the type A edge | 2520 |
+| Both vertices with the type B edge | 0 |
+
+For instance, in the second row only the $e_1^2$ and $e_2$
+words contribute. With the coefficients A and B in
+`fd31fdf:notes/bdd_kernel_flows.md`, §5, (13), the unmultiplied
+summand at that routing is
+
+$$ qt(q-1)\left(A\beta^2(1+z)(1-z)+B\beta\frac{(1-z)(2+z)}{2(1+z)}\right). $$
+
+Here $qt$ is the common node product of a column of height two.
+At the specified point $B=-315$ and $\beta=-1$, giving the
+second row. Any Laurent polynomial multiplied by $1+z$ would
+vanish at this point. Thus a finite list of generators for each
+individual routing with its original rational weight is impossible.
+The four values sum to zero.
+
+The [checker](../tools/check_flow_tangent_cone.py), run as
+`python3 -B tools/check_flow_tangent_cone.py --size 13`,
+checks these values and exact division by $2(1-z)^2(1+z)$
+over the integers for each of 85 pairs of through margins.
+Restoring a mask and the node monomial multiplies by a signed
+monomial, so this checks all 4,624 fibres of the 194,878 points.
+This test establishes a necessary integrality condition in the
+example. The chosen grouping and the exterior condition in higher
+rank remain conjectural.
+
+**Lean implications.** In
+[MacdonaldFlowResolution](../StanleyConj/MacdonaldFlowResolution.lean)
+the definition requires exactness in every refined weight. A single
+polynomial-linear map must induce the differential on all pieces
+of a given homological degree. The same applies to the augmentation.
+`FreeTerms.Resolution.kPoly_eq_sum` proves the signed delta formula
+by rank-nullity, cancellation of successive images and the formula
+for the zero ideal. `kEval_eq_sum` then specializes the result.
+
+In the namespace `MacdonaldFlow.Cone`,
+`RealizesWeights.integral_fibre` constructs an integral Laurent
+polynomial for every fibre from the assumed fibre identities.
+`ambientSpaceTheorem_of_flowResolutionConjecture` proves the
+implication to `AmbientSpaceTheorem`. It only needs exactness
+and the fibre identities. The exterior condition is a further
+requirement on the proposed construction. Existence of the
+resolution and the unconditional ambient identity both remain
+open in Lean.
