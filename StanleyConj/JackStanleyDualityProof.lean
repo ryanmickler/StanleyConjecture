@@ -16,8 +16,8 @@ and `g_n(x; q, t)` the function of Macdonald VI (2.8) (`gFun`), `g_κ = g_{κ_1}
 (`gProd`).
 
 * `DualityProof.dmap`: the ring endomorphism of `SymFun ℚ(α)` that applies `ι` to the
-  coefficients and sends `p_k` to `(−α)^{k−1} p_k` (the map `SymFun.dualMap` of
-  `JackVPieriDerive.lean`, restated here because that file imports this one).
+  coefficients and sends `p_k` to `(−α)^{k−1} p_k`. The vertical Pieri proof in
+  `JackVPieriDerive.lean` uses this map under the name `SymFun.dualMap`.
 * `DualityProof.monCoeff_dmap`: the coefficient of `m_μ` in `dmap g` is
   `α^{|μ|} ι⟨e_μ, g⟩_α`. Proof: with `u = −α`, Macdonald VI (2.11) at `(q, t) = (u^{-1}, u)`
   (`macForm_gProd_eq_monCoeff`), `g_n(u^{-1}, u) = (−u)^n e_n` (`gFun_inv_eq_gen`), and
@@ -119,9 +119,7 @@ theorem coeff_dmap_prod (f : SymFun (RatFunc ℚ)) (ρ : PowType) :
 /-- `[p_ρ] dmap f = (−α)^{|ρ|−ℓ(ρ)} ι([p_ρ] f)`. -/
 theorem coeff_dmap (f : SymFun (RatFunc ℚ)) (ρ : PowType) :
     coeff ρ (dmap f) = (-jackAlpha) ^ (ρ.size - ρ.length) * invAlpha (coeff ρ f) := by
-  have h1 : dmap f = MvPolynomial.aeval
-      (fun k : ℕ+ => C ((-jackAlpha) ^ ((k : ℕ) - 1)) * X k) (MvPolynomial.map invAlpha f) := rfl
-  rw [h1, coeff_aeval_scale, coeff_map, mul_comm]
+  rw [coeff_dmap_prod, mul_comm]
   congr 1
   have h2 := sum_pred_mul_add_length ρ
   rw [show ρ.size - ρ.length = ρ.sum fun k m => ((k : ℕ) - 1) * m by omega]

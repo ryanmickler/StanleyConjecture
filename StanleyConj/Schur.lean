@@ -1,12 +1,14 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import StanleyConj.SymFun
+import EnumerativeCombinatorics.Definitions
 
 /-!
 # Schur functions and Schur Littlewood–Richardson coefficients
 
 This file defines the complete homogeneous functions `h_n`, the Schur functions `s_λ`, the Hall
-scalar product and the Schur Littlewood–Richardson coefficients `c^λ_{μν}` in the power-sum model
-of `SymFun.lean`. They are used by `Homogeneity.lean`, `Jack.lean` and `Macdonald.lean`, and the
+scalar product in the power-sum model of `SymFun.lean`. For the Littlewood–Richardson
+coefficient we use the tableau Schur functions of `EnumerativeCombinatorics`.
+These definitions are used by `Homogeneity.lean`, `Jack.lean` and `Macdonald.lean`, and the
 facts about them are proved in `SchurFacts.lean` and `SchurPieri.lean`.
 
 **Sources.** I. G. Macdonald, *Symmetric functions and Hall polynomials*, 2nd ed. (1995).
@@ -17,9 +19,8 @@ facts about them are proved in `SchurFacts.lean` and `SchurPieri.lean`.
   identity (Macdonald I (3.4)), with `h_k = 0` for `k < 0`.
 * `SymFun.hallForm` is the scalar product `⟨p_ρ, p_σ⟩ = δ_{ρσ} z_ρ` (Macdonald I (4.7)),
   the case `α = 1` of the Jack scalar product.
-* `lrCoeff μ ν λ = ⟨s_μ s_ν, s_λ⟩`, the Littlewood–Richardson coefficient `c^λ_{μν}`
-  defined by `s_μ s_ν = Σ_λ c^λ_{μν} s_λ` in Macdonald I (5.2). The two agree by the
-  orthonormality I (4.8) (`SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal`).
+* `lrCoeff μ ν λ` puts the inputs first in Stanley’s (7.64). The theorem
+  `lrCoeff_eq_hallForm` in `SchurComparison.lean` gives the power-sum formula.
 -/
 
 open MvPolynomial
@@ -51,7 +52,8 @@ def hallForm (f g : SymFun F) : F := diagForm (fun ρ => (ρ.zee : F)) f g
 
 end SymFun
 
-/-- The Schur Littlewood–Richardson coefficient `c^λ_{μν} = ⟨s_μ s_ν, s_λ⟩`, the coefficient of
-`s_λ` in `s_μ s_ν` (Macdonald I (5.2)). -/
-def lrCoeff (μ ν lam : YoungDiagram) : ℚ :=
-  SymFun.hallForm (SymFun.schur μ * SymFun.schur ν) (SymFun.schur lam)
+/-- The coefficient of `s_λ` in `s_μ s_ν` from R. P. Stanley, *Enumerative Combinatorics*,
+Vol. 2 (1999), (7.64), p. 338. We put the inputs first, so the output `lam` is the
+first argument of `EnumerativeCombinatorics.lrCoeff`. -/
+abbrev lrCoeff (μ ν lam : YoungDiagram) : ℚ :=
+  EnumerativeCombinatorics.lrCoeff lam μ ν

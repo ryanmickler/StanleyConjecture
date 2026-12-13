@@ -29,16 +29,20 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
 
 ### Conjecture 8.3 for `ν = (2, 1^k)`
 
-**Proved with nine admissions.** For every `μ`, `λ` and `k`, the integral pairing
-`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
-(`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
-This is the constant term in $\gamma$ of the [normalized Macdonald
-pairing](#macdonald-nonnegativity-for-the-hook-family). The [comparison
-guide](notes/bdd_hook_comparison.md) explains why the two proofs use
-different arguments.
+**Proved without admissions.** For every `μ`, `λ` and `k ≥ 0`, the integral pairing
+`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+The [theorem](StanleyConj/Hook21Combined.lean)
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
+uses only the higher-multiplicity part of the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family).
+For a vertical strip occupying at least three columns, its expansion lies in
+$\mathbb N[\alpha,\gamma]$. Setting $\gamma=0$ gives the integral Jack pairing
+by [`SymFun.jack_nonneg_of_bdd`](StanleyConj/BddJackSpecialization.lean).
+In the other four cases the Jack double Pieri calculation suffices.
+The [comparison guide](notes/bdd_hook_comparison.md) gives the normalization and examples.
 
-The [independent Jack theorem](StanleyConj/Hook21Target.lean#L58)
-uses the following case split.
+The [independent Jack theorem](StanleyConj/Hook21Target.lean)
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` uses the same
+case split and a geometric proof for the first case.
 
 1. The double Pieri rule writes the pairing as `g_T = c_μ c_ν c'_λ g^P_T`, with
    `g^P_T = Σ_ρ ψ'_{ρ/μ} ψ'_{λ/ρ} − c_k [λ/μ vertical] ψ'_{λ/μ}` (`Hook21.jackPair_hook21`).
@@ -54,14 +58,12 @@ uses the following case split.
    * For a one-column vertical strip and all remaining shapes, the
      Pieri expression `g^P_T` vanishes, also without admissions.
 
-All nine admissions occur in the geometric case. None assumes a case of Conjecture 8.3.
+All five admissions of this second proof occur in the geometric case. None assumes a case of Conjecture 8.3.
 
-**Six are external results.** Knutson and Miller prove additivity and positivity of
+**Two are external results.** Knutson and Miller prove additivity and positivity of
 [multidegrees](StanleyConj/GeoExternal.lean) in
 [Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
-The [four commutative algebra lemmas](StanleyConj/WGAFlatStacks.lean) are Stacks Project tags
-[00MG](https://stacks.math.columbia.edu/tag/00MG), [00TF](https://stacks.math.columbia.edu/tag/00TF),
-[00TS](https://stacks.math.columbia.edu/tag/00TS) and [033B](https://stacks.math.columbia.edu/tag/033B).
+The [commutative algebra of the charts](#commutative-algebra-of-the-charts) is proved in Lean.
 
 **Three include arguments from our notes.**
 
@@ -101,7 +103,7 @@ pp. 1–2). Proposition 2.5 gives the double Pieri formula.
 
 #### Macdonald nonnegativity for the hook family
 
-**Proved, up to eight cited results.** For every $\mu$, $\lambda$ and
+**Proved, up to five cited results.** For every $\mu$, $\lambda$ and
 $k\ge 0$, the normalized Macdonald pairing with input $\nu=(2,1^k)$
 is a polynomial with nonnegative integer coefficients in $\alpha$ and
 $\gamma$. Ben Dali and D’Adderio, [*Macdonald characters from a new
@@ -117,7 +119,7 @@ The [comparison by shape](notes/bdd_hook_comparison.md#one-case-split-two-proofs
 places each one alongside its Jack proof.
 
 * At multiplicity zero or one, [vanishing or a single Stanley diagram](StanleyConj/BddSmallMultiplicity.lean)
-  gives the result. This uses the same [eight cited inputs as Conjecture 8.5](#stanleys-conjecture-85).
+  gives the result. This uses the same [five cited inputs as Conjecture 8.5](#stanleys-conjecture-85).
 * At higher multiplicity the skew shape is a vertical strip in at least
   three columns. This [case](StanleyConj/Hook21BddTarget.lean#L60) uses
   only the standard Lean axioms. The [double Pieri calculation](notes/bdd_hook.md)
@@ -132,7 +134,7 @@ places each one alongside its Jack proof.
 
 ### Stanley's Conjecture 8.5
 
-**Proved, up to eight cited results.** For any triple of Schur multiplicity one, the
+**Proved, up to five cited results.** For any triple of Schur multiplicity one, the
 integral Jack pairing factors into one hook per box of the three diagrams. Exactly
 `λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
 also give a single weight-zero diagram for the Jack and Macdonald pairings.
@@ -151,16 +153,56 @@ The [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean) gives the
 Macdonald diagram. The [Jack limit](StanleyConj/MacStanleyC1.lean#L257) then gives
 the hook product and both counts.
 
-The five final declarations use the three cited inputs of [Statement F_K](#statement-f_k)
-and five more published statements. Their Lean formulations appear in the linked files.
+The five final declarations use the two cited inputs of [Statement F_K](#statement-f_k)
+and three more published statements. Their Lean formulations appear in the linked files.
 
 | Published input | Use in the proof |
 | --- | --- |
 | [Fulton, v3, Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) | The [Horn criterion](StanleyConj/SmoothHornSupport.lean) gives Schur positivity and the two allowed perturbations. |
 | [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) detect transversality and give a space of dimension equal to the coefficient. |
 | [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) preserves multiplicity one. |
-| [Gutschwager, v3, §2](https://arxiv.org/pdf/0904.4778v3#page=3) | [Conjugation](StanleyConj/SmoothHornDilation.lean) preserves the coefficient. The source records this known symmetry without proof. |
-| [Gutschwager, v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) | [Row union](StanleyConj/SmoothHornInduction.lean) of positive triples bounds each factor's coefficient by the total coefficient. |
+
+#### The power-sum presentation over a field of characteristic zero
+
+For the Jack and Macdonald functions we use $\text{SymFun}(F) := F[p_1,p_2,\ldots]$,
+with $F=\mathbb Q(\alpha)$ or $F=\mathbb Q(q,t)$. [Axiom Math](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L4810-L4814)
+defines $\Lambda_{F}$ as the ring of bounded-degree symmetric series in the variables $x_i$.
+For every field $F$ of characteristic zero,
+[`SymFun.seriesEquiv F`](StanleyConj/SymFunComparison.lean) is the $F$-algebra isomorphism
+
+$$ \Phi_{F}: F[p_1,p_2,\ldots]\longrightarrow\Lambda_{F},\qquad p_k\longmapsto\sum_{i\geq 0}x_i^k. $$
+
+It preserves the Hall scalar product and sends the Jacobi–Trudi determinant
+to the Schur function defined by semistandard tableaux. For a partition $\rho$
+with $m_k$ parts of size $k$, put $p_\rho:=\prod_k p_k^{m_k}$ and
+$z_\rho:=\prod_k k^{m_k}m_k!$. The inverse is determined by
+[`SymFun.coeff_seriesEquiv_symm`](StanleyConj/SymFunComparison.lean).
+
+```math
+[p_\rho]\,\Phi_{F}^{-1}(f)=\frac{\langle\Phi_{F}(p_\rho),f\rangle_{\text{Hall}}}{z_\rho}.
+```
+
+#### Classical Littlewood–Richardson coefficients
+
+The definition [`lrCoeff μ ν lam`](StanleyConj/Schur.lean) is
+[`EnumerativeCombinatorics.lrCoeff lam μ ν`](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L5228).
+We put the two inputs first. Over ℚ, [`lrCoeff_eq_hallForm`](StanleyConj/SchurComparison.lean)
+recovers the pairing used for the Jack and Macdonald specializations.
+
+```math
+c^\lambda_{\mu\nu}=\langle s_\mu s_\nu,s_\lambda\rangle=\#\{\text{LR tableaux of shape }\lambda/\mu\text{ and content }\nu\}.
+```
+
+The [tableau count](StanleyConj/SchurLittlewoodRichardson.lean#L39) uses Stanley,
+*Enumerative Combinatorics*, Vol. 2 (1999), Theorem A1.3.3, p. 432.
+The Hall isometry sending each Schur function to the one indexed by its
+conjugate proves [simultaneous conjugation](StanleyConj/SchurLittlewoodRichardson.lean#L55).
+For two positive triples, fix a Berenstein–Zelevinsky pattern of the second.
+Addition of this pattern [injects](StanleyConj/SchurLittlewoodRichardson.lean#L139)
+the patterns of the first into those of the componentwise row sum
+(Stanley, Theorem A1.3.11, p. 437). Conjugating gives the
+[row-union inequality](StanleyConj/SmoothHornInduction.lean) used in the induction.
+These results have no admissions.
 
 #### Six hooks and the Jack limit
 
@@ -200,7 +242,7 @@ all triples. The library leaves general nonnegativity open.
 
 ### The canonical Stanley diagram
 
-**Proved, up to the [eight cited inputs of 8.5](#stanleys-conjecture-85).**
+**Proved, up to the [five cited inputs of 8.5](#stanleys-conjecture-85).**
 Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$.
 The [honeycomb formula](StanleyConj/HoneycombProduct.lean#L162) defines a
 weight-zero Stanley diagram $D_{T}$ from the three partitions alone.
@@ -265,9 +307,9 @@ of lower hooks in this class is
 
 $$ n_L(a,\ell)=\dim_{\mathbb Q}E_{T}(a,\ell)-\dim_{\mathbb Q}H_{T}(a,\ell). $$
 
-Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L156)
+Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L136)
 is independent of the cuts and padding. Permuting the product letters
-within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L178).
+within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L158).
 The rule requires no further Littlewood–Richardson coefficients.
 
 **[Example](notes/stanley_honeycomb_examples.md#3-two-equal-rows).**
@@ -291,7 +333,7 @@ $$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)
 Macdonald pairing to prove necessity without admissions
 ([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)).
 [`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268) also gives
-existence and sufficiency using the eight cited inputs. The uniqueness of the
+existence and sufficiency using the five cited inputs. The uniqueness of the
 counts concerns common diagrams. The Jack identity alone is a separate question.
 
 [Five worked examples](notes/stanley_honeycomb_examples.md) ·
@@ -714,7 +756,7 @@ have disjoint [published inputs admitted in Lean](StanleyConj/ShiftedJackCited.l
 
 ### The shifted strong Stanley conjecture
 
-**Proved up to ten cited results.** [Alexandersson–Mickler, v3,
+**Proved up to seven cited results.** [Alexandersson–Mickler, v3,
 Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
 asks for a hook product when the monic shifted Schur coefficient is one.
 The [Lean theorem](StanleyConj/ShiftedStrongStanley.lean) gives one factor
@@ -737,8 +779,8 @@ denominator factors into one ordinary diagram. Restore the corner with
 two lower input hooks and one upper output hook.
 
 The [proof note](notes/shifted_strong_stanley.md) gives the identity and
-the incidence calculation. The [ten admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
-are Molev’s double Schur rule, Lassalle’s shift and the eight inputs of
+the incidence calculation. The [seven admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
+are Molev’s double Schur rule, Lassalle’s shift and the five inputs of
 ordinary Stanley 8.5. The shift alone now suffices for the degree bound,
 the integral-basis expansion and agreement in top degree. The interpolation
 proof of Laurent integrality still uses Naqvi–Sahi–Sergel.
@@ -830,7 +872,7 @@ includes the multidegree of `V_T` in that space, and the Macdonald pairing side 
 
 ### Statement F_K
 
-**Proved, up to three cited results.** For any Macdonald family and any two
+**Proved, up to two cited results.** For any Macdonald family and any two
 finitely supported fixed-point classes, the normalized map `toSymK` sends
 `corrProdK` to multiplication of symmetric functions. At matching sizes the
 normalized geometric coefficient is the top-degree coefficient in the shifted
@@ -838,10 +880,10 @@ integral Macdonald product. This includes empty inputs and points off the union.
 
 | Result | Lean declaration | Cited inputs |
 | --- | --- | --- |
-| Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Ordered-cover flatness and the Stacks criterion |
-| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | All three |
-| Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | All three |
-| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Haiman, Theorem 1 |
+| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
+| Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
+| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
 
 For two nonempty inputs the [ordered complex](StanleyConj/UnionFKLocalRestriction.lean)
 resolves the local union ring, including at collisions. Finite differences of
@@ -854,15 +896,53 @@ The [proof map](notes/haiman_isospectral_product.md#proof-map-for-statement-f_k)
 and [technical reference](notes/haiman_isospectral_details.md) include the unit
 and off-union arguments.
 
-The three transitive admissions are the following published inputs.
+Both transitive admissions are results of Haiman.
 
 1. [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57)
    gives flatness of the ordered cover. [Lean statement](StanleyConj/UnionProcesiFreeOpen.lean).
 2. [Haiman, §3.9, equations (53), (55)–(56) and Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22)
    gives the Frobenius character of the monomial fibre. [Lean statement](StanleyConj/UnionFKHaimanCited.lean).
-3. [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS)
-   gives a smooth neighborhood of a regular closed point on a finite type
-   complex scheme. This is applied to the ambient chart. [Lean statement](StanleyConj/WGAFlatStacks.lean).
+
+### Commutative algebra of the charts
+
+We use [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125) for the local algebra of the window germ.
+All of the applications below have Lean proofs without admissions.
+
+* For [Lemma 4.1](StanleyConj/WGADimLowerBound.lean), the lower bound on
+  the local dimension comes from an affine domain over $\mathbb C$.
+  Each maximal ideal has height equal to the transcendence degree of the
+  domain ([00OS](https://stacks.math.columbia.edu/tag/00OS) and
+  [00P0](https://stacks.math.columbia.edu/tag/00P0)). The number of
+  generators of the maximal ideal of the local ring gives an upper bound
+  by [00KQ](https://stacks.math.columbia.edu/tag/00KQ).
+* In a regular local ring, a regular system of parameters is a regular
+  sequence. The quotient by its first $c$ elements is a regular local
+  domain of dimension $d-c$, where $d$ is the original dimension
+  ([00NQ](https://stacks.math.columbia.edu/tag/00NQ) and
+  [00NP](https://stacks.math.columbia.edu/tag/00NP)).
+  Our [proof](StanleyConj/WGARegularLocal.lean) identifies the ideal of
+  each initial segment of the ordered list with the span of the
+  corresponding indexed parameters.
+* For a flat local map of Noetherian local rings, a sequence regular on the
+  closed fibre cuts out a flat quotient ([00MG](https://stacks.math.columbia.edu/tag/00MG)).
+  [Lemma 4.2(iii)](StanleyConj/WGAFlatT1.lean) uses this flatness to transfer
+  the nonzerodivisor condition.
+* At a closed point of a finite type algebra over an algebraically closed
+  field, regularity gives a [smooth principal neighbourhood](StanleyConj/WGASmoothAtRegular.lean)
+  by [00TS, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
+
+For a finitely presented $R$-algebra $S$ and a maximal ideal $\mathfrak p$
+of $R$, the isomorphism $R/\mathfrak p \simeq \kappa(\mathfrak p)$ identifies the
+two presentations of the closed fibre used in
+[the smoothness criterion](StanleyConj/WGAFlatStacks.lean).
+
+$$ S/\mathfrak p S \simeq \kappa(\mathfrak p) \otimes_R S. $$
+
+At a prime of $S$ over $\mathfrak p$, flatness over $R$ and smoothness
+of the fibre at the corresponding point give smoothness over $R$
+by [00TF](https://stacks.math.columbia.edu/tag/00TF). A smooth algebra
+over a reduced ring is reduced ([033B](https://stacks.math.columbia.edu/tag/033B)),
+which gives [Lemma 4.2(ii)](StanleyConj/WGAFlatT2.lean).
 
 ### Three-column symmetry
 
@@ -929,7 +1009,7 @@ specialized cone numerator divided by the chart tangent-space numerator). If two
 triples have relative cone `K`-polynomials given by the same model at Weyl-related
 specializations, their normalized pairings agree. There is no hook or chamber hypothesis.
 The model comparisons and `UnionMacAll` are explicit hypotheses. The library's proof of
-`UnionMacAll` uses [Statement F_K](#statement-f_k) with its three cited inputs.
+`UnionMacAll` uses [Statement F_K](#statement-f_k) with its two cited inputs.
 
 ## Jack to Macdonald
 
@@ -939,7 +1019,7 @@ These statements do not restrict the shape of the input partitions.
 |---|---|
 | Common-grading chamber evaluation and WSG transport | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the full frame `K`-polynomial is reindexed under the WSG and gives the same `K`-polynomial in the common grading at every chamber. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that evaluation with the normalized Macdonald pairing under Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
 | Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero clause in the existence conjecture. |
-| Window factors | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves the exterior Euler-factor ratio for the relative cone, including the row-shift character after deletion of empty rows. The common factors are cancelled in the total-degree refinement before evaluation. The remaining denominator must have no trivial two-torus character. The theorem assumes `WindowGermTC` and Claim K. The library proof of the former via `WGA.windowGermTCw` uses five cited `sorry` declarations, and the library proof of the latter uses Statement `F_K`. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also gives the multiplicative evaluations of (D), the connected case and Proposition 65.2. |
+| Window factors | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves the exterior Euler-factor ratio for the relative cone, including the row-shift character after deletion of empty rows. The common factors are cancelled in the total-degree refinement before evaluation. The remaining denominator must have no trivial two-torus character. The theorem assumes `WindowGermTC` and Claim K. The proof of `WGA.windowGermTCw` uses one admission for [nested pairs in charts](StanleyConj/WGANested.lean). The proof of Claim K uses Statement `F_K`. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also gives the multiplicative evaluations of (D), the connected case and Proposition 65.2. |
 | Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the ordinary integral-pairing congruences from the shifted congruences by taking top homogeneous parts. It gives the corresponding normalized cone congruences under Claim K. The geometric route instead assumes that the actual cone classes are the restrictions on the pivot projective line. The specialization and determinant correction are proved. The higher cyclotomic transfer assumes the geometric fixed-component congruence. The hook lattice walls KW1–KW4 are separate cone-model identities in `GeoKWallsLattice`, `GeoKWallsPivot` and `GeoKWallsReverse`. |
 | Obstruction for a frame-torus expansion | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that any one-hook-per-box expansion has two consecutive possible exponents in each box character, after a monomial shift. Three distinct exponents, or two at distance at least two, rule out that expansion. Exact computations find obstructions in the five stored `C = 2` edge representatives and the 250 CASE2 walk representatives. The exponent computations are not Lean proofs about those initial ideals. |
 
@@ -999,7 +1079,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-Of the 19 declarations, 16 are external results and three include arguments from our notes.
+Of the 17 declarations, 14 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.

@@ -1,15 +1,27 @@
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.jack_nonneg_of_bdd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (9): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (5): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
 UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (9): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (5): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
 UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.Zeta.bddNonneg_hook21_of_lShaped
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -26,35 +38,103 @@ stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagra
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.WGA.Stacks00NQProof.stacks_00np_lem_regular_local_ring_is_domain
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_00nq_lem_regular_system_of_parameters_regular_sequence_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_00kq_prop_dim_le_generators_maximal_ideal_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.StanleySmooth.statementS_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_of_smoothness
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   assumes: UnionCorr.StanleySmooth.StatementS
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   assumes: macdonald_c1_diagram_value_exists
+  sorry below: none
+SymFun.seriesEquiv
+  kind: definition
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.seriesEquiv_schur
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.hallInner_seriesEquiv
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.coeff_seriesEquiv_symm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+lrCoeff_eq_hallForm
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SchurFacts.lrCoeff_eq_card_tableaux
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SchurFacts.lrCoeff_eq_one_iff_unique_tableau
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySmooth.Honeycomb.Cuts.positive
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
   sorry below: none
 UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value
   kind: theorem
@@ -63,19 +143,23 @@ UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value
 UnionCorr.StanleySmooth.canonical_arm_leg_counts
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula_of_unique_tableau
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 SymFun.macPair_is_polynomial
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -253,11 +337,11 @@ ShiftedJack.pairing_common_corner
 ShiftedJack.Incidence.simultaneous
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (8): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (10): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr, ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part, UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union, UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (7): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr, ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part, UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -444,30 +528,38 @@ UnionCorr.unionJack
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds
+  sorry below (1): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat
 UnionCorr.coefK_eq_shiftedLR
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.unionMacAll
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.unionMac
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.offUnionVanish
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySmooth.tangentCone_lagrangian
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -666,7 +758,7 @@ MacStanleySums.weight_clause
 UnionCorr.WGA.windowGermTCw
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (5): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds, UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds, UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds, UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds
+  sorry below (1): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds
 UnionCorr.Window.normalizedMacPair_eq_window_removeRows
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

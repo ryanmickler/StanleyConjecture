@@ -98,10 +98,12 @@ private theorem residualGenerator_congr (J : Ideal A) (b : ℕ) {g h : A}
     exact (show x*(u-v) + (y^b+x*v) = y^b+x*u by ring) ▸ h'
   exact le_antisymm (incl (Ideal.Quotient.eq.mp he)) (incl (Ideal.Quotient.eq.mp he.symm))
 
+set_option maxHeartbeats 500000 in
+set_option synthInstance.maxHeartbeats 60000 in
 /-- Given a field of definition of the residual ideal, adjoining at most
 the nullity of `x` on its quotient defines the original ideal. Any
 intermediate field containing the old coefficients and these new scalars
-carries a plane ideal specializing to `I`. -/
+admits a plane ideal specializing to `I`. -/
 theorem exists_punctualResidual_parameters (I : Ideal A) [Module.Finite F (A ⧸ I)]
     {n : ℕ} (hy : y^n ∈ I) (E : IntermediateField ℂ F) (J₀ : Ideal (MvPolynomial (Fin 2) E))
     (hJ : J₀.map (MvPolynomial.map (algebraMap E F)) = punctualResidual I) :

@@ -42,8 +42,8 @@ def rectangles (R : Type*) [CommRing R] (b r : Fin k → ℕ) : Ideal (Slots k R
     refine sum_eq_zero fun u hu => ?_
     rw [coeff_mul]
     refine sum_eq_zero fun v hv => ?_
-    have hu' : u.2 ≤ d := (le_add_self (a := u.2) (b := u.1)).trans_eq (mem_antidiagonal.mp hu)
-    have hv' : v.2 ≤ e := (le_add_self (a := v.2) (b := v.1)).trans_eq (mem_antidiagonal.mp hv)
+    have hu' : u.2 ≤ d := (le_add_self (a := u.2) (b := u.1)).trans_eq (Finset.HasAntidiagonal.mem_antidiagonal.mp hu)
+    have hv' : v.2 ≤ e := (le_add_self (a := v.2) (b := v.1)).trans_eq (Finset.HasAntidiagonal.mem_antidiagonal.mp hv)
     rw [hq u.2 v.2 (fun j => (hu' j).trans (hd j)) (fun j => (hv' j).trans (he j)), mul_zero]
 
 /-- Projection to the rectangular output algebras. -/

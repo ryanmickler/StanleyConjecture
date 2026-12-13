@@ -44,7 +44,7 @@ space. The inclusion in the vanishing ideal follows from `lowForm_mem_span_linPa
 the reverse inclusion follows from linear duality on the space of differentials. -/
 theorem mem_tangentConeIdeal_iff_of_regular {σ : Type} [Fintype σ] [DecidableEq σ]
     {J : Ideal (MvPolynomial σ ℂ)} (hJ : J ≤ WGA.ptIdeal (0 : σ → ℂ))
-    (hreg : IsRegularLocalRing (LocQuot J 0)) (f : MvPolynomial σ ℂ) :
+    (hreg : WGA.IsRegularLocalRing (LocQuot J 0)) (f : MvPolynomial σ ℂ) :
     f ∈ tangentConeIdeal J ↔ ∀ z ∈ tanAt J 0, eval z f = 0 := by
   constructor
   · intro hf z hz
@@ -140,7 +140,7 @@ theorem smoothAtDim_of_finrank_tanAt_le {μ ν lam : YoungDiagram}
   have := isLocalRing_locQuot hJ
   have : IsNoetherianRing (Localization.AtPrime (WGA.ptIdeal (0 : TVar μ ν lam → ℂ))) :=
     IsLocalization.isNoetherianRing (WGA.ptIdeal (0 : TVar μ ν lam → ℂ)).primeCompl _ inferInstance
-  have hreg : IsRegularLocalRing (LocQuot J 0) := by
+  have hreg : WGA.IsRegularLocalRing (LocQuot J 0) := by
     refine ⟨inferInstance, inferInstance, ?_⟩
     rw [finrank_cotangent_eq_finrank_tanAt, hfin, hdim]
   have hlin := SmoothLag.linearIso_of_vanishing (tanAt J 0)
@@ -277,14 +277,12 @@ theorem smoothAtDim_of_lrCoeff_eq_one_of_bot {μ ν lam : YoungDiagram}
     SmoothAtDim (μ, ν, lam) (2 * lam.size) := by
   classical
   rcases h with rfl | rfl
-  · rw [lrCoeff, SchurFacts.schur_bot, one_mul,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_left] at hc
     split at hc
     · subst ν
       exact smoothAtDim_bot_left lam
     · norm_num at hc
-  · rw [lrCoeff, SchurFacts.schur_bot, mul_one,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_right] at hc
     split at hc
     · subst μ
       exact smoothAtDim_bot_right lam

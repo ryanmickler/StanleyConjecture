@@ -41,19 +41,19 @@ namespace MacCongruence
 
 /-- The element `q` of `ℚ(q,t)` lies in the Laurent polynomial ring `ℚ[q^±, t^±]`. -/
 theorem macQ_mem : macQ ∈ laurentQt :=
-  @Algebra.subset_adjoin ℚ QQt _ _ OreLocalization.instAlgebra _ macQ (by simp)
+  Algebra.subset_adjoin (by simp)
 
 /-- The element `q⁻¹` of `ℚ(q,t)` lies in the Laurent polynomial ring `ℚ[q^±, t^±]`. -/
 theorem macQ_inv_mem : macQ⁻¹ ∈ laurentQt :=
-  @Algebra.subset_adjoin ℚ QQt _ _ OreLocalization.instAlgebra _ macQ⁻¹ (by simp)
+  Algebra.subset_adjoin (by simp)
 
 /-- The element `t` of `ℚ(q,t)` lies in the Laurent polynomial ring `ℚ[q^±, t^±]`. -/
 theorem macT_mem : macT ∈ laurentQt :=
-  @Algebra.subset_adjoin ℚ QQt _ _ OreLocalization.instAlgebra _ macT (by simp)
+  Algebra.subset_adjoin (by simp)
 
 /-- The element `t⁻¹` of `ℚ(q,t)` lies in the Laurent polynomial ring `ℚ[q^±, t^±]`. -/
 theorem macT_inv_mem : macT⁻¹ ∈ laurentQt :=
-  @Algebra.subset_adjoin ℚ QQt _ _ OreLocalization.instAlgebra _ macT⁻¹ (by simp)
+  Algebra.subset_adjoin (by simp)
 
 /-- If `x` and `x⁻¹` lie in `ℚ[q^±, t^±]`, so does every integer power of `x`. -/
 theorem zpow_mem_of_mem {x : QQt} (hx : x ∈ laurentQt) (hx' : x⁻¹ ∈ laurentQt) (n : ℤ) :

@@ -8,7 +8,7 @@ Import `StanleyConj.HoneycombCuts` for
 `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` and
 `UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq`. The second theorem
 identifies the same labelled diagram for every valid decomposition.
-The [eight inherited admissions](#transitive-admissions) are all cited inputs.
+The [five inherited admissions](#transitive-admissions) are all cited inputs.
 No further Littlewood–Richardson coefficients enter the calculation.
 
 **12 December 2026.** On `codex/stanley-arm-leg`, proof commit
@@ -204,9 +204,9 @@ snapshot all passed. The inventory still contains 19 declarations,
 a direct admission. `#print axioms` and `#sorry_deps` from
 `tools/SorryDeps.lean` found no admissions in the separation lemma,
 tangent multiplicity refinement, greedy counts or rational comparison.
-The proof of `UnionCorr.StanleySmooth.Honeycomb.Cuts.positive` uses just
-the two Gutschwager inputs. The final product, count criterion and
-choice independence use the eight published inputs listed below.
+At that commit `UnionCorr.StanleySmooth.Honeycomb.Cuts.positive`
+used the two Gutschwager inputs. The final product, count criterion and
+choice independence used eight published inputs at that point.
 No new axiom was introduced.
 
 ## Illustrated examples and proof guide
@@ -240,7 +240,7 @@ hives. Its proof illustration uses output row zero at weight (2,−1).
   three examples copied from the proof companion. The examples import
   `StanleyConj.HoneycombCuts` at `9243ac408fbd3e4fdb5b22e01273cb990eb78333`.
   No Lean source or hypothesis changed. The theorem still uses the
-  [eight published inputs](#transitive-admissions). The simultaneous
+  eight published inputs of that commit. The simultaneous
   interval rule remains a written extension.
 - The desktop and phone layouts were inspected in headless Chrome.
   The interaction check selected the five examples, all 22 classes and
@@ -294,24 +294,21 @@ and the Schur expansion of the change of scalar product.
 ## Transitive admissions
 
 The product and geometric comparison theorems use the [smoothness and product theorem](smoothness_clifford.md).
-The eight published inputs below are inherited. This work adds no admissions.
+The five published inputs below are inherited. This work adds no admissions.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.
 - [Haiman v2, Theorem 2 and §3.9, (53), (55)–(56)](https://arxiv.org/pdf/math/0010246v2#page=22) gives the monomial fibre character.
   The admitted declaration is `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
-- [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) gives a smooth neighborhood at a regular closed point.
-  The admitted declaration is `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`.
 - [Fulton v3, (10), Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) characterizes Schur positivity by the Horn inequalities.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`.
 - [Belkale v1, Definition 2.4, (2.2) and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) gives the sections, the incidence test and diagonal evaluations. The matrix formulation uses [Fulton v3, (21)–(23) and Proposition 3](https://arxiv.org/pdf/math/9908012v3#page=16) for the Schur multiplicity.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`.
 - [Knutson, Tao and Woodward v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) proves preservation of multiplicity one under positive stretching.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`.
-- [Gutschwager v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records conjugation symmetry as a known identity without proof.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`.
-- [Gutschwager v3, Lemma 3.1](https://arxiv.org/pdf/0904.4778v3#page=4) bounds the coefficient of each positive summand by that of the row union.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`.
+
+The [classical LR proofs](enumerative_combinatorics.md) now supply
+Gutschwager's conjugation identity and row-union bound without admissions.
 
 ## Earlier canonical count verification and current scope
 

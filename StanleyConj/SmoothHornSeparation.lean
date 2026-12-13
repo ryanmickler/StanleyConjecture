@@ -84,7 +84,7 @@ of the nonisotropic pair used in the smoothness induction. -/
 theorem separating_field (hs : lam.size = μ.size + ν.size)
     (hon : OnUnion μ ν lam)
     (hne : relativeX μ ν lam μ.size ν.size ∉ tanAt (unionIdeal μ ν lam) 0) :
-    ∃ (G : TVar μ ν lam → Poly (TVar μ ν lam)) (K : Ideal (Poly (TVar μ ν lam))),
+    ∃ (G : TVar μ ν lam → Flow.Poly (TVar μ ν lam)) (K : Ideal (Flow.Poly (TVar μ ν lam))),
       Stable G (unionIdeal μ ν lam) ∧ Stable G K ∧
       (0 : TVar μ ν lam → ℂ) ∈ zeroLocus ℂ (unionIdeal μ ν lam) ∧
       (0 : TVar μ ν lam → ℂ) ∈ zeroLocus ℂ K ∧

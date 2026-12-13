@@ -124,7 +124,7 @@ Conversely, grouping by arm, leg and effective state shows that any assignment
 with those counts has the same bivariate product. The existing weight-zero
 and Jack degeneration theorems apply to every such assignment. This proves
 [sufficiency](../StanleyConj/SmoothArmLeg.lean#L254) at multiplicity one.
-Existence and sufficiency use the [eight published inputs](../HIGHLIGHTS.md#stanleys-conjecture-85)
+Existence and sufficiency use the [five published inputs](../HIGHLIGHTS.md#stanleys-conjecture-85)
 of the smoothness and product proof.
 
 ## A generating function for the same answer

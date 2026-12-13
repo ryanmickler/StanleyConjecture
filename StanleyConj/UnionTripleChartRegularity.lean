@@ -66,11 +66,11 @@ theorem finrank_tripleChart_tangent_le (x : A →ₐ[ℂ] ℂ) :
         exact mem_tanAt.mp v.2 _ (chart_relations_in_triple_kernel j p hj hf)⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  let L := restrictTan μ Sum.inl (tripleChartFirst μ ν lam) (fun i => by simp [tripleChartCoordinateMap]; rfl)
+  let L := restrictTan μ Sum.inl (tripleChartFirst μ ν lam) (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let M := restrictTan ν (Sum.inr ∘ Sum.inl) (tripleChartSecond μ ν lam)
-    (fun i => by simp [tripleChartCoordinateMap]; rfl)
+    (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let N := restrictTan lam (Sum.inr ∘ Sum.inr) (tripleChartOutput μ ν lam)
-    (fun i => by simp [tripleChartCoordinateMap]; rfl)
+    (fun i => by rw [tripleChartCoordinateMap, aeval_X]; rfl)
   let F := L.prod (M.prod N)
   have hinj : Function.Injective F := by
     intro v w h
@@ -87,6 +87,7 @@ theorem finrank_tripleChart_tangent_le (x : A →ₐ[ℂ] ℂ) :
   have hl := finrank_chart_tangent_le (z ∘ (Sum.inr ∘ Sum.inr)) (chartHomEquiv lam (x.comp (tripleChartOutput μ ν lam))).2
   exact he.trans ((add_le_add hμ (add_le_add hν hl)).trans (by omega))
 
+set_option backward.isDefEq.respectTransparency true in
 /-- Localizing a presented affine algebra at a rational point gives its
 polynomial presentation localized at that point and then divided by its
 relations. The statement allows any surjective presentation. -/
@@ -112,9 +113,10 @@ private def presentedLocalRingEquiv {B ι : Type} [CommRing B] [Algebra ℂ B]
       exact fun hb => hu ((he u).mpr hb)
     · intro hb
       exact ⟨e.symm b, fun h => hb (e.apply_symm_apply b ▸ (he _).mp h), e.apply_symm_apply b⟩
-  exact (quotLocEquiv q J).toRingEquiv.symm.trans
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.map (Ideal.Quotient.mk J)))
-      (Localization.AtPrime m) e hs)
+  let e₁ := (quotLocEquiv q J).toRingEquiv
+  let e₂ := IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (q.map (Ideal.Quotient.mk J)))
+    (Localization.AtPrime m) e hs
+  exact e₁.symm.trans e₂
 
 /-- At every closed point of the triple Hilbert chart, including a collision,
 the local ring is regular. The cyclic-matrix tangent bound gives the upper
@@ -136,8 +138,8 @@ theorem regular_tripleChart_atMaximal (m : Ideal A) [m.IsMaximal] :
     have he := AlgHom.congr_fun (comp_tripleChartCoordinateMap x) f
     simpa only [AlgHom.comp_apply, aeval_eq_eval] using congrArg (· = 0) he |>.to_iff
   let E := presentedLocalRingEquiv a (tripleChartCoordinateMap_surjective μ ν lam) m z hz
-  let E' : Localization.AtPrime m ≃+* LocQuot J z := E.symm
-  let : IsLocalRing (LocQuot J z) := E'.isLocalRing
+  let : DistribMulAction A A := (inferInstance : Module A A).toDistribMulAction
+  let : IsLocalRing (LocQuot J z) := E.symm.isLocalRing
   have htan := finrank_tripleChart_tangent_le x
   have hdim : ringKrullDim (LocQuot J z) = ((2 * (μ.size + ν.size + lam.size) : ℕ) : WithBot ℕ∞) :=
     (ringKrullDim_eq_of_ringEquiv E).trans (ringKrullDim_tripleChart_atMaximal m)

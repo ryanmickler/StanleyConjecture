@@ -17,7 +17,8 @@ Divide each integral Macdonald form by `(1-t)^size`, set `q = 1 + αγ`,
 `t = 1 + γ` and take the constant term of the resulting polynomial in `γ`.
 This gives the Jack pairing by `SymFun.bddPair_polynomial_with_jack_specialization`.
 `Hook21BddTarget` proves nonnegativity in both variables. This module gives
-an independent proof of the constant term. See `notes/bdd_hook_comparison.md`.
+an independent geometric proof of the constant term. `Hook21Combined` gives a second
+proof without admissions. See `notes/bdd_hook_comparison.md`.
 
 ## Proof by skew shape
 
@@ -50,16 +51,15 @@ namespace UnionCorr
 
 namespace Zeta
 
-/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
-`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
-term in `γ` of the normalized Macdonald pairing. The independent Jack proof uses the nine
-admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
-four cases use double Pieri without admissions. -/
-theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
+/-- Double Pieri proves the hook case of Conjecture 8.3 given nonnegativity for
+vertical strips in at least three columns. Both proofs use the same one-column,
+two-column, domino and vanishing cases. -/
+theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
+    (h : stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples) :
     stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k := by
   intro P hP μ lam k
   by_cases hL : LShaped μ lam k
-  · exact stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds P hP μ lam k hL
+  · exact h P hP μ lam k hL
   show NatPoly _
   rw [Hook21.jackPair_hook21 hP]
   by_cases hv : lam ∈ vStrips μ (k + 2)
@@ -85,6 +85,16 @@ theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
     · exact Hook21.natPoly_domino μ lam k hd.1 hd.2
     · rw [Hook21.gP_eq_zero μ lam k hv hd, mul_zero]
       exact NatPoly.zero
+
+/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
+`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
+term in `γ` of the normalized Macdonald pairing. The independent Jack proof uses the
+admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
+four cases use double Pieri without admissions. -/
+theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
+    stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k :=
+  stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
+    stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
 
 end Zeta
 

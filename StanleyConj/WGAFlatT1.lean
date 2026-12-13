@@ -296,7 +296,7 @@ theorem nzdTransfer : NzdTransfer := by
     change mapAC a b (algebraMap _ _ (Ideal.Quotient.mk 𝔧 u)) = _
     rw [mapAC_algebraMap]
     rfl
-  have ht := smul_eq_zero_of_flat uA hnzd _
+  have ht := smul_eq_zero_of_flat (T := T) uA hnzd _
     (by rw [hsmul]; exact (mk_fC_eq_zero_iff a b f _).mpr hg)
   exact (mk_fC_eq_zero_iff a b f g).mp ht
 

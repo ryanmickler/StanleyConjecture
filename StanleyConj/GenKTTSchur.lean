@@ -201,7 +201,7 @@ The Lean proof is this one. It does not use `macdonald1995_i_eq_4_8_schur_orthon
 `c^{(k)}_{(i)(j)}` of the one-row partitions is `1` if `k = i + j` and `0` otherwise. -/
 theorem lrCoeffRectOne : LrCoeffRectOne := by
   intro i j k
-  unfold lrCoeff
+  rw [lrCoeff_eq_hallForm]
   rw [schur_rect_one, schur_rect_one, schur_rect_one]
   have hij : SymFun.IsHomogeneous (hFun i * hFun j : SymFun ℚ) (i + j) :=
     IsWeightedHomogeneous.mul (isHomogeneous_hFun i) (isHomogeneous_hFun j)

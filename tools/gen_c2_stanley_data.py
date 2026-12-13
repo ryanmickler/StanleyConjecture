@@ -179,22 +179,6 @@ def parse_claurent(s):
     return out
 
 
-# Laurent polynomials in s: dict exponent -> Fraction
-def lp_mul(a, b):
-    out = {}
-    for i, x in a.items():
-        for j, y in b.items():
-            out[i + j] = out.get(i + j, 0) + x * y
-    return {k: v for k, v in out.items() if v != 0}
-
-
-def lp_add(a, b):
-    out = dict(a)
-    for k, v in b.items():
-        out[k] = out.get(k, 0) + v
-    return {k: v for k, v in out.items() if v != 0}
-
-
 def main():
     for path, h in SHA256.items():
         got = sha256(path)

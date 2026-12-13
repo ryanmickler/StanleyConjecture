@@ -34,8 +34,7 @@ Grojnowski's Lemma 1 with Proposition 7.4 of Stroppel–Wehrhan). It is proved w
   `macdonald_c1_diagram_value_exists` and `stanley1989_conj_8_5_c1_hook_product`.
 
 **Published inputs.** Through `unionMac` the smoothness implication uses
-the three cited admissions of `UnionFKTheorem.lean`, Haiman (2001),
-Theorems 1 and 2, and Stacks Project Lemma 10.140.2 (00TS), (1) ⇒ (4).
+the two cited admissions of `UnionFKTheorem.lean`, Haiman (2001), Theorems 1 and 2.
 `WGA.tangentChart` and `WGA.initialChart` reach no `sorry`.
 -/
 

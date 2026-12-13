@@ -41,7 +41,7 @@ tangent vectors themselves need not be fixed.
 | Why is there a detecting inequality for nonempty inputs? | [`obstruction_or_transpose`](../StanleyConj/SmoothHornDetection.lean#L159) uses the [flag argument](#flag-proof-of-lemma-3-used-in-lean) in §2. |
 | Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../StanleyConj/SmoothHornSeparation.lean#L84) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
 | How does the proof reduce the output size? | [`fixed_decomposition`](../StanleyConj/SmoothHornFixedDecomposition.lean#L105) gives either [translation to the origin](../StanleyConj/SmoothHornMove.lean#L442) or [two smaller factors](../StanleyConj/SmoothHornEtale.lean#L156). |
-| Why do both factors have multiplicity one? | [`of_split`](../StanleyConj/SmoothHornInduction.lean#L91) uses positivity, the row-union inequality and integrality. |
+| Why do both factors have multiplicity one? | [`of_split`](../StanleyConj/SmoothHornInduction.lean#L86) uses positivity, the row-union inequality and integrality. |
 
 *Proof of 11 December 2026, revised 12 December 2026.*
 
@@ -375,7 +375,7 @@ the [linear tangent cone in (S)](../StanleyConj/StanleySmoothDefs.lean#L48).
 size-matched chart and every point of $X$ in it fixed by scaling $x$.
 Prove two assertions together. The chart coefficient is positive.
 If it equals one, the full tangent space at that point is isotropic.
-The [formal induction](../StanleyConj/SmoothHornInduction.lean#L151)
+The [formal induction](../StanleyConj/SmoothHornInduction.lean#L146)
 uses the following order.
 
 1. **Split points.** Suppose there are at least two support ordinates.
@@ -384,7 +384,11 @@ uses the following order.
    coefficients for both triples. Column heights add on each side, so the
    original triple is their row union. By
    [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*, v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4),
-   each coefficient is bounded above by $c(T)$. This proves positivity
+   each coefficient is bounded above by $c(T)$. To see this, transpose
+   the triples and [add a fixed pattern](../StanleyConj/SchurLittlewoodRichardson.lean#L139)
+   of the second to every pattern of the first. This map is injective.
+   [Conjugation invariance](../StanleyConj/SchurLittlewoodRichardson.lean#L55)
+   gives the bound for the original triples. This proves positivity
    for the original chart. When $c(T)=1$, both smaller coefficients are
    positive integers at most one. Both are therefore one, so induction
    gives isotropy on both factors. The [étale comparison](../StanleyConj/SmoothHornEtale.lean#L156)

@@ -365,11 +365,6 @@ theorem case2GenFun_spec : ∀ (g : Fin 8) (m : Case2Coord),
     case2Set (case2GenFun g m) = (case2Set m).image (case2GenS g) ∆ case2GenJ g := by
   decide
 
-set_option maxRecDepth 100000 in
-/-- The subset `case2GenJ g` of `Fin 6` of each of the eight generators has even size. -/
-theorem case2GenJ_even : ∀ g : Fin 8, Even (case2GenJ g).card := by
-  decide
-
 end Case2
 
 end UnionCorr

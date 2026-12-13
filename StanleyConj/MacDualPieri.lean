@@ -56,7 +56,7 @@ theorem varpi_eFun (n : ℕ) :
   | _ n ih =>
     rcases n with _ | n
     · rw [eFun_zero, gFun_zero, map_one, pow_zero, inv_one, C_1, one_mul]
-    have hR : ((Finset.antidiagonal (n + 1)).filter fun a => a.1 < n + 1).sum
+    have hR : ((Finset.HasAntidiagonal.antidiagonal (n + 1)).filter fun a => a.1 < n + 1).sum
         (fun a => (-1 : SymFun QQt) ^ a.1 * eFun a.1 * pNat a.2) =
         ∑ r ∈ Finset.range (n + 1), (-1 : SymFun QQt) ^ (n - r) * eFun (n - r) *
           pNat (r + 1) := by

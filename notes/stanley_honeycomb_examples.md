@@ -544,6 +544,6 @@ the examples by hand.
 The general identities are the content of
 [`honeycomb_formula`](../StanleyConj/HoneycombProduct.lean) and
 [`Cuts.common`](../StanleyConj/HoneycombCuts.lean), with the
-[eight published inputs](progress/arm_leg_counts.md#transitive-admissions)
+[five published inputs](progress/arm_leg_counts.md#transitive-admissions)
 used by smoothness. The code that extracts cuts from a tableau or hive
 is separate from the Lean proof about every valid tree of cuts.

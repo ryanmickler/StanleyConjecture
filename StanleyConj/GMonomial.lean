@@ -173,7 +173,7 @@ private theorem one_sub_C_mul_X_ne_zero (t : F) : (1 - C t * X : F⟦X⟧) ≠ 0
 theorem mul_qbinCoef_eq_sum_antidiagonal {q : F} (t : F) (hq : ∀ r : ℕ, 0 < r → q ^ r ≠ 1)
     (k : ℕ) :
     (k : F) * qbinCoef q t k =
-      ∑ x ∈ Finset.antidiagonal k, gCoef q t x.1 * qbinCoef q t x.2 := by
+      ∑ x ∈ Finset.HasAntidiagonal.antidiagonal k, gCoef q t x.1 * qbinCoef q t x.2 := by
   set D : F⟦X⟧ := cdSer q t - gSer q t * cSer q t with hD
   have hDeq : D * (1 - X) = rescale q D * (1 - C t * X) := by
     refine mul_right_cancel₀ (one_sub_C_mul_X_ne_zero t) ?_

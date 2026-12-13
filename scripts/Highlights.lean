@@ -24,6 +24,9 @@ namespace Highlights
 /-- The highlighted declarations, by full name or by the last component. -/
 def highlights : List String :=
   [ -- Stanley's Conjecture 8.3 and 8.5
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri",
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd",
+    "SymFun.jack_nonneg_of_bdd",
     "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
     "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
     "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds",
@@ -31,6 +34,13 @@ def highlights : List String :=
     "UnionCorr.Zeta.HookFan.WindowExpansion_holds",
     "stanley1989_conj_8_3_nonnegativity_iff_unique_jack_family",
     "stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists",
+    "UnionCorr.WGA.Stacks00NQProof.stacks_00np_lem_regular_local_ring_is_domain",
+    "UnionCorr.WGA.stacks_00nq_lem_regular_system_of_parameters_regular_sequence_holds",
+    "UnionCorr.WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds",
+    "UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds",
+    "UnionCorr.WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds",
+    "UnionCorr.WGA.stacks_00kq_prop_dim_le_generators_maximal_ideal_holds",
+    "UnionCorr.WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds",
     "UnionCorr.StanleySmooth.statementS_holds",
     "UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds",
     "UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds",
@@ -38,10 +48,23 @@ def highlights : List String :=
     "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- The power-sum presentation in characteristic zero
+    "SymFun.seriesEquiv",
+    "SymFun.seriesEquiv_schur",
+    "SymFun.hallInner_seriesEquiv",
+    "SymFun.coeff_seriesEquiv_symm",
+    -- The classical coefficient and the LR steps used in the induction
+    "lrCoeff_eq_hallForm",
+    "SchurFacts.lrCoeff_eq_card_tableaux",
+    "SchurFacts.lrCoeff_eq_one_iff_unique_tableau",
+    "UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation",
+    "UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union",
+    "UnionCorr.StanleySmooth.Honeycomb.Cuts.positive",
     -- Canonical hook counts and the ordered Stanley diagram
     "UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value",
     "UnionCorr.StanleySmooth.canonical_arm_leg_counts",
     "UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula",
+    "UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula_of_unique_tableau",
     "UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq",
     "UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff",
     -- Jack and Macdonald polynomials
@@ -144,6 +167,8 @@ def highlights : List String :=
     "mickler_2606_17822v3_lem_8_skew_sum_dual_laurent",
     -- the geometry
     "unionJack",
+    "UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology",
+    "UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS",
     "torEuler_eq_corrRestrK",
     "coefK_eq_shiftedLR",
     "unionMacAll",

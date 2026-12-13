@@ -217,15 +217,15 @@ private theorem integral_of_mem_origin (p : Pol) (hp : algebraMap Pol QQt p ∈ 
       intro d hd
       -- The term (d, 0) has multiplier one. All other terms have smaller first degree.
       have hh := congrArg (coeff d) he
-      rw [coeff_mul, ← add_sum_erase _ _ (show (d, 0) ∈ antidiagonal d by simp)] at hh
+      rw [coeff_mul, ← add_sum_erase _ _ (show (d, 0) ∈ Finset.HasAntidiagonal.antidiagonal d by simp)] at hh
       have hb0 : coeff 0 b = 1 := hb
       simp only [toRat, coeff_map, hb0, map_one, mul_one] at hh
-      have hrest : (∑ x ∈ (antidiagonal d).erase (d, 0), coeff x.1 p *
+      have hrest : (∑ x ∈ (Finset.HasAntidiagonal.antidiagonal d).erase (d, 0), coeff x.1 p *
           (Int.castRingHom ℚ) (coeff x.2 b)) ∈ Z := by
         apply Z.sum_mem
         rintro ⟨i, j⟩ hij
         obtain ⟨hne, hm⟩ := mem_erase.mp hij
-        have hadd : i + j = d := mem_antidiagonal.mp hm
+        have hadd : i + j = d := Finset.HasAntidiagonal.mem_antidiagonal.mp hm
         have hj : j ≠ 0 := by
           rintro rfl
           simp at hadd

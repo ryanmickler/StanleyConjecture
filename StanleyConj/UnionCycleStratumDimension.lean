@@ -51,6 +51,8 @@ private theorem ringKrullDim_ker_le_of_descent {A B : Type} [CommRing A] [CommRi
   obtain ⟨b, fB, hiB, htB, hB⟩ := Geo.KrullAux.exists_noether ℂ Q
   have htr := lift_trdeg_le_of_injective (Ideal.kerLiftAlg p₀) (Ideal.kerLiftAlg_injective p₀)
   let : Algebra.IsAlgebraic Q E := IsLocalization.isAlgebraic (R := Q) (S := E) (nonZeroDivisors Q)
+  let : FaithfulSMul ℂ Q :=
+    (faithfulSMul_iff_algebraMap_injective ℂ Q).mpr (algebraMap ℂ Q).injective
   have hE := trdeg_add_eq ℂ Q (A := E)
   rw [trdeg_eq_zero (R := Q) (A := E), add_zero] at hE
   rw [Geo.KrullAux.trdeg_eq_of_integral a fA hiA htA, ← hE, Geo.KrullAux.trdeg_eq_of_integral b fB hiB htB] at htr

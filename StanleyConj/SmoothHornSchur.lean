@@ -98,7 +98,7 @@ theorem vandermonde_mul_schurNumerator (α β : YoungDiagram)
 Littlewood–Richardson coefficient times the inverse Vandermonde sign. -/
 theorem coeff_schurNumerator (α β γ : YoungDiagram) (hγ : γ.length ≤ k) :
     coeff (rowExponent k γ) (schurNumerator k α β) = (vdConst k)⁻¹ * lrCoeff α β γ := by
-  rw [schurNumerator, coeff_C_mul, coeff_alt_mul γ hγ, hallForm_comm, lrCoeff]
+  rw [schurNumerator, coeff_C_mul, coeff_alt_mul γ hγ, hallForm_comm, lrCoeff_eq_hallForm]
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 

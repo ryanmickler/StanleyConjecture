@@ -193,6 +193,7 @@ theorem orderedDualH0_subsingleton_iff_not_containment [IsLocalRing R] [IsNoethe
     simp only [if_pos hi, Module.finrank_zero_of_subsingleton, zero_ne_one] at hd
   · intro hi
     have hz : Module.finrank ℂ (ℂ ⊗[R] H) = 0 := by simpa only [if_neg hi] using hd
+    let : Module.IsTorsionFree ℂ (ℂ ⊗[R] H) := DivisionSemiring.to_moduleIsTorsionFree
     let : Subsingleton (ℂ ⊗[R] H) := Module.finrank_zero_iff.mp hz
     have hs : Function.Surjective (algebraMap R ℂ) := fun c =>
       ⟨algebraMap ℂ R c, by rw [← IsScalarTower.algebraMap_apply]; rfl⟩

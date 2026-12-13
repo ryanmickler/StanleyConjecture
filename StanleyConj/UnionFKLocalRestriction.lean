@@ -151,6 +151,11 @@ theorem monomialLocalUnionH0 (U : UnionResolutionChart μ ν lam) :
 local notation "K" => orderedFibreDualKoszulComplex (ι := Cell μ) (κ := Cell ν) p p₁ p₂
 local notation "J" => Ideal.map (AlgHom.toRingHom (AlgHom.comp g π)) (unionIdeal μ ν lam)
 
+/-- Use multiplication on the triple chart ring as the scalar action
+when forming modules over its localization. -/
+local instance tripleChartSelfAction : DistribMulAction A A :=
+  (inferInstance : Module A A).toDistribMulAction
+
 /-- At a matching monomial triple with nonempty inputs, the actual
 local ordered complex is a projective resolution of the local union
 ring. Its augmentation sends the normalized trace class to one.

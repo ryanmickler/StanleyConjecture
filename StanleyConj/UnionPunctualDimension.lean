@@ -42,6 +42,8 @@ private theorem trdeg_adjoin_finset_le {F : Type} [Field F] [Algebra ℂ F] (s :
     Algebra.trdeg ℂ (IntermediateField.adjoin ℂ (s : Set F)) ≤ s.card := by
   let R := Algebra.adjoin ℂ (s : Set F)
   let E := IntermediateField.adjoin ℂ (s : Set F)
+  let : FaithfulSMul ℂ R :=
+    (faithfulSMul_iff_algebraMap_injective ℂ R).mpr (algebraMap ℂ R).injective
   have h := trdeg_add_eq ℂ R (A := E)
   rw [trdeg_eq_zero (R := R) (A := E), add_zero] at h
   change Algebra.trdeg ℂ E ≤ _
@@ -68,6 +70,7 @@ private theorem ringKrullDim_point_le_of_trdeg {A E : Type} [CommRing A] [Field 
   have hnm : n ≤ m := by exact_mod_cast h
   exact_mod_cast hnm
 
+set_option synthInstance.maxHeartbeats 80000 in
 /-- On every monomial-basis chart the punctual plane Hilbert scheme at the
 origin has dimension at most its length minus one, with truncated subtraction
 at zero. For each positive-length generic family the residual has smaller

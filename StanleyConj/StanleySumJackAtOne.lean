@@ -171,7 +171,8 @@ theorem jackAtOne_holds : JackAtOne := by
     specialize_jackJ hP F hF, smul_mul_smul_comm, hallForm, diagForm_smul_right,
     diagForm_comm, diagForm_smul_right, diagForm_comm] at he
   rw [heq, ← Polynomial.coe_evalRingHom, he]
-  unfold lrCoeff hallForm hookProduct
+  rw [lrCoeff_eq_hallForm]
+  unfold hallForm hookProduct
   ring
 
 end UnionCorr.StanleySum

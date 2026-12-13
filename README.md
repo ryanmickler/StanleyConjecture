@@ -19,7 +19,7 @@ Its hook products are the integral Macdonald and Jack pairings.
 $$ G_{T}=[D_{T}]=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad g_{\mu\nu;\lambda}=[D_{T}]_\alpha=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
 The product uses one hook per box of the three shapes, with equally many
-upper and lower hooks. The Lean proof uses [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+upper and lower hooks. The Lean proof uses [five cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
 left as `sorry`.
 
 [Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
@@ -30,7 +30,7 @@ left as `sorry`.
 We also prove [Alexandersson–Mickler’s shifted analogue of Conjecture 8.5](https://arxiv.org/pdf/2309.13870v3#page=23)
 (Conjecture 4.1). At [monic shifted Schur multiplicity one](notes/shifted_strong_stanley.md),
 the [Lean proof](StanleyConj/ShiftedStrongStanley.lean) uses
-[ten cited inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+[seven cited inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
 and gives exactly $|\lambda|$ upper hooks and $|\mu|+|\nu|$ lower hooks.
 
 ### Conjecture 8.3 for $\nu=(2,1^k)$
@@ -41,8 +41,11 @@ pairing has nonnegative integer coefficients.
 
 $$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
 
-The independent Jack proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
-Six are external results and three include arguments from our notes.
+The [proof in Lean](StanleyConj/Hook21Combined.lean) **uses no admissions**.
+For a vertical strip occupying at least three columns, take the constant
+term of the normalized Macdonald expansion. Jack double Pieri handles
+the other shapes. The [independent geometric proof](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
+uses five admissions.
 
 For the same family we also prove [Ben Dali and D’Adderio’s Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19).
 Divide each integral Macdonald form by $1-t$ per box, then set
@@ -52,12 +55,12 @@ in $\gamma$ is exactly the Jack pairing above. [Compare the two proofs
 and work through six hooks](notes/bdd_hook_comparison.md).
 
 The [Macdonald theorem](StanleyConj/Hook21BddTarget.lean#L77) uses the
-[eight cited inputs of the multiplicity-one proof](HIGHLIGHTS.md#stanleys-conjecture-85)
+[five cited inputs of the multiplicity-one proof](HIGHLIGHTS.md#stanleys-conjecture-85)
 for the cases of Schur multiplicity at most one. The
 [proof for higher multiplicities](notes/bdd_hook_fan.md#lean-proof-map)
 has no `sorry` dependencies.
 
-[Jack theorem](StanleyConj/Hook21Target.lean#L58) ·
+[Jack theorem](StanleyConj/Hook21Combined.lean) ·
 [Macdonald proof](HIGHLIGHTS.md#macdonald-nonnegativity-for-the-hook-family) ·
 [Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
 [Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
@@ -117,7 +120,7 @@ $$ g_{T}(\alpha)=(-1)^N [\mathrm{TC}_{T}]_{V_{T}}(\alpha,-1). $$
 
 The [normalization calculation](notes/fk_to_claim_k.md) explains the sign
 and the powers of $q$ and $t$. The Macdonald comparison
-uses three cited results. The independent [Jack comparison](StanleyConj/UnionJackTheorem.lean)
+uses two cited results. The independent [Jack comparison](StanleyConj/UnionJackTheorem.lean)
 uses two admissions that include arguments from our notes.
 
 ### Where the extra symmetries come from
@@ -257,8 +260,16 @@ a literal `sorry`, since `#print axioms` alone only shows that `sorryAx` is reac
 
 ## Building
 
-Install Lean 4 with `elan` and `lake`. The checkout pins Lean and [Mathlib](https://github.com/leanprover-community/mathlib4) to `v4.33.1` in
-`lean-toolchain` and `lakefile.toml`. `lake-manifest.json` records the exact dependency revisions.
+Install Lean 4 with `elan` and `lake`. We use Lean `v4.34.0-rc2` and the [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
+pinned by [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+We import individual Stacks modules for the [commutative algebra of the charts](HIGHLIGHTS.md#commutative-algebra-of-the-charts).
+These imports include the full `StacksCore` library. The first build compiles it locally.
+We use [Axiom Math’s EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
+for [classical Schur coefficients and LR tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
+Our [power-sum presentation](HIGHLIGHTS.md#the-power-sum-presentation-over-a-field-of-characteristic-zero)
+is isomorphic to Axiom Math’s ring of symmetric series over both parameter fields.
+Lake builds the imported modules with the same Lean and Mathlib versions.
+
 [Lean installation](https://leanprover-community.github.io/get_started.html) ·
 [Toolchain pin](lean-toolchain) · [Mathlib pin](lakefile.toml) ·
 [Dependency revisions](lake-manifest.json)

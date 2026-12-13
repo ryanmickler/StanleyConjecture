@@ -9,7 +9,7 @@ $a,b$ on Young diagrams, Lean proves
 \iota(a\star b)=\iota(a)\,\iota(b).
 ```
 
-The proof uses [three published inputs](#published-inputs). The target is
+The proof uses [two published inputs](#published-inputs). The target is
 `union_correspondence_note.tex`, Appendix F, Theorem F.2 (commit `a0b4982`,
 9 December 2026). The [definitions](../StanleyConj/UnionFK.lean) follow
 Appendix C, equation (C.4) and Proposition C.2. For the full argument, see
@@ -140,21 +140,25 @@ tangent cone is empty. The equation itself is a unit in the
 ambient local ring, so the local union ring and all its derived fibre groups
 are zero. Applying the same pointwise comparison proves
 [`offUnionVanish`](../StanleyConj/UnionFKOffUnion.lean), the vanishing assertion
-of Corollary F.3. This proof uses the three inputs below through the ordered
+of Corollary F.3. This proof uses the two inputs below through the ordered
 resolution and Hall pairing. The vanishing of the derived fibre replaces the
 finite-jet calculation in this case.
 
 ## Published inputs
 
-These are the three transitive `sorry` dependencies of the product and
-coefficient theorems. The geometric trace comparison uses only the first
-two rows. The two jet-to-cone identifications use none of the three.
+These are the two transitive `sorry` dependencies of the product and
+coefficient theorems. Only flatness enters the geometric trace comparison.
+The two jet-to-cone identifications have no admissions.
 
 | Source | Input in Lean |
 | --- | --- |
 | [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Theorem 1 and §5.1, p. 57](https://arxiv.org/pdf/math/0010246v2#page=57) | [Flatness of the ordered cover over a Hilbert chart](../StanleyConj/UnionProcesiFreeOpen.lean). The total space is reduced before base change. Individual fibres can have nilpotents. |
-| [Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) | [A regular closed point of a finite type complex algebra has a smooth principal neighborhood](../StanleyConj/WGAFlatStacks.lean). This is applied to the ambient chart. |
 | [Haiman, v2, §3.9, (53), (55)–(56) and Theorem 2, pp. 22–23](https://arxiv.org/pdf/math/0010246v2#page=22) | [The Frobenius series of the monomial fibre is the modified Macdonald function](../StanleyConj/UnionFKHaimanCited.lean). The Hall pairing and the coefficient comparison are proved in Lean. |
+
+For the ambient chart, [the proof of Stacks 00TS](../StanleyConj/WGASmoothAtRegular.lean)
+gives a smooth principal neighborhood of each regular closed point. Lean proves
+[the implication (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS) for
+finite type algebras over any algebraically closed field.
 
 ## Interfaces for smoothness
 

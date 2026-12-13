@@ -51,7 +51,7 @@ Three choices play different roles.
 | Permutations of the effective letters within classes | All common diagrams are obtained this way |
 
 The first line uses [`honeycomb_diagram_eq`](../StanleyConj/HoneycombProduct.lean#L120).
-The last uses [`Cuts.common_iff`](../StanleyConj/HoneycombCuts.lean#L178).
+The last uses [`Cuts.common_iff`](../StanleyConj/HoneycombCuts.lean#L158).
 Necessity uses the Macdonald identity. The claim concerns common diagrams
 and gives no uniqueness theorem for the Jack pairing alone.
 
@@ -85,15 +85,15 @@ a separated fixed point. Its decomposition adds column lengths, which
 become row sums after transposing. With an empty input, the other input
 equals the output, and one can split off a column in a suitable
 orientation. Each child has smaller output size. This is the induction
-in [`splits_or_dual` and `tree_exists`](../StanleyConj/HoneycombTree.lean#L187).
+in [`splits_or_dual` and `tree_exists`](../StanleyConj/HoneycombTree.lean#L183).
 
 For a supplied tree we can recover the auxiliary proofs. The leaves
 have Schur coefficient one. Each horizontal sum of two positive
 triples has coefficient at least as large as each summand, by
 [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*,
 v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
-The proof applies the row union version to transposes, using conjugation
-symmetry stated without proof in §2, p. 3. First propagate the bound
+In Lean, [addition of Berenstein–Zelevinsky patterns](../StanleyConj/SchurLittlewoodRichardson.lean#L139)
+proves the bound directly. First propagate the bound
 $c\ge1$ upwards. Then propagate $c=1$ downwards from the root.
 [`Cuts.certify`](../StanleyConj/HoneycombCuts.lean) supplies every
 intermediate proof without querying a further LR coefficient.
@@ -370,7 +370,7 @@ Hence the scanned rows span the quotient. The number of rank
 increases is exactly its dimension.
 
 This proves [`honeycomb_formula`](../StanleyConj/HoneycombProduct.lean#L162).
-The general proof uses the [eight existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+The general proof uses the [five existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
 of the smoothness argument. The finite tree in `stanleyDiagram` is
 chosen by classical choice. The [executable calculation](../scripts/stanley_honeycomb_pair.py)
 takes a tableau or hive and chooses cuts separately. Lean proves the

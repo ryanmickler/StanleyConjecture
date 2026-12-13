@@ -12,6 +12,9 @@ import StanleyConj.KernelSymmetry
 import StanleyConj.MacdonaldOperator
 import StanleyConj.KernelIdentity
 import StanleyConj.Schur
+import StanleyConj.SchurComparison
+import StanleyConj.SymFunComparison
+import StanleyConj.SchurLittlewoodRichardson
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
 import StanleyConj.Macdonald
@@ -337,4 +340,6 @@ import StanleyConj.Hook21Zero
 import StanleyConj.Hook21TwoCol
 import StanleyConj.Hook21Domino
 import StanleyConj.Hook21Target
+import StanleyConj.BddJackSpecialization
+import StanleyConj.Hook21Combined
 import StanleyConj.Examples

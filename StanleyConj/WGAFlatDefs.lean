@@ -17,9 +17,9 @@ note that the proof of Proposition 6.1 (`prop:ideal`) uses: `LocalRegular` (Lemm
 `NzdTransfer` (Lemma 4.2 (iii)) and `ReducedTransfer` (Lemma 4.2 (ii)), the last two with the
 proofs of Remark `rem:nocompl`, which avoid completions. It also states the geometric step
 `DimLowerBound` of the proof of Lemma 4.1 and six lemmas of the Stacks Project, as `Prop`s. In
-`WGAFlatStacks.lean`, Stacks 00NQ and 00KQ are proved, and 00MG, 00TS, 00TF and 033B are cited
-`sorry` theorems. The proofs of `NzdTransfer` and `ReducedTransfer` are in `WGAFlatT1.lean`,
-`WGAFlatT2.lean` and `WGAFlat.lean`. `LocalRegular` is proved from `DimLowerBound` in
+`WGAFlatStacks.lean`, the six proofs apply results from Axiom Math’s Stacks and Mathlib.
+The proofs of `NzdTransfer` and `ReducedTransfer` are in `WGAFlatT1.lean`, `WGAFlatT2.lean`
+and `WGAFlat.lean`. `LocalRegular` is proved from `DimLowerBound` in
 `WGAFlatReg41.lean`, and `DimLowerBound` is proved in `WGADimLowerBound.lean`.
 
 **Sources.**
@@ -223,11 +223,10 @@ def DimLowerBound : Prop :=
         (LocQuot ((chartIdeal μ).map (rename (Sum.inl : ChartVar μ → ChartVar μ ⊕ γ)))
           (Sum.elim 0 c))
 
-/-! ## The cited lemmas of the Stacks Project (version ed88ff78, 14 July 2026)
+/-! ## Applications of the Stacks Project (version ed88ff78, 14 July 2026)
 
-Each is a theorem in `WGAFlatStacks.lean` (00NQ and 00KQ proved, the other four cited `sorry`s),
-whose docstring gives the tag, the number, the statement as printed and the translation into the
-Lean form. The docstrings here give the Lean form and its difference from the printed statement.
+The docstrings below compare the hypotheses and conclusions with the published statements.
+`WGAFlatStacks.lean` proves these forms using the Axiom Math formalization.
 
 Conventions of the Lean forms. A Stacks regular local ring of dimension `d` (Definition 10.60.10,
 tag 00KU) is written out: a Noetherian local ring with elements `x_1, …, x_d` generating `𝔪` and

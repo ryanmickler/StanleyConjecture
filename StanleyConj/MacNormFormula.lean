@@ -154,7 +154,7 @@ theorem gFun_inv_eq (n : ℕ) : gFun macT⁻¹ macT n = (-macT) ^ n • (eFun n 
       have h2 : ((-1 : QQt) ^ r) ^ 2 = 1 := by rw [← pow_mul, pow_mul']; simp
       rw [neg_pow macT (r + 1), pow_succ (-1 : QQt) r]
       linear_combination (macT * macT ^ r * macT ^ (n - r) * (-1 : QQt) ^ (n - r)) * h2
-    have hR : ((Finset.antidiagonal (n + 1)).filter fun a => a.1 < n + 1).sum
+    have hR : ((Finset.HasAntidiagonal.antidiagonal (n + 1)).filter fun a => a.1 < n + 1).sum
         (fun a => (-1 : SymFun QQt) ^ a.1 * eFun a.1 * pNat a.2) =
         ∑ r ∈ Finset.range (n + 1), (-1 : SymFun QQt) ^ (n - r) * eFun (n - r) *
           pNat (r + 1) := by

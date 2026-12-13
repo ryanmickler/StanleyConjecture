@@ -295,7 +295,7 @@ theorem domLE_of_coeff_esymm_mul (hP : IsMacdonaldP macQ macT P) {σ : YoungDiag
   classical
   rw [coeff_mul] at h
   obtain ⟨⟨a, b⟩, hab, hne⟩ := exists_ne_zero_of_sum_ne_zero h
-  rw [mem_antidiagonal] at hab
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hab
   have ha := isDom_of_coeff_esymm hr (left_ne_zero_of_mul hne)
   have hb := isDom_of_coeff_toPoly_P hP hσ (right_ne_zero_of_mul hne)
   refine domLE_of_isDom (PairForm.length_addStrip_le σ _) hρ ?_
@@ -316,15 +316,15 @@ theorem coeff_esymm_mul_self (hP : IsMacdonaldP macQ macT P) {σ : YoungDiagram}
     coeff (expVec (addStrip σ (initSeg n r)) n) (esymm (Fin n) QQt r * toPoly n (P σ)) = 1 := by
   classical
   have hmem : (indicVec n r, expVec σ n) ∈
-      antidiagonal (expVec (addStrip σ (initSeg n r)) n) := by
-    rw [mem_antidiagonal]
+      Finset.HasAntidiagonal.antidiagonal (expVec (addStrip σ (initSeg n r)) n) := by
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
     ext i
     rw [Finsupp.add_apply, expVec_addStrip_initSeg, indicVec, sum_single_apply, add_comm]
     rfl
   rw [coeff_mul, sum_eq_single_of_mem _ hmem]
   · rw [coeff_esymm_indicVec hr, coeff_toPoly_P_self hP hσ, mul_one]
   · rintro ⟨a, b⟩ hab hne
-    rw [mem_antidiagonal] at hab
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hab
     by_contra hprod
     have ha := isDom_of_coeff_esymm hr (left_ne_zero_of_mul hprod)
     have hb := isDom_of_coeff_toPoly_P hP hσ (right_ne_zero_of_mul hprod)

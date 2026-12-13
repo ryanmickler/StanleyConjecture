@@ -10,7 +10,7 @@ on p. 18 set $q=1+\alpha\gamma$ and $t=1+\gamma$. Each integral form
 is divided by $(1-t)^{|\rho|}$. The general-triple investigation on
 `codex/stanley-83` is paused.
 
-**Proved in Lean up to eight cited results.** Import
+**Proved in Lean up to five cited results.** Import
 [`StanleyConj.Hook21BddTarget`](../../StanleyConj/Hook21BddTarget.lean)
 for `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`.
 The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L83) is
@@ -26,10 +26,11 @@ triple through the Macdonald normalization and Jack specialization.
 It includes a six-hook coefficient table, the five cases, a proof
 diagram and a three-column count. The two-plane calculation explains
 why multidegree additivity alone cannot establish the higher signs.
-The independent Jack proof uses nine admissions only at higher
-multiplicity, six external results and three with local arguments.
+The independent Jack proof uses eight admissions only at higher
+multiplicity, five external results and three with local arguments.
 The [source list](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
-identifies all nine. The general specialization theorem
+identifies all eight. The [combined proof](hook_proof_and_00ts.md) uses none.
+The general specialization theorem
 `SymFun.bddPair_polynomial_with_jack_specialization` uses no admissions.
 
 At `7292249` the branch incorporates main through #24. The documentation
@@ -127,24 +128,24 @@ Two additional Lean examples unfolded the result to the explicit
 The Schur count, direct Pieri calculation, normalized products, path
 identities, rational expansion, balance lemma and L-shaped theorem use only
 `propext`, `Classical.choice` and `Quot.sound`. The geometric small-multiplicity
-argument and the two full hook theorems depend on eight existing
+argument and both orders of the full Macdonald hook theorem depend on five
 [external results](../../HIGHLIGHTS.md#stanleys-conjecture-85). The strict report
 classifies each as cited.
 
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre`
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
-- `UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds`
 - `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`
 - `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`
-- `UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union`
-- `UnionCorr.StanleySmooth.Horn.gutschwager2011_sec_2_conjugation`
 - `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`
+
+The [classical LR integration](enumerative_combinatorics.md) proves both
+Gutschwager statements used in the original verification above.
 
 ## Handoff
 
 The hook proof has no remaining local hypotheses. [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20)
 includes the two headline results from #22. The README and results catalog
-distinguish the eight cited BDD inputs from the nine admissions of the
+distinguish the five cited BDD inputs from the eight admissions of the
 earlier Jack proof. The highlight checks include the expansion, higher
 multiplicities and the full BDD theorem. The next step is review and CI.
 Arbitrary non-hook inputs are outside this effort.

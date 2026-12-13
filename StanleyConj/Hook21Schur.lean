@@ -48,7 +48,7 @@ theorem lrCoeff_hook21 (μ lam : YoungDiagram) (k : ℕ) :
     lrCoeff μ (hook21 k) lam =
       (∑ ρ ∈ vStrips μ (k + 1), if lam ∈ vStrips ρ 1 then (1 : ℚ) else 0) -
         if lam ∈ vStrips μ (k + 2) then 1 else 0 := by
-  rw [lrCoeff, schur_hook21, mul_sub, ← mul_assoc, hallForm, diagForm_sub_left,
+  rw [lrCoeff_eq_hallForm, schur_hook21, mul_sub, ← mul_assoc, hallForm, diagForm_sub_left,
     ← hallForm, ← hallForm, hall_pieri μ lam (k + 2),
     macdonald1995_i_eq_5_17_schur_pieri_e, Finset.sum_mul, hall_sum]
   simp_rw [hall_pieri]

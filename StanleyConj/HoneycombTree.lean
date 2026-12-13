@@ -140,13 +140,11 @@ theorem empty_cases (hc : T.One) (h : T.μ = ⊥ ∨ T.ν = ⊥) :
   change lrCoeff μ ν lam = 1 at hc
   change μ = ⊥ ∨ ν = ⊥ at h
   rcases h with rfl | rfl
-  · rw [lrCoeff, SchurFacts.schur_bot, one_mul,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_left] at hc
     split at hc
     · subst ν; exact Or.inl rfl
     · norm_num at hc
-  · rw [lrCoeff, SchurFacts.schur_bot, mul_one,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal] at hc
+  · rw [SchurFacts.lrCoeff_bot_right] at hc
     split at hc
     · subst μ; exact Or.inr rfl
     · norm_num at hc
@@ -158,12 +156,10 @@ theorem splits_empty (hc : T.One) (h : T.μ = ⊥ ∨ T.ν = ⊥) (hw : 1 < T.la
   obtain ⟨α,β,he,hα,hβ⟩ := cut_column _ hw
   have left (ρ : YoungDiagram) : (Triple.mk ⊥ ρ ρ).One := by
     change lrCoeff ⊥ ρ ρ = 1
-    rw [lrCoeff, SchurFacts.schur_bot, one_mul,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal, if_pos rfl]
+    rw [SchurFacts.lrCoeff_bot_left, if_pos rfl]
   have right (ρ : YoungDiagram) : (Triple.mk ρ ⊥ ρ).One := by
     change lrCoeff ρ ⊥ ρ = 1
-    rw [lrCoeff, SchurFacts.schur_bot, mul_one,
-      SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal, if_pos rfl]
+    rw [SchurFacts.lrCoeff_bot_right, if_pos rfl]
   rcases empty_cases hc h with hx | hx
   · rw [hx]
     refine ⟨_,_,⟨?_,hα,hβ⟩,left α,left β⟩

@@ -32,14 +32,12 @@ permutation matrices, and `trHomP`. The class is then fixed by `MonSymm.linMap_m
 Status. `classPLatticeInvariance`, `linMap_classP_of_mem_latticeGroup` and `pCatLatticeInvariance`
 are proved here, with no `sorry` in their dependencies (`#print axioms`, 9 December 2026).
 `jackRatioLatticeInvariance` is proved here from (I1) and the library's `jackLink`
-(`ZetaTarget.lean`). By `#sorry_deps` (10 December 2026, after `detColon` became `detColonN`) it
-rests on the nine results left as `sorry` below. The docstring of each gives its source, and for
+(`ZetaTarget.lean`). By `#sorry_deps` (12 December 2026) it
+rests on the five results left as `sorry` below. The docstring of each gives its source, and for
 `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`,
 `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` and
 `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` it also says which
 step from the source to the Lean statement is ours.
-* `WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds`, `WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds`, `WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds`, `WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds` (`WGAFlatStacks.lean`,
-  the Stacks Project).
 * `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds` (`WGANested.lean`).
 * `Geo.knutson_miller2005_thm_d_positivity_multidegree_prime`, `Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree` (`GeoExternal.lean`,
   Knutson–Miller).
@@ -464,7 +462,7 @@ theorem pCatLatticeInvariance : PCatLatticeInvariance := by
 `PCatLatticeInvariance`, the quotient `g_T / (F^J_T O^J)` is the same, written without division:
 `g_{T'} · F^J_T O^J = g_T · F^J_{T'} O^J`.
 Status: proved here (`jackRatioLatticeInvariance`) from (I1) and the library's `jackLink`
-(`ZetaTarget.lean`), which rests on the nine admissions listed in the module docstring. -/
+(`ZetaTarget.lean`), which rests on the five admissions listed in the module docstring. -/
 def JackRatioLatticeInvariance : Prop :=
   ∀ P : YoungDiagram → SymFun (RatFunc ℚ), IsJackP jackAlpha P →
     ∀ (μ lam μ' lam' : YoungDiagram) (k k' n : ℕ) (hn : (KTT.stripCols μ lam).card = n)

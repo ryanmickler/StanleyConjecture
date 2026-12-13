@@ -181,10 +181,10 @@ theorem sum_range_succ_id (m : ℕ) : ∑ s ∈ Finset.range m, (s + 1) = m * (m
   | succ m ih => rw [Finset.sum_range_succ, add_mul (∑ s ∈ Finset.range m, (s + 1)), ← ih]; ring
 
 /-- The pairs `(i, j)` with `i + j < m`. -/
-def lowFinset (m : ℕ) : Finset (ℕ × ℕ) := (Finset.range m).biUnion Finset.antidiagonal
+def lowFinset (m : ℕ) : Finset (ℕ × ℕ) := (Finset.range m).biUnion Finset.HasAntidiagonal.antidiagonal
 
 theorem mem_lowFinset {m : ℕ} (p : ℕ × ℕ) : p ∈ lowFinset m ↔ p.1 + p.2 < m := by
-  simp [lowFinset, Finset.mem_biUnion, Finset.mem_antidiagonal]
+  simp [lowFinset, Finset.mem_biUnion, Finset.HasAntidiagonal.mem_antidiagonal]
 
 theorem card_lowFinset (m : ℕ) : (lowFinset m).card = m * (m + 1) / 2 := by
   classical
@@ -192,7 +192,7 @@ theorem card_lowFinset (m : ℕ) : (lowFinset m).card = m * (m + 1) / 2 := by
   · simp [Finset.Nat.card_antidiagonal, sum_range_succ_id]
   · intro x _ y _ hxy
     exact Finset.disjoint_left.2 fun p h1 h2 => hxy (by
-      rw [Finset.mem_antidiagonal] at h1 h2; omega)
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at h1 h2; omega)
 
 /-- The exponents of total degree `< m` and the pairs `(i, j)` with `i + j < m`. -/
 def lowEquiv (m : ℕ) : ↥({d | deg d < m} : Set (Fin 2 →₀ ℕ)) ≃ ↥(lowFinset m) :=
