@@ -93,7 +93,7 @@ $$ \mathfrak L\subset H_{|\mu|}\times H_{|\nu|}\times H_N. $$
 Each partition specifies a monomial ideal. Together the three ideals give
 a fixed point $I_{T}$ of the torus scaling the two coordinates of the plane.
 Let $V_{T}$ be the tangent space of the ambient product at $I_{T}$. Our
-central object is the **tangent cone** $\mathrm{TC}_{T}$ of $\mathfrak L$
+central object is the **tangent cone** $`\mathrm{TC}_{T}`$ of $\mathfrak L$
 at $I_{T}$, defined by the lowest-degree terms of all local equations
 of $\mathfrak L$. If the point lies off the correspondence, the cone is
 empty and both pairings vanish.
@@ -128,7 +128,7 @@ is a vertical strip in exactly three columns, the
 hook product $F^{J}_{T}$ and the observer hook product $O^{J}$ from a
 polynomial in the window weights $\zeta$.
 
-$$ g_{T}=F^{J}_{T}\,O^{J}\,P_2(\zeta). $$
+$$ g_{T}=F^{J}_{T}\cdot O^{J}\cdot P_2(\zeta). $$
 
 In our [hook convention](StanleyConj/ZetaLink.lean#L153), $P_2(\zeta)$
 is minus the multidegree of the affine cone over the Grassmannian
