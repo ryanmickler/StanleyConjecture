@@ -680,7 +680,10 @@ theorem isDom_of_coeff_ne_zero_of_vandermondeProd_mul {D : MvPolynomial (Fin n) 
       exact hμbad (isDom_of_add_eq (e := ⇑(rhoVec n) ∘ w) hμanti
         (isDom_comp_perm_self rhoVec_antitone w) hsum hgood)
     · intro h
-      exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.mpr (add_comm _ _)) h
+      exfalso
+      apply h
+      rw [Finset.HasAntidiagonal.mem_antidiagonal]
+      exact add_comm _ _
   have hne0 : coeff (μ + rhoVec n) (vandermondeProd n F * D) ≠ 0 := by
     rw [hcoeff]
     exact mul_ne_zero coeff_rhoVec_vandermondeProd_ne_zero hμD
@@ -705,7 +708,10 @@ theorem coeff_vandermondeProd_mul_of_isDom {D : MvPolynomial (Fin n) F} {L : Fin
       (hD d (right_ne_zero_of_mul hprod)) (fun i => congrArg (fun x : Fin n →₀ ℕ => x i) hed)
     exact hne (Prod.ext (DFunLike.coe_injective h1) (DFunLike.coe_injective h2))
   · intro h
-    exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.mpr (add_comm _ _)) h
+    exfalso
+    apply h
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
+    exact add_comm _ _
 
 /-- The coefficient of `x^{λ + δ}` in `macDNum n r q t m_λ` is the coefficient of `x^δ` in
 `a_δ` times `Σ_{|I| = r} Π_{i ∈ I} q^{λ_{i+1}} t^{n-1-i}`, the sum over the `r`-element sets
@@ -734,7 +740,10 @@ theorem coeff_macDNum_msymmPoly_self (r : ℕ) (q t : F) (lam : YoungDiagram) :
       (fun i => congrArg (fun x : Fin n →₀ ℕ => x i) hed)
     exact hne (Prod.ext (DFunLike.coe_injective h1) (DFunLike.coe_injective h2))
   · intro h
-    exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.mpr (add_comm _ _)) h
+    exfalso
+    apply h
+    rw [Finset.HasAntidiagonal.mem_antidiagonal]
+    exact add_comm _ _
 
 /-- Every monomial `x^d` of `D_n^r m_λ` has `IsDom d (λ_1, …, λ_n)`. -/
 theorem isDom_of_coeff_macD_msymmPoly_ne_zero {r : ℕ} {q t : F} {lam : YoungDiagram}

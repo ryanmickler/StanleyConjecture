@@ -196,10 +196,11 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
 
 ## Lean toolchain and local checks
 
-- `lean-toolchain` pins Lean 4 to `leanprover/lean4:v4.33.1`. `lakefile.toml`
-  pins Mathlib to `v4.33.1`, and `lake-manifest.json` records the exact
-  dependency revisions. This pin preserves the monomial-first
-  `MvPolynomial.coeff m p` used by the library. The Lake configuration turns
+- `lean-toolchain` pins Lean 4 to `leanprover/lean4:v4.34.0-rc2`. `lakefile.toml`
+  pins Mathlib to `16edf57de7933555826307a3d81b4391a3657a09` to match Axiom
+  Math Stacks. `lake-manifest.json` records the exact dependency revisions.
+  This pin preserves the monomial-first `MvPolynomial.coeff m p` used by the
+  library. The Lake configuration turns
   off `autoImplicit` and `relaxedAutoImplicit`. Use the pinned toolchain and
   dependency revisions in each worktree.
 - In a fresh worktree, use `lake exe cache get` to fetch cached Mathlib builds

@@ -1,4 +1,5 @@
 import StanleyConj.Monomial
+import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Uniqueness of the family characterized by Macdonald VI (4.7)
