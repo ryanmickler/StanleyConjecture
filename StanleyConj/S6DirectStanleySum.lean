@@ -337,7 +337,6 @@ private abbrev mu := stair 2
 private abbrev lam := stair 3
 
 private theorem mu_eq_hook : mu = hook21 1 := YoungDiagram.ext (by decide)
-private theorem mu_cells : mu.cells = {(0, 0), (0, 1), (1, 0)} := by decide
 private theorem lam_cells : lam.cells = {(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0)} := by
   decide
 
