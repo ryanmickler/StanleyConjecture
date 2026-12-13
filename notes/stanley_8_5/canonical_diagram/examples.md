@@ -114,26 +114,27 @@ At intermediate nodes a zero width on one child still has its coordinate.
 Compute $H_{T}(a,\ell)\subseteq E_{T}(a,\ell)$ over $\mathbb Q$. Omitted
 coordinates are zero. A free coordinate can take any value.
 
-- **Leaf.** At $(0,0)$ impose $x_0+z_0=0$ for $A$, or $y_0+z_0=0$
-  for $B$. Use $H=E$ for other classes and for the empty triple.
-- **Horizontal sum.** For $T=V+W$, try every distribution of the arm
-  between the two children. Take intersections in the common padded
-  coordinates, then span their union.
+**Leaf.** At $(0,0)$ impose $x_0+z_0=0$ for $A$, or $y_0+z_0=0$
+for $B$. Use $H=E$ for other classes and for the empty triple.
 
-  ```math
-  H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr).
-  ```
+**Horizontal sum.** For $T=V+W$, try every distribution of the arm
+between the two children. Take intersections in the common padded
+coordinates, then span their union.
 
-- **Transpose.** For $T=V^t$ compute $H_{V}(\ell,a)$. Make a matrix $M$
-  whose rows are kept rows of $T$ and whose columns are kept rows of
-  $V$, hence columns of $T$. Place $+1$ on an input box with arm at
-  least $a$ and leg at least $\ell$, and $-1$ on such an output box.
-  All other entries, including those between different sides, are zero.
-  Require one equation per basis vector $v$ of the child space.
+```math
+H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr).
+```
 
-  ```math
-  H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
-  ```
+**Transpose.** For $T=V^t$ compute $H_{V}(\ell,a)$. Make a matrix $M$
+whose rows are kept rows of $T$ and whose columns are kept rows of
+$V$, hence columns of $T$. Place $+1$ on an input box with arm at
+least $a$ and leg at least $\ell$, and $-1$ on such an output box.
+All other entries, including those between different sides, are zero.
+Require one equation per basis vector $v$ of the child space.
+
+```math
+H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
+```
 
 ### Scan columns of the equations
 

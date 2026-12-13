@@ -34,7 +34,9 @@ The two product coefficients and the norm-cleared quantity are
 P^\#_\mu P^\#_\nu=\sum_\lambda c^{\#,\lambda}_{\mu\nu}P^\#_\lambda,\qquad J^\#_\mu J^\#_\nu=\sum_\lambda d^{\#,\lambda}_{\mu\nu}J^\#_\lambda,
 ```
 
-$$ G^\#(T):=j_\lambda d^{\#,\lambda}_{\mu\nu}=H_\mu H_\nu H'_\lambda c^{\#,\lambda}_{\mu\nu}. $$
+```math
+G^\#(T):=j_\lambda d^{\#,\lambda}_{\mu\nu}=H_\mu H_\nu H'_\lambda c^{\#,\lambda}_{\mu\nu}.
+```
 
 In top degree $d=0$ this is the ordinary pairing
 $g_{\mu\nu;\lambda}=\langle J_\mu J_\nu,J_\lambda\rangle$.

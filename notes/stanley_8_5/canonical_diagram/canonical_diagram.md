@@ -18,30 +18,30 @@ space on those rows over the rationals. Define a subspace $H_T(a,\ell)$
 by the three rules below. At a split keep the parent height for both
 children and insert zero on omitted rows when taking intersections.
 
-1. **Leg zero.** Concatenate the three boundary partitions of each
-   primitive root component into a vector $d_j$. Write $m_j$ for its
-   root density. Use the ordinary dot product.
+**Leg zero.** Concatenate the three boundary partitions of each
+primitive root component into a vector $d_j$. Write $m_j$ for its
+root density. Use the ordinary dot product.
 
-   ```math
-   H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}.
-   ```
+```math
+H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}.
+```
 
-2. **Split.** For any horizontal decomposition $T=A+B$ into nonzero
-   integral honeycombs on the same grid, use
+**Split.** For any horizontal decomposition $T=A+B$ into nonzero
+integral honeycombs on the same grid, use
 
-   ```math
-   H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr).
-   ```
+```math
+H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr).
+```
 
-3. **Dualize.** When no split is possible, transpose all three shapes
-   and swap arm and leg. Make a matrix $M$ on the kept rows and the
-   kept columns, using the row test on $T^t$ for columns. A box with
-   arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
-   and a $-1$ in the output. All other entries are zero.
+**Dualize.** When no split is possible, transpose all three shapes
+and swap arm and leg. Make a matrix $M$ on the kept rows and the
+kept columns, using the row test on $T^t$ for columns. A box with
+arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
+and a $-1$ in the output. All other entries are zero.
 
-   ```math
-   H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
-   ```
+```math
+H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
+```
 
 Stop with $H=E$ whenever no box has the requested exact arm and leg.
 If $N_T(a,\ell)$ counts such boxes across the three shapes, the answer is
@@ -153,11 +153,12 @@ form exactly $H$. When $b_i>a$, multiplying the preceding relation by
 $y$ forces $z_i=z_{i-1}$, including the initial zero when $i=0$.
 Thus $u$ is supported on the kept rows.
 
-For the signed trace form
-[$`\omega_\mu+\omega_\nu-\omega_\lambda`$](../../../StanleyConj/SmoothLagrangian.lean),
-the pairing of the two actual tangent vectors is
+For the [signed trace form](../../../StanleyConj/SmoothLagrangian.lean)
+$`\omega_\mu+\omega_\nu-\omega_\lambda`$, the pairing of the two actual tangent vectors is
 
-$$ \sum_\rho\epsilon_\rho\,\mathrm{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}). $$
+```math
+\sum_\rho\epsilon_\rho\,\mathrm{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}).
+```
 
 Indeed, initially set all arbitrary coefficients to zero. In the first
 trace, multiplication by $x$ at the last box of row $i$ gives $v_i$.
@@ -273,20 +274,22 @@ rows and permits the same ambient space at every node.
   to dual numbers. [Translation](../../../StanleyConj/HoneycombTranslate.lean)
   and [row division](../../../StanleyConj/HoneycombPolynomial.lean) put the
   two child supports at zero and one in the required charts.
-- [`local_polynomial`](../../../StanleyConj/HoneycombLocal.lean) constructs
-  the prescribed first-order change from the available lower weights.
-  In a row of child widths $p,q$, write $i+j=a+1$. For a nonzero
-  prescribed coefficient $u$ we have $i\le p$ and $j\le q$.
-  [Bézout's identity](../../../StanleyConj/HoneycombBezout.lean) gives the
-  two local changes simultaneously. Their common row equation is
 
-  ```math
-  x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0.
-  ```
+[`local_polynomial`](../../../StanleyConj/HoneycombLocal.lean) constructs
+the prescribed first-order change from the available lower weights.
+In a row of child widths $p,q$, write $i+j=a+1$. For a nonzero
+prescribed coefficient $u$ we have $i\le p$ and $j\le q$.
+[Bézout's identity](../../../StanleyConj/HoneycombBezout.lean) gives the
+two local changes simultaneously. Their common row equation is
 
-  When $u=0$ the second term is omitted. Two [monic divisions](../../../StanleyConj/HoneycombNormal.lean)
-  give the required weights. On a kept row the correction is already
-  standard, so its leading coefficient is $u$.
+```math
+x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0.
+```
+
+When $u=0$ the second term is omitted. Two [monic divisions](../../../StanleyConj/HoneycombNormal.lean)
+give the required weights. On a kept row the correction is already
+standard, so its leading coefficient is $u$.
+
 - [`twoCenterLift_holds` and `rowCollision_holds`](../../../StanleyConj/HoneycombProduct.lean)
   prove the lift in [§3](interval_rule.md#3-why-a-sum-gives-intersections-of-flags)
   and the inclusion after [specialization to the monomial point](../../../StanleyConj/HoneycombLimit.lean).

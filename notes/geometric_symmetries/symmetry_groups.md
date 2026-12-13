@@ -101,7 +101,9 @@ shears and the action. The abstract L in the table agrees with this
 quotient. The following map of GL₇ × T to itself is surjective with
 kernel the indicated two elements, as one checks on the center and on SL₇.
 
-$$ (g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right). $$
+```math
+(g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right).
+```
 
 ### A formula for at least four occupied columns
 
