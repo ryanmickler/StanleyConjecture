@@ -605,3 +605,85 @@ for the square that satisfy the stated exterior and fibre conditions.
 The exact division check alone establishes neither existence nor
 exactness of the complex. The written three-corner construction has
 yet to be implemented in Lean.
+
+## Stabilization and integral fibres, 13 December 2026
+
+On the local-only branch `codex/macdonald-flow-polytope`,
+commit `aad9254bbc4b78bfc2425313741bbb5ccfc58ae2` proves a
+criterion for the unmodified `MacdonaldFlow.Cone.FlowResolutionConjecture`
+of `b5711f0:notes/macdonald_flow_resolution.md`, §9. The goal
+is a resolution of the actual union tangent cone with the
+specified exterior shifts for every supported triple with
+nonempty inputs.
+
+The [proof](../macdonald_flow_stabilization.md) establishes the
+statement from the written ambient and free diagram formulas
+and gives the ordinary graded resolution argument. It includes
+the assumptions and their sources in §§4–5. The Lean proof is
+conditional. The six new modules are imported through
+`StanleyConj.MacdonaldFlowDiagramCriterion` in `StanleyConj.lean`.
+
+* `StanleyConj.MacdonaldFlowStabilization` proves
+  `MacdonaldFlow.FreeTerms.Pair.resolution` and
+  `MacdonaldFlow.FreeTerms.prescribe_profiles` by adjoining
+  two-term identities with polynomial-linear differentials.
+* `StanleyConj.MacdonaldFlowSaturation` proves
+  `MacdonaldFlow.Cone.exists_saturated`. The exceptional fibre
+  has an empty mask and no other feasible mask at its through margins.
+* `StanleyConj.MacdonaldFlowReduction` proves
+  `MacdonaldFlow.Cone.flowResolutionConjecture_iff` using one
+  multiset for each pair of through margins. The total character
+  determines the exceptional fibre.
+* `StanleyConj.MacdonaldFlowRouting` proves
+  `MacdonaldFlow.Cone.fibreSum_eq_routingSum` by erasing and
+  restoring feasible masks.
+* `StanleyConj.MacdonaldFlowCriterion` proves
+  `MacdonaldFlow.Cone.hasFlowResolution_iff_integralFibres` and
+  `MacdonaldFlow.Cone.flowResolutionConjecture_iff_integralFibres`.
+  In the specified ambient presentation one needs the ambient
+  identity, an ordinary graded resolution and integral Laurent
+  fibre sums.
+* `StanleyConj.MacdonaldFlowDiagramCriterion` proves
+  `MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`
+  with three open inputs in `MacdonaldFlow.Cone`. These are
+  `AmbientSpaceTheorem`, `GradedResolutionTheorem` and
+  `FreeDiagramFormula`. Given the last two,
+  `MacdonaldFlow.Cone.flowResolutionConjecture_iff_ambientSpaceTheorem`
+  proves equivalence with the first.
+
+`lake build StanleyConj.MacdonaldFlowDiagramCriterion` and
+`lake build` passed with the branch toolchain. The full build
+had 10,372 jobs. `bash tools/check_layers.sh` reported zero
+offending imports. `python3 -B scripts/sorry_report.py --strict`
+reported the existing 17 direct admissions, 14 cited and three
+published with our part. The targeted check below found no
+transitive admissions for these 12 declarations and only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowDiagramCriterion/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in FreeTerms.Pair.resolution FreeTerms.prescribe_profiles Cone.exists_saturated Cone.flowResolutionConjecture_iff Cone.fibreSum_eq_routingSum Cone.IntegralFibres.fibreExpansion Cone.hasFlowResolution_iff_integralFibres Cone.flowResolutionConjecture_iff_integralFibres Cone.FreeDiagramFormula.integralFibres Cone.AmbientSpaceTheorem.resolvedAmbient Cone.flowResolutionConjecture_of_freeDiagrams Cone.flowResolutionConjecture_iff_ambientSpaceTheorem
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
+
+`python3 -B tools/check_flow_tangent_cone.py --size 13` checked
+14,688 skew shapes, including 2,890 with squares, and 78,890
+capacities. For the square of §6 it checks all 4,624 fibres from
+194,878 projected flows. There are 6,290,408 added pairs and
+12,584,912 free generators. The lower bound from the sum of
+absolute coefficients is 6,331,634, including 41,226 at the
+saturated fibre. The minimal Koszul resolution has only 4,096.
+This obstruction is a written deduction from exact computation.
+`python3 -B tools/check_flow_plucker_resolution.py` passed,
+including the 865-term comparison.
+
+The next formal step on the combinatorial side is the fixed-margin
+comparison of `fd31fdf:notes/bdd_kernel_flows.md`, §1, Theorem 1,
+and `1a5ac5d:notes/bdd_lattice_diagrams.md`, §1, Theorem 1.
+The ambient comparison and the general graded resolution theorem
+remain independent proof targets. A geometric strengthening would
+specify which labels a differential can join. The current proof
+allows identity maps from the saturated fibre to every other fibre.
