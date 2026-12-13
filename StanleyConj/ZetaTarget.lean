@@ -45,8 +45,8 @@ conditional forms record the inputs of
 The other inputs of `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_all_inputs` are
 proved: `CharBalance` (`Balance.charBalance`), `TCYClass` (`tcYClass`, `ZetaTCYClass.lean`),
 `SchurTCw` (`schurTCw`, `KTTSchurTC.lean`), and `YnClassEq n` for `n ≥ 3` from `DetColon n`
-(`ynClassEq_of_detColon`, `UnionYnClassDEP.lean`). The final theorem has eight transitive
-admissions. Five are external results, two on multidegrees and three from the Stacks Project.
+(`ynClassEq_of_detColon`, `UnionYnClassDEP.lean`). The final theorem has five transitive
+admissions. Two are the theorems of Knutson and Miller on multidegrees.
 Three include arguments from our notes. The window germ note, Proposition 5.2, restricts
 irreducibility of the nested Hilbert scheme to pairs in two charts (`WGANested.lean`).
 The union note gives the product of stratum classes and the translation of Nakajima's
@@ -126,7 +126,7 @@ theorem jackLink : JackLink :=
 vertical strip `λ/μ` of `k+2` boxes in at least three columns, the integral
 Jack pairing belongs to `ℕ[α]`. The sign counts in `Geo.classP_nonneg` give
 products of linear hooks in the window. The exterior and observer hooks
-are already nonnegative. This proof uses the five external results and
+are already nonnegative. This proof uses the two external results and
 three admissions with local arguments described above. -/
 theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds :
     stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=

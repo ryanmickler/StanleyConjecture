@@ -320,7 +320,9 @@ theorem orderedSpectrumFibreProductQuotientEquiv_inl
     (p : ChartRing μ →ₐ[ℂ] R) (q : ChartRing ν →ₐ[ℂ] R) (i : ι) (d : Fin 2) :
     orderedSpectrumFibreProductQuotientEquiv p q (Ideal.Quotient.mk _ (X (Sum.inl i, d))) =
       Ideal.Quotient.mk _ (X (i, d)) ⊗ₜ[R] (1 : MvPolynomial (κ × Fin 2) R ⧸ _) := by
-  simpa [orderedPlaneProductEquiv] using
+  have hx : orderedPlaneProductEquiv R ι κ (X (i, d) ⊗ₜ[R] 1) = X (Sum.inl i, d) := by
+    simp [orderedPlaneProductEquiv]
+  simpa only [hx, map_one] using
     orderedSpectrumFibreProductQuotientEquiv_mk_tensor p q (X (i, d)) (1 : MvPolynomial (κ × Fin 2) R)
 
 /-- A coordinate in the second block restricts to the unit of the first fibre tensored with its
@@ -329,7 +331,9 @@ theorem orderedSpectrumFibreProductQuotientEquiv_inr
     (p : ChartRing μ →ₐ[ℂ] R) (q : ChartRing ν →ₐ[ℂ] R) (i : κ) (d : Fin 2) :
     orderedSpectrumFibreProductQuotientEquiv p q (Ideal.Quotient.mk _ (X (Sum.inr i, d))) =
       (1 : MvPolynomial (ι × Fin 2) R ⧸ _) ⊗ₜ[R] Ideal.Quotient.mk _ (X (i, d)) := by
-  simpa [orderedPlaneProductEquiv] using
+  have hx : orderedPlaneProductEquiv R ι κ (1 ⊗ₜ[R] X (i, d)) = X (Sum.inr i, d) := by
+    simp [orderedPlaneProductEquiv]
+  simpa only [hx, map_one] using
     orderedSpectrumFibreProductQuotientEquiv_mk_tensor p q (1 : MvPolynomial (ι × Fin 2) R) (X (i, d))
 
 /-- The product of two ordered families is finite over their common affine base.

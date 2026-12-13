@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: leanprover/doc-gen4
-          ref: e2af49a7b7e5e1a9224008c1f15e7aa4f58a4015 # v4.33.1
+          ref: 97d4ecdfc8e09e7f511724c25e303d448de6a3db # v4.34.0-rc2
           path: .lake/doc-gen4
           persist-credentials: false
 

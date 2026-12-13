@@ -76,9 +76,33 @@ def install_guides(site: Path, declarations: dict, source: str) -> None:
     (site / explorer.name).write_text(html, encoding="utf-8")
 
 
+def install_import_redirects(api: Path, external: set[str]) -> None:
+    """Link imported Axiom Math modules to their pinned sources and Mathlib to its API."""
+    manifest = json.loads(Path("lake-manifest.json").read_text(encoding="utf-8"))
+    packages = {pkg["name"]: pkg for pkg in manifest["packages"]}
+    roots = {
+        "EnumerativeCombinatorics": "EnumerativeCombinatorics",
+        "StacksCore": "Stacks",
+        "StacksFrontier": "Stacks",
+        "Stacks": "Stacks",
+    }
+    for name in external:
+        stem = name.replace(".", "/")
+        package = roots.get(name.split(".", 1)[0])
+        if package:
+            pkg = packages[package]
+            relative = stem + ".lean"
+            if not (Path(manifest["packagesDir"]) / package / relative).is_file():
+                raise SystemExit(f"Missing dependency source for {name}")
+            target = f"{pkg['url'].removesuffix('.git')}/blob/{pkg['rev']}/{relative}"
+        else:
+            target = f"https://leanprover-community.github.io/mathlib4_docs/{stem}.html"
+        redirect(api / (stem + ".html"), target)
+
+
 def build(docgen: Path, work: Path, site: Path) -> None:
     database = work / "api-docs.db"
-    # In doc-gen4 v4.33.1 genCore loads the umbrella once, selecting modules by
+    # In doc-gen4 v4.34.0-rc2 genCore loads the umbrella once, selecting modules by
     # prefix. The :docs facet would schedule a job for every transitive import.
     subprocess.run([docgen, "bibPrepass", "--build", work, "--none"], check=True)
     subprocess.run(
@@ -111,23 +135,9 @@ def build(docgen: Path, work: Path, site: Path) -> None:
         if name not in index["modules"] or source not in page.read_text(encoding="utf-8"):
             raise SystemExit(f"Missing module or GitHub source link for {name}")
 
-    # doc-gen4 uses relative URLs for imports in the HTML and the index.
-    # Mathlib's API does not include the EnumerativeCombinatorics modules.
-    # Send their imports to the exact sources used by this build.
-    manifest = json.loads(Path("lake-manifest.json").read_text(encoding="utf-8"))
-    ec = next(pkg for pkg in manifest["packages"] if pkg["name"] == "EnumerativeCombinatorics")
-    ec_source = f"{ec['url'].removesuffix('.git')}/blob/{ec['rev']}/"
+    # doc-gen4 uses relative URLs for imports in both the HTML and the search index.
     external = index["modules"].keys() - modules
-    for name in external:
-        stem = name.replace(".", "/")
-        if name.split(".", 1)[0] == ec["name"]:
-            relative = stem + ".lean"
-            if not (Path(manifest["packagesDir"]) / ec["name"] / relative).is_file():
-                raise SystemExit(f"Missing dependency source for {name}")
-            target = ec_source + relative
-        else:
-            target = f"https://leanprover-community.github.io/mathlib4_docs/{stem}.html"
-        redirect(api / (stem + ".html"), target)
+    install_import_redirects(api, external)
 
     shutil.copytree("docs", site)
     shutil.copytree(api, site / "docs")

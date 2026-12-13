@@ -58,14 +58,12 @@ case split and a geometric proof for the first case.
    * For a one-column vertical strip and all remaining shapes, the
      Pieri expression `g^P_T` vanishes, also without admissions.
 
-All eight admissions of this second proof occur in the geometric case. None assumes a case of Conjecture 8.3.
+All five admissions of this second proof occur in the geometric case. None assumes a case of Conjecture 8.3.
 
-**Five are external results.** Knutson and Miller prove additivity and positivity of
+**Two are external results.** Knutson and Miller prove additivity and positivity of
 [multidegrees](StanleyConj/GeoExternal.lean) in
 [Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
-The [three commutative algebra lemmas](StanleyConj/WGAFlatStacks.lean) are Stacks Project tags
-[00MG](https://stacks.math.columbia.edu/tag/00MG), [00TF](https://stacks.math.columbia.edu/tag/00TF)
-and [033B](https://stacks.math.columbia.edu/tag/033B).
+The [commutative algebra of the charts](#commutative-algebra-of-the-charts) is proved in Lean.
 
 **Three include arguments from our notes.**
 
@@ -902,16 +900,45 @@ Both transitive admissions are results of Haiman.
 2. [Haiman, §3.9, equations (53), (55)–(56) and Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22)
    gives the Frobenius character of the monomial fibre. [Lean statement](StanleyConj/UnionFKHaimanCited.lean).
 
-The [smooth neighborhood criterion](StanleyConj/WGASmoothAtRegular.lean)
-for the ambient chart is proved without admissions. This is
-[Stacks Project, Lemma 10.140.2, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
-At a closed point of local dimension $d$ over an algebraically closed field,
-$d$ generators of the maximal ideal give an unramified map to affine $d$-space.
-Locally the algebra is a quotient of an étale algebra over that space.
-On local rings the source of this quotient has dimension at most $d$,
-and its quotient has dimension $d$. The source is therefore regular and
-hence a domain. A nonzero kernel would lower the dimension. The local
-rings are isomorphic, giving smoothness on a principal neighborhood.
+### Commutative algebra of the charts
+
+We use [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125) for the local algebra of the window germ.
+All of the applications below have Lean proofs without admissions.
+
+* For [Lemma 4.1](StanleyConj/WGADimLowerBound.lean), the lower bound on
+  the local dimension comes from an affine domain over $\mathbb C$.
+  Each maximal ideal has height equal to the transcendence degree of the
+  domain ([00OS](https://stacks.math.columbia.edu/tag/00OS) and
+  [00P0](https://stacks.math.columbia.edu/tag/00P0)). The number of
+  generators of the maximal ideal of the local ring gives an upper bound
+  by [00KQ](https://stacks.math.columbia.edu/tag/00KQ).
+* In a regular local ring, a regular system of parameters is a regular
+  sequence. The quotient by its first $c$ elements is a regular local
+  domain of dimension $d-c$, where $d$ is the original dimension
+  ([00NQ](https://stacks.math.columbia.edu/tag/00NQ) and
+  [00NP](https://stacks.math.columbia.edu/tag/00NP)).
+  Our [proof](StanleyConj/WGARegularLocal.lean) identifies the ideal of
+  each initial segment of the ordered list with the span of the
+  corresponding indexed parameters.
+* For a flat local map of Noetherian local rings, a sequence regular on the
+  closed fibre cuts out a flat quotient ([00MG](https://stacks.math.columbia.edu/tag/00MG)).
+  [Lemma 4.2(iii)](StanleyConj/WGAFlatT1.lean) uses this flatness to transfer
+  the nonzerodivisor condition.
+* At a closed point of a finite type algebra over an algebraically closed
+  field, regularity gives a [smooth principal neighbourhood](StanleyConj/WGASmoothAtRegular.lean)
+  by [00TS, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
+  For a finitely presented $R$-algebra $S$ and a maximal ideal $\mathfrak p$
+  of $R$, the isomorphism $R/\mathfrak p \simeq \kappa(\mathfrak p)$
+  identifies the two presentations of the closed fibre in
+  [the smoothness criterion](StanleyConj/WGAFlatStacks.lean).
+
+  $$ S/\mathfrak p S \simeq \kappa(\mathfrak p) \otimes_R S. $$
+
+  At a prime of $S$ over $\mathfrak p$, flatness over $R$ and smoothness
+  of the fibre at the corresponding point give smoothness over $R$
+  by [00TF](https://stacks.math.columbia.edu/tag/00TF). A smooth algebra
+  over a reduced ring is reduced ([033B](https://stacks.math.columbia.edu/tag/033B)),
+  which gives [Lemma 4.2(ii)](StanleyConj/WGAFlatT2.lean).
 
 ### Three-column symmetry
 
@@ -988,7 +1015,7 @@ These statements do not restrict the shape of the input partitions.
 |---|---|
 | Common-grading chamber evaluation and WSG transport | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the full frame `K`-polynomial is reindexed under the WSG and gives the same `K`-polynomial in the common grading at every chamber. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that evaluation with the normalized Macdonald pairing under Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
 | Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero clause in the existence conjecture. |
-| Window factors | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves the exterior Euler-factor ratio for the relative cone, including the row-shift character after deletion of empty rows. The common factors are cancelled in the total-degree refinement before evaluation. The remaining denominator must have no trivial two-torus character. The theorem assumes `WindowGermTC` and Claim K. The library proof of the former via `WGA.windowGermTCw` uses five cited `sorry` declarations, and the library proof of the latter uses Statement `F_K`. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also gives the multiplicative evaluations of (D), the connected case and Proposition 65.2. |
+| Window factors | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves the exterior Euler-factor ratio for the relative cone, including the row-shift character after deletion of empty rows. The common factors are cancelled in the total-degree refinement before evaluation. The remaining denominator must have no trivial two-torus character. The theorem assumes `WindowGermTC` and Claim K. The proof of `WGA.windowGermTCw` uses one admission for [nested pairs in charts](StanleyConj/WGANested.lean). The proof of Claim K uses Statement `F_K`. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also gives the multiplicative evaluations of (D), the connected case and Proposition 65.2. |
 | Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the ordinary integral-pairing congruences from the shifted congruences by taking top homogeneous parts. It gives the corresponding normalized cone congruences under Claim K. The geometric route instead assumes that the actual cone classes are the restrictions on the pivot projective line. The specialization and determinant correction are proved. The higher cyclotomic transfer assumes the geometric fixed-component congruence. The hook lattice walls KW1–KW4 are separate cone-model identities in `GeoKWallsLattice`, `GeoKWallsPivot` and `GeoKWallsReverse`. |
 | Obstruction for a frame-torus expansion | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that any one-hook-per-box expansion has two consecutive possible exponents in each box character, after a monomial shift. Three distinct exponents, or two at distance at least two, rule out that expansion. Exact computations find obstructions in the five stored `C = 2` edge representatives and the 250 CASE2 walk representatives. The exponent computations are not Lean proofs about those initial ideals. |
 
@@ -1048,7 +1075,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-Of the 20 declarations, 17 are external results and three include arguments from our notes.
+Of the 17 declarations, 14 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.

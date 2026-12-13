@@ -1,6 +1,5 @@
-# Mathlib is pinned to the release v4.33.1, the last release in which `MvPolynomial.coeff`
-# takes the monomial first (`coeff m p`), as `SymFun` uses it. See `lake-manifest.json` for the
-# resolved revisions.
+# Use the Mathlib revision of Axiom Math Stacks v4.34.0-rc2. It retains the
+# monomial-first MvPolynomial.coeff used by SymFun and EnumerativeCombinatorics.
 name = "StanleyConjecture"
 defaultTargets = ["StanleyConj"]
 
@@ -10,14 +9,20 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.33.1"
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks.git"
+rev = "012108f61d7f92a6ffc35ec3f263b6da5d438125"
 
 [[require]]
 name = "EnumerativeCombinatorics"
 git = "https://github.com/AxiomMath/EnumerativeCombinatorics.git"
 rev = "21382f1a5df31de0b713e59fd2bd0f8318cd6bfa"
+
+# Resolve shared transitive dependencies from the selected Mathlib manifest.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "16edf57de7933555826307a3d81b4391a3657a09"
 
 [[lean_lib]]
 name = "StanleyConj"

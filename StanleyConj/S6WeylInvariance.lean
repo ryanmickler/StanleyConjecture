@@ -29,12 +29,8 @@ Status. Every theorem of this file is proved here from theorems of the library. 
 and `jackRatio3WeylInvariance` rests also on `jackLink` (`ZetaTarget.lean`). By `#sorry_deps`
 (12 December 2026):
 * `classPWeylInvariance` and `pCat3WeylInvariance` reach no `sorry`.
-* `jackRatio3WeylInvariance` rests, through `jackLink`, on eight results left as `sorry`
+* `jackRatio3WeylInvariance` rests, through `jackLink`, on five results left as `sorry`
   (`detColon n` for general `n` is proved, `UnionYnDetColonN.lean`):
-  - `WGA.stacks_033b_lem_smooth_over_reduced_is_reduced_holds`,
-    `WGA.stacks_00mg_lem_flat_quotient_regular_sequence_holds`,
-    `WGA.stacks_00tf_lem_smooth_at_prime_of_flat_and_smooth_fibre_holds`
-    (`WGAFlatStacks.lean`);
   - `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`
     (`WGANested.lean`);
   - `Geo.knutson_miller2005_thm_d_positivity_multidegree_prime`,

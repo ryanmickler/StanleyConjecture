@@ -31,7 +31,7 @@ Here `c` is the Schur coefficient.
 has **no admissions**. At multiplicity greater than one it specializes the normalized
 Macdonald expansion. At multiplicity zero or one it uses Jack double Pieri.
 
-The independent geometric proof uses **eight admissions**. Five are external results. Three include
+The independent geometric proof uses **five admissions**. Two are external results. Three include
 arguments from our notes about nested pairs in charts, the product of stratum classes
 and the Jack fixed-point formula. The other cases use no admissions.
 

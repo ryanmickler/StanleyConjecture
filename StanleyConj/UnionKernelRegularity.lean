@@ -33,25 +33,14 @@ theorem exists_regularParameters (R : Type) [CommRing R] [IsRegularLocalRing R] 
   have hspan : Ideal.span (Set.range x) = maximalIdeal R := hx ▸ hs
   have hdim : (d : WithBot ℕ∞) = ringKrullDim R := by
     simpa only [d, hc] using IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)
-  refine ⟨List.ofFn x, ?_, ⟨?_⟩, by simpa only [List.length_ofFn] using hdim⟩
-  · intro r hr
-    rw [← hspan]
-    exact Ideal.subset_span (List.mem_ofFn.mp hr)
-  · intro i hi
-    have hid : i < d := by simpa only [List.length_ofFn] using hi
-    let j : Fin d := ⟨i,hid⟩
-    have hprefix : {r | r ∈ (List.ofFn x).take i} = x '' {k | k < j} := by
-      ext r
-      simp only [Set.mem_ofPred_eq, List.mem_take_iff_getElem, List.length_ofFn,
-        List.getElem_ofFn, Set.mem_image, lt_min_iff]
-      constructor
-      · rintro ⟨k,h,rfl⟩
-        exact ⟨⟨k,h.2⟩,h.1,rfl⟩
-      · rintro ⟨k,h,rfl⟩
-        exact ⟨k,⟨h,k.isLt⟩,rfl⟩
-    rw [Ideal.smul_eq_mul, Ideal.mul_top, isSMulRegular_quotient_iff_mem_of_smul_mem,
-      Ideal.ofList, hprefix, List.getElem_ofFn]
-    exact (WGA.Stacks00NQProof.stacks00NQ_proved R d x hspan hdim.symm).1 j
+  have hreg :=
+    (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).1
+      (List.ofFn x) (by rw [WGA.Stacks00NQProof.ofList_ofFn, hspan])
+      (by rw [List.length_ofFn]; exact hc)
+  refine ⟨List.ofFn x, ?_, hreg.1.toIsWeaklyRegular, by simpa only [List.length_ofFn] using hdim⟩
+  intro r hr
+  rw [← hspan]
+  exact Ideal.subset_span (List.mem_ofFn.mp hr)
 
 /-- On a Noetherian chart with free ordered algebras, the affine dual kernel
 is exact in every positive degree if the local ring is regular and the prime
