@@ -477,3 +477,63 @@ The separated-column check uses $q=2$ and $t=3$.
 The next geometric question is to explain the internal and block
 weights by a complex computing the Tor character. No degeneration
 to a toric variety or basis indexed by flows has been constructed.
+
+## A resolution for three corners, 13 December 2026
+
+Local commit `879bab156c2b2c65d16d5414fc12c0aca404abd5` contains
+the [written construction](../macdonald_flow_resolution.md), its
+[checker](../../tools/check_flow_plucker_resolution.py) and the
+[reviewed ambient argument](../macdonald_flow_tangent_cone.md).
+The aim is a polytope model for the K-polynomial of the actual
+union tangent cone. All work stays on `codex/macdonald-flow-polytope`.
+
+The independent review upheld (4), (6) and (8) of the ambient
+argument under the stated support hypothesis and the written inputs.
+The revision spells out the closed embedding on the cone, the
+$\beta$ twist on duals and the row direction. It uses the trace
+identity to shorten the endpoint calculation and explains why the
+Jack order is exact. The review did not reprove every input.
+
+For one intermediate vertex the direct mask indexes graph Koszul
+terms. Differential forms give the boundary support weights, and
+two exact sequences give the constant correction. The cut
+inequalities bound the support of Tor. For every $n\ge2$ this
+resolves the circular complex of ranks 1 and $n-2$ and yields
+the vertical-strip K-polynomial in (5) of the new note. At the
+three corners $T=((2,1),(2,1);(3,2,1))$ we lift through the two
+homogeneous Plücker pivots to a free resolution of the cone ring.
+The two ambient linear equations have weights q and u.
+
+* `python3 -B tools/check_flow_tangent_cone.py --size 13` passed
+  for 14,688 skew pairs, including 2,890 with a square, and 78,890
+  capacities, together with the Laurent examples.
+* `python3 -B tools/check_flow_plucker_resolution.py` passed.
+  It checks all 328 feasible margins and all excluded margins by
+  symmetry and the split edge reduction, computes the conormal Tor,
+  and uses the two matrix groups and the six Plücker labels to
+  deduce the minimal Betti characters. They agree with the published
+  list cited in §7 in every degree and weight. With the two linear
+  equations the 14,016 generators give the same 865-term shifted
+  Euler polynomial as the 26,732 forward points.
+* Checked the two research notes locally with `source_math` in
+  `scripts/check_markdown_math.py`, checked links and local Git
+  references, and ran `git diff --check`.
+
+No Lean file or admission changed. The new resolution and the
+general ambient theorem are written results. The Lean comparison
+still requires `MacdonaldFlow.ClearedWordIdentity` and
+`MacdonaldFlow.StripShiftIdentity` as described above.
+A targeted `lake env lean --stdin` run with `StanleyConj.UnionFKTheorem`
+and the command definition from `tools/SorryDeps.lean` passed. For
+`UnionCorr.unionMacAll`, `#print axioms` gave `propext`,
+`Classical.choice`, `Quot.sound` and `sorryAx`. The `#sorry_deps`
+command found two cited Haiman inputs,
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+
+The general problem is to construct a complex for the larger block
+weights and incorporate the change of frame. A first test is the
+two-vertex square in §7 of the ambient note. The regular section of
+the hook germ alone does not establish a regular section of its
+ordinary tangent cone in larger sizes. There is no claim of a
+toric degeneration or of a minimal generator at each lattice point.
