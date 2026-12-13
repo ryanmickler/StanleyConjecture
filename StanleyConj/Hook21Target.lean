@@ -50,11 +50,11 @@ namespace UnionCorr
 
 namespace Zeta
 
-/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack
-family and all `μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` has a
-polynomial witness over `ℕ` in `α`. The vertical strips in at least three
-columns use the nine admissions listed in `ZetaTarget`. The other four
-cases use the double Pieri formula without admissions. -/
+/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
+`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
+term in `γ` of the normalized Macdonald pairing. The independent Jack proof uses the nine
+admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
+four cases use double Pieri without admissions. -/
 theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
     stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k := by
   intro P hP μ lam k

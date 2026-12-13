@@ -3,8 +3,10 @@
 **What does the second parameter add?** Ben Dali and D’Adderio ask
 for nonnegative integer coefficients of a polynomial in $\alpha,\gamma$.
 Stanley asks for the same property of its constant term in $\gamma$.
-This term is exactly the integral Jack pairing. Knowing it gives no
-sign information about the coefficients of $\gamma,\gamma^2,\ldots$.
+This term is exactly the integral Jack pairing. For a fixed triple,
+[simultaneous inversion](#what-the-jack-term-determines) also fixes
+the coefficient of $\gamma$ from the Jack term. At $\gamma^2$ these
+data alone no longer suffice in general.
 
 Both results hold in this library when one input is $\nu=(2,1^k)$,
 for every $k\ge 0$. The proofs use different arguments and different
@@ -92,6 +94,74 @@ requires the other three entries to have nonnegative integer coefficients.
 | 1 | $\alpha^3(\alpha^2+6\alpha+2)$ |
 | 2 | $\alpha^4(3+2\alpha)$ |
 | 3 | $\alpha^5$ |
+
+## What the Jack term determines
+
+For **every matching triple**, simultaneous inversion determines the
+coefficient of $\gamma$ from the constant term and the diagrams. This
+section is a written deduction from Lean results. Neither hook proof
+uses it.
+
+Write $g_i:=[\alpha^i]g_{\mu\nu;\lambda}(\alpha)$ and
+$h_i:=[\alpha^i\gamma]B_{T}(\alpha,\gamma)$ for $0\le i\le2N+1$.
+Take $g_i=0$ outside the support, including $i=-1$. Let $A$ be
+$N$ plus the sum of arm lengths in all three diagrams and let $B$
+be $N$ plus the sum of leg lengths. Then
+
+$$ 2h_i=(A-i+1)g_{i-1}+(B-2N+i)g_i. $$
+
+Thus Stanley 8.3 for one triple gives the BDD signs through order one
+for that triple. For the six hooks above, $N=3$, $A=5$, $B=4$ and
+the only nonzero Jack coefficients are $g_3=4$ and $g_4=2$.
+For instance $2h_4=2\cdot4+2\cdot2=12$. The formula gives
+$h_3=2$, $h_4=6$, $h_5=1$, as in the table.
+
+**Why the formula holds.** Macdonald, *Symmetric Functions and Hall
+Polynomials*, 2nd ed. (1995), [VI (8.5), p. 353](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=364)
+gives the factor for each integral form under inversion.
+[VI (2.3), p. 309](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=320)
+gives the factor $(t/q)^N$ for the scalar product in degree $N$.
+Combining these gives the identity in
+[`SymFun.macPair_map_inversion`](../StanleyConj/WeightZero.lean#L86),
+
+$$ G_{T}(q,t)=q^At^B G_{T}(q^{-1},t^{-1}). $$
+
+Since [`SymFun.macPair_integral`](../StanleyConj/MacPairIntegral.lean#L256)
+gives an integer polynomial, the identity bounds the two degrees
+by $A,B$. Put $C_{ij}:=[X^iY^j]G_{T}(1+X,1+Y)$. Substitution sends
+$X^iY^j$ to $\alpha^i\gamma^{i+j}$ before division, so $C_{ij}=0$
+for $i+j<2N$, $C_{i,2N-i}=g_i$ and $C_{i,2N+1-i}=h_i$. Inversion gives
+
+$$ G_{T}(1+X,1+Y)=\sum_{i,j}C_{ij}(-X)^i(-Y)^j(1+X)^{A-i}(1+Y)^{B-j}. $$
+
+At $X^iY^{2N+1-i}$ the right side contributes $-h_i$ from
+degree $2N+1$. From degree $2N$ it contributes the two terms
+in the formula, by taking a single $X$ or $Y$ from the last two
+factors. Both multipliers are nonnegative whenever the corresponding
+$g$ coefficient is nonzero, by the degree bounds. This proves the
+sign implication. Integrality follows directly from $h_i=C_{i,2N+1-i}$.
+
+**Why the quadratic term needs more.** For the triple
+$\mu=\nu=(2,1)$, $\lambda=(3,2,1)$ we have $N=6$ and $A=B=12$.
+Consider the auxiliary polynomial
+
+$$ D(q,t):=q^2t^2(q-1)^6(t-1)^6(q-t)^2. $$
+
+It obeys the same inversion identity and vanishes on $q=t$.
+Adding any integer multiple of $D$ to $G_{T}$ would preserve these
+constraints and the first two normalized coefficients, since
+
+$$ \gamma^{-12}D(1+\alpha\gamma,1+\gamma)=\gamma^2\alpha^6(\alpha-1)^2(1+\alpha\gamma)^2(1+\gamma)^2. $$
+
+Each copy decreases the coefficient of $\alpha^7\gamma^2$ by two.
+The modified polynomial tests the limits of this argument. The
+[Macdonald proof](#how-the-macdonald-proof-controls-the-higher-coefficients)
+establishes the signs for the actual pairing.
+
+To check both examples in the power-sum basis, run
+`sage -python -B scripts/check_bdd_hook_comparison.py`.
+The [script](../scripts/check_bdd_hook_comparison.py) also checks the
+six factors and all four rows of the coefficient table.
 
 ## One case split, two proofs
 

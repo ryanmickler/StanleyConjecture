@@ -192,6 +192,9 @@ $$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bi
 The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
 The [coefficient table](notes/bdd_hook_comparison.md#six-hooks-and-four-coefficients)
 shows the other three powers of $\gamma$ required for BDD in this example.
+[Simultaneous inversion](notes/bdd_hook_comparison.md#what-the-jack-term-determines)
+recovers the linear coefficient from the Jack pairing and the three shapes.
+The quadratic coefficient needs additional information in general.
 [Polynomiality and specialization](#polynomiality-for-all-triples) hold for
 all triples. The library leaves general nonnegativity open.
 
