@@ -200,3 +200,245 @@ remain outside these proofs. An optional build of
 `RationalSeries.MinimalRecurrence` at line 167 on the pinned toolchain.
 The construction uses `EnumerativeCombinatorics.Definitions` and builds
 independently of that module.
+
+## Wall restrictions, 13 December 2026
+
+All code below is local to `codex/macdonald-flow-polytope`. The goal is
+to compute restrictions using one triangulation and to identify the
+corresponding factors in the cleared finite operator on this polytope.
+The source is *Wall factorization on a single route triangulation*,
+`b0e09dd:notes/bdd_route_walls.md`, §§1–4, with the open faces of
+`6a0db2d:notes/bdd_route_faces.md`, §1. To read the written proofs in
+the same clone, run `git show b0e09dd:notes/bdd_route_walls.md` and
+`git show 6a0db2d:notes/bdd_route_faces.md`. The manuscript reference
+is Mickler, *Macdonald Littlewood-Richardson coefficients via congruences*,
+`hidden_structure_2/wall_factorization_2.tex`, blob
+`0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`, § *Wall factorization via
+triangulations*, `lem:starproj` and `thm:wallfacttri`. The extension
+to route flows and both wall types uses the two local notes.
+
+### Finite operator and the physical nodes
+
+In the lattice diagram let $M_{ij}:=Z_i X_j$, $u:=t^{-1}$ and
+$\beta:=q/t$. The double star $D_{ij}$ is the union of lattice row i
+and column j with the pivot counted once. Let $N$ be the cleared sum
+of operator words of length at most s, with arbitrary input coefficients.
+For every $0\le p<s$, the following are exact equalities over
+$\mathbb Q(q,t)$. The residual sums $U$ and $V$ keep track of the
+selection of column j at each step.
+
+$$ u^p M_{ij}=1\quad\Longrightarrow\quad N=\left(\prod_{e\in D_{ij}}\prod_{h=0}^p(1-u^h M_e/\beta)\right)U. $$
+
+$$ u^p M_{ij}=\beta\quad\Longrightarrow\quad N=\left(\prod_{e\in D_{ij}}\prod_{h=p}^{s-1}(1-u^h M_e)\right)V. $$
+
+Import [StanleyConj.MacdonaldFlowWalls](../../StanleyConj/MacdonaldFlowWalls.lean)
+at `b8eb05a1725b6593aa70afd3a9c5f3b4377ee880`. The declarations
+`MacdonaldFlow.Wall.pathSum_factorization` and
+`MacdonaldFlow.Wall.numerator_factorization` give the cleared form of
+§4, Theorem 5, (11)–(14). The proof uses
+[MacdonaldWallFactors](../../StanleyConj/MacdonaldWallFactors.lean) for
+the terminal product and
+[MacdonaldWallWalk](../../StanleyConj/MacdonaldWallWalk.lean) for the
+change at a single selection. The difference in the selection counts
+of another column and j determines which interaction factors belong to
+the forced product. The residual keeps the interactions on the deleted
+board and a factor for each remaining column. The two specializations
+`MacdonaldFlow.Wall.upper_factorization` and
+`MacdonaldFlow.Wall.lower_factorization` give the displayed products.
+`MacdonaldFlow.Wall.paired_vanishing` proves vanishing when a lower
+wall on the same lattice row or column has level at most p.
+
+The formulas apply to the finite expressions with Lean's field division
+at arbitrary nodes. At a pole this assertion does not compute a limit
+of an uncleared rational function. The sharpness statement about the
+greatest common divisor in the independent Laurent variables following
+(14) remains a written proof.
+
+Import [StanleyConj.MacdonaldPhysicalWalls](../../StanleyConj/MacdonaldPhysicalWalls.lean)
+at `18dba17519b5ee44f704ce040354c72f9920a737`.
+For a contained pair, i and j index the increasing list of growing
+physical columns. `MacdonaldFlow.Wall.physical_upper_iff` identifies
+the upper wall with consecutive physical columns overlapping in
+exactly $p+1$ rows. `MacdonaldFlow.Wall.physical_lower_iff` identifies
+the lower wall with $i=j$ and skew height p.
+`MacdonaldFlow.Wall.excessOverlap_iff_upper` places the excess-overlap
+obstruction at levels $p\ge s$, in the endpoint correction.
+`MacdonaldFlow.Wall.physical_window_ne` and
+`MacdonaldFlow.Wall.physical_residual` prove the extracted product is
+nonzero and allow division by it at the physical nodes. Neither the
+endpoint prefactor nor the residual is asserted to be nonzero.
+
+### Two applications with separate hypotheses
+
+The operator result does not depend on either open word comparison.
+The physical formulas use the endpoint prefactor defined in
+[MacdonaldFlowWeights](../../StanleyConj/MacdonaldFlowWeights.lean).
+It includes the hook ratio and the correction, both outside the
+lattice window.
+
+- `MacdonaldFlow.Wall.endpointSum_factorization` in
+  `StanleyConj.MacdonaldFlowWalls` at `b8eb05a` factors the signed
+  edge sum assuming `MacdonaldFlow.ClearedWordIdentity` on words with
+  nonzero input coefficient. The empty word and oversized blocks have
+  already been proved in `StanleyConj.MacdonaldFlowClearing`.
+- Import [StanleyConj.MacdonaldPairingWalls](../../StanleyConj/MacdonaldPairingWalls.lean)
+  at `6892477f78eb334d28b9ad2d5087a6daa518fe97`.
+  `MacdonaldFlow.Wall.macPair_eq_numerator` and
+  `MacdonaldFlow.Wall.macPair_factorization` use a Macdonald P family,
+  a nonempty first input and `MacdonaldFlow.Wall.StripEvaluations`.
+  This last hypothesis asks for `MacdonaldFlow.StripShiftIdentity`
+  only on nonzero fitting words without excess overlap.
+  `MacdonaldFlow.Wall.stripEvaluations_of_fittingWords` supplies it from
+  the earlier comparisons for a matching contained triple. No edge
+  comparison is needed for this implication.
+
+### One integral triangulation
+
+Import [StanleyConj.MacdonaldTwoPositionWalls](../../StanleyConj/MacdonaldTwoPositionWalls.lean)
+at `5e3d915cdcb7768304c684c977d1b7350f6866b2` for the crossing,
+joint and interpolation results. The integral input
+`MacdonaldFlow.Wall.Cone.Tiling` is a downward-closed family of faces
+with a unique nonnegative integral representative on the faces for
+each generated point. This is the property of a unimodular triangulation
+used in these proofs. The statements take this input explicitly.
+
+- [MacdonaldOpenCones](../../StanleyConj/MacdonaldOpenCones.lean)
+  proves `MacdonaldFlow.Wall.Cone.eval_identity` by finite differences
+  on the indicators of open faces. At a multiplicative character avoiding
+  the poles, a weighted identity of indicators gives an identity of
+  finite products of geometric series. No analytic convergence is required.
+  [MacdonaldStarProjection](../../StanleyConj/MacdonaldStarProjection.lean)
+  proves `MacdonaldFlow.Wall.Cone.Tiling.star` in splitting coordinates.
+  The projected star again has unique integral representatives.
+- [MacdonaldCrossingWall](../../StanleyConj/MacdonaldCrossingWall.lean)
+  proves `MacdonaldFlow.Wall.Board.crossing_wall` and
+  `MacdonaldFlow.Wall.Board.forestStar_eq`. For a pivot whose row
+  and column meet all opposite labels, the window coordinates are
+  free. Their product times $\eta:=1-t/q$ is the restriction in
+  §1, (1). [MacdonaldJointWall](../../StanleyConj/MacdonaldJointWall.lean)
+  proves `MacdonaldFlow.Wall.Board.joint_wall` in two splitting
+  coordinates. The extra crossing coordinate of character v has
+  support weight one, giving $1/(1-v)$ in (3).
+- Import [StanleyConj.MacdonaldDiagonalWall](../../StanleyConj/MacdonaldDiagonalWall.lean)
+  at `6892477f78eb334d28b9ad2d5087a6daa518fe97` for (2).
+  `MacdonaldFlow.Wall.Diagonal.diagonal_wall` assumes nonnegative
+  projected rays satisfying one inequality on the two disjoint lists
+  of margins, with the required singleton and paired generators in
+  their range. `MacdonaldFlow.Wall.Diagonal.range_of_pairs` proves
+  sufficiency of the inequality. `MacdonaldFlow.Wall.Diagonal.split_free`
+  extracts the product on free coordinates and leaves the section
+  sum for $\Gamma$. Its separate partial-fraction evaluation is open in Lean.
+- [MacdonaldWallInterpolation](../../StanleyConj/MacdonaldWallInterpolation.lean)
+  proves `MacdonaldFlow.Wall.Crossing.interpolation`.
+  [MacdonaldBoardKernel](../../StanleyConj/MacdonaldBoardKernel.lean)
+  proves `MacdonaldFlow.Wall.Crossing.crossingSum_eq` from one labelled
+  board with the tiling, face coefficients and rectangle identities of
+  `MacdonaldFlow.Wall.Crossing.Data`. The hypotheses specify nonzero
+  values, distinct crossing monomials and avoidance of other poles.
+  `MacdonaldFlow.Wall.Crossing.two_position` proves the two algebraic
+  identities of §2, (6), assuming in addition that the square of the
+  one-position scalar is the sum of the window weights.
+  `MacdonaldFlow.Wall.Crossing.double_pole_cancel` proves the scalar
+  cancellation using the joint correction. Identifying these expressions
+  with the actual two operators for $e_2$ and $e_1^2$ still requires
+  the input formulas of the route-face note, §4.
+
+### The signed star on the forward graph
+
+Import [StanleyConj.MacdonaldRouteSeries](../../StanleyConj/MacdonaldRouteSeries.lean)
+at `2b81696c721d4a4c5b52cf5df6c70f17f2d707d9`. The graph here is
+`MacdonaldFlow.Forward n R 0`, before adding direct or return edges.
+For §3, Theorem 3, [MacdonaldRouteFibre](../../StanleyConj/MacdonaldRouteFibre.lean)
+proves `MacdonaldFlow.Wall.Route.projection_iff`,
+`MacdonaldFlow.Wall.Route.unique_base` and
+`MacdonaldFlow.Wall.Route.fibre_iff`. On forgetting the amounts of
+one route, conservation remains at the unvisited positions. The least
+lift has a zero path amount, and all lifts add a nonnegative integer
+multiple of the unit path to it.
+
+For a fixed projected flow let $a_j$ be the signed term at translate j
+and v the unit path character. `MacdonaldFlow.Wall.Route.clear_series`
+proves the formal power series identity
+
+$$ (1-vT)\sum_{j\ge0}a_j T^j=a_0+(a_1-va_0)T. $$
+
+At $v=1$, evaluation of the cleared polynomial at $T=1$ gives $a_1$.
+This uses the actual `MacdonaldFlow.wordWeight`, including zero weights.
+
+Import [StanleyConj.MacdonaldRouteWall](../../StanleyConj/MacdonaldRouteWall.lean)
+at `0b0eb6d4dcb7d8a2819fc10ceca19b97aa12cd47`.
+[MacdonaldRouteStar](../../StanleyConj/MacdonaldRouteStar.lean) uses
+`MacdonaldFlow.Wall.Route.Presentation`, which assumes a path generating
+map for all conserved nonnegative integral flows with a designated unit
+path. Each other generator uses the pivot's first edge at most once and has an
+edge outside that path. Given these data and an integral tiling,
+`MacdonaldFlow.Wall.Route.Presentation.star_tiling` proves that the
+projected star tiles the exact image. A lift with first amount larger
+than the total off-path flow forces the pivot into any representation.
+
+`MacdonaldFlow.Wall.Route.Presentation.signed_star_wall` equates the
+cleared coefficient above to the incident-face sum at that projection,
+times the monomial of the first positive lift. This uses the unscaled
+word of `fd31fdf:notes/bdd_kernel_flows.md`, §1, (1). Equation (9)
+in the wall note uses a scaled word and divides by $\eta$.
+`MacdonaldFlow.Wall.Route.Presentation.star_sum_eq` proves independence
+of the resulting finite star sum at a projected character away from
+other poles. No averaging is used. The construction of a path presentation
+and a triangulation for every graph remains separate. Grouping coincident
+poles after specialization, as in §3, Theorem 4, is still a written
+argument. A single projected star can have poles at physical nodes.
+
+### Next step
+
+For the pairing, first prove the strip comparison from the hook ratios
+in `e8b6749:notes/bdd_shifts.md`, §§2–3. This alone will remove the
+extra hypothesis of `MacdonaldFlow.Wall.macPair_factorization`. For
+the endpoint-independent edge sum the separate constant-term inversion
+and support bound above are still required.
+
+### Verification of the wall results
+
+At `0b0eb6d4dcb7d8a2819fc10ceca19b97aa12cd47`, `lake build` passed
+(10,364 jobs), as did `scripts/audit.sh`, `tools/check_layers.sh` and
+`python3 scripts/sorry_report.py --strict`. The repository still has
+17 direct admissions, 14 cited and 3 published with our part. None
+occur in the dependencies of the 54 declarations below. The commands
+`#print axioms` and `#sorry_deps` reported only `propext`,
+`Classical.choice` and `Quot.sound` and empty admission lists.
+This verifies the stated implications with their explicit hypotheses.
+
+```sh
+audit=$(mktemp -d)/PolytopeWallAudit.lean
+sed '/^-- congruences.tex/,$d' tools/SorryDeps.lean > "$audit"
+for name in triplePolytope_integral mem_latticePoints_iff \
+  mem_polytope_iff_cuts macPair_eq_pieri_latticeSum \
+  macPair_eq_flowPairing_of_fittingWords Wall.extract_terminal \
+  Wall.pair_transfer Wall.step_transfer Wall.pathSum_factorization \
+  Wall.numerator_factorization Wall.upper_factorization \
+  Wall.lower_factorization Wall.paired_vanishing \
+  Wall.endpointSum_factorization Wall.Cone.exists_evaluator \
+  Wall.Cone.eval_identity Wall.Cone.Tiling.star Wall.Board.crossing_wall \
+  Wall.Board.forestStar_eq Wall.Board.joint_wall Wall.Crossing.interpolation \
+  Wall.Crossing.atWall_eq_product Wall.Crossing.crossingSum_eq \
+  Wall.Crossing.double_pole_cancel Wall.Crossing.two_position \
+  Wall.Diagonal.range_of_pairs Wall.Diagonal.split_free \
+  Wall.Diagonal.diagonal_wall Wall.Route.projection_iff Wall.Route.fibre_iff \
+  Wall.Route.unique_base Wall.Route.term_add Wall.Route.term_succ \
+  Wall.Route.clear_series Wall.Route.fibre_wall \
+  Wall.stripEvaluations_of_fittingWords Wall.macPair_eq_numerator \
+  Wall.macPair_factorization Wall.Crossing.crossing_eq \
+  Wall.Board.joint_sub_diagonal Wall.pathSum_transfer \
+  Wall.physical_upper_iff Wall.physical_lower_iff Wall.upper_lt_heights \
+  Wall.excessOverlap_iff_upper Wall.physical_window_ne \
+  Wall.physical_residual Wall.Route.Presentation.project_range \
+  Wall.Route.Presentation.star_tiling Wall.Route.factor_term \
+  Wall.Route.Presentation.starSupport_eq \
+  Wall.Route.Presentation.star_coefficient \
+  Wall.Route.Presentation.signed_star_wall \
+  Wall.Route.Presentation.star_sum_eq
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' \
+    "$name" "$name" >> "$audit"
+done
+lake env lean "$audit"
+```
