@@ -50,7 +50,8 @@ theorem horizontal_monic {P : Polynomial ℂ} (hm : P.Monic) (hd : P.natDegree =
   have hh : P.degree < ↑(ρ.rowLen r+1) := by
     rw [Polynomial.degree_eq_natDegree hm.ne_zero,hd]
     exact_mod_cast Nat.lt_succ_self _
-  rw [horizontal_sum hh,Finset.sum_range_succ,← hd,hm.coeff_natDegree,map_one,one_smul,add_comm]
+  rw [horizontal_sum hh,Finset.sum_range_succ,← hd,hm.coeff_natDegree,
+    map_one,← C_mul' (a := (1 : D)),map_one,one_mul,add_comm]
   unfold rowTerms
   rw [hd]
   rfl
@@ -64,7 +65,7 @@ theorem RawRow.corrected {p v : ChartVar ρ → ℂ} {P Q : Polynomial ℂ} {c :
   have he : eps c * horizontal D Q * X 1 ^ (r+l) =
       rowTerms ρ (r+l) (fun k => TrivSqZeroExt.inr (c * Q.coeff k)) := by
     by_cases hc : c = 0
-    · simp [hc,rowTerms]
+    · simp [hc,rowTerms,← C_mul']
     exact eps_standard (hq hc) c
   unfold RawRow at h
   rw [horizontal_monic hm hd,he] at h
