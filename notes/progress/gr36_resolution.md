@@ -95,3 +95,55 @@ do
 done
 } | lake env lean --stdin
 ```
+
+## Pivot cancellation and the resolution target
+
+The starter Gröbner basis is at `6aa7fa76cf5b074f9d1d427d1f3eba0669ea5dae`.
+In `StanleyConj.Gr36Cancellation`, the structure
+`Gr36.Cancellation.Blocks` specifies pivot row projections q, normalized
+pivot column inclusions u, and projections p and inclusions i for the
+remaining basis. The normalization q d u = 1 holds over the polynomial
+ring. The reduced differential is the Schur complement
+
+```math
+p\,(1 - d\,u\,q)\,d\,i.
+```
+
+`Gr36.Cancellation.Blocks.lift_cycle` corrects the included cycle by
+subtracting the pivot columns with its boundary's selected row values.
+The corrected boundary has zero pivot rows and zero retained rows. At
+positive levels it is in the outgoing pivot columns, where the next map
+is injective. This proves `Gr36.Cancellation.Blocks.exact`. Theorems
+`Gr36.Cancellation.Blocks.onto` and `Gr36.Cancellation.Blocks.exact_zero`
+give the augmentation. These arguments work over any commutative ring.
+
+`Gr36.Cancellation.Blocks.graded` preserves any specified additive group
+grading under homogeneous splittings. Over a polynomial ring over a field,
+`Gr36.Cancellation.Blocks.minimal` proves vanishing at the origin when the
+rank of each original map there is at most the number of selected pivots.
+The pivot identity supplies the opposite bound.
+
+In `StanleyConj.Gr36Resolution`, `Gr36.Resolution.GrusonSamWeyman2013Sec63`
+asks for an exact minimal polynomial-linear resolution of the actual cone,
+graded by polynomial degree and six label weights. The character in each
+homological degree counts semistandard tableaux of the listed shapes.
+`Gr36.Resolution.grusonSamWeyman2013_sec_6_3_of_certificate` proves the
+implication from `Gr36.Resolution.HasCertificate`. This is a sufficient
+condition. Constructing a certificate remains open. It needs the higher
+matrices with their leads, relation and coverage tests, a homogeneous
+polynomial pivot splitting with the stated residue rank bounds, and a
+count of the retained basis by grade. Neither the abstract exactness
+theorem nor agreement of numerical ranks proves those inputs.
+
+`lake build StanleyConj.Gr36Resolution` passed, including the cancellation
+module. The audit below gave only the three standard axioms and no
+transitive admissions.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.Gr36Resolution/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Cancellation.Blocks.exact Cancellation.Blocks.onto Cancellation.Blocks.exact_zero Cancellation.Blocks.minimal Cancellation.Blocks.graded Cancellation.graded_of_columns Resolution.grusonSamWeyman2013_sec_6_3_of_certificate
+do
+  printf '#print axioms Gr36.%s\n#sorry_deps Gr36.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
