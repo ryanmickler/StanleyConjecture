@@ -52,7 +52,8 @@ explicit multiplication dot between the two inputs. This avoids the
 thin space that GitHub had changed into a comma. The normalization,
 the first-order comparison, the shifted results and the proof links
 remain in place. The two row relations still sit outside the expandable
-section.
+section. At `284fafc`, GitHub stripped the escape from the number sign
+in the shifted Laurent bound. A math fence protects that display too.
 
 Check the pushed revision with `python3 scripts/check_markdown_math.py`.
 The earlier run on `a81c246` also reported issues in 13 notes outside

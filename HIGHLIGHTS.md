@@ -685,7 +685,9 @@ coefficient of `J#_λ` in `J#_μ J#_ν` multiplied by the output norm `j_λ`.
 For **every triple**, `G#` is an integer Laurent polynomial in α. If both
 inputs are nonempty, the size defect $d:=|\mu|+|\nu|-|\lambda|$ gives
 
-$$ \alpha^{d-2} G^\# \in \mathbb Z[\alpha]. $$
+```math
+\alpha^{d-2} G^\# \in \mathbb Z[\alpha].
+```
 
 This strengthens [Alexandersson–Féray, v1, Proposition 2, p. 4](https://arxiv.org/pdf/1912.05203v1#page=4)
 from rational to integer coefficients. Coefficientwise positivity in their
