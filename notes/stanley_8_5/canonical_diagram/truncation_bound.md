@@ -19,7 +19,9 @@ $$ U_h(y)=\sum_{a=0}^{h-1} n_U(a,h-1-a)y^a $$
 is determined by the entries, column slacks and lattice-word slacks of the
 unique tableau, each truncated at
 
-$$ K_{r,h}=\max(2h+1,\,2h\Delta_r). $$
+```math
+K_{r,h}=\max(2h+1,\,2h\Delta_r).
+```
 
 The integer $\Delta_r$ depends only on the number of rows and is specified
 below. One can use the larger explicit bound $(2h+1)(r(r+3)/2)!$.
@@ -48,7 +50,7 @@ shape, the content and the outer shape, in that order.
 $$ Bx=\left((x_{0j})_j,\ \left(\sum_{j=i}^r x_{ij}\right)_i,\ \left(\sum_{i=0}^j x_{ij}\right)_j\right)=T. $$
 
 Write $Ax$ for the list of all entries of $x$ and the following differences
-for $1\le i\le j<r$.
+for $1\le i\le j < r$.
 
 $$ \sum_{p=0}^{i-1}x_{pj}-\sum_{p=0}^i x_{p,j+1},\qquad \sum_{q=i}^j x_{iq}-\sum_{q=i+1}^{j+1}x_{i+1,q}. $$
 
@@ -61,7 +63,7 @@ holds for partition tableaux. Rows are weakly increasing, so the numbers
 specify the filling.
 
 Even the boundary gaps can be read from the truncated data. Denote the
-two displayed slacks by $C_{ij}$ and $D_{ij}$ in order. For $1\le j<r$,
+two displayed slacks by $C_{ij}$ and $D_{ij}$ in order. For $1\le j < r$,
 
 $$ \mu_j-\mu_{j+1}=C_{1j}+x_{1,j+1},\qquad \nu_j-\nu_{j+1}=D_{j,r-1}+x_{jr},\qquad \lambda_j-\lambda_{j+1}=C_{jj}+D_{jj}. $$
 
@@ -72,7 +74,9 @@ the sum at the same threshold gives exactly the truncated gap.
 For an integer change $\delta$ of the three boundaries, preserving each
 size, let
 
-$$ N_x(\delta)=\#\{v\in\mathbb Z^{r(r+3)/2}:Bv=\delta,\ Av\ge -Ax\}. $$
+```math
+N_x(\delta)=\#\{v\in\mathbb Z^{r(r+3)/2}:Bv=\delta,\ Av\ge -Ax\}.
+```
 
 If the new boundaries $(\alpha,\beta;\gamma)$ are partitions, adding $x$
 is a bijection from these changes to their LR triangles. Thus the number is
@@ -92,7 +96,9 @@ triple. This contradicts [Knutson, Tao and Woodward, *The honeycomb model of GL(
 
 Consequently the polyhedron
 
-$$ Q_\delta=\{v:Bv=\delta,\ A_Iv\ge0\} $$
+```math
+Q_\delta=\{v:Bv=\delta,\ A_Iv\ge0\}
+```
 
 is empty or bounded. Indeed, a sequence of unbounded norm would yield a
 nonzero homogeneous solution by normalizing and taking a subsequence.
@@ -158,7 +164,9 @@ $$ Z_{\rho,j}=\sum_{m=1}^j E_m S_{\rho,j-m},\qquad S_{\rho,j}=-\Pi_\rho Z_{\rho,
 The projection is always relative to the starting partition. Combine
 the input vectors $S$ and the output vector $V$ by
 
-$$ f_j(y)=\sum_{i+k+l=j}\ \sum_{\alpha,\beta,\gamma} S_{\mu,i}(\alpha)S_{\nu,k}(\beta)V_{\lambda,l}(\gamma)\,N_x(\alpha-\mu,\beta-\nu,\gamma-\lambda). $$
+```math
+f_j(y)=\sum_{i+k+l=j}\ \sum_{\alpha,\beta,\gamma} S_{\mu,i}(\alpha)S_{\nu,k}(\beta)V_{\lambda,l}(\gamma)\,N_x(\alpha-\mu,\beta-\nu,\gamma-\lambda).
+```
 
 In this sum drop all endpoints with more than $r$ rows. As proved below
 the output coefficients vanish there, and inputs with more rows than the
@@ -185,7 +193,7 @@ Identify $[\rho]$ with the Schur function $s_\rho$. Multiplying the
 bialternant numerator by the power sum $p_k$ increases one alternant
 exponent by $k$, summed over all choices. This proves the rule for $R_k$
 by expanding the determinant. Schur orthonormality makes the transpose
-the Hall adjoint, which is $k\,\partial/\partial p_k$ by the diagonal
+the Hall adjoint, which is $`k\,\partial/\partial p_k`$ by the diagonal
 power-sum norms. These facts use I. G. Macdonald,
 [*Symmetric Functions and Hall Polynomials*, 2nd ed. (1995)](https://academic.oup.com/book/52932),
 I (3.1), (4.7) and (4.8). Equivalently one can work in infinitely many
@@ -198,11 +206,11 @@ Macdonald VI (1.5) divided by the Hall norm, namely
 $$ \prod_{k\in\eta}\frac{1-y^kz^k}{1-z^k}. $$
 
 Its logarithmic derivative with respect to $z$, multiplied by $z$, has
-coefficient at $z^m$ equal to $(1-y^m)\sum_{k\mid m} k\,d_k(\eta)$,
-where $d_k$ is part multiplicity. The operator $R_kR_k^\mathsf{T}$
-acts on $p_\eta$ by $k\,d_k(\eta)$. Comparing coefficients of the
+coefficient at $z^m$ equal to $`(1-y^m)\sum_{k\mid m} k\,d_k(\eta)`$,
+where $`d_k`$ is part multiplicity. The operator $`R_kR_k^\mathsf{T}`$
+acts on $`p_\eta`$ by $`k\,d_k(\eta)`$. Comparing coefficients of the
 differential equation proves that the change of form is
-$E(z)=\sum_j E_jz^j$.
+$`E(z)=\sum_j E_jz^j`$.
 
 Monicity and triangularity in Macdonald VI (4.7) give
 a leading term $s_\rho$ in $P_\rho$ and only strictly lower Schur terms,
@@ -225,7 +233,7 @@ $$ \sum_{j=0}^h f_j(y)z^j\equiv\langle P_\mu P_\nu,P_\lambda\rangle_{yz,z}\pmod 
 
 For $1\le j\le h$, in increasing order, compute
 
-$$ L_j=j f_j-\sum_{i=1}^{j-1}L_i f_{j-i},\qquad U_j(y)=\frac{L_j-\sum_{d\mid j,\ d<j}d(1-y^{j/d})U_d(y^{j/d})}{j(1-y)}. $$
+$$ L_j=j f_j-\sum_{i=1}^{j-1}L_i f_{j-i},\qquad U_j(y)=\frac{L_j-\sum_{d\mid j,\ d < j}d(1-y^{j/d})U_d(y^{j/d})}{j(1-y)}. $$
 
 Indeed $L_j$ is the degree $j$ coefficient of $zF'/F$ for
 $F=\sum_j f_j z^j$, with the derivative taken in $z$. In the

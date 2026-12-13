@@ -78,10 +78,10 @@ Conjecture 8.3 in the case $c_{T}=1$.
 
 We describe these products with **Stanley diagrams**. A Stanley diagram $D$ for $T$
 assigns the letter U (upper) or L (lower) to each box of $\mu$, $\nu$ and $\lambda$. Its
-value $[D]_\alpha$ is the product of the named hooks on the boxes of $\mu$ and $\nu$ and the
+value $`[D]_\alpha`$ is the product of the named hooks on the boxes of $\mu$ and $\nu$ and the
 opposite hooks on the boxes of $\lambda$. Its weight is the number of L boxes in $\mu$ and
 $\nu$ minus the number in $\lambda$. Conjecture 8.5 asks for a diagram of weight zero with
-$g_{\mu\nu;\lambda}=[D]_\alpha$ (Mickler, *The Stanley Conjecture Revisited*,
+$`g_{\mu\nu;\lambda}=[D]_\alpha`$ (Mickler, *The Stanley Conjecture Revisited*,
 [arXiv:2401.01582v3, Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3);
 *Revisited* below).
 
@@ -113,9 +113,9 @@ windowing.
 (2009), Theorem 1.4; KTT below) was a breakthrough for us. For a set
 $`I=\{i_1 < \dots < i_r\}`$ of row indices, let $p(I)$ be the partition with parts $i_n-n$.
 Sets $I$, $J$ and $K$ of the same size form an essential Horn triple when
-$c^{p(K)}_{p(I)p(J)}=1$. Suppose $I$, $J$ and $K$ are such sets of rows of $\mu$, $\nu$
+$`c^{p(K)}_{p(I)p(J)}=1`$. Suppose $I$, $J$ and $K$ are such sets of rows of $\mu$, $\nu$
 and $\lambda$, and the rows in $I$ and $J$ have the same total length as the rows in $K$.
-KTT prove that $c_{T}$ is then the product of the coefficient of the triple formed by these
+KTT prove that $`c_{T}`$ is then the product of the coefficient of the triple formed by these
 rows and the coefficient of the triple formed by the remaining rows. KTT factorization
 therefore trims boxes off a triple. *Revisited* (§4, Conjecture 4.4) conjectures that,
 under some restrictions, the Jack coefficients factor in the same way.
@@ -138,8 +138,8 @@ families of windows $W$ of $T_\star$, each with seven parameters, we fitted Stan
 g_W = F_W \sum_D c_D\,[D]_W
 ```
 
-to the coefficients, solving for the integers $c_D$. Here $D$ runs over Stanley diagrams
-for $T_\star$, and $[D]_W$ is the value of $D$ at the hooks that the boxes of $T_\star$ have
+to the coefficients, solving for the integers $`c_D`$. Here $D$ runs over Stanley diagrams
+for $`T_\star`$, and $`[D]_W`$ is the value of $D$ at the hooks that the boxes of $`T_\star`$ have
 in $W$. The answer has 26 terms
 ([the 26-term sum](#micklers-26-term-petersen-sum)). They are a reference
 diagram and the diagrams obtained from it by one or two of ten flips, where a flip
@@ -148,7 +148,7 @@ fifteen double flips that occur are its edges, and the multipliers are $7$, $-2$
 Each flip has a hook, and across the two families the ten hooks of the flips are linear functions
 of five of them and $\alpha$. The Stanley sum therefore defines a polynomial of degree ten
 in six variables. We call it the **window polynomial**; *Hidden Structure* (§2) calls it the
-Jack Littlewood–Richardson polynomial. The automorphism group $S_5$ of the Petersen graph
+Jack Littlewood–Richardson polynomial. The automorphism group $`S_5`$ of the Petersen graph
 permutes the flips and preserves the Stanley sum (November 2025).
 
 **From $S_5$ to Gr(3,6).** Two further reflections enlarge the symmetry group of the
@@ -290,7 +290,9 @@ the output Hilbert scheme. The map $\iota$ (`toSymK`) sends $\delta_\rho$ to
 $n_\rho J_\rho$, where $`n_\rho=(-1)^{|\rho|}q^{-n(\rho')}t^{-|\rho|}`$. The union product
 theorem says that for every Macdonald family and all classes $a$ and $b$,
 
-$$ \iota(a\star b)=\iota(a)\,\iota(b). $$
+```math
+\iota(a\star b)=\iota(a)\,\iota(b).
+```
 
 The name is ours. The union correspondence note, Appendix F, and the Lean files (`UnionFK*`)
 call the result Statement $F_K$.

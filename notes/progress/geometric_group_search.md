@@ -177,7 +177,9 @@ The following description of the linear stabilizer follows from the exact
 Lie dimension and normalizer calculation. For $g\in GL(V)$ and
 $d\in\mathbb C^*$ the transformations
 
-$$ (A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1}) $$
+```math
+(A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1})
+```
 
 preserve the ideal. Their kernel is $\{(I,1),(-I,1)\}$. They normalize the
 35-dimensional additive group of shears $B\mapsto B+\iota_A\tau$ for
@@ -190,7 +192,9 @@ stabilizer is connected, and all seven-index permutations lift in $GL(V)$.
 Every component meets the normalizer by conjugacy of maximal tori in
 the identity component. Thus the model stabilizer is connected and equals
 
-$$ (\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
+```math
+(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+```
 
 The quadratic model and the full tangent cone have the same dimension. When A has
 rank two, its image is a plane. Choosing the plane and a nonzero bivector
@@ -219,7 +223,7 @@ opposite nonzero weights. The induced action on the twelve weights has
 order 768, hence is faithful. On the six pairs it is dihedral of order
 12 and contains a six-cycle. Its kernel has order 64 inside the sign
 changes of the six pairs. This gives all sign changes, so the model
-Weyl group is $(C_2)^6\rtimes\operatorname{Dih}(6)$, where the second
+Weyl group is $(C_2)^6\rtimes\mathrm{Dih}(6)$, where the second
 factor acts on the vertices of a hexagon.
 
 The degree-three border calculation found no new cubic after

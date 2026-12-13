@@ -102,7 +102,7 @@ be divisible by the new coordinate, since a homogeneous component with
 a term omitting it could use only the old variables. Primality then
 allows cancellation until there is no relation.
 
-Let $D'_+$ and $D'_-$ be the dimensions on the quotient cone. Combining
+Let $`D'_+`$ and $`D'_-`$ be the dimensions on the quotient cone. Combining
 the two bounds with the reverse dimension inequality for the degeneration
 gives a sharper conclusion than just the dimension test.
 
@@ -163,7 +163,9 @@ are $\alpha,-1$. The other seven are $k(\alpha+1)$ with k listed in
 §6 of that proof, with repetitions. Including the sign $(-1)^{15}$
 gives the formula
 
-$$ g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big). $$
+```math
+g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big).
+```
 
 We computed F by the integration formula of §4 with the actual pair
 weights and an auxiliary parameter t to separate equal weights. On the
@@ -184,7 +186,7 @@ integers. The hook-product assertion above uses the dimension argument.
 Over ℂ let $V:=\mathbb C^n$ with $n\ge4$. Write $M:=\binom n2$.
 Consider the reduced cone of pairs of alternating matrices
 
-$$ K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \operatorname{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}. $$
+$$ K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \mathrm{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}. $$
 
 It is the image of the vector bundle over the Grassmannian of two-planes
 U in V with fiber
@@ -230,7 +232,7 @@ $$ c_i:=i-1-\deg_Q(i)=\deg_P(i)-(n-i). $$
 The positive slice allows A on P and B on Q. Upper triangular changes
 of basis preserve these conditions, since they move indices of A to
 smaller positions and those of B to larger positions. The two-plane
-of a nonzero A has pivots $i<j$ with $ij\in P$. Its echelon cell has
+of a nonzero A has pivots $i < j$ with $ij\in P$. Its echelon cell has
 dimension $(i-1)+(j-2)$, and the scalar of A gives one further parameter.
 Over the coordinate plane, B has arbitrary Q entries off the two pivots.
 The condition on its kernel follows from $AB=0$. The group is transitive
@@ -243,7 +245,7 @@ The corresponding dimension for the negative slice is $|P|-c_i-c_j$
 for $ij\in Q$.
 
 **Necessity.** Return to **increasing absolute value**, keeping each c
-attached to its vertex. Write $\sigma_j\in\{1,-1\}$ for the signs in
+attached to its vertex. Write $`\sigma_j\in\{1,-1\}`$ for the signs in
 positions $j\ge2$. Then
 
 $$ c_i=\sum_{j>i}\sigma_j. $$
@@ -321,13 +323,17 @@ Let $p_n(a,b)$ be the equivariant fundamental class of $K_n$ for
 these two scalings. Put $d:=2(n-2)$ and $j:=M-1-d$. If H is the
 Plücker hyperplane class and $D:=\int_{\mathrm{Gr}(2,n)}H^d>0$, then
 
-$$ p_n(a,b)=D\,a^j b^{d+1}+(n-3)D\,a^{j+1} b^d+\text{terms of higher degree in }a. $$
+```math
+p_n(a,b)=D\,a^j b^{d+1}+(n-3)D\,a^{j+1} b^d+\text{terms of higher degree in }a.
+```
 
 To see this, use the incidence bundle of §3. Write U for the tautological
 plane and $R:=V/U$. The bundle is the zero locus in the trivial
 ambient bundle of the projection to the two quotient bundles
 
-$$ E_{A}:=\bigwedge^2 V/\bigwedge^2 U,\qquad E_{B}:=\bigwedge^2 V^*/\bigwedge^2 R^*. $$
+```math
+E_{A}:=\bigwedge^2 V/\bigwedge^2 U,\qquad E_{B}:=\bigwedge^2 V^*/\bigwedge^2 R^*.
+```
 
 The tautological vector projects to a regular section of the pulled-back
 quotient. Pushing
@@ -351,7 +357,7 @@ value at 1 is positive. This artificial action gives no counterexample
 to positivity for a partition triple.
 
 For the numerical check, number the indices from 0 to 6 and add auxiliary
-weight $i\,t$ to basis vector i of V. At a coordinate two-plane
+weight $`i\,t`$ to basis vector i of V. At a coordinate two-plane
 with index set I, take the product of $a+(i+j)t$ for pairs other than I
 and $b-(i+j)t$ for pairs meeting I. In the fixed-point integration
 formula divide this product by the tangent Euler class

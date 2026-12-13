@@ -96,9 +96,9 @@ These are distinct even when the shapes coincide. Fix $(a,\ell)$ and set
 $$ b_i=d_i-d_{i+\ell},\qquad c_i=d_i-d_{i+\ell+1}. $$
 
 1. Keep the coordinate if $b_i\le a$. These coordinates span $E$.
-2. A kept row supplies a box to the scan precisely if $a<c_i$. Its
+2. A kept row supplies a box to the scan precisely if $a < c_i$. Its
    column is $j=d_i-a-1$. Indeed the conditions say exactly that
-   $d_{i+\ell+1}\le j<d_{i+\ell}$.
+   $d_{i+\ell+1}\le j < d_{i+\ell}$.
 3. Keep the other eligible coordinates when computing relations. They
    can enter the equations even though no box in them is scanned.
 
@@ -120,7 +120,9 @@ coordinates are zero. A free coordinate can take any value.
   between the two children. Take intersections in the common padded
   coordinates, then span their union.
 
-  $$ H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr). $$
+  ```math
+  H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr).
+  ```
 
 - **Transpose.** For $T=V^t$ compute $H_{V}(\ell,a)$. Make a matrix $M$
   whose rows are kept rows of $T$ and whose columns are kept rows of
@@ -129,7 +131,9 @@ coordinates are zero. A free coordinate can take any value.
   All other entries, including those between different sides, are zero.
   Require one equation per basis vector $v$ of the child space.
 
-  $$ H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}. $$
+  ```math
+  H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
+  ```
 
 ### Scan columns of the equations
 
@@ -142,7 +146,7 @@ within each shape. Write L if the rank increases and U otherwise.
 The exact boxes span $E/H$ by the [row difference argument](../../../StanleyConj/HoneycombBasis.lean).
 For $N$ boxes in the class the result is therefore
 
-$$ n_L=\operatorname{rank}F=\dim E-\dim H,\qquad n_U=N-n_L. $$
+$$ n_L=\mathrm{rank}F=\dim E-\dim H,\qquad n_U=N-n_L. $$
 
 Changing the basis of equations multiplies $F$ on the left by an invertible
 matrix. All the rank decisions stay the same. The [independence theorem](../../../StanleyConj/HoneycombProduct.lean)
@@ -154,7 +158,7 @@ Take $R=A+B=((1),(1);(2))$. The skew shape is one box, filled with 1.
 Write $x=x_0$, $y=y_0$ and $z=z_0$. The corner class has three boxes.
 At arm zero there is only one intersection to take.
 
-$$ H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\operatorname{span}\{(1,1,-1)\}. $$
+$$ H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\mathrm{span}\{(1,1,-1)\}. $$
 
 | Box | Column in the two equations | Rank after adding it | Hook |
 | --- | --- | --- | --- |
@@ -300,14 +304,14 @@ space. At arm zero the transpose rule gives
 
 For the first line, $H_{A+A}(1,0)$ is the sum of two copies of
 $\ker(x_0+z_0)$. Its nonzero incidence block in the transpose is
-$\operatorname{diag}(1,-1)$. A vector with entries $(1,-1)$ on
+$\mathrm{diag}(1,-1)$. A vector with entries $(1,-1)$ on
 $x_0,z_0$ gives the new equation $x_0+z_0=0$. The width test omits
 $x_1,z_1$ and the empty input gives free $y$ coordinates. Exchanging
 inputs gives the second line. Section 2 gave the third.
 
 At $S$ the intersection for arm zero and the sum for arm one are
 
-$$ H_{S}(0,1)=\operatorname{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}. $$
+$$ H_{S}(0,1)=\mathrm{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}. $$
 
 Indeed at arm one the two terms are the first two spaces in the table.
 Each has dimension three and their intersection has dimension one.
@@ -363,7 +367,7 @@ $$ G_{T}(q,t)=(1-t)^3(1-q)^2(1-t^2)(1-q^2)(1-qt^2)^2(1-q^2t)(1-q^3)(1-q^3t). $$
 
 At $\alpha=1$ the first expression is $1296=3\cdot3\cdot144$, the
 product of the three ordinary hook products. At $(q,t)=(2,3)$ the
-second gives $98\,269\,248$.
+second gives $`98\,269\,248`$.
 
 ## 4. Three equal rows
 

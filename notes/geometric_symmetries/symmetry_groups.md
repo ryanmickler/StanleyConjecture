@@ -32,7 +32,9 @@ construction below. These lists alone would not specify the groups.
 Write T for the multiplicative group. Write P for a product of general
 linear groups modulo **one common scalar**. Thus
 
-$$ P(m_1,\ldots,m_k):=\left(\prod_i GL_{m_i}\right)/\{(tI_{m_1},\ldots,tI_{m_k}): t\in T\}. $$
+```math
+P(m_1,\ldots,m_k):=\left(\prod_i GL_{m_i}\right)/\{(tI_{m_1},\ldots,tI_{m_k}): t\in T\}.
+```
 
 The notation Dih(6) means the dihedral group of order 12. Each digit in
 a partition represents a part. See the [CSV](../../checks/geometric_symmetry_catalogue.csv)
@@ -122,7 +124,7 @@ and Toumazet and the tangent cones of the union correspondence*, 8 December
 pp. 3–4, gives membership and identifies the cone modulo its vertex with
 the one at the origin of the graph closure
 
-$$ Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\operatorname{adj}(B)/b,\ a=-\det(B)/b^2\}}. $$
+$$ Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\mathrm{adj}(B)/b,\ a=-\det(B)/b^2\}}. $$
 
 Here A and B are square matrices of size n and a and b denote the pivot
 coordinates. The proof reduces the strip to its n columns by a Schur
@@ -145,7 +147,7 @@ works over the rationals for both n. It computes the group preserving J
 and verifies linear equivalence with the respective representatives.
 
 To compute the ideal of the closure, lift the equations for bA to
-$bA-\operatorname{adj}(B)$, keep the two product equations, and add to
+$bA-\mathrm{adj}(B)$, keep the two product equations, and add to
 each minor the complementary minor of B with rows and columns interchanged,
 multiplied by $a(-1)^{i+j+k+l}$ for rows i, j and columns k, l of
 the original minor. These identities hold on the graph by the complementary
@@ -214,7 +216,9 @@ $$ \chi(e):=(e_1 e_2,\ e_3 e_4,\ e_1 e_3 e_5,\ 1). $$
 
 Then the connected reductive subgroup has the abstract description
 
-$$ L\simeq (SL_2^6\times T^4)/\{((e_i I_2)_i,\chi(e)): e\in E\}. $$
+```math
+L\simeq (SL_2^6\times T^4)/\{((e_i I_2)_i,\chi(e)): e\in E\}.
+```
 
 The central kernel has order 32. Its intersection with the product of
 the special linear groups consists of four elements, given by changing

@@ -57,7 +57,9 @@ I (2.1) and VI (1.5). For $\rho$ equal to each of $\mu,\nu,\lambda$, index a
 matrix and a column by the partitions of the same size strictly below $\rho$
 in dominance order. Set
 
-$$ A_{ij}=\langle m_i,m_j\rangle_{q,t},\qquad b_i=-\langle m_i,m_\rho\rangle_{q,t},\qquad v_\rho=m_\rho+\sum_{i<\rho}(A^{-1}b)_i\,m_i. $$
+```math
+A_{ij}=\langle m_i,m_j\rangle_{q,t},\qquad b_i=-\langle m_i,m_\rho\rangle_{q,t},\qquad v_\rho=m_\rho+\sum_{i < \rho}(A^{-1}b)_i\,m_i.
+```
 
 At the origin the matrix is the positive definite Hall Gram matrix, hence
 $A$ is invertible over $\mathbb Q(q,t)$. Orthogonality and monicity give
@@ -82,11 +84,13 @@ power sums are
 $$ w_\alpha=\prod_{r\ge 1} r^{d_r(\alpha)}d_r(\alpha)!\left(\frac{1-q^r}{1-t^r}\right)^{d_r(\alpha)}. $$
 
 In particular the Gram entries are entries of
-$C^{-1}\operatorname{diag}(w)(C^{-1})^\mathsf{T}$. Write $v_{\rho,\alpha}$
+$C^{-1}\mathrm{diag}(w)(C^{-1})^\mathsf{T}$. Write $v_{\rho,\alpha}$
 for the power-sum coefficients of $v_\rho$. With $\alpha\sqcup\beta$
 denoting multiset union of parts, form
 
-$$ F_T(q,t)=\sum_{\alpha\vdash|\mu|,\,\beta\vdash|\nu|}v_{\mu,\alpha}\,v_{\nu,\beta}\,v_{\lambda,\alpha\sqcup\beta}\,w_{\alpha\sqcup\beta}. $$
+```math
+F_T(q,t)=\sum_{\alpha\vdash|\mu|,\,\beta\vdash|\nu|}v_{\mu,\alpha}\,v_{\nu,\beta}\,v_{\lambda,\alpha\sqcup\beta}\,w_{\alpha\sqcup\beta}.
+```
 
 This is the expansion of the scalar product of $v_\mu v_\nu$ with $v_\lambda$,
 since power-sum multiplication takes multiset union. Lean uses the library's
@@ -133,7 +137,9 @@ There is also a short formal-series derivation on paper. The Lean proof uses
 the exact divisions above. Let $\mu_{\rm ar}$ denote the arithmetic Möbius
 function. Then
 
-$$ (t-q)\sum_{a,\ell} n_U(a,\ell)\,q^a t^\ell=\sum_{r\ge1}\frac{\mu_{\rm ar}(r)}{r}\log F_T(q^r,t^r). $$
+```math
+(t-q)\sum_{a,\ell} n_U(a,\ell)\,q^a t^\ell=\sum_{r\ge1}\frac{\mu_{\rm ar}(r)}{r}\log F_T(q^r,t^r).
+```
 
 Indeed, cancelling the all-lower product gives
 

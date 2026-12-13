@@ -22,10 +22,10 @@ For each cell of arm $a$ and leg $\ell$ use the upper and lower hooks
 $$ h^U:=(a+1)\alpha+\ell,\qquad h^L:=a\alpha+\ell+1. $$
 
 Write $H_\rho$ for the product of the lower hooks of a partition $\rho$,
-$H'_\rho$ for the upper product and $j_\rho:=H_\rho H'_\rho$.
-Let $P^\#_\rho$ be the monic shifted Jack function with top part $P_\rho$,
-and set $J^\#_\rho:=H_\rho P^\#_\rho$. For $T=(\mu,\nu;\lambda)$ set
-$n:=|\lambda|$ and $d:=|\mu|+|\nu|-n$. For ordinary Jacks the norm formula is $\langle J_\rho,J_\rho\rangle_\alpha=j_\rho$
+$`H'_\rho`$ for the upper product and $`j_\rho:=H_\rho H'_\rho`$.
+Let $`P^\#_\rho`$ be the monic shifted Jack function with top part $`P_\rho`$,
+and set $`J^\#_\rho:=H_\rho P^\#_\rho`$. For $T=(\mu,\nu;\lambda)$ set
+$n:=|\lambda|$ and $d:=|\mu|+|\nu|-n$. For ordinary Jacks the norm formula is $`\langle J_\rho,J_\rho\rangle_\alpha=j_\rho`$
 (Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
 VI (10.16), (10.21)–(10.22), [Lean proof](../../StanleyConj/JackLimitMain.lean)).
 The two product coefficients and the norm-cleared quantity are
@@ -37,7 +37,7 @@ $$ G^\#(T):=j_\lambda d^{\#,\lambda}_{\mu\nu}=H_\mu H_\nu H'_\lambda c^{\#,\lamb
 In top degree $d=0$ this is the ordinary pairing
 $g_{\mu\nu;\lambda}=\langle J_\mu J_\nu,J_\lambda\rangle$.
 We call the triples with $d>0$ strictly shifted. Their multiplicity is the **monic** coefficient at one,
-$C(T):=c^{\#,\lambda}_{\mu\nu}(1)$. We use the same notation at $d=0$,
+$`C(T):=c^{\#,\lambda}_{\mu\nu}(1)`$. We use the same notation at $d=0$,
 where it is the usual Schur coefficient. When referring to a coefficient
 by a triple, the third entry is always the output.
 
@@ -54,19 +54,21 @@ coefficient at one would instead be $C(T)H_\nu(1)/H_\mu(1)$. Take
 $\mu=\lambda=(2)$ and $\nu=(1)$. Multiplication by the one-box shifted
 Schur function has diagonal entry $|\lambda|=2$, since the sole cell
 in the one-box tableau has label one and contributes two. Thus $C(T)=2$ and the printed quotient
-is one. But $G^\#(T)$ at one is $2\cdot2\cdot1\cdot2=8$, while every
+is one. But $`G^\#(T)`$ at one is $2\cdot2\cdot1\cdot2=8$, while every
 choice of one hook per cell gives $2\cdot1\cdot2=4$. This disproves
 the literal asymmetric reading. The monic product determines
 the symmetric reading uniquely.
 
 **Theorem (shifted strong Stanley conjecture).** For the monic product,
-$C(T)=1$ implies that $G^\#(T)$ is a product of one hook per cell of
+$C(T)=1$ implies that $`G^\#(T)`$ is a product of one hook per cell of
 the three diagrams, with exactly $n$ upper and $|\mu|+|\nu|$ lower hooks.
 More precisely, if $d>0$, then $C(T)=1$ if and only if $d=1$ and
 there is a common removable box $b$ such that the ordinary Schur
 coefficient of the reduced triple is one,
 
-$$ [s_{\lambda-b}]\,s_{\mu-b}s_{\nu-b}=1. $$
+```math
+[s_{\lambda-b}]\,s_{\mu-b}s_{\nu-b}=1.
+```
 
 In that case the common removable box is unique. If $d<0$ the product
 coefficient is zero by degree. For $d=0$ passage to the highest
@@ -141,7 +143,7 @@ its length from before the addition to row $t$, at most $j-1$.
 The change is legal. Both alternatives contradict uniqueness.
 
 **Row $t$ starts and ends with length $j$.** We now know
-$\lambda_{t+1}<j$. If $\nu_t<j$, move the last earlier bar on a $t$
+$\lambda_{t+1} < j$. If $\nu_t < j$, move the last earlier bar on a $t$
 to our cell. This decreases row $t$ from $j$ to $j-1$ at each
 intervening endpoint. Row $t+1$ is always shorter than $j$, so the
 result is legal. Thus $\nu_t=j$.
@@ -154,9 +156,9 @@ only possible obstruction is $\rho^j_{t-1}=j$. Then column $j+1$
 must add to row $t-1$ before adding to row $t$. Its second entry
 must be $t-1$. The second entry of column $j$ is therefore also
 $t-1$ by the row and column inequalities. It is barred, since only
-top cells can be unbarred. But $\rho^{j-1}_{t-1}\ge\rho^{j-1}_t=j$,
-so already $\rho^j_{t-1}\ge j+1$, a contradiction. This proves that
-the move is legal and contradicts uniqueness. Hence $\lambda_t=j$,
+top cells can be unbarred. But $`\rho^{j-1}_{t-1}\ge\rho^{j-1}_t=j`$,
+so already $`\rho^j_{t-1}\ge j+1`$, a contradiction. This proves that
+the move is legal and contradicts uniqueness. Hence $`\lambda_t=j`$,
 and $(t,j)$ is removable from both $\nu$ and $\lambda$.
 
 **The same corners occur in the other input.** The double Schur
@@ -177,7 +179,7 @@ column $j$ to be an unbarred $t$ in **any** bounded tableau. The column
 has height $t$ and is bounded by $t$, so its entries are
 $t,t-1,\ldots,1$, and no bar on $t$ is possible since
 $\nu_t=\lambda_t$. Two common corners $(t,j)$ and $(s,k)$ with
-$j<k$ would have $s<t$. The entry $s$ below the top in column $j$
+$j < k$ would have $s < t$. The entry $s$ below the top in column $j$
 would be barred, impossible since $\nu_s=\lambda_s=k$.
 There is consequently one common corner and just one unbarred
 cell. This proves the lemma. ∎
@@ -206,7 +208,9 @@ The reduced tableaux have no unbarred entries, so their count is the
 ordinary Schur coefficient by Molev, [Corollary 2.9, p. 13](https://arxiv.org/pdf/0704.0065v3#page=13).
 In particular, for any multiplicity at defect one with a common corner,
 
-$$ C(T)=[s_\gamma]\,s_\eta s_\beta. $$
+```math
+C(T)=[s_\gamma]\,s_\eta s_\beta.
+```
 
 [ShiftedTableau](../../StanleyConj/ShiftedTableau.lean) proves the bar moves.
 [ShiftedMolev](../../StanleyConj/ShiftedMolev.lean) proves finiteness,
@@ -223,7 +227,9 @@ For a shape $\sigma$ with or without $b$ let $A(\sigma)$ multiply the
 upper hooks in row $i$ and the lower hooks in column $j$, always omitting
 $b$. Define $B(\sigma)$ by exchanging upper and lower. We claim
 
-$$ G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \tag{1} $$
+```math
+G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \tag{1}
+```
 
 The identity has no multiplicity hypothesis. If $\nu$ is not
 contained in $\lambda$, then $\beta$ is not contained in $\gamma$
@@ -251,12 +257,12 @@ its degree $m-1$ part is the derivative of the top part with respect to
 $p_1$, since $u_1=1$ and the other substitutions lower degree by at least two.
 
 For any $\theta$ of size at most $|\mu|$ containing $b$, the coefficient
-of $J^\#_\lambda$ in
-$J^\#_\theta J^\#_\nu$ is unchanged if the first factor is replaced by
-$\Delta_b J^\#_\theta$. Indeed one can extract the coefficient by
+of $`J^\#_\lambda`$ in
+$`J^\#_\theta J^\#_\nu`$ is unchanged if the first factor is replaced by
+$`\Delta_b J^\#_\theta`$. Indeed one can extract the coefficient by
 triangular evaluation on the subdiagrams of $\lambda$. Outside the
 interval from $\nu$ to $\lambda$ the second factor vanishes. Within it,
-$b$ is removable and $J^\#_\theta(\rho-b)=0$ by extra vanishing.
+$b$ is removable and $`J^\#_\theta(\rho-b)=0`$ by extra vanishing.
 This also treats an empty interval.
 
 [ShiftedOneBox](../../StanleyConj/ShiftedOneBox.lean) proves extra vanishing
@@ -272,7 +278,9 @@ applies this to the product after the difference.
 For $\theta=\mu$ the new product has degree at most $n$. Taking its top
 part gives
 
-$$ G^\#(T)=\langle (\partial_{p_1}J_\mu)J_\nu,J_\lambda\rangle_\alpha. $$
+```math
+G^\#(T)=\langle (\partial_{p_1}J_\mu)J_\nu,J_\lambda\rangle_\alpha.
+```
 
 By adjunction $p_1^\perp=\alpha\partial_{p_1}$ and the ordinary one-box
 Pieri rule, only deletions of a corner occur in the derivative. Each
@@ -281,22 +289,24 @@ For that shape the same finite difference lowers degree below $n$.
 Thus its ordinary pairing vanishes. This argument needs no general
 claim about the support of Jack products.
 
-Write $\psi'_{\sigma/\tau}$ for the monic vertical Pieri coefficient
+Write $`\psi'_{\sigma/\tau}`$ for the monic vertical Pieri coefficient
 of Knop–Sahi, [*Difference equations and symmetric polynomials defined by their zeros*,
 v1, Theorem 6.3, p. 12](https://arxiv.org/pdf/q-alg/9610017v1#page=12).
 It multiplies the ratios of $h^L/h^U$ after and before adding the strip
 at the old cells in affected columns but unaffected rows.
 More explicitly, adjunction gives the derivative coefficient as
-$\langle J_\mu,p_1 J_\eta\rangle_\alpha/(\alpha j_\eta)$.
-Pieri gives $[J_\mu]\,p_1 J_\eta=H_\eta\psi'_{\mu/\eta}/H_\mu$.
-Using $j_\mu=H_\mu H'_\mu$ we obtain
+$`\langle J_\mu,p_1 J_\eta\rangle_\alpha/(\alpha j_\eta)`$.
+Pieri gives $`[J_\mu]\,p_1 J_\eta=H_\eta\psi'_{\mu/\eta}/H_\mu`$.
+Using $`j_\mu=H_\mu H'_\mu`$ we obtain
 
 $$ [J_\eta]\partial_{p_1}J_\mu=\frac{H'_\mu}{\alpha H'_\eta}\psi'_{\mu/\eta}=\frac{A(\mu)}{A(\eta)}. $$
 
 The factors in column $j$ change from upper to lower and the new upper
 hook $\alpha$ cancels. Consequently
 
-$$ G^\#(T)=\frac{A(\mu)}{A(\eta)}\,g_{\eta\nu;\lambda}. $$
+```math
+G^\#(T)=\frac{A(\mu)}{A(\eta)}\,g_{\eta\nu;\lambda}.
+```
 
 **Changing the other two shapes.** Expand $J_\eta$ in products of
 elementary symmetric functions and apply vertical Pieri successively.
@@ -313,14 +323,16 @@ Write $R(\sigma)$ for the product of $h^L/h^U$ in that row excluding
 $b$. The ratio of products, with the larger shapes in the numerator, is
 $R(\lambda)R(\beta)/(R(\nu)R(\gamma))$. This ratio holds termwise,
 including after summing over all elementary products. The integral
-pairing equals $H_\nu H'_\lambda$ times the coefficient of $P_\lambda$
-in $J_\eta P_\nu$. Hence
+pairing equals $`H_\nu H'_\lambda`$ times the coefficient of $`P_\lambda`$
+in $`J_\eta P_\nu`$. Hence
 
-$$ g_{\eta\nu;\lambda}=\frac{H_\nu H'_\lambda}{H_\beta H'_\gamma}\frac{R(\lambda)R(\beta)}{R(\nu)R(\gamma)}\,g_{\eta\beta;\gamma}=\alpha\,\frac{A(\nu)B(\lambda)}{A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. $$
+```math
+g_{\eta\nu;\lambda}=\frac{H_\nu H'_\lambda}{H_\beta H'_\gamma}\frac{R(\lambda)R(\beta)}{R(\nu)R(\gamma)}\,g_{\eta\beta;\gamma}=\alpha\,\frac{A(\nu)B(\lambda)}{A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}.
+```
 
 The last equality uses $H_\nu/H_\beta$ times $R(\beta)/R(\nu)$
 to change the input row hooks to upper hooks. It uses
-$H'_\lambda/H'_\gamma$ times $R(\lambda)/R(\gamma)$ to change the
+$`H'_\lambda/H'_\gamma`$ times $R(\lambda)/R(\gamma)$ to change the
 output row hooks to lower hooks. The corner factors excluded from
 $R$ are one on the input and $\alpha$ on the output.
 

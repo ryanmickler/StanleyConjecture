@@ -115,7 +115,7 @@ can change the relation by a scalar multiple of
 
 $$ x^{d_r-a-1}y^{r+\ell}. $$
 
-This target is standard exactly when $a<d_r$ and
+This target is standard exactly when $a < d_r$ and
 $d_r-d_{r+\ell}\le a$. The latter condition defines a kept row.
 For a kept row of width at most $a$ the observation is zero.
 
@@ -143,7 +143,7 @@ the empty case too.
 
 The ambient tangent has the alternating form
 
-$$ \omega_\mu+\omega_\nu-\omega_\lambda,\qquad \omega_\rho(v,w)=\operatorname{tr}(\dot X_v\dot Y_w-\dot Y_v\dot X_w). $$
+$$ \omega_\mu+\omega_\nu-\omega_\lambda,\qquad \omega_\rho(v,w)=\mathrm{tr}(\dot X_v\dot Y_w-\dot Y_v\dot X_w). $$
 
 Here $\dot X,\dot Y$ are the first variations of the two multiplication
 matrices. The union tangent is Lagrangian, so membership is equivalent
@@ -163,7 +163,7 @@ by [`incidence_lift`](../../../StanleyConj/HoneycombIncidence.lean).
 
 The change of monomial basis contributes commutators to the two
 matrices. Their trace terms cancel. The term that remains includes
-a box exactly when $j+a<d_i$ and $j<d_{i+\ell}$. Those are the two
+a box exactly when $j+a < d_i$ and $j < d_{i+\ell}$. Those are the two
 weak hook inequalities. The output minus sign comes from the form.
 The [matrix in Example 4](examples.md#4-three-equal-rows)
 shows both output rows acting on one transposed coordinate.
@@ -212,7 +212,7 @@ $(x_0,x_1,y_0,y_1,z_0,z_1)$. A list must annihilate the line $H_{S}(0,1)$
 spanned by $(1,0,1,0,-1,0)$ and the two free directions $x_1,y_1$ of
 $H_{C}(0,1)$. Thus the common functionals are
 
-$$ F_{S}(1)\cap F_{C}(1)=\operatorname{span}\{x_0+z_0,\ y_0+z_0,\ z_1\}. $$
+$$ F_{S}(1)\cap F_{C}(1)=\mathrm{span}\{x_0+z_0,\ y_0+z_0,\ z_1\}. $$
 
 The endpoint choices $(i,j)=(2,0)$ and $(0,2)$ give just the span of
 $z_1$ and the zero space, respectively. On the parent the width drop
@@ -243,7 +243,9 @@ In a row $r$ let the two widths be $p,q$. For a nonzero list entry
 $u_r$, realizability forces $p\ge i$ and $q\ge j$. The required
 relation is
 
-$$ x^p(x-1)^q y^r-\varepsilon u_r\,x^{p-i}(x-1)^{q-j}y^{r+\ell}. $$
+```math
+x^p(x-1)^q y^r-\varepsilon u_r\,x^{p-i}(x-1)^{q-j}y^{r+\ell}.
+```
 
 For a zero entry omit the second term. Since $x^i$ and $(x-1)^j$ are
 coprime, choose $B_0,B_1$ once for the whole triple with
@@ -305,7 +307,7 @@ Taking annihilators reverses inclusion. For any $x\in H_{T}(a)$ the
 two endpoint tests give $x\in H_{V}(a)\cap H_{W}(a)$. The remaining
 tests give
 
-$$ x\in H_{V}(b)+H_{W}(a-b-1)\qquad (0\le b<a). $$
+$$ x\in H_{V}(b)+H_{W}(a-b-1)\qquad (0\le b < a). $$
 
 Each of these sums also contains $J(a)$ by nesting. Start with
 remainder $x$ in $H_{W}(a)$. At step $b$ write the current remainder

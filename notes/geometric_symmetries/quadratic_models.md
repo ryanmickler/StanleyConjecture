@@ -68,7 +68,9 @@ Type D₆ has Weyl group the even signed permutations of six indices.
   S₇ acts on two copies of the 21 unordered pairs, with the same permutation
   of the indices on both. For V = ℂ⁷ the full group is
 
-  $$ G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
+  ```math
+  G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+  ```
 
   The additive group consists of shears by contraction with a four-form.
   The [proof, §§3–6](alternating_tangent_cone.md) gives the equations,

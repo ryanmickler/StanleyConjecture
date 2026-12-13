@@ -3,16 +3,18 @@
 **Computer-assisted result, 12 December 2026.** Over the complex numbers take
 $T=(\mu,\nu;\lambda)$ with
 
-$$ \mu=(3,2,2),\qquad \nu\in\{(4,2,2),(3,3,2),(3,3,1,1)\},\qquad \lambda=(5,4,3,2,1). $$
+```math
+\mu=(3,2,2),\qquad \nu\in\{(4,2,2),(3,3,2),(3,3,1,1)\},\qquad \lambda=(5,4,3,2,1).
+```
 
 For each T the tangent cone of the union correspondence at the monomial
 triple is linearly isomorphic, as a scheme, to $\mathbb A^9\times K$.
 For $V=\mathbb C^7$, write A for an alternating bivector on V and B for an
 alternating two-form on V. In the 42 coordinates of the two matrices, K has ideal
 
-$$ I=\big(\operatorname{Pf}_4(A),\ AB,\ \operatorname{Pf}_6(B)\big). $$
+$$ I=\big(\mathrm{Pf}_4(A),\ AB,\ \mathrm{Pf}_6(B)\big). $$
 
-Here $\operatorname{Pf}_k$ denotes all principal Pfaffians of order k,
+Here $\mathrm{Pf}_k$ denotes all principal Pfaffians of order k,
 and a matrix in the list denotes all its entries. The 35 Pfaffians of A
 and the 49 entries of $AB$ give the 84 quadrics. The seven cubic Pfaffians
 of B are essential. Omitting them admits the extra component $A=0$ with
@@ -66,7 +68,7 @@ For each box take the point $(t X_{h+i},t Y_{h+j})$, with $h=0$ for μ
 and $h=4$ for ν. At nonzero t the 15 points are distinct. On either lower
 set the Newton products
 
-$$ \prod_{a<i}(x-t X_{h+a})\prod_{b<j}(y-t Y_{h+b}) $$
+$$ \prod_{a < i}(x-t X_{h+a})\prod_{b < j}(y-t Y_{h+b}) $$
 
 for border monomials vanish at all the points of that set. They give the
 monomial ideal in the limit, since their leading monomials leave exactly
@@ -92,7 +94,7 @@ The common kernel of the linear parts of the three sets of commutators has
 dimension 60. The product of the three loci of distinct points has
 dimension 60 and the grid specializes into the chart. Hence the ambient
 product is smooth at the triple. The alternating form $\omega$ is the sum
-of $\operatorname{tr}(dX\wedge dY)$ on the two inputs minus that form on
+of $\mathrm{tr}(dX\wedge dY)$ on the two inputs minus that form on
 the output. Its rank on this tangent space is 60. On the distinct-point
 locus simultaneous diagonalization gives the sum of the point forms
 $dx_i\wedge dy_i$ in each factor. Indeed the off-diagonal parts from
@@ -189,7 +191,7 @@ on S contains I.
 Write $a=A_{01}$, with indices starting at zero. The calculation in
 `prime_check` uses weighted degree reverse lexicographic order on the
 upper entries of A followed by those of B, in lexicographic order on
-pairs in each block. An entry with indices $i<j$ has weight
+pairs in each block. An entry with indices $i < j$ has weight
 $100+(j-i)(7-j+i)$, except that a has weight 1. The exact Gröbner
 basis computation over the rationals gives 396 leading monomials. Sage
 also verifies the Gröbner basis criterion on that list. None of the
@@ -200,7 +202,7 @@ calculation applies after extension of scalars to the complex numbers.
 
 On the open set where a is invertible, the Pfaffians on $0,1,i,j$ give
 
-$$ A_{ij}=(A_{0i} A_{1j}-A_{0j} A_{1i})/a,\qquad 2\le i<j\le6. $$
+$$ A_{ij}=(A_{0i} A_{1j}-A_{0j} A_{1i})/a,\qquad 2\le i < j\le6. $$
 
 These entries give a decomposable bivector, so all the order-four Pfaffians
 vanish. The first two columns of A span a direct summand U of rank two.
@@ -257,7 +259,9 @@ geometric Weyl group $S_7$.
 Solving the infinitesimal preservation equations for the 84 quadrics
 gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in\mathbb C^*$,
 
-$$ (A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1}), $$
+```math
+(A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1}),
+```
 
 give a connected subgroup of dimension 50, with kernel
 $\{(I,1),(-I,1)\}$. They normalize the shears
@@ -271,7 +275,9 @@ component. All seven-index permutations have representatives in the
 connected subgroup, and the diagonal stabilizer is connected. Hence the
 full GSG is
 
-$$ (\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
+```math
+(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+```
 
 ## 6. The three plane actions
 

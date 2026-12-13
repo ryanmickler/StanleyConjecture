@@ -22,12 +22,14 @@ children and insert zero on omitted rows when taking intersections.
    primitive root component into a vector $d_j$. Write $m_j$ for its
    root density. Use the ordinary dot product.
 
-   $$ H_T(a,0)=\operatorname{span}\{d_j:m_j>a\}^{\perp}. $$
+   $$ H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}. $$
 
 2. **Split.** For any horizontal decomposition $T=A+B$ into nonzero
    integral honeycombs on the same grid, use
 
-   $$ H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr). $$
+   ```math
+   H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr).
+   ```
 
 3. **Dualize.** When no split is possible, transpose all three shapes
    and swap arm and leg. Make a matrix $M$ on the kept rows and the
@@ -35,12 +37,14 @@ children and insert zero on omitted rows when taking intersections.
    arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
    and a $-1$ in the output. All other entries are zero.
 
-   $$ H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}. $$
+   ```math
+   H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
+   ```
 
 Stop with $H=E$ whenever no box has the requested exact arm and leg.
 If $N_T(a,\ell)$ counts such boxes across the three shapes, the answer is
 
-$$ \boxed{\displaystyle n_L(a,\ell)=\operatorname{codim}_{E_T(a,\ell)}H_T(a,\ell),\qquad n_U(a,\ell)=N_T(a,\ell)-n_L(a,\ell).} $$
+$$ \boxed{\displaystyle n_L(a,\ell)=\mathrm{codim}_{E_T(a,\ell)}H_T(a,\ell),\qquad n_U(a,\ell)=N_T(a,\ell)-n_L(a,\ell).} $$
 
 **A specific $D_T$.** In each class scan the boxes in order of shape
 $\mu,\nu,\lambda$, then bottom to top. Use the class of each box's row
@@ -57,7 +61,9 @@ leg-zero formula evaluates this recursion in one step.
 
 Equivalently, at a split into distinct primitive components $T_j$ take
 
-$$ H_T(a,\ell)=\sum_{\substack{b\in\mathbb N^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell). $$
+```math
+H_T(a,\ell)=\sum_{\substack{b\in\mathbb N^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell).
+```
 
 For leg zero this amounts to one linear equation for each root denser
 than the arm. At other legs the position of the roots enters through the
@@ -97,13 +103,13 @@ $$ b_i=d_i-d_{i+\ell},\qquad c_i=d_i-d_{i+\ell+1}. $$
 
 Write $F$ for the row filtration at weight $(a+1,-\ell)$, adding zero
 coefficients on rows beyond its original range except for the free
-axes. It has a free axis whenever $b_i>a$. On $b_i\le a<d_i$ it records
+axes. It has a free axis whenever $b_i>a$. On $b_i\le a < d_i$ it records
 the coefficient $v_i$ of the tangent arrow
 
 $$ x^{d_i}y^i\longmapsto x^{d_i-a-1}y^{i+\ell}. $$
 
 On remaining rows the coordinate is zero. Outside the original range
-$i+\ell<r$ we have $b_i=d_i$, so this convention simply adds a coordinate
+$i+\ell < r$ we have $b_i=d_i$, so this convention simply adds a coordinate
 filtration with additive jumps. In particular the convolution identity
 still holds. Define $H=F^\perp$ for the ordinary dot product. It lies
 in $E$ by the free axes. Its codimension there is the dimension of the
@@ -149,7 +155,7 @@ For the signed trace form
 [$\omega_\mu+\omega_\nu-\omega_\lambda$](../../../StanleyConj/SmoothLagrangian.lean),
 the pairing of the two actual tangent vectors is
 
-$$ \sum_\rho\epsilon_\rho\,\operatorname{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}). $$
+$$ \sum_\rho\epsilon_\rho\,\mathrm{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}). $$
 
 Indeed, initially set all arbitrary coefficients to zero. In the first
 trace, multiplication by $x$ at the last box of row $i$ gives $v_i$.
@@ -163,7 +169,7 @@ arbitrary $v_i$ also do not affect the pairing since then $u_i=0$.
 
 Isotropy therefore puts all these $u$ in $H$. Taking differences is
 invertible. Their dimension is $n_U$ plus the number of axes with
-$c_i\le a$. Since the boxes of this type correspond to $b_i\le a<c_i$,
+$c_i\le a$. Since the boxes of this type correspond to $b_i\le a < c_i$,
 this is exactly $\dim E-n_L$, proving the claim.
 
 Apply the claim to the transposed triple. For a kept row of the original
@@ -172,13 +178,13 @@ target row $j$ gives the original coefficient $v_i$. Indeed, if the
 source width $d_i$ first occurred in row $i_0$, the transposed source
 has width $i_0$, and its target is in column $i_0+\ell$. Transposing
 back and multiplying by $y^{i-i_0}$ gives the required arrow. It is
-active since $j<d_{i+\ell}$. Summing the differences for a vector $w$
+active since $j < d_{i+\ell}$. Summing the differences for a vector $w$
 of the transposed annihilator therefore gives
 
-$$ v_i=\epsilon_\rho\sum_{0\le j<d_i-a} w_{\rho j}. $$
+$$ v_i=\epsilon_\rho\sum_{0\le j < d_i-a} w_{\rho j}. $$
 
 The sum is empty when $d_i\le a$. On a kept row every column appearing
-in it satisfies $j<d_{i+\ell}$, so this is exactly the signed incidence
+in it satisfies $j < d_{i+\ell}$, so this is exactly the signed incidence
 matrix of boxes with arm at least $a$ and leg at least $\ell$, restricted
 to the kept rows and columns. These vectors exhaust the active
 projection of $F$. Its ordinary annihilator inside $E$ is the stated
@@ -272,7 +278,9 @@ rows and permits the same ambient space at every node.
   [Bézout's identity](../../../StanleyConj/HoneycombBezout.lean) gives the
   two local changes simultaneously. Their common row equation is
 
-  $$ x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0. $$
+  ```math
+  x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0.
+  ```
 
   When $u=0$ the second term is omitted. Two [monic divisions](../../../StanleyConj/HoneycombNormal.lean)
   give the required weights. On a kept row the correction is already

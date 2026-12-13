@@ -23,7 +23,7 @@ distinct primitive components with root densities $m_1,\ldots,m_h$.
 Keep the boundary rows of each component in their original positions
 when adding components. Write $m$ for the vector of densities.
 
-**Theorem.** Fix a leg $0\le\ell<r$. The primitive components determine
+**Theorem.** Fix a leg $0\le\ell < r$. The primitive components determine
 $3(r-\ell)$ triples of nonnegative integer vectors $(b,p,c)$ with
 $b\le p\le c$ coordinatewise. For each triple, put
 
@@ -32,7 +32,9 @@ $$ L=b\cdot m,\qquad P=p\cdot m,\qquad R=c\cdot m. $$
 Give one lower hook to every arm in $[L,P)$ and one upper hook to every
 arm in $[P,R)$. Add the contributions with multiplicity. In particular,
 
-$$ \boxed{n_L(a,\ell)=\#\{L\le a<P\},\qquad n_U(a,\ell)=\#\{P\le a<R\}.} $$
+```math
+\boxed{n_L(a,\ell)=\#\{L\le a < P\},\qquad n_U(a,\ell)=\#\{P\le a < R\}.}
+```
 
 The same triples work for **every** choice of nonnegative integral
 densities on these components. Zero densities are allowed, with the
@@ -47,7 +49,9 @@ a calculation on the support, detailed in §2. Once the lists are known,
 one query uses only dot products and comparisons. No matching is needed
 if one uses the equivalent difference of counts
 
-$$ n_L(a,\ell)=\#\{P>a\}-\#\{L>a\},\qquad n_U(a,\ell)=\#\{R>a\}-\#\{P>a\}. $$
+```math
+n_L(a,\ell)=\#\{P>a\}-\#\{L>a\},\qquad n_U(a,\ell)=\#\{R>a\}-\#\{P>a\}.
+```
 
 The three multisets are canonical. A matching between them need not be.
 An interval need not represent boxes of a single row. Pool the boxes of
@@ -116,7 +120,7 @@ Rows and columns now start at zero. Fix an integer $s$ and a common
 output height bound $r$. Use $s=-\ell$ to answer the question. The
 recursion also uses positive $s$. Work over the rationals. The coordinate
 space $V_s$ has one axis $e_u$ for each shape and source row $i\ge0$
-such that the target row $t=i-s$ satisfies $0\le t<r$. Here $u$ denotes
+such that the target row $t=i-s$ satisfies $0\le t < r$. Here $u$ denotes
 the pair of shape and source row. On that shape write $d_i$ for its
 width in row $i$, extended by zero. Use the same coordinates for every
 component, including those with fewer than $r$ rows.
@@ -149,7 +153,7 @@ Copy each coefficient up the run of equal source widths, increasing
 both row indices together. Stop when the target leaves the shape.
 Record each resulting coefficient on its axis $e_u$. For each $k$ take
 
-$$ B^j_k=\operatorname{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\operatorname{span}\{\text{extended vectors of weight }(k,s)\}. $$
+$$ B^j_k=\mathrm{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\mathrm{span}\{\text{extended vectors of weight }(k,s)\}. $$
 
 A jump is an index $k$ with $F^j_k\ne F^j_{k+1}$.
 Section 3 proves nesting. Thus one may accumulate these vectors and axes
@@ -178,8 +182,8 @@ operation. For densities $m$ take
 $$ F_k(m)=\sum_{p\cdot m\ge k} U_p. $$
 
 Use the widths of the sum. Project onto the coordinates satisfying
-both $d_i-d_t<k\le d_i$ and the outside corner condition
-$(i=0\text{ or }d_i<d_{i-1})$. Place those coefficients on
+both $d_i-d_t < k\le d_i$ and the outside corner condition
+$(i=0\text{ or }d_i < d_{i-1})$. Place those coefficients on
 the arrows above and take a basis of the image. Treat each weight
 separately. Only second weights present among the children can occur,
 by the dimension argument in §3.
@@ -202,7 +206,7 @@ $F^A_k$ in §2 with the actual tangents for the corner vectors. A row
 relation $x^{d_i}y^i$ has correction a scalar times $x^{d_i-k}y^t$.
 This is a standard monomial exactly when
 
-$$ d_i-d_t<k\le d_i. $$
+$$ d_i-d_t < k\le d_i. $$
 
 A nonminimal relation is a power of $y$ times the first relation in a
 constant-width run. This proves the copying rule, including zero when
@@ -237,11 +241,13 @@ Separate the two triples at abscissas 0 and $\tau\ne0$. In a fixed
 shape write $a_i,b_i$ for their widths. The row relation and its
 proposed first-order correction are
 
-$$ x^{a_i}(x-\tau)^{b_i}y^i,\qquad z_i\,x^{a_i-u}(x-\tau)^{b_i-v}y^t. $$
+```math
+x^{a_i}(x-\tau)^{b_i}y^i,\qquad z_i\,x^{a_i-u}(x-\tau)^{b_i-v}y^t.
+```
 
 Omit zero entries. Both exponents are nonnegative by the inclusions in
 $D$. At the first center divide by the unit $(x-\tau)^{b_i}$. The
-resulting correction is $z_i\,x^{a_i-u}(x-\tau)^{-v}y^t$.
+resulting correction is $`z_i\,x^{a_i-u}(x-\tau)^{-v}y^t`$.
 The coefficient of order $j$ in the expansion of the unit factor is
 the same on every row and shape. Its contribution is a scalar times
 the projection of $z$ at weight $(u-j,s)$. This is a legitimate tangent
@@ -375,7 +381,7 @@ multiplicity of $(a+1,-\ell)$ and hence the effective lower count.
 The difference $\dim C_k-\dim B_k$ counts **all** boxes of this type.
 Indeed a box of arm $a$ in row $i$ has leg $\ell$ exactly when
 
-$$ d_i-d_{i+\ell}\le a<d_i-d_{i+\ell+1}. $$
+$$ d_i-d_{i+\ell}\le a < d_i-d_{i+\ell+1}. $$
 
 Subtracting gives the effective upper count. This proves the theorem.
 
