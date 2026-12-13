@@ -41,8 +41,11 @@ pairing has nonnegative integer coefficients.
 
 $$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
 
-The independent Jack proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
-Six are external results and three include arguments from our notes.
+The [proof in Lean](StanleyConj/Hook21Combined.lean) **uses no admissions**.
+For a vertical strip occupying at least three columns, take the constant
+term of the normalized Macdonald expansion. Jack double Pieri handles
+the other shapes. The [independent geometric proof](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
+uses nine admissions.
 
 For the same family we also prove [Ben Dali and D’Adderio’s Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19).
 Divide each integral Macdonald form by $1-t$ per box, then set
@@ -57,7 +60,7 @@ for the cases of Schur multiplicity at most one. The
 [proof for higher multiplicities](notes/bdd_hook_fan.md#lean-proof-map)
 has no `sorry` dependencies.
 
-[Jack theorem](StanleyConj/Hook21Target.lean#L58) ·
+[Jack theorem](StanleyConj/Hook21Combined.lean) ·
 [Macdonald proof](HIGHLIGHTS.md#macdonald-nonnegativity-for-the-hook-family) ·
 [Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
 [Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)

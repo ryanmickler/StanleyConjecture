@@ -9,8 +9,8 @@ the coefficient of $\gamma$ from the Jack term. At $\gamma^2$ these
 data alone no longer suffice in general.
 
 Both results hold in this library when one input is $\nu=(2,1^k)$,
-for every $k\ge 0$. The proofs use different arguments and different
-inputs from the literature. The [case table](#one-case-split-two-proofs)
+for every $k\ge 0$. Combining the Macdonald expansion at higher multiplicity
+with Jack double Pieri gives a [proof of Stanley 8.3 without admissions](../StanleyConj/Hook21Combined.lean). The [case table](#one-case-split-two-proofs)
 compares the arguments by skew shape.
 
 ## Normalize before specializing
@@ -50,15 +50,15 @@ concerns the pairing before dividing by this squared norm.
 | Claim | Polynomial required | Lean witness |
 | --- | --- | --- |
 | [Ben Dali–D’Adderio (BDD), Conjecture 3](../StanleyConj/Hook21BddTarget.lean#L77) | $B_{T}\in\mathbb N[\alpha,\gamma]$ | [`SymFun.BddNonneg`](../StanleyConj/BddNonneg.lean) uses `MvPolynomial (Fin 2) ℕ` |
-| [Stanley, Conjecture 8.3](../StanleyConj/Hook21Target.lean#L58) | $g_{\mu\nu;\lambda}\in\mathbb N[\alpha]$ | [`SymFun.NatPoly`](../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
+| [Stanley, Conjecture 8.3](../StanleyConj/Hook21Combined.lean) | $g_{\mu\nu;\lambda}\in\mathbb N[\alpha]$ | [`SymFun.NatPoly`](../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
 
 Lean works in the rational function field with
 $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$. The two changes of variables
 are inverse. In particular, the polynomial representing the normalized
-pairing is unique. Taking its constant term gives the mathematical
-implication from BDD to Stanley 8.3. The existing Jack theorem has an
-independent proof, so the [two lists of assumptions](#proof-status-and-reading-order)
-differ.
+pairing is unique. In matching degree
+[`SymFun.jack_nonneg_of_bdd`](../StanleyConj/BddJackSpecialization.lean)
+proves the implication from BDD to Stanley 8.3 by taking the constant term.
+The independent Jack proof has [different assumptions](#proof-status-and-reading-order).
 
 ## Six hooks and four coefficients
 
@@ -188,9 +188,9 @@ the rows with $\mu=\nu=(2,1)$. At $c\le 1$, the
 [Macdonald argument](../StanleyConj/BddSmallMultiplicity.lean)
 applies to arbitrary inputs. At $c>1$ both proofs use the hook shape.
 
-The diagram follows the two proofs when $c>1$. The dotted arrow
-shows the relation between the answers. The solid arrows show which
-steps the two Lean proofs use.
+For $c>1$, the path on the left followed by the dotted arrow proves
+Jack nonnegativity without admissions. The path on the right gives the
+independent geometric argument.
 
 ```mermaid
 flowchart TD
@@ -347,10 +347,10 @@ two Lean proofs. Neither proof assumes the corresponding conjecture.
 | $c\le 1$ | [Six cited results](progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
 | $c>1$ | [No admissions](../StanleyConj/Hook21BddTarget.lean#L60) | [Six external results and three admissions with local arguments](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
 
-The two entries with no admissions suggest a second route to Stanley 8.3.
-Use the direct Jack calculation when $c\le 1$ and specialize the Macdonald
-expansion when $c>1$. This is a deduction on paper. The checked Jack
-declaration still uses its own geometric proof for $c>1$.
+The [second Jack proof](../StanleyConj/Hook21Combined.lean) combines the
+two entries with no admissions. It uses the direct Jack calculation when
+$c\le 1$ and specializes the Macdonald expansion when $c>1$. Lean checks
+this theorem and the independent geometric proof separately.
 
 For the full Macdonald proof, read [the Pieri calculation](bdd_hook.md)
 and then the [path and balance proof map](bdd_hook_fan.md#lean-proof-map).

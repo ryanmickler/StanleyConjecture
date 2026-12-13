@@ -27,14 +27,18 @@ Here `c` is the Schur coefficient.
 
 [<img src="docs/hook-cases.svg" alt="The five skew shapes have Schur coefficients 0, 1, 2, 1 and 0" width="520">](HIGHLIGHTS.md#five-skew-shapes)
 
-The geometric case uses **nine admissions**. Six are external results. Three include
+[`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`](StanleyConj/Hook21Combined.lean)
+has **no admissions**. At multiplicity greater than one it specializes the normalized
+Macdonald expansion. At multiplicity zero or one it uses Jack double Pieri.
+
+The independent geometric proof uses **nine admissions**. Six are external results. Three include
 arguments from our notes about nested pairs in charts, the product of stratum classes
 and the Jack fixed-point formula. The other cases use no admissions.
 
 [`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`][hook21]
 
 R. P. Stanley states the conjecture for all triples in [*Some combinatorial properties of Jack symmetric functions*][stanley],
-Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+Conjecture 8.3, p. 110. [Both proofs and their dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 
 ### Macdonald nonnegativity for the hook family
 

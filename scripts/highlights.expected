@@ -1,3 +1,15 @@
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+SymFun.jack_nonneg_of_bdd
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx

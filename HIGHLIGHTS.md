@@ -29,16 +29,20 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
 
 ### Conjecture 8.3 for `ν = (2, 1^k)`
 
-**Proved with nine admissions.** For every `μ`, `λ` and `k`, the integral pairing
-`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
-(`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
-This is the constant term in $\gamma$ of the [normalized Macdonald
-pairing](#macdonald-nonnegativity-for-the-hook-family). The [comparison
-guide](notes/bdd_hook_comparison.md) explains why the two proofs use
-different arguments.
+**Proved without admissions.** For every `μ`, `λ` and `k ≥ 0`, the integral pairing
+`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+The [theorem](StanleyConj/Hook21Combined.lean)
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
+uses only the higher-multiplicity part of the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family).
+For a vertical strip occupying at least three columns, its expansion lies in
+$\mathbb N[\alpha,\gamma]$. Setting $\gamma=0$ gives the integral Jack pairing
+by [`SymFun.jack_nonneg_of_bdd`](StanleyConj/BddJackSpecialization.lean).
+In the other four cases the Jack double Pieri calculation suffices.
+The [comparison guide](notes/bdd_hook_comparison.md) gives the normalization and examples.
 
-The [independent Jack theorem](StanleyConj/Hook21Target.lean#L58)
-uses the following case split.
+The [independent Jack theorem](StanleyConj/Hook21Target.lean)
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` uses the same
+case split and a geometric proof for the first case.
 
 1. The double Pieri rule writes the pairing as `g_T = c_μ c_ν c'_λ g^P_T`, with
    `g^P_T = Σ_ρ ψ'_{ρ/μ} ψ'_{λ/ρ} − c_k [λ/μ vertical] ψ'_{λ/μ}` (`Hook21.jackPair_hook21`).
@@ -54,7 +58,7 @@ uses the following case split.
    * For a one-column vertical strip and all remaining shapes, the
      Pieri expression `g^P_T` vanishes, also without admissions.
 
-All nine admissions occur in the geometric case. None assumes a case of Conjecture 8.3.
+All nine admissions of this second proof occur in the geometric case. None assumes a case of Conjecture 8.3.
 
 **Six are external results.** Knutson and Miller prove additivity and positivity of
 [multidegrees](StanleyConj/GeoExternal.lean) in
