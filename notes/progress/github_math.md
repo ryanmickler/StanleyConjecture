@@ -45,8 +45,15 @@ at `e37626d` showed the braces in the Petersen formula and both displays
 in the hook matrix cone section. The four geometry notes retain their
 reviewed contents.
 
-## Next step
+## Integration with the hook and shifted results
 
-Compare the rendered sum and transpose with the source after pushing.
-The comparison on `a81c246` also found discrepancies in 13 notes outside
-this PR. Keep those separate from the README conflict resolution.
+The merge through #29 keeps the six-hook identity from #20 with an
+explicit multiplication dot between the two inputs. This avoids the
+thin space that GitHub had changed into a comma. The normalization,
+the first-order comparison, the shifted results and the proof links
+remain in place. The two row relations still sit outside the expandable
+section.
+
+Check the pushed revision with `python3 scripts/check_markdown_math.py`.
+The earlier run on `a81c246` also reported issues in 13 notes outside
+the files changed here. The PR description records the current results.

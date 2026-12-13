@@ -6,25 +6,40 @@ import StanleyConj.ZetaTarget
 /-!
 # Stanley's Conjecture 8.3 for `ν = (2, 1^k)`
 
-`Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
-Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k`: for every `μ`, `λ` and `k`, the Stanley
-coefficient `g_T = ⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+For every `μ, λ` and `k ≥ 0`, the integral Jack pairing
+`g_{μν;λ} = ⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. The coefficient of `J_λ` in
+the product is `g^λ_{μν} = g_{μν;λ}/j_λ`, where `j_λ` is its squared norm.
+The theorem concerns the pairing before division by `j_λ`.
 
-By the double Pieri rule (`Hook21.jackPair_hook21`), `g_T = c_μ c_ν c'_λ g^P_T`. The cases:
-* `λ/μ` a vertical `(k+2)`-strip in at least three columns (`c_T ≥ 2`):
-  `Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`;
-* a vertical strip in two columns (`c_T = 1`): `Hook21.natPoly_twoCol`;
-* a vertical strip in one column (`c_T = 0`): `g^P_T = 0` (`Hook21.gP_oneCol`);
-* a horizontal domino and a vertical `k`-strip (`c_T = 1`): `Hook21.natPoly_domino`;
-* every other `λ`: `g^P_T = 0` (`Hook21.gP_eq_zero`).
+## Relation to the Macdonald theorem
 
-Here `c_T` is the Littlewood–Richardson coefficient `c^λ_{μν}`, and `c_μ`, `c'_λ` are the products
-of the lower hooks of `μ` and of the upper hooks of `λ` (`jackC`, `jackCU`).
+Divide each integral Macdonald form by `(1-t)^size`, set `q = 1 + αγ`,
+`t = 1 + γ` and take the constant term of the resulting polynomial in `γ`.
+This gives the Jack pairing by `SymFun.bddPair_polynomial_with_jack_specialization`.
+`Hook21BddTarget` proves nonnegativity in both variables. This module gives
+an independent proof of the constant term. See `notes/bdd_hook_comparison.md`.
 
-**Sources.**
-* R. P. Stanley, Adv. Math. 77 (1989), Conjecture 8.3, p. 110 (the statement for all triples).
-* The proof for `ν = (2, 1^k)` is ours and unpublished: staircase.tex (Lemma 3.5 for `c_T = 1`)
-  and the files named above.
+## Proof by skew shape
+
+The higher-multiplicity case uses the geometry in `ZetaTarget`. Elsewhere
+`Hook21.jackPair_hook21` writes the pairing as `c_μ c_ν c'_λ g^P_T`, with
+lower hook products `c_μ,c_ν`, upper hook product `c'_λ` and the double
+Pieri expression `g^P_T` in the monic basis. Write `c_T` for the Schur
+Littlewood–Richardson coefficient. A vertical strip has `k+2` boxes.
+
+* At least three occupied columns in a vertical strip give `c_T ≥ 2`.
+  The signed multidegree gives the nonnegative window factor in
+  `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`.
+* Two columns in a vertical strip give `c_T = 1`. Use `Hook21.natPoly_twoCol`.
+* One column in a vertical strip gives `c_T = 0`. Use `Hook21.gP_oneCol`.
+* A horizontal domino and one box in each of `k` other rows give
+  `c_T = 1`. Use `Hook21.natPoly_domino`.
+* In every other case `Hook21.gP_eq_zero` gives zero, including size mismatch.
+
+**Sources.** R. P. Stanley, *Some combinatorial properties of Jack symmetric
+functions*, Adv. Math. 77 (1989), [Conjecture 8.3, p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
+states the conjecture for all triples. The hook proof is ours, as recorded
+in the modules above at `48dbb74` and in `staircase.tex`, Lemma 3.5 for `c_T = 1`.
 -/
 
 open YoungDiagram SymFun
@@ -35,9 +50,11 @@ namespace UnionCorr
 
 namespace Zeta
 
-/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** Proof of
-`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k` (`ZetaLink.lean`), by the five cases of the
-module docstring. -/
+/-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
+`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
+term in `γ` of the normalized Macdonald pairing. The independent Jack proof uses the nine
+admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
+four cases use double Pieri without admissions. -/
 theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
     stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k := by
   intro P hP μ lam k

@@ -3,40 +3,70 @@
 [![CI](https://github.com/ryanmickler/StanleyConjecture/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanmickler/StanleyConjecture/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](LICENSE)
 
-**We resolve [Stanley’s Conjecture 8.5](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)
-and give a canonical Stanley diagram $D_{T}$ for every triple
-$T=(\mu,\nu;\lambda)$ with Schur coefficient $c_{T}=c^\lambda_{\mu\nu}=1$.** The same diagram
-gives the Jack and Macdonald integral pairings. The Lean proofs use
-[eight cited results](HIGHLIGHTS.md#stanleys-conjecture-85) left as `sorry`.
+[Results catalog](RESULTS.md) · [Proof highlights](HIGHLIGHTS.md)
 
-[Results catalog](RESULTS.md) · [Proof highlights](HIGHLIGHTS.md) ·
-[Diagram construction](HIGHLIGHTS.md#how-to-draw-the-canonical-stanley-diagram) ·
-[Mickler's 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
+## Main results
 
-## Status
+### Conjecture 8.5 at Schur multiplicity one
 
-* **Stanley's Conjecture 8.5 and its Macdonald analogue.** The product has one hook
-  per box in the three shapes, with equally many upper and lower hooks.
-  [Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
-  [Common diagram theorem](StanleyConj/SmoothHornFinal.lean#L51) ·
-  [Smoothness proof](notes/smoothness_horn_resolvent.md#reading-the-lean-proof)
-* **[Canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram).**
-  The honeycomb rule determines every hook from the three partitions. For a fixed
-  scan order, every valid tree of boundary cuts gives the same labelled diagram.
-  [Lean theorem](StanleyConj/HoneycombProduct.lean#L162) ·
-  [Formula](notes/stanley_honeycomb_formula.md) · [Proof](notes/stanley_honeycomb_proof.md) ·
-  [Five examples](notes/stanley_honeycomb_examples.md) · [Explorer](notes/stanley_honeycomb_explorer.html)
-* **Stanley's Conjecture 8.3 (Jack).** For `ν = (2, 1^k)`, Lean proves that the integral
-  Jack pairing is a polynomial in `α` with nonnegative integer coefficients. The proof uses
-  nine admissions. Six are external results and three include arguments from our notes.
-  For general triples, Lean proves polynomiality over `ℤ` without `sorry`.
-  Nonnegativity for general triples remains open.
-  [Hook-family proof](StanleyConj/Hook21Target.lean) · [Nine inputs](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) ·
-  [General polynomiality](StanleyConj/JackIntegrality.lean#L132)
-* **Ben Dali–D'Adderio's Conjecture 3 (Macdonald analogue of 8.3).** Lean proves polynomiality
-  of the normalized Macdonald pairing in `α = (1 − q)/(1 − t)` and `γ = t − 1` over `ℚ`,
-  without `sorry`. The remaining Lean goal is the conjecture's nonnegative integer coefficient statement.
-  [Conjecture](https://arxiv.org/html/2404.03904v2#S5.SS2) · [Lean polynomiality proof](StanleyConj/BddPairPolynomial.lean#L201)
+We prove [Stanley’s Conjecture 8.5](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)
+in both its Jack and Macdonald forms. For every triple $T=(\mu,\nu;\lambda)$
+with Schur coefficient $c_{T}=c^\lambda_{\mu\nu}=1$, our
+[honeycomb rule](HIGHLIGHTS.md#how-to-draw-the-canonical-stanley-diagram)
+selects a canonical Stanley diagram $D_{T}$ from the three partitions.
+Its hook products are the integral Macdonald and Jack pairings.
+
+$$ G_{T}=[D_{T}]=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad g_{\mu\nu;\lambda}=[D_{T}]_\alpha=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
+
+The product uses one hook per box of the three shapes, with equally many
+upper and lower hooks. The Lean proof uses [eight cited inputs](HIGHLIGHTS.md#stanleys-conjecture-85)
+left as `sorry`.
+
+[Jack theorem](StanleyConj/SmoothHornFinal.lean#L45) ·
+[Common diagram theorem](StanleyConj/SmoothHornFinal.lean#L51) ·
+[Canonical diagram theorem](StanleyConj/HoneycombProduct.lean#L162) ·
+[Worked examples](notes/stanley_honeycomb_examples.md)
+
+### The shifted strong Stanley conjecture
+
+We prove [Alexandersson–Mickler Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
+for monic shifted Schur multiplicity one. The norm-cleared shifted Jack
+coefficient has one hook per cell, with exactly $|\lambda|$ upper hooks
+and $|\mu|+|\nu|$ lower hooks. In positive defect, deleting the unique
+common corner reduces the problem to ordinary multiplicity one.
+
+[Lean theorem](StanleyConj/ShiftedStrongStanley.lean) ·
+[Proof and normalization](notes/shifted_strong_stanley.md) ·
+[Ten cited inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+
+### Conjecture 8.3 for $\nu=(2,1^k)$
+
+We prove [Stanley’s Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35)
+for every $k\ge 0$ and all partitions $\mu$ and $\lambda$. The integral Jack
+pairing has nonnegative integer coefficients.
+
+$$ g_{\mu,(2,1^k);\lambda}=\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha\in\mathbb N[\alpha]. $$
+
+The independent Jack proof uses [nine admissions](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+Six are external results and three include arguments from our notes.
+
+For the same family we also prove [Ben Dali and D’Adderio’s Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19).
+Divide each integral Macdonald form by $1-t$ per box, then set
+$q=1+\alpha\gamma$ and $t=1+\gamma$. The resulting pairing has
+nonnegative integer coefficients in both variables. Its constant term
+in $\gamma$ is exactly the Jack pairing above. [Compare the two proofs
+and work through six hooks](notes/bdd_hook_comparison.md).
+
+The [Macdonald theorem](StanleyConj/Hook21BddTarget.lean#L77) uses the
+[eight cited inputs of the multiplicity-one proof](HIGHLIGHTS.md#stanleys-conjecture-85)
+for the cases of Schur multiplicity at most one. The
+[proof for higher multiplicities](notes/bdd_hook_fan.md#lean-proof-map)
+has no `sorry` dependencies.
+
+[Jack theorem](StanleyConj/Hook21Target.lean#L58) ·
+[Macdonald proof](HIGHLIGHTS.md#macdonald-nonnegativity-for-the-hook-family) ·
+[Proof by skew shape](HIGHLIGHTS.md#five-skew-shapes) ·
+[Mickler’s 26-term Petersen sum](HIGHLIGHTS.md#micklers-26-term-petersen-sum)
 
 ## Research program
 
@@ -75,7 +105,8 @@ The papers below trace the development of the program, in order of first arXiv p
 
 ## The statements
 
-The conjectures are stated in [`StanleyConj/Conjectures.lean`](StanleyConj/Conjectures.lean). Each
+The ordinary conjectures are stated in [`StanleyConj/Conjectures.lean`](StanleyConj/Conjectures.lean)
+and the shifted conjecture in [`StanleyConj/ShiftedStrongStanley.lean`](StanleyConj/ShiftedStrongStanley.lean). Each
 is a `def … : Prop`, quantified over families satisfying the Jack or Macdonald characterization.
 The library proves that each family exists and is unique, so this quantification describes the
 usual polynomials without assuming their existence.
@@ -86,8 +117,15 @@ usual polynomials without assuming their existence.
 | `stanley1989_conj_8_5_c1_hook_product` | if the Schur coefficient `c^λ_{μν}` is `1`, then `⟨J_μ J_ν, J_λ⟩_α` factors as a product of one hook per cell, with equally many upper and lower hooks | Stanley (1989), Conjecture 8.5 |
 | `mickler_2401_01582v3_conj_1_5_c1_diagram_exists` | the same, phrased with Stanley diagrams of weight `0`; proved equivalent to the previous one | Mickler, arXiv:2401.01582 v3, Conjecture 1.5 |
 | `stanley_conj_8_5_macdonald_c1_common_diagram_exists` | if `c^λ_{μν} = 1`, a single weight-zero Stanley diagram evaluates to the integral pairing in both the Jack and Macdonald cases | Macdonald version of 8.5, `wall_factorization_2.tex`, Conjectures 2.7 and 2.8 |
+| `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley` | At monic shifted Schur multiplicity one the shifted pairing has one hook per cell and exactly as many upper hooks as output cells. | Alexandersson–Mickler, arXiv:2309.13870v3, Conjecture 4.1 |
 | `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald pairings `⟨𝔍_λ 𝔍_μ, 𝔍_ν⟩_{q,t}` are polynomials in `α = (1-q)/(1-t)` and `γ = t-1` with nonnegative integer coefficients | Ben Dali–D'Adderio, arXiv:2404.03904 v2, Conjecture 3 |
 | `mickler_2401_01582v3_conj_1_7_general_structure_jack` | the general structure conjecture, Jack case | Mickler, arXiv:2401.01582 v3, Conjecture 1.7 |
+
+For arbitrary triples, Lean proves without `sorry` that the
+[Jack pairing](StanleyConj/JackIntegrality.lean#L132) lies in $\mathbb Z[\alpha]$
+and the [normalized Macdonald pairing](StanleyConj/BddPairPolynomial.lean#L201)
+lies in $\mathbb Q[\alpha,\gamma]$, where $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$.
+Nonnegativity for arbitrary triples remains open.
 
 Ben Dali–D'Adderio normalize the integral Macdonald form `J_λ` by setting
 `𝔍_λ = J_λ / (1-t)^{|λ|}`. The Macdonald tangent-cone formula uses `J_λ`.
@@ -96,6 +134,9 @@ Ben Dali–D'Adderio normalize the integral Macdonald form `J_λ` by setting
 For the canonical choice $D_{T}$, import [`StanleyConj.HoneycombCuts`](StanleyConj/HoneycombCuts.lean).
 The theorem [`honeycomb_formula`](StanleyConj/HoneycombProduct.lean#L162) proves that
 `stanleyDiagram T h` realizes both pairings when `h` witnesses Schur multiplicity one.
+[Proof of smoothness](notes/smoothness_horn_resolvent.md#reading-the-lean-proof) ·
+[Diagram formula](notes/stanley_honeycomb_formula.md) · [Proof](notes/stanley_honeycomb_proof.md) ·
+[Interactive examples](notes/stanley_honeycomb_explorer.html)
 
 For the definitions behind these statements, start with [`SymFun.lean`](StanleyConj/SymFun.lean),
 where the power sums are the generators of the symmetric-function ring, then see

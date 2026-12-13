@@ -9,6 +9,7 @@ lists the axioms, named hypotheses, and transitive admissions of the highlighted
 - [Canonical hook counts](#canonical-hook-counts)
 - [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
 - [Rectangular Jack pairings and unions](#rectangular-jack-pairings-and-unions)
+- [Shifted Jack coefficients](#shifted-jack-coefficients)
 - [Shifted Macdonald coefficients](#shifted-macdonald-coefficients)
 - [The Petersen sum](#the-petersen-sum)
 - [Union correspondence and geometric symmetry](#union-correspondence-and-geometric-symmetry)
@@ -34,6 +35,22 @@ and the Jack fixed-point formula. The other cases use no admissions.
 
 R. P. Stanley states the conjecture for all triples in [*Some combinatorial properties of Jack symmetric functions*][stanley],
 Conjecture 8.3, p. 110. [Proof outline and nine dependencies](HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+
+### Macdonald nonnegativity for the hook family
+
+[Ben Dali and D’Adderio][bdd], Conjecture 3, holds for every pair of
+partitions `μ`, `λ` and every `k ≥ 0` with input `ν = (2, 1^k)`. The normalized
+pairing belongs to `ℕ[α,γ]`. Either input may be the hook.
+Its constant term in `γ` is the integral Jack pairing. The [comparison
+guide](notes/bdd_hook_comparison.md) explains the normalization, works
+out the higher coefficients in an example and compares both proofs by
+Schur multiplicity.
+
+[`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L77)
+
+The [proof at Schur multiplicity above one](notes/bdd_hook_fan.md#lean-proof-map)
+has no admissions. The other cases use the [eight cited inputs of the
+multiplicity-one theorem](HIGHLIGHTS.md#stanleys-conjecture-85).
 
 ### Conjecture 8.5
 
@@ -151,6 +168,23 @@ the corresponding weight-zero diagram. These Lean theorems have **no `sorry` dep
 [Rectangular output, hook conventions, and citations](HIGHLIGHTS.md#jack-pairings-with-rectangular-output).
 [Rectangular union and windowing](HIGHLIGHTS.md#union-with-a-rectangle).
 
+## Shifted Jack coefficients
+
+The [shifted strong Stanley theorem](StanleyConj/ShiftedStrongStanley.lean)
+proves [Alexandersson–Mickler, v3, Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
+with the monic product convention. Its [ten published inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+include the eight used for ordinary Stanley 8.5.
+The [normalization proof](StanleyConj/ShiftedNormalization.lean) explains
+the two distinct input factors in the denominator and checks a counterexample
+to the repeated factor in the displayed change of basis.
+
+| Result | Scope |
+| --- | --- |
+| [Shifted Schur classification](StanleyConj/ShiftedSchurCut.lean) | At positive defect, multiplicity one is equivalent to defect one with a common removable box and ordinary multiplicity one after deleting it. |
+| [Shifted Jack deletion](StanleyConj/ShiftedJackCut.lean) | The pairing identity holds for every multiplicity at defect one with a common removable box. |
+| [Simultaneous prescription](StanleyConj/ShiftedAssignment.lean) | At ordinary multiplicity one, the hooks in the row and column of any common addable box can be prescribed in a single Jack and Macdonald diagram. |
+| [Laurent integrality](StanleyConj/ShiftedJackMain.lean) | Two proofs for every triple, with disjoint cited inputs. General coefficientwise nonnegativity remains open. |
+
 ## Shifted Macdonald coefficients
 
 The normalized shifted Macdonald multiplication coefficients belong to `ℚ[q±¹, t±¹]`.
@@ -249,7 +283,7 @@ those statements and to the partial results above where available.
 | Statement | Lean and related results |
 | --- | --- |
 | [Stanley][stanley], Conjecture 8.3 for general triples | [General statement][83-all] and [proof for the hook family](#conjecture-83-for-the-hook-family) |
-| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open] and [rational polynomiality](#polynomiality-and-integrality-of-the-pairings) |
+| [Ben Dali and D’Adderio][bdd], §5.2.2, Conjecture 3 | [Nonnegativity of the normalized Macdonald pairings in the prescribed parameters][bdd-open], [proof for the hook family](#macdonald-nonnegativity-for-the-hook-family) and [rational polynomiality](#polynomiality-and-integrality-of-the-pairings) |
 | [Mickler][revisited], Conjecture 1.7, Jack case | [General structure statement][structure-open] and [conditional Jack diagram expansions](HIGHLIGHTS.md#jack-stanley-sums) |
 | [Mickler][hidden], Conjecture 1.7, Equation (11) | [Seven-parameter Petersen window statement][petersen-window] and [verified base triple](#the-petersen-sum) |
 

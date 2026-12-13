@@ -32,18 +32,27 @@ integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L
 **Proved with nine admissions.** For every `μ`, `λ` and `k`, the integral pairing
 `⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`
 (`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
-[`Hook21Target.lean`](StanleyConj/Hook21Target.lean) assembles the cases:
+This is the constant term in $\gamma$ of the [normalized Macdonald
+pairing](#macdonald-nonnegativity-for-the-hook-family). The [comparison
+guide](notes/bdd_hook_comparison.md) explains why the two proofs use
+different arguments.
 
-1. The double Pieri rule writes the coefficient as `g_T = c_μ c_ν c'_λ g^P_T`, with
+The [independent Jack theorem](StanleyConj/Hook21Target.lean#L58)
+uses the following case split.
+
+1. The double Pieri rule writes the pairing as `g_T = c_μ c_ν c'_λ g^P_T`, with
    `g^P_T = Σ_ρ ψ'_{ρ/μ} ψ'_{λ/ρ} − c_k [λ/μ vertical] ψ'_{λ/μ}` (`Hook21.jackPair_hook21`).
-2. Then the shape of `λ/μ` gives the cases.
-   * A vertical strip in at least three columns: the proof uses the geometry of the union
-     correspondence (`stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`).
-   * A two-column vertical strip or a horizontal domino with a vertical `k`-strip: **proved without
-     `sorry`**, by cancelling the denominators of an explicit formula against hook factors in
-     the first case (`Hook21.natPoly_twoCol`) and by a Stanley diagram with switches in the
-     second (`Hook21.natPoly_domino`).
-   * A one-column vertical strip or any other shape: `g^P_T = 0`, also without `sorry`.
+2. The shape of `λ/μ` determines which argument applies.
+   * For a vertical strip in at least three columns, the [Jack link](StanleyConj/ZetaTarget.lean)
+     expresses the window factor as a signed multidegree. In a monomial
+     degeneration the top-dimensional components contribute products of
+     linear hooks with positive multiplicities.
+   * For a two-column vertical strip, `Hook21.natPoly_twoCol` cancels
+     the Pieri denominators against hooks. For a horizontal domino with
+     one box in each of `k` other rows, `Hook21.natPoly_domino` uses a
+     Stanley diagram with switches. Both proofs have no admissions.
+   * For a one-column vertical strip and all remaining shapes, the
+     Pieri expression `g^P_T` vanishes, also without admissions.
 
 All nine admissions occur in the geometric case. None assumes a case of Conjecture 8.3.
 
@@ -89,6 +98,37 @@ in [`Hook21Target.lean`](StanleyConj/Hook21Target.lean). The third shape is the
 These counts follow Mickler's $L$ rule in *Macdonald Littlewood–Richardson coefficients
 via congruences* (`wall_factorization_2.tex`, 7 December 2026, Lemma 2.3,
 pp. 1–2). Proposition 2.5 gives the double Pieri formula.
+
+#### Macdonald nonnegativity for the hook family
+
+**Proved, up to eight cited results.** For every $\mu$, $\lambda$ and
+$k\ge 0$, the normalized Macdonald pairing with input $\nu=(2,1^k)$
+is a polynomial with nonnegative integer coefficients in $\alpha$ and
+$\gamma$. Ben Dali and D’Adderio, [*Macdonald characters from a new
+formula for Macdonald polynomials*, arXiv:2404.03904v2, (35)–(36)
+and Conjecture 3, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19),
+divide each integral form by one factor of $1-t$ per box and set
+$q=1+\alpha\gamma$, $t=1+\gamma$.
+
+The [family theorem](StanleyConj/Hook21BddTarget.lean#L77) and its
+[input exchange](StanleyConj/Hook21BddTarget.lean#L83) cover all outputs.
+The [Schur count](StanleyConj/Hook21Schur.lean) separates two cases.
+The [comparison by shape](notes/bdd_hook_comparison.md#one-case-split-two-proofs)
+places each one alongside its Jack proof.
+
+* At multiplicity zero or one, [vanishing or a single Stanley diagram](StanleyConj/BddSmallMultiplicity.lean)
+  gives the result. This uses the same [eight cited inputs as Conjecture 8.5](#stanleys-conjecture-85).
+* At higher multiplicity the skew shape is a vertical strip in at least
+  three columns. This [case](StanleyConj/Hook21BddTarget.lean#L60) uses
+  only the standard Lean axioms. The [double Pieri calculation](notes/bdd_hook.md)
+  reduces the pairing to a window factor. The [path calculation](notes/bdd_hook_fan.md#lean-proof-map)
+  assigns each lattice point to a unique cone, including points on a
+  shared face. This avoids the [intersection terms](notes/bdd_hook_comparison.md#what-changes-in-the-full-numerator)
+  that can affect higher powers of $\gamma$. For $m+1$ active
+  columns every full cone has $m$ labels of each sign. Reversing the
+  negative labels cancels the common sign and gives nonnegative powers
+  of both parameters in each numerator. The remaining normalized hook
+  factors have nonnegative coefficients in $\alpha,\gamma$.
 
 ### Stanley's Conjecture 8.5
 
@@ -141,9 +181,7 @@ $1-q^{a+1}t^\ell$ and the lower one is $1-q^a t^{\ell+1}$.
 For example, the bottom-left output cell has $a=\ell=1$. Its lower hook
 is $1-qt^2$. Multiplication over all six cells gives the integral pairing
 
-```math
-G_{T}(q,t) := \langle J_{(1)}\,J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2).
-```
+$$ G_{T}(q,t) := \langle J_{(1)}\cdot J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
 
 Use [Ben Dali and D'Adderio, v2, equations (35)–(36) and Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2)
 with $q=1+\alpha\gamma$ and $t=1+\gamma$. Cancelling one factor of $1-t$
@@ -152,9 +190,13 @@ per cell gives
 $$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bigl(\alpha+2+(1+2\alpha)\gamma+\alpha\gamma^2\bigr). $$
 
 The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
-The displayed factorization gives nonnegative integer coefficients for this
-example. [Polynomiality and specialization](#polynomiality-for-all-triples)
-hold for all triples. The library leaves general nonnegativity open.
+The [coefficient table](notes/bdd_hook_comparison.md#six-hooks-and-four-coefficients)
+shows the other three powers of $\gamma$ required for BDD in this example.
+[Simultaneous inversion](notes/bdd_hook_comparison.md#what-the-jack-term-determines)
+recovers the linear coefficient from the Jack pairing and the three shapes.
+The quadratic coefficient needs additional information in general.
+[Polynomiality and specialization](#polynomiality-for-all-triples) hold for
+all triples. The library leaves general nonnegativity open.
 
 ### The canonical Stanley diagram
 
@@ -630,10 +672,74 @@ the given partition. [JackRodrigues.lean](StanleyConj/JackRodrigues.lean).
 
 Coefficientwise nonnegativity of the pairing is the additional claim in Stanley's
 Conjecture 8.3. The Ben Dali–D'Adderio conjecture asks for nonnegative integer
-coefficients of the normalized Macdonald pairing. The Lean statement here for that
-pairing proves polynomiality over `ℚ`.
+coefficients of the normalized Macdonald pairing. For arbitrary inputs Lean proves
+polynomiality over `ℚ`. For [the hook family](#macdonald-nonnegativity-for-the-hook-family)
+Lean also proves the nonnegative integer coefficients.
 [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
 [Ben Dali–D'Adderio, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2).
+
+## Shifted Jack products
+
+Let `J#_μ` denote the integral shifted Jack function. Write `G#` for the
+coefficient of `J#_λ` in `J#_μ J#_ν` multiplied by the output norm `j_λ`.
+For **every triple**, `G#` is an integer Laurent polynomial in α. If both
+inputs are nonempty, the size defect $d:=|\mu|+|\nu|-|\lambda|$ gives
+
+$$ \alpha^{d-2} G^\# \in \mathbb Z[\alpha]. $$
+
+This strengthens [Alexandersson–Féray, v1, Proposition 2, p. 4](https://arxiv.org/pdf/1912.05203v1#page=4)
+from rational to integer coefficients. Coefficientwise positivity in their
+Conjecture 1 remains open. For empty inputs the Laurent assertion still applies.
+
+[The projections](StanleyConj/ShiftedJack.lean) remove the contributions of
+smaller diagrams in order of size, following [Mickler, *Congruences*, v3,
+§§2.1–2.3](https://arxiv.org/html/2606.17822v3#S2.SS1). Lean verifies the
+product expansion and agreement with the ordinary Jack pairing in top degree.
+
+**Proved, up to cited results.** The two [Laurent integrality proofs](StanleyConj/ShiftedJackMain.lean)
+have disjoint [published inputs admitted in Lean](StanleyConj/ShiftedJackCited.lean).
+
+* [Interpolation](StanleyConj/ShiftedJackInterpolation.lean) uses
+  [Lassalle, §3, Theorem and Proposition 2](https://arxiv.org/pdf/math/0703487v2#page=7)
+  and [Naqvi–Sahi–Sergel, Proposition 3.5 and Theorem C](https://arxiv.org/pdf/2104.08598v1#page=9).
+  Subtracting the lift of the top component preserves the ordinary monomial lattice.
+  The [intersection argument](StanleyConj/ShiftedJackBound.lean) obtains the stronger
+  exponent bound assuming Alexandersson–Féray's rational polynomiality.
+* [Jack characters](StanleyConj/ShiftedJackCharacters.lean) use
+  [Ben Dali, v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14).
+  Each nonempty input contributes at least one power of α after clearing its
+  denominator. This proves the stronger exponent bound directly.
+
+### The shifted strong Stanley conjecture
+
+**Proved up to ten cited results.** [Alexandersson–Mickler, v3,
+Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
+asks for a hook product when the monic shifted Schur coefficient is one.
+The [Lean theorem](StanleyConj/ShiftedStrongStanley.lean) gives one factor
+per cell, exactly $|\lambda|$ upper hooks and $|\mu|+|\nu|$ lower hooks.
+[Monic multiplication](StanleyConj/ShiftedNormalization.lean) gives the
+denominator $H_\mu H_\nu$ in the change of basis. Repeating $H_\mu$ as
+printed would give a false test, already for the triple ((2),(1),(2)).
+
+The [barred-tableau argument](StanleyConj/ShiftedMolev.lean) forces the
+size defect to be zero or one. In defect zero the ordinary theorem applies.
+In defect one the three shapes have a unique common removable box, and
+[deleting it](StanleyConj/ShiftedSchurCut.lean) gives an ordinary
+multiplicity-one triple. The converse holds as well.
+
+The [Jack deletion identity](StanleyConj/ShiftedJackCut.lean) works at
+arbitrary multiplicity with a common corner in defect one. A finite
+difference and vertical Pieri give the hook ratios along its row and column.
+[Simultaneous prescription](StanleyConj/ShiftedAssignment.lean) puts all
+denominator factors into one ordinary diagram. Restore the corner with
+two lower input hooks and one upper output hook.
+
+The [proof note](notes/shifted_strong_stanley.md) gives the identity and
+the incidence calculation. The [ten admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
+are Molev’s double Schur rule, Lassalle’s shift and the eight inputs of
+ordinary Stanley 8.5. The shift alone now suffices for the degree bound,
+the integral-basis expansion and agreement in top degree. The interpolation
+proof of Laurent integrality still uses Naqvi–Sahi–Sergel.
 
 ## Jack and Macdonald polynomials
 
@@ -881,7 +987,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 ## What remains open or unformalized
 
 * The general form of Stanley's Conjecture 8.3, Mickler's general structure conjecture
-  (Conjecture 1.7) and [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
+  (Conjecture 1.7) and the general form of [Ben Dali–D'Adderio's Conjecture 3](https://arxiv.org/abs/2404.03904v2)
   remain open.
 * Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
 * Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not

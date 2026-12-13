@@ -156,13 +156,13 @@ theorem bddPair_eq_macPair_div {F : Type*} [Field F] (q t : F) (P : YoungDiagram
 
 open JackLimit
 
-/-- For any Macdonald and Jack families and every partition triple, one `f ∈ ℚ[α,γ]`
-represents the normalized Macdonald pairing and satisfies `f(α,0) = ⟨J_μ J_ν, J_λ⟩_α`.
+/-- For every triple and any monic Macdonald and Jack families, the normalized pairing
+has a representative `f ∈ ℚ[α,γ]` with `f(α,0) = ⟨J_μ J_ν, J_λ⟩_α`. When `N = |μ|+|ν| = |λ|`,
+the Jack limit gives divisibility of `G(1+αγ,1+γ)` by `γ^(2N)` and identifies the constant
+term of the quotient. Mismatched sizes give zero. The coefficient signs are a separate claim.
 
-We use the normalization in H. Ben Dali and M. D'Adderio, *Macdonald characters from a new
-formula for Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/abs/2404.03904v2),
-equations (35)–(36), p. 18. Applying the Jack limit to the pairing proves the specialization
-and gives the divisibility needed to remove the denominator. -/
+H. Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for Macdonald
+polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=18), (35)–(36), p. 18. -/
 theorem bddPair_polynomial_with_jack_specialization
     {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonaldP macQ macT Q)
     {P : YoungDiagram → SymFun K} (hP : IsJackP jackAlpha P) (μ ν lam : YoungDiagram) :
