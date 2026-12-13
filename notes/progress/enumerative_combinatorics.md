@@ -169,6 +169,22 @@ with `#sorry_deps`. The shifted theorem adds Molev and Lassalle to the
 six ordinary inputs. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
 passed.
 
+## Integration with the documentation branches
+
+The integration at `93a1bf2` includes #29 and the README layout from #30.
+The [smoothness guide](../smoothness_horn_resolvent.md) uses the same
+reference to the published inputs as #16. The [API builder](../../scripts/build_docs.py)
+routes the eight direct EnumerativeCombinatorics imports to their Lean
+sources at the revision in `lake-manifest.json`. It checks that each
+file exists in the package before writing its redirect. The Mathlib
+documentation only covers the other imports.
+
+After building the library, run `python3 scripts/build_docs.py` with
+the pinned doc-gen4 binary and a new output directory. Check the
+redirect for `docs/EnumerativeCombinatorics/Definitions.html` against
+the package revision. The guide links to the updated proof reports
+and can be combined with the [expanded index in #31](https://github.com/ryanmickler/StanleyConjecture/pull/31).
+
 ## Handoff
 
 The [six remaining inputs](smoothness_clifford.md#remaining-admissions)

@@ -112,11 +112,22 @@ def build(docgen: Path, work: Path, site: Path) -> None:
             raise SystemExit(f"Missing module or GitHub source link for {name}")
 
     # doc-gen4 uses relative URLs for imports in the HTML and the index.
-    # Forward dependency pages to the hosted API without copying Mathlib.
+    # Mathlib's API does not include the EnumerativeCombinatorics modules.
+    # Send their imports to the exact sources used by this build.
+    manifest = json.loads(Path("lake-manifest.json").read_text(encoding="utf-8"))
+    ec = next(pkg for pkg in manifest["packages"] if pkg["name"] == "EnumerativeCombinatorics")
+    ec_source = f"{ec['url'].removesuffix('.git')}/blob/{ec['rev']}/"
     external = index["modules"].keys() - modules
     for name in external:
-        path = name.replace(".", "/") + ".html"
-        redirect(api / path, "https://leanprover-community.github.io/mathlib4_docs/" + path)
+        stem = name.replace(".", "/")
+        if name.split(".", 1)[0] == ec["name"]:
+            relative = stem + ".lean"
+            if not (Path(manifest["packagesDir"]) / ec["name"] / relative).is_file():
+                raise SystemExit(f"Missing dependency source for {name}")
+            target = ec_source + relative
+        else:
+            target = f"https://leanprover-community.github.io/mathlib4_docs/{stem}.html"
+        redirect(api / (stem + ".html"), target)
 
     shutil.copytree("docs", site)
     shutil.copytree(api, site / "docs")
