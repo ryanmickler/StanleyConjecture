@@ -13,7 +13,7 @@
   q = 1 + αγ and t = 1 + γ. The coefficient of γ<sup>2N</sup> gives the
   <a href="lean:SymFun.jackPair">integral Jack pairing</a>.</p>
 <p>The same Schur coefficient selects two different arguments. For c = 1 the union
-  correspondence is smooth and its normal weights give the single hook product in
+  correspondence is smooth at the point indexed by T. Its normal weights give the single hook product in
   <a href="#stanley-85">Stanley 8.5</a>. For <span class="formula">ν = (2, 1<sup>k</sup>)</span>
   with c ≥ 2, one product cannot suffice. The <a href="#stanley-83">Jack proof of 8.3</a>
   degenerates a matrix variety. The <a href="#macdonald-hooks">Macdonald proof</a>
@@ -337,8 +337,12 @@
   <p class="guide-formula"><span class="formula">D<sub>a,b</sub> =
     α ∑<sub>0 ≤ i &lt; a</sub> q<sup>i</sup></span>
     <span class="formula">+ q<sup>a</sup> ∑<sub>0 ≤ j &lt; b</sub> t<sup>j</sup>.</span></p>
-  <p>At higher multiplicity the skew shape is a vertical strip in n ≥ 3 columns.
-    The Jack multidegree records only the lowest degree of the numerator.
+  <p>Why do only strips in three or more columns remain? Set q = t = 0 in double
+    Pieri. For a vertical strip in n columns there are n choices of the last box.
+    The longer column subtracts one, so c = n − 1. For a nonvertical shape there is
+    at most one path. Thus <a href="lean:UnionCorr.Hook21.one_lt_lrCoeff_hook21_iff">c ≥ 2
+    exactly for vertical strips in n ≥ 3 columns</a>.</p>
+  <p>The Jack multidegree records only the lowest degree of the numerator.
     For the full numerator we must also account for intersections of components.
     The <a href="repo:notes/bdd_hook_comparison.md#what-changes-in-the-full-numerator">example
     of two planes meeting at the origin</a> shows how subtracting their overlap
