@@ -537,3 +537,71 @@ two-vertex square in §7 of the ambient note. The regular section of
 the hook germ alone does not establish a regular section of its
 ordinary tangent cone in larger sizes. There is no claim of a
 toric degeneration or of a minimal generator at each lattice point.
+
+## Lean formulation of the flow resolution conjecture, 13 December 2026
+
+On `codex/macdonald-flow-polytope`, local code commit
+`b5711f0f9b27079b1ff637b92a26a89582ea03f5` adds
+[MacdonaldFlowResolution](../../StanleyConj/MacdonaldFlowResolution.lean)
+and [MacdonaldFlowCone](../../StanleyConj/MacdonaldFlowCone.lean).
+Import `StanleyConj.MacdonaldFlowCone`, also added to `StanleyConj.lean`.
+The [resolution note, §9](../macdonald_flow_resolution.md) describes
+the quantifiers and the obstruction for individual flows. The
+[tangent-cone checker](../../tools/check_flow_tangent_cone.py) now
+checks integrality before combining distinct direct masks or margins.
+
+`MacdonaldFlow.Supported` is positivity of the ordinary Schur
+coefficient. The two nonemptiness hypotheses are separate.
+`MacdonaldFlow.Cone.FlowResolutionConjecture` and
+`MacdonaldFlow.Cone.AmbientSpaceTheorem` are open Lean propositions.
+The presentation uses the refined equivariant quotient of the actual
+lowest-form ideal and the ambient character from (6) and (10)
+of the [ambient note](../macdonald_flow_tangent_cone.md).
+The resolution has polynomial-linear maps, exactness in each refined
+weight, direct slots acting by exterior shifts on generator lists,
+and prescribed signed sums over fibres. A fibre fixes the direct
+mask and the two total margins. The higher-rank grouping and exterior
+condition are proposed in this commit.
+
+The principal proved consequences are
+
+* `MacdonaldFlow.FreeTerms.Resolution.kPoly_eq_sum` and
+  `MacdonaldFlow.FreeTerms.Resolution.kEval_eq_sum` compute the
+  K-polynomial and its specialization from exactness.
+* `MacdonaldFlow.fibre_injective_one` shows that the one-vertex
+  fibres distinguish individual routings.
+* `MacdonaldFlow.Cone.RealizesWeights.integral_fibre` derives
+  an integral torus Laurent representative from each fibre identity.
+* `MacdonaldFlow.Cone.ambientSpaceTheorem_of_flowResolutionConjecture`
+  proves the implication under the stated conjecture. No Macdonald
+  word comparisons or Haiman inputs enter the implication.
+
+`lake build StanleyConj.MacdonaldFlowResolution`,
+`lake build StanleyConj.MacdonaldFlowCone` and `lake build` passed.
+`bash tools/check_layers.sh` reported zero offending imports.
+`python3 -B scripts/sorry_report.py --strict` passed with the
+existing 17 admissions, 14 cited and 3 published with our part.
+The following targeted audit reported only `propext`, `Classical.choice`
+and `Quot.sound`, with empty admission lists for all 13 theorems.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowCone/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Supported.size supported_iff_tableau_count endpointSum_eq_prefactor_mul fibre_injective_one FreeTerms.Resolution.hilb_eq_sum FreeTerms.Resolution.kPoly_eq_sum FreeTerms.Resolution.kEval_eq_sum Cone.Presentation.positive Cone.sum_fibreSum Cone.RealizesWeights.integral_fibre Cone.ambientIdentity_of_resolution Cone.AmbientIdentity.endpointSum_eq Cone.ambientSpaceTheorem_of_flowResolutionConjecture
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
+
+`python3 -B tools/check_flow_tangent_cone.py --size 13` passed.
+The square has 4,624 fibres over 85 pairs of through margins.
+Individual paths have poles at $t=-q$, while every fibre passed
+exact integral Laurent division. The earlier shape and endpoint
+ranges above still pass. `python3 -B tools/check_flow_plucker_resolution.py`
+also passed, including the 865-term comparison.
+
+The next step is to construct generator lists and differentials
+for the square that satisfy the stated exterior and fibre conditions.
+The exact division check alone establishes neither existence nor
+exactness of the complex. The written three-corner construction has
+yet to be implemented in Lean.
