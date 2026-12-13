@@ -152,6 +152,8 @@ import StanleyConj.ZetaLinkTable
 import StanleyConj.S6Defs
 import StanleyConj.S6Wedge
 import StanleyConj.S6Plucker
+import StanleyConj.S6Gr36ConeResolution
+import StanleyConj.S6Gr36Selection
 import StanleyConj.S6Hilbert
 import StanleyConj.S6Symmetry
 import StanleyConj.S6GeomDefs

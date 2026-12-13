@@ -1,4 +1,4 @@
-import StanleyConj.Gr36Presentation
+import StanleyConj.S6Gr36Presentation
 
 /-!
 # The initial module for the Plücker ideal

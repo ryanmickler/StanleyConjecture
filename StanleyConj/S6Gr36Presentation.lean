@@ -1,4 +1,4 @@
-import StanleyConj.Gr36Quadrics
+import StanleyConj.S6Gr36Quadrics
 import StanleyConj.Gr36Schreyer
 
 /-!
@@ -39,7 +39,7 @@ theorem mem_pairExp (p : Pair) (i : Col) :
   split_ifs <;> simp_all [eq_comm]
 
 /-- Both variables in an ordered bad pair can be removed simultaneously. -/
-private theorem pair_le {d : Exp} {i j : Fin 20} (hlt : i < j)
+theorem pair_le {d : Exp} {i j : Fin 20} (hlt : i < j)
     (hi : col i ∈ d.support) (hj : col j ∈ d.support) : pairExp (i, j) ≤ d := by
   have hne := col_injective.ne hlt.ne
   have hi' : 1 ≤ d (col i) := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hi)

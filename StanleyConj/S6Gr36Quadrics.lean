@@ -1,4 +1,4 @@
-import StanleyConj.Gr36Standard
+import StanleyConj.S6Gr36Standard
 
 /-!
 # The 35 straightening rules for Gr(3,6)
