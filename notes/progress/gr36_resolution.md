@@ -1,0 +1,65 @@
+# Plücker resolution for Gr(3,6)
+
+On `codex/gr36-resolution` from `696deac`, the goal is a minimal free
+resolution over the 20-variable complex polynomial ring with six label
+weights. This effort owns `StanleyConj/Gr36*.lean`, `tools/*gr36*`,
+`notes/gr36*.md` and this note in the gr36-resolution worktree.
+
+Gruson, Sam and Weyman,
+[*Moduli of Abelian varieties, Vinberg θ-groups, and free resolutions*,
+arXiv:1203.2575v2, §6.3, pp. 30–31](https://arxiv.org/pdf/1203.2575v2#page=30),
+give the characteristic-zero partitions and Betti table immediately before
+Remark 6.11. The displays give no proof there. Row i and column j mean
+shift i + j in homological degree j. The calculation in
+`696deac:notes/macdonald_flow_resolution.md`, §§5–7, gives a separate
+character comparison.
+
+## Checked in Lean
+
+* `StanleyConj.Gr36Standard` uses `UnionCorr.S6.plT` with unsigned minors.
+  `Gr36.mem_coneIdeal_iff` identifies the kernel with the vanishing ideal
+  of decomposable three-vectors. `Gr36.standard_independent` uses the
+  leading diagonal of each minor. A chain of triples is recovered by
+  successively taking the minimum in each row.
+* `StanleyConj.Gr36Quadrics` numbers increasing triples from 0 to 19 in
+  lexicographic order. `Gr36.pull_quad` proves the 35 straightening
+  identities by polynomial arithmetic. Every incomparable product has a
+  rule. Each replacement strictly decreases the additive cost whose value
+  on one triple is 144 minus the square of its label sum.
+* `StanleyConj.Gr36Presentation` proves `Gr36.range_first` and
+  `Gr36.first_exact` by straightening and independence, in all degrees.
+  `Gr36.quad_weight` and `Gr36.quad_homogeneous` give the six label weights
+  and ordinary degree two. `Gr36.first_minimal` proves that every syzygy
+  has zero constant terms by taking the coefficients of the 35 bad pairs.
+  `Gr36.Starts.onto` and `Gr36.Starts.exact_zero` apply to any reindexing
+  of this row in a tower.
+* `StanleyConj.Gr36Schreyer` proves `Gr36.Schreyer.earlier_of_relation`,
+  `Gr36.Schreyer.exact_of_covers` and `Gr36.Schreyer.Tower.Certificate.exact`.
+  For a nonzero relation, a term with largest product lead and largest
+  column index among ties must cancel with a contribution from an earlier
+  column. A next lead dividing the lcm quotient on the later column
+  therefore permits reduction. Well-founded induction proves exactness
+  for arbitrary polynomial vectors. The finite tower theorem assumes
+  specified leads, relations, pair coverage, distinct final positions
+  and zero ranks above the bound.
+
+## Checks and remaining work
+
+`lake build StanleyConj.Gr36Presentation` passed including the other three
+modules on Lean 4.34.0-rc2. To audit these results run
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.Gr36Presentation/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in standard_independent mem_coneIdeal_iff pull_quad range_first quad_weight quad_homogeneous first_minimal constantCoeff_quad first_exact Starts.onto Starts.exact_zero Schreyer.earlier_of_relation Schreyer.exact_of_covers Schreyer.Tower.Certificate.exact
+do
+  printf '#print axioms Gr36.%s\n#sorry_deps Gr36.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
+
+The audit gave only `propext`, `Classical.choice` and `Quot.sound` and no
+transitive admissions. The presentation and generic Schreyer theorem are
+proved. The length-ten certificate has yet to be instantiated. Next check
+the initial order and column leads, then the higher matrices. The passage
+to minimal terms and the identification of their graded characters remain
+separate proof obligations. No character calculation supplies exactness.
