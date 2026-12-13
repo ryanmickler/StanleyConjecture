@@ -59,7 +59,39 @@ done
 
 The audit gave only `propext`, `Classical.choice` and `Quot.sound` and no
 transitive admissions. The presentation and generic Schreyer theorem are
-proved. The length-ten certificate has yet to be instantiated. Next check
-the initial order and column leads, then the higher matrices. The passage
+proved. The length-ten certificate has yet to be instantiated. The initial
+order and column leads are checked below. The higher matrices are open. The passage
 to minimal terms and the identification of their graded characters remain
 separate proof obligations. No character calculation supplies exactness.
+
+## Starter Gröbner basis
+
+The presentation and general tower results above are at
+`dcd514a2ea208cb8cba281efbbdaaf375915a63c`. Import
+`StanleyConj.Gr36Order` for the rank-one starter data `Gr36.o`,
+`Gr36.g` and `Gr36.l`. The key type `Gr36.Γ` is well founded. Compare
+total degrees, then compare the sorted variable lists lexicographically,
+with the larger list leading. At equal degrees the first index with
+unequal multiplicities has fewer occurrences on the larger side.
+Counting all entries other than that index realizes this comparison by
+an additive vector with natural entries.
+
+`Gr36.quad_leads` proves that each column has the stated lead.
+`Gr36.mem_range_g` identifies the range with the cone ideal in the unique
+coordinate. `Gr36.not_standard_of_leads` cancels the largest nonstandard
+monomial while preserving any larger standard term. Strict decrease and
+standard independence exclude a standard lead. Consequently
+`Gr36.quad_groebner` proves that every leading term in the range is
+divisible by one of the 35 specified terms.
+
+`lake build StanleyConj.Gr36Order` passed. The audit below gave only the
+three standard axioms and no transitive admissions.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.Gr36Order/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in quad_leads mem_range_g not_standard_of_leads quad_groebner
+do
+  printf '#print axioms Gr36.%s\n#sorry_deps Gr36.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
