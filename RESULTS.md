@@ -9,6 +9,7 @@ lists the axioms, named hypotheses, and transitive admissions of the highlighted
 - [Canonical hook counts](#canonical-hook-counts)
 - [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
 - [Rectangular Jack pairings and unions](#rectangular-jack-pairings-and-unions)
+- [Shifted Jack coefficients](#shifted-jack-coefficients)
 - [Shifted Macdonald coefficients](#shifted-macdonald-coefficients)
 - [The Petersen sum](#the-petersen-sum)
 - [Union correspondence and geometric symmetry](#union-correspondence-and-geometric-symmetry)
@@ -169,6 +170,23 @@ the corresponding weight-zero diagram. These Lean theorems have **no `sorry` dep
 
 [Rectangular output, hook conventions, and citations](HIGHLIGHTS.md#jack-pairings-with-rectangular-output).
 [Rectangular union and windowing](HIGHLIGHTS.md#union-with-a-rectangle).
+
+## Shifted Jack coefficients
+
+The [shifted strong Stanley theorem](StanleyConj/ShiftedStrongStanley.lean)
+proves [Alexandersson–Mickler, v3, Conjecture 4.1](https://arxiv.org/pdf/2309.13870v3#page=23)
+with the monic product convention. Its [eight published inputs](notes/progress/shifted_strong_stanley.md#published-inputs)
+include the six used for ordinary Stanley 8.5.
+The [normalization proof](StanleyConj/ShiftedNormalization.lean) explains
+the two distinct input factors in the denominator and checks a counterexample
+to the repeated factor in the displayed change of basis.
+
+| Result | Scope |
+| --- | --- |
+| [Shifted Schur classification](StanleyConj/ShiftedSchurCut.lean) | At positive defect, multiplicity one is equivalent to defect one with a common removable box and ordinary multiplicity one after deleting it. |
+| [Shifted Jack deletion](StanleyConj/ShiftedJackCut.lean) | The pairing identity holds for every multiplicity at defect one with a common removable box. |
+| [Simultaneous prescription](StanleyConj/ShiftedAssignment.lean) | At ordinary multiplicity one, the hooks in the row and column of any common addable box can be prescribed in a single Jack and Macdonald diagram. |
+| [Laurent integrality](StanleyConj/ShiftedJackMain.lean) | Two proofs for every triple, with disjoint cited inputs. General coefficientwise nonnegativity remains open. |
 
 ## Shifted Macdonald coefficients
 

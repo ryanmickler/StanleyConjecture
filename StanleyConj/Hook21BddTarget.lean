@@ -63,17 +63,17 @@ theorem bddNonneg_hook21_of_lShaped
     BddNonneg (bddPair macQ macT P μ (hook21 k) lam) :=
   bddNonneg_hook21_of_lShaped_of_window BddHook21Window_holds hP hL
 
-/-- **Ben Dali–D'Adderio, Conjecture 3 for `ν = (2,1^k)`.** For all
-`μ, λ`, all `k ≥ 0` and every monic Macdonald family, the pairing of
-the three integral forms divided individually by `(1-t)^size` has
-coefficients in `ℕ` after `q = 1 + αγ` and `t = 1 + γ`. The coefficient
-of `γ^0` is Stanley's integral Jack pairing. If sizes disagree, the
-witness may be taken to be zero.
+/-- **Ben Dali–D'Adderio, Conjecture 3 for `ν = (2,1^k)`.** For every monic Macdonald
+family and all `μ, λ, k` with `N = |λ| = |μ| + k + 2`, the integral pairing `G` satisfies
+`G(1+αγ,1+γ) / γ^(2N) ∈ ℕ[α,γ]`. Its coefficient of `γ^0` is Stanley's integral Jack
+pairing. At Schur multiplicity greater than one, the balanced expansion proves the
+signs for every power of `γ` without admissions. The small-multiplicity proof uses
+eight cited results. When sizes disagree the pairing is zero.
 
 Ben Dali and D'Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=19),
-Conjecture 3, p. 19. The restriction to this hook family follows from
-the balanced expansion and the multiplicity-zero and one cases. -/
+(35)–(36) and Conjecture 3, pp. 18–19. Dividing each integral form by
+`(1-t)^size` gives the divisor `γ^(2N)` in matching degree. -/
 theorem bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds :
     bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k :=
   HookFan.bdd_hook21_of_expansion HookFan.WindowExpansion_holds

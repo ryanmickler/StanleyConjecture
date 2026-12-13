@@ -160,6 +160,25 @@ and three more published statements. Their Lean formulations appear in the linke
 | [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) detect transversality and give a space of dimension equal to the coefficient. |
 | [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) preserves multiplicity one. |
 
+#### The power-sum presentation over a field of characteristic zero
+
+For the Jack and Macdonald functions we use $\text{SymFun}(F) := F[p_1,p_2,\ldots]$,
+with $F=\mathbb Q(\alpha)$ or $F=\mathbb Q(q,t)$. Axiom Math defines
+[$\Lambda_{F}$](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L4810-L4814)
+as the ring of bounded-degree symmetric series in the variables $x_i$.
+For every field $F$ of characteristic zero,
+[`SymFun.seriesEquiv F`](StanleyConj/SymFunComparison.lean) is the $F$-algebra isomorphism
+
+$$ \Phi_{F}: F[p_1,p_2,\ldots]\longrightarrow\Lambda_{F},\qquad p_k\longmapsto\sum_{i\geq 0}x_i^k. $$
+
+It preserves the Hall scalar product and sends the Jacobi–Trudi determinant
+to the Schur function defined by semistandard tableaux. For a partition $\rho$
+with $m_k$ parts of size $k$, put $p_\rho:=\prod_k p_k^{m_k}$ and
+$z_\rho:=\prod_k k^{m_k}m_k!$. The inverse is determined by
+[`SymFun.coeff_seriesEquiv_symm`](StanleyConj/SymFunComparison.lean).
+
+$$ [p_\rho]\,\Phi_{F}^{-1}(f)=\frac{\langle\Phi_{F}(p_\rho),f\rangle_{\text{Hall}}}{z_\rho}. $$
+
 #### Classical Littlewood–Richardson coefficients
 
 The definition [`lrCoeff μ ν lam`](StanleyConj/Schur.lean) is
@@ -210,6 +229,9 @@ $$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bi
 The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
 The [coefficient table](notes/bdd_hook_comparison.md#six-hooks-and-four-coefficients)
 shows the other three powers of $\gamma$ required for BDD in this example.
+[Simultaneous inversion](notes/bdd_hook_comparison.md#what-the-jack-term-determines)
+recovers the linear coefficient from the Jack pairing and the three shapes.
+The quadratic coefficient needs additional information in general.
 [Polynomiality and specialization](#polynomiality-for-all-triples) hold for
 all triples. The library leaves general nonnegativity open.
 
@@ -707,6 +729,37 @@ have disjoint [published inputs admitted in Lean](StanleyConj/ShiftedJackCited.l
   Each nonempty input contributes at least one power of α after clearing its
   denominator. This proves the stronger exponent bound directly.
 
+### The shifted strong Stanley conjecture
+
+**Proved up to eight cited results.** [Alexandersson–Mickler, v3,
+Conjecture 4.1, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23)
+asks for a hook product when the monic shifted Schur coefficient is one.
+The [Lean theorem](StanleyConj/ShiftedStrongStanley.lean) gives one factor
+per cell, exactly $|\lambda|$ upper hooks and $|\mu|+|\nu|$ lower hooks.
+[Monic multiplication](StanleyConj/ShiftedNormalization.lean) gives the
+denominator $H_\mu H_\nu$ in the change of basis. Repeating $H_\mu$ as
+printed would give a false test, already for the triple ((2),(1),(2)).
+
+The [barred-tableau argument](StanleyConj/ShiftedMolev.lean) forces the
+size defect to be zero or one. In defect zero the ordinary theorem applies.
+In defect one the three shapes have a unique common removable box, and
+[deleting it](StanleyConj/ShiftedSchurCut.lean) gives an ordinary
+multiplicity-one triple. The converse holds as well.
+
+The [Jack deletion identity](StanleyConj/ShiftedJackCut.lean) works at
+arbitrary multiplicity with a common corner in defect one. A finite
+difference and vertical Pieri give the hook ratios along its row and column.
+[Simultaneous prescription](StanleyConj/ShiftedAssignment.lean) puts all
+denominator factors into one ordinary diagram. Restore the corner with
+two lower input hooks and one upper output hook.
+
+The [proof note](notes/shifted_strong_stanley.md) gives the identity and
+the incidence calculation. The [eight admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
+are Molev’s double Schur rule, Lassalle’s shift and the six inputs of
+ordinary Stanley 8.5. The shift alone now suffices for the degree bound,
+the integral-basis expansion and agreement in top degree. The interpolation
+proof of Laurent integrality still uses Naqvi–Sahi–Sergel.
+
 ## Jack and Macdonald polynomials
 
 All proved, with no `sorry`:
@@ -959,7 +1012,7 @@ reads the Lean definitions and checks 21 row-branch and 30 column-branch instanc
 
 ## What is left as `sorry`
 
-Of the 20 declarations, 17 are external results and three include arguments from our notes.
+Of the 21 declarations, 18 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.

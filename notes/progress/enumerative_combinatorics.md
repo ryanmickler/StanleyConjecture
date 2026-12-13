@@ -50,6 +50,38 @@ The last step proves the first inequality of Gutschwager,
 [*Generalised Stretched Littlewood-Richardson Coefficients*, v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
 Conjugation gives the second because multiset union of rows adds column lengths.
 
+## The coefficient fields of the Jack and Macdonald functions
+
+Commit `de982e4aae0a8b5cff8e10520af015acb590e18a` adds
+[`StanleyConj.SymFunComparison`](../../StanleyConj/SymFunComparison.lean).
+We keep `SymFun F` as the polynomial ring in power sums. For every field
+of characteristic zero, `SymFun.seriesEquiv F` is an algebra isomorphism
+from that ring to `EnumerativeCombinatorics.symmetricFunctions F`.
+`SymFun.seriesEquiv_rat` identifies its rational specialization with
+`SymFun.powerSumEquiv`. No parameter or integral normalization changes.
+
+`SymFun.map_hallInner` shows that the Hall pairing of a symmetric series
+with a second series commutes with a change of coefficients. Each Gram
+matrix is invertible over the original ring, and the degree bound on the
+first series makes the sum finite. Thus Stanley, Proposition 7.9.3, (7.34),
+p. 306, extends from ℚ to the parameter fields.
+`SymFun.hallInner_seriesEquiv` identifies the Hall forms.
+`SymFun.coeff_seriesEquiv_symm` extracts each coefficient by pairing
+with the corresponding power sum and dividing by its norm. This proves
+injectivity. Newton's identities give all complete functions in the image.
+These generate by [Stanley, Corollary 7.6.2, p. 297](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/SymmetricFunction/Omega/Involution.lean#L198-L205).
+Jacobi–Trudi with empty inner shape gives `SymFun.seriesEquiv_schur`.
+
+```lean
+import StanleyConj.SymFunComparison
+import StanleyConj.Jack
+import StanleyConj.Macdonald
+
+#check SymFun.seriesEquiv (RatFunc ℚ)
+#check SymFun.seriesEquiv QQt
+#check (SymFun.seriesEquiv QQt).symm
+```
+
 ## Smoothness, the canonical diagram and the hook theorem
 
 Commit `38dd785d40711de1f14b3f7d69475e65c4eb70c1` replaces the two
@@ -112,6 +144,30 @@ and API index, and the dependency snapshot.
   `UnionCorr.StanleySmooth.Honeycomb.Cuts.positive` and the final products.
   The coefficient bound and cut positivity have no admissions.
   All 103 distinct Lean names in `scripts/docs_index.html` passed `#check`.
+
+## Verification over the parameter fields
+
+`lake build StanleyConj.SymFunComparison` and `lake build` passed at
+`de982e4`. The kernel replay `lake env leanchecker -v StanleyConj.SymFunComparison`
+passed. Lean elaborated the equivalence over `RatFunc ℚ` and `QQt` and
+checked a round trip in each field. The 18 public declarations in the
+module have no transitive admissions. `#print axioms` and `#sorry_deps`
+reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+After integrating [#27](https://github.com/ryanmickler/StanleyConjecture/pull/27)
+and [#29](https://github.com/ryanmickler/StanleyConjecture/pull/29) through
+`284fafc`, the full build passed all 9,544 jobs. The audit and layer checks
+passed. `python3 scripts/sorry_report.py --strict` on the build log classified
+21 direct admissions, 18 external and three published with a local argument.
+`lake env lean scripts/Highlights.lean` reproduced all 184 entries in
+`scripts/highlights.expected`. Twelve results from the integrated base
+lose exactly the two Gutschwager dependencies. These include
+`ShiftedJack.Incidence.simultaneous` and the
+[shifted strong Stanley theorem](shifted_strong_stanley.md#published-inputs).
+We also checked their six and eight transitive admissions respectively
+with `#sorry_deps`. The shifted theorem adds Molev and Lassalle to the
+six ordinary inputs. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
+passed.
 
 ## Handoff
 
