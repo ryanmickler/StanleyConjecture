@@ -221,7 +221,7 @@ import StanleyConj.WGAIdeal
 import StanleyConj.WGACor44
 import StanleyConj.WGAAssembly
 import StanleyConj.WindowDEval
-import StanleyConj.MacdonaldFlowCuts
+import StanleyConj.MacdonaldFlowClearing
 import StanleyConj.ZetaTarget
 import StanleyConj.TangentSpaceProof
 import StanleyConj.NatPoly
