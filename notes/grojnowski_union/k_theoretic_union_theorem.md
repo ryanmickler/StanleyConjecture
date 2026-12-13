@@ -7,7 +7,7 @@ The union correspondence note (`union_correspondence_note.tex`, commit `a0b4982`
 The note and the Lean files call it Statement F_K. Grojnowski announced the cohomological
 version in 1996, and it strongly suggests the K-theoretic one. We claim no credit for the
 theorem beyond this: as far as our searches found, the union note is the first place where
-the K-theoretic version is stated. See
+the K-theoretic product is identified with multiplication of symmetric functions. See
 [Grojnowski's theorem and the K-theoretic version](#grojnowskis-theorem-and-the-k-theoretic-version).
 
 ## The statement
@@ -72,17 +72,25 @@ induced by the dual structure sheaf of the union correspondence.
 
 Grojnowski, *Instantons and affine algebras I: the Hilbert scheme and vertex operators*,
 Math. Res. Lett. 3 (1996), 275–291 ([arXiv:alg-geom/9506020](https://arxiv.org/abs/alg-geom/9506020)),
-§3, defines the union correspondence for a smooth surface $X$. He states that it is
-Lagrangian (Lemma 1), that its class defines a product on the homology of the Hilbert
-schemes, and that this product makes it a commutative and cocommutative Hopf algebra
-(Theorem 2, pp. 282–283), identified with a Fock space (Theorem 7, p. 285). The paper is an
-announcement. It gives no proof, and no longer version has been found. Costello and
-Grojnowski, *Hilbert schemes, Hecke algebras and the Calogero–Sutherland system*,
-[arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), §6.1, Theorem 6.1.1, restate
-the product and credit it to Grojnowski, without proof. Mozgovoy,
-[arXiv:2612.06115v1](https://arxiv.org/abs/2612.06115v1), proof of Theorem 1.4, uses the
-equivariant form $p_\lambda\star p_\mu=p_{\lambda\cup\mu}$ on Nakajima monomials and cites
-Grojnowski §3.
+§3, defines the union correspondence for a smooth projective surface $X$ and states that it
+is Lagrangian (Lemma 1). Its class defines a product on $\bigoplus_n H(\mathrm{Hilb}^n X)$
+for any of the "reasonable" cohomology theories of his §2, a list that includes ordinary
+cohomology and topological K-theory. Theorem 2 (pp. 282–283) states that this product and
+the dual coproduct make the sum a commutative and cocommutative Hopf algebra. The remark
+after it proposes to prove this on the symmetric product stacks, whose theory is
+essentially the $S_n$-equivariant K-theory of $X^n$, and footnote 3 states the
+corresponding Fock space structure on $\bigoplus_n K_{S_n}(X^n)$. The identification with a
+Fock space, and so with symmetric functions, is stated only in cohomology (Proposition 6 and
+Theorem 7, p. 285, with middle-degree Borel–Moore homology when $X$ is affine). The paper is
+an announcement. It gives no proofs, and no longer version has been found.
+
+The cohomological statement is repeated without proof by Lehn
+([arXiv:math/9803091](https://arxiv.org/abs/math/9803091), Introduction, p. 2), by Costello
+and Grojnowski ([arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), §6.1,
+Theorems 6.1.1–6.1.2, credited to Grojnowski), and by Mozgovoy
+([arXiv:2612.06115v1](https://arxiv.org/abs/2612.06115v1), proof of Theorem 1.4, p. 8), who
+uses the equivariant form $p_\lambda\star p_\mu=p_{\lambda\cup\mu}$ on Nakajima monomials
+and cites Grojnowski §3.
 
 **The Grojnowski union theorem.** For the plane, in equivariant cohomology, with the
 fixed-point classes identified with Jack polynomials, Grojnowski's product statement is
@@ -90,27 +98,58 @@ Statement F of the union note. We call it the Grojnowski union theorem. The note
 in Appendix A. In Lean it is [`UnionCorr.statementF`](../../StanleyConj/UnionJackTheorem.lean),
 proved from two admitted inputs, the product of stratum classes (Theorem A.2 of the note)
 and Nakajima's fixed-point formula for Jack polynomials (Theorem A.6). Its consequence for
-Jack pairings, $g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]$, is `UnionCorr.unionJack`.
+Jack pairings, $g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]$, is `UnionCorr.unionJack`. No
+proof of the equivariant statement for the plane has been found in print. The nearest proved
+result found is in Chávez Sarmiento, *The Hilbert–Chow algebra of a proper surface and
+Grojnowski calculus*, Harvard doctoral dissertation (2024). For the Chow groups of the
+Hilbert schemes of a proper surface, without a torus action, it proves that the union
+product is associative, commutative and unital (Theorem 2.3.1), and that the classes
+attached to a curve give a ring homomorphism from symmetric functions (Theorem 3.4.2).
 
-**K-theory.** Grojnowski's footnote 3 states a Hopf structure on the equivariant K-theory
-of the symmetric products, where the product is induction from $S_r\times S_s$ to
-$S_{r+s}$ (proved by Wang, [arXiv:math/9907151](https://arxiv.org/abs/math/9907151)). To
-move this product to the Hilbert schemes one needs the kernel of the induction functor
-under the equivalence of Bridgeland, King and Reid and Haiman. Cautis and Licata,
-[arXiv:1009.5147](https://arxiv.org/abs/1009.5147), §8.2, say that this kernel is not known
-when both factors have more than one point. The case $s=1$ is in print in K-theory, with
-other normalizations (Schiffmann and Vasserot, arXiv:0905.2555, Lemma 4.3 and Corollary 4.4;
-Feigin and Tsymbaliuk, arXiv:0904.1679, Lemma 6.5).
+**K-theory.** Taken literally, Grojnowski's Theorem 2 makes the topological K-theory of the
+Hilbert schemes of a projective surface a Hopf algebra through the union correspondence. It
+says nothing about equivariant K-theory of the Hilbert schemes of the plane or about
+Macdonald polynomials, and it does not identify the product with multiplication of
+symmetric functions. Haiman identifies the equivariant K-theory of each $H_n$ with the
+symmetric functions of degree $n$, sending the class of $I_\mu$ to the modified Macdonald
+polynomial, one $n$ at a time and with no product between different $n$ (Haiman,
+*Combinatorics, symmetric functions and Hilbert schemes*, Current Developments in
+Mathematics 2002, §5.4.3).
+
+On the symmetric product side the product is induction from $S_r\times S_s$ to
+$S_{r+s}$, as in Grojnowski's footnote 3. Wang ([arXiv:math/9907151](https://arxiv.org/abs/math/9907151))
+and Krug ([arXiv:1501.07253](https://arxiv.org/abs/1501.07253)) prove this structure there.
+Moving it to the Hilbert schemes needs the kernel of the induction functor under the
+equivalence of Bridgeland, King and Reid and Haiman. That kernel is described as unknown or
+open by Wang ([arXiv:math/9912104](https://arxiv.org/abs/math/9912104), Remark 14), by
+Cautis and Licata ([arXiv:1009.5147](https://arxiv.org/abs/1009.5147), §8.2, when both
+factors have more than one point), and by Krug ([arXiv:1405.1006](https://arxiv.org/abs/1405.1006),
+§1.3, and [arXiv:1612.04348](https://arxiv.org/abs/1612.04348), Remark 3.12). The case $s=1$
+is in print in K-theory, with other normalizations (Schiffmann and Vasserot, arXiv:0905.2555,
+Lemma 4.3 and Corollary 4.4; Feigin and Tsymbaliuk, arXiv:0904.1679, Lemma 6.5).
+Multiplication by a power sum is realized through flag correspondences (Neguț,
+arXiv:1209.4242) and through the elliptic Hall algebra (Schiffmann and Vasserot,
+Proposition 4.10), not through the union correspondence. Zhou
+([arXiv:1803.06080](https://arxiv.org/abs/1803.06080), Problem 4, pp. 55–56) expects a
+quantized form of the work of Costello and Grojnowski to describe the equivariant K-theory
+of the Hilbert schemes of the plane.
 
 Theorem F.1 of the union note identifies the kernel of the restriction functor with the
 structure sheaf of $\mathfrak L_{r,s}$ and shows that $\mathfrak L_{r,s}$ is Cohen–Macaulay.
-Theorem F.2 deduces the K-theoretic statement above by passing to adjoints. The searches of
-6 and 9 December 2026 found neither statement in print for $r,s\ge 2$.
+Theorem F.2 deduces the K-theoretic statement above by passing to adjoints.
 
-The cohomological theorem strongly suggests the K-theoretic one, so we do not claim the
-result as ours. We say only that, as far as these searches found, the union note is the
-first place where the K-theoretic version is stated. The name records Grojnowski's
-statement.
+**Credit.** The cohomological theorem strongly suggests the K-theoretic one, so we do not
+claim the result as ours. We say only that, as far as the searches below found, the union
+note is the first place where the union product in the equivariant K-theory of the Hilbert
+schemes of the plane is identified with multiplication of symmetric functions. The name
+records Grojnowski's statement.
+
+**Searches.** Searches on 6, 9 and 13 December 2026 covered the arXiv, forward citations of
+Grojnowski's paper, of Costello and Grojnowski and of Cautis and Licata (through Semantic
+Scholar), and web searches. Grojnowski's Theorem 2, the remark after it and footnote 3 were
+checked in the text on 13 December, and §3 with Lemma 1 on 6 December. The other locations are as read by the search agent. Not
+consulted: Nakajima, *Lectures on Hilbert schemes of points on surfaces* (1999),
+Chapters 8–9, and Qin's book (AMS Surveys 228), of which only a review was read.
 
 ## From the theorem to Claim K
 
@@ -426,12 +465,17 @@ Hall pairing. The vanishing of the derived fibre replaces the finite-jet calcula
 ## Published inputs
 
 These are the two transitive `sorry` dependencies of the theorem, of the coefficient
-theorem, of Claim K and of the vanishing off the union. Only flatness enters the geometric
+theorem, of Claim K and of the vanishing off the union. Haiman's Theorem 1 says that the
+isospectral Hilbert scheme is normal, Cohen–Macaulay and Gorenstein. By the fact recorded
+in his §3.10, a finite morphism onto a smooth scheme of the same dimension is flat exactly
+when its source is Cohen–Macaulay, and §5.1 draws this conclusion for the ordered cover.
+Theorem 6 of the same paper is the isomorphism with the $S_n$-Hilbert scheme, not the
+flatness statement. Only flatness enters the geometric
 trace comparison. The two identifications of jets with cones have no admissions.
 
 | Source | Input in Lean |
 | --- | --- |
-| [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Theorem 1 and §5.1, p. 57](https://arxiv.org/pdf/math/0010246v2#page=57) | [Flatness of the ordered cover over a Hilbert chart](../../StanleyConj/UnionProcesiFreeOpen.lean), `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`. The total space is reduced before base change. Individual fibres can have nilpotents. |
+| [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Theorem 1, §3.8, p. 19](https://arxiv.org/pdf/math/0010246v2#page=19), with [§3.10, p. 24](https://arxiv.org/pdf/math/0010246v2#page=24) and [§5.1, p. 57](https://arxiv.org/pdf/math/0010246v2#page=57) | [Flatness of the ordered cover over a Hilbert chart](../../StanleyConj/UnionProcesiFreeOpen.lean), `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`. The total space is reduced before base change. Individual fibres can have nilpotents. |
 | [Haiman, v2, §3.9, (53), (55)–(56) and Theorem 2, pp. 22–23](https://arxiv.org/pdf/math/0010246v2#page=22) | [The Frobenius series of the monomial fibre is the modified Macdonald function](../../StanleyConj/UnionFKHaimanCited.lean), `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The Hall pairing and the coefficient comparison are proved in Lean. |
 
 For the ambient chart, [the proof of Stacks 00TS](../../StanleyConj/WGASmoothAtRegular.lean)

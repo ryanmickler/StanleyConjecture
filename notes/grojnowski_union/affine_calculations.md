@@ -331,10 +331,10 @@ this, filter by simple modules and resolve a point by imposing its coordinate
 differences successively. Applying the bound to the actual output fibre gives
 `subsingleton_orderedFibreExt_above_dimension`, including at collisions.
 The only size hypothesis on the source module in this argument is finite
-length. Haiman's relative rank and flatness theorem enters the separate
+length. Haiman's flatness of the ordered cover enters the separate
 identification of the universal clusters.
 [Stacks Project, Tag 062F](https://stacks.math.columbia.edu/tag/062F) and
-[Haiman, Theorem 6](https://arxiv.org/pdf/math/0010246v2#page=57).
+[Haiman, Theorem 1 with §3.10](https://arxiv.org/pdf/math/0010246v2#page=19).
 
 [`UnionCycleLocus.lean`](../../StanleyConj/UnionCycleLocus.lean) writes this cycle condition in the polynomial ring of
 the triple chart. For each plane polynomial take its output trace minus the
@@ -462,7 +462,8 @@ repetitions within either block.
 
 The ordered cover has degree `n!` in length `n`. For the geometric
 description, see [Haiman, §3.7, Propositions 3.7.2–3.7.4](https://arxiv.org/pdf/math/0010246v2#page=17)
-and [§5.1, Theorem 6](https://arxiv.org/pdf/math/0010246v2#page=57).
+and [§5.1, p. 57](https://arxiv.org/pdf/math/0010246v2#page=57), where Theorem 1 gives a flat
+family of degree `n!`.
 Lean proves finiteness. The [flatness input](../../StanleyConj/UnionProcesiFreeOpen.lean)
 and base change give flatness of both ordered algebras on the triple chart.
 At every prime, `exists_ordered_free_open` puts them on one principal
@@ -528,8 +529,9 @@ block permutations act on the directions and the Hom, and their finite average
 splits off the invariant summand. The signed sum of coordinate commutators respects
 this splitting and commutes with specialization. When the input product algebra
 is free as well, each dual term is finite projective and the dual boundaries also
-specialize. Haiman supplies the geometric free opens for the prescribed label counts.
-[Haiman, Theorem 6](https://arxiv.org/pdf/math/0010246v2#page=57).
+specialize. Haiman's flatness theorem supplies the geometric free opens for the
+prescribed label counts.
+[Haiman, Theorem 1 with §3.10](https://arxiv.org/pdf/math/0010246v2#page=19).
 
 The zeroth homology comparison needs only the first boundary because its target is
 the last term of a nonnegative chain complex. Tensor right exactness therefore gives

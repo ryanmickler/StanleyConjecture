@@ -304,8 +304,12 @@ of the Hilbert schemes of a surface. Costello and Grojnowski restate it in
 with the fixed points identified with Jack polynomials, this is the **Grojnowski union
 theorem**, Statement F of the union note, which Lean proves as `UnionCorr.statementF` from
 the two admissions of the Jack formula above. The cohomological theorem strongly suggests the
-K-theoretic one, and we claim no credit for the K-theoretic statement. As far as our searches
-found, the union correspondence note is the first place where it is stated. The note,
+K-theoretic one, and we claim no credit for the K-theoretic statement. Grojnowski's Theorem 2
+already gives a Hopf algebra structure on the topological K-theory of the Hilbert schemes of a
+projective surface, but it does not identify the product with multiplication of symmetric
+functions. As far as our searches found, the union correspondence note is the first place
+where the product in the equivariant K-theory of the Hilbert schemes of the plane is
+identified with multiplication of symmetric functions. The note,
 Appendix F, and the Lean files (`UnionFK*`) call it Statement $F_K$.
 [Grojnowski's theorem and the K-theoretic version](notes/grojnowski_union/k_theoretic_union_theorem.md#grojnowskis-theorem-and-the-k-theoretic-version)
 compares the two and lists the searches of the literature.
@@ -331,8 +335,8 @@ compares the two and lists the searches of the literature.
    compute it in two ways.
 4. **A resolution from ordered points.** A point of the isospectral Hilbert scheme is a
    point of $`H_n`$ together with an ordered list of the points of its support, repeated
-   according to multiplicity. The map to $`H_n`$, the ordered cover, has degree $`n!`$, and
-   Haiman's Theorem 1 gives its flatness. On a chart where the ordered algebras of the
+   according to multiplicity. The map to $`H_n`$, the ordered cover, has degree $`n!`$. It is
+   flat because Haiman's Theorem 1 makes its source Cohen–Macaulay. On a chart where the ordered algebras of the
    inputs and the output are free, the Koszul complex of the diagonal of the ordered plane,
    made invariant under the permutations of each input block, is a free resolution of
    $`R_{T}`$ ([ordered complex](StanleyConj/UnionFKLocalRestriction.lean)). This holds also
