@@ -86,11 +86,12 @@ Fock space, and so with symmetric functions, is stated only in cohomology (Propo
 Theorem 7, p. 285, with middle-degree Borel–Moore homology when $X$ is affine). The paper is
 an announcement. It gives no proofs, and no longer version has been found.
 
-**Why this correspondence.** Grojnowski's theorem is what made the union correspondence the
-most likely candidate for a geometric construction of the Littlewood–Richardson
-coefficients. Since its class induces the product of symmetric functions, each coefficient
-should be an invariant of the correspondence at the torus-fixed point of its triple. The
-guide describes this in
+**Why this correspondence.** Since the work on pivot congruences we had imagined some kind
+of union correspondence behind the Littlewood–Richardson coefficients. On 6 December 2026,
+in a conversation with Claude, we took up Grojnowski's correspondence, and his theorem made
+it the most likely candidate. Since its class induces the product of symmetric functions,
+each coefficient should be an invariant of the correspondence at the torus-fixed point of
+its triple. The guide describes this in
 [How the geometry was found](../../HIGHLIGHTS.md#how-the-geometry-was-found).
 
 The cohomological statement is repeated without proof by Lehn
@@ -157,7 +158,8 @@ Grojnowski's.
 **Searches.** Searches on 6, 9 and 13 December 2026 covered the arXiv, forward citations of
 Grojnowski's paper, of Costello and Grojnowski and of Cautis and Licata (through Semantic
 Scholar), and web searches. Grojnowski's Theorem 2, the remark after it and footnote 3 were
-checked in the text on 13 December, and §3 with Lemma 1 on 6 December. The other locations are as read by the search agent. Not
+checked in the text on 13 December, and §3 with Lemma 1 on 6 December. The other locations
+are as read by the search agent. Not
 consulted: Nakajima, *Lectures on Hilbert schemes of points on surfaces* (1999),
 Chapters 8–9, and Qin's book (AMS Surveys 228), of which only a review was read.
 

@@ -186,15 +186,17 @@ that vary with the window into an $n\times n$ matrix of tropical rank one, with 
 group $(S_n\times S_n)\rtimes\mathbb Z_2$. This suggested a variety of matrices with an
 action of $GL_n\times GL_n$, which we then found.
 
-**The union correspondence.** In October 2026 these examples became one construction,
-described next, in which KTT factorization also has a geometric form. Grojnowski's union
-theorem made the union correspondence the most likely candidate for this geometrization.
-By his theorem, the class of the union correspondence induces the product of symmetric
-functions, so each Littlewood–Richardson coefficient should be an invariant of the
-correspondence at the torus-fixed point of its triple
-([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). After
-the window factor is removed, its tangent cones give the cone over Gr(3,6) for $T_\star$
-and the matrix varieties for $\nu=(2,1^k)$.
+**The union correspondence.** Since the work on *Congruences* we had imagined some kind of
+union correspondence behind these examples. On 6 December 2026, in a conversation with
+Claude, we took up the union correspondence that Grojnowski defined on the Hilbert schemes
+of points of a surface. Grojnowski's union theorem made it the most likely candidate for
+this geometrization. By his theorem, the class of the union correspondence induces the
+product of symmetric functions, so each Littlewood–Richardson coefficient should be an
+invariant of the correspondence at the torus-fixed point of its triple
+([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). With
+it these examples became one construction, described next, in which KTT factorization also
+has a geometric form. After the window factor is removed, its tangent cones give the cone
+over Gr(3,6) for $T_\star$ and the matrix varieties for $\nu=(2,1^k)$.
 
 ## The geometry: the union correspondence
 
