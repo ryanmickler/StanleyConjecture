@@ -122,9 +122,21 @@ Theorems 1 and 2, Fulton’s Horn theorem, Knutson–Tao–Woodward on
 stretching and Belkale on sections. The first two are precisely the
 admissions in the proof of $F_{K}$.
 
-## Next step
+## Integration into #28
 
-Review the closed-fibre comparison for 00TF and the ordered prefix
-argument for 00NQ. Integrate [#28](https://github.com/ryanmickler/StanleyConjecture/pull/28)
-and [#33](https://github.com/ryanmickler/StanleyConjecture/pull/33) first.
-Check the full kernel replay in CI before merging the Stacks changes.
+[PR #34](https://github.com/ryanmickler/StanleyConjecture/pull/34) merged
+as `898fa9796e49ae018a9abba93622ef486bc8cc87` into the hook branch after
+[PR #33](https://github.com/ryanmickler/StanleyConjecture/pull/33) had merged
+into the EnumerativeCombinatorics branch. Commit
+`949447c4df74ff35b884a4648075856105a18e0c` applies that squash commit to
+`codex/stanley-ec-integration` in [PR #28](https://github.com/ryanmickler/StanleyConjecture/pull/28).
+Its tree matches the [tested revision of #34](https://github.com/ryanmickler/StanleyConjecture/actions/runs/49120867794)
+exactly. The audit and import-layer checks passed on #28.
+
+The proof guide now reports Haiman’s Theorem 1 for the Tor comparison
+and Theorems 1 and 2 for the other three results in the table for
+Statement `F_K`, as recorded in `scripts/highlights.expected`.
+GitHub’s Markdown renderer preserved all 222 expressions in the corrected
+guide. Review the comparison of closed fibres for 00TF and the order of
+the parameters for 00NQ. The [checks on #28](https://github.com/ryanmickler/StanleyConjecture/pull/28/checks)
+include a fresh build and eight kernel replay jobs.

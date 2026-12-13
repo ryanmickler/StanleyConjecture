@@ -165,9 +165,8 @@ and three more published statements. Their Lean formulations appear in the linke
 #### The power-sum presentation over a field of characteristic zero
 
 For the Jack and Macdonald functions we use $\text{SymFun}(F) := F[p_1,p_2,\ldots]$,
-with $F=\mathbb Q(\alpha)$ or $F=\mathbb Q(q,t)$. Axiom Math defines
-[$\Lambda_{F}$](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L4810-L4814)
-as the ring of bounded-degree symmetric series in the variables $x_i$.
+with $F=\mathbb Q(\alpha)$ or $F=\mathbb Q(q,t)$. [Axiom Math](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L4810-L4814)
+defines $\Lambda_{F}$ as the ring of bounded-degree symmetric series in the variables $x_i$.
 For every field $F$ of characteristic zero,
 [`SymFun.seriesEquiv F`](StanleyConj/SymFunComparison.lean) is the $F$-algebra isomorphism
 
@@ -179,7 +178,9 @@ with $m_k$ parts of size $k$, put $p_\rho:=\prod_k p_k^{m_k}$ and
 $z_\rho:=\prod_k k^{m_k}m_k!$. The inverse is determined by
 [`SymFun.coeff_seriesEquiv_symm`](StanleyConj/SymFunComparison.lean).
 
-$$ [p_\rho]\,\Phi_{F}^{-1}(f)=\frac{\langle\Phi_{F}(p_\rho),f\rangle_{\text{Hall}}}{z_\rho}. $$
+```math
+[p_\rho]\,\Phi_{F}^{-1}(f)=\frac{\langle\Phi_{F}(p_\rho),f\rangle_{\text{Hall}}}{z_\rho}.
+```
 
 #### Classical Littlewood–Richardson coefficients
 
@@ -188,7 +189,9 @@ The definition [`lrCoeff μ ν lam`](StanleyConj/Schur.lean) is
 We put the two inputs first. Over ℚ, [`lrCoeff_eq_hallForm`](StanleyConj/SchurComparison.lean)
 recovers the pairing used for the Jack and Macdonald specializations.
 
-$$ c^\lambda_{\mu\nu}=\langle s_\mu s_\nu,s_\lambda\rangle=\#\{\text{LR tableaux of shape }\lambda/\mu\text{ and content }\nu\}. $$
+```math
+c^\lambda_{\mu\nu}=\langle s_\mu s_\nu,s_\lambda\rangle=\#\{\text{LR tableaux of shape }\lambda/\mu\text{ and content }\nu\}.
+```
 
 The [tableau count](StanleyConj/SchurLittlewoodRichardson.lean#L39) uses Stanley,
 *Enumerative Combinatorics*, Vol. 2 (1999), Theorem A1.3.3, p. 432.
@@ -877,10 +880,10 @@ integral Macdonald product. This includes empty inputs and points off the union.
 
 | Result | Lean declaration | Cited inputs |
 | --- | --- | --- |
-| Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Ordered-cover flatness and the Stacks criterion |
-| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | All three |
-| Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | All three |
-| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | All three |
+| Tor character equals the normalized geometric restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Haiman, Theorem 1 |
+| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
+| Claim K at every matching triple | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
+| Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
 
 For two nonempty inputs the [ordered complex](StanleyConj/UnionFKLocalRestriction.lean)
 resolves the local union ring, including at collisions. Finite differences of
@@ -927,18 +930,19 @@ All of the applications below have Lean proofs without admissions.
 * At a closed point of a finite type algebra over an algebraically closed
   field, regularity gives a [smooth principal neighbourhood](StanleyConj/WGASmoothAtRegular.lean)
   by [00TS, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
-  For a finitely presented $R$-algebra $S$ and a maximal ideal $\mathfrak p$
-  of $R$, the isomorphism $R/\mathfrak p \simeq \kappa(\mathfrak p)$
-  identifies the two presentations of the closed fibre in
-  [the smoothness criterion](StanleyConj/WGAFlatStacks.lean).
 
-  $$ S/\mathfrak p S \simeq \kappa(\mathfrak p) \otimes_R S. $$
+For a finitely presented $R$-algebra $S$ and a maximal ideal $\mathfrak p$
+of $R$, the isomorphism $R/\mathfrak p \simeq \kappa(\mathfrak p)$ identifies the
+two presentations of the closed fibre used in
+[the smoothness criterion](StanleyConj/WGAFlatStacks.lean).
 
-  At a prime of $S$ over $\mathfrak p$, flatness over $R$ and smoothness
-  of the fibre at the corresponding point give smoothness over $R$
-  by [00TF](https://stacks.math.columbia.edu/tag/00TF). A smooth algebra
-  over a reduced ring is reduced ([033B](https://stacks.math.columbia.edu/tag/033B)),
-  which gives [Lemma 4.2(ii)](StanleyConj/WGAFlatT2.lean).
+$$ S/\mathfrak p S \simeq \kappa(\mathfrak p) \otimes_R S. $$
+
+At a prime of $S$ over $\mathfrak p$, flatness over $R$ and smoothness
+of the fibre at the corresponding point give smoothness over $R$
+by [00TF](https://stacks.math.columbia.edu/tag/00TF). A smooth algebra
+over a reduced ring is reduced ([033B](https://stacks.math.columbia.edu/tag/033B)),
+which gives [Lemma 4.2(ii)](StanleyConj/WGAFlatT2.lean).
 
 ### Three-column symmetry
 
