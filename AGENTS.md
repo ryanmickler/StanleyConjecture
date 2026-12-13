@@ -219,19 +219,25 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   job runs `scripts/audit.sh` for axioms, local paths, and the `sorry` inventory,
   then runs `tools/check_layers.sh` to enforce the general and family import
   boundaries.
-- **Build and check** builds `StanleyConj` with the pinned toolchain, rechecks
-  the compiled library with `leanchecker`, and audits axioms against the
-  allowlist in the workflow. It runs `scripts/sorry_report.py --strict`,
+- **Build and check** builds `StanleyConj` with the pinned toolchain and audits
+  axioms against the allowlist in the workflow. It runs
+  `scripts/sorry_report.py --strict`,
   publishes the report as an artifact, and compares the output of
   `scripts/Highlights.lean` with `scripts/highlights.expected`. If a PR
   intentionally changes a highlighted result's proof dependencies, update
   the status and snapshot with the proof change.
-- **CI passed** succeeds only when both jobs succeed. The checked-in ruleset
+- **Kernel replay** splits the compiled library, including the umbrella,
+  across eight jobs. Each job uses the same build artifact and calls
+  `leanchecker`’s `replayFromImports` on one module per process.
+  After `lake build`, run `python3 scripts/replay.py 0 8` to reproduce
+  the first job locally. Use indices 0 through 7 for the full check.
+  Add `--list` to inspect a job’s modules without replaying them.
+- **CI passed** requires the audit, build and every replay job. The checked-in ruleset
   `.github/rulesets/main.json` specifies PRs, an up-to-date branch, and that
   passing check for the default branch. Wait for **CI passed**, then use
   **Squash and merge** by default. Use a squash commit message that summarizes
   the full PR. The separate **Docs** workflow builds API documentation on
-  `main` or manual dispatch. The merge check depends on the two CI jobs above.
+  `main` or manual dispatch. The Docs workflow is independent of the merge check.
 
 ### Pull request descriptions
 
