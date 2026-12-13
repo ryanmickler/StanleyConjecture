@@ -181,9 +181,9 @@ $d\in\mathbb C^*$ the transformations
 (A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1})
 ```
 
-preserve the ideal. Their kernel is $\{(I,1),(-I,1)\}$. They normalize the
-35-dimensional additive group of shears $B\mapsto B+\iota_A\tau$ for
-$\tau\in\bigwedge^4 V^*$. The check verifies all 35 basis shears by
+preserve the ideal. Their kernel is $`\{(I,1),(-I,1)\}`$. They normalize the
+35-dimensional additive group of shears $`B\mapsto B+\iota_A\tau`$ for
+$`\tau\in\bigwedge^4 V^*`$. The check verifies all 35 basis shears by
 substitution. The change in $AB$ is linear in the shear parameter, so it
 also verifies their span. Contraction with all bivectors detects every
 four-form. The two groups intersect trivially, giving a connected group

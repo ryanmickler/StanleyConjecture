@@ -92,7 +92,9 @@ representation is irreducible and the central torus acts by scalars.
 **42/84.** With V of dimension seven, the natural description for all
 three examples is
 
-$$ G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times T)/\{(\pm I,1)\}\right). $$
+```math
+G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times T)/\{(\pm I,1)\}\right).
+```
 
 The [alternating proof, §5](alternating_tangent_cone.md) describes the
 shears and the action. The abstract L in the table agrees with this
@@ -124,7 +126,9 @@ and Toumazet and the tangent cones of the union correspondence*, 8 December
 pp. 3–4, gives membership and identifies the cone modulo its vertex with
 the one at the origin of the graph closure
 
-$$ Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\mathrm{adj}(B)/b,\ a=-\det(B)/b^2\}}. $$
+```math
+Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\mathrm{adj}(B)/b,\ a=-\det(B)/b^2\}}.
+```
 
 Here A and B are square matrices of size n and a and b denote the pivot
 coordinates. The proof reduces the strip to its n columns by a Schur

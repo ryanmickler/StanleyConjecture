@@ -172,7 +172,7 @@ weights and an auxiliary parameter t to separate equal weights. On the
 other side we computed the Jack polynomials independently. In decreasing
 lexicographic order on partitions we triangularized the monomial basis
 with the power-sum inner product of diagonal entries
-$z_\rho\,\alpha^{\ell(\rho)}$, where $z_\rho$ is the centralizer order
+$`z_\rho\,\alpha^{\ell(\rho)}`$, where $`z_\rho`$ is the centralizer order
 for cycle type ρ. Each leading coefficient is the lower-hook product.
 This gives integral J by triangularity and orthogonality, since
 lexicographic order refines dominance. The product pairing agrees with
@@ -186,7 +186,9 @@ integers. The hook-product assertion above uses the dimension argument.
 Over ℂ let $V:=\mathbb C^n$ with $n\ge4$. Write $M:=\binom n2$.
 Consider the reduced cone of pairs of alternating matrices
 
-$$ K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \mathrm{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}. $$
+```math
+K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \mathrm{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}.
+```
 
 It is the image of the vector bundle over the Grassmannian of two-planes
 U in V with fiber

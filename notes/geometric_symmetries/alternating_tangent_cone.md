@@ -264,8 +264,8 @@ gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in\mathbb C^*$,
 ```
 
 give a connected subgroup of dimension 50, with kernel
-$\{(I,1),(-I,1)\}$. They normalize the shears
-$B\mapsto B+\iota_A\tau$ for $\tau\in\bigwedge^4 V^*$.
+$`\{(I,1),(-I,1)\}`$. They normalize the shears
+$`B\mapsto B+\iota_A\tau`$ for $`\tau\in\bigwedge^4 V^*`$.
 For decomposable A the added form annihilates its image, so the shears
 preserve K by primality. They form a 35-dimensional additive group
 intersecting the first subgroup trivially. Together these groups exhaust

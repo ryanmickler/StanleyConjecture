@@ -30,7 +30,9 @@ $n:=|\lambda|$ and $d:=|\mu|+|\nu|-n$. For ordinary Jacks the norm formula is $`
 VI (10.16), (10.21)–(10.22), [Lean proof](../../StanleyConj/JackLimitMain.lean)).
 The two product coefficients and the norm-cleared quantity are
 
-$$ P^\#_\mu P^\#_\nu=\sum_\lambda c^{\#,\lambda}_{\mu\nu}P^\#_\lambda,\qquad J^\#_\mu J^\#_\nu=\sum_\lambda d^{\#,\lambda}_{\mu\nu}J^\#_\lambda, $$
+```math
+P^\#_\mu P^\#_\nu=\sum_\lambda c^{\#,\lambda}_{\mu\nu}P^\#_\lambda,\qquad J^\#_\mu J^\#_\nu=\sum_\lambda d^{\#,\lambda}_{\mu\nu}J^\#_\lambda,
+```
 
 $$ G^\#(T):=j_\lambda d^{\#,\lambda}_{\mu\nu}=H_\mu H_\nu H'_\lambda c^{\#,\lambda}_{\mu\nu}. $$
 

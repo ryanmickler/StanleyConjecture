@@ -85,7 +85,9 @@ n − 1, strictly greater than two. This is where n ≥ 4 matters.
 
 Define the following three closed sets.
 
-$$ L_1:=\{A=0,\ a=0\},\qquad L_2:=\{A=0,\ b=0\},\qquad M:=\overline{\{b=0,\ \mathrm{rank}A=1,\ AB=BA=0\}}. $$
+```math
+L_1:=\{A=0,\ a=0\},\qquad L_2:=\{A=0,\ b=0\},\qquad M:=\overline{\{b=0,\ \mathrm{rank}A=1,\ AB=BA=0\}}.
+```
 
 They give exactly the zero set of J. If b is nonzero the point is on
 $L_1$. If b is zero, A has rank zero or one. The last set M is
@@ -250,7 +252,7 @@ quotient by the kernel of B and takes values in its image. It follows
 that Q fixes all rank-one lines. The matrix units and their pairwise
 sums within rows and columns force $`Q=c\,\mathrm{id}`$.
 
-Write $T_{ij,kl}=R(E_{kl})_{ji}$, where $E_{kl}$ is a matrix unit.
+Write $`T_{ij,kl}=R(E_{kl})_{ji}`$, where $`E_{kl}`$ is a matrix unit.
 The two conditions on $R(xy^{\mathsf T})$ are
 
 $$ R(xy^{\mathsf T})x=0,\qquad y^{\mathsf T}R(xy^{\mathsf T})=0. $$

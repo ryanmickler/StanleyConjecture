@@ -212,7 +212,9 @@ $(x_0,x_1,y_0,y_1,z_0,z_1)$. A list must annihilate the line $H_{S}(0,1)$
 spanned by $(1,0,1,0,-1,0)$ and the two free directions $x_1,y_1$ of
 $H_{C}(0,1)$. Thus the common functionals are
 
-$$ F_{S}(1)\cap F_{C}(1)=\mathrm{span}\{x_0+z_0,\ y_0+z_0,\ z_1\}. $$
+```math
+F_{S}(1)\cap F_{C}(1)=\mathrm{span}\{x_0+z_0,\ y_0+z_0,\ z_1\}.
+```
 
 The endpoint choices $(i,j)=(2,0)$ and $(0,2)$ give just the span of
 $z_1$ and the zero space, respectively. On the parent the width drop

@@ -158,7 +158,9 @@ Take $R=A+B=((1),(1);(2))$. The skew shape is one box, filled with 1.
 Write $x=x_0$, $y=y_0$ and $z=z_0$. The corner class has three boxes.
 At arm zero there is only one intersection to take.
 
-$$ H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\mathrm{span}\{(1,1,-1)\}. $$
+```math
+H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\mathrm{span}\{(1,1,-1)\}.
+```
 
 | Box | Column in the two equations | Rank after adding it | Hook |
 | --- | --- | --- | --- |
@@ -311,7 +313,9 @@ inputs gives the second line. Section 2 gave the third.
 
 At $S$ the intersection for arm zero and the sum for arm one are
 
-$$ H_{S}(0,1)=\mathrm{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}. $$
+```math
+H_{S}(0,1)=\mathrm{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}.
+```
 
 Indeed at arm one the two terms are the first two spaces in the table.
 Each has dimension three and their intersection has dimension one.

@@ -153,7 +153,9 @@ Copy each coefficient up the run of equal source widths, increasing
 both row indices together. Stop when the target leaves the shape.
 Record each resulting coefficient on its axis $e_u$. For each $k$ take
 
-$$ B^j_k=\mathrm{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\mathrm{span}\{\text{extended vectors of weight }(k,s)\}. $$
+```math
+B^j_k=\mathrm{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\mathrm{span}\{\text{extended vectors of weight }(k,s)\}.
+```
 
 A jump is an index $k$ with $F^j_k\ne F^j_{k+1}$.
 Section 3 proves nesting. Thus one may accumulate these vectors and axes

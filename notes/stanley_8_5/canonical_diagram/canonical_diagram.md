@@ -22,7 +22,9 @@ children and insert zero on omitted rows when taking intersections.
    primitive root component into a vector $d_j$. Write $m_j$ for its
    root density. Use the ordinary dot product.
 
-   $$ H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}. $$
+   ```math
+   H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}.
+   ```
 
 2. **Split.** For any horizontal decomposition $T=A+B$ into nonzero
    integral honeycombs on the same grid, use
@@ -152,7 +154,7 @@ $y$ forces $z_i=z_{i-1}$, including the initial zero when $i=0$.
 Thus $u$ is supported on the kept rows.
 
 For the signed trace form
-[$\omega_\mu+\omega_\nu-\omega_\lambda$](../../../StanleyConj/SmoothLagrangian.lean),
+[$`\omega_\mu+\omega_\nu-\omega_\lambda`$](../../../StanleyConj/SmoothLagrangian.lean),
 the pairing of the two actual tangent vectors is
 
 $$ \sum_\rho\epsilon_\rho\,\mathrm{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}). $$
