@@ -147,3 +147,49 @@ do
 done
 } | lake env lean --stdin
 ```
+
+## Polynomial pivot inverses and handoff
+
+The cancellation and resolution modules are at
+`a0a1b011426a0c534523cd3cd3e3e482b5046e6d`. Import
+`StanleyConj.Gr36Pivots` for the additional lifting argument.
+`Gr36.Cancellation.exists_normalized` takes a homogeneous inclusion j of
+selected columns, the differential d, and the homogeneous projection q
+to selected rows. The selected rows and columns use the same shifts.
+If their square block is bijective at the origin and only constants
+have weight zero, Lean constructs homogeneous polynomial columns u with
+q d u = 1 and the same image as j. The equality of images allows the
+coordinate splitting checks to be made on j.
+
+Each determinant product has weight zero since the total shifts cancel.
+`Gr36.Cancellation.det_constant` and
+`Gr36.Cancellation.bijective_of_residue` therefore lift invertibility over
+the field to invertibility over the polynomial ring.
+`Gr36.Cancellation.component_map` proves commutation with projection to a
+shifted homogeneous piece, giving `Gr36.Cancellation.graded_symm` for the
+inverse. For the degree and content grading, use
+`Gr36.Cancellation.zero_weight_of_degree Gr36.Resolution.wt (fun _ => rfl)`
+with both modules imported.
+
+`lake build StanleyConj.Gr36Pivots StanleyConj.Gr36Resolution` passed.
+The eight results below use only `propext`, `Classical.choice` and
+`Quot.sound` with no transitive admissions.
+
+```sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.Gr36Pivots/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Cancellation.det_constant Cancellation.graded_entry Cancellation.residue_matrix Cancellation.bijective_of_residue Cancellation.component_map Cancellation.graded_symm Cancellation.zero_weight_of_degree Cancellation.exists_normalized
+do
+  printf '#print axioms Gr36.%s\n#sorry_deps Gr36.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+```
+
+The explicit certificate is still open on this branch. The next step
+is to connect the independently developed ten-step construction to
+the exactness and grading hypotheses. For cancellation, identify
+disjoint incoming and outgoing pivot coordinates and the retained
+coordinates, verify equal shifts and invertibility of each residue
+block, and give residue rank upper bounds. Apply `exists_normalized`
+to those blocks. Finally prove the retained grade counts against
+`Gr36.Resolution.multiplicity`. The full characteristic-zero resolution
+and its per-degree torus characters remain conditional here.
