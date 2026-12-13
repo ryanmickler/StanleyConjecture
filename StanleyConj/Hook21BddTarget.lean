@@ -13,7 +13,7 @@ The theorem gives a witness in `ℕ[α,γ]` for `G(1+αγ,1+γ)/γ^(2N)`.
 Its constant term in `γ` is the integral Jack pairing by
 `SymFun.bddPair_polynomial_with_jack_specialization`. The geometric
 proof in `Hook21Target` computes that degree using a multidegree.
-Here we need every coefficient. See `notes/bdd_hook_comparison.md`.
+Here we need every coefficient. See `notes/hook_family/examples.md`.
 
 Our proof splits by Schur multiplicity.
 
@@ -25,8 +25,8 @@ Our proof splits by Schur multiplicity.
   on shared faces. The sign count makes each resulting rational summand
   nonnegative after clearing the denominators. This part uses no admissions.
 
-The calculations are in `notes/bdd_hook.md`, §§2–4, and
-`notes/bdd_hook_fan.md`, §§2–6, at `48dbb74`.
+The calculations are in `notes/hook_family/double_pieri.md`, §§2–4, and
+`notes/hook_family/hook_family_nonnegativity.md`, §§2–6, at `48dbb74`.
 -/
 
 open SymFun

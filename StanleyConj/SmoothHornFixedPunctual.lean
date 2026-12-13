@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornFixedColumns
 /-!
 # Fixed charts at one ordinate
 
-For §3, Lemma 5 of `notes/smoothness_horn_resolvent.md` (11 December 2026),
+For §3, Lemma 5 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026),
 the quotient of a chart fixed by abscissa scaling is graded by column.
 In the punctual case, translating to the origin makes multiplication by
 the ordinate nilpotent on each column, with nilpotence index bounded by

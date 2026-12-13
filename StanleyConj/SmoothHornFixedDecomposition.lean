@@ -4,7 +4,7 @@ import StanleyConj.SmoothUnionGraph
 /-!
 # A common binary split for the three sides
 
-For §3, Lemma 5 of `notes/smoothness_horn_resolvent.md` (11 December 2026), cycle
+For §3, Lemma 5 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), cycle
 addition gives one list of support ordinates for both inputs and the
 output. We combine the three binary splittings at the same ordinate.
 The resulting disjoint graph hypotheses allow the separate étale

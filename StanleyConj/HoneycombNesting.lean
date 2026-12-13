@@ -6,7 +6,7 @@ import StanleyConj.HoneycombLeaf
 Increasing the arm enlarges H. Shortening the leg maps H to H by
 increasing each row index by one. These two assertions imply each other
 at a transpose node. This proves nesting without an analytic coordinate
-change as in §3 of `notes/stanley_honeycomb_hooks.md` (6d4d077).
+change as in §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077).
 -/
 
 noncomputable section

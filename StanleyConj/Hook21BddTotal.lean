@@ -6,7 +6,7 @@ import Mathlib.Algebra.Group.Equiv.Basic
 /-!
 # Finite differences and rational sums of lattice arrays
 
-In the path argument of our `notes/bdd_hook_fan.md`, §§3 and 6,
+In the path argument of our `notes/hook_family/hook_family_nonnegativity.md`, §§3 and 6,
 commit `2407701`, a sum over an infinite lattice represents a rational
 function. The weights are included in the array. A finite sequence of
 binomial differences leaves a finitely supported numerator. Dividing its

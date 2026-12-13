@@ -3,7 +3,7 @@ import StanleyConj.ShiftedCutTransfer
 /-!
 # Deletion identity for the norm-cleared shifted Jack pairing
 
-Equation (1) of `notes/shifted_strong_stanley.md` (12 December 2026).
+Equation (1) of `notes/shifted_jack/shifted_strong_stanley.md` (12 December 2026).
 The proof works at arbitrary
 multiplicity, provided the defect is one and the same box is removable
 from all three shapes. Only the final diagram application will use
@@ -216,7 +216,7 @@ theorem output_cross (l : Cut lam γ b) :
   field_simp [row_ne,cross_ne,JackWindow.upper_ne] at he ⊢
   linear_combination he
 
-/-- **Common corner deletion.** See `notes/shifted_strong_stanley.md`
+/-- **Common corner deletion.** See `notes/shifted_jack/shifted_strong_stanley.md`
 (12 December 2026), §3, equation (1).
 For any three partitions of defect one sharing a removable corner,
 the shifted pairing is the reduced ordinary pairing times the three

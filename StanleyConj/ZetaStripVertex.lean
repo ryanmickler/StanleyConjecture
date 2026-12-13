@@ -7,7 +7,7 @@ import StanleyConj.WindowVertex
 /-!
 # The ambient space and vertex of the hook matrix cone
 
-The end of §1 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+The end of §1 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 uses that the cone spans its ambient space and has zero vertex. We
 also treat size three. Distinct coordinate weights separate the linear
 terms. Polarizing the diagonal entries of AB + ab I then detects every

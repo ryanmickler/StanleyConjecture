@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripMinors
 /-!
 # The Poisson bracket on the graph
 
-We verify the Lagrangian calculation of §2 of `notes/strip_gsg.md`
+We verify the Lagrangian calculation of §2 of `notes/geometric_symmetries/hook_matrix_cone.md`
 (f9ffd46e, 12 December 2026) by polynomial arcs. Write p for (a,A) and
 q for (b,Bᵀ). Varying one q coordinate differentiates p by a symmetric
 matrix. The calculation works on the entire open graph, including at

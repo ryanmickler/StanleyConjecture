@@ -5,7 +5,7 @@ import StanleyConj.Monomial
 /-!
 # Schur support of the monomial union points
 
-In §1 of `notes/smoothness_horn_resolvent.md` (11 December 2026) the Horn inequalities
+In §1 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026) the Horn inequalities
 give the reverse support implication. The only literature input here is the
 Horn criterion. The incidence and inequality arguments are independent of
 the K-theoretic product theorem.

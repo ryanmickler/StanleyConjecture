@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripQuadrics
 /-!
 # Linear symmetries after the changes of matrix bases
 
-The scalar test in §3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+The scalar test in §3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 determines the entire endomorphism of the B block. In the normalized
 coordinates the mixed part of the product equation tests Q on every
 invertible matrix. This avoids an argument about the components of the

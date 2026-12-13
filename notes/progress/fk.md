@@ -5,15 +5,15 @@
 [merged proof](https://github.com/ryanmickler/StanleyConjecture/pull/7)
 of multiplicativity for arbitrary finitely supported classes. The source is
 `union_correspondence_note.tex` (commit `a0b4982`), Appendix C, Proposition C.2
-and Appendix F, Theorem F.2 and Corollary F.3. The [proof guide](../haiman_isospectral_product.md)
-gives the two coefficients and the [technical reference](../haiman_isospectral_details.md)
+and Appendix F, Theorem F.2 and Corollary F.3. The [proof guide](../union_product/proof_map.md)
+gives the two coefficients and the [technical reference](../union_product/affine_calculations.md)
 records the affine and character calculations.
 
 ## Results and imports
 
 This effort owns the general chart interfaces, ordered resolution, character
 calculation and finite-jet comparison in the `Union*` modules, the two notes
-above, the [deduction of Claim K](../fk_to_claim_k.md) and the corresponding
+above, the [deduction of Claim K](../union_product/union_product_theorem.md) and the corresponding
 blueprint proofs and highlight entries.
 
 - Import `StanleyConj.UnionFKDerivedRestriction` for
@@ -35,7 +35,7 @@ blueprint proofs and highlight entries.
   at matching sizes with nonempty inputs, including at collisions.
 - Import `StanleyConj.StanleySmoothS` for `UnionCorr.StanleySmooth.onUnion_of_lrCoeff`.
   It takes size equality and a nonzero Schur coefficient. See the
-  [density and disjoint-chart interfaces](../haiman_isospectral_product.md#interfaces-for-smoothness).
+  [density and disjoint-chart interfaces](../union_product/proof_map.md#interfaces-for-smoothness).
 
 The same code commit includes the following shared results from
 `1c4e3a3a34bcfbb9c0d0d2fbef9d373671be8d69`, all free of admissions.
@@ -90,7 +90,7 @@ all six new blueprint proofs and all 20 of their cross-references. Removing
 a duplicate entry for `SymFun.macdonald1995_vi_eq_4_7_exists_unique` preserved
 every distinct dependency edge. The six proofs typeset together with `pdflatex`.
 
-The [guide from F_K to Claim K](../fk_to_claim_k.md) follows Proposition C.2
+The [guide from F_K to Claim K](../union_product/union_product_theorem.md) follows Proposition C.2
 in the forward direction. Its standalone `TangentSpaceProof` example
 elaborated with `lake env lean`. With F_K as a hypothesis, `#print axioms`
 and `#sorry_deps` confirmed the deduction of `UnionCorr.UnionMacAll` uses

@@ -1,6 +1,6 @@
 # BDD for the input $(2,1^k)$ in all sizes
 
-**Lean proof, 12 December 2026.** [The family theorem](../StanleyConj/Hook21BddTarget.lean#L77)
+**Lean proof, 12 December 2026.** [The family theorem](../../StanleyConj/Hook21BddTarget.lean#L77)
 proves Ben Dali and D’Adderio’s Conjecture 3 for either input
 $(2,1^k)$ and every output, including the zero pairing for a size
 mismatch. The Lean conclusion is the normalized polynomial in
@@ -8,40 +8,40 @@ $\alpha,\gamma$. The separate shifted statement in $X,Y$ has a
 written proof below.
 
 For the normalization, a worked example and the point where the
-proofs diverge, see [Macdonald and Jack for the hook family](bdd_hook_comparison.md).
+proofs diverge, see [Macdonald and Jack for the hook family](examples.md).
 Here $k$ counts parts equal to one, as in Lean.
 
-The [Pieri calculation](bdd_hook.md) reduces Schur multiplicities above
+The [Pieri calculation](double_pieri.md) reduces Schur multiplicities above
 one to a window. The proof for this range, including its balanced
 expansion, uses no admissions. The multiplicity-zero and one cases
-use [five cited inputs](progress/bdd_hook21.md#proof-dependencies-and-checks).
+use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks).
 
 ### Lean proof map
 
 | Step | Status and location |
 | --- | --- |
-| Physical pairing to the window, §2 | Proved by [`macPair_hook21_eq_window`](../StanleyConj/Hook21BddResidue.lean) |
-| Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../StanleyConj/Hook21BddLabels.lean) |
-| Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../StanleyConj/Hook21BddPath.lean) |
-| Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../StanleyConj/Hook21BddSeries.lean) |
-| Uniqueness of the supported solution, (6) | Proved by [`Path.fullPath_unique`](../StanleyConj/Hook21BddSupport.lean) |
-| Independent vertex factors after multiplying by $W$ | Proved by [`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean) |
-| Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean) |
-| Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../StanleyConj/Hook21BddSeries.lean) |
-| [Equal-degree summation](bdd_hook_fan.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Proved for every rational sum by [`physicalGraph_total`](../StanleyConj/Hook21BddPhysical.lean) |
-| Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../StanleyConj/Hook21BddEndpoint.lean) |
-| Integer lower bounds and simultaneous attainment, §4 | Proved by [`Feasible.bounds`](../StanleyConj/Hook21BddFeasible.lean) and [`attain`](../StanleyConj/Hook21BddAttain.lean) |
-| Rational minimization and independent supports, §§4–5 | Proved by [`minimizing_costs`](../StanleyConj/Hook21BddChoice.lean) and [`Optimal.independent` and `Optimal.restrict`](../StanleyConj/Hook21BddOptimal.lean) |
-| Exchange exclusions and balance, §5 | [Square exchanges](../StanleyConj/Hook21BddExchange.lean), [edge exclusions](../StanleyConj/Hook21BddExclusions.lean) and [pivot replacements](../StanleyConj/Hook21BddPivotExchange.lean) give [`signCounts_holds`](../StanleyConj/Hook21BddBalance.lean) |
-| Assignment to one full cone, §6 | [`exists_assigned` and `Assigned.unique`](../StanleyConj/Hook21BddCells.lean), [`unique_piece`](../StanleyConj/Hook21BddPieces.lean) and [`Piece.full`](../StanleyConj/Hook21BddPartition.lean) |
-| Integral numerator and geometric denominator, §6 | [`lift_exponents`](../StanleyConj/Hook21BddMonomial.lean) and [`portion_total`](../StanleyConj/Hook21BddConeTotal.lean) |
-| Sum over all full supports, §6 | [`pathSeries_expansion`](../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../StanleyConj/Hook21BddTarget.lean#L40) |
-| Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../StanleyConj/Hook21BddFan.lean) |
-| Normalized pairing, all hook triples | [Higher multiplicities](../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../StanleyConj/Hook21BddTarget.lean#L77) |
+| Physical pairing to the window, §2 | Proved by [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean) |
+| Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean) |
+| Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../../StanleyConj/Hook21BddPath.lean) |
+| Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean) |
+| Uniqueness of the supported solution, (6) | Proved by [`Path.fullPath_unique`](../../StanleyConj/Hook21BddSupport.lean) |
+| Independent vertex factors after multiplying by $W$ | Proved by [`Path.weightedCoefficient_eq`](../../StanleyConj/Hook21BddEdges.lean) |
+| Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../../StanleyConj/Hook21BddConstantTerm.lean) |
+| Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../../StanleyConj/Hook21BddSeries.lean) |
+| [Equal-degree summation](hook_family_nonnegativity.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Proved for every rational sum by [`physicalGraph_total`](../../StanleyConj/Hook21BddPhysical.lean) |
+| Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../../StanleyConj/Hook21BddEndpoint.lean) |
+| Integer lower bounds and simultaneous attainment, §4 | Proved by [`Feasible.bounds`](../../StanleyConj/Hook21BddFeasible.lean) and [`attain`](../../StanleyConj/Hook21BddAttain.lean) |
+| Rational minimization and independent supports, §§4–5 | Proved by [`minimizing_costs`](../../StanleyConj/Hook21BddChoice.lean) and [`Optimal.independent` and `Optimal.restrict`](../../StanleyConj/Hook21BddOptimal.lean) |
+| Exchange exclusions and balance, §5 | [Square exchanges](../../StanleyConj/Hook21BddExchange.lean), [edge exclusions](../../StanleyConj/Hook21BddExclusions.lean) and [pivot replacements](../../StanleyConj/Hook21BddPivotExchange.lean) give [`signCounts_holds`](../../StanleyConj/Hook21BddBalance.lean) |
+| Assignment to one full cone, §6 | [`exists_assigned` and `Assigned.unique`](../../StanleyConj/Hook21BddCells.lean), [`unique_piece`](../../StanleyConj/Hook21BddPieces.lean) and [`Piece.full`](../../StanleyConj/Hook21BddPartition.lean) |
+| Integral numerator and geometric denominator, §6 | [`lift_exponents`](../../StanleyConj/Hook21BddMonomial.lean) and [`portion_total`](../../StanleyConj/Hook21BddConeTotal.lean) |
+| Sum over all full supports, §6 | [`pathSeries_expansion`](../../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../../StanleyConj/Hook21BddTarget.lean#L40) |
+| Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../../StanleyConj/Hook21BddFan.lean) |
+| Normalized pairing, all hook triples | [Higher multiplicities](../../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../../StanleyConj/Hook21BddTarget.lean#L77) |
 
-The [equal-degree comparison](bdd_hook_fan.md#a-coefficientwise-comparison) identifies
+The [equal-degree comparison](hook_family_nonnegativity.md#a-coefficientwise-comparison) identifies
 any rational sum of the lattice graph with the path series $H$.
-The [partition](../StanleyConj/Hook21BddPartition.lean) constructs such
+The [partition](../../StanleyConj/Hook21BddPartition.lean) constructs such
 a sum. Its identity is independent of the sign count. The count is
 needed to clear the geometric denominators with the correct sign.
 
@@ -63,13 +63,13 @@ formula for Macdonald polynomials*, arXiv:2404.03904v2,
 holds for this input. Input exchange is immediate. Simultaneous
 transposition exchanges $q,t$ by [Macdonald VI (8.6), p. 353](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=364)
 and preserves the shifted sign. The coefficient of $\gamma^0$ gives Stanley 8.3
-for this family by [the Jack specialization](../StanleyConj/BddPairPolynomial.lean).
+for this family by [the Jack specialization](../../StanleyConj/BddPairPolynomial.lean).
 
-The [Lean proof for Jack](../StanleyConj/Hook21Target.lean)
-uses [Geo.classP_nonneg](../StanleyConj/GeoTheorem1.lean) for the
+The [Lean proof for Jack](../../StanleyConj/Hook21Target.lean)
+uses [Geo.classP_nonneg](../../StanleyConj/GeoTheorem1.lean) for the
 active factor. The dimensions of the two coordinate sections
 force fixed hook counts on the top-dimensional components, and
-[Geo.degeneration_nonneg](../StanleyConj/GeoDegeneration.lean)
+[Geo.degeneration_nonneg](../../StanleyConj/GeoDegeneration.lean)
 uses additivity of multidegrees with positive multiplicities.
 Extending that step directly to the full $K$-polynomial would
 lose the intersection corrections. For instance for coordinate
@@ -106,7 +106,7 @@ sequence, or the identification of the model's $K$-polynomial.
 
 ## 2. The rational function to expand
 
-Use [the hook calculation, Sections 2–4](bdd_hook.md#2-the-two-pieri-steps)
+Use [the hook calculation, Sections 2–4](double_pieri.md#2-the-two-pieri-steps)
 adapted from `95456f6`, which derives the factorization using Macdonald,
 *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995),
 [VI (6.23)–(6.24)(iv), pp. 340–341](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=351)
@@ -117,7 +117,7 @@ calculation. A vertical strip in one column gives zero. Let
 $n=m+1\ge2$ be the number of active columns of the vertical
 strip $\lambda/\mu$. Its Schur multiplicity is $m$.
 
-We restate the independent variables of [the lattice calculation](bdd_hook.md#3-the-lattice-and-the-physical-hooks).
+We restate the independent variables of [the lattice calculation](double_pieri.md#3-the-lattice-and-the-physical-hooks).
 The nodes $x_i,y_i$ for $0\le i\le m$ satisfy
 
 $$ x_i/y_i=q l_i,\qquad y_{i-1}/x_i=t w_i\quad(1\le i\le m\text{ for the latter}). $$
@@ -146,14 +146,14 @@ $s_i=q w_i$ and $\pi^{-1}=qt^{n-1}\prod_i l_i$.
 Let $U^+$ be the product of the $n^2$ binomials with monomials
 $A_{ij}$ for $i\ge j$ and $1/A_{ij}$ otherwise, each minus 1,
 including the missing corner. Write $B:=1/\beta$. The signed
-window factor in [equations (5)–(6)](bdd_hook.md#4-the-residue-sum-and-the-residual-unit)
+window factor in [equations (5)–(6)](double_pieri.md#4-the-residue-sum-and-the-residual-unit)
 is
 
 $$ P_n^+=U^+\big((\pi^{-1}-1)\chi-(D^{-1}-1)\big),\qquad \chi:=B^{-m}\sum_{j=0}^m\prod_{i=0}^m\frac{1-BA_{ij}}{1-A_{ij}}\prod_{l\ne j}\frac{1-Bx_l/x_j}{1-x_l/x_j}. \tag{1} $$
 
 The residual unit of the lattice formula is already included in
 $P_n^+$. The physical pairing is the product of $P_n^+$ with the
-exterior and observer factors $F^+\mathcal O^+$ of [equation (4)](bdd_hook.md#3-the-lattice-and-the-physical-hooks),
+exterior and observer factors $F^+\mathcal O^+$ of [equation (4)](double_pieri.md#3-the-lattice-and-the-physical-hooks),
 together consisting of $2N-n^2-1$ reversed physical hooks.
 
 Put $W:=\prod_i(1-d_i)\prod_i(1-s_i)$, using each index in its
@@ -318,7 +318,7 @@ Thus the sum is $-D\chi$, proving (7).
 
 ### The two Lean identities
 
-[`Path.fullPath_series`](../StanleyConj/Hook21BddSeries.lean)
+[`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean)
 proves (6) after clearing the denominator. If the first demand
 is $x$ and the next one is $y$, the two factors for the first
 vertex and its incident edge act on arrays by
@@ -331,13 +331,13 @@ multiplied by $1-\beta w_1$. Iterating gives the numerator
 coefficient for every list of at least two demands. The calculation
 does not assume convergence.
 
-[`weightedIntegrand_split`](../StanleyConj/Hook21BddConstantTerm.lean)
+[`weightedIntegrand_split`](../../StanleyConj/Hook21BddConstantTerm.lean)
 proves the rational decomposition in (7) over a field. Put
 $\xi_i:=1/y_i$ and $C_j:=x_j$ in the notation of Section 2, and rescale
 the auxiliary variable to give weights $z/\xi_i$ and $1/(C_j z)$.
 Assume $\beta\ne0,1$. Each list of nodes has distinct nonzero
 entries and $\xi_i C_j\ne1$ for all pairs. The proof uses the
-[Lagrange summands](../StanleyConj/KernelSymmetry.lean) with
+[Lagrange summands](../../StanleyConj/KernelSymmetry.lean) with
 parameters $\beta,\xi,C/\beta$. Moving the extra node from zero
 to $z$ gives the exact decomposition
 
@@ -347,7 +347,7 @@ The coefficients $a_i,b_j$ are independent of $z$. In the annulus
 $|\xi_i|<|z|<|C_j|^{-1}$ for all $i,j$, the last two sums have
 only strictly negative and strictly positive powers, respectively.
 The formal statement gives this rational split away from the poles.
-[`pathSeries_split`](../StanleyConj/Hook21BddConstantTerm.lean)
+[`pathSeries_split`](../../StanleyConj/Hook21BddConstantTerm.lean)
 also verifies the node hypotheses after physical substitution and
 identifies the corrected constant with $H$.
 
@@ -366,7 +366,7 @@ binomial. For example, $1-z$ annihilates the array with every
 coefficient equal to one. On the indicated support one can invert
 an edge factor by descending in $a$, then invert a vertex factor
 by increasing its demand past $a$.
-[`Path.fullPath_unique`](../StanleyConj/Hook21BddSupport.lean)
+[`Path.fullPath_unique`](../../StanleyConj/Hook21BddSupport.lean)
 proves uniqueness of the array satisfying the cleared equation
 over the field of Laurent series in $\beta$ with rational coefficients.
 
@@ -379,7 +379,7 @@ $$ \frac{1}{1-\beta}\prod_i c(p_i). $$
 Each factor is $c(a):=1-\beta$ for $a\le0$, $c(1):=-\beta$ and
 $c(a):=0$ for $a>1$.
 
-[`Path.weightedCoefficient_eq`](../StanleyConj/Hook21BddEdges.lean)
+[`Path.weightedCoefficient_eq`](../../StanleyConj/Hook21BddEdges.lean)
 proves this over every field for $\beta\ne0,1$. Indeed clearing
 one edge gives the tail supported on nonpositive demands times
 the shorter array with the next vertex weighted by $1-\beta w$.
@@ -444,28 +444,28 @@ partial fractions give the same rational expression independently
 of the convergence range. The Lean proof makes the last comparison using finite differences.
 
 **Rational sums in Lean.** For an array of weights on a lattice,
-[`HasTotal`](../StanleyConj/Hook21BddTotal.lean) specifies its rational
+[`HasTotal`](../../StanleyConj/Hook21BddTotal.lean) specifies its rational
 sum by applying differences until only finitely many terms remain.
 The difference sending $f(p)$ to $f(p)-c f(p-v)$ multiplies the
 sum by $1-c$. Only nonzero factors can be used for division. These
 operators commute, so the total is independent of the differences.
-[Affine projection](../StanleyConj/Hook21BddProject.lean) preserves the
+[Affine projection](../../StanleyConj/Hook21BddProject.lean) preserves the
 total when the support meets each fiber in a finite set.
 
 The formal proof starts with a rational sum of the array in (4).
 It undoes the final difference and uses the
-[exact covers](../StanleyConj/Hook21BddExact.lean) and
-[pivot correction](../StanleyConj/Hook21BddPivot.lean) to obtain a
+[exact covers](../../StanleyConj/Hook21BddExact.lean) and
+[pivot correction](../../StanleyConj/Hook21BddPivot.lean) to obtain a
 rational sum for the endpoint array. Multiplying by $W$ now gives
 the independent vertex coefficients above. The
-[finite degree fibers](../StanleyConj/Hook21BddFiber.lean) give
-the matched series. [Partial fractions](../StanleyConj/Hook21BddEqualDegree.lean)
-and the [sum of each geometric sequence](../StanleyConj/Hook21BddDegreeTotal.lean)
+[finite degree fibers](../../StanleyConj/Hook21BddFiber.lean) give
+the matched series. [Partial fractions](../../StanleyConj/Hook21BddEqualDegree.lean)
+and the [sum of each geometric sequence](../../StanleyConj/Hook21BddDegreeTotal.lean)
 determine its rational value. This proves
-[`endpoint_total`](../StanleyConj/Hook21BddEndpointTotal.lean).
+[`endpoint_total`](../../StanleyConj/Hook21BddEndpointTotal.lean).
 Solving the resulting identity gives
-[`graph_total`](../StanleyConj/Hook21BddGraph.lean), which specializes
-to [`physicalGraph_total`](../StanleyConj/Hook21BddPhysical.lean).
+[`graph_total`](../../StanleyConj/Hook21BddGraph.lean), which specializes
+to [`physicalGraph_total`](../../StanleyConj/Hook21BddPhysical.lean).
 This avoids using convergence of an infinite sum after specialization.
 
 ### The endpoint differences and the pivot
@@ -524,7 +524,7 @@ If $g>0$ then $e=0$, so adding (9) and multiplying by $1-\tau$
 gives $b^T\tau^{-g}$. If $g=0$ the result is $b^T\tau^e$.
 This proves (4). ∎
 
-[`Path.fullPath_single_coefficient`](../StanleyConj/Hook21BddSeries.lean)
+[`Path.fullPath_single_coefficient`](../../StanleyConj/Hook21BddSeries.lean)
 computes the corrected difference directly from the full-path array.
 For the Lean calculation, regard $\beta$ as fixed and index
 coefficients by $\tau^{-\delta}$. The corrected term before the
@@ -597,10 +597,10 @@ linear functions. They are linear on any cone generated by labels
 simultaneously minimizing the costs at a positive combination
 of those labels, by equality in the two linear lower bounds.
 
-**Lean proof for rational combinations.** The [integer argument](../StanleyConj/Hook21BddCosts.lean)
+**Lean proof for rational combinations.** The [integer argument](../../StanleyConj/Hook21BddCosts.lean)
 uses the convexity of the excess as a function of the number of pivots
 removed. Its zero interval and integer slopes give the second bound.
-[Clearing denominators](../StanleyConj/Hook21BddRational.lean) then
+[Clearing denominators](../../StanleyConj/Hook21BddRational.lean) then
 proves both bounds for rational combinations with integral projection.
 The two minima are attained together, so minimizing $2T+E$ gives both.
 Every individual label has strictly positive combined price when
@@ -716,14 +716,14 @@ each pair of the corresponding matching. If its edge occurs, both
 coordinates agree because the incident squares are excluded. If the
 edge is absent, at most one coordinate can occur, by the order of the
 row and column sets. Thus the sums determine both coordinates. The
-[odd matching](../StanleyConj/Hook21BddMatching.lean) gives $m$ sums
+[odd matching](../../StanleyConj/Hook21BddMatching.lean) gives $m$ sums
 for positive labels. When an upper square occurs in row $i$, its
 column coordinate at index $i$ is zero on every negative label. For
-the even matching one can therefore [omit that pair](../StanleyConj/Hook21BddBalance.lean)
+the even matching one can therefore [omit that pair](../../StanleyConj/Hook21BddBalance.lean)
 and recover its row by equality of the two side totals. This gives
 $m$ sums for the negative labels as well.
 
-The [pivot exclusion](../StanleyConj/Hook21BddPivotExchange.lean)
+The [pivot exclusion](../../StanleyConj/Hook21BddPivotExchange.lean)
 also has a direct proof. In the projection of $\pi A_{ij}$ with
 $i < j$, replace $s_{i+1},\ldots,s_j$ in the odd matching by
 $d_{i+1},\ldots,d_{j-1}$. This leaves the two missing demands at
@@ -784,7 +784,7 @@ statement each such binomial at $q=1+\alpha\gamma,t=1+\gamma$
 is divisible by $\gamma$ with nonnegative quotient. This proves
 the theorem. ∎
 
-In [`PMacF_eq_pathSeries`](../StanleyConj/Hook21BddLabels.lean),
+In [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean),
 all hooks use the ordinary signs. Replacing the missing corner
 by the pivot in the index set gives
 
@@ -792,7 +792,7 @@ $$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in\mathcal L}(1-h_z)\right)H. $$
 
 The sign cancels the $m$ negative labels in each basis upon
 clearing its geometric denominators. This is the convention
-in [`cone_term`](../StanleyConj/Hook21BddFan.lean).
+in [`cone_term`](../../StanleyConj/Hook21BddFan.lean).
 
 **Half-open summation in Lean.** Fix a rational displacement $b$
 outside all proper spans. Some support occurs for arbitrarily large
@@ -800,9 +800,9 @@ rational $s$ in the minimizer of $s\cdot r+b$. Two such values determine
 the coefficients of $r$ and $b$ on it. For each coordinate the
 coefficient of $r$ is nonnegative, and when it is zero the coefficient
 of $b$ is positive. Conversely these conditions give that support for
-all sufficiently large $s$, proving uniqueness. The [ray differences](../StanleyConj/Hook21BddCut.lean)
+all sufficiently large $s$, proving uniqueness. The [ray differences](../../StanleyConj/Hook21BddCut.lean)
 then impose the upper endpoints of the intervals. After all differences
-[only finitely many integral points remain](../StanleyConj/Hook21BddPieces.lean),
+[only finitely many integral points remain](../../StanleyConj/Hook21BddPieces.lean),
 because every coordinate is bounded by the sum of its absolute values
 on the generators.
 

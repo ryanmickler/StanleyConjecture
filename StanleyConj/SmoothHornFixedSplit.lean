@@ -6,7 +6,7 @@ import StanleyConj.SmoothHornFixedPunctual
 We separate the first ordinate from all the others by adjoining the two
 block equations in the ordinate variable, then compute the multiplicities
 and column counts of the resulting chart points. See §3, Lemma 5 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026).
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026).
 -/
 
 noncomputable section

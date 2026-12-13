@@ -13,7 +13,7 @@ The identity component has unipotent radical the displayed vector
 group. Transposition represents the second component. The dimension,
 rank and geometric Weyl group are
 
-$$ \dim G_n=4n^2+1+\binom{n}{2}^2,\qquad \operatorname{rank}G_n=2n+1,\qquad W_n\simeq(S_n\times S_n)\rtimes C_2. $$
+$$ \dim G_n=4n^2+1+\binom{n}{2}^2,\qquad \mathrm{rank}G_n=2n+1,\qquad W_n\simeq(S_n\times S_n)\rtimes C_2. $$
 
 There are no restrictions on column heights or gaps beyond the strip
 hypothesis. The group is taken on the quotient by the vertex. An
@@ -48,12 +48,12 @@ n ≥ 4. Sections 1–3 prove the group formula directly. Section 4 proves
 the stronger assertion that the quadrics generate the full ideal.
 Section 5 determines the filtration proposed after Consequence 7.2
 of the report. The Lean theorem
-[`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../StanleyConj/ZetaStripClassification.lean)
+[`UnionCorr.StripCone.mem_linSymm_iff_normalForm`](../../StanleyConj/ZetaStripClassification.lean)
 proves the matrix group membership criterion of §§2–3 in both directions
 for every n ≥ 4. It uses the scheme ideal directly.
-[`UnionCorr.StripCone.stripGSGEquivOfCoeff`](../StanleyConj/ZetaStripGSG.lean)
+[`UnionCorr.StripCone.stripGSGEquivOfCoeff`](../../StanleyConj/ZetaStripGSG.lean)
 proves the two semidirect products on complex points.
-[`finrank_shearParameters`](../StanleyConj/ZetaStripCoefficients.lean)
+[`finrank_shearParameters`](../../StanleyConj/ZetaStripCoefficients.lean)
 counts the independent additive parameters. The statements about the
 unipotent radical, connected components, dimension of the full algebraic
 group and maximal torus rank are written arguments. The passage from
@@ -65,16 +65,18 @@ are separate from that theorem.
 Write a and b for the pivot coordinates and A and B for square
 matrices of size n. Write $1_n$ for the identity matrix. Let $Y_n$ be the reduced closure of the graph
 
-$$ b\ne 0,\qquad A=\operatorname{adj}(B)/b,\qquad a=-\det(B)/b^2. $$
+$$ b\ne 0,\qquad A=\mathrm{adj}(B)/b,\qquad a=-\det(B)/b^2. $$
 
 Write I for the homogeneous ideal of its tangent cone at zero, generated
 by the lowest ordinary homogeneous parts of all polynomials vanishing on
 the graph. Let $I_2(A)$ denote the ideal of 2 × 2 minors of A. We have
 
-$$ J:=\big(bA,\ AB+ab\,1_n,\ BA+ab\,1_n,\ I_2(A)\big)\ \subseteq\ I. $$
+```math
+J:=\big(bA,\ AB+ab\,1_n,\ BA+ab\,1_n,\ I_2(A)\big)\ \subseteq\ I.
+```
 
 Indeed the two product relations hold on the graph. The entries of
-$bA-\operatorname{adj}(B)$ have lowest forms bA. By the complementary
+$bA-\mathrm{adj}(B)$ have lowest forms bA. By the complementary
 minor identity, the minor of A on rows i, j and columns k, l equals
 $-(-1)^{i+j+k+l}a$ times the minor of B obtained by deleting rows k, l
 and columns i, j. This follows first for invertible B by taking minors
@@ -83,7 +85,9 @@ n − 1, strictly greater than two. This is where n ≥ 4 matters.
 
 Define the following three closed sets.
 
-$$ L_1:=\{A=0,\ a=0\},\qquad L_2:=\{A=0,\ b=0\},\qquad M:=\overline{\{b=0,\ \operatorname{rank}A=1,\ AB=BA=0\}}. $$
+```math
+L_1:=\{A=0,\ a=0\},\qquad L_2:=\{A=0,\ b=0\},\qquad M:=\overline{\{b=0,\ \mathrm{rank}A=1,\ AB=BA=0\}}.
+```
 
 They give exactly the zero set of J. If b is nonzero the point is on
 $L_1$. If b is zero, A has rank zero or one. The last set M is
@@ -99,10 +103,10 @@ All three occur in the tangent cone. For $L_1$, use graph points with
 $B=tB_0$ and $b=tc$ for nonzero c and take the limit after dividing all
 coordinates by t. For M use
 
-$$ B=t(B_0+t^{n-3}B_1),\qquad b=t^{n-2}c,\qquad \operatorname{rank} B_0=n-1,\quad c\ne0. $$
+$$ B=t(B_0+t^{n-3}B_1),\qquad b=t^{n-2}c,\qquad \mathrm{rank} B_0=n-1,\quad c\ne0. $$
 
-After division by t, A tends to $\operatorname{adj}(B_0)/c$ and a tends
-to $-\operatorname{tr}(\operatorname{adj}(B_0)B_1)/c^2$. These exhaust
+After division by t, A tends to $\mathrm{adj}(B_0)/c$ and a tends
+to $-\mathrm{tr}(\mathrm{adj}(B_0)B_1)/c^2$. These exhaust
 the open part of M with A nonzero and B of rank n − 1, since the
 adjugate spans the space of admissible A there. That part is dense by
 the vector bundle description.
@@ -114,7 +118,9 @@ $$ D:=\mathbb C[t,e]/(e^2+t^{n-3}\det(B_0)/a_0). $$
 
 The following scaled point lies on the graph after t is inverted.
 
-$$ (a,A,B,b)=t\,(a_0,-a_0 e B_0^{-1},B_0,e). $$
+```math
+(a,A,B,b)=t\,(a_0,-a_0 e B_0^{-1},B_0,e).
+```
 
 Indeed e is then invertible and both graph formulas follow from its
 square. The ring D is free over $\mathbb C[t]$ with basis 1, e. For a
@@ -128,7 +134,7 @@ $$ (a_0,-a_0 e B_0^{-1},B_0,e)\quad\text{over}\quad\mathbb C[e]/(e^2). $$
 Setting e to zero gives a dense subset of $L_2$. Keeping e proves
 that the class of ab is nonzero. In the cone ring its annihilator is
 
-$$ \operatorname{Ann}(ab)=(A,b),\qquad (ab)^2=0. $$
+$$ \mathrm{Ann}(ab)=(A,b),\qquad (ab)^2=0. $$
 
 The inclusion of the displayed ideal follows from $bA=0$ and
 $ab^2=0$, the latter obtained by multiplying the product equation by
@@ -141,7 +147,7 @@ differentiates the quadrics into linear forms in I, which must vanish
 identically. Differentiating bA forces its b and A entries to vanish,
 and differentiating the product equations forces its a and B entries to
 vanish. This proves that no further quotient is needed on the matrix side.
-[The Lean proof](../StanleyConj/ZetaStripVertex.lean) works for n ≥ 3.
+[The Lean proof](../../StanleyConj/ZetaStripVertex.lean) works for n ≥ 3.
 It isolates the linear coefficients by their torus weights and uses the
 diagonal product equations alone to detect the vertex directions.
 
@@ -167,7 +173,7 @@ $$ (a,A,B,b)\longmapsto(a+\ell(A),\ A,\ B+bB_1+\nabla f(A),\ b). $$
 
 Here ℓ is a linear functional, $B_1$ is constant, f is a linear
 combination of 2 × 2 minors of A and the gradient is for the trace
-pairing $df(A)[H]=\operatorname{tr}(\nabla f(A)H)$. The parameters
+pairing $df(A)[H]=\mathrm{tr}(\nabla f(A)H)$. The parameters
 are independent and addition gives composition. The minors are
 independent since each monomial with distinct rows and columns belongs
 to just one such minor.
@@ -233,7 +239,9 @@ Compose with the transformations from §2 to set P to the identity,
 $v=w=1$ and $\ell=B_1=0$. This uses $u=vw$ for the original two
 scalar factors. For rank-one A, put
 
-$$ H_A:=\{B: AB=BA=0\}. $$
+```math
+H_A:=\{B: AB=BA=0\}.
+```
 
 Preservation of M implies $R(A)\in H_A$ and $Q(H_A)=H_A$. For each
 nonzero rank-one B the intersection of the spaces $H_A$ containing
@@ -242,21 +250,23 @@ of B and y in its left kernel in $A=xy^{\mathsf T}$. Thus every
 matrix in the intersection factors through the one-dimensional
 quotient by the kernel of B and takes values in its image. It follows
 that Q fixes all rank-one lines. The matrix units and their pairwise
-sums within rows and columns force $Q=c\,\mathrm{id}$.
+sums within rows and columns force $`Q=c\,\mathrm{id}`$.
 
-Write $T_{ij,kl}=R(E_{kl})_{ji}$, where $E_{kl}$ is a matrix unit.
+Write $`T_{ij,kl}=R(E_{kl})_{ji}`$, where $`E_{kl}`$ is a matrix unit.
 The two conditions on $R(xy^{\mathsf T})$ are
 
 $$ R(xy^{\mathsf T})x=0,\qquad y^{\mathsf T}R(xy^{\mathsf T})=0. $$
 
 Comparing coefficients shows that T is skew in i, k and separately in
 j, l. It is therefore symmetric under interchange of the two index
-pairs. The quadratic $f(A)=\operatorname{tr}(AR(A))/2$ is a linear
+pairs. The quadratic $f(A)=\mathrm{tr}(AR(A))/2$ is a linear
 combination of the minors by these skew symmetries, and its trace
 gradient is R. Remove that shear. The remaining transformation scales
 B by c alone. Applying it to the product equation gives
 
-$$ c AB+ab\,1_n\equiv (1-c)ab\,1_n\pmod I. $$
+```math
+c AB+ab\,1_n\equiv (1-c)ab\,1_n\pmod I.
+```
 
 Section 1 forces $c=1$. This is the constraint that would be lost by
 passing to the reduced cone. It completes the group classification.
@@ -313,7 +323,7 @@ $$ 0\longrightarrow D\longrightarrow F\longrightarrow E\longrightarrow0,\qquad D
 The Koszul complex for the equations, taken in degree q in B and
 twisted by $(p,p)$, has terms
 
-$$ C_i=(\bigwedge^i E)(p,p)\otimes\operatorname{Sym}^{q-i}W,\qquad 0\le i\le\min(q,2n-1). $$
+$$ C_i=(\bigwedge^i E)(p,p)\otimes\mathrm{Sym}^{q-i}W,\qquad 0\le i\le\min(q,2n-1). $$
 
 It resolves the corresponding symmetric power of the quotient by E,
 with the same twist. This follows locally by choosing the equations as
@@ -372,9 +382,9 @@ $$ J+(ab)=(b,K)\cap(a,A). $$
 Indeed K is contained in $(a,A)$, and modulo K the intersection of
 the ideal generated by b with $(a,A)$ is $b(a,A)$ since b is a free
 variable. Both sides describe the reduced support from §1. Therefore
-every element of I is congruent modulo J to $ab\,h(a,B)$, using
+every element of I is congruent modulo J to $`ab\,h(a,B)`$, using
 $bA=ab^2=0$ modulo J. Evaluating at the dual numbers in §1 gives
-$a_0 e\,h(a_0,B_0)=0$ for every nonzero $a_0$ and invertible $B_0$.
+$`a_0 e\,h(a_0,B_0)=0`$ for every nonzero $`a_0`$ and invertible $`B_0`$.
 It follows that h is identically zero. This proves $I=J$ for every
 n ≥ 4.
 
@@ -391,9 +401,9 @@ degree and torus character supply the corresponding shift.
 
 | Quotient | Module | Reason |
 | --- | --- | --- |
-| $(b^2)$ | $\mathbb C[B,b]\,[b^2]$ | A and a kill $b^2$. Restriction to $L_1$ detects every remaining coefficient. |
-| $(b)/(b^2)$ | $\mathbb C[a,B]\,[b]$ | A and b kill the class. Evaluation in the dual numbers of §1 detects every remaining coefficient. |
-| $(b,\delta)/(b)$ | $\mathbb C[a,B]\,[\delta]$ | Modulo b, $A\delta=0$ by the product equation. Restriction to $L_2$ detects every remaining coefficient. |
+| $(b^2)$ | $`\mathbb C[B,b]\,[b^2]`$ | A and a kill $b^2$. Restriction to $`L_1`$ detects every remaining coefficient. |
+| $(b)/(b^2)$ | $`\mathbb C[a,B]\,[b]`$ | A and b kill the class. Evaluation in the dual numbers of §1 detects every remaining coefficient. |
+| $(b,\delta)/(b)$ | $`\mathbb C[a,B]\,[\delta]`$ | Modulo b, $A\delta=0$ by the product equation. Restriction to $`L_2`$ detects every remaining coefficient. |
 | $R/(b,\delta)$ | $\mathbb C[M]$ | Apply the prime ideal assertion of §4 with a free. |
 
 In particular the generic multiplicities along M, $L_1$ and $L_2$ are
@@ -430,9 +440,9 @@ sage -python -B checks/gsg_strip_cones.py
 sage -python -B checks/gsg_strip_groups.py
 ```
 
-The [cone check](../checks/gsg_strip_cones.py) compares initial ideals
-over the rationals at n = 4, 5 and checks the [catalogue](geometric_symmetry_groups.md)
-representatives. The [group check](../checks/gsg_strip_groups.py)
+The [cone check](../../checks/gsg_strip_cones.py) compares initial ideals
+over the rationals at n = 4, 5 and checks the [catalogue](symmetry_groups.md)
+representatives. The [group check](../../checks/gsg_strip_groups.py)
 constructs J directly in the graph coordinates, solves for its linear
 stabilizer Lie algebra and computes the Weyl order by lifting
 permutations. These finite checks are separate from the proof.

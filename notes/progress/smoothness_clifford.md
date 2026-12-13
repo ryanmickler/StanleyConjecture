@@ -6,8 +6,8 @@ The readability pass on `codex/smoothness-readability` is at
 `89ffad5db73634e0801f995bf6b3df2a66524966`. The goal was to make the induction and its dependencies
 easier to follow while preserving the five final statements and their proofs' inputs.
 
-The [guide](../smoothness_horn_resolvent.md#reading-the-lean-proof) includes a checked
-Lean example. The [induction](../smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product)
+The [guide](../stanley_8_5/smoothness_and_8_5.md#reading-the-lean-proof) includes a checked
+Lean example. The [induction](../stanley_8_5/smoothness_and_8_5.md#4-smoothness-and-stanleys-product)
 explains why passing from a monomial point to a split point of the same output size
 requires no recursive call.
 

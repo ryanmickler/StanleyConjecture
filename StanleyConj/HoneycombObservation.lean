@@ -3,7 +3,7 @@ import StanleyConj.HoneycombDiagram
 /-!
 # Reading the lower tangent weight on row ends
 
-In the proof of `notes/stanley_honeycomb_formula.md`, §Row annihilators
+In the proof of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`, §Row annihilators
 (6d4d077), the free axes are omitted by restricting to E. We prove directly
 on the multiplication chart that the remaining row coefficients determine
 the entire tangent vector. Commutation determines the derivative of Y

@@ -3,7 +3,7 @@ import StanleyConj.HoneycombLocal
 /-!
 # The two-center correction by Bézout's identity
 
-The local factors in §3 of `notes/stanley_honeycomb_hooks.md` (6d4d077)
+The local factors in §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077)
 are the two coefficients in a single polynomial identity.
 -/
 

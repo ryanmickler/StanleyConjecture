@@ -4,7 +4,7 @@ import Mathlib.Data.ZMod.Basic
 /-!
 # Transposition and the two cosets of the block subgroup
 
-In §§2–3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+In §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 simultaneous transpose exchanges the two general linear factors and
 takes their inverse transposes. It fixes the pivot torus. We check the
 formula and distinguish its coset by the action on matrix products.

@@ -4,7 +4,7 @@ import StanleyConj.SmoothHornSplit
 /-!
 # Detection in one of the two orientations
 
-This proves Lemma 3 of §2 in `notes/smoothness_horn_resolvent.md` (11 December 2026).
+This proves Lemma 3 of §2 in `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026).
 The flag version of the argument combines the first row block with the
 second column block. Its deficit of equations is strictly positive when
 both inputs are nonempty.

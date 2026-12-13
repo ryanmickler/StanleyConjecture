@@ -4,7 +4,7 @@ import StanleyConj.SmoothHornRectangles
 # Horn constraints from tests on ordered point configurations
 
 This combines the two polynomial calculations of §1 in
-`notes/smoothness_horn_resolvent.md` (11 December 2026). The geometric hypothesis is
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). The geometric hypothesis is
 a statement about vanishing of ordinary polynomials evaluated on ordered
 tuples of points. It refers to neither determinants nor the spectral parameter.
 -/

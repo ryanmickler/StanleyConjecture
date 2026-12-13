@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripFlow
 /-!
 # Translations of B by multiples of b
 
-For §2 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026), restrict
+For §2 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026), restrict
 equations to the two linear components before differentiating. Modulo
 the entries of A the derivative is divisible by ab. Multiplication by b
 then puts it in the scheme ideal because bA and ab² belong to that ideal.

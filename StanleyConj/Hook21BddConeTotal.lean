@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddPieces
 /-!
 # Rational sum of a single half-open cone
 
-For equation (10) of our `notes/bdd_hook_fan.md`, commit `2407701`,
+For equation (10) of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`,
 take the binomial differences in the rays of a minimizing support.
 Each removes exactly the points with a predecessor in that direction.
 After the last difference only the finite set of representatives

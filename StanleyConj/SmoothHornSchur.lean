@@ -5,7 +5,7 @@ import StanleyConj.SchurFacts
 # The coefficient of the selected rows in the Horn resolvent
 
 We calculate the ordinate coefficient in §1, Lemma 2 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). The row indices are decreasing
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). The row indices are decreasing
 and zero-based. We use the proved Jacobi–Trudi and bialternant identities in
 `StanleyConj.SchurFacts`. The factor `vdConst` records the library's convention
 for the sign of the Vandermonde.

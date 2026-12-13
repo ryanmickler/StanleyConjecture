@@ -4,7 +4,7 @@ import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 /-!
 # Complementary minors on the tangent cone
 
-For §1 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026), the
+For §1 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026), the
 complementary minor is represented by the corresponding partial derivative
 of the cofactor. Differentiating B adj(B) = det(B) I gives the identity
 without division by the determinant. The correction on the graph then

@@ -1,7 +1,7 @@
 # Linear groups of the 18 quadratic models
 
 **Computer-assisted result, 12 December 2026.** The 159 triples in the
-[catalogue](geometric_symmetry_catalogue.md) give exactly 18 conjugacy
+[catalogue](quadratic_models.md) give exactly 18 conjugacy
 classes of linear stabilizers, comparing groups in the same ambient
 dimension after removing the vertex. The class is determined in this
 sample by the pair n/q of the number of coordinates and the number of
@@ -10,7 +10,7 @@ of coordinates from each quadratic ideal to its representative.
 
 For 39 triples these are the geometric symmetry groups (GSGs) in the sense of
 `hidden_structure_2/positivity_notes.md`, §58.1, working note of
-9 December 2026. The [catalogue](geometric_symmetry_catalogue.md) and
+9 December 2026. The [catalogue](quadratic_models.md) and
 [alternating-cone proof](alternating_tangent_cone.md) explain why.
 Seven identifications use the vertical-strip theorem below. For the 120 remaining triples we identify the group of the stated model.
 In particular, 52/49 needs more equations, and its actual GSG is open.
@@ -32,10 +32,12 @@ construction below. These lists alone would not specify the groups.
 Write T for the multiplicative group. Write P for a product of general
 linear groups modulo **one common scalar**. Thus
 
-$$ P(m_1,\ldots,m_k):=\left(\prod_i GL_{m_i}\right)/\{(tI_{m_1},\ldots,tI_{m_k}): t\in T\}. $$
+```math
+P(m_1,\ldots,m_k):=\left(\prod_i GL_{m_i}\right)/\{(tI_{m_1},\ldots,tI_{m_k}): t\in T\}.
+```
 
 The notation Dih(6) means the dihedral group of order 12. Each digit in
-a partition represents a part. See the [CSV](../checks/geometric_symmetry_catalogue.csv)
+a partition represents a part. See the [CSV](../../checks/geometric_symmetry_catalogue.csv)
 for all triples, their vertex dimensions and the individual formulas.
 
 | n/q | Representative μ ν λ | Scope | L | F | U |
@@ -90,21 +92,25 @@ representation is irreducible and the central torus acts by scalars.
 **42/84.** With V of dimension seven, the natural description for all
 three examples is
 
-$$ G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times T)/\{(\pm I,1)\}\right). $$
+```math
+G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times T)/\{(\pm I,1)\}\right).
+```
 
 The [alternating proof, §5](alternating_tangent_cone.md) describes the
 shears and the action. The abstract L in the table agrees with this
 quotient. The following map of GL₇ × T to itself is surjective with
 kernel the indicated two elements, as one checks on the center and on SL₇.
 
-$$ (g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right). $$
+```math
+(g,t)\longmapsto\left(t\det(g)\,g,\ t^2\det(g)^2\right).
+```
 
 ### A formula for at least four occupied columns
 
 Let ν be the hook consisting of a row of length two and s − 2 further
 rows of length one. Suppose λ/μ is a vertical strip of s boxes in
 n distinct columns, with n ≥ 4. Inputs may be exchanged.
-The [uniform proof](strip_gsg.md) gives the **full GSG**
+The [uniform proof](hook_matrix_cone.md) gives the **full GSG**
 
 $$ G\simeq \mathbb G_a^{d_n}\rtimes\left((P(n,n)\times T^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
 
@@ -122,7 +128,9 @@ and Toumazet and the tangent cones of the union correspondence*, 8 December
 pp. 3–4, gives membership and identifies the cone modulo its vertex with
 the one at the origin of the graph closure
 
-$$ Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\operatorname{adj}(B)/b,\ a=-\det(B)/b^2\}}. $$
+```math
+Y_n:=\overline{\{(a,A,B,b): b\ne0,\ A=\mathrm{adj}(B)/b,\ a=-\det(B)/b^2\}}.
+```
 
 Here A and B are square matrices of size n and a and b denote the pivot
 coordinates. The proof reduces the strip to its n columns by a Schur
@@ -140,12 +148,12 @@ $$ J=(bA,\ AB+abI,\ BA+abI,\ \text{all 2 × 2 minors of } A). $$
 
 It reports a rational check for n = 4 and checks modulo 32003 for
 n = 4, 5. Its automorphism calculation concerns vector fields preserving
-the three components. Our [scheme check](../checks/gsg_strip_cones.py)
+the three components. Our [scheme check](../../checks/gsg_strip_cones.py)
 works over the rationals for both n. It computes the group preserving J
 and verifies linear equivalence with the respective representatives.
 
 To compute the ideal of the closure, lift the equations for bA to
-$bA-\operatorname{adj}(B)$, keep the two product equations, and add to
+$bA-\mathrm{adj}(B)$, keep the two product equations, and add to
 each minor the complementary minor of B with rows and columns interchanged,
 multiplied by $a(-1)^{i+j+k+l}$ for rows i, j and columns k, l of
 the original minor. These identities hold on the graph by the complementary
@@ -192,7 +200,7 @@ by multiples of bA. These shears commute, their parameters are independent,
 and L and transposition normalize them. Their intersection with L is
 trivial. The dimension of this connected subgroup is
 $2n^2+1+d_n$, equal to the checked Lie dimension in both finite cases.
-For general n the [classification](strip_gsg.md#3-exhaustion-of-the-group)
+For general n the [classification](hook_matrix_cone.md#3-exhaustion-of-the-group)
 proves equality by determining all possible linear transformations. The
 transposition exchanges the simple factors of the connected reductive
 quotient and hence lies outside the identity component. The order of
@@ -214,7 +222,9 @@ $$ \chi(e):=(e_1 e_2,\ e_3 e_4,\ e_1 e_3 e_5,\ 1). $$
 
 Then the connected reductive subgroup has the abstract description
 
-$$ L\simeq (SL_2^6\times T^4)/\{((e_i I_2)_i,\chi(e)): e\in E\}. $$
+```math
+L\simeq (SL_2^6\times T^4)/\{((e_i I_2)_i,\chi(e)): e\in E\}.
+```
 
 The central kernel has order 32. Its intersection with the product of
 the special linear groups consists of four elements, given by changing
@@ -227,8 +237,8 @@ on the central torus and on U.
 
 ### Conjugating the models
 
-The [group program](../tools/gsg_groups.py) canonically labels the
-colored graphs of the [catalogue](geometric_symmetry_catalogue.md).
+The [group program](../../tools/gsg_groups.py) canonically labels the
+colored graphs of the [catalogue](quadratic_models.md).
 For multiplicity-one weights a graph correspondence specifies a
 permutation. We solve for all scalar multipliers by Smith reduction.
 For the five cases with repeated weights we solve the projected
@@ -266,7 +276,7 @@ Multiplication is ordinary matrix multiplication after exponentiation.
 
 ### Determining L beyond isogeny
 
-The [connected group calculation](../tools/gsg_levi.py) uses the integral
+The [connected group calculation](../../tools/gsg_levi.py) uses the integral
 cocharacter lattice of S. In type A let B be the product of the simply
 connected special linear factors, and let Z be the connected center of L.
 Write H for the matrix of simple coroot columns and J for an integral
@@ -343,7 +353,7 @@ them in all 18 cases, using at most rational square roots in the recorded
 run. The program verifies the relations and preservation of the
 quadratic ideal by exact matrix substitution.
 
-[The separate check](../checks/gsg_group_presentations.py) enumerates
+[The separate check](../../checks/gsg_group_presentations.py) enumerates
 the finite matrix group and verifies that it acts faithfully on the
 weights and preserves the simple system. Its intersection with the
 identity component is trivial because the connected Weyl group acts
@@ -364,7 +374,7 @@ sage -python -B checks/gsg_strip_groups.py
 ```
 
 The first two commands also accept `--from-jsonl` with the same complete set
-of detailed records used by the catalogue. The [progress note](progress/geometric_group_search.md)
+of detailed records used by the catalogue. The [progress note](../progress/geometric_group_search.md)
 gives the batch procedure. The computations are over the rationals and
 the group identifications are over ℂ. These are computer-assisted proofs,
 with no Lean formalization.

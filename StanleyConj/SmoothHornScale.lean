@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornIncidence
 /-!
 # Restricting a vector field to the fixed locus
 
-The argument in §3 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+The argument in §3 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026)
 uses the degree-one part of a Hamiltonian. For the algebraic separation
 argument we only need a field preserving the fixed locus and changing a
 given invariant linear function. We successively eliminate the moving

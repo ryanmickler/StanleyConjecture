@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddExclusions
 /-!
 # Exchanges involving the pivot
 
-For the last two cases of §5 of our `notes/bdd_hook_fan.md`, commit
+For the last two cases of §5 of our `notes/hook_family/hook_family_nonnegativity.md`, commit
 `2407701`, a pivot and an upper square admit an explicit cheaper
 replacement. Start with the odd matching, delete the edges between
 the two zero demands, and insert the intervening even edges. In the

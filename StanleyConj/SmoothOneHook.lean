@@ -908,7 +908,7 @@ theorem altSumM_kPoly_of_isPres {σ τ : Type*} [Fintype σ] [DecidableEq σ] [F
 /-- At a smooth point the one-hook choice records all tangent multiplicities.
 The tangent weights are U on the complement of the upper normal hooks and
 −L on the upper normal hooks. This retains the weight data needed for the
-row calculation in `notes/stanley_honeycomb_formula.md` (6d4d077, §Proof). -/
+row calculation in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077, §Proof). -/
 theorem ktcLinear_with_tangent_counts {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size)
     {d : ℕ} (h : KTT.SmoothAtDim (μ, ν, lam) d) :
     ∃ A : Finset (StanleySum.Box μ ν lam), KTCLinear μ ν lam A ∧

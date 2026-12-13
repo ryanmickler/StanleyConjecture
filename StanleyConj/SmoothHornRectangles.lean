@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornSchur
 /-!
 # Projection to the last boxes of the selected output rows
 
-The applications of §1, Lemma 2 in `notes/smoothness_horn_resolvent.md`
+The applications of §1, Lemma 2 in `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026) fix the monomial output. Keep in each slot the rectangle from
 the origin to the chosen row's last box. This quotient retains the selected
 coefficient and kills every higher power of the corresponding abscissa.

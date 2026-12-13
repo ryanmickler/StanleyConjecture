@@ -85,7 +85,7 @@ dimension, so the criterion is exact for the dimension test. For smaller
 r the estimate may be too weak. For instance $2r-m=-5$ for the
 seven-index alternating cone.
 
-**Lean proof.** [GeoOrbitRank](../StanleyConj/GeoOrbitRank.lean) works
+**Lean proof.** [GeoOrbitRank](../../StanleyConj/GeoOrbitRank.lean) works
 with a prime polynomial ideal and rational character spans. It uses
 the homogeneous grading for the rank calculation and a positive grading
 with a chamber for the degeneration. These can be different gradings
@@ -102,7 +102,7 @@ be divisible by the new coordinate, since a homogeneous component with
 a term omitting it could use only the old variables. Primality then
 allows cancellation until there is no relation.
 
-Let $D'_+$ and $D'_-$ be the dimensions on the quotient cone. Combining
+Let $`D'_+`$ and $`D'_-`$ be the dimensions on the quotient cone. Combining
 the two bounds with the reverse dimension inequality for the degeneration
 gives a sharper conclusion than just the dimension test.
 
@@ -110,12 +110,12 @@ $$ m+r_++r_-=2r,\qquad D'_+=r-r_-,\qquad D'_-=r-r_+. $$
 
 These identities follow from `Geo.slice_dimensions_of_orbitRank`.
 In particular strict inequality in the sufficient test is impossible.
-[GeoOrbitRankEquality](../StanleyConj/GeoOrbitRankEquality.lean) proves
+[GeoOrbitRankEquality](../../StanleyConj/GeoOrbitRankEquality.lean) proves
 the converse for the dimension test when $m=r$ by bounding orbit
 closures on the possibly reducible slices. Neither dimension proof
 uses an admission.
 
-[UnionOrbitRank](../StanleyConj/UnionOrbitRank.lean) states the required
+[UnionOrbitRank](../../StanleyConj/UnionOrbitRank.lean) states the required
 class comparison in `UnionCorr.JackConeModel`. At the Jack specialization
 one must identify the tangent-cone class with the chart tangent class
 times the signed exterior factor and the model multidegree. The
@@ -124,7 +124,7 @@ $\mathbb N[\alpha]$. The proof uses the library's degeneration theorem
 on the model itself, so it needs no comparison with dimensions of cells.
 One can fix the sign by parity computed from ranks, or by nonnegativity
 of the Schur coefficient using
-[the proof of JackAtOne](../StanleyConj/StanleySumJackAtOne.lean).
+[the proof of JackAtOne](../../StanleyConj/StanleySumJackAtOne.lean).
 The latter specialization is proved for all triples without admissions.
 The pairing results use the two Knutson–Miller inputs for multidegrees
 and the two inputs for the union identity, the product of stratum classes
@@ -163,14 +163,16 @@ are $\alpha,-1$. The other seven are $k(\alpha+1)$ with k listed in
 §6 of that proof, with repetitions. Including the sign $(-1)^{15}$
 gives the formula
 
-$$ g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big). $$
+```math
+g_{T}=\alpha\,F\prod_k\big(\alpha-1-k(\alpha+1)\big).
+```
 
 We computed F by the integration formula of §4 with the actual pair
 weights and an auxiliary parameter t to separate equal weights. On the
 other side we computed the Jack polynomials independently. In decreasing
 lexicographic order on partitions we triangularized the monomial basis
 with the power-sum inner product of diagonal entries
-$z_\rho\,\alpha^{\ell(\rho)}$, where $z_\rho$ is the centralizer order
+$`z_\rho\,\alpha^{\ell(\rho)}`$, where $`z_\rho`$ is the centralizer order
 for cycle type ρ. Each leading coefficient is the lower-hook product.
 This gives integral J by triangularity and orthogonality, since
 lexicographic order refines dominance. The product pairing agrees with
@@ -184,7 +186,9 @@ integers. The hook-product assertion above uses the dimension argument.
 Over ℂ let $V:=\mathbb C^n$ with $n\ge4$. Write $M:=\binom n2$.
 Consider the reduced cone of pairs of alternating matrices
 
-$$ K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \operatorname{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}. $$
+```math
+K_n:=\{(A,B)\in\bigwedge^2 V\oplus\bigwedge^2 V^*:\ \mathrm{rank}A\le2,\ AB=0,\ \dim\ker B\ge2\}.
+```
 
 It is the image of the vector bundle over the Grassmannian of two-planes
 U in V with fiber
@@ -230,7 +234,7 @@ $$ c_i:=i-1-\deg_Q(i)=\deg_P(i)-(n-i). $$
 The positive slice allows A on P and B on Q. Upper triangular changes
 of basis preserve these conditions, since they move indices of A to
 smaller positions and those of B to larger positions. The two-plane
-of a nonzero A has pivots $i<j$ with $ij\in P$. Its echelon cell has
+of a nonzero A has pivots $i < j$ with $ij\in P$. Its echelon cell has
 dimension $(i-1)+(j-2)$, and the scalar of A gives one further parameter.
 Over the coordinate plane, B has arbitrary Q entries off the two pivots.
 The condition on its kernel follows from $AB=0$. The group is transitive
@@ -243,7 +247,7 @@ The corresponding dimension for the negative slice is $|P|-c_i-c_j$
 for $ij\in Q$.
 
 **Necessity.** Return to **increasing absolute value**, keeping each c
-attached to its vertex. Write $\sigma_j\in\{1,-1\}$ for the signs in
+attached to its vertex. Write $`\sigma_j\in\{1,-1\}`$ for the signs in
 positions $j\ge2$. Then
 
 $$ c_i=\sum_{j>i}\sigma_j. $$
@@ -321,13 +325,17 @@ Let $p_n(a,b)$ be the equivariant fundamental class of $K_n$ for
 these two scalings. Put $d:=2(n-2)$ and $j:=M-1-d$. If H is the
 Plücker hyperplane class and $D:=\int_{\mathrm{Gr}(2,n)}H^d>0$, then
 
-$$ p_n(a,b)=D\,a^j b^{d+1}+(n-3)D\,a^{j+1} b^d+\text{terms of higher degree in }a. $$
+```math
+p_n(a,b)=D\,a^j b^{d+1}+(n-3)D\,a^{j+1} b^d+\text{terms of higher degree in }a.
+```
 
 To see this, use the incidence bundle of §3. Write U for the tautological
 plane and $R:=V/U$. The bundle is the zero locus in the trivial
 ambient bundle of the projection to the two quotient bundles
 
-$$ E_{A}:=\bigwedge^2 V/\bigwedge^2 U,\qquad E_{B}:=\bigwedge^2 V^*/\bigwedge^2 R^*. $$
+```math
+E_{A}:=\bigwedge^2 V/\bigwedge^2 U,\qquad E_{B}:=\bigwedge^2 V^*/\bigwedge^2 R^*.
+```
 
 The tautological vector projects to a regular section of the pulled-back
 quotient. Pushing
@@ -351,7 +359,7 @@ value at 1 is positive. This artificial action gives no counterexample
 to positivity for a partition triple.
 
 For the numerical check, number the indices from 0 to 6 and add auxiliary
-weight $i\,t$ to basis vector i of V. At a coordinate two-plane
+weight $`i\,t`$ to basis vector i of V. At a coordinate two-plane
 with index set I, take the product of $a+(i+j)t$ for pairs other than I
 and $b-(i+j)t$ for pairs meeting I. In the fixed-point integration
 formula divide this product by the tangent Euler class
@@ -365,7 +373,7 @@ calculation](alternating_tangent_cone.md).
 
 **An obstruction within actual triples.** For the hook-family
 vertical strips in n columns, $n\ge4$, the [strip proof, §§1–3
-and 5](strip_gsg.md) gives rank $2n+1$ and quotient cone dimension
+and 5](hook_matrix_cone.md) gives rank $2n+1$ and quotient cone dimension
 $n^2+1$. The support contains two linear spaces, one with B and a
 free and one with B and b free. The two pivot weights sum to the symplectic
 weight, which vanishes on $\xi$. Each pivot weight is nonzero there.
@@ -373,15 +381,15 @@ We can take all positive B entries and the positive pivot
 in one space, and all negative B entries and the negative pivot in
 the other. The two slice dimensions sum to at least $n^2+2$.
 So even for genuine triples of unbounded rank this particular sufficient
-test can fail. The [existing hook-family positivity argument](../HIGHLIGHTS.md)
+test can fail. The [existing hook-family positivity argument](../../HIGHLIGHTS.md)
 uses different varieties, as in
-[the positive](../StanleyConj/GeoDimsPlus.lean) and
-[negative dimension bounds](../StanleyConj/GeoDimsMinus.lean).
+[the positive](../../StanleyConj/GeoDimsPlus.lean) and
+[negative dimension bounds](../../StanleyConj/GeoDimsMinus.lean).
 
 ## 5. Checks and the remaining question
 
-Run the [SageMath check](../checks/gsg_positivity.py) from the project
-root with the detailed records of the [catalogue survey](progress/geometric_group_search.md).
+Run the [SageMath check](../../checks/gsg_positivity.py) from the project
+root with the detailed records of the [catalogue survey](../progress/geometric_group_search.md).
 Omit the final option and file names to check only the alternating cone.
 Use `--catalogue` instead to regenerate the records.
 
@@ -395,7 +403,7 @@ including the cubic equations, and checked the three plane actions.
 The counts by dimension sum were 4 at 21, 24 at 23, 24 at 25, 8 at 27
 and 4 at 29. It also checked the bidegree above.
 
-Of the [159 quadratic models](geometric_symmetry_catalogue.md), 27
+Of the [159 quadratic models](quadratic_models.md), 27
 examples of type A₅ and two of type D₆ passed. All 130 others had excess.
 For (221,4321;54321), coordinate spaces of dimensions 13 and 17
 already exceed the target 27 in sum. The other 158 comparisons used

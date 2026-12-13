@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripProjection
 /-!
 # Invariance of the A projection kernel
 
-In the component argument of §3 of `notes/strip_gsg.md` (f9ffd46e,
+In the component argument of §3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e,
 12 December 2026), A depends only on A. We prove this directly from
 the scheme equations by testing products of linear forms. This step
 does not assume the quadratic presentation.

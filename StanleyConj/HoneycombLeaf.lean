@@ -6,7 +6,7 @@ import StanleyConj.UnionFKDiagonal
 
 At output size at most one the graph is a linear diagonal. Its x translation
 gives the sum of the two nonempty row entries in the annihilator equation
-of `notes/stanley_honeycomb_formula.md` (6d4d077, §The formula).
+of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077, §The formula).
 -/
 
 noncomputable section

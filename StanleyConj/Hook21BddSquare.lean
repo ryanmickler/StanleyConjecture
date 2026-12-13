@@ -4,7 +4,7 @@ import StanleyConj.BddNonneg
 /-!
 # The square of hooks in the vertical Pieri product
 
-In `notes/bdd_hook.md`, commit `95456f6`, §3, equation (4), the ordinary
+In `notes/hook_family/double_pieri.md`, commit `95456f6`, §3, equation (4), the ordinary
 lattice product `U_n` is a subproduct of `D`. We construct its embedding
 into the two endpoint diagrams and normalize the factors in the complement.
 Here the first diagonal uses the *top* of the first component. This computes

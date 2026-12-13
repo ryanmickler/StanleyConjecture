@@ -17,7 +17,8 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 
-FIGURES = Path(__file__).resolve().parents[1] / "notes" / "figures" / "honeycomb"
+FIGURES = (Path(__file__).resolve().parents[1] / "notes" / "stanley_8_5" / "canonical_diagram"
+           / "figures")
 
 
 def export_page(folder, number, name, description):
@@ -65,7 +66,7 @@ def font_face(filename, name, characters):
 
 def reader_fonts():
     """Keep the reader offline, including mathematical italics and hook letters."""
-    page = FIGURES.parents[1] / "stanley_honeycomb_explorer.html"
+    page = FIGURES.parent / "explorer.html"
     head, rest = page.read_text(encoding="utf8").split("/* Embedded fonts */")
     _, tail = rest.split("/* End fonts */")
     chars = "".join(map(chr, range(32, 127))) + "𝑖𝑗𝑎ℓ𝑥𝑦𝑧𝑛𝑞𝑡𝛼𝜇𝜈𝜆𝑫𝑇𝐸𝐻·−∶→↦"

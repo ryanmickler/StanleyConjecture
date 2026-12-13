@@ -3,7 +3,7 @@ import StanleyConj.HoneycombLimit
 /-!
 # The two-center row equations
 
-In §3 of `notes/stanley_honeycomb_hooks.md` (6d4d077), put the two
+In §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077), put the two
 centers at zero and one. Only rows whose proposed correction is already
 standard need to be read. We work over the dual numbers so that the
 row equations can be tested in the two local quotient ideals.

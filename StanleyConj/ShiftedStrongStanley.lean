@@ -9,7 +9,7 @@ import StanleyConj.MaxFillCancel
 For shifted Schur multiplicity one, the norm-cleared shifted Jack
 coefficient is a product of one hook per cell. The output size counts
 the upper hooks and the sum of the input sizes counts the lower hooks.
-See §4 of `notes/shifted_strong_stanley.md` (12 December 2026) for
+See §4 of `notes/shifted_jack/shifted_strong_stanley.md` (12 December 2026) for
 the restoration step.
 -/
 

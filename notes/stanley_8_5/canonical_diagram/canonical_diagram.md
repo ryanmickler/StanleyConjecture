@@ -5,9 +5,9 @@ number rows from the bottom and columns from the left, starting at zero.
 Pad widths by zeros. The leg counts boxes above. Treat the three shapes as
 separate even when equal. Fix an arm $a$ and leg $\ell$.
 
-The [illustrated examples](stanley_honeycomb_examples.md) start from
-one-box leaves and use only the binary rule. The [offline explorer](stanley_honeycomb_explorer.html)
-shows the equations and the rank test for each box. The [proof companion](stanley_honeycomb_proof.md)
+The [illustrated examples](examples.md) start from
+one-box leaves and use only the binary rule. The [offline explorer](explorer.html)
+shows the equations and the rank test for each box. The [proof companion](proof_guide.md)
 derives the rule from smoothness and explains the Lean theorems.
 
 ## The formula
@@ -18,36 +18,42 @@ space on those rows over the rationals. Define a subspace $H_T(a,\ell)$
 by the three rules below. At a split keep the parent height for both
 children and insert zero on omitted rows when taking intersections.
 
-1. **Leg zero.** Concatenate the three boundary partitions of each
-   primitive root component into a vector $d_j$. Write $m_j$ for its
-   root density. Use the ordinary dot product.
+**Leg zero.** Concatenate the three boundary partitions of each
+primitive root component into a vector $d_j$. Write $m_j$ for its
+root density. Use the ordinary dot product.
 
-   $$ H_T(a,0)=\operatorname{span}\{d_j:m_j>a\}^{\perp}. $$
+```math
+H_T(a,0)=\mathrm{span}\{d_j:m_j>a\}^{\perp}.
+```
 
-2. **Split.** For any horizontal decomposition $T=A+B$ into nonzero
-   integral honeycombs on the same grid, use
+**Split.** For any horizontal decomposition $T=A+B$ into nonzero
+integral honeycombs on the same grid, use
 
-   $$ H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr). $$
+```math
+H_T(a,\ell)=\sum_{b=0}^{a}\bigl(H_A(b,\ell)\cap H_B(a-b,\ell)\bigr).
+```
 
-3. **Dualize.** When no split is possible, transpose all three shapes
-   and swap arm and leg. Make a matrix $M$ on the kept rows and the
-   kept columns, using the row test on $T^t$ for columns. A box with
-   arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
-   and a $-1$ in the output. All other entries are zero.
+**Dualize.** When no split is possible, transpose all three shapes
+and swap arm and leg. Make a matrix $M$ on the kept rows and the
+kept columns, using the row test on $T^t$ for columns. A box with
+arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
+and a $-1$ in the output. All other entries are zero.
 
-   $$ H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}. $$
+```math
+H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
+```
 
 Stop with $H=E$ whenever no box has the requested exact arm and leg.
 If $N_T(a,\ell)$ counts such boxes across the three shapes, the answer is
 
-$$ \boxed{\displaystyle n_L(a,\ell)=\operatorname{codim}_{E_T(a,\ell)}H_T(a,\ell),\qquad n_U(a,\ell)=N_T(a,\ell)-n_L(a,\ell).} $$
+$$ \boxed{\displaystyle n_L(a,\ell)=\mathrm{codim}_{E_T(a,\ell)}H_T(a,\ell),\qquad n_U(a,\ell)=N_T(a,\ell)-n_L(a,\ell).} $$
 
 **A specific $D_T$.** In each class scan the boxes in order of shape
 $\mu,\nu,\lambda$, then bottom to top. Use the class of each box's row
 unit vector in $E_T/H_T$. Give it an effective lower hook if this vector
 increases the span of the preceding vectors. Give it an effective upper
 hook otherwise. Reverse the output labels when recording the diagram.
-The [canonical counts theorem](stanley_arm_leg_counts.md) gives $G_T=[D_T]$
+The [canonical counts theorem](arm_leg_counts.md) gives $G_T=[D_T]$
 also for every permutation of the effective states within a class.
 
 Only a single box is needed as a starting case. Rule 1 there gives
@@ -57,7 +63,9 @@ leg-zero formula evaluates this recursion in one step.
 
 Equivalently, at a split into distinct primitive components $T_j$ take
 
-$$ H_T(a,\ell)=\sum_{\substack{b\in\mathbb N^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell). $$
+```math
+H_T(a,\ell)=\sum_{\substack{b\in\mathbb N^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell).
+```
 
 For leg zero this amounts to one linear equation for each root denser
 than the arm. At other legs the position of the roots enters through the
@@ -66,26 +74,26 @@ exchanging the two.
 
 ## Honeycomb conventions
 
-Use the [root decomposition on the grid of side the height of the output](stanley_honeycomb_hooks.md#1-which-honeycomb-and-which-roots).
+Use the [root decomposition on the grid of side the height of the output](interval_rule.md#1-which-honeycomb-and-which-roots).
 The components are the extremal measures of Bercovici, Collins, Dykema,
 Li and Timotin, [*Intersections of Schubert varieties and eigenvalue inequalities in an arbitrary finite factor*, v1, Theorem 3.5 and Corollary 3.6](https://arxiv.org/pdf/0805.4817v1#page=18).
 Their [puzzle duality, §2, pp. 10–11](https://arxiv.org/pdf/0805.4817v1#page=10)
 takes each boundary subset to its reflected complement. Under the
 partition convention this transposes each partition. Keep the names of
 the two inputs when reflecting the grid. One can equivalently compute
-with LR triangles and their [transposition](stanley_tableau_splits.md#how-to-find-a-split).
+with LR triangles and their [transposition](tableau_splits.md#how-to-find-a-split).
 
 Each split strictly decreases the output size. A primitive component
 with more than one output box splits after transposition, by the
-[axis count and termination argument](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
+[axis count and termination argument](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
 The two stopping rules cover all smaller triples.
 
 ## Proof
 
 This is a written proof. The calculation itself uses only the boundary
 arrays, splitting, duality and rational linear algebra. For the proof we
-use [the row filtration and its convolution identity](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
-and the [Lagrangian statement](../StanleyConj/SmoothOneHook.lean#L658)
+use [the row filtration and its convolution identity](interval_rule.md#3-why-a-sum-gives-intersections-of-flags)
+and the [Lagrangian statement](../../../StanleyConj/SmoothOneHook.lean#L658)
 from the proof of (S) and 8.5.
 
 ### Row annihilators
@@ -97,21 +105,21 @@ $$ b_i=d_i-d_{i+\ell},\qquad c_i=d_i-d_{i+\ell+1}. $$
 
 Write $F$ for the row filtration at weight $(a+1,-\ell)$, adding zero
 coefficients on rows beyond its original range except for the free
-axes. It has a free axis whenever $b_i>a$. On $b_i\le a<d_i$ it records
+axes. It has a free axis whenever $b_i>a$. On $b_i\le a < d_i$ it records
 the coefficient $v_i$ of the tangent arrow
 
 $$ x^{d_i}y^i\longmapsto x^{d_i-a-1}y^{i+\ell}. $$
 
 On remaining rows the coordinate is zero. Outside the original range
-$i+\ell<r$ we have $b_i=d_i$, so this convention simply adds a coordinate
+$i+\ell < r$ we have $b_i=d_i$, so this convention simply adds a coordinate
 filtration with additive jumps. In particular the convolution identity
 still holds. Define $H=F^\perp$ for the ordinary dot product. It lies
 in $E$ by the free axes. Its codimension there is the dimension of the
 lower tangent weight, giving the asserted count by
-[the tangent to hook comparison](stanley_tableau_splits.md#4-why-the-pivot-signs-are-reversed).
+[the tangent to hook comparison](tableau_splits.md#4-why-the-pivot-signs-are-reversed).
 In particular an absent hook gives $H=E$.
 
-At leg zero, the [smooth fixed locus](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
+At leg zero, the [smooth fixed locus](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
 multiplies the row polynomials for the roots. In row $i$ the degree
 $m_j$ monic factor for root $j$ occurs to power $d_{ji}$, its primitive
 width on this row. Varying its coefficient of degree $m_j-a-1$ at the
@@ -124,7 +132,7 @@ Their jumps $p,q$ are nonnegative since $b_i\ge0$. The dual basis
 vector belongs to the annihilator for the sum just when $p+q\le a$.
 This is equivalent to $p\le b$ and $q\le a-b$ for some integer
 $0\le b\le a$. This proves the split rule. The
-[simultaneous basis lemma](stanley_honeycomb_hooks.md#4-why-all-root-components-have-a-common-basis)
+[simultaneous basis lemma](interval_rule.md#4-why-all-root-components-have-a-common-basis)
 gives exactly the same argument with $m\cdot p\le a$ for all roots at
 once. In particular the result is independent of the order of the splits.
 
@@ -145,11 +153,12 @@ form exactly $H$. When $b_i>a$, multiplying the preceding relation by
 $y$ forces $z_i=z_{i-1}$, including the initial zero when $i=0$.
 Thus $u$ is supported on the kept rows.
 
-For the signed trace form
-[$\omega_\mu+\omega_\nu-\omega_\lambda$](../StanleyConj/SmoothLagrangian.lean),
-the pairing of the two actual tangent vectors is
+For the [signed trace form](../../../StanleyConj/SmoothLagrangian.lean)
+$`\omega_\mu+\omega_\nu-\omega_\lambda`$, the pairing of the two actual tangent vectors is
 
-$$ \sum_\rho\epsilon_\rho\,\operatorname{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}). $$
+```math
+\sum_\rho\epsilon_\rho\,\mathrm{tr}(\dot X_v\dot Y_z-\dot Y_v\dot X_z)=\sum_\rho\epsilon_\rho\sum_i v_i(z_i-z_{i-1}).
+```
 
 Indeed, initially set all arbitrary coefficients to zero. In the first
 trace, multiplication by $x$ at the last box of row $i$ gives $v_i$.
@@ -163,7 +172,7 @@ arbitrary $v_i$ also do not affect the pairing since then $u_i=0$.
 
 Isotropy therefore puts all these $u$ in $H$. Taking differences is
 invertible. Their dimension is $n_U$ plus the number of axes with
-$c_i\le a$. Since the boxes of this type correspond to $b_i\le a<c_i$,
+$c_i\le a$. Since the boxes of this type correspond to $b_i\le a < c_i$,
 this is exactly $\dim E-n_L$, proving the claim.
 
 Apply the claim to the transposed triple. For a kept row of the original
@@ -172,13 +181,13 @@ target row $j$ gives the original coefficient $v_i$. Indeed, if the
 source width $d_i$ first occurred in row $i_0$, the transposed source
 has width $i_0$, and its target is in column $i_0+\ell$. Transposing
 back and multiplying by $y^{i-i_0}$ gives the required arrow. It is
-active since $j<d_{i+\ell}$. Summing the differences for a vector $w$
+active since $j < d_{i+\ell}$. Summing the differences for a vector $w$
 of the transposed annihilator therefore gives
 
-$$ v_i=\epsilon_\rho\sum_{0\le j<d_i-a} w_{\rho j}. $$
+$$ v_i=\epsilon_\rho\sum_{0\le j < d_i-a} w_{\rho j}. $$
 
 The sum is empty when $d_i\le a$. On a kept row every column appearing
-in it satisfies $j<d_{i+\ell}$, so this is exactly the signed incidence
+in it satisfies $j < d_{i+\ell}$, so this is exactly the signed incidence
 matrix of boxes with arm at least $a$ and leg at least $\ell$, restricted
 to the kept rows and columns. These vectors exhaust the active
 projection of $F$. Its ordinary annihilator inside $E$ is the stated
@@ -193,24 +202,24 @@ greedy prescription for the individual boxes.
 
 ## Lean proof status
 
-[**`honeycomb_formula`**](../StanleyConj/HoneycombProduct.lean) proves
+[**`honeycomb_formula`**](../../../StanleyConj/HoneycombProduct.lean) proves
 the binary formula for every triple with Schur coefficient one.
-[`honeycomb_formula_of_unique_tableau`](../StanleyConj/HoneycombProduct.lean#L169)
+[`honeycomb_formula_of_unique_tableau`](../../../StanleyConj/HoneycombProduct.lean#L169)
 accepts the equivalent hypothesis that exactly one LR tableau has shape
 $\lambda/\mu$ and content $\nu$. The
-[conclusion `Common`](../StanleyConj/HoneycombDiagram.lean) says that
+[conclusion `Common`](../../../StanleyConj/HoneycombDiagram.lean) says that
 the physical diagram has weight zero and gives the norm-cleared Jack
 and Macdonald pairings. All declarations below are in
 `UnionCorr.StanleySmooth.Honeycomb`.
 
 Import `StanleyConj.HoneycombCuts` to use the rule from a given
-decomposition. [`Cuts`](../StanleyConj/HoneycombCuts.lean) records
+decomposition. [`Cuts`](../../../StanleyConj/HoneycombCuts.lean) records
 horizontal sums, transpositions and diagonal leaves of output size
 at most one. It needs no LR data. The leaves have coefficient one.
 At each sum the parent coefficient bounds each child's coefficient
 by [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*,
 v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4).
-Lean proves this bound by [adding patterns](../StanleyConj/SchurLittlewoodRichardson.lean#L139).
+Lean proves this bound by [adding patterns](../../../StanleyConj/SchurLittlewoodRichardson.lean#L139).
 The proof first propagates the lower bound of one upwards. It then
 propagates equality downwards from the root. Thus just the initial
 multiplicity-one hypothesis suffices.
@@ -220,7 +229,7 @@ multiplicity-one hypothesis suffices.
   characterizes all common diagrams by these counts.
 - `Cuts.diagram_eq` identifies the result with `stanleyDiagram`,
   which uses classical choice of a tree. The theorem
-  [`honeycomb_diagram_eq`](../StanleyConj/HoneycombProduct.lean)
+  [`honeycomb_diagram_eq`](../../../StanleyConj/HoneycombProduct.lean)
   proves independence of the cuts and of the square padding. The
   scan order is fixed. A box defines the same linear functional on
   the tangent space for any padding, so each test for an increase
@@ -236,59 +245,63 @@ The proof uses a common square large enough for both orientations.
 The choice in `stanleyDiagram` uses the output size. This adds zero
 rows and permits the same ambient space at every node.
 
-- [`tree_exists`](../StanleyConj/HoneycombTree.lean) proves that a finite
+- [`tree_exists`](../../../StanleyConj/HoneycombTree.lean) proves that a finite
   calculation exists for every multiplicity-one boundary. It uses Horn
   separation and induction on output size. It does not require the
   construction of a hive in Lean.
-- [`armLegCount_lower` and `armLegCount_upper`](../StanleyConj/HoneycombDiagram.lean)
+- [`armLegCount_lower` and `armLegCount_upper`](../../../StanleyConj/HoneycombDiagram.lean)
   prove the two count formulas for the greedy diagram of any supplied
-  tree. [`diagram_rat`](../StanleyConj/HoneycombRational.lean) proves that
+  tree. [`diagram_rat`](../../../StanleyConj/HoneycombRational.lean) proves that
   using complex coefficients in the comparison preserves every rational
   greedy choice.
-- [`geometric_dual`](../StanleyConj/HoneycombIncidence.lean) proves the
+- [`geometric_dual`](../../../StanleyConj/HoneycombIncidence.lean) proves the
   signed matrix rule on the actual row relations. For each kept column
-  $j$ the [chart calculation](../StanleyConj/HoneycombColumn.lean) changes
+  $j$ the [chart calculation](../../../StanleyConj/HoneycombColumn.lean) changes
   multiplication by $x$ from column $j+a$ to column $j$, increasing the row
   by $\ell$. The change of monomial basis contributes commutators to both
   matrices. These terms cancel in the trace form. Only the border term
   in column $j$ contributes to the trace. This gives the transposed row
   coefficient. The Lagrangian property gives the equality of annihilators.
-- [`nested`](../StanleyConj/HoneycombNesting.lean) proves nesting of the
+- [`nested`](../../../StanleyConj/HoneycombNesting.lean) proves nesting of the
   calculated spaces by induction together with the shift of the row
-  indices when the leg decreases. [`geometric_split`](../StanleyConj/HoneycombDegree.lean)
+  indices when the leg decreases. [`geometric_split`](../../../StanleyConj/HoneycombDegree.lean)
   proves the split equality given nesting and the inclusion from
   separated supports. It sums the dimension inequalities over all legs
   and uses weight zero to identify the total as the output size.
-- [`join_tangents`](../StanleyConj/HoneycombJoin.lean) forms the
+- [`join_tangents`](../../../StanleyConj/HoneycombJoin.lean) forms the
   three disjoint unions over a common reduced affine base. The graph
   equations hold on a dense open, so they hold on the specialization
-  to dual numbers. [Translation](../StanleyConj/HoneycombTranslate.lean)
-  and [row division](../StanleyConj/HoneycombPolynomial.lean) put the
+  to dual numbers. [Translation](../../../StanleyConj/HoneycombTranslate.lean)
+  and [row division](../../../StanleyConj/HoneycombPolynomial.lean) put the
   two child supports at zero and one in the required charts.
-- [`local_polynomial`](../StanleyConj/HoneycombLocal.lean) constructs
-  the prescribed first-order change from the available lower weights.
-  In a row of child widths $p,q$, write $i+j=a+1$. For a nonzero
-  prescribed coefficient $u$ we have $i\le p$ and $j\le q$.
-  [Bézout's identity](../StanleyConj/HoneycombBezout.lean) gives the
-  two local changes simultaneously. Their common row equation is
 
-  $$ x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0. $$
+[`local_polynomial`](../../../StanleyConj/HoneycombLocal.lean) constructs
+the prescribed first-order change from the available lower weights.
+In a row of child widths $p,q$, write $i+j=a+1$. For a nonzero
+prescribed coefficient $u$ we have $i\le p$ and $j\le q$.
+[Bézout's identity](../../../StanleyConj/HoneycombBezout.lean) gives the
+two local changes simultaneously. Their common row equation is
 
-  When $u=0$ the second term is omitted. Two [monic divisions](../StanleyConj/HoneycombNormal.lean)
-  give the required weights. On a kept row the correction is already
-  standard, so its leading coefficient is $u$.
-- [`twoCenterLift_holds` and `rowCollision_holds`](../StanleyConj/HoneycombProduct.lean)
-  prove the lift in [§3](stanley_honeycomb_hooks.md#3-why-a-sum-gives-intersections-of-flags)
-  and the inclusion after [specialization to the monomial point](../StanleyConj/HoneycombLimit.lean).
+```math
+x^p(x-1)^q y^r-\varepsilon u\,x^{p-i}(x-1)^{q-j}y^{r+\ell}=0,\qquad\varepsilon^2=0.
+```
+
+When $u=0$ the second term is omitted. Two [monic divisions](../../../StanleyConj/HoneycombNormal.lean)
+give the required weights. On a kept row the correction is already
+standard, so its leading coefficient is $u$.
+
+- [`twoCenterLift_holds` and `rowCollision_holds`](../../../StanleyConj/HoneycombProduct.lean)
+  prove the lift in [§3](interval_rule.md#3-why-a-sum-gives-intersections-of-flags)
+  and the inclusion after [specialization to the monomial point](../../../StanleyConj/HoneycombLimit.lean).
   This completes the split rule. Both product identities use the
-  [five existing published inputs](progress/arm_leg_counts.md#transitive-admissions)
+  [five existing published inputs](../../progress/arm_leg_counts.md#transitive-admissions)
   of the smoothness argument. There are no new admissions.
 
 ## Calculation
 
 Run `python3 scripts/stanley_honeycomb_pair.py ARM LEG < hive.json`.
-The [implementation](../scripts/stanley_honeycomb_pair.py) uses the
-[hive format](stanley_honeycomb_hooks.md#1-which-honeycomb-and-which-roots)
+The [implementation](../../../scripts/stanley_honeycomb_pair.py) uses the
+[hive format](interval_rule.md#1-which-honeycomb-and-which-roots)
 or accepts `--tableau`. It assumes multiplicity one. It calls no
 interpolation routine and evaluates no further LR coefficient.
 
@@ -303,11 +316,11 @@ from stanley_honeycomb_hooks import _from_hive
 D = diagram(_from_hive(hive))
 ```
 
-The [exact comparison](../scripts/check_stanley_honeycomb_hooks.py) ran
+The [exact comparison](../../../scripts/check_stanley_honeycomb_hooks.py) ran
 with `sage -python -B scripts/check_stanley_honeycomb_hooks.py 10`.
 It covered all 5,241 multiplicity-one inputs through output size ten.
 It checked every pair in the output rectangle and the physical diagram
 after flipping the output states back. The counts agreed with the
-[interpolation calculation](stanley_tableau_splits.md) throughout.
+[interpolation calculation](tableau_splits.md) throughout.
 The comparison is an exact computational check. The status of the
 general Lean argument is given [above](#lean-proof-status).

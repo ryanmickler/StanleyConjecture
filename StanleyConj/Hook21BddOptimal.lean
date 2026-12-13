@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddObjective
 /-!
 # Independent minimizing supports
 
-This proves the support assertions of §5 of our `notes/bdd_hook_fan.md`,
+This proves the support assertions of §5 of our `notes/hook_family/hook_family_nonnegativity.md`,
 commit `2407701`. We work over the rationals. A dependence on the
 positive coordinates allows a motion up to the first vanishing
 coordinate. Choosing its sign to improve the score reduces the search

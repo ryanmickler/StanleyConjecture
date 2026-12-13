@@ -1,17 +1,17 @@
 # Mixed Stanley hook counts from a rigid honeycomb
 
 **12 December 2026.** This is a written proof and an
-[exact Python algorithm](../scripts/stanley_honeycomb_hooks.py).
+[exact Python algorithm](../../../scripts/stanley_honeycomb_hooks.py).
 The input is a rigid integral hive, equivalently the unique LR tableau
 with its inner shape. The algorithm uses no interpolation, additional
 LR coefficients or symmetric function pairings. Lean proves the
-[binary rule for every multiplicity-one triple](stanley_honeycomb_formula.md#lean-proof-status).
+[binary rule for every multiplicity-one triple](canonical_diagram.md#lean-proof-status).
 The simultaneous interval formula below has a written proof.
 
 For a single hook or a complete labeling of the boxes, the
-[short formula for the diagram](stanley_honeycomb_formula.md) uses just
+[short formula for the diagram](canonical_diagram.md) uses just
 the root decomposition, intersections and a signed matrix read from
-the shapes. The [worked examples](stanley_honeycomb_examples.md) show
+the shapes. The [worked examples](examples.md) show
 the binary rule at fixed densities. The interval version below describes
 variation with density.
 
@@ -23,7 +23,7 @@ distinct primitive components with root densities $m_1,\ldots,m_h$.
 Keep the boundary rows of each component in their original positions
 when adding components. Write $m$ for the vector of densities.
 
-**Theorem.** Fix a leg $0\le\ell<r$. The primitive components determine
+**Theorem.** Fix a leg $0\le\ell < r$. The primitive components determine
 $3(r-\ell)$ triples of nonnegative integer vectors $(b,p,c)$ with
 $b\le p\le c$ coordinatewise. For each triple, put
 
@@ -32,7 +32,9 @@ $$ L=b\cdot m,\qquad P=p\cdot m,\qquad R=c\cdot m. $$
 Give one lower hook to every arm in $[L,P)$ and one upper hook to every
 arm in $[P,R)$. Add the contributions with multiplicity. In particular,
 
-$$ \boxed{n_L(a,\ell)=\#\{L\le a<P\},\qquad n_U(a,\ell)=\#\{P\le a<R\}.} $$
+```math
+\boxed{n_L(a,\ell)=\#\{L\le a < P\},\qquad n_U(a,\ell)=\#\{P\le a < R\}.}
+```
 
 The same triples work for **every** choice of nonnegative integral
 densities on these components. Zero densities are allowed, with the
@@ -47,13 +49,15 @@ a calculation on the support, detailed in §2. Once the lists are known,
 one query uses only dot products and comparisons. No matching is needed
 if one uses the equivalent difference of counts
 
-$$ n_L(a,\ell)=\#\{P>a\}-\#\{L>a\},\qquad n_U(a,\ell)=\#\{R>a\}-\#\{P>a\}. $$
+```math
+n_L(a,\ell)=\#\{P>a\}-\#\{L>a\},\qquad n_U(a,\ell)=\#\{R>a\}-\#\{P>a\}.
+```
 
 The three multisets are canonical. A matching between them need not be.
 An interval need not represent boxes of a single row. Pool the boxes of
 each arm and leg across the three partitions, assign these **effective**
 counts in any order, then reverse the output states to record $D_T$.
-The [one-hook and uniqueness argument](stanley_tableau_splits.md#4-why-the-pivot-signs-are-reversed)
+The [one-hook and uniqueness argument](tableau_splits.md#4-why-the-pivot-signs-are-reversed)
 gives $G_T=[D_T]$ for the common Jack and Macdonald diagram.
 
 ## 1. Which honeycomb and which roots
@@ -79,7 +83,7 @@ root and express the original measure as their sum weighted by the
 root densities. This is the published input about roots.
 
 Here is the identification with the
-[horizontal atoms](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
+[horizontal atoms](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
 Weight and boundary add. Every summand satisfies $\gamma_r\le w$ with
 its own weight. Equality in the original measure forces equality for
 each summand. Thus each weight is its output width and there is no
@@ -100,7 +104,7 @@ $h_{00}=0$. Take successive differences of the list
 $$ 0,\quad h_{0j}-h_{0,j-1},\quad\ldots,\quad h_{j-1,j}-h_{j-1,j-1},\quad h_{jj}-h_{j-1,j-1}. $$
 
 This inverts their linear map and gives row $j$ of the LR triangle.
-Find a primitive ray by [making further inequalities tight](stanley_tableau_splits.md#how-to-find-a-split).
+Find a primitive ray by [making further inequalities tight](tableau_splits.md#how-to-find-a-split).
 Subtract the largest multiple allowed by the entries and slacks. This
 extracts the whole root density in one operation. Repeat until zero.
 
@@ -116,7 +120,7 @@ Rows and columns now start at zero. Fix an integer $s$ and a common
 output height bound $r$. Use $s=-\ell$ to answer the question. The
 recursion also uses positive $s$. Work over the rationals. The coordinate
 space $V_s$ has one axis $e_u$ for each shape and source row $i\ge0$
-such that the target row $t=i-s$ satisfies $0\le t<r$. Here $u$ denotes
+such that the target row $t=i-s$ satisfies $0\le t < r$. Here $u$ denotes
 the pair of shape and source row. On that shape write $d_i$ for its
 width in row $i$, extended by zero. Use the same coordinates for every
 component, including those with fewer than $r$ rows.
@@ -137,10 +141,10 @@ $(0,0)$. All remaining entries are zero.
 **A larger primitive component.** Transpose it, split into primitive
 components, and apply this same construction to the sum as described
 below. Exchange row and column in both source and target of the resulting
-vectors. The [termination argument](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
+vectors. The [termination argument](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical)
 shows that the transposed sum has at least two terms counting repetitions.
 Every child therefore has smaller output size. The
-[transposition algorithm](stanley_tableau_splits.md#how-to-find-a-split)
+[transposition algorithm](tableau_splits.md#how-to-find-a-split)
 uses only the given triangle.
 
 **From corner vectors to subspaces.** A vector of weight $(k,s)$ records
@@ -149,7 +153,9 @@ Copy each coefficient up the run of equal source widths, increasing
 both row indices together. Stop when the target leaves the shape.
 Record each resulting coefficient on its axis $e_u$. For each $k$ take
 
-$$ B^j_k=\operatorname{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\operatorname{span}\{\text{extended vectors of weight }(k,s)\}. $$
+```math
+B^j_k=\mathrm{span}\{e_u:b_{uj}\ge k\},\qquad F^j_k=B^j_k+\mathrm{span}\{\text{extended vectors of weight }(k,s)\}.
+```
 
 A jump is an index $k$ with $F^j_k\ne F^j_{k+1}$.
 Section 3 proves nesting. Thus one may accumulate these vectors and axes
@@ -178,8 +184,8 @@ operation. For densities $m$ take
 $$ F_k(m)=\sum_{p\cdot m\ge k} U_p. $$
 
 Use the widths of the sum. Project onto the coordinates satisfying
-both $d_i-d_t<k\le d_i$ and the outside corner condition
-$(i=0\text{ or }d_i<d_{i-1})$. Place those coefficients on
+both $d_i-d_t < k\le d_i$ and the outside corner condition
+$(i=0\text{ or }d_i < d_{i-1})$. Place those coefficients on
 the arrows above and take a basis of the image. Treat each weight
 separately. Only second weights present among the children can occur,
 by the dimension argument in §3.
@@ -193,7 +199,7 @@ inequality give the claimed intervals.
 We prove the calculation using the tangent of the reduced union
 correspondence over the complex numbers. All the spaces constructed in
 §2 have rational bases. We use [Statement (S), the product of germs at
-separated supports and the description of the fixed locus](stanley_tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
+separated supports and the description of the fixed locus](tableau_splits.md#2-why-the-atoms-and-axis-counts-are-canonical).
 No tangent space has to be supplied as input.
 
 **The row filtration.** For a triple $A$, let $W^A_{k,s}$ be its tangent
@@ -202,7 +208,7 @@ $F^A_k$ in §2 with the actual tangents for the corner vectors. A row
 relation $x^{d_i}y^i$ has correction a scalar times $x^{d_i-k}y^t$.
 This is a standard monomial exactly when
 
-$$ d_i-d_t<k\le d_i. $$
+$$ d_i-d_t < k\le d_i. $$
 
 A nonminimal relation is a power of $y$ times the first relation in a
 constant-width run. This proves the copying rule, including zero when
@@ -237,11 +243,13 @@ Separate the two triples at abscissas 0 and $\tau\ne0$. In a fixed
 shape write $a_i,b_i$ for their widths. The row relation and its
 proposed first-order correction are
 
-$$ x^{a_i}(x-\tau)^{b_i}y^i,\qquad z_i\,x^{a_i-u}(x-\tau)^{b_i-v}y^t. $$
+```math
+x^{a_i}(x-\tau)^{b_i}y^i,\qquad z_i\,x^{a_i-u}(x-\tau)^{b_i-v}y^t.
+```
 
 Omit zero entries. Both exponents are nonnegative by the inclusions in
 $D$. At the first center divide by the unit $(x-\tau)^{b_i}$. The
-resulting correction is $z_i\,x^{a_i-u}(x-\tau)^{-v}y^t$.
+resulting correction is $`z_i\,x^{a_i-u}(x-\tau)^{-v}y^t`$.
 The coefficient of order $j$ in the expansion of the unit factor is
 the same on every row and shape. Its contribution is a scalar times
 the projection of $z$ at weight $(u-j,s)$. This is a legitimate tangent
@@ -375,7 +383,7 @@ multiplicity of $(a+1,-\ell)$ and hence the effective lower count.
 The difference $\dim C_k-\dim B_k$ counts **all** boxes of this type.
 Indeed a box of arm $a$ in row $i$ has leg $\ell$ exactly when
 
-$$ d_i-d_{i+\ell}\le a<d_i-d_{i+\ell+1}. $$
+$$ d_i-d_{i+\ell}\le a < d_i-d_{i+\ell+1}. $$
 
 Subtracting gives the effective upper count. This proves the theorem.
 
@@ -383,7 +391,7 @@ Subtracting gives the effective upper count. This proves the theorem.
 
 Run `python3 scripts/stanley_honeycomb_hooks.py < hive.json` with the
 hive rows in §1, or pass `--tableau` for the
-[tableau format](stanley_tableau_splits.md#running-the-calculation).
+[tableau format](tableau_splits.md#running-the-calculation).
 The input is assumed to have Schur coefficient one. Pass `--leg 2` to
 print the coefficient triples and their evaluations just for leg two,
 without expanding the arms. For a single pair use the following calls
@@ -400,11 +408,11 @@ upper, lower = hook_count(triples, model.densities, arm)
 `model.boundaries` identifies the primitive components in density order.
 One can reuse `triples` at any other integral densities in that order.
 
-The [test](../scripts/check_stanley_honeycomb_hooks.py) ran with
+The [test](../../../scripts/check_stanley_honeycomb_hooks.py) ran with
 `sage -python -B scripts/check_stanley_honeycomb_hooks.py 10` on all
 5,241 unique tableaux through output size ten including the empty
 triple. It compared every homogeneous corner space and both hook counts
-with the [interpolation method](stanley_tableau_splits.md). It also
+with the [interpolation method](tableau_splits.md). It also
 checked the componentwise interval inequalities, reversal of root order
 and specialization to each primitive ray. For every input with multiple
 roots it compared the reused intervals against fresh calculations at

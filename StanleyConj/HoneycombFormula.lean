@@ -6,8 +6,8 @@ import StanleyConj.HoneycombTree
 # The Stanley diagram of a multiplicity-one boundary
 
 This module formalizes the binary version of the rule in
-`notes/stanley_honeycomb_formula.md` (6d4d077). The induction uses
-`RowCollision`, the tangent inclusion in §3 of `notes/stanley_honeycomb_hooks.md`.
+`notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077). The induction uses
+`RowCollision`, the tangent inclusion in §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md`.
 `StanleyConj.HoneycombProduct` proves the inclusion and applies the induction
 to the diagram chosen by `boundaryTree`.
 -/

@@ -5,7 +5,7 @@ import StanleyConj.SmoothHornTranslation
 # A polynomial Hamiltonian field on the disjoint graph
 
 This proves the vector field assertion used for the separation step in §3,
-Lemma 4 of `notes/smoothness_horn_resolvent.md` (11 December 2026). We add the
+Lemma 4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). We add the
 differentials of independent chart equations to the trace pairing and
 clear denominators in the resulting linear system by its determinant.
 On the disjoint graph the tangent space is isotropic and has dimension

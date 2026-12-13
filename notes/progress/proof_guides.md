@@ -14,7 +14,7 @@ figures are unchanged.
 ## Proof routes
 
 - For Stanley 8.5, the K-theoretic comparison reduces factorization to
-  smoothness. The [Horn induction](../smoothness_horn_resolvent.md) reduces
+  smoothness. The [Horn induction](../stanley_8_5/smoothness_and_8_5.md) reduces
   isotropy at the origin to isotropy at split support and then to two
   smaller triples. Inversion fixes the hook counts and the Jack limit
   gives the same diagram. The rank calculation chooses the labels.

@@ -4,7 +4,7 @@ import StanleyConj.HoneycombRows
 # Duality and degree for the two row filtrations
 
 This is the binary linear algebra of §Row annihilators in
-`notes/stanley_honeycomb_formula.md` (6d4d077). Successive decomposition
+`notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077). Successive decomposition
 of one vector gives the required duality. The dimension estimate telescopes
 over diagonals of the two flags, avoiding a choice of simultaneous basis.
 -/

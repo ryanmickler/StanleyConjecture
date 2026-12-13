@@ -6,7 +6,7 @@ import Mathlib.Algebra.DualNumber
 # Tight Horn equations on the Zariski tangent space
 
 This is the relative translation test at the end of §1 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). We use the project's
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). We use the project's
 `WGA.tanAt` and explicitly map the chart ring to the dual numbers.
 -/
 

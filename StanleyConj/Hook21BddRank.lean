@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddPivotExchange
 /-!
 # Rank bounds from pairs of coordinates
 
-In §5 of our `notes/bdd_hook_fan.md`, commit `2407701`, the count
+In §5 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, the count
 uses the rank of the square columns and the number of excluded
 edges. We combine these counts by adding the two coordinates of
 each matching pair. On a fixed sign class the exclusions force

@@ -5,7 +5,7 @@ import StanleyConj.WGAChartNested
 /-!
 # Interpolation of the ordered point tests
 
-For §1, Lemma 1 of `notes/smoothness_horn_resolvent.md` (11 December 2026), reduce
+For §1, Lemma 1 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), reduce
 powers in each slot by the output chart matrices. This gives a regular
 chart coefficient. On a reduced configuration it is a linear combination
 of point evaluations. At the monomial output it is a monomial coefficient.

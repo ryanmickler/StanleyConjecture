@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripCoefficients
 /-!
 # The additive shear group of the strip cone
 
-In the group formula of §§2–3 of `notes/strip_gsg.md` (f9ffd46e,
+In the group formula of §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e,
 12 December 2026), the normal subgroup of shears is a vector group.
 Here we give the isomorphism on complex points, including uniqueness
 of all parameters and their composition law.

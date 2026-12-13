@@ -4,7 +4,7 @@ import StanleyConj.SmoothTangentCriterion
 /-!
 # Relative translation and the trace pairing
 
-For §3, Lemma 4 of `notes/smoothness_horn_resolvent.md` (11 December 2026), we
+For §3, Lemma 4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), we
 check the vector used in the Horn obstruction on the actual chart tangent
 space. Translating the x matrix by a scalar requires changing back to
 the prescribed monomial basis. Its infinitesimal change contributes a

@@ -5,7 +5,7 @@ import StanleyConj.SmoothUnionGraph
 # Dual numbers on the union correspondence
 
 For the binary splitting argument in §3, Lemma 5 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026), we use a dual number
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), we use a dual number
 point over an arbitrary point of the reduced union correspondence.
 Regularity of the disjoint graph determinant allows specialization even
 when that determinant vanishes at the chosen point.

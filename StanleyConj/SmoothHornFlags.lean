@@ -8,7 +8,7 @@ import Mathlib.Tactic.DeriveFintype
 # The two block decompositions of the flag equations
 
 This gives a linear algebra formulation of the two-block argument in §2 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). A pattern specifies the entries
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). A pattern specifies the entries
 of a matrix required to vanish in each of three pairs of bases. A row split
 and a column split can be tested separately. If the two pairs of flags can
 be recombined, the equations must also determine each individual block.

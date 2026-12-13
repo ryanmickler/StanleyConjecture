@@ -4,7 +4,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 /-!
 # The internal semidirect product for the strip cone
 
-For the group in §§2–3 of `notes/strip_gsg.md` (f9ffd46e,
+For the group in §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e,
 12 December 2026), separate the lower triangular shear subgroup
 from the transformations preserving both summands (a,B) and (A,b).
 -/

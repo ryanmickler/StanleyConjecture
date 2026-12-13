@@ -1,6 +1,6 @@
 """Certify the scheme tangent cones of Y_4 and Y_5 over the rationals.
 
-Run sage -python -B checks/gsg_strip_cones.py. See notes/geometric_symmetry_groups.md
+Run sage -python -B checks/gsg_strip_cones.py. See notes/geometric_symmetries/symmetry_groups.md
 for the use of the vertical-strip theorem and the group action.
 """
 

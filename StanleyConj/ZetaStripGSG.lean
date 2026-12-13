@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripTranspose
 /-!
 # The group formula for the hook matrix cone
 
-The formula in §§2–3 of `notes/strip_gsg.md` (f9ffd46e,
+The formula in §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e,
 12 December 2026) is an isomorphism of groups of complex points here.
 The direct factors are the quotient by the common scalar and the two
 pivot scalars. Transposition acts by exchanging the inverse transposes
@@ -160,7 +160,7 @@ group of all linear symmetries of the scheme cone at zero is isomorphic
 to the additive shear space extended by (P(n,n) × (ℂˣ)²) ⋊ C₂.
 The kernel describing P(n,n) is `leftRight_ker`, the involution is
 `swapped_factors`, and the shear dimension is `finrank_shearParameters`.
-This is the complex-points version of §§2–3 of `notes/strip_gsg.md`
+This is the complex-points version of §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md`
 (f9ffd46e, 12 December 2026). -/
 def stripGSGEquiv (hn : 4 ≤ n) : StripGroup hn ≃* G :=
   (SemidirectProduct.congr (φ₁ := parameterAction hn) (φ₂ := blockAction hn)

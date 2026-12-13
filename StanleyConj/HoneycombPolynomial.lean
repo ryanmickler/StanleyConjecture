@@ -4,7 +4,7 @@ import StanleyConj.HoneycombTranslate
 # Two-center row polynomials and the combined chart
 
 Division row by row gives the monomial basis at the separate supports
-used in §3 of `notes/stanley_honeycomb_hooks.md` (6d4d077).
+used in §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077).
 -/
 
 noncomputable section

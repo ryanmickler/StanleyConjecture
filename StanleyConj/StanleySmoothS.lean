@@ -34,7 +34,7 @@ of upper and lower hooks comes from the symmetry `(q, t) ↦ (1/q, 1/t)` of the 
 point it is used only to see that the normal weights of the tangent space are one weight `U_b` or
 `-L_b` for each box) and (S). The proof of (S) in `SmoothHornFinal.lean`
 uses the Horn inequalities and the fixed-point induction of
-`notes/smoothness_horn_resolvent.md`, §§1–4 (11 December 2026).
+`notes/stanley_8_5/smoothness_and_8_5.md`, §§1–4 (11 December 2026).
 
 **Admitted inputs.** The proof of `unionMac` in `UnionFKTheorem.lean` uses
 Haiman (2001), Theorems 1 and 2. The Jack argument through `StanleySmoothJack`

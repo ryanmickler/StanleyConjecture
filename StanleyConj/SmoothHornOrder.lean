@@ -3,7 +3,7 @@ import StanleyConj.SmoothHornResolvent
 /-!
 # Extracting selected row widths from the Horn resolvent
 
-For the applications in §1 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+For the applications in §1 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026)
 the output is the fixed monomial ideal, even when the inputs move over the
 dual numbers. In the rectangle ending at the last box of each selected row,
 the abscissa is nilpotent. Finite geometric sums clear all the linear factors

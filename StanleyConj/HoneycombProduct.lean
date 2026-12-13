@@ -4,7 +4,7 @@ import StanleyConj.HoneycombNormal
 # The binary honeycomb formula for the Stanley diagram
 
 We prove the two-center lift and hence the collision inclusion of
-§3 of `notes/stanley_honeycomb_hooks.md` (6d4d077). The final theorem
+§3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077). The final theorem
 `honeycomb_formula` uses only the multiplicity-one hypothesis.
 -/
 
@@ -156,7 +156,7 @@ theorem honeycomb_product (t : Tree n T) : Common T (diagram ℚ t) :=
   common_of_rowCollision rowCollision_holds t
 
 /-- **The Stanley diagram of a multiplicity-one triple.** The rational
-binary rule of `notes/stanley_honeycomb_formula.md` (6d4d077) gives a
+binary rule of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077) gives a
 weight-zero diagram realizing both norm-cleared products. The tree is
 supplied by `boundaryTree`, so the sole hypothesis is Schur multiplicity one. -/
 theorem honeycomb_formula (h : T.One) : Common T (stanleyDiagram T h) :=

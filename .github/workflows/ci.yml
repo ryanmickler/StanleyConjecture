@@ -16,17 +16,29 @@ concurrency:
 
 jobs:
   audit:
-    name: Audit (axioms, sorry inventory, local paths, layering)
+    name: Audit (axioms, sorry inventory, local paths, layering, notes)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # The full history gives the notes check the merge base of the pull request.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Axioms, sorry inventory, local paths
         run: scripts/audit.sh
 
       - name: Layering of the (2, 1^k) files
         run: tools/check_layers.sh
+
+      # Warns, without failing, when a pull request changes nothing under notes/
+      # (AGENTS.md, "Notes and the guide").
+      - name: Notes updated
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: scripts/check_notes_updated.sh "$BASE_SHA" "$HEAD_SHA"
 
   build:
     name: Build and check

@@ -18,7 +18,7 @@ Divide each integral Macdonald form by `(1-t)^size`, set `q = 1 + αγ`,
 This gives the Jack pairing by `SymFun.bddPair_polynomial_with_jack_specialization`.
 `Hook21BddTarget` proves nonnegativity in both variables. This module gives
 an independent geometric proof of the constant term. `Hook21Combined` gives a second
-proof without admissions. See `notes/bdd_hook_comparison.md`.
+proof without admissions. See `notes/hook_family/examples.md`.
 
 ## Proof by skew shape
 

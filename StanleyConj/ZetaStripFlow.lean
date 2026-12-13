@@ -6,7 +6,7 @@ import StanleyConj.GenTCMaps
 
 The bracket on the graph descends to lowest ordinary terms. We only
 need the case where the Hamiltonian is quadratic, as in §2 of
-`notes/strip_gsg.md` (f9ffd46e, 12 December 2026).
+`notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026).
 -/
 
 open Geo Matrix MvPolynomial

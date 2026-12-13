@@ -5,7 +5,7 @@ import StanleyConj.Hook21BddPath
 # The second cost of the hook path under a uniform shift
 
 This is a discrete alternative to the dual linear forms in our
-`notes/bdd_hook_fan.md`, §4, commit `2407701`. At an integer shift `j`
+`notes/hook_family/hook_family_nonnegativity.md`, §4, commit `2407701`. At an integer shift `j`
 the endpoint excess `e(r-j)` is discretely convex. It is zero exactly
 for `j ≤ hi-lo` by the exact-cover criterion. Thereafter each step
 increases it by at least one. This bounds the contribution of any

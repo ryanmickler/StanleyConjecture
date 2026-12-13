@@ -3,7 +3,7 @@ import StanleyConj.HoneycombFormula
 /-!
 # Specialization of row coefficients at a collision
 
-For the geometric inclusion in §3 of `notes/stanley_honeycomb_hooks.md`
+For the geometric inclusion in §3 of `notes/stanley_8_5/canonical_diagram/interval_rule.md`
 (6d4d077), it suffices to construct a filtered tangent at a single
 separated point. We prove the specialization using polynomial curves.
 The leading coefficient of a tangent is tangent at the monomial point.

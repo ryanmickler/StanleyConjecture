@@ -3,7 +3,7 @@ import StanleyConj.SmoothArmLeg
 /-!
 # Tangent multiplicities and the effective lower hooks
 
-The row annihilator proof in `notes/stanley_honeycomb_formula.md`, §Proof
+The row annihilator proof in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`, §Proof
 (commit 6d4d077), uses the exact multiplicity of the tangent weight (a+1,−ℓ).
 We retain that multiplicity in the one-hook argument and compare it with the
 canonical count from the Gram system. The incidence spaces are treated separately.

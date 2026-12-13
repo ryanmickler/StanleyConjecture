@@ -15,13 +15,13 @@ is divided by $(1-t)^{|\rho|}$. The general-triple investigation on
 for `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`.
 The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L83) is
 `UnionCorr.Zeta.bddNonneg_hook21_first`. Neither theorem takes a window
-or cone hypothesis. The [Pieri calculation](../bdd_hook.md) uses the
+or cone hypothesis. The [Pieri calculation](../hook_family/double_pieri.md) uses the
 hook size as its parameter, so its $k$ is Lean's `k + 2`. The
-[proof map](../bdd_hook_fan.md#lean-proof-map) lists the lattice steps.
+[proof map](../hook_family/hook_family_nonnegativity.md#lean-proof-map) lists the lattice steps.
 
 ## Comparing the two proofs
 
-The [comparison guide](../bdd_hook_comparison.md) follows the same
+The [comparison guide](../hook_family/examples.md) follows the same
 triple through the Macdonald normalization and Jack specialization.
 It includes a six-hook coefficient table, the five cases, a proof
 diagram and a three-column count. The two-plane calculation explains

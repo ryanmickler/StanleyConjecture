@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripShears
 /-!
 # Scheme equations and normalized linear symmetries
 
-Section 4 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026) asserts
+Section 4 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026) asserts
 that four families of quadrics generate the full initial ideal. We state
 this as an explicit hypothesis using points over commutative ℂ-algebras.
 The verification of the shear identities over these rings is unconditional.

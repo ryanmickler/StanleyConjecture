@@ -4,7 +4,7 @@ import StanleyConj.HoneycombDegree
 /-!
 # The transpose formula for the geometric row relations
 
-The signed incidence matrix of `notes/stanley_honeycomb_formula.md`
+The signed incidence matrix of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (6d4d077, §The signed matrix) is the matrix of row observations of the
 three column constructions. Their contractions read the row tests on
 the opposite chart. Lagrangian orthogonality then identifies the two
