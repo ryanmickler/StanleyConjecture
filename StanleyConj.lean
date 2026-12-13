@@ -13,6 +13,7 @@ import StanleyConj.MacdonaldOperator
 import StanleyConj.KernelIdentity
 import StanleyConj.Schur
 import StanleyConj.SchurComparison
+import StanleyConj.SymFunComparison
 import StanleyConj.SchurLittlewoodRichardson
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
