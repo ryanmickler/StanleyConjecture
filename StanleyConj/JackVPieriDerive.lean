@@ -11,8 +11,8 @@ independent of the residue proof in `JackLimitMain.lean`. The two inputs are sta
 `JackStanleyCited.lean` and proved in `JackStanleyPieriProof.lean` and
 `JackStanleyDualityProof.lean`: the Pieri rule for `J_{(r)}`
 (`SymFun.stanley1989_thm_6_1_jack_pieri_one_row_holds`, Stanley (1989), Theorem 6.1 with
-Proposition 5.3) and the duality (`SymFun.stanley1989_cor_3_5_jack_duality_holds`, Stanley (1989),
-Corollary 3.5).
+Proposition 5.3) and the duality in the form `SymFun.DualityProof.dmap_jackJ_transpose`
+(Stanley (1989), Corollary 3.5).
 
 **Sources.**
 * R. P. Stanley, Adv. Math. 77 (1989), 76–115: Theorem 6.1, p. 98, Proposition 5.3, p. 92,
@@ -47,98 +47,20 @@ noncomputable section
 
 namespace SymFun
 
-/-! ### Power types -/
+/-! ### Nonvanishing of hooks and homogeneity of the integral form -/
 
 namespace VDerive
 
-/-- For a power type `ρ` (a partition indexing `p_ρ`), the length `ℓ(ρ)` is at most the size
-`|ρ|`. -/
-theorem powLength_le_powSize (ρ : PowType) : ρ.length ≤ ρ.size := by
-  unfold PowType.length PowType.size Finsupp.sum
-  exact Finset.sum_le_sum fun k _ => Nat.le_mul_of_pos_left _ k.pos
+-- Keep the existing names for the power-sum and transposition lemmas of the duality proof.
+export DualityProof (powLength_le_powSize sum_pred_mul_add_length size_of_coeff_ne_zero
+  aeval_scale_monomial coeff_aeval_scale arm_transpose_swap leg_transpose_swap
+  alpha_mul_invAlpha_jackUpper)
 
-/-- `Σ_k (k − 1) ρ(k) + ℓ(ρ) = |ρ|`. -/
-theorem sum_pred_mul_add_length (ρ : PowType) :
-    (ρ.sum fun k m => ((k : ℕ) - 1) * m) + ρ.length = ρ.size := by
-  unfold PowType.length PowType.size Finsupp.sum
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  show ((k : ℕ) - 1) * ρ k + ρ k = (k : ℕ) * ρ k
-  obtain ⟨n, hn⟩ : ∃ n, (k : ℕ) = n + 1 := ⟨(k : ℕ) - 1, by have := k.pos; omega⟩
-  rw [hn, Nat.add_sub_cancel]
-  ring
-
-/-- A nonzero coefficient of a homogeneous `f` of degree `n` sits at a `ρ` with `|ρ| = n`. -/
-theorem size_of_coeff_ne_zero {f : SymFun (RatFunc ℚ)} {n : ℕ} (hf : IsHomogeneous f n)
-    {ρ : PowType} (h : coeff ρ f ≠ 0) : ρ.size = n := by
-  have e : PowType.size ρ = Finsupp.weight (fun k : ℕ+ => (k : ℕ)) ρ := by
-    simp only [PowType.size, Finsupp.weight_apply, Finsupp.sum, smul_eq_mul]
-    exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-  rw [e]
-  exact hf h
-
-/-- The image of a monomial under `p_k ↦ a_k p_k`. -/
-theorem aeval_scale_monomial (a : ℕ+ → RatFunc ℚ) (ρ : PowType) (c : RatFunc ℚ) :
-    MvPolynomial.aeval (fun k : ℕ+ => C (a k) * X k) (monomial ρ c : SymFun (RatFunc ℚ)) =
-      monomial ρ (c * ρ.prod fun k m => a k ^ m) := by
-  rw [aeval_monomial, monomial_eq, algebraMap_eq, C_mul, mul_assoc]
-  congr 1
-  simp only [mul_pow, Finsupp.prod_mul, ← map_pow]
-  rw [map_finsuppProd]
-
-/-- The `p_ρ`-coefficient of the image of `g` under `p_k ↦ a_k p_k`. -/
-theorem coeff_aeval_scale (a : ℕ+ → RatFunc ℚ) (g : SymFun (RatFunc ℚ)) (ρ : PowType) :
-    coeff ρ (MvPolynomial.aeval (fun k : ℕ+ => C (a k) * X k) g) =
-      coeff ρ g * ρ.prod fun k m => a k ^ m := by
-  classical
-  conv_lhs => rw [g.as_sum]
-  rw [map_sum, coeff_sum]
-  simp only [aeval_scale_monomial, coeff_monomial]
-  rw [Finset.sum_ite_eq']
-  split_ifs with h
-  · rfl
-  · rw [notMem_support_iff.1 h, zero_mul]
-
-/-- `a + b α ≠ 0` in `ℚ(α)` for natural numbers `a`, `b`, not both `0`. -/
-theorem natCast_add_natCast_mul_X_ne_zero (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0) :
-    ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) ≠ 0 := by
-  have e : ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) =
-      algebraMap (Polynomial ℚ) (RatFunc ℚ)
-        ((a : Polynomial ℚ) + (b : Polynomial ℚ) * Polynomial.X) := by
-    simp [RatFunc.algebraMap_X]
-  rw [e]
-  intro h0
-  have h1 := (map_eq_zero_iff _ (RatFunc.algebraMap_injective ℚ)).1 h0
-  have c0 := congrArg (Polynomial.coeff · 0) h1
-  have c1 := congrArg (Polynomial.coeff · 1) h1
-  simp at c0 c1
-  omega
-
-/-- The upper hook `h^*_λ(s) = l_λ(s) + (a_λ(s) + 1) α` is nonzero in `ℚ(α)`. -/
-theorem jackUpper_ne_zero (lam : YoungDiagram) (s : ℕ × ℕ) :
-    jackUpper jackAlpha lam s ≠ 0 := by
-  have h := natCast_add_natCast_mul_X_ne_zero (lam.leg s) (lam.arm s + 1)
-    (Or.inr (Nat.succ_ne_zero _))
-  unfold jackUpper
-  push_cast at h
-  exact h
-
-/-- The lower hook `h_*^λ(s) = l_λ(s) + 1 + a_λ(s) α` is nonzero in `ℚ(α)`. -/
-theorem jackLower_ne_zero (lam : YoungDiagram) (s : ℕ × ℕ) :
-    jackLower jackAlpha lam s ≠ 0 := by
-  have h := natCast_add_natCast_mul_X_ne_zero (lam.leg s + 1) (lam.arm s)
-    (Or.inl (Nat.succ_ne_zero _))
-  unfold jackLower
-  push_cast at h
-  exact h
-
-/-- The product of the lower hooks `c_λ(α)` is nonzero in `ℚ(α)`. -/
-theorem jackC_ne_zero (lam : YoungDiagram) : jackC jackAlpha lam ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun s _ => jackLower_ne_zero lam s
-
+/-- The product of the upper hooks of `λ` is nonzero in `ℚ(α)`. -/
 theorem jackCU_ne_zero (lam : YoungDiagram) : jackCU jackAlpha lam ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun s _ => jackUpper_ne_zero lam s
+  Finset.prod_ne_zero_iff.2 fun s _ => jackUpper_alpha_ne_zero lam s
 
+/-- The diagonal pairing is additive in its second argument over a finite sum. -/
 theorem diagForm_sum_right {ι : Type*} (w : PowType → RatFunc ℚ) (f : SymFun (RatFunc ℚ))
     (s : Finset ι) (g : ι → SymFun (RatFunc ℚ)) :
     diagForm w f (∑ i ∈ s, g i) = ∑ i ∈ s, diagForm w f (g i) := by
@@ -147,6 +69,7 @@ theorem diagForm_sum_right {ι : Type*} (w : PowType → RatFunc ℚ) (f : SymFu
   | empty => simp [diagForm]
   | insert _ _ hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, diagForm_add_right, ih]
 
+/-- Multiplying the monic Jack function by its hook product preserves its degree. -/
 theorem isHomogeneous_jackJ {P : YoungDiagram → SymFun (RatFunc ℚ)}
     (hP : IsJackP jackAlpha P) (κ : YoungDiagram) :
     IsHomogeneous (jackJ jackAlpha P κ) κ.size := by
@@ -162,63 +85,27 @@ end VDerive
 coefficients, followed by `p_k ↦ (−α)^{k−1} p_k`. It is the map `DualityProof.dmap` of
 `JackStanleyDualityProof.lean`. -/
 def dualMap : SymFun (RatFunc ℚ) →+* SymFun (RatFunc ℚ) :=
-  (MvPolynomial.aeval fun k : ℕ+ => C ((-jackAlpha) ^ ((k : ℕ) - 1)) * X k :
-      SymFun (RatFunc ℚ) →ₐ[RatFunc ℚ] SymFun (RatFunc ℚ)).toRingHom.comp
-    (MvPolynomial.map invAlpha)
+  DualityProof.dmap
 
 /-- The `p_ρ`-coefficient of `dualMap f` is `(−α)^{|ρ|−ℓ(ρ)}` times the `p_ρ`-coefficient of `f`
 with `α` replaced by `1/α`. -/
 theorem coeff_dualMap (f : SymFun (RatFunc ℚ)) (ρ : PowType) :
-    coeff ρ (dualMap f) = (-jackAlpha) ^ (ρ.size - ρ.length) * invAlpha (coeff ρ f) := by
-  have h1 : dualMap f = MvPolynomial.aeval
-      (fun k : ℕ+ => C ((-jackAlpha) ^ ((k : ℕ) - 1)) * X k) (MvPolynomial.map invAlpha f) := rfl
-  rw [h1, VDerive.coeff_aeval_scale, coeff_map, mul_comm]
-  congr 1
-  have h2 := VDerive.sum_pred_mul_add_length ρ
-  rw [show ρ.size - ρ.length = ρ.sum fun k m => ((k : ℕ) - 1) * m by omega]
-  unfold Finsupp.prod Finsupp.sum
-  rw [← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_congr rfl fun k _ => (pow_mul _ _ _).symm
+    coeff ρ (dualMap f) = (-jackAlpha) ^ (ρ.size - ρ.length) * invAlpha (coeff ρ f) :=
+  DualityProof.coeff_dmap f ρ
 
 /-- `⟨dualMap f, dualMap g⟩_α = α^{2d} ι⟨f, g⟩_α` when every `p_ρ` in `f` has `|ρ| = d`, with `ι`
 the automorphism `α ↦ 1/α`. -/
 theorem jackForm_dualMap {f g : SymFun (RatFunc ℚ)} {d : ℕ}
     (hf : ∀ ρ ∈ f.support, PowType.size ρ = d) :
     jackForm jackAlpha (dualMap f) (dualMap g) =
-      jackAlpha ^ (2 * d) * invAlpha (jackForm jackAlpha f g) := by
-  have hsub : (dualMap f).support ⊆ f.support := by
-    intro ρ hρ
-    rw [mem_support_iff] at hρ ⊢
-    intro h0
-    apply hρ
-    rw [coeff_dualMap, h0, map_zero, mul_zero]
-  rw [jackForm, diagForm_eq_sum_of_subset _ hsub, jackForm, diagForm, map_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun ρ hρ => ?_
-  rw [coeff_dualMap, coeff_dualMap, jackWeight, map_mul, map_mul, map_mul,
-    map_natCast, map_pow, invAlpha_X]
-  have hd := hf ρ hρ
-  have hl := VDerive.powLength_le_powSize ρ
-  obtain ⟨e, hρe⟩ : ∃ e, ρ.size = e + ρ.length := ⟨ρ.size - ρ.length, by omega⟩
-  rw [← hd, hρe, Nat.add_sub_cancel, neg_pow]
-  have hX : (RatFunc.X : RatFunc ℚ) ≠ 0 := RatFunc.X_ne_zero
-  rcases neg_one_pow_eq_or (RatFunc ℚ) e with h | h <;>
-  · rw [h]
-    simp only [inv_pow]
-    field_simp
-    ring
+      jackAlpha ^ (2 * d) * invAlpha (jackForm jackAlpha f g) :=
+  DualityProof.jackForm_dmap (g := g) hf
 
-/-- Stanley's duality in the form `dualMap J_{κ'} = J_κ`, Stanley (1989), Corollary 3.5 (p. 86) for
-`κ'`. Proof: `SymFun.stanley1989_cor_3_5_jack_duality_holds` (`JackStanleyDualityProof.lean`). -/
+/-- Stanley (1989), Corollary 3.5, p. 86, applied to `κ'` gives `dualMap J_{κ'} = J_κ`. -/
 theorem dualMap_jackJ_transpose {P : YoungDiagram → SymFun (RatFunc ℚ)}
     (hP : IsJackP jackAlpha P) (κ : YoungDiagram) :
-    dualMap (jackJ jackAlpha P κ.transpose) = jackJ jackAlpha P κ := by
-  ext ρ
-  have hD := stanley1989_cor_3_5_jack_duality_holds P hP κ.transpose ρ
-  rw [transpose_transpose, size_transpose] at hD
-  rw [coeff_dualMap, hD]
-  by_cases h : coeff ρ (jackJ jackAlpha P κ.transpose) = 0
-  · rw [h, map_zero, mul_zero, mul_zero]
-  · rw [VDerive.size_of_coeff_ne_zero (VDerive.isHomogeneous_jackJ hP _) h, size_transpose]
+    dualMap (jackJ jackAlpha P κ.transpose) = jackJ jackAlpha P κ :=
+  DualityProof.dmap_jackJ_transpose hP κ
 
 /-- `⟨J_μ J_{(1^r)}, J_λ⟩_α = α^{2(|μ|+r)} ι⟨J_{μ'} J_{(r)}, J_{λ'}⟩_α`, with `ι` the automorphism
 `α ↦ 1/α`. -/
@@ -256,26 +143,6 @@ theorem colMeets_transpose_iff (μ lam : YoungDiagram) (i : ℕ) :
     refine ⟨c.swap, ?_, ?_, rfl⟩
     · simpa [mem_transpose] using hc
     · simpa [mem_transpose] using hcμ
-
-/-- The arm of the cell `(j, i)` in the conjugate `κ'` is the leg of the cell `(i, j)` in `κ`. -/
-theorem arm_transpose_swap (κ : YoungDiagram) (s : ℕ × ℕ) :
-    κ.transpose.arm s.swap = κ.leg s := by
-  simp [arm, leg, rowLen_transpose]
-
-/-- The leg of the cell `(j, i)` in the conjugate `κ'` is the arm of the cell `(i, j)` in `κ`. -/
-theorem leg_transpose_swap (κ : YoungDiagram) (s : ℕ × ℕ) :
-    κ.transpose.leg s.swap = κ.arm s := by
-  simp [arm, leg, colLen_transpose]
-
-/-- `α ι(h^*_{κ'}(s')) = h_*^κ(s)`, with `ι` the automorphism `α ↦ 1/α`, `κ'` the conjugate of `κ`
-and `s'` the transposed cell. -/
-theorem alpha_mul_invAlpha_jackUpper (κ : YoungDiagram) (s : ℕ × ℕ) :
-    jackAlpha * invAlpha (jackUpper jackAlpha κ.transpose s.swap) = jackLower jackAlpha κ s := by
-  rw [jackUpper, jackLower, arm_transpose_swap, leg_transpose_swap]
-  simp only [map_add, map_mul, map_natCast, map_one, invAlpha_X]
-  have hX : (RatFunc.X : RatFunc ℚ) ≠ 0 := RatFunc.X_ne_zero
-  field_simp
-  ring
 
 theorem alpha_mul_invAlpha_jackLower (κ : YoungDiagram) (s : ℕ × ℕ) :
     jackAlpha * invAlpha (jackLower jackAlpha κ.transpose s.swap) = jackUpper jackAlpha κ s := by
@@ -554,16 +421,16 @@ theorem knop_sahi1996_thm_6_3_jack_vertical_pieri_of_stanley_pieri : knop_sahi19
       exact absurd hlam h
   have hN : ∀ lam, jackForm jackAlpha (P lam) (P lam) ≠ 0 := fun lam => by
     rw [jackForm_P_self hP]
-    exact div_ne_zero (VDerive.jackCU_ne_zero lam) (VDerive.jackC_ne_zero lam)
+    exact div_ne_zero (VDerive.jackCU_ne_zero lam) (jackC_alpha_ne_zero lam)
   have hval : ∀ lam ∈ partitionsOf d,
       c lam = if lam ∈ vStrips μ r then jackVPieriCoeff jackAlpha μ lam else 0 := by
     intro lam hlam
     have h1 := hcoef lam hlam
     have h2 := VDerive.jackPair_rect_one_eq_mul hP μ lam r
     rw [jackPair_rect_one hP] at h2
-    have hcμ := VDerive.jackC_ne_zero μ
-    have hcr := VDerive.jackC_ne_zero (rect 1 r)
-    have hcl := VDerive.jackC_ne_zero lam
+    have hcμ := jackC_alpha_ne_zero μ
+    have hcr := jackC_alpha_ne_zero (rect 1 r)
+    have hcl := jackC_alpha_ne_zero lam
     split_ifs at h2 ⊢ with hv
     · have hle : μ ≤ lam := (Finset.mem_filter.1 hv).2.1
       rw [jackPair_rect_one_eq_vPieri μ lam r hle, h1] at h2
