@@ -4069,9 +4069,11 @@ theorem length_addStrip_le (μ : YoungDiagram) (S : Finset (Fin n)) :
       exact YoungDiagram.notMem_bot _ this
     omega
 
-/-- The vertical `k`-strips `λ/μ` with `ℓ(λ) ≤ n` are the `μ + ε_S` with `|S| = k` that are
-partitions. -/
-theorem sum_vStrips_eq (μ : YoungDiagram) (hμ : μ.length ≤ n) (k : ℕ) (f : YoungDiagram → QQt) :
+/-- For `ℓ(μ) ≤ n`, sum over the vertical `k`-strips `λ/μ` with `ℓ(λ) ≤ n` by choosing the
+`k` rows `S` that gain a box. The new row lengths `μ + ε_S` must be weakly decreasing.
+This reindexing works for summands in any additive commutative monoid. -/
+theorem sum_vStrips_eq {M : Type*} [AddCommMonoid M] (μ : YoungDiagram) (hμ : μ.length ≤ n)
+    (k : ℕ) (f : YoungDiagram → M) :
     ∑ lam ∈ (vStrips μ k).filter (fun lam => lam.length ≤ n), f lam =
       ∑ S ∈ (Finset.univ.powersetCard k).filter
         (fun S : Finset (Fin n) => Antitone fun i : Fin n => μ.rowLen i + indNat S i),

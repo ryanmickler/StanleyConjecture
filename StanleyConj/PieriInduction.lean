@@ -26,7 +26,7 @@ theorem sum_vStrips_by_rows {M : Type*} [AddCommMonoid M] (σ : YoungDiagram)
   have hfilter : (vStrips σ r).filter (fun lam => lam.length ≤ n) = vStrips σ r :=
     filter_true_of_mem fun lam hm =>
       lam.length_le_size.trans (((SchurFacts.mem_vStrips_iff _ _ _).mp hm).1.trans hn).le
-  exact hfilter ▸ SchurFacts.sum_vStrips_eq' σ hlen r f
+  exact hfilter ▸ PairForm.sum_vStrips_eq σ hlen r f
 
 /-- To prove a property of every partition, remove its last column and recover
 the original partition by adding one box in each of the first `r` rows. The
