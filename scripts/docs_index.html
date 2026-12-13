@@ -12,11 +12,14 @@
   <a href="lean:lrCoeff">Schur coefficient</a> c of the triple. Near q = t = 1, set
   q = 1 + αγ and t = 1 + γ. The coefficient of γ<sup>2N</sup> gives the
   <a href="lean:SymFun.jackPair">integral Jack pairing</a>.</p>
-<p>Both proofs study the tangent cone of the union correspondence at the point indexed
-  by T. When c = 1 the cone is linear. Its normal weights give the single hook product
-  in Stanley 8.5. For Stanley 8.3 with <span class="formula">ν = (2, 1<sup>k</sup>)</span>,
-  the difficult case has c ≥ 2. A degeneration of a matrix model gives a sum of
-  products with nonnegative coefficients after the Jack specialization.</p>
+<p>The same Schur coefficient selects two different arguments. For c = 1 the union
+  correspondence is smooth and its normal weights give the single hook product in
+  <a href="#stanley-85">Stanley 8.5</a>. For <span class="formula">ν = (2, 1<sup>k</sup>)</span>
+  with c ≥ 2, one product cannot suffice. The <a href="#stanley-83">Jack proof of 8.3</a>
+  degenerates a matrix variety. The <a href="#macdonald-hooks">Macdonald proof</a>
+  counts lattice points and gives nonnegativity in both α and γ. For
+  <a href="#shifted">shifted Jack products</a>, the input and output sizes may differ.
+  Deleting a common corner brings multiplicity one back to the ordinary problem.</p>
 
 <nav class="internal_nav guide-nav" aria-label="Proof guides and references">
   <h3>Proof guides</h3>
@@ -25,7 +28,11 @@
   <a href="#canonical">Choosing the hooks</a>
   <a href="#stanley-83">8.3 · The hook family</a>
   <a href="#positivity">From a cone to a sum</a>
-  <a href="#bdd">Macdonald positivity</a>
+  <a href="#bdd">The Jack limit</a>
+  <a href="#linear">The linear term</a>
+  <a href="#macdonald-hooks">Macdonald positivity</a>
+  <a href="#shifted">Shifted products</a>
+  <a href="#shifted-corner">Common-corner deletion</a>
   <a href="#geometry">The two comparisons</a>
   <a href="#examples">Related reductions</a>
   <h3>Reference</h3>
@@ -282,8 +289,7 @@
     have no diagram formula. The quotient is a
     <a href="lean:SymFun.bddPair_is_polynomial">polynomial over ℚ</a>, and its
     <a href="lean:SymFun.bddPair_polynomial_with_jack_specialization">constant term in γ</a>
-    is the Jack pairing. Thus nonnegativity of the full polynomial would imply Stanley 8.3.
-    Knowing the constant term leaves the signs of all higher coefficients undetermined.</p>
+    is the Jack pairing. Thus nonnegativity of the full polynomial implies Stanley 8.3.</p>
   <p><strong>Recover integrality for every Jack triple.</strong> Removing a last column
     and applying vertical Pieri with P<sub>1<sup>r</sup></sub> for a column of height r
     expresses G<sub>T</sub> inductively
@@ -294,12 +300,145 @@
     <a href="lean:SymFun.jackPair_integral">Jack pairing in ℤ[α]</a>.</p>
   <p class="status">These <a href="repo:HIGHLIGHTS.md#polynomiality-for-all-triples">polynomiality,
     specialization and integrality proofs</a> use no <code>sorry</code>.
-    Nonnegativity in Conjecture 3 remains open.</p>
+    Nonnegativity in every degree needs a further argument.</p>
+
+  <h3 id="linear">What does the Jack pairing determine beyond the constant term?</h3>
+  <p>For a matching triple, write g<sub>i</sub> for the coefficient of α<sup>i</sup> in
+    the Jack pairing and h<sub>i</sub> for the coefficient of α<sup>i</sup>γ in
+    the normalized Macdonald pairing. Let A be N plus the sum of the arm lengths in
+    all three diagrams, and B be N plus the sum of the leg lengths. The
+    <a href="lean:SymFun.macPair_map_inversion">inversion identity</a> gives</p>
+  <p class="guide-formula">G<sub>T</sub>(q, t) = q<sup>A</sup>t<sup>B</sup>
+    G<sub>T</sub>(q<sup>−1</sup>, t<sup>−1</sup>).</p>
+  <p>Expand about (1, 1). The first possible total degree is 2N. In degree 2N + 1,
+    inversion changes the sign of the unknown term. The only other contribution comes
+    from multiplying the degree 2N part by a linear term. Comparing coefficients gives</p>
+  <p class="guide-formula"><span class="formula">2h<sub>i</sub> = (A − i + 1)g<sub>i−1</sub></span>
+    <span class="formula">+ (B − 2N + i)g<sub>i</sub>.</span></p>
+  <p>Take missing coefficients to be zero. Inversion bounds the q and t degrees by A and B,
+    so each multiplier is nonnegative whenever its coefficient is nonzero. Thus Stanley
+    8.3 for a triple implies nonnegativity through the linear term in γ.
+    For μ = (1), ν = (2) and λ = (2, 1), the Jack pairing is 4α<sup>3</sup> + 2α<sup>4</sup>.
+    Here N = 3, A = 5 and B = 4. At i = 4 we get 2h<sub>4</sub> = 2 · 4 + 2 · 2,
+    giving the coefficient 6 of α<sup>4</sup>γ.</p>
+  <p>In degree 2N + 2 the sign is positive again and the unknown terms cancel from
+    the comparison. The first-order formula is a <a href="repo:notes/bdd_hook_comparison.md#what-the-jack-term-determines">written
+    deduction from Lean results</a>.</p>
+
+  <h3 id="macdonald-hooks">How the hook proof controls every power of γ</h3>
+  <p>For <span class="formula">ν = (2, 1<sup>k</sup>)</span>, the
+    <a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Macdonald hook theorem</a>
+    proves Conjecture 3 for all μ, λ and k ≥ 0. By <a href="lean:UnionCorr.Zeta.bddNonneg_hook21_first">commutativity</a>
+    either input may be the hook. At <a href="lean:UnionCorr.StanleySmooth.bddNonneg_of_lrCoeff_zero_or_one">multiplicity zero or one</a>,
+    the pairing vanishes or is a single diagram product. Each hook divided by 1 − t
+    has nonnegative coefficients after substitution. Indeed, for nonnegative integers
+    a and b, put D<sub>a,b</sub> := (1 − q<sup>a</sup>t<sup>b</sup>)/(1 − t).
+    Split the numerator at q<sup>a</sup> to obtain two geometric sums.</p>
+  <p class="guide-formula"><span class="formula">D<sub>a,b</sub> =
+    α ∑<sub>0 ≤ i &lt; a</sub> q<sup>i</sup></span>
+    <span class="formula">+ q<sup>a</sup> ∑<sub>0 ≤ j &lt; b</sub> t<sup>j</sup>.</span></p>
+  <p>At higher multiplicity the skew shape is a vertical strip in n ≥ 3 columns.
+    The Jack multidegree records only the lowest degree of the numerator.
+    For the full numerator we must also account for intersections of components.
+    The <a href="repo:notes/bdd_hook_comparison.md#what-changes-in-the-full-numerator">example
+    of two planes meeting at the origin</a> shows how subtracting their overlap
+    can introduce a negative quadratic term.</p>
+  <p><strong>Separate the physical hooks.</strong> Keep q and t independent in
+    <a href="lean:UnionCorr.Hook21Mac.macPair_hook21_eq_window">double Pieri</a>.
+    The exterior factor and the observer factor together account for 2N − n² − 1
+    hooks of the three diagrams. Put m := n − 1. The remaining window is the
+    residual unit −(t/q)<sup>−m</sup> times the active factor. We expand these
+    two factors together as a <a href="lean:UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries">path series
+    times binomials</a>.</p>
+  <p><strong>Count each lattice point once.</strong> The two exponents in a point’s
+    weight are linear on each cone of a common subdivision. A small generic displacement
+    <a href="lean:UnionCorr.Zeta.HookFan.Lattice.graph_partition">assigns each shared face</a>
+    to one side. In each resulting half-open cone we sum geometric series along its rays.
+    This gives a <a href="lean:UnionCorr.Zeta.HookFan.Lattice.pathSeries_expansion">sum of fractions</a>
+    with no correction for overlaps.</p>
+  <p><strong>Cancel the signs.</strong> Each full cone has
+    <a href="lean:UnionCorr.Zeta.HookFan.Lattice.signCounts_holds">m ordinary and m inverted characters</a>.
+    For a monomial h, the identity 1 − h = −h(1 − h<sup>−1</sup>) cancels an inverted
+    denominator. The m minus signs cancel the common sign (−1)<sup>m</sup>.
+    The extra monomials replace the corresponding ray coordinates u by 1 − u.
+    Both are nonnegative on the unit interval. An
+    <a href="lean:UnionCorr.Zeta.HookFan.Lattice.lift_exponents">integral lift</a>
+    ensures that the corrected exponents are integers even for fractional coordinates.</p>
+  <p>Each <a href="lean:UnionCorr.Zeta.HookFan.cone_term">normalized summand</a>
+    is now a monomial in q and t with nonnegative exponents times n² + 1 lattice
+    factors D<sub>a,b</sub>. In the <a href="repo:notes/bdd_hook_comparison.md#the-first-higher-multiplicity">example
+    ((2, 1), (2, 1), (3, 2, 1))</a>, four of the fourteen labels cancel.
+    The ten remaining factors and two physical hooks account for all twelve
+    powers of 1 − t. Substituting q = 1 + αγ and t = 1 + γ proves nonnegativity
+    term by term.</p>
+  <p class="status">The <a href="lean:UnionCorr.Zeta.bddNonneg_hook21_of_lShaped">higher-multiplicity proof</a>
+    uses no <code>sorry</code>. The other cases use the cited inputs of
+    <a href="#stanley-85">Stanley 8.5</a>. Conjecture 3 remains open for general triples.</p>
+</section>
+
+<section>
+  <h2 id="shifted">Shifted Jack products · Why can the sizes differ?</h2>
+  <p>A shifted Jack function has lower-degree terms. In the
+    <a href="lean:ShiftedJack.shiftedJ_mul">product of two integral shifted functions</a>,
+    multiply the coefficient of the output by its squared norm j<sub>λ</sub>.
+    Write <a href="lean:ShiftedJack.pairing">G<sup>#</sup></a> for this pairing
+    and d := |μ| + |ν| − |λ| for the size defect. Above the product degree the
+    <a href="lean:ShiftedJack.pairing_eq_zero_of_size_lt">pairing vanishes</a>.
+    At d = 0 the highest homogeneous parts give the
+    <a href="lean:ShiftedJack.pairing_eq_jackPair">ordinary Jack pairing</a>.</p>
+
+  <h3>Two ways to control the denominators</h3>
+  <p><a href="lean:ShiftedJack.pairing_laurent_by_interpolation">Interpolation</a>
+    reconstructs the product one size at a time. Subtract the contributions of
+    smaller diagrams before reading off the next coefficient. The lift of each
+    homogeneous part preserves the integral monomial lattice. This leaves only
+    powers of α in the denominator, so G<sup>#</sup> belongs to ℤ[α, α<sup>−1</sup>].</p>
+  <p>The <a href="lean:ShiftedJack.pairing_laurent_by_characters">character proof</a>
+    expands the inputs in unscaled Jack characters. Their product coefficients are
+    integer polynomials in α − 1. Projection onto the output size contributes
+    powers of α and introduces no new integer denominator. Each nonempty input
+    supplies at least one power of α after clearing denominators. For two nonempty
+    inputs this proves the <a href="lean:ShiftedJack.alexandersson_feray_1912_05203v1_prop_2_integer_strengthening">integer
+    strengthening of Alexandersson–Féray, Proposition 2</a>.</p>
+  <p class="guide-formula">α<sup>d−2</sup> G<sup>#</sup> ∈ ℤ[α].</p>
+
+  <h3 id="shifted-corner">How does one common corner recover a hook product?</h3>
+  <p><a href="lean:ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds">Alexandersson–Mickler,
+    Conjecture 4.1</a> assumes that the
+    <a href="lean:ShiftedJack.Molev.shiftedLR">monic shifted Schur coefficient</a>
+    is one. Molev’s barred tableaux force <a href="lean:ShiftedJack.Molev.defect">d to be zero or one</a>.
+    In defect zero, ordinary 8.5 applies. In defect one, there is a
+    <a href="lean:ShiftedJack.Molev.strict_iff">unique common removable corner</a>.
+    Deleting it in all three shapes removes two input boxes and one output box.
+    The sizes now match, and the <a href="lean:ShiftedJack.Molev.deletion">tableau deletion</a>
+    gives ordinary Schur multiplicity one.</p>
+  <p>To reverse the deletion, a finite difference and vertical Pieri express
+    <a href="lean:ShiftedJack.pairing_common_corner">the shifted pairing</a> as the
+    ordinary pairing times α and ratios of hooks along the affected row and column.
+    We need one ordinary diagram containing all the denominator factors at once.
+    In the pairing, the input rows need upper hooks and the input columns need lower
+    hooks. The output needs the opposite choices.</p>
+  <p>Group boxes by arm and leg. Within each group the ordinary product fixes
+    the number of lower hooks. Tangent-space dimension bounds, applied also to
+    the transposed triple, leave enough places for both prescribed sets.
+    <a href="lean:ShiftedJack.Incidence.simultaneous">Choose them simultaneously</a>.
+    The ratios now replace exactly the hooks that change. Restore the two input
+    corners with lower hooks and the output corner with an upper hook. Their
+    values are 1, 1 and α. This accounts for the extra factor α and gives
+    |λ| upper hooks and |μ| + |ν| lower hooks. In the smallest example,
+    μ = ν = λ = (1), deletion leaves three empty diagrams. The three new hooks
+    alone give G<sup>#</sup> = α.</p>
+  <p class="status">The <a href="repo:HIGHLIGHTS.md#shifted-jack-products">Laurent proofs</a>
+    use disjoint cited inputs. Interpolation uses Lassalle and Naqvi–Sahi–Sergel.
+    The character argument uses Ben Dali. The
+    <a href="repo:notes/shifted_strong_stanley.md">common-corner proof</a>
+    uses Molev and Lassalle in addition to the cited inputs of ordinary 8.5.
+    General shifted coefficientwise positivity remains open.</p>
 </section>
 
 <section>
   <h2 id="geometry">How do the pairings become tangent-cone calculations?</h2>
-  <p>The two arguments above use the union correspondence in different ways.
+  <p>The proof of 8.5 and the independent Jack proof of 8.3 use the union correspondence in different ways.
     Both start by expanding the product in a basis of classes supported at fixed points.
     Multiplying the coefficient of the output by its squared norm gives the integral pairing.
     What needs proof is that geometric convolution computes the symmetric-function product
