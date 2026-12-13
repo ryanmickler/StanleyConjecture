@@ -185,6 +185,92 @@ redirect for `docs/EnumerativeCombinatorics/Definitions.html` against
 the package revision. The guide links to the updated proof reports
 and can be combined with the [expanded index in #31](https://github.com/ryanmickler/StanleyConjecture/pull/31).
 
+## Reusing the Pieri and Hall proofs
+
+On `codex/stanley-ec-integration` after the merge of `main` at `d8cac7c`,
+the cleanup changes eight Lean modules and the generator of the two
+Stanley sum tables.
+
+- At `93d04d96f6e56c1a79d19f9ad1f182392145c136`, the bijection in
+  [`StanleyConj.MWPairFormProof`](../../StanleyConj/MWPairFormProof.lean)
+  sends a vertical strip to the set of rows that grow. For a starting
+  partition of length at most `n`, `PairForm.sum_vStrips_eq` reindexes
+  the sum over strips whose output also has length at most `n`. Its
+  summands can lie in any additive commutative monoid. `SchurPieri`
+  and `PieriInduction` use it directly. It replaces
+  `SchurFacts.sum_vStrips_eq'`.
+- At `1ef6af039c8f36494372d4a42039b9e74ddf6cc8`,
+  [`StanleyConj.SchurFacts`](../../StanleyConj/SchurFacts.lean)
+  drops seven lemmas from the former orthonormality proof.
+  `SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal` uses
+  `SymFun.hallInner_toSeries` and Stanley, *Enumerative Combinatorics*,
+  Vol. 2 (1999), Corollary 7.12.2. The Jacobi–Trudi expansion
+  `SchurFacts.schur_eq_sum` is still needed for smoothness.
+- At `acd89c66fc2f3a35dd152920506fbe13bb600431`,
+  [`StanleyConj.JackVPieriDerive`](../../StanleyConj/JackVPieriDerive.lean)
+  uses `SymFun.DualityProof.dmap` from
+  [`StanleyConj.JackStanleyDualityProof`](../../StanleyConj/JackStanleyDualityProof.lean)
+  as `SymFun.dualMap`. The coefficient, pairing and transposition formulas
+  use that proof. Eight names in `SymFun.VDerive` now refer to the
+  `DualityProof` lemmas by `export`. The hook factors use the nonvanishing
+  lemmas in `StanleyConj.JackPieri`. The separate proof of the vertical
+  Pieri rule from Stanley's horizontal rule and duality remains.
+- At `15995afe884812f0aea6c16e9ab75f8cd544ccd0`, `UnionCorr.Case2.case2GenJ_even` is proved once in
+  `StanleyConj.Case2Group`. The second copy in `Case2Check` and the
+  private lemma `MacStanleySums.C2.mu_cells` in `S6DirectStanleySum`
+  were unused. After dropping `lp_mul` and `lp_add` from
+  `tools/gen_c2_stanley_data.py`, I ran
+  `python3 -I tools/gen_c2_stanley_data.py` in a scratch copy with all
+  three tracked JSON inputs. `cmp` confirmed byte-for-byte equality for
+  `S6StanleySumsData.lean` and `S6MacStanleySumsData.lean`.
+
+### Names for callers
+
+Import `StanleyConj.Case2Group` for `UnionCorr.Case2.case2GenJ_even`.
+The four local nonvanishing arguments now use the corresponding results
+in `StanleyConj.JackPieri`.
+
+| Former name in `SymFun.VDerive` | Name in `SymFun` |
+| --- | --- |
+| `natCast_add_natCast_mul_X_ne_zero` | `natCast_add_natCast_mul_alpha_ne_zero` |
+| `jackUpper_ne_zero` | `jackUpper_alpha_ne_zero` |
+| `jackLower_ne_zero` | `jackLower_alpha_ne_zero` |
+| `jackC_ne_zero` | `jackC_alpha_ne_zero` |
+
+In `SchurFacts`, the removed helpers are `hInt_natCast`,
+`sum_initSeg_val_le_perm`, `pair_term_ne_zero`, `hallForm_schur_eq_sum`,
+`hallForm_schur_eq_zero`, `hallForm_schur_self` and `eq_of_partial_sums`.
+For the Hall pairing of two Schur functions, rewrite with
+`SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal`. The auxiliary
+permutation and partial sum estimates have no remaining callers.
+
+### Verification at `15995afe884812f0aea6c16e9ab75f8cd544ccd0`
+
+`lake build` passed all 9,544 jobs. `lake env leanchecker -v` replayed
+the eight changed modules. `lake env lean scripts/Highlights.lean`
+reproduced all 184 entries in `scripts/highlights.expected` byte for byte.
+The source and import checks passed. Running
+`python3 scripts/sorry_report.py --strict --log .lake/cleanup-verify.log`
+on the build output classified the same 21 admissions, 18 cited and
+three published with a local argument.
+
+`#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` found
+only `propext`, `Classical.choice` and `Quot.sound` and no admissions
+in the following 15 declarations.
+
+- `SchurFacts.macdonald1995_i_eq_4_8_schur_orthonormal`,
+  `SchurFacts.macdonald1995_i_eq_5_17_schur_pieri_e`,
+  `PairForm.sum_vStrips_eq`, `SymFun.sum_vStrips_by_rows` and
+  `macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds`.
+- `SymFun.DualityProof.coeff_dmap`, `SymFun.dualMap`,
+  `SymFun.coeff_dualMap`, `SymFun.jackForm_dualMap`,
+  `SymFun.dualMap_jackJ_transpose`, `SymFun.jackPair_rect_one` and
+  `knop_sahi1996_thm_6_3_jack_vertical_pieri_of_stanley_pieri`.
+- `UnionCorr.Case2.case2GenJ_even`, `UnionCorr.Case2.case2GenFun_spec`
+  and `MacStanleySums.C2.c2PaperSum_holds`.
+
+The next check is CI on [PR #28](https://github.com/ryanmickler/StanleyConjecture/pull/28).
+
 ## Handoff
 
 The [six remaining inputs](smoothness_clifford.md#remaining-admissions)
