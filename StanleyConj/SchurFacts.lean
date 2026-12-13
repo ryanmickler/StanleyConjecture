@@ -31,15 +31,11 @@ is `x_i^m = Σ_{k < N} c_{ik} h_{m-k}`, with `c_{ik}` the coefficient of `z^k` i
 `α = λ + δ` the second determinant is `± s_λ` by reversing the rows; for `α = δ` it is the same
 sign times `1`.
 
-The orthonormality theorem follows from Stanley, Corollary 7.12.2, via
-`SymFun.hallInner_toSeries`. The intermediate coefficient formulas also give a
-direct calculation in power sums. Let `N ≥ ℓ(λ), ℓ(μ)`. The Jacobi–Trudi determinant is
-`s_λ = Σ_σ sign(σ) Π_i h_{λ_i - i + σ(i)}`, and `⟨h_{β_0} ⋯ h_{β_{N-1}}, f⟩` is the coefficient of
-`x^β` in `f(x_1, …, x_N)` (`hallForm_prod_hFun`, the case `q = t` of Macdonald VI (2.11)). The
-exponent `β_i = λ_i - i + σ(i)` has partial sums at least those of `λ`, with equality for all
-lengths only for `σ = 1`, and the monomials of `s_μ` are dominated by `μ`. So `⟨s_λ, s_μ⟩ = 0`
-unless `λ ≤ μ`, and `⟨s_λ, s_λ⟩` is the coefficient of `x^λ` in `s_λ`, which is `1`. Symmetry
-of the form gives the remaining case.
+For orthonormality, `SymFun.hallInner_toSeries` identifies the Hall form over `ℚ`
+with the Hall inner product on symmetric series. Under this identification
+`SymFun.toSeries_schur` sends the Jacobi–Trudi determinant to the Schur series.
+We apply Stanley, *Enumerative Combinatorics*, Vol. 2 (1999), Corollary 7.12.2,
+as proved in `EnumerativeCombinatorics.hallInner_schurFun_schurFun`.
 -/
 
 open MvPolynomial Finset SymFun
@@ -430,9 +426,6 @@ theorem hallForm_sum_smul_left {ι : Type*} (s : Finset ι) (c : ι → ℚ) (f 
 theorem hallForm_zero_left (g : SymFun ℚ) : hallForm 0 g = 0 := by
   simp [hallForm, diagForm]
 
-theorem hInt_natCast (m : ℕ) : (hInt (m : ℤ) : SymFun ℚ) = hFun m := by
-  rw [hInt, if_neg (by omega), Int.toNat_natCast]
-
 /-- The Leibniz expansion `s_λ = Σ_σ sign(σ) Π_i h_{λ_i - i + σ(i)}` of the Jacobi–Trudi
 determinant of size `N ≥ ℓ(λ)` (Macdonald I (3.4)). -/
 theorem schur_eq_sum (lam : YoungDiagram) {N : ℕ} (h : lam.length ≤ N) :
@@ -442,125 +435,6 @@ theorem schur_eq_sum (lam : YoungDiagram) {N : ℕ} (h : lam.length ≤ N) :
   refine sum_congr rfl fun σ _ => ?_
   rw [Units.smul_def, ← Int.cast_smul_eq_zsmul ℚ]
   rfl
-
-/-- `0 + 1 + ⋯ + (k - 1) ≤ σ(0) + ⋯ + σ(k - 1)` for a permutation `σ` of `{0, …, N - 1}`. -/
-theorem sum_initSeg_val_le_perm (σ : Equiv.Perm (Fin N)) {k : ℕ} (hk : k ≤ N) :
-    ∑ i ∈ initSeg N k, (i : ℕ) ≤ ∑ i ∈ initSeg N k, (σ i : ℕ) := by
-  have h := sum_le_sum_initSeg (L := ⇑(rhoVec N)) rhoVec_antitone
-    ((initSeg N k).map σ.toEmbedding)
-  rw [sum_map, card_map, card_initSeg hk] at h
-  have e1 : ∑ i ∈ initSeg N k, rhoVec N (σ.toEmbedding i) + ∑ i ∈ initSeg N k, (σ i : ℕ) =
-      ∑ _i ∈ initSeg N k, (N - 1) := by
-    rw [← sum_add_distrib]
-    refine sum_congr rfl fun i _ => ?_
-    simp only [Equiv.toEmbedding_apply, rhoVec_apply]
-    have := (σ i).isLt
-    omega
-  have e2 : ∑ i ∈ initSeg N k, rhoVec N i + ∑ i ∈ initSeg N k, (i : ℕ) =
-      ∑ _i ∈ initSeg N k, (N - 1) := by
-    rw [← sum_add_distrib]
-    refine sum_congr rfl fun i _ => ?_
-    rw [rhoVec_apply]
-    have := i.isLt
-    omega
-  omega
-
-/-- A term `Π_i h_{λ_i - i + σ(i)}` of the Jacobi–Trudi expansion of `s_λ` pairs to `0` with
-`s_μ` unless `λ ≤ μ` in dominance order; if moreover `μ ≤ λ`, it pairs to `0` unless
-`σ = 1`. -/
-theorem pair_term_ne_zero (lam μ : YoungDiagram) {N : ℕ} (hμ : μ.length ≤ N)
-    (σ : Equiv.Perm (Fin N))
-    (hne : hallForm (∏ i : Fin N, (hInt ((lam.rowLen i : ℤ) - i + ((σ i : ℕ) : ℤ)) : SymFun ℚ))
-      (schur μ) ≠ 0) :
-    (∀ k ≤ N, ∑ i ∈ initSeg N k, lam.rowLen i ≤ ∑ i ∈ initSeg N k, μ.rowLen i) ∧
-      ((∀ k ≤ N, ∑ i ∈ initSeg N k, μ.rowLen i ≤ ∑ i ∈ initSeg N k, lam.rowLen i) →
-        σ = 1) := by
-  have hnn : ∀ i : Fin N, 0 ≤ (lam.rowLen i : ℤ) - i + ((σ i : ℕ) : ℤ) := by
-    intro i
-    by_contra hneg
-    push_neg at hneg
-    apply hne
-    rw [prod_eq_zero (mem_univ i) (hInt_of_neg hneg), hallForm_zero_left]
-  set β : Fin N → ℕ := fun i => ((lam.rowLen i : ℤ) - i + ((σ i : ℕ) : ℤ)).toNat with hβ
-  have hprod : ∏ i : Fin N, hInt ((lam.rowLen i : ℤ) - i + ((σ i : ℕ) : ℤ)) =
-      ∏ i, (hFun (β i) : SymFun ℚ) := by
-    refine prod_congr rfl fun i _ => ?_
-    rw [hInt, if_neg (not_lt.2 (hnn i))]
-  rw [hprod, hallForm_prod_hFun] at hne
-  have hdom := isDom_of_coeff_schur μ hμ _ hne
-  have hβ' : ∀ i, (β i : ℤ) = lam.rowLen i - i + ((σ i : ℕ) : ℤ) :=
-    fun i => Int.toNat_of_nonneg (hnn i)
-  have hsumβ : ∀ k, (∑ i ∈ initSeg N k, (β i : ℤ)) = ∑ i ∈ initSeg N k, (lam.rowLen i : ℤ) +
-      (∑ i ∈ initSeg N k, ((σ i : ℕ) : ℤ) - ∑ i ∈ initSeg N k, ((i : ℕ) : ℤ)) := by
-    intro k
-    rw [sum_congr rfl fun i _ => hβ' i, sum_add_distrib, sum_sub_distrib]
-    ring
-  have hle : ∀ k ≤ N, ∑ i ∈ initSeg N k, β i ≤ ∑ i ∈ initSeg N k, μ.rowLen i := by
-    intro k hk
-    have := hdom.sum_initSeg_le hk
-    simpa [expVec_apply'] using this
-  refine ⟨fun k hk => ?_, fun hrev => ?_⟩
-  · have h1 := hle k hk
-    have h2 := sum_initSeg_val_le_perm σ hk
-    have h3 := hsumβ k
-    zify at h1 h2 ⊢
-    linarith
-  · have heq : ∀ k ≤ N, ∑ i ∈ initSeg N k, (σ i : ℕ) = ∑ i ∈ initSeg N k, (i : ℕ) := by
-      intro k hk
-      have h1 := hle k hk
-      have h2 := sum_initSeg_val_le_perm σ hk
-      have h3 := hsumβ k
-      have h4 := hrev k hk
-      zify at h1 h2 h4 ⊢
-      linarith
-    have hfun := eq_of_sum_initSeg_eq (e := fun i => (σ i : ℕ)) (D := fun i => (i : ℕ)) heq
-    ext i
-    exact congrFun hfun i
-
-/-- `⟨s_λ, s_μ⟩ = Σ_σ sign(σ) ⟨Π_i h_{λ_i - i + σ(i)}, s_μ⟩`. -/
-theorem hallForm_schur_eq_sum (lam μ : YoungDiagram) {N : ℕ} (hlam : lam.length ≤ N) :
-    hallForm (schur lam : SymFun ℚ) (schur μ) = ∑ σ : Equiv.Perm (Fin N),
-      ((Equiv.Perm.sign σ : ℤ) : ℚ) *
-        hallForm (∏ i : Fin N, (hInt ((lam.rowLen i : ℤ) - i + ((σ i : ℕ) : ℤ)) : SymFun ℚ))
-          (schur μ) := by
-  rw [schur_eq_sum lam hlam, hallForm_sum_smul_left]
-
-theorem hallForm_schur_eq_zero (lam μ : YoungDiagram) {N : ℕ} (hlam : lam.length ≤ N)
-    (hμ : μ.length ≤ N)
-    (h : ¬ ∀ k ≤ N, ∑ i ∈ initSeg N k, lam.rowLen i ≤ ∑ i ∈ initSeg N k, μ.rowLen i) :
-    hallForm (schur lam : SymFun ℚ) (schur μ) = 0 := by
-  rw [hallForm_schur_eq_sum lam μ hlam]
-  refine sum_eq_zero fun σ _ => ?_
-  by_contra hne
-  exact h (pair_term_ne_zero lam μ hμ σ (right_ne_zero_of_mul hne)).1
-
-theorem hallForm_schur_self (lam : YoungDiagram) {N : ℕ} (hlam : lam.length ≤ N) :
-    hallForm (schur lam : SymFun ℚ) (schur lam) = 1 := by
-  rw [hallForm_schur_eq_sum lam lam hlam, sum_eq_single 1]
-  · have hprod : ∏ i : Fin N, (hInt ((lam.rowLen i : ℤ) - i +
-        (((1 : Equiv.Perm (Fin N)) i : ℕ) : ℤ)) : SymFun ℚ) =
-          ∏ i : Fin N, (hFun (lam.rowLen i) : SymFun ℚ) := by
-      refine prod_congr rfl fun i _ => ?_
-      rw [Equiv.Perm.one_apply, sub_add_cancel, hInt_natCast]
-    rw [hprod, hallForm_prod_hFun, Equiv.Perm.sign_one, Units.val_one, Int.cast_one, one_mul]
-    exact coeff_schur_self lam hlam
-  · intro σ _ hσ
-    by_contra hne
-    exact hσ ((pair_term_ne_zero lam lam hlam σ (right_ne_zero_of_mul hne)).2
-      (fun k _ => le_refl _))
-  · intro h
-    exact absurd (mem_univ _) h
-
-theorem eq_of_partial_sums {lam μ : YoungDiagram} {N : ℕ} (hlam : lam.length ≤ N)
-    (hμ : μ.length ≤ N)
-    (h1 : ∀ k ≤ N, ∑ i ∈ initSeg N k, lam.rowLen i ≤ ∑ i ∈ initSeg N k, μ.rowLen i)
-    (h2 : ∀ k ≤ N, ∑ i ∈ initSeg N k, μ.rowLen i ≤ ∑ i ∈ initSeg N k, lam.rowLen i) :
-    lam = μ := by
-  apply YoungDiagram.expVec_injOn hlam hμ
-  have hfun := eq_of_sum_initSeg_eq (e := fun i : Fin N => lam.rowLen i)
-    (D := fun i => μ.rowLen i) (fun k hk => le_antisymm (h1 k hk) (h2 k hk))
-  ext i
-  exact congrFun hfun i
 
 open Classical in
 /-- **Orthonormality** (Macdonald I (4.8)): `⟨s_λ, s_μ⟩ = δ_{λμ}` for the Hall scalar product.
