@@ -442,3 +442,38 @@ do
 done
 lake env lean "$audit"
 ```
+
+## The flow numerator and the tangent cone, 13 December 2026
+
+The [written proof](../macdonald_flow_tangent_cone.md) and
+[exact checker](../../tools/check_flow_tangent_cone.py) are in local
+commit `b5692d7c7eb36a4d1c947be5ffea20a57a3f2792`. No Lean proof
+or admission was added. The question is what the signed flow
+polytope computes geometrically at the physical nodes.
+
+For nonempty inputs with positive Littlewood–Richardson coefficient,
+the cleared signed edge sum is the K-polynomial of the union tangent
+cone in the ambient representation (6), times a monomial. By (4),
+writing $k:=|\mu|$ and $a(\mu)$ for the sum of its arm lengths,
+
+$$ \mathcal N_s(T)=q^{a(\mu)}t^{k(k+1)/2}K_{\mathcal V_s}(\mathrm{TC}_{T}). $$
+
+The margin image is the weight polytope of the exterior algebra of
+the direct-edge representation. The relation $xy^s\in I_\mu$
+removes directions beyond capacity, and the change of frame accounts
+for the quotient in (6). The proof uses the written edge formula in
+`f8eca6e:notes/bdd_triple_kernel.md`, §2, and
+`fd31fdf:notes/bdd_kernel_flows.md`, §1, together with the slice
+in `98eda0f:notes/bdd_module.md`, §§3–6, and Claim K. The scope
+of the Lean word comparisons above is unchanged.
+
+`python3 -B tools/check_flow_tangent_cone.py --size 12` passed for
+8,583 skew pairs and 43,464 capacities. The script verifies the
+character identities and checks two Laurent polynomial equalities
+by enumerating all projected flows. There are 26,732 points in
+the three-corner Plücker example and 194,878 in the square example.
+The separated-column check uses $q=2$ and $t=3$.
+
+The next geometric question is to explain the internal and block
+weights by a complex computing the Tor character. No degeneration
+to a toric variety or basis indexed by flows has been constructed.
