@@ -33,7 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - name: Free disk space
+      - &free-disk
+        name: Free disk space
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           df -h /
@@ -42,7 +43,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      # `lake exe cache get`, `lake build`, then the kernel re-check and the axiom allowlist.
+      # `lake exe cache get`, `lake build`, then the axiom allowlist.
+      # Kernel replay runs separately on these exact build products.
       # `sorryAx` is allowed because the library keeps cited and in-progress results as `sorry`;
       # `scripts/audit.sh` reports where. `native_decide` occurs only inside `example`s at the
       # time of writing, which add no declaration, so `Lean.ofReduceBool` is not allowed.
@@ -50,8 +52,6 @@ jobs:
         env:
           LEAN_NUM_THREADS: "2"
         with:
-          leanchecker: "true"
-          leanchecker-args: "StanleyConj"
           axiom-audit: "true"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound,sorryAx"
           # Enable once the repository is public and has two stars.
@@ -80,17 +80,71 @@ jobs:
           path: sorry-report/
           if-no-files-found: ignore
 
+      # Share the actual build of this revision with the kernel jobs. Only the
+      # compiled library trees are needed, including .olean.private and .ir.
+      - name: Pack the compiled project and its imports
+        shell: bash
+        run: |
+          tar -cf - .lake/build/lib/lean .lake/packages/*/.lake/build/lib/lean |
+            zstd -T2 -3 -o "$RUNNER_TEMP/lean-libs.tar.zst"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-libs
+          path: ${{ runner.temp }}/lean-libs.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  replay:
+    name: Kernel replay (${{ matrix.shard }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - *free-disk
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Use the checkout's lean-toolchain. The shard needs only Elan and the
+      # compiled libraries from this run, with no second build or cache restore.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lean-libs
+          path: ${{ runner.temp }}
+
+      - name: Replay assigned modules
+        shell: bash
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          zstd -dc "$RUNNER_TEMP/lean-libs.tar.zst" | tar -xf -
+          python3 scripts/replay.py ${{ strategy.job-index }} ${{ strategy.job-total }}
+
   # The one check that the branch ruleset requires (`.github/rulesets/main.json`). It fails when
   # any job above failed, was cancelled or was skipped, so a Lean compile error, a failed
   # `leanchecker` or `axiom-audit`, a new axiom or a local path blocks the merge.
   ci-passed:
     name: CI passed
     if: always()
-    needs: [audit, build]
+    needs: [audit, build, replay]
     runs-on: ubuntu-latest
     steps:
       - name: Require every job to have succeeded
         run: |
-          echo "audit: ${{ needs.audit.result }}, build: ${{ needs.build.result }}"
+          echo "audit: ${{ needs.audit.result }}, build: ${{ needs.build.result }}, replay: ${{ needs.replay.result }}"
           test "${{ needs.audit.result }}" = success
           test "${{ needs.build.result }}" = success
+          test "${{ needs.replay.result }}" = success
