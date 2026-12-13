@@ -2,14 +2,14 @@
 
 **Statement (S).** If the Schur coefficient $c^\lambda_{\mu\nu}$ is one,
 the union correspondence is smooth at the monomial point of $(\mu,\nu;\lambda)$.
-Its tangent cone is a linear space of dimension $2\,|\lambda|$.
+Its tangent cone is a linear space of dimension $`2\,|\lambda|`$.
 
 This gives both conclusions of [Stanley (1989), Conjecture 8.5, equation (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36).
 The norm-cleared Jack pairing has one hook per box of the three diagrams,
 with $|\lambda|$ upper and $|\lambda|$ lower hooks. A single diagram of weight
 zero gives the Jack and Macdonald pairings. The [five Lean proofs](../StanleyConj/SmoothHornFinal.lean)
-use [eight published inputs](../HIGHLIGHTS.md#stanleys-conjecture-85), three
-through [Statement $F_{K}$](../StanleyConj/UnionFKTheorem.lean).
+use the [published inputs listed in Highlights](../HIGHLIGHTS.md#stanleys-conjecture-85).
+Three enter through Statement $F_{K}$ ([proof](../StanleyConj/UnionFKTheorem.lean)).
 
 ## Reading the Lean proof
 
@@ -47,7 +47,7 @@ tangent vectors themselves need not be fixed.
 
 ## Conventions and inputs
 
-Work over $\mathbb C$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $2\,d$. Thus $X$ has dimension $2\,N$ and the graph on distinct reduced points is dense.
+Work over $\mathbb C$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $`2\,d`$. Thus $X$ has dimension $`2\,N`$ and the graph on distinct reduced points is dense.
 
 Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y^{i-1}$ for all $i$, and these monomials generate it. Denote the monomial triple by $p_{T}$. The K-theoretic product identity $F_{K}$ has the following consequence for membership.
 
@@ -59,9 +59,9 @@ has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../StanleyConj/SmoothHornSupport.lean#L125)
 using the Horn criterion.
 
-For a $k$-subset $I=\{i_1<\cdots<i_k\}$ of $\{1,\ldots,n\}$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
+For a $k$-subset $`I=\{i_1 < \cdots < i_k\}`$ of $`\{1,\ldots,n\}`$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
 
-$$ \lambda(K)\le\mu(I)+\nu(J),\qquad c^{\pi(K)}_{\pi(I),\pi(J)}>0,\quad 1\le k<n. $$
+$$ \lambda(K)\le\mu(I)+\nu(J),\qquad c^{\pi(K)}_{\pi(I),\pi(J)}>0,\quad 1\le k < n. $$
 
 We use [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (10), Theorems 11–12, (18) and Theorem 17, pp. 5, 14–15, 32](https://arxiv.org/pdf/math/9908012v3#page=14). For partitions of length at most $n$ satisfying the size equality, these inequalities characterize positivity of the Littlewood–Richardson coefficient and equivalently existence of Hermitian matrices with spectra $\mu,\nu,\lambda$ such that the first two sum to the third. The involution on symmetric functions gives simultaneous conjugation invariance. [Gutschwager, v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records this known symmetry without proof. We also use [Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II*, v2, §6.1, p. 26](https://arxiv.org/pdf/math/0107011v2#page=26). They prove Fulton's conjecture that stretching every part by the same positive integer preserves multiplicity one. By transposing, repeating every row the same number of times also preserves multiplicity one.
 
@@ -75,7 +75,9 @@ deformations.
 
 On a chart let $R$ be the output tautological algebra, locally free of rank $N$. In its $k$-fold tensor power over the chart ring write $x_j,y_j$ for the two coordinate classes in slot $j$. Choose $k$ polynomials $f_i$ in the first input ideal and $k$ polynomials $g_i$ in the second, with coefficients regular on the chart. Use an indeterminate $t$ and independent variables $z_j$. Form the polynomial
 
-$$ B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i<j}(z_j-z_i)}. $$
+```math
+B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i < j}(z_j-z_i)}.
+```
 
 Each determinant is divisible by the Vandermonde, so $B$ still contains one Vandermonde factor. Division is performed before evaluation. Consider the Laurent expansion at infinity
 
@@ -93,9 +95,9 @@ $$ \prod_{r\in K}p_{\lambda,r}(t)\ \mid\ \prod_{i\in I}p_{\mu,i}(t)\prod_{j\in J
 
 **Proof.** In Lemma 1 use the selected row relations of the two inputs. These are restrictions of chart sections obtained by subtracting the normal form of each boundary monomial, so Lemma 1 applies even to a nonreduced base. After factoring the row polynomials out of the determinants, the remaining polynomial is
 
-$$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i<j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
+$$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i < j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
 
-Here $J=\{j_1<\cdots<j_k\}$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $K=\{r_1<\cdots<r_k\}$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
+Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
 
 $$ \bigotimes_{s=1}^k x^{\lambda_{r_s}-1}y^{r_s-1}. $$
 
@@ -166,16 +168,16 @@ two polynomials takes a nonzero value over $\mathbb C$.
 
 **Two splittings of one rectangle.** Let $D(p,q)$ replace each box by
 a rectangle of height $p$ and width $q$. Set $r=\ell(\lambda)$ and
-$w=\lambda_1$. The triple $D(2\,m,2\,h)T$ has multiplicity one by
+$w=\lambda_1$. The triple $`D(2\,m,2\,h)T`$ has multiplicity one by
 stretching and conjugation. Construct two transverse pairs for it.
 
-- Split the rows into the two triples $2\,h\,W_\pm^t$ with $m\,r$ rows each.
+- Split the rows into the two triples $`2\,h\,W_\pm^t`$ with $`m\,r`$ rows each.
   Each input fits in its output by positivity. Interleave rows on each
   side in the original order, padding the lists with empty rows. Each
   positive row occurs with the required total multiplicity. Use a common
   second list and put the first bases in separate diagonal blocks. The
   two systems of equations determine the two row blocks separately.
-- Split the columns using $R_{2\,m}U_\pm$ with $h\,w$ columns each.
+- Split the columns using $`R_{2\,m}U_\pm`$ with $`h\,w`$ columns each.
   The transposed construction gives a transverse pair with the second
   bases in separate blocks.
 
@@ -215,17 +217,19 @@ In this realization pointwise products add the three weights, with the output st
 
 Let $v$ be the unit tensor at the prescribed eigenbases. For every Hermitian $H$, differentiating in the diagonal group action gives
 
-$$ \left.\frac{d}{dt}\right|_{t=0}\|\exp(tH)v\|^2=2\operatorname{tr}(H(A+B-C))=0. $$
+```math
+\left.\frac{d}{dt}\right|_{t=0}\lVert\exp(tH)v\rVert^2=2\mathrm{tr}(H(A+B-C))=0.
+```
 
 For an initial unit wedge the derivative is twice the trace on its span, by differentiating the Gram determinant. Summing over columns gives the eigenvalue coefficients, with the negative sign from the dual. The squared norm is convex in real $t$ by diagonalizing $H$. By polar decomposition the orbit therefore has norm at least one. Its Zariski closure misses zero, since a complex algebraic orbit is constructible and a dense open subset of its irreducible closure is also dense in the complex topology. Choose a polynomial equal to one on the closure and zero at zero. Average over the unitary group. The result is invariant under $G$ by Zariski density. Some positive homogeneous component of degree $s$ is nonzero at $v$. Polarize and restrict to the three Cartan powers. The evaluation there is the same nonzero value, as required.
 
-The row multiset union of $W_+^t$ and $W_-^t$ is $P:=R_{2\,m}T$. Realize the two transposed triples by Hermitian sums, padding each block to $m\,\ell(\lambda)$. This is possible because each positive input fits in its output. Take the direct sum to get a Hermitian realization of $P$. Order the three eigenbases decreasingly, keeping each basis vector in one of the two blocks. Ties may be ordered arbitrarily.
+The row multiset union of $W_+^t$ and $W_-^t$ is $`P:=R_{2\,m}T`$. Realize the two transposed triples by Hermitian sums, padding each block to $`m\,\ell(\lambda)`$. This is possible because each positive input fits in its output. Take the direct sum to get a Hermitian realization of $P$. Order the three eigenbases decreasingly, keeping each basis vector in one of the two blocks. Ties may be ordered arbitrarily.
 
-The coefficient of $P$ and of every horizontal stretch of $P$ is one by the stretching theorem in the two orientations. On the other hand the triples $R_{2\,m}U_\pm$ are positive by transposition and addition. They add componentwise to $2\,hP$. Choose one nonzero invariant function for each. Their product $F$ is a nonzero invariant function for $2\,hP$.
+The coefficient of $P$ and of every horizontal stretch of $P$ is one by the stretching theorem in the two orientations. On the other hand the triples $`R_{2\,m}U_\pm`$ are positive by transposition and addition. They add componentwise to $`2\,hP`$. Choose one nonzero invariant function for each. Their product $F$ is a nonzero invariant function for $`2\,hP`$.
 
-At the chosen eigenbases $F$ must be nonzero. In fact the preceding nonvanishing argument gives a function $L$ for $sP$ nonzero there. The functions $F^s$ and $L^{2\,h}$ are both nonzero and proportional in the one-dimensional space for $2\,h sP$.
+At the chosen eigenbases $F$ must be nonzero. In fact the preceding nonvanishing argument gives a function $L$ for $sP$ nonzero there. The functions $F^s$ and $`L^{2\,h}`$ are both nonzero and proportional in the one-dimensional space for $`2\,h sP`$.
 
-Now act by a scalar $z$ on the first Hermitian block and by the identity on the second. On the tensor for $R_{2\,m}U_+$ at these bases this acts by $z$ to the power
+Now act by a scalar $z$ on the first Hermitian block and by the identity on the second. On the tensor for $`R_{2\,m}U_+`$ at these bases this acts by $z$ to the power
 
 $$ (h+b)(m+b)a+(h-a)(m-a)b-hm(a+b)=ab(a+b)>0. $$
 
@@ -233,7 +237,7 @@ Indeed the entries on the first block of the first spectrum are the parts of $\m
 
 ## 3. Separation of supports inside the singular locus
 
-On a chart let $X_0,Y_0$ be the matrices of multiplication by $x,y$. The form $\omega_d=\operatorname{tr}(dX_0\wedge dY_0)$ agrees on reduced configurations with the sum of the forms $dx_i\wedge dy_i$ at the points. To check this and nondegeneracy, frame the quotient vector space and record also its cyclic vector $v$, the image of 1. A commuting pair with cyclic vector gives the ideal as the kernel of evaluation on $v$, and this works in families on the open set where the chosen monomials on $v$ form a basis.
+On a chart let $X_0,Y_0$ be the matrices of multiplication by $x,y$. The form $`\omega_d=\mathrm{tr}(dX_0\wedge dY_0)`$ agrees on reduced configurations with the sum of the forms $dx_i\wedge dy_i$ at the points. To check this and nondegeneracy, frame the quotient vector space and record also its cyclic vector $v$, the image of 1. A commuting pair with cyclic vector gives the ideal as the kernel of evaluation on $v$, and this works in families on the open set where the chosen monomials on $v$ form a basis.
 
 On the space of pairs of matrices, the trace form is symplectic by the perfect trace pairing. The tangent equation for a variation $(P,Q)$ is
 
@@ -244,9 +248,9 @@ Its solution space is the symplectic orthogonal of the simultaneous conjugation 
 On the product use $\omega=\omega_a+\omega_b-\omega_{N}$, with pullbacks implicit. The graph on distinct points is Lagrangian by the expression there. Consequently the ideal of $X$ is closed under Poisson brackets. Indeed, for two functions vanishing on $X$, their Hamiltonian fields are tangent on this dense graph, so their bracket vanishes there and hence on the reduced closure.
 
 Let $s_\mu,s_\nu$ be the traces of multiplication by $y$ on the two
-input quotients. The **relative trace** is $b\,s_\mu-a\,s_\nu$. On
+input quotients. The **relative trace** is $`b\,s_\mu-a\,s_\nu`$. On
 $X$ the output cycle is the sum of the input cycles. If the output is
-supported at a single ordinate $u$, these traces are $a\,u$ and $b\,u$,
+supported at a single ordinate $u$, these traces are $`a\,u`$ and $`b\,u`$,
 so the relative trace is zero.
 
 The next two arguments give the algebraic statements used in Lean.
@@ -264,7 +268,9 @@ chart with nonzero relative trace.
 
 Write $\Omega$ for the matrix of the product trace form on the ambient chart coordinates. Choose chart equations whose differentials at zero form a basis of the annihilator of the product Hilbert tangent space. Let $C$ be their Jacobian matrix, and take $f$ in the union ideal with $df_0(D)\ne0$. Form the polynomial system
 
-$$ A=\begin{pmatrix}\Omega&C^t\\C&0\end{pmatrix},\qquad Z=\det(A)\,\operatorname{adj}(A)\binom{\nabla f}{0}. $$
+```math
+A=\begin{pmatrix}\Omega&C^t\\C&0\end{pmatrix},\qquad Z=\det(A)\,\mathrm{adj}(A)\binom{\nabla f}{0}.
+```
 
 At zero the constraints are independent and the trace form is
 nondegenerate on their common kernel. Thus $A(0)$ is invertible.
@@ -286,11 +292,15 @@ its vanishing ideal.
 
 **The derivative at the monomial point.** In border coordinates both multiplication matrices change under translation. If an excluded monomial has abscissa exponent $j$, its first correction at speed $v$ is $jv$ times the predecessor in the same row, provided that predecessor is standard. The correction is zero otherwise. The change of monomial basis contributes a commutator to each matrix. [The trace pairing](../StanleyConj/SmoothHornTranslation.lean) cancels these commutators. With the translation vector in the first argument, the [polynomial field](../StanleyConj/SmoothHornField.lean) therefore satisfies
 
-$$ d(b\,s_\mu-a\,s_\nu)_0(H(0))=\omega(D,H(0))=\det(A(0))^2\,df_0(D)\ne0. $$
+```math
+d(b\,s_\mu-a\,s_\nu)_0(H(0))=\omega(D,H(0))=\det(A(0))^2\,df_0(D)\ne0.
+```
 
 **Keeping the point fixed under scaling.** Let $R$ be doubling in the abscissa, diagonal with eigenvalues $c_i$ on the chart coordinates. For each moving coordinate replace $H$ by
 
-$$ p\longmapsto R\,H(R^{-1}p)-c_iH(p). $$
+```math
+p\longmapsto R\,H(R^{-1}p)-c_iH(p).
+```
 
 The new field is still tangent. On the fixed locus its entry at index $j$ is the previous entry times $c_j-c_i$. This kills the entry at index $i$ and preserves previous zeros. Since the trace is invariant, its derivative at zero is multiplied by $1-c_i\ne0$. The [resulting field](../StanleyConj/SmoothHornScale.lean) preserves the ideal of the fixed coordinate subspace.
 
@@ -343,20 +353,20 @@ on the distinct locus, hence everywhere. Therefore the derivative of $b s_\mu-a 
 
 **Lemma 5.** Let a point of $X$ on the monomial chart of $T$ be fixed by scaling $x$. At each support ordinate $u$, its local triple is a translate of a monomial triple $T_u$ on the corresponding smaller union correspondence. The three original partitions are obtained by taking the multiset union of the rows of the respective local partitions. The germ of $X$ there is the product of the germs for these triples.
 
-**Proof.** On the chart of $\rho$, write the ideal in $x$-degree $j\ge0$ as $x^j(p_j(y))$. Its monic polynomial has degree $\rho^t_{j+1}$ by the standard monomial basis, and $p_{j+1}\mid p_j$. At an ordinate $u$ all other factors are units, giving a translated monomial ideal with column heights $\operatorname{ord}_u p_j$. Their sums over $u$ give the original heights, which is exactly the assertion about rows.
+**Proof.** On the chart of $\rho$, write the ideal in $x$-degree $j\ge0$ as $x^j(p_j(y))$. Its monic polynomial has degree $\rho^t_{j+1}$ by the standard monomial basis, and $p_{j+1}\mid p_j$. At an ordinate $u$ all other factors are units, giving a translated monomial ideal with column heights $`\mathrm{ord}_u p_j`$. Their sums over $u$ give the original heights, which is exactly the assertion about rows.
 
 For the germ, choose pairwise disjoint small analytic neighborhoods of the support points. A nearby finite scheme with the prescribed lengths in these neighborhoods is uniquely the disjoint union of its restrictions. This is a product decomposition in families, since the open and closed pieces of the finite family are flat summands. The lengths are locally constant and add correctly in each neighborhood by the cycle identity. In these product coordinates the disjoint graph is the product of the local disjoint graphs. Taking reduced closures gives the product assertion and membership of every local triple. Here the analytic closure agrees locally with the algebraic closure, since the graph is constructible. Translation in the plane preserves each union correspondence. This is also the disjoint-support argument of the project's *KTT tangent cones note*, proof of Proposition 1.3(iii), manuscript consulted 11 December 2026. ∎
 
 ## 4. Smoothness and Stanley's product
 
 **Theorem.** At every triple of Schur multiplicity one, $X$ is smooth
-at $p_{T}$ and its tangent cone is a linear space of dimension $2\,N$.
+at $p_{T}$ and its tangent cone is a linear space of dimension $`2\,N`$.
 
-**Proof.** By [membership from $F_{K}$](../StanleyConj/SmoothHornDetection.lean#L134),
+**Proof.** Statement $F_{K}$ [implies](../StanleyConj/SmoothHornDetection.lean#L134) that
 $p_{T}\in X$. It suffices to prove that the product trace form vanishes on
 its Zariski tangent space. Indeed, an isotropic subspace of the product
-Hilbert tangent space has dimension at most $2\,N$. The local dimension
-is at least $2\,N$, so the local ring is regular. The associated graded
+Hilbert tangent space has dimension at most $`2\,N`$. The local dimension
+is at least $`2\,N`$, so the local ring is regular. The associated graded
 ring is the symmetric algebra of the cotangent space, with generators
 given by the classes of linear chart coordinates. This gives exactly
 the [linear tangent cone in (S)](../StanleyConj/StanleySmoothDefs.lean#L48).
@@ -405,6 +415,6 @@ The [Jack limit](../StanleyConj/MacStanleyC1.lean#L257) then gives
 [both clauses of Conjecture 8.5](../StanleyConj/Conjectures.lean#L84).
 In the [diagram convention](../StanleyConj/StanleyDiagram.lean#L74), evaluating
 the product flips the output states. Weight zero therefore gives $N$ lower
-hooks. There are $2\,N$ boxes in the three diagrams, so the other $N$
+hooks. There are $`2\,N`$ boxes in the three diagrams, so the other $N$
 hooks are upper. [`SmoothHornFinal`](../StanleyConj/SmoothHornFinal.lean)
 also gives the common diagram and Mickler's equivalent formulation.

@@ -139,8 +139,9 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
 
 ## Math in Markdown and chat
 
-- Put display math on one line as `$$ … $$`, with a blank line above and below.
-  Under a list item, indent the equation and keep both blank lines.
+- Use `$$ … $$` on one line for simple displays, with blank lines on both sides.
+  In chat, indent displays under list items. For repository files, follow
+  the GitHub rules below.
 - Keep inline `$…$` to at most 60 characters and display longer formulas.
   Put spaces or suitable punctuation outside the delimiters and keep the
   formula flush against them. An opening delimiter can follow a space,
@@ -148,7 +149,7 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   precede a space, the end of a line, or one of `. , ; : ! ? ) ] -`.
 - Use plain numerals or Unicode for short expressions when they read clearly.
   In inline TeX, brace capital subscripts on capital letters (`$K_{B}$`), use
-  explicit spacing in products (`$2\,N$`), and put words in `\text{…}`. Keep
+  explicit spacing in products, and put words in `\text{…}`. Keep
   brackets balanced and use commands such as `\lVert`, `\rVert`, and `\rvert`
   for bars. Prefer a single letter, a subscript, or explicit TeX notation in
   inline math. For a leading parenthesis, use a command or exponent in the
@@ -156,6 +157,29 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   outside the closing delimiter.
 - Before returning a Markdown note, check for long inline formulas and display
   lines that touch prose.
+
+### GitHub rendering
+
+- For repository Markdown, preserve the TeX through GitHub’s Markdown parser.
+  Use ordinary dollar delimiters for simple expressions. When punctuation
+  could be interpreted as Markdown, use GitHub’s protected inline form
+  (``$`J_\mu\,J_\nu`$``) or a fenced `math` block for a display. This
+  overrides the one-line display rule for those blocks. In particular,
+  protect thin spaces, escaped braces, number signs and matrix or alignment
+  row breaks. Put spaces around less-than signs, as in `k < n`. GitHub
+  can drop the upper bound when it reads `<n` as markup. Keep math out of
+  link labels. In lists, use a short protected inline expression or move
+  the display outside the list.
+- Use supported commands such as `\mathrm{tr}` for named operators and
+  `\lVert` and `\rVert` for norms. GitHub rejects `\operatorname`.
+  See [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions).
+- After pushing changes to Markdown equations, run
+  `python3 scripts/check_markdown_math.py` on the pushed revision. Open each
+  changed page in GitHub’s **Preview** and compare the affected expressions
+  with the source. Check products, subscripts, set braces, alignment, and
+  matrix rows. Fix raw TeX, rendering errors and lost notation before marking
+  the PR ready. Record the revision and checks in the PR. A local MathJax
+  run alone cannot detect Markdown rewriting or GitHub’s command restrictions.
 
 ## Research sources and verification
 
