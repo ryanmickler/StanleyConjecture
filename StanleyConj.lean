@@ -226,6 +226,7 @@ import StanleyConj.WindowDEval
 import StanleyConj.MacdonaldFlowClearing
 import StanleyConj.MacdonaldFlowCone
 import StanleyConj.MacdonaldFlowDiagramCriterion
+import StanleyConj.MacdonaldFlowFlags
 import StanleyConj.MacdonaldRouteWall
 import StanleyConj.MacdonaldPhysicalWalls
 import StanleyConj.MacdonaldTwoPositionWalls
