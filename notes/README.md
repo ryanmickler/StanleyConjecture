@@ -146,7 +146,9 @@ proof without admissions. The other two identities have Lean proofs that use Cla
 whose only admissions are Theorems 1 and 2 of Haiman. For nonempty inputs with
 positive ordinary Littlewood–Richardson coefficient, [stabilization](inprogress/macdonald_flow_polytope/stabilization.md)
 gives a written proof of existence of a resolution labelled by flow fibres
-when two-term identity complexes are allowed. Constructing the differentials
+when identity pairs are allowed. An identity pair is a direct summand
+consisting of two free generators of equal shift in adjacent homological
+degrees, with the identity as differential. Constructing the differentials
 directly from operations on flows remains open in general. The
 [progress record](inprogress/macdonald_flow_polytope/progress.md) gives the status, the checks and the next step.
 
@@ -176,14 +178,19 @@ directly from operations on flows remains open in general. The
 - [Stabilization](inprogress/macdonald_flow_polytope/stabilization.md): the reduction of the flow resolution conjecture
   to two conditions on a triple. The reduction has a Lean proof. The two conditions
   have written arguments.
-- [The hook polytope and Mickler's lattice sum](inprogress/macdonald_flow_polytope/hook_triangulation.md)
-  gives the bounded region, cancellation to open faces, wall products
-  in Mészáros variables and the pivot completion for $(2,1^k)$.
-- [Cancelling repeated lattice edges](inprogress/macdonald_flow_polytope/hook_chain_cancellation.md)
-  proves simultaneous cancellation for regular triangulations and gives
-  the corrected differential in the hook resolution.
+- [The full hook polytope and Mickler's lattice sum](inprogress/macdonald_flow_polytope/hook_triangulation.md):
+  for first input $(2,1^k)$, with k the number of ones, the signed sum
+  on the bounded polytope as a sum over the open faces of any
+  triangulation of Mickler's cone, his wall factorization and the pivot
+  completion. Lean proofs. The identification with the K-polynomial of
+  the cone uses Claim K.
+- [Cancelling repeated lattice edges in the hook resolution](inprogress/macdonald_flow_polytope/hook_chain_cancellation.md):
+  for a triangulation with a maximizing cost, the open-face cancellation
+  as simultaneous cancellations in the hook resolution, with the
+  corrected differential. Written proof, Lean proofs of the matrix
+  statements and exact checks for $n=2,3$.
 - [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
-  triple with first input $(2,1^{k-2})$. For nonempty second input, §7 proves
+  triple with first input $(2,1^{k-2})$, of size k. For nonempty second input, §7 proves
   Cohen–Macaulayness and gives the minimal length $n^2+k$ in the flow ambient
   space for $n$ growing columns. Cancellation can remove labels. Written proof
   and exact checks of the character identities.

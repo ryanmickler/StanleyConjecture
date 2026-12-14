@@ -22,12 +22,31 @@ the results is as follows.
   weights and the construction of a graded presentation from a point of
   the union correspondence,
   [`MacdonaldFlow.Cone.nonempty_presentation_of_onUnion`](../../../StanleyConj/MacdonaldFlowPresentation.lean).
+  For first input $(2,1^k)$, the results of the
+  [hook comparison](hook_triangulation.md): the signed sum on the
+  bounded polytope equals the sum over the open faces of any
+  triangulation of Mickler's cone, Mickler's wall factorization
+  `thm:wallfacttri`, the cleared lattice wall product `thm:gwallsub` and
+  the pivot completion. Mickler's manuscript leaves the proof of
+  `thm:gwallsub` as TODO, with computer checks for n = 3, …, 6
+  (`rem:gwallchecks`). For the
+  [chain cancellation](hook_chain_cancellation.md), the invertibility of
+  the matched block for a maximizing cost and the homotopy retraction
+  (`Hook21FlowMatching` and `Hook21FlowRetraction`). The Jack forms of
+  the face expansion and of `thm:gwallsub`, obtained by degeneration
+  ([hook comparison, §8](hook_triangulation.md#8-the-jack-degeneration)).
+  The volume theorem `thm:volume` for a triangulation, and the
+  subdivision-algebra relations of the Mészáros variables
+  ([hook comparison, §2](hook_triangulation.md#2-the-cone-sum-in-mészáros-variables)).
 - **Lean proofs that use Claim K.** The three identities in one graded
   presentation for nonempty inputs and positive ordinary
   Littlewood–Richardson coefficient,
   [`MacdonaldFlow.Cone.threeEqualities_exists`](../../../StanleyConj/MacdonaldFlowAmbient.lean),
   and the ambient theorem,
   [`MacdonaldFlow.Cone.ambientSpaceTheorem_holds`](../../../StanleyConj/MacdonaldFlowAmbient.lean).
+  For first input $(2,1^k)$, the identification of the open-face sum
+  with the K-polynomial of the cone,
+  [`MacdonaldFlow.Hook.exists_presentation_faces`](../../../StanleyConj/Hook21FlowCone.lean).
   Their only transitive admissions are two cited theorems of Haiman,
   [`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`](../../../StanleyConj/UnionProcesiFreeOpen.lean)
   and [`UnionCorr.haiman2001_theorem_2_monomial_fibre`](../../../StanleyConj/UnionFKHaimanCited.lean).
@@ -36,7 +55,12 @@ the results is as follows.
   comparisons for flags of the skew module
   ([skew module flags](skew_module_flags.md), §§2–5). The free
   resolution for first input $(2,1^{k-2})$
-  ([hook resolution](hook_resolution.md)). The free resolution for first
+  ([hook resolution](hook_resolution.md)), and for nonempty second
+  input the Cohen–Macaulay property with length $n^2+k$ (§7 there).
+  Exact Tor computations confirm the projective dimension $n^2$ of the
+  conormal ring for $n=2,3$. The lift of the repeated-edge cancellation
+  to the actual cone ([chain cancellation](hook_chain_cancellation.md)).
+  The free resolution for first
   input $(2,2,1^{k-4})$ and a vertical strip in three tall columns
   ([capacity-two resolution](chessboard_resolution.md)). The deductions
   in [flow polytopes and positivity](flow_polytopes_and_positivity.md).
@@ -46,7 +70,10 @@ the results is as follows.
 - **Written proof by stabilization.** For nonempty inputs with positive
   ordinary Littlewood–Richardson coefficient, [stabilization](stabilization.md)
   proves [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean)
-  allowing two-term identity complexes. The Lean proof still requires
+  by adding identity pairs. An identity pair is a direct summand
+  consisting of two free generators of equal shift in adjacent
+  homological degrees, with the identity as differential. The Lean
+  proof still requires
   `MacdonaldFlow.Cone.GradedResolutionTheorem` and
   `MacdonaldFlow.Cone.FreeDiagramFormula`. Constructing differentials
   directly from operations on flows remains open in general.
@@ -80,7 +107,8 @@ and the same section lists the old and new names.
 
 - **Notes.** This folder and its entries in the
   [notes index](../../README.md).
-- **Check scripts.** In `checks/`: `check_hook_triangulation.py`, `check_flow_flags.py`,
+- **Check scripts.** In `checks/`: `check_hook_triangulation.py`,
+  `check_hook_chain_cancellation.py`, `check_flow_flags.py`,
   `check_flow_flag_pairing.py`, `check_flow_hook_resolution.py`,
   `check_flow_positivity.py`, `check_flow_chessboard_resolution.py` and
   `check_flow_four_columns.py`. The scripts
@@ -89,8 +117,8 @@ and the same section lists the old and new names.
   in the construction record.
 - **Lean modules**, all in `StanleyConj/`, with their imports in
   `StanleyConj.lean`.
-  - Hook polytope and Mickler's lattice sum, the 17 modules named
-    `Hook21Flow*` listed below.
+  - Hook polytope, Mickler's lattice sum and the chain cancellation,
+    the 19 modules named `Hook21Flow*` listed below.
   - Flags: `MacdonaldFlowFlags`.
   - The three identities and the transfer: `MacdonaldFlowThreeEqualities` and
     `MacdonaldFlowEndpointTransfer`.
@@ -1129,33 +1157,47 @@ The hook run reproduced the 5,795 supported nonempty cases, 12 supported
 empty-second-input cases and 884 pointwise comparisons, and verified
 the graded numerators for two through five columns. These computations
 check the identities in [§8](hook_resolution.md#8-verification-and-scope).
-The proof of the length bound uses cohomology. Local checks of links,
-heading targets, math delimiters and spacing passed.
+None of these commands checks the length bound. The later
+`checks/check_hook_chain_cancellation.py` computes the Tor of the
+conormal ring exactly for $n=2,3$ and finds it in homological degrees
+0 through $n^2$, as [§7 of the hook resolution](hook_resolution.md#7-shortening-the-complex)
+proves. No computation checks the length for
+the cone itself. The command block above omits the redirection that
+saved the build log read by `scripts/sorry_report.py`. Local checks of
+links, heading targets, math delimiters and spacing passed.
 
 ## Hook polytope, lattice sum and walls on 14 December 2026
 
 **Lean proofs on `codex/macdonald-flow-polytope`, kept local.** The
 [hook comparison](hook_triangulation.md) gives the arguments and the
-source labels in Mickler's `wall_factorization.tex`, Git blob
-`01e14a87271fab179fea2e302f5acce9b64ee76a`. Here k counts the ones in
-$(2,1^k)$. The new modules in `StanleyConj/` use prefix `Hook21Flow`
-and namespace `MacdonaldFlow.Hook`. They are imported by the umbrella.
+source labels in Mickler, *Macdonald Littlewood–Richardson coefficients
+via congruences*, unpublished manuscript
+`hidden_structure_2/wall_factorization.tex`, version of 5 September
+2026 (Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, commit
+`340f07f6`). Here k counts the ones in $(2,1^k)$. The new modules in
+`StanleyConj/` use prefix `Hook21Flow` and namespace
+`MacdonaldFlow.Hook`. They are imported by the umbrella.
 
 - `Polytope`, `Geometry` and `Tangent` give the bounded region,
   orthant times Mickler's cone at zero, unit slice and dimensions.
 - `Triangulation`, `Staircase`, `Cancellation`, `Meszaros`, `Series` and
   `Forest` give the integral open-face partition, the sign-reversing
   involution, the component count and Mickler's expansion in the
-  Mészáros variables. They include the analytic series theorem and a
-  field identity for rational specialization.
+  Mészáros variables. The name follows Mickler's draft *One
+  decomposition and two kernels* (`hidden_structure_2/two_kernels.tex`,
+  August 2026). The September manuscript calls them the variables
+  $x_e$ (`def:kernel`). These modules include the analytic series
+  theorem and a field identity for rational specialization.
 - `Charts`, `Wall`, `Pivot` and `Mixed` give the wall coefficient,
   the cleared lattice product of `thm:gwallsub` including intersections,
-  the pivot completion and the mixed product of `eq:UnvsUall`.
+  the pivot completion and the reference hook product of `def:Un` and
+  `eq:UnvsUall`. The manuscript leaves the proof of `thm:gwallsub` as
+  TODO, with computer checks for n = 3, …, 6 (`rem:gwallchecks`).
 - `Weights`, `Input` and `Pairing` compute both hook words, including the
   column correction at zero through flow. `Cone` identifies the same
   numerator with the monomial times the K-polynomial of the actual
   union tangent cone in the ambient presentation for a nonempty second
-  input and positive Schur coefficient.
+  input and positive ordinary Littlewood–Richardson coefficient.
 
 `lake build` passed with 10,466 jobs. Targeted kernel replay passed for
 all 17 new modules and the umbrella. `bash scripts/audit.sh` and
@@ -1236,8 +1278,11 @@ uses the repeated-edge matching of the
 [one-vertex resolution](one_vertex_resolution.md) are the inputs
 for the differential and geometry.
 
-**Result.** For regular triangulations, including every staircase,
-the matched terms in the conormal resolution split simultaneously.
+**Result.** For triangulations with a maximizing cost, including every
+staircase triangulation, the matched pairs of generators in the
+conormal resolution split off simultaneously. A maximizing cost is the
+form of regularity defined in
+[§2 of the note](hook_chain_cancellation.md#2-why-all-chosen-entries-can-be-used-at-once).
 The proof applies to all supported hooks by the two extensions, the
 three-column regular section and the smooth constructions. It applies
 to the original form labels, with the strict-degree corrections
@@ -1291,6 +1336,192 @@ At four and five columns the check used face counts only.
 invertibility of the matched blocks by total margins and form degree.
 For the staircase, determine which further cancellations explain
 the gap between the retained generators and minimal Tor.
+
+## Documentation of the hook modules on 14 December 2026
+
+The docstrings of the 19 `Hook21Flow*` modules and the notes of
+`185642a`, `b08898b` and `07dd1d7` were read against the Lean statements
+and against `wall_factorization.tex` at blob `01e14a87…`. Only comments,
+docstrings and notes changed.
+
+- **Statements.** Each docstring states the claim of its Lean statement
+  with its hypotheses. The pairing theorems now list the Macdonald
+  family, $\nu\subseteq\lambda$ and $|\lambda|=|\nu|+k+2$. At the wall
+  $M_b=1$ the left side of `mickler2026_lattice_wall_factorization` is
+  the bounded sum with weight $\Sigma_n$, which equals $\Delta\cdot𝔤_n$
+  off the walls. `Hook21FlowCone` names its two Haiman admissions.
+- **Definitions that differ from the manuscript.** Lean's
+  `Triangulation` consists of hereditary faces with unique nonnegative
+  coordinates. It replaces `def:triangulation`, and Lean does not prove
+  the translation. Lean defines the wall residue $R_b$ as a coefficient
+  of a face polynomial instead of a limit. Both proofs are ours.
+- **Attribution.** The manuscript leaves the proof of `thm:gwallsub`
+  as TODO, with computer checks for $n=3,\dots,6$ (`rem:gwallchecks`).
+  The proof in Lean is ours. The root polytope of $K_{n,n}$ is credited
+  to Kálmán and Postnikov (Proc. LMS 114 (2017)), as in the manuscript.
+  The name "Mészáros variables" follows Mickler's draft
+  `two_kernels.tex` (August 2026), which relates them to the subdivision
+  algebra of Mészáros (Trans. Amer. Math. Soc. 363 (2011)) with parameter
+  η. The September manuscript calls them the variables $x_e$
+  (`def:kernel`). The manuscript's
+  `def:Un` is called the reference hook product $\mathsf U_n$.
+- **Notes.** In `hook_triangulation.md` the nodes use the column
+  lengths $\lambda'_{a_j+1}$ and $\nu'_{a_j+1}$, as in `Xnode` and `Znode`.
+  The n = 3 step of [§7 of the hook resolution](hook_resolution.md#7-shortening-the-complex)
+  now bounds projective dimension from the exact sequences (10) of the
+  one-vertex note. The two-term complexes are called identity pairs
+  throughout, as in the namespace `MacdonaldFlow.FreeTerms.Pair`
+  (for example `MacdonaldFlow.FreeTerms.Pair.resolution`).
+
+The names `mickler2026_*` are unchanged pending Ryan's decision. They
+lack the manuscript label that AGENTS.md asks for, and
+`mickler2026_rootPolytope_*` names a result of Kálmán and Postnikov.
+
+## Jack degeneration on 14 December 2026
+
+At Ryan's request, the Jack half of the polytope comparison was
+formalized in the new module
+[`Hook21FlowJack`](../../../StanleyConj/Hook21FlowJack.lean), imported by
+the umbrella `StanleyConj.lean`.
+
+- `MacdonaldFlow.Hook.Triangulation.jackFaceSum_eq`: the cleared Jack
+  face sum $J_D$ at the rank-one Jack hooks $t_{ij}=z_i+x_j$ is the same
+  for every triangulation D.
+- `MacdonaldFlow.Hook.Triangulation.jack_wall_factorization`: if
+  $t_b=0$, then $J_D$ is the product of −β, the lower hooks $t_e-\beta$
+  at the other boxes of the double star $W_b$ and the upper hooks $t_e$
+  outside $W_b$. This is the Jack form of `thm:gwallsub`.
+- `MacdonaldFlow.Hook.jackFaceSum_eq_latticeFactor` and
+  `MacdonaldFlow.Hook.one_add_jackVariable`: $J_D$ is $\prod_e t_e$
+  times the Jack lattice factor, `def:gfrak` at η = 0 in the variables
+  $x^J_e=-\beta/t_e$ of the volume case of `def:kernel`.
+- `MacdonaldFlow.Hook.Triangulation.jack_meszaros_wall_factorization`:
+  if β ≠ 0, $t_b=0$ and $t_e\ne0$ for e ≠ b, the coefficient of $x^J_b$
+  in the Jack lattice factor is the product of $1+x^J_e$ over the other
+  boxes of the double star of b. This is the Jack form of
+  `thm:wallfacttri`.
+- `MacdonaldFlow.Hook.Triangulation.jackTreeSum_eq` and
+  `MacdonaldFlow.Hook.Triangulation.jackVolumeSum_eq`: over an infinite
+  field, each coefficient of $J_D$ in β, and the volume sum $\phi_n^D$
+  of `thm:volume` for a triangulation, are the same for every
+  triangulation.
+- `MacdonaldFlow.Hook.Triangulation.faceCount_eq`, in the new module
+  [`Hook21FlowFaceCounts`](../../../StanleyConj/Hook21FlowFaceCounts.lean):
+  for all v and j, the number of faces with j boxes and #V(G) = v is the
+  same for every triangulation. The proof compares coefficients in the
+  Bernstein basis.
+
+Both theorems are proved for every field, by taking the coefficient of
+$\varepsilon^{n^2}$ in `Triangulation.bounded_eq_faces` and
+`cleared_wall` for $Z_i=1-z_i\varepsilon$, $X_j=(1+x_j\varepsilon)^{-1}$
+and $B=1+\beta\varepsilon$ over Laurent series. The next section
+formalizes the volume integrals of `thm:volume`.
+
+The module docstrings of `Hook21FlowPolytope`, `Tangent`,
+`Triangulation`, `Forest`, `Staircase` and `Meszaros`, and §1 of
+[the hook comparison](hook_triangulation.md#1-which-polytope-occurs), now
+cite Kálmán and Postnikov (Proc. Lond. Math. Soc. 114 (2017)) by
+statement, in the numbering of arXiv:1602.04449v1, checked against the
+arXiv HTML on 14 December 2026: Definition 3.1, Example 3.2, the forest
+correspondence of §3, Lemma 3.3, Lemma 3.4, Proposition 3.6, Theorem
+3.10, Theorem 5.1 and Theorem 1.1. Ryan decided to keep the names
+`mickler2026_*` without manuscript labels.
+
+**Verification.**
+
+- `~/.elan/bin/lake build`: "Build completed successfully (10470 jobs)",
+  with no warnings in `Hook21FlowJack` or `Hook21FlowFaceCounts`.
+- `bash scripts/audit.sh`: exit 0. `bash tools/check_layers.sh`:
+  "family files: 211, general files: 603, offending imports: 0".
+- `python3 scripts/sorry_report.py --strict`: "17 declarations with
+  sorry: 14 cited, 3 published with our part, 0 ours, 0 unclassified".
+- The output of `scripts/Highlights.lean` matches
+  `scripts/highlights.expected`.
+- Kernel replay with `scripts/Replay.lean` of
+  `StanleyConj.Hook21FlowJack` (job 0 of `python3 scripts/replay.py 0 8`)
+  and `StanleyConj.Hook21FlowFaceCounts` (job 4): exit 0 for both.
+- `#print axioms` for the results above: `propext`, `Classical.choice`
+  and `Quot.sound` only.
+
+The guide `HIGHLIGHTS.md` has a new section, *The hook flow polytope*,
+after *Geometric symmetries*. It describes the two directions that the
+matrix of hooks led to, the root polytope after Kálmán and Postnikov,
+the Macdonald results and the Jack degeneration. A three-way merge of
+`HIGHLIGHTS.md` with `origin/main` at `72e6502` (`git merge-file`
+against the merge base `0a9672a`) has no conflicts.
+`scripts/check_markdown_math.py` reads a pushed commit and has not run.
+
+**Next step.** Take the Jack limit of `macPair_eq_faces` with
+`JackLimit.macPair_limit` to write the Jack pairing of the hook family
+as a Jack face sum at the physical Jack hooks.
+
+## Volume theorem and subdivision relations on 14 December 2026
+
+Ryan asked for the subdivision-algebra relations and the volume theorem.
+Two new modules prove them without admissions.
+
+- [`Hook21FlowSubdivisionAlgebra`](../../../StanleyConj/Hook21FlowSubdivisionAlgebra.lean):
+  `MacdonaldFlow.Hook.mickler2026_laplace_four_term_iff` (`eq:fourterm`
+  of the draft *One decomposition and two kernels*, commit `7c8c884`),
+  `mickler2026_jack_triangle_relation` and
+  `mickler2026_jack_four_term_relation` (`eq:mezb`, `eq:mez`), and
+  `mickler2026_lattice_triangle_relation` and
+  `mickler2026_lattice_four_term_relation` (`eq:mezbeta`, `eq:mezeta`).
+  The deformed triangle relation is Mészáros's subdivision-algebra
+  relation with parameter η, as the draft's §`sec:literature` states;
+  that identification was not checked against Mészáros's papers.
+- [`Hook21FlowVolume`](../../../StanleyConj/Hook21FlowVolume.lean):
+  `MacdonaldFlow.Hook.Triangulation.integral_of_boundary` (the faces of
+  a triangulation are unimodular, the signed form of Kálmán–Postnikov
+  Lemma 3.3), `map_volume_eq_of_integral` (an integral linear
+  equivalence with integral inverse preserves Lebesgue measure),
+  `hookVolume`, `doubleStar_lattice` and `hookVolume_cube` (the
+  normalized volume, defined through the double star at (0,0)),
+  `Triangulation.map_rootMap_eq` (every face with 2n − 1 boxes gives the
+  normalized volume), `Triangulation.mickler2026_open_cell_integral`
+  (`lem:evalvol`), `Triangulation.hookVolume_openCell` (smaller faces
+  have volume zero), `Triangulation.hookCone_eq` and
+  `Triangulation.openCell_pairwiseDisjoint` (the open cells partition
+  the cone), `Triangulation.mickler2026_cone_integral` and
+  `Triangulation.mickler2026_volume_expansion` (`thm:volume` for a
+  triangulation, for n > 0 and real hooks $t_e>0$).
+
+The volume theorem covers triangulations only, where every sign $s_F$
+is 1. The manuscript's signed fractional subdivision is not formalized.
+Lean defines the normalized volume through the double star and proves
+that the double star coordinates are a lattice chart and that the image
+of the unit cube has volume one. The statement that this image is a
+fundamental domain of the lattice is not formalized.
+
+**Verification.**
+
+- `~/.elan/bin/lake build`: "Build completed successfully (10472 jobs)".
+- `bash scripts/audit.sh`: exit 0, "No absolute local paths".
+  `bash tools/check_layers.sh`: "family files: 213, general files: 603,
+  offending imports: 0".
+- `python3 scripts/sorry_report.py --strict`: "17 declarations with
+  sorry: 14 cited, 3 published with our part, 0 ours, 0 unclassified".
+- The output of `scripts/Highlights.lean` matches
+  `scripts/highlights.expected`.
+- Kernel replay with `scripts/Replay.lean` of
+  `StanleyConj.Hook21FlowSubdivisionAlgebra` (job 2 of
+  `python3 scripts/replay.py 2 8`) and `StanleyConj.Hook21FlowVolume`
+  (job 5): exit 0 for both.
+- `#print axioms` for the fourteen main results of the two modules:
+  `propext`, `Classical.choice` and `Quot.sound` only.
+
+The guide section *The hook flow polytope* now states the relations and
+the volume theorem and has two new rows in its table. The local math
+lint of the changed Markdown reports nothing, the link check finds 2050
+links and no problems, and a three-way merge of `HIGHLIGHTS.md` with
+`origin/main` at `72e6502` has no conflicts.
+
+**Next step.** The lattice evaluation on an open face, `lem:trievallat`
+(cf. `lem:evallat`), was already proved as
+`Triangulation.mickler2026_open_face_kernel` in `Hook21FlowSeries`, so
+both evaluations of the manuscript are now formalized for
+triangulations. The remaining Jack item is the Jack limit of
+`macPair_eq_faces`.
 
 ## Blockers and pending checks
 

@@ -1,22 +1,26 @@
 # Cancelling repeated lattice edges in the hook resolution
 
-**14 December 2026. Written proof, Lean matrix theorem and exact checks.**
-Let $\mu=(2,1^k)$ and put $s=k+2$ for its size. Assume the ordinary
+**14 December 2026. Written proof, Lean matrix theorems and exact checks.**
+Let $\mu=(2,1^k)$, of size $k+2$. Assume the ordinary
 Littlewood–Richardson coefficient of $T=(\mu,\nu;\lambda)$ is
-positive. Let n be the number of growing columns of $\lambda/\nu$.
+positive. Let $n$ be the number of growing columns of $\lambda/\nu$.
 Use the ambient space and the resolution in the
-[hook resolution note](hook_resolution.md), which denotes the size by k.
+[hook resolution note](hook_resolution.md), which writes the first
+input as $(2,1^{k-2})$, so that its k is the size.
 
-**Result.** Choose a regular triangulation of Mickler's cone. The
+**Result.** Choose a triangulation of
+[Mickler's cone](hook_triangulation.md#1-which-polytope-occurs) with a
+maximizing cost (§2). The staircase triangulation has one in every
+size. The
 [repeated-edge involution](hook_triangulation.md#3-cancellation-in-the-full-bounded-sum)
-lifts to simultaneous homogeneous unit cancellations in the conormal
-resolution F. The remaining free terms of F are indexed by a face G,
-a direct mask P disjoint from G and the original form labels. The
-differential includes paths through the cancelled pairs. Even at
-$n=3$ deleting the matched rows and columns can give a map whose
-square is nonzero.
+then lifts to simultaneous cancellations in the conormal resolution F.
+Each cancels a pair of homogeneous generators of equal shift joined by
+a unit entry of the differential. The remaining free terms of F are
+indexed by a face G, a direct mask P disjoint from G and the original
+form labels. The new differential has correction terms through the
+cancelled pairs (§3). Already at $n=3$, deleting the matched rows and
+columns of the differential gives a map whose square is nonzero (§5).
 
-This works in every size, since the staircase triangulation is regular.
 Section 4 gives the lift to a resolution of the **actual** union
 tangent cone for every supported hook. In the smooth cases one must
 distinguish the original form labels from the additional degree
@@ -30,11 +34,12 @@ hypotheses. The geometric construction of F, verification of the
 differential hypotheses for F, and passage to the tangent cone are
 written proofs. The inputs are those in
 [§8 of the hook resolution](hook_resolution.md#8-verification-and-scope).
-The open-face expansion is Mickler's lemma `thm:triexpansion` in
-*Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, Git blob
-`01e14a87271fab179fea2e302f5acce9b64ee76a`. The cancellation argument
-here is a further deduction.
+The open-face expansion is the lemma `thm:triexpansion` of Mickler,
+*Macdonald Littlewood–Richardson coefficients via congruences*,
+unpublished manuscript `hidden_structure_2/wall_factorization.tex`,
+version of 5 September 2026 (Git blob
+`01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`). The
+cancellation argument here is our further deduction.
 
 ## 1. Where the unit appears
 
@@ -43,12 +48,12 @@ of [the one-vertex resolution, §§1 and 3](one_vertex_resolution.md#1-the-compl
 The entries of both matrices have ordinary degree one. Set $m:=2n-1$,
 $M_{ij}:=Z_i X_j$ and $D:=\prod_i M_{ii}$. Work first in the
 independent node weights and β. A label consists of a binary mask P,
-through margins $(\rho,\sigma)$, and a form label. Let $(r,c)$ be the
-total margins, obtained by adding the margins of P to the through
-margins. Let H be the set of occupied through endpoints, counting
-rows and columns separately.
+through margins $(\rho,\sigma)$, and a form label, defined below. Let
+$(r,c)$ be the total margins, obtained by adding the margins of P to
+the through margins. Let H be the set of occupied through endpoints,
+counting rows and columns separately.
 
-For nonempty H, the form labels at p are a basis of
+For nonempty H and a form degree p, the form labels are a basis of
 
 ```math
 W_p(H):=\bigwedge^p\ker\left(\epsilon:\mathbb C^H\longrightarrow
@@ -102,10 +107,13 @@ argument can instead start before any infeasible totals are eliminated
 
 ## 2. Why all chosen entries can be used at once
 
-Use the maximizing convention for a regular triangulation. Its cost w
-is additive on tables and U uniquely maximizes w among nonnegative
-tables with its margins. In fact only the integer comparison is needed.
-For the staircase in zero-based indices take
+A maximizing cost for the chosen triangulation is an additive function
+w on integral tables with the following property. If U is the table
+on a face with given margins, then every other nonnegative integral
+table with the same margins has strictly smaller cost. This is
+regularity of the triangulation in the maximizing convention, restricted
+to integral tables (Lean `Triangulation.Maximizes`). For the staircase
+in zero-based indices take
 
 $$ w(U):=\sum_{i,j}(n-i)(n-j)U_{ij} $$
 
@@ -140,28 +148,36 @@ index.
 
 ## 3. The transferred differential
 
-Write X for the upper free summands, Y for their lower partners and C
-for all the other generators. Write $d_{IJ}$ for the component of d
-from J to I. Identify the bases of X and Y by the matching, with the
-homological shift understood. Put $g:=(d_{YX})^{-1}$. The induced
-free differential on C is
+Write $\mathcal X$ for the upper free summands, $\mathcal Y$ for their
+lower partners and $\mathcal C$ for all the other generators. For two
+of these summands write $d_{\mathcal S\mathcal T}$ for the component of
+d from $\mathcal T$ to $\mathcal S$. Identify the bases of $\mathcal X$
+and $\mathcal Y$ by the matching, with the homological shift
+understood. Put $g:=(d_{\mathcal Y\mathcal X})^{-1}$. The induced free
+differential on $\mathcal C$ is
 
 ```math
-d_{\mathrm{new}}=d_{CC}-d_{CX}\,g\,d_{YC}.
+d_{\mathrm{new}}=d_{\mathcal C\mathcal C}-d_{\mathcal C\mathcal X}\,g\,d_{\mathcal Y\mathcal C}.
 ```
 
-Indeed X together with $dX$ forms a contractible subcomplex, since
-projection $dX\to Y$ is invertible in the chosen coordinates. Quotient
+Indeed $\mathcal X$ together with $d\mathcal X$ forms a contractible
+subcomplex, since the projection $d\mathcal X\to\mathcal Y$ is
+invertible in the chosen coordinates. Quotient
 by this subcomplex. In the quotient, to represent a vector x by its
-retained coordinates use
+retained coordinates, use the projection π, the inclusion ι and the
+homotopy θ given by the following formulas. Vectors are written with
+components in $\mathcal X$, $\mathcal Y$ and $\mathcal C$, in this
+order, and ξ lies in $\mathcal C$.
 
 ```math
-p(x)=x_C-d_{CX}\,g\,x_Y,\qquad
-i(c)=(-g\,d_{YC}c,0,c),\qquad H(x)=(g x_Y,0,0).
+\pi(x)=x_{\mathcal C}-d_{\mathcal C\mathcal X}\,g\,x_{\mathcal Y},\qquad
+\iota(\xi)=(-g\,d_{\mathcal Y\mathcal C}\,\xi,0,\xi),\qquad
+\theta(x)=(g\,x_{\mathcal Y},0,0).
 ```
 
-Then $pi=1$, $ip=1-dH-Hd$, the comparison maps commute with the
-differentials and the transferred differential squares to zero.
+Then $\pi\iota=1$ and $\iota\pi=1-d\theta-\theta d$. The comparison
+maps commute with the differentials, and the transferred differential
+squares to zero.
 All maps respect the torus and ordinary shifts. The homotopy raises
 homological degree by one. The quotient is again a free resolution
 with the augmentation induced on degree zero.
@@ -278,20 +294,21 @@ before any of the extension maps of §4.
 A face G admits $2^{n^2-|G|}$ complementary masks. Each nonempty face
 with h incident vertices contributes $2^{h-1}$ form labels per mask.
 The empty face contributes n per mask. In the staircase a chain
-using r rows and c columns visits them in order. After fixing those
+using s rows and t columns visits them in order. After fixing those
 rows and columns it takes horizontal, vertical and diagonal steps.
-For d diagonal steps the number of edges is $l=r+c-1-d$ and the
+For δ diagonal steps the number of edges is $l=s+t-1-\delta$ and the
 number of such chains is
 
 ```math
-\binom nr\binom nc\binom{l-1}{d}\binom{l-1-d}{r-1-d},
-\qquad 0\le d < \min(r,c).
+\binom ns\binom nt\binom{l-1}{\delta}\binom{l-1-\delta}{s-1-\delta},
+\qquad 0\le \delta < \min(s,t).
 ```
 
-The counts by r, c and l are independent of the triangulation. Group
-the integral points of Mickler's cone with r occupied rows and c
-occupied columns by through mass. Each open face with l edges contributes
-the series $`(z/(1-z))^l`$ by the integral open-face partition.
+The counts by s, t and l are independent of the triangulation. Group
+the integral points of Mickler's cone with s occupied rows and t
+occupied columns by through mass, and let z mark the through mass.
+Each open face with l edges contributes the series $`(z/(1-z))^l`$ by
+the integral open-face partition.
 There are finitely many possible l, and the different lowest powers of
 z determine the counts successively. The count works for every
 triangulation. The simultaneous cancellation proof uses a maximizing cost.
@@ -325,9 +342,13 @@ It eliminates the vertical contraction pairs, checks the signed unit
 entries and the cost order, and performs the repeated-edge cancellations
 with the correction of §3. It checks the square at each stage and
 compares homology ranks over the rationals in every strand. At three
-columns it uses the existing `flow_tor` calculation for the original
+columns it compares with the function `flow_tor` of
+`checks/check_flow_plucker_resolution.py`, which computes the original
 ranks up to row and column permutations. At two columns it compares
-ranks directly before and after the matching.
+ranks directly before and after the matching. The Tor of L is
+concentrated in homological degrees 0 through $n^2$. This confirms
+for $n=2,3$ the projective dimension $n^2$ of the conormal ring
+proved in [§7 of the hook resolution](hook_resolution.md#7-shortening-the-complex).
 
 | n | Pairs of flows | Changed columns among those retained | Total dimension of Tor of L |
 | --- | ---: | ---: | ---: |

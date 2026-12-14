@@ -754,7 +754,9 @@ equalities constrain the alternating character. They do not produce the
 differentials or the labelling.
 
 [Stabilization, §§3–5](stabilization.md#3-realizing-the-lists-by-a-single-exact-complex)
-gives a written proof of existence by adding two-term identity complexes.
+gives a written proof of existence by adding identity pairs. An identity
+pair is a direct summand consisting of two free generators of equal shift
+in adjacent homological degrees, with the identity as differential.
 The Lean theorem
 [`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)
 takes three hypotheses. Applying `MacdonaldFlow.Cone.ambientSpaceTheorem_holds`

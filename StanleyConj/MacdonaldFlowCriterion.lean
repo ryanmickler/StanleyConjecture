@@ -188,7 +188,8 @@ theorem IntegralFibres.fibreExpansion (h : IntegralFibres μ ν lam) :
   rw [hu Q hQ, fibreSum_eq_routingSum P hb, alternatingCharacter_shift, hs _ b hb rfl, mul_assoc]
 
 /-- The resolved ambient condition and the integral fibre condition imply the flow
-resolution property. The proof adds contractible pairs to the given resolution
+resolution property. The proof adds identity pairs, that is,
+direct summands A(−a) → A(−a) with identity differential, to the given resolution
 (`MacdonaldFlow.Cone.hasFlowResolution_of_expansion`). -/
 theorem hasFlowResolution_of_integralFibres (ha : ResolvedAmbient μ ν lam)
     (hi : IntegralFibres μ ν lam) : HasFlowResolution μ ν lam :=
@@ -205,7 +206,7 @@ theorem HasFlowResolution.integralFibres (h : HasFlowResolution μ ν lam) :
 /-- For every triple, the flow resolution property holds if and only if the
 resolved ambient condition and the integral fibre condition hold. A labelled
 resolution gives integral fibre sums. Conversely, integral fibre sums give one
-multiset for each pair of through margins, and adding contractible pairs to the
+multiset for each pair of through margins, and adding identity pairs to the
 given resolution realizes them. There is no support hypothesis, and the
 resolution constructed is not minimal. -/
 theorem hasFlowResolution_iff_integralFibres (μ ν lam : YoungDiagram) :

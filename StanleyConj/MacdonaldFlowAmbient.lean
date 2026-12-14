@@ -49,7 +49,8 @@ The equalities compare characters of the two-dimensional torus.
 `MacdonaldFlow.Cone.FlowResolutionConjecture` asks for a resolution
 whose labelled generators give the individual fibre sums. The written
 argument in `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
-§§3–5, allows contractible summands. The Lean deduction in
+§§3–5, adds identity pairs, that is, direct summands A(−a) → A(−a) with identity differential.
+The Lean deduction in
 `MacdonaldFlowDiagramCriterion` still assumes the graded resolution
 theorem and the free diagram formula. Constructing the differentials
 directly from operations on flows remains open in general.

@@ -3,16 +3,36 @@ import StanleyConj.Hook21FlowGeometry
 import StanleyConj.Hook21FlowSeries
 
 /-!
-# Components in Mickler's triangulation polynomial
+# Connected components in the triangulation polynomial
 
-Mickler, *Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, blob
-`01e14a87271fab179fea2e302f5acce9b64ee76a`, `lem:forestface` (i) and
-`thm:triexpansion`. For faces of a triangulation we prove the independence
-and component count by linear algebra. A vertex potential can realize
-arbitrary edge differences, and the kernel consists of the potentials
-constant on each component. This identifies the exponent v(G)−|G| used
-in the kernel calculation with the ordinary component count c(G).
+Notation is as in `Hook21FlowMeszaros` and `Hook21FlowTriangulation`. For a set G of boxes,
+V(G) is the set of rows and columns met by G, with #V(G) elements, and c(G) is the number of
+connected components of the bipartite graph with vertex set V(G) and edge set G. Let D be a
+triangulation of ∇ₙ in Lean's sense. The Mészáros variables are xₑ := η Mₑ/(1 − Mₑ), with
+Mᵢⱼ = Zᵢ Xⱼ. The name follows Mickler's draft *One decomposition and two kernels*
+(`hidden_structure_2/two_kernels.tex`, August 2026), which calls the variables xₑ Mészáros
+variables; the September manuscript calls them the variables xₑ (`def:kernel`).
+
+For a face G of D this module proves that the roots pₑ, e ∈ G, are linearly independent
+(`Triangulation.mickler2026_face_independent`) and that #V(G) = |G| + c(G)
+(`Triangulation.mickler2026_face_components`). The proof is linear algebra. The difference
+map, which sends a function on V(G) to its differences across the boxes of G, is surjective,
+since a left inverse of the root matrix of G supplies a preimage. Its null space consists of
+the functions constant on each component. Hence the exponent #V(G) − |G| of
+`Hook21FlowMeszaros` equals c(G), the exponent in `thm:triexpansion`.
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*,
+unpublished manuscript `hidden_structure_2/wall_factorization.tex`, version of 5 September 2026
+(Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`): `def:triangulation`,
+`lem:forestface` (i) and `thm:triexpansion`. In the manuscript the roots of each cone of a
+triangulation are independent by `def:triangulation`, and `lem:forestface` (i) shows that the
+roots of G are independent exactly when G is a forest, in which case #V(G) = |G| + c(G). For
+the root polytope Q_G this is stated in §3 of Kálmán and Postnikov, *Root polytopes, Tutte
+polynomials, and a duality theorem for bipartite graphs*, Proc. Lond. Math. Soc. 114 (2017),
+numbered as in arXiv:1602.04449v1, who cite Postnikov 2009, Lemma 12.5: a set of vertices of
+Q_G is affinely independent exactly when its edges form a forest. Lean
+does not formalize forests. It derives independence from the uniqueness of coordinates in
+Lean's triangulations and the count from independence. These proofs are ours.
 -/
 
 noncomputable section
@@ -21,10 +41,11 @@ open Finset Module
 namespace MacdonaldFlow.Hook
 variable {n : ℕ} {G : Finset (Box n)}
 
-/-- A coefficient vector on G as a table with zeros outside G. -/
+/-- For a real vector x on G, the table on E with the values of x on G and 0 elsewhere. -/
 def extendTable (x : G → ℝ) (e : Box n) := if h : e ∈ G then x ⟨e,h⟩ else 0
 
-/-- Root matrix with columns pᵢⱼ for (i,j) in G. -/
+/-- The root matrix of G: the linear map x ↦ Σ_{e ∈ G} xₑ pₑ from ℝ^G to ℝⁿ × ℝⁿ, whose
+columns are the roots pₑ, e ∈ G. -/
 def rootMap (G : Finset (Box n)) : (G → ℝ) →ₗ[ℝ] Pair n ℝ where
   toFun x := boundary (extendTable x)
   map_add' x y := by
@@ -38,8 +59,7 @@ def rootMap (G : Finset (Box n)) : (G → ℝ) →ₗ[ℝ] Pair n ℝ where
     funext e
     by_cases h : e ∈ G <;> simp [extendTable,h]
 
-/-- A unit coefficient gives the two unit coordinates of the incident
-row and column. -/
+/-- The root matrix of G sends the unit vector of a box (i,j) of G to pᵢⱼ = (eᵢ, eⱼ). -/
 theorem rootMap_single (e : G) :
     rootMap G (Pi.single e 1) = (Pi.single e.val.1 1,Pi.single e.val.2 1) := by
   have ht (p : Box n) : extendTable (Pi.single e (1 : ℝ)) p = if p = e.val then 1 else 0 := by
@@ -54,9 +74,9 @@ theorem rootMap_single (e : G) :
   · funext j
     simp [boundary,ht,Prod.ext_iff,Pi.single_apply,ite_and,and_comm]
 
-/-- A real relation between the roots of a face vanishes. Split its
-coefficient vector into positive and negative parts and use uniqueness
-of nonnegative representations in the triangulation. -/
+/-- If G is a face of D, the root matrix of G is injective. The positive and negative parts of
+a relation x give two nonnegative tables supported on G with equal margins. Uniqueness of
+coordinates in D makes them equal, so x = 0. -/
 theorem Triangulation.rootMap_injective (D : Triangulation n) (hg : G ∈ D.faces) :
     Function.Injective (rootMap G) := by
   apply LinearMap.ker_eq_bot.mp
@@ -80,33 +100,34 @@ theorem Triangulation.rootMap_injective (D : Triangulation n) (hg : G ∈ D.face
   funext e
   simpa [extendTable,e.property] using congrFun hh e.val
 
-/-- The vertices incident to G, with separate copies of the row and
-column indices. Isolated vertices are excluded. -/
+/-- The set V(G) of rows and columns met by G, as the disjoint union of the rows and the
+columns that occur in G. Rows and columns not met by G are excluded. -/
 abbrev Incident (G : Finset (Box n)) :=
   (G.image Prod.fst : Type) ⊕ (G.image Prod.snd : Type)
 
-/-- The row vertex of a lattice edge. -/
+/-- The row i of a box (i,j) of G, as an element of V(G). -/
 def rowEnd (e : G) : Incident G := .inl ⟨e.val.1,mem_image_of_mem _ e.property⟩
 
-/-- The column vertex of a lattice edge. -/
+/-- The column j of a box (i,j) of G, as an element of V(G). -/
 def colEnd (e : G) : Incident G := .inr ⟨e.val.2,mem_image_of_mem _ e.property⟩
 
-/-- Components of G are the classes of incident vertices obtained by
-identifying the endpoints of each edge. `Quot` takes the equivalence
-relation generated by these pairs. -/
+/-- The connected components of G: the classes of V(G) under the equivalence relation
+generated by joining the row and the column of each box of G. -/
 def Components (G : Finset (Box n)) :=
   Quot (fun a b : Incident G => ∃ e : G, a = rowEnd e ∧ b = colEnd e)
 
 instance : Finite (Components G) := Quot.finite _
 
-/-- The difference between the row and column potential of each edge. -/
+/-- The difference map: the linear map sending a function f on V(G) to the function
+(i,j) ↦ f(i) − f(j) on the boxes (i,j) of G. -/
 def differences (G : Finset (Box n)) : (Incident G → ℝ) →ₗ[ℝ] (G → ℝ) where
   toFun f e := f (rowEnd e) - f (colEnd e)
   map_add' := by intros; ext; simp; ring
   map_smul' := by intros; ext; simp [mul_sub]
 
-/-- On a face every assignment of edge differences comes from a vertex
-potential. A left inverse of the root matrix supplies the potential. -/
+/-- If G is a face of D, the difference map of G is surjective. Given w on G, let L be a left
+inverse of the root matrix and λ(p) := Σ_{e ∈ G} wₑ L(p)ₑ. The function with value λ(eᵢ, 0) at
+row i and −λ(0, eⱼ) at column j has differences λ(pᵢⱼ) = w(i,j). -/
 theorem Triangulation.differences_surjective (D : Triangulation n) (hg : G ∈ D.faces) :
     Function.Surjective (differences G) := by
   obtain ⟨L,hL⟩ := (rootMap G).exists_leftInverse_of_injective
@@ -124,7 +145,9 @@ theorem Triangulation.differences_surjective (D : Triangulation n) (hg : G ∈ D
     LinearMap.congr_fun hL _
   simp [f,he,Pi.single_apply]
 
-/-- A potential with zero edge differences is a function of the component. -/
+/-- The functions on V(G) with zero differences across every box of G are the functions
+constant on each component. This is a linear equivalence between the functions on the
+components and the null space of the difference map. -/
 def componentEquiv (G : Finset (Box n)) :
     (Components G → ℝ) ≃ₗ[ℝ] LinearMap.ker (differences G) where
   toFun f := ⟨fun a => f (Quot.mk _ a), by
@@ -139,8 +162,9 @@ def componentEquiv (G : Finset (Box n)) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- Mickler, `lem:forestface` (i), for every face. Rank-nullity gives
-v(G) = |G| + c(G), including the empty face. -/
+/-- If G is a face of D, then #V(G) = |G| + c(G), also for G = ∅. Rank–nullity for the
+surjective difference map gives #V(G) = |G| + c(G). This is the count of `lem:forestface` (i)
+for faces of a triangulation in Lean's sense. -/
 theorem Triangulation.mickler2026_face_components (D : Triangulation n) (hg : G ∈ D.faces) :
     vertices G = G.card + Nat.card (Components G) := by
   classical
@@ -151,16 +175,18 @@ theorem Triangulation.mickler2026_face_components (D : Triangulation n) (hg : G 
   simpa only [vertices_eq,Incident,Nat.card_eq_fintype_card,finrank_pi,
     Fintype.card_sum,Fintype.card_coe] using h.symm
 
-/-- The exponent of η in the Mészáros monomial of a face is its
-number of connected components. -/
+/-- If G is a face of D, the exponent #V(G) − |G| equals c(G). -/
 theorem Triangulation.exponent_eq_components (D : Triangulation n) (hg : G ∈ D.faces) :
     componentExponent G = (Nat.card (Components G) : ℤ) := by
   rw [componentExponent,D.mickler2026_face_components hg]
   omega
 
-/-- Mickler, the lemma `thm:triexpansion`, with the actual connected
-component count. Any real triangulation works, and the rational identity
-holds over any field wherever η and the ray denominators are nonzero. -/
+/-- Let K be a field, η ≠ 0 and Mₑ ≠ 1 for every box e. Then for every triangulation D in
+Lean's sense
+    Φₙ = Σ_{G ∈ D} η^{c(G)} ∏_{e ∈ G} xₑ,
+where Φₙ = 𝓑_F / Δ with F(h) = η^h is the rational form of the master sum and xₑ are the
+Mészáros variables. This is `thm:triexpansion` for the rational form, with the exponent c(G)
+of the manuscript. -/
 theorem Triangulation.mickler2026_master_eq_forest_sum (D : Triangulation n)
     {K : Type} [Field K] {η : K} (hη : η ≠ 0) {X Z : Fin n → K}
     (hm : ∀ e, 1 - node X Z e ≠ 0) :
@@ -169,8 +195,10 @@ theorem Triangulation.mickler2026_master_eq_forest_sum (D : Triangulation n)
   rw [D.mickler2026_triangulation_expansion hη hm,forestSum]
   exact sum_congr rfl fun G hg => by rw [D.exponent_eq_components hg,zpow_natCast]
 
-/-- Mickler, `lem:forestface` (i), independence for faces of an
-arbitrary real triangulation. -/
+/-- If G is a face of D, the roots pᵢⱼ = (eᵢ, eⱼ), (i,j) ∈ G, are linearly independent over ℝ.
+In the manuscript this independence is part of `def:triangulation`, and `lem:forestface` (i)
+characterizes it by G being a forest. Lean derives it from the uniqueness of coordinates
+(`Triangulation.rootMap_injective`). -/
 theorem Triangulation.mickler2026_face_independent (D : Triangulation n) (hg : G ∈ D.faces) :
     LinearIndependent ℝ (fun e : G =>
       ((Pi.single e.val.1 1,Pi.single e.val.2 1) : Pair n ℝ)) := by
@@ -180,9 +208,10 @@ theorem Triangulation.mickler2026_face_independent (D : Triangulation n) (hg : G
   have he := D.rootMap_injective hg (hx.trans (map_zero _).symm)
   simpa [Finset.sum_apply,Pi.single_apply] using congrFun he e
 
-/-- Mickler's lattice sum evaluated by one triangulation. The open-face
-formula sums all integral margins, using the true count of components
-and one Mészáros variable per edge. -/
+/-- Assume η ≠ 0 and, over ℝ, 0 ≤ Mₑ < 1 for every box e. Then for every triangulation D in
+Lean's sense the series Σ_{m ∈ ∇ₙ^ℤ} η^{v(m)} k(x,m) of `def:master` has sum
+Σ_{G ∈ D} η^{c(G)} ∏_{e ∈ G} xₑ. This is `thm:triexpansion` in the manuscript's convergent
+form, with the exponent c(G). -/
 theorem Triangulation.mickler2026_lattice_sum_eq_forest_sum (D : Triangulation n)
     {η : ℝ} (hη : η ≠ 0) {X Z : Fin n → ℝ}
     (hl : ∀ e, 0 ≤ node X Z e) (hu : ∀ e, node X Z e < 1) :

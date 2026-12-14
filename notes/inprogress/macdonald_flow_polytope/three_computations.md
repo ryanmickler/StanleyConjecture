@@ -55,7 +55,9 @@ status of each claim is as follows.
   For nonempty inputs with positive ordinary Littlewood–Richardson
   coefficient, [stabilization](stabilization.md) gives a written proof of
   [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean)
-  allowing two-term identity complexes. The Lean argument still requires
+  allowing identity pairs, that is, direct summands consisting of two
+  free generators of equal shift in adjacent homological degrees, with
+  the identity as differential. The Lean argument still requires
   `MacdonaldFlow.Cone.GradedResolutionTheorem` and
   `MacdonaldFlow.Cone.FreeDiagramFormula`.
 
@@ -661,7 +663,7 @@ resolution of length $n^2+k$ in $𝒱_1$ and can remove labels.
 
 For any two nonempty inputs with positive ordinary Littlewood–Richardson
 coefficient, [stabilization](stabilization.md) starts from an ordinary
-graded resolution. Adding two-term identity complexes realizes the
+graded resolution. Adding identity pairs realizes the
 prescribed alternating character for each direct mask and pair of
 total margins. A differential can connect
 arbitrary labels. It remains open in general how to construct the

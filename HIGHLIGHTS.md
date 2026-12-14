@@ -45,6 +45,7 @@ See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L81).
 * [Jack and Macdonald polynomials](#jack-and-macdonald-polynomials)
 * [Matveev–Wei, and the weight of a Stanley diagram](#matveevwei-and-the-weight-of-a-stanley-diagram)
 * [Geometric symmetries](#geometric-symmetries)
+* [The hook flow polytope](#the-hook-flow-polytope)
 * [Jack to Macdonald](#jack-to-macdonald)
 * [Stanley sums of chambers](#stanley-sums-of-chambers)
 * [What remains open or unformalized](#what-remains-open-or-unformalized)
@@ -1600,6 +1601,162 @@ pairings agree. There is no hypothesis on hooks or chambers. The comparisons wit
 and Claim K for all triples (`UnionMacAll`) are explicit hypotheses. The library's proof of
 Claim K for all triples uses [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)
 with its two cited inputs.
+
+## The hook flow polytope
+
+In this section the hook is the first input, $\mu=(2,1^k)$, and λ/ν is a vertical strip in
+n columns. The pairing is symmetric in its inputs, so this is the family of
+[the matrix variety](#how-the-geometry-was-found) with the roles of μ and ν exchanged.
+
+**How the polytope was found.** The hooks that vary with the window form an n × n matrix
+$t_{ij}=a_i+b_j$ of tropical rank one. This matrix led in two directions. The first led to
+the matrix variety and then to the tangent cones $\mathrm{TC}_{T}$ of the union
+correspondence. The second came from Mickler's draft *One decomposition and two kernels*
+(`hidden_structure_2/two_kernels.tex`, commit `7c8c884` of 10 August 2026), which assigns a
+**Mészáros variable** to each box e, $x_e=1/t_e$ in the Jack case. In the lattice case
+$\zeta_e=e^{-t_e}$ and $`x_e=\eta\,\zeta_e/(1-\zeta_e)`$ for a parameter η. Suppose that
+$t_b=0$, or $\zeta_b=1$, at one box b. For each rectangle with b as a corner, let e and e′ be
+the corners in the row and the column of b and f the opposite corner. The draft shows that
+the variables of the other boxes then satisfy
+
+```math
+x_e\,x_{e'}=x_f\,(x_e+x_{e'}+\eta),
+```
+
+with η = 0 in the Jack case. Lean proves this relation in both cases, together with the
+draft's four-term relation for the rectangles that avoid b. This is the relation of the
+subdivision algebra of Mészáros
+(*Root polytopes, triangulations, and the subdivision algebra* I and II, Trans. Amer. Math.
+Soc. 363 (2011)) with parameter η. In Mészáros's theory, each application of the relation
+subdivides a root polytope. So the two cases suggested a single construction on a polytope,
+with parameter η, in which η = 0 gives the Jack case. In the Macdonald case $\eta=1-t/q$.
+
+**The root polytope.** Mickler's manuscript *Macdonald Littlewood–Richardson coefficients
+via congruences* (`hidden_structure_2/wall_factorization.tex`, version of 5 September 2026)
+works on the cone in $ℝ^{2n}$ spanned by the vectors $\mathbf e_i+\mathbf e_{n+j}$, one for
+each box. It is the cone over the root polytope of the complete bipartite graph $K_{n,n}$.
+Postnikov introduced root polytopes of bipartite graphs (*Permutohedra, associahedra, and
+beyond*, IMRN 2009, §12). Our main reference for them was Kálmán and Postnikov, *Root
+polytopes, Tutte polynomials, and a duality theorem for bipartite graphs*, Proc. Lond. Math.
+Soc. 114 (2017), cited here in the numbering of arXiv:1602.04449v1. For a bipartite graph G
+they define the root polytope $Q_G$ as the convex hull of the vectors
+$\mathbf i_e+\mathbf i_v$ over the edges ev of G (Definition 3.1). For $K_{n,n}$ it is the
+product of two (n − 1)-simplices (Example 3.2). In their §3 the simplices spanned by
+vertices of $Q_G$ correspond to the forests of G, and the maximal ones to the spanning trees.
+Lemma 3.3 describes the lattice points of a dilated simplex. Lemma 3.4 says when the
+simplices of two spanning trees meet in a common face, and Theorem 3.10 shows that all
+triangulations of $Q_G$ have the same h-vector. The lattice points (r, c) of the cone with
+$\sum_i r_i=s$ are the lattice points of $`s\,Q_{K_{n,n}}`$.
+
+**The flow polytope.** For the hook, the
+[flow polytope](notes/inprogress/macdonald_flow_polytope/three_computations.md#2-where-the-polytope-comes-from)
+of the triple has one intermediate vertex. Its flows go from the n growing columns of λ, as
+sources, to the same columns, as sinks, either through the intermediate vertex or along
+direct edges of capacity one. Lean proves that its tangent cone at the origin is the
+product of an orthant, for the direct edges, and the cone over $Q_{K_{n,n}}$, for the flows
+through the vertex.
+
+**The Macdonald case.** Write $M_e$ for the monomial of the box e at the triple, so that
+the upper and lower hooks of the box are $1-M_e$ and $1-BM_e$ with B = t/q. The master sum
+$\Phi_n$ of the manuscript (`def:master`) is the sum over the lattice points m of the cone
+of $\eta^{v(m)}$, where v(m) is the number of nonzero coordinates of m, times a
+multiplicative kernel whose value at the generator of the box e is $M_e$. Lean proves the
+manuscript's triangulation expansion (`thm:triexpansion`). For every triangulation of the
+cone,
+
+```math
+\Phi_n=\sum_{G}\eta^{c(G)}\prod_{e\in G}x_e ,
+```
+
+where G runs over the faces of the triangulation, including the empty face, and c(G) is the
+number of connected components of G. Lean proves a form of this identity cleared of
+denominators. A sign-reversing involution on the lattice points of the bounded flow polytope
+reduces the signed sum there to the sum over the open faces of the triangulation. The cleared
+form, which also holds on the walls $M_e=1$, and its proof are ours. From it Lean proves the
+manuscript's wall factorization (`thm:gwallsub`), whose proof the manuscript leaves as TODO.
+At $M_b=1$ the cleared lattice factor is the product of the lower hooks $1-BM_e$ at the boxes
+of the row and the column of b, including $1-B=\eta$ at b, and the upper hooks $1-M_e$ at the
+other boxes.
+
+For a Macdonald family, $\nu\subseteq\lambda$ and $|\lambda|=|\nu|+k+2$, Lean proves that
+the pairing $G_{T}$ is an explicit endpoint factor times a face sum of the same kind. Suppose
+in addition that ν is nonempty and $c_{T}>0$. Then, with Claim K, Lean proves that there is a
+graded presentation of $\mathrm{TC}_{T}$ in which this face sum is $`q\,t^{(k+2)(k+3)/2}`$
+times the K-polynomial of $\mathrm{TC}_{T}$ relative to the ambient representation. Here the
+two directions meet.
+
+**The Jack case.** Lean obtains the Jack forms from the Macdonald identities by a
+degeneration, which is ours. Work over Laurent series in ε with rank-one monomials
+$M_{ij}=(1-a_i\varepsilon)(1+b_j\varepsilon)^{-1}$ and $B=1+\beta\varepsilon$, so that
+$\eta=-\beta\varepsilon$, $1-M_e=\varepsilon t_e+O(\varepsilon^2)$ and
+$1-BM_e=\varepsilon(t_e-\beta)+O(\varepsilon^2)$. In the Jack limit of the hooks of the
+manuscript, with β = α − 1, $t_e$ is the upper Jack hook and $t_e-\beta$ the lower Jack
+hook. The face sum cleared of denominators is divisible by $\varepsilon^{n^2}$, and its
+coefficient of $\varepsilon^{n^2}$ is
+
+```math
+J_D=n\prod_e t_e+\sum_{G}(-\beta)^{|G|}\prod_{e\notin G}t_e ,
+```
+
+where G runs over the nonempty faces of the triangulation D with one connected component.
+When every $t_e$ is nonzero, $J_D$ is $\prod_e t_e$ times the manuscript's lattice factor at
+η = 0 in the variables $x_e=-\beta/t_e$, which are those of its volume case (`def:kernel`).
+Lean proves that $J_D$ is the same for every triangulation. When $t_b=0$, Lean proves that
+$J_D$ is the product of −β, the lower hooks $t_e-\beta$ at the other boxes of the row and the
+column of b, and the upper hooks $t_e$ at the remaining boxes. If also β ≠ 0 and the other
+$t_e$ are nonzero, dividing by $-\beta\prod_{e\ne b}t_e$ gives the Jack form of the
+manuscript's `thm:wallfacttri`: the coefficient of $x_b$ in the lattice factor at η = 0 is
+the product of $1+x_e$ over the other boxes of the row and the column of b. So the Jack case
+is the case η = 0 of the construction, as the subdivision algebra suggested.
+
+For a triangulation, the volume sum of the manuscript (`thm:volume`) is the part of the
+lattice factor at η = 0 of degree 2n − 1, which consists of the terms of the spanning trees
+of $K_{n,n}$. The manuscript obtains it by integrating the kernel $e^{-\xi}$ over the cells
+of a subdivision, where ξ is the linear form whose value at the generator of the box e is
+$t_e$. Lean proves this for every triangulation D, when n > 0 and every $t_e$ is a positive
+real number:
+
+```math
+(-\beta)^{2n-1}\int_{\nabla_n}e^{-\xi(m)}\,dm=\sum_{T}\ \prod_{e\in T}x_e ,
+```
+
+where T runs over the faces of D with 2n − 1 boxes and the integral is for Lebesgue measure on
+the span of the cone, normalized by its lattice. The change of variables on each face uses
+the unimodularity of the faces, the signed form of Lemma 3.3 of Kálmán and Postnikov. The
+proof is ours. The left side does not involve D, so the volume sum is the same for every
+triangulation, as the manuscript deduces. Over an infinite field, Lean also proves that every
+coefficient of $J_D$ as a polynomial in β is the same for every triangulation, which gives
+the same conclusion without the integral. A similar comparison of
+coefficients in the Bernstein basis shows that the number of faces with j boxes and c
+components is the same for every triangulation. Summed over c, these counts are determined
+by the h-vector, which is the same for all triangulations by Theorem 3.10 of Kálmán and
+Postnikov, and we expect the refinement by c to follow from known results on unimodular
+triangulations. Lean proves that the Jack pairing
+is the limit of the Macdonald pairing. To write the Jack pairing of the family as a Jack face
+sum, Lean would also need the Jack limits of the endpoint factor and of the weights of the
+faces, which are not yet proved.
+
+The Lean results below have no admissions, except the comparison with the K-polynomial,
+which uses Claim K and through it two cited theorems of Haiman. Whether the faces index a
+free resolution of $\mathrm{TC}_{T}$ is open
+([chain cancellation](notes/inprogress/macdonald_flow_polytope/hook_chain_cancellation.md)).
+The [hook comparison](notes/inprogress/macdonald_flow_polytope/hook_triangulation.md) gives the
+proofs.
+
+| Result | Lean |
+| --- | --- |
+| Root polytope of $K_{n,n}$ as a product of simplices | [`MacdonaldFlow.Hook.mickler2026_rootPolytope_eq_product`](StanleyConj/Hook21FlowPolytope.lean) |
+| Triangulation expansion | [`MacdonaldFlow.Hook.Triangulation.mickler2026_triangulation_expansion`](StanleyConj/Hook21FlowMeszaros.lean) |
+| Wall factorization | [`MacdonaldFlow.Hook.mickler2026_lattice_wall_factorization`](StanleyConj/Hook21FlowPivot.lean) |
+| Pairing as a face sum | [`MacdonaldFlow.Hook.macPair_eq_faces`](StanleyConj/Hook21FlowPairing.lean) |
+| Face sum and K-polynomial, with Claim K | [`MacdonaldFlow.Hook.exists_presentation_faces`](StanleyConj/Hook21FlowCone.lean) |
+| Jack face sum for every triangulation | [`MacdonaldFlow.Hook.Triangulation.jackFaceSum_eq`](StanleyConj/Hook21FlowJack.lean) |
+| Jack wall factorization | [`MacdonaldFlow.Hook.Triangulation.jack_wall_factorization`](StanleyConj/Hook21FlowJack.lean) |
+| Jack wall factorization in Mészáros variables | [`MacdonaldFlow.Hook.Triangulation.jack_meszaros_wall_factorization`](StanleyConj/Hook21FlowJack.lean) |
+| Subdivision-algebra relations of the Mészáros variables | [`MacdonaldFlow.Hook.mickler2026_lattice_triangle_relation`](StanleyConj/Hook21FlowSubdivisionAlgebra.lean) |
+| Volume theorem for every triangulation | [`MacdonaldFlow.Hook.Triangulation.mickler2026_volume_expansion`](StanleyConj/Hook21FlowVolume.lean) |
+| Volume sum for every triangulation | [`MacdonaldFlow.Hook.Triangulation.jackVolumeSum_eq`](StanleyConj/Hook21FlowJack.lean) |
+| Face counts for every triangulation | [`MacdonaldFlow.Hook.Triangulation.faceCount_eq`](StanleyConj/Hook21FlowFaceCounts.lean) |
 
 ## Jack to Macdonald
 

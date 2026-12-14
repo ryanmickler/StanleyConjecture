@@ -1,14 +1,29 @@
 import StanleyConj.Hook21FlowGeometry
 
 /-!
-# The positive tangent cone of the flow polytope and the affine unit slice
+# The tangent cone at the origin and the unit slice
 
-The exact ray description in `feasible_direction` identifies Mathlib's
-positive tangent cone at zero. We also compute the two affine dimensions
-by taking the span of differences. For the unit slice see Mickler,
-*Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, blob
-`01e14a87271fab179fea2e302f5acce9b64ee76a`, `eq:cone` and its unit section.
+Notation is as in `Hook21FlowPolytope`: E is the lattice square, ∇ₙ the cone of balanced
+nonnegative pairs and (P,m) the coordinates of a flow of 𝒫_{n,1,1} by its direct table and
+its through margins. The unit slice of ∇ₙ is the set of (r,c) ∈ ∇ₙ with Σᵢ rᵢ = 1.
+
+This module identifies the positive tangent cone of 𝒫_{n,1,1} at the origin, in the sense of
+Mathlib's `posTangentConeAt`, with {(P,m) : P ≥ 0, m ∈ ∇ₙ}, using the description of rays in
+`feasible_direction` (`positive_tangent`). It also computes two affine dimensions for n > 0:
+n² + 2n − 1 for 𝒫_{n,1,1} (`region_affine_dimension`) and 2n − 2 for the unit slice of ∇ₙ
+(`mickler2026_rootPolytope_dimension`).
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*,
+unpublished manuscript `hidden_structure_2/wall_factorization.tex`, version of 5 September 2026
+(Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`), `eq:cone` and the
+sentence after it. The manuscript identifies the slice Σᵢ rᵢ = t of ∇ₙ with t times the root
+polytope Q_{K_{n,n}} of Kálmán and Postnikov, *Root polytopes, Tutte polynomials, and a
+duality theorem for bipartite graphs*, Proc. Lond. Math. Soc. 114 (2017), Example 3.2 in the
+numbering of arXiv:1602.04449v1. The manuscript does not state the dimension of the slice. It
+follows from §3 of Kálmán and Postnikov: a set of vertices of Q_G is affinely independent
+exactly when its edges form a forest (they cite Postnikov 2009, Lemma 12.5), so the maximal
+simplices correspond to the spanning trees, which for K_{n,n} have 2n − 1 edges. The proofs
+here are ours and compute the dimensions directly.
 -/
 
 noncomputable section
@@ -18,7 +33,8 @@ open scoped NNReal Topology
 namespace MacdonaldFlow.Hook
 variable {n : ℕ}
 
-/-- Scaling the direct and through coordinates scales the forward flow. -/
+/-- Scaling the direct table and the through margins by a real number a scales the forward
+flow by a. -/
 theorem assemble_smul (a : ℝ) (P : Box n → ℝ) (m : Pair n ℝ) :
     assemble (a • P) (a • m) = a • assemble P m := by
   funext e
@@ -28,9 +44,10 @@ theorem assemble_smul (a : ℝ) (P : Box n → ℝ) (m : Pair n ℝ) :
   · exact isEmptyElim e
   · rfl
 
-/-- The tangent cone in the sense of positive real rescaling is the
-orthant times ∇ₙ. Closedness gives necessity and convexity gives all
-small positive multiples of each feasible direction. -/
+/-- The positive tangent cone of 𝒫_{n,1,1} at the origin (Mathlib's `posTangentConeAt`) is
+{(P,m) : P ≥ 0, m ∈ ∇ₙ}. This set is closed and contains every point of 𝒫_{n,1,1}, which
+gives one inclusion. Conversely, by `feasible_direction` some t · (P,m) with t > 0 lies in
+𝒫_{n,1,1}, and by convexity so does a · (P,m) for every a with 0 ≤ a ≤ t. -/
 theorem positive_tangent (n : ℕ) :
     posTangentConeAt (region n) 0 =
       {p | 0 ≤ p.1 ∧ InCone p.2} := by
@@ -71,7 +88,9 @@ theorem positive_tangent (n : ℕ) :
     have hh := hc.smul_mem_of_zero_mem (zero_mem n 1 1) htp hm
     rwa [smul_smul,div_mul_cancel₀ _ ht.ne'] at hh
 
-/-- The affine dimension of the full bounded region is n² + 2n − 1. -/
+/-- For n > 0 the affine span of 𝒫_{n,1,1} has dimension n² + 2n − 1. Since 𝒫_{n,1,1}
+contains the origin, the direction space of its affine span is its linear span
+(`region_dimension`). -/
 theorem region_affine_dimension (hn : 0 < n) :
     finrank ℝ (vectorSpan ℝ (region n)) = n^2 + (2*n-1) := by
   have hz : (0 : (Box n → ℝ) × Pair n ℝ) ∈ region n := by
@@ -87,14 +106,17 @@ theorem region_affine_dimension (hn : 0 < n) :
       exact ⟨x,hx,0,hz,sub_zero _⟩
   rw [h,region_dimension hn]
 
-/-- The two independent totals fixed by passing to the unit slice. -/
+/-- The linear map (r,c) ↦ (Σᵢ rᵢ, Σⱼ cⱼ) of the two totals. The unit slice of ∇ₙ is
+contained in the fibre over (1,1). -/
 def marginTotals (n : ℕ) : Pair n ℝ →ₗ[ℝ] ℝ × ℝ where
   toFun m := (∑ i, m.1 i, ∑ i, m.2 i)
   map_add' := by intros; simp [sum_add_distrib]
   map_smul' := by intros; simp [mul_sum]
 
-/-- A mass-zero perturbation of each margin is a scalar multiple of a
-difference of points of the unit slice. -/
+/-- For n > 0 the direction space of the unit slice of ∇ₙ is the set of pairs (r,c) with
+Σᵢ rᵢ = 0 and Σⱼ cⱼ = 0. Such a pair m is a nonzero multiple of a difference of two points of
+the slice: add a constant pair v large enough that m + v ≥ 0, and rescale m + v and v to
+total one. -/
 theorem root_direction (hn : 0 < n) :
     vectorSpan ℝ (rootPolytope n) = LinearMap.ker (marginTotals n) := by
   apply le_antisymm
@@ -138,7 +160,10 @@ theorem root_direction (hn : 0 < n) :
   rw [vsub_eq_sub,← smul_sub,add_sub_cancel_right] at hd
   exact ((vectorSpan ℝ (rootPolytope n)).smul_mem_iff (inv_ne_zero ht.ne')).mp hd
 
-/-- The affine dimension of the unit section of ∇ₙ is 2n−2. -/
+/-- For n > 0 the unit slice of ∇ₙ has affine dimension 2n − 2. The slice is the root polytope
+Q_{K_{n,n}} of Kálmán and Postnikov, a product of two (n−1)-simplices (see the module
+docstring). The manuscript does not state this dimension. It is the dimension of the simplex
+spanned by the 2n − 1 vertices of a spanning tree of K_{n,n} (Kálmán and Postnikov, §3). -/
 theorem mickler2026_rootPolytope_dimension (hn : 0 < n) :
     finrank ℝ (vectorSpan ℝ (rootPolytope n)) = 2*n - 2 := by
   have h : LinearMap.range (marginTotals n) = ⊤ := by

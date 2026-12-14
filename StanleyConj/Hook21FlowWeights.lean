@@ -5,11 +5,28 @@ import StanleyConj.Hook21BddPieri
 /-!
 # The two word weights on the hook polytope
 
-Mickler, *Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, blob `01e14a87271fab179fea2e302f5acce9b64ee76a`,
-`def:master` and `def:gfrak`. We identify the normalized coefficients
-with `MacdonaldFlow.wordWeight`, including both zero-through contributions.
-See `notes/inprogress/macdonald_flow_polytope/hook_resolution.md`, (7).
+This module takes the hook μ = (2,1^k) as the first input; the project's main
+convention takes ν = (2,1^k). Then R = s = 1, the flow polytope is 𝒫_{n,1,1} with n
+growing columns, and the words of the first-column expansion are the empty word ∅ and
+the one-box word (1). We compute the word weights ω_κ (`MacdonaldFlow.wordWeight`) at
+the flow assembled from a direct mask P and through margins m = (r, c) in Mickler's
+cone ∇ₙ (nonnegative entries with ∑ r_i = ∑ c_j). Let v(m) be the number of positive
+entries of m (`occupied`). Then ω_∅ is (−1)^{|P|} when v(m) = 0 and zero otherwise,
+and ω_{(1)} = (−1)^{|P|} β^{n−1} Σₙ(v(m)). These are the normalized weights of
+Mickler's master sum and lattice factor (`def:master`, `def:gfrak`), with both
+contributions at zero through flow. The comparison is ours.
+
+**Notation.** B := t/q (`MacdonaldFlow.z`), β := q/t (`MacdonaldFlow.beta`) and
+η := 1 − t/q (`MacdonaldFlow.eta`). The weight Σₙ has Σₙ(0) := (1 − Bⁿ)/η = [n]_{t/q} and
+Σₙ(h) := η^{h−1} for h > 0 (`sigma`). L_{n,d,h} is the block weight
+(`MacdonaldFlow.blockWeight`) and ε_κ(e, b) the edge weight (`MacdonaldFlow.edgeWeight`).
+
+**Sources.** Mickler, *Macdonald Littlewood–Richardson coefficients via
+congruences*, unpublished manuscript `hidden_structure_2/wall_factorization.tex`,
+version of 5 September 2026 (Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`,
+commit `340f07f6`), `def:master` and `def:gfrak`. See also
+`notes/inprogress/macdonald_flow_polytope/hook_resolution.md`, (7), where k is the
+size of the hook: k there is k + 2 here.
 -/
 
 noncomputable section
@@ -18,10 +35,10 @@ open Finset YoungDiagram SymFun UnionCorr
 namespace MacdonaldFlow.Hook
 variable {n : ℕ}
 
-/-- The Mészáros parameter η = 1 − t/q does not vanish in ℚ(q,t). -/
+/-- The parameter η = 1 − t/q is nonzero in ℚ(q,t). -/
 theorem eta_ne : eta ≠ 0 := by simpa [eta] using Kernel.one_sub_z_ne (a := 1) one_pos
 
-/-- Row and column data of the one-box word. -/
+/-- The one-box diagram (1) has size one, one row, and a bottom row of length one. -/
 theorem oneBox_data : (rect 1 1).size = 1 ∧ (rect 1 1).length = 1 ∧
     (rect 1 1).rowLen 0 = 1 := by
   simp [PairForm.size_rect, YoungDiagram.length,colLen_zero_rect_one,rowLen_rect]
@@ -30,8 +47,7 @@ theorem oneBox_data : (rect 1 1).size = 1 ∧ (rect 1 1).length = 1 ∧
 theorem length_empty : (⊥ : YoungDiagram).length = 0 :=
   Nat.eq_zero_of_le_zero ((length_le_size _).trans MacCongruence.size_bot'.le)
 
-/-- On a nonnegative pair of balanced margins zero throughput is
-equivalent to zero occupied endpoints. -/
+/-- For m = (r, c) in ∇ₙ, v(m) = 0 exactly when the total through flow ∑ r_i is zero. -/
 theorem occupied_zero_iff {m : Margins n} (hm : InCone m) :
     occupied m = 0 ↔ ∑ i, m.1 i = 0 := by
   rw [occupied,Nat.add_eq_zero_iff,card_eq_zero,card_eq_zero,
@@ -45,7 +61,9 @@ theorem occupied_zero_iff {m : Margins n} (hm : InCone m) :
     exact ⟨fun i => (single_le_sum (fun j _ => hm.1 j) (mem_univ i)).trans_eq h,
       fun i => (single_le_sum (fun j _ => hm.2.1 j) (mem_univ i)).trans_eq hs⟩
 
-/-- The boundary edges of one list contribute one η per positive entry. -/
+/-- For a vector v with nonnegative entries, the product over i of 1 if v_i = 0 and η
+otherwise is η raised to the number of positive entries of v. This is the product of
+the boundary-edge weights of one list of margins. -/
 theorem boundary_weight {v : Fin n → ℤ} (hv : ∀ i, 0 ≤ v i) :
     (∏ i, if v i = 0 then (1 : QQt) else eta) =
       eta ^ (univ.filter (fun i => 0 < v i)).card := by
@@ -53,8 +71,11 @@ theorem boundary_weight {v : Fin n → ℤ} (hv : ∀ i, 0 ≤ v i) :
   congr 2
   exact filter_congr fun i _ => by have := hv i; omega
 
-/-- The product of all individual edge weights is independent of the
-word. The separate rule for unused vertices is applied afterwards. -/
+/-- Let P be a direct mask and m ∈ ∇ₙ. For every word κ, the product of the edge
+weights ε_κ(e, f(e)) over the forward edges e of the flow f assembled from P and m is
+(−1)^{|P|} η^{v(m)}. Since R = 1 there are no internal edges. Each occupied direct
+edge has weight −1 and each positive boundary edge has weight η. The word weight
+applies the block weights and the condition on inactive positions separately. -/
 theorem edge_product (P : Finset (Box n)) {m : Margins n} (hm : InCone m)
     (κ : YoungDiagram) :
     (∏ e, edgeWeight κ e (assemble (bits P) m e)) =
@@ -72,8 +93,8 @@ theorem edge_product (P : Finset (Box n)) {m : Margins n} (hm : InCone m)
   erw [hd,boundary_weight hm.1,boundary_weight hm.2.1,occupied,pow_add]
   ring
 
-/-- The one-box block on an unused vertex gives the constant coefficient
-β^{n−1}[n]_{t/q}. -/
+/-- For n > 0 a block of size one with no active position has weight
+L_{n,1,0} = β^{n−1} Σₙ(0) = β^{n−1} [n]_{t/q}. -/
 theorem block_inactive (hn : 0 < n) :
     blockWeight n 1 0 = beta ^ (n-1) * sigma n eta 0 := by
   have hz : beta = z⁻¹ := by rw [beta,z,inv_div]
@@ -82,13 +103,15 @@ theorem block_inactive (hn : 0 < n) :
   ring_nf
   exact Or.inl trivial
 
-/-- The active block divides out one η, independently of the throughput. -/
+/-- For n > 0 a block of size one with one active position has weight
+L_{n,1,1} = β^{n−1}/η, independently of the through flow. -/
 theorem block_active (hn : 0 < n) :
     blockWeight n 1 1 = beta ^ (n-1) / eta := by
   have hz : beta = z⁻¹ := by rw [beta,z,inv_div]
   simp [blockWeight,show 1 ≤ n from hn,phi,eta,hz,div_eq_mul_inv]
 
-/-- The empty word contributes only the direct mask. -/
+/-- For a direct mask P and m ∈ ∇ₙ, the empty word has weight ω_∅ = (−1)^{|P|} when
+v(m) = 0 and ω_∅ = 0 otherwise. -/
 theorem empty_word (P : Finset (Box n)) {m : Margins n} (hm : InCone m) :
     wordWeight ⊥ (assemble (bits P) m) =
       (-1 : QQt)^P.card * (if occupied m = 0 then 1 else 0) := by
@@ -97,9 +120,14 @@ theorem empty_word (P : Finset (Box n)) {m : Margins n} (hm : InCone m) :
     mul_one,← occupied_zero_iff hm]
   split <;> simp_all
 
-/-- For the one-box word the coefficient is the mask sign times
-β^{n−1}Σₕ. This is the unbounded kernel's normalized coefficient at
-the through margins, before multiplication by the node monomial. -/
+/-- For n > 0, a direct mask P and m ∈ ∇ₙ, the one-box word has weight
+
+  ω_{(1)} = (−1)^{|P|} β^{n−1} Σₙ(v(m)).
+
+This is the coefficient at the through margins m, before multiplication by the
+margin monomial Z^r X^c. The block is inactive when v(m) = 0 (`block_inactive`) and
+active otherwise (`block_active`), and the edge weights give (−1)^{|P|} η^{v(m)}
+(`edge_product`). -/
 theorem oneBox_word (hn : 0 < n) (P : Finset (Box n)) {m : Margins n} (hm : InCone m) :
     wordWeight (rect 1 1) (assemble (bits P) m) =
       (-1 : QQt)^P.card * (beta ^ (n-1) * sigma n eta (occupied m)) := by

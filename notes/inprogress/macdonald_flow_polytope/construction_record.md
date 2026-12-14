@@ -444,7 +444,8 @@ factors in the flow sum. The source is the note `bdd_route_walls.md`,
 the same branch (commit `6a0db2d`). The manuscript reference is Mickler,
 *Macdonald Littlewood-Richardson coefficients via congruences*, file
 `hidden_structure_2/wall_factorization_2.tex` in the companion research
-repository, blob `0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`, section
+repository, version of 7 December 2026, blob
+`0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`, section
 *Wall factorization via triangulations*, `lem:starproj` and
 `thm:wallfacttri`. The extension to route flows and to both kinds of wall
 is in the two notes.
@@ -898,7 +899,9 @@ Lean.
 with the two cited Haiman inputs as its only transitive admissions.
 [Stabilization, §§3–5](stabilization.md#3-realizing-the-lists-by-a-single-exact-complex)
 gives a written proof of `MacdonaldFlow.Cone.FlowResolutionConjecture`
-allowing contractible summands. Section 7 records the Lean reduction.
+allowing identity pairs. An identity pair is a direct summand consisting
+of two free generators of equal shift in adjacent homological degrees,
+with the identity as differential. Section 7 records the Lean reduction.
 
 ## 7. Stabilization and integral fibres
 
@@ -919,8 +922,7 @@ The Lean proof is conditional. The six new modules are imported through
 * [MacdonaldFlowStabilization](../../../StanleyConj/MacdonaldFlowStabilization.lean)
   proves [`MacdonaldFlow.FreeTerms.Pair.resolution`](../../../StanleyConj/MacdonaldFlowStabilization.lean)
   and [`MacdonaldFlow.FreeTerms.prescribe_profiles`](../../../StanleyConj/MacdonaldFlowStabilization.lean)
-  by adjoining two-term identity complexes with polynomial-linear
-  differentials.
+  by adjoining identity pairs.
 * [MacdonaldFlowSaturation](../../../StanleyConj/MacdonaldFlowSaturation.lean)
   proves [`MacdonaldFlow.Cone.exists_saturated`](../../../StanleyConj/MacdonaldFlowSaturation.lean).
   The exceptional fibre has the empty mask, and no other mask is feasible

@@ -1,10 +1,21 @@
-"""Run with python3 -B checks/check_hook_triangulation.py. Only the standard library is needed.
+"""Exact finite check of the cancellation in the bounded hook polytope P_{n,1,1}.
 
-Enumerate every forward lattice point at n = 2,3 and test the cancellation
-in the staircase triangulation. Distinct binary return tables with the same
-margins give just one possible total. Compare the signed terms with the
-cleared open forest formula by total margin and number of positive through
-coordinates. The zero-through terms are kept separate.
+Run with python3 -B checks/check_hook_triangulation.py at the repository root. Only the
+standard library is needed.
+
+For n = 2 and n = 3 the script enumerates every integral forward flow: a binary direct
+mask P and nonnegative through margins m such that the total margins of P and m are the
+margins of a binary table. Distinct binary return tables with the same margins give one
+total, so each flow is counted once. The script writes m as a table on its face of the
+staircase triangulation and applies the sign-reversing involution that toggles the
+direct bit at the first box where the combined table has an entry of at least two. It
+checks that the involution is an involution, that it changes the mask size by one, and
+that it preserves the total margins and the set of positive through coordinates. It then
+compares the signed counts, for each total margin and each number h of positive through
+coordinates (h = 0 included), with an independent enumeration of the staircase faces and
+of the direct masks in their complements. It also checks that the unpaired flows are
+counted by the faces and complementary masks. The printed counts are those recorded in
+section 7 of notes/inprogress/macdonald_flow_polytope/hook_triangulation.md.
 """
 from collections import Counter
 from itertools import product

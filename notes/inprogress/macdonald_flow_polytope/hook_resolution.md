@@ -11,14 +11,20 @@ polytope is $𝒫_{n,1,1}$, with one intermediate vertex and one level of
 direct slots (§3).
 
 The [comparison with Mickler's lattice sum](hook_triangulation.md)
-proves the signed character identities and the cancellation to open
-faces in Lean. Its k counts the ones in the first input. The resolution
-and the maps below remain a written proof.
+proves in Lean that the signed sum over the lattice points of
+$𝒫_{n,1,1}$ equals a sum over the open faces of any triangulation of
+Mickler's cone. Using Claim K, Lean also identifies this sum with
+$qt^{k(k+1)/2}$ times the K-polynomial of $\mathrm{TC}_T$ in $𝒱_1$.
+These are identities of total characters. That note counts the ones in
+the first input, so its k is $k-2$ here. The pointwise identity (7), the
+resolution and its maps below have no Lean proof.
 
-For a regular triangulation of Mickler's cone, the
-[chain cancellation note](hook_chain_cancellation.md) identifies a
-specific set of simultaneous unit cancellations in this resolution.
-The generator counts and pointwise identities below precede them.
+For a triangulation of Mickler's cone with a maximizing cost, the
+[chain cancellation note](hook_chain_cancellation.md) cancels the
+matched pairs of generators in this resolution simultaneously. Each
+pair consists of two generators of equal shift joined by a unit entry
+of the differential. The generator counts and pointwise identities
+below refer to the resolution before these cancellations.
 
 **Theorem.** Assume $\nu$ is nonempty. In the ambient representation
 $𝒱_1$ of the [ambient theorem, (6)](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
@@ -44,15 +50,20 @@ The status of the parts is as follows.
   conormal variety by two extensions with Koszul complexes. Section 4
   gives all shifts, including ordinary degrees. This case and the case of
   three columns need no stabilization. In the smooth cases §6 adds
-  identity summands so that every label keeps its prescribed ordinary
-  degree. The construction does not compute a minimal Betti table in
-  general.
+  identity pairs so that every label keeps its prescribed ordinary
+  degree. An identity pair is a direct summand consisting of two free
+  generators of equal shift in adjacent homological degrees, with the
+  identity as differential. The construction does not compute a
+  minimal Betti table in general.
 - **Length after cancellation.** Section 7 proves that the cone is
   Cohen–Macaulay. The shortest free resolution has length $n^2+k$ in
   $𝒱_1$ and $2N$ in the original Hilbert ambient space. Cancelling
   pairs of generators joined by a nonzero constant entry can remove
   labels, so the length bound concerns resolutions without a prescribed
-  labelling.
+  labelling. This is a written proof. For $n=2,3$ the exact Tor
+  computation of [the chain cancellation check](hook_chain_cancellation.md#6-generator-counts-and-exact-checks)
+  confirms that the conormal ring of §3 has projective dimension
+  $n^2$. No computation checks the length for the cone itself.
 - **Inputs.** The proof uses written results in two notes on the
   unpushed local branch `codex/stanley-83`, the scheme ideal theorem of
   [the hook matrix cone](../../geometric_symmetries/hook_matrix_cone.md#4-the-quadrics-generate-the-scheme-ideal)
@@ -582,7 +593,7 @@ condition holds with the original ordinary degrees everywhere else.
 This uses the [saturated fibre](stabilization.md#3-realizing-the-lists-by-a-single-exact-complex)
 only to correct changes of grading. For a vertical strip in two columns
 it adds 32 generators to the 640 generators of (6), giving the 672 of
-the table in §8. The identity summands are choices, and no minimality or
+the table in §8. The identity pairs are choices, and no minimality or
 locality in the flows is claimed for the correction maps.
 
 ## 7. Shortening the complex
@@ -596,9 +607,9 @@ generators before cancellation.
 
 **The conormal ring.** First we show that the resolution $F$ of
 $L=S/(K,\delta)$ from §3 can be shortened to length at most $n^2$.
-It suffices to show that $\mathrm{Tor}^S_h(L,ℂ)$ vanishes for $h>n^2$.
-Indeed, a nonzero constant entry of a graded differential joins two
-generators with equal shifts. Homogeneous changes of basis split off
+It suffices to show that $\mathrm{Tor}^S(L,ℂ)$ vanishes in homological
+degrees above $n^2$. Indeed, a nonzero constant entry of a graded
+differential joins two generators with equal shifts. Homogeneous changes of basis split off
 the identity between them. After all such pairs are cancelled, the
 differential modulo the variables is zero, and the generators left in
 each degree give a basis of Tor.
@@ -610,9 +621,10 @@ Let $K_0$ be the kernel of evaluation from $𝒪_ℙ^n$ to $𝒪_ℙ(1)$ and
 put $R_0:=K_0^{\oplus n}$, of rank $l$. Write $\Theta$ for the
 restriction of $\Omega^1_{E_0}$ to the zero section.
 
-Compute Tor using the bounded free Čech and Koszul complex of
+Compute Tor using the free Čech and Koszul complex of
 [the one-vertex construction, §3](one_vertex_resolution.md#3-a-resolution-before-imposing-the-margin-bound)
-before cancelling any pairs. Reduce modulo all entries of $A$ and $B$.
+before cancelling any pairs. It has infinite rank and is bounded in
+homological degree. Reduce modulo all entries of $A$ and $B$.
 The critical differential is linear in $B$ and vanishes. On a chart
 where $y_a$ is invertible, the graph equations $y_a x_b$ for
 $1\le b\le n$ form a regular sequence cutting out the zero section.
@@ -621,8 +633,10 @@ from $y_i x_b$. The redundant generators have zero differential and,
 for each $b$, identify with the kernel $K_0$ of evaluation. Thus the
 homology sheaf in degree $j$ of the graph complex is $\bigwedge^j R_0$
 on the zero section.
-By (6), (7) and (9) of the
-[one-vertex calculation](one_vertex_resolution.md#4-why-the-bounded-polytope-suffices),
+By (6) in
+[§3 of the one-vertex note](one_vertex_resolution.md#3-a-resolution-before-imposing-the-margin-bound)
+and (7) and (9) in
+[§4 there](one_vertex_resolution.md#4-why-the-bounded-polytope-suffices),
 the spectral sequence for the cohomology of the complex has possible
 contributions to Tor from
 
@@ -663,48 +677,50 @@ factors from $\Omega^1_ℙ$. Before dualizing and twisting, the summands are
 copies of
 
 ```math
-B_f:=\bigwedge^e R_0\otimes\Omega^f_ℙ(c),
-\qquad c:=m-p-f,\qquad 0\le f\le d,\quad 0\le c\le n .
+\Psi_f:=\bigwedge^e R_0\otimes\Omega^f_ℙ(\gamma),
+\qquad \gamma:=m-p-f,\qquad 0\le f\le d,\quad 0\le \gamma\le n .
 ```
 
-The key inequality is $c\ge d+1-p>0$. It holds also when $f>p$.
-We keep $\Omega^f_ℙ(c)$ intact and resolve only $\bigwedge^e R_0$.
-Put $U:=𝒪_ℙ^{n^2}$ and $V:=𝒪_ℙ(1)^{\oplus n}$. Taking n copies of
-the evaluation sequence gives
+The inequality $\gamma\ge d+1-p>0$ holds for every $f\le d$, also
+when $f>p$. We keep $\Omega^f_ℙ(\gamma)$ intact and resolve only
+$\bigwedge^e R_0$. Taking $n$ copies of the evaluation sequence gives
 
 ```math
-0\longrightarrow R_0\longrightarrow U\longrightarrow V\longrightarrow 0.
+0\longrightarrow R_0\longrightarrow 𝒪_ℙ^{n^2}
+ \longrightarrow 𝒪_ℙ(1)^{\oplus n}\longrightarrow 0.
 ```
 
 The coresolution of $\bigwedge^e R_0$ has in degree $r$ the term
 
 ```math
-C^r:=\bigwedge^{e-r}U\otimes\mathrm{Sym}^r V,
+C^r:=\bigwedge^{e-r}𝒪_ℙ^{n^2}\otimes\mathrm{Sym}^r\big(𝒪_ℙ(1)^{\oplus n}\big),
 \qquad 0\le r\le e.
 ```
 
-The differential projects one exterior factor to $V$ and multiplies
-it into the symmetric power, with alternating signs. To check
-exactness, split $U=R_0\oplus V$ locally. For each fixed number of
-factors from $R_0$, the remaining complex is a homogeneous strand
-of the Koszul complex on a basis of $V$ over its symmetric algebra.
+The differential projects one exterior factor to $𝒪_ℙ(1)^{\oplus n}$
+and multiplies it into the symmetric power, with alternating signs. To
+check exactness, split the evaluation sequence locally. For each fixed
+number of factors from $R_0$, the remaining complex is a homogeneous
+strand of the Koszul complex on a basis of $𝒪_ℙ(1)^{\oplus n}$ over its
+symmetric algebra.
 Each positive strand is exact since the variables form a regular
 sequence
 ([Stacks Project, Lemma 15.31.2](https://stacks.math.columbia.edu/tag/062F)).
 The degree-zero strand gives $\bigwedge^e R_0$ in position
 zero.
 
-Tensor with $\Omega^f_ℙ(c)$. Each term in position $r$ is now a sum
-of copies of $\Omega^f_ℙ(c+r)$, which have zero higher cohomology by
+Tensor with $\Omega^f_ℙ(\gamma)$. Each term in position $r$ is now a
+sum of copies of $\Omega^f_ℙ(\gamma+r)$, which have zero higher
+cohomology by
 [Stacks Project, Lemma 50.11.2(3)](https://stacks.math.columbia.edu/tag/0FUK),
-since $c+r>0$. Thus global sections of a complex in degrees 0 through
-$e$ compute the cohomology of $B_f$. In particular $H^t(ℙ,B_f)=0$
-for $t>e$.
+since $\gamma+r>0$. Thus global sections of a complex in degrees 0
+through $e$ compute the cohomology of $\Psi_f$. In particular
+$H^\tau(ℙ,\Psi_f)=0$ for $\tau>e$.
 
 Serre duality on the smooth projective space $ℙ$ over $ℂ$
 ([Stacks Project, Lemma 48.27.1(5), (7)](https://stacks.math.columbia.edu/tag/0FVV))
 identifies the corresponding group in (8) with the dual of
-$H^{d-i}(ℙ,B_f)$. Nonvanishing requires $d-i\le e=l-j$. Consequently
+$H^{d-i}(ℙ,\Psi_f)$. Nonvanishing requires $d-i\le e=l-j$. Consequently
 
 $$ m-p+j-i\le m-p+j-d+(l-j)=n^2-p\le n^2. $$
 
@@ -719,28 +735,52 @@ other two complexes in (3) has length $n^2+1$. The two extensions
 take direct sums in each homological degree by (4), so the length
 is at most $n^2+1$.
 
-For $n=3$ use the shortened resolution before forming the two mapping
-cones in (6). The shifted copy has length at most $n^2+1$ and the
-Koszul complex on the entries of $A$ and $\delta$ has the same
-bound. Lifting through the regular sequence $a,b$ as in §5 preserves
-the length. In both cases adjoining free variables preserves the
-length and tensoring with the Koszul complex on the $k-1$ independent
-equations of $\Pi$ gives the bound $n^2+k$. In the smooth cases of
-§6 the cone is linear and its Koszul resolution has length equal to
-its codimension.
+For $n=3$ bound the projective dimension, written pd, from the exact
+sequences (10) of
+[the one-vertex note, §5](one_vertex_resolution.md#5-the-second-rank-condition-and-the-correction),
+which are stated for every $n$. For a short exact sequence
+$0\to M'\to M\to M''\to0$ of finitely generated graded $S$-modules,
+the long exact sequence of $\mathrm{Tor}^S(\cdot,ℂ)$ gives
+
+```math
+\mathrm{pd}(M')\le\max\big(\mathrm{pd}(M),\mathrm{pd}(M'')-1\big),
+\qquad
+\mathrm{pd}(M'')\le\max\big(\mathrm{pd}(M),\mathrm{pd}(M')+1\big).
+```
+
+The $n^2$ entries of $A$ followed by $\det B$ form a regular sequence
+in $S$, so $S/(A,\det B)$ has projective dimension $n^2+1$. The bound
+above gives $\mathrm{pd}(L)\le n^2$. Let $J$ be the ideal of $L$
+generated by the entries of $A$, as in that note. The first sequence
+of (10) therefore gives $\mathrm{pd}(J)\le n^2$. The second gives
+$\mathrm{pd}(R)\le n^2+1$ for the ring $R$ of circular complexes of
+§5, since $vJ$ is a shift of $J$. The pivots $a,b$ form a regular
+sequence on the cone ring of §5, with quotient $R$. Reducing a minimal
+free resolution of the cone ring over $S'$ modulo $a,b$ therefore gives
+a minimal free resolution of $R$ over $S$. So the cone ring also has
+projective dimension at most $n^2+1$ over $S'$. This argument uses only
+the two sequences (10). It does not require forming, from the shortened
+resolution of $L$, the mapping cones that give (6) in §5.
+
+In both cases adjoining free variables preserves the length and
+tensoring with the Koszul complex on the $k-1$ independent equations
+of $\Pi$ gives the bound $n^2+k$. In the smooth cases of §6 the cone is
+linear and its Koszul resolution has length equal to its codimension.
 
 The cone has dimension $2N$ in $𝒱_1$ of dimension $2N+k+n^2$
-by the [dimension count in the ambient theorem, §3](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone).
-Put $h:=n^2+k$, the codimension of the cone. Localize at any prime
-of the ambient polynomial ring containing the cone ideal. If the prime
-has height $t$, this gives a regular local ring of dimension $t$
-and a nonzero finite quotient of projective dimension at most $h$.
-By the Auslander–Buchsbaum formula
+by the [dimension count in the ambient theorem, §3](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
+so its codimension is $n^2+k$. Localize at any prime $\mathfrak p$ of
+the ambient polynomial ring containing the cone ideal. This gives a
+regular local ring of dimension $\mathrm{ht}(\mathfrak p)$ and a
+nonzero finitely generated quotient of projective dimension at most
+$n^2+k$. By the Auslander–Buchsbaum formula
 ([Stacks Project, Proposition 10.111.1](https://stacks.math.columbia.edu/tag/090V)),
-the quotient has depth at least $t-h$. Its dimension is at most $t-h$
-since every prime containing the ideal has height at least $h$.
-Depth is at most dimension, so equality holds throughout. This proves
-Cohen–Macaulayness and gives projective dimension $h$ at the vertex.
+the quotient has depth at least $\mathrm{ht}(\mathfrak p)-n^2-k$. Its
+dimension is at most $\mathrm{ht}(\mathfrak p)-n^2-k$, since every
+prime containing the ideal has height at least $n^2+k$. Depth is at
+most dimension, so equality holds throughout. This proves
+Cohen–Macaulayness and gives projective dimension $n^2+k$ at the
+vertex.
 
 The original Hilbert ambient space has dimension $4N$. The graded
 coordinate ring of the cone is unchanged by the embedding of §2,

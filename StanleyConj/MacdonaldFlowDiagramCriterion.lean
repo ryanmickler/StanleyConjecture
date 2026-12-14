@@ -21,8 +21,9 @@ This module deduces the flow resolution conjecture
   compares two written theorems, cited below.
 
 The written argument in `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
-§§3–5, supplies the latter two inputs and uses contractible pairs to realize
-the labels. Both inputs remain explicit hypotheses in Lean. Neither is admitted.
+§§3–5, supplies the latter two inputs and uses identity pairs, that is,
+direct summands A(−a) → A(−a) with identity differential, to realize the labels.
+Both inputs remain explicit hypotheses in Lean. Neither is admitted.
 
 ## Notation
 

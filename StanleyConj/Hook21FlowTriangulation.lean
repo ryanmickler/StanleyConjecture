@@ -1,14 +1,52 @@
 import StanleyConj.Hook21FlowPolytope
 
 /-!
-# Open faces of a triangulation of Mickler's cone
+# Open faces of a triangulation of ∇ₙ
 
-Mickler, *Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, blob `01e14a87271fab179fea2e302f5acce9b64ee76a`,
-"Triangulations of the cone", `def:triangulation`, `lem:forestface` (ii)–(iii)
-and `lem:tripartition`. We specify a real triangulation in coordinates
-by its hereditary set of faces and unique nonnegative representations.
-For integrality we give a different proof, using `Network.exists_integral`.
+Notation is as in `Hook21FlowPolytope`: E is the lattice square, ∂ the margin map, 1_G the
+indicator table of a set G of boxes, pᵢⱼ the roots and ∇ₙ the cone they generate. For a table
+t on E, supp t is the set of boxes at which t is positive (`support`).
+
+* v(m) is the number of positive coordinates of a pair m = (r,c), counting rows and columns
+  separately (`occupied`). For m ∈ ∇ₙ it is the v(m) of `def:master`.
+* #V(G) := v(∂1_G) is the number of rows and columns met by a set G of boxes, counted as
+  vertices of the complete bipartite graph K_{n,n} (`vertices`).
+
+**Triangulations.** Lean's `Triangulation` is a family of sets of boxes, the faces, closed
+under taking subsets, such that every m ∈ ∇ₙ is ∂t for exactly one real table t ≥ 0 with
+supp t a face. The entries of t are the coordinates of m on the roots of its face. This
+replaces the manuscript's `def:triangulation`, a finite family of simplicial cones
+cone{pₑ : e ∈ G} with linearly independent roots, whose union is ∇ₙ and any two of which meet
+in a common face of each. This is the cone form of a triangulation of Q_{K_{n,n}} in §3 of
+Kálmán and Postnikov (see `Hook21FlowPolytope`): maximal simplices spanned by vertices that
+pairwise meet in a common face and cover Q_G. By their Lemma 3.4, after Postnikov 2009,
+Lemma 12.6, the simplices of two spanning trees meet in a common face exactly when no cycle of
+G alternates between the two trees. Lean does not prove the translation between the two definitions.
+From the manuscript's definition to Lean's it would use `lem:tripartition` and the
+independence of the roots of each cone. In these modules "any triangulation" refers to Lean's
+definition.
+
+## Main results
+
+* `integral_subtable`: a nonnegative real table with integral margins can be replaced by a
+  nonnegative integral table with the same margins whose support is contained in the original
+  support.
+* `Triangulation.mickler2026_open_face_lattice_partition`: for integral m ∈ ∇ₙ the unique
+  table on a face is integral, the lattice form of `lem:forestface` (ii) and
+  `lem:tripartition`.
+* `mickler2026_positive_coordinates`: v(∂t) = #V(supp t) for every nonnegative integral
+  table t, the count in `lem:forestface` (iii).
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*,
+unpublished manuscript `hidden_structure_2/wall_factorization.tex`, version of 5 September 2026
+(Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`), §"Triangulations of
+the cone": `def:triangulation`, `lem:forestface` (ii)–(iii) and `lem:tripartition`. Integrality
+is Lemma 3.3 of Kálmán and Postnikov, *Root polytopes, Tutte polynomials, and a duality
+theorem for bipartite graphs*, Proc. Lond. Math. Soc. 114 (2017), in the numbering of
+arXiv:1602.04449v1: for a simplex σ spanned by vertices v₁, …, v_m of Q_G, the lattice points
+of s·σ are the sums Σ λᵢ vᵢ with λᵢ ∈ ℕ and Σ λᵢ = s. Their proof and the manuscript's remove
+the leaves of the forest one at a time. The proof here is ours:
+it applies the integrality theorem for circulation networks (`Network.exists_integral`).
 -/
 
 noncomputable section
@@ -19,43 +57,45 @@ namespace MacdonaldFlow.Hook
 
 variable {n : ℕ} {A : Type}
 
-/-- Positive coordinates of a table. On a nonnegative table these are
-exactly the rays of its relatively open face. -/
+/-- The set supp t of boxes at which the table t is positive. -/
 def support [Zero A] [LinearOrder A] (t : Box n → A) : Finset (Box n) :=
   univ.filter fun e => 0 < t e
 
-/-- Membership in the open support. -/
+/-- A box e lies in supp t if and only if t(e) > 0. -/
 @[simp] theorem mem_support [Zero A] [LinearOrder A] (t : Box n → A) (e : Box n) :
     e ∈ support t ↔ 0 < t e := by simp [support]
 
-/-- The support of the binary table is the given subset. -/
+/-- The support of the indicator table 1_G is G. -/
 @[simp] theorem support_bits (G : Finset (Box n)) : support (bits G) = G := by
   ext e
   by_cases h : e ∈ G <;> simp [bits,h]
 
-/-- A real triangulation by the rays pᵢⱼ. The coordinates of a point
-on its unique relatively open face are positive there and zero elsewhere.
-Uniqueness is across all faces, including the empty face for the origin.
-The definition imposes no lattice condition. -/
+/-- A triangulation of ∇ₙ in Lean's sense: a family of sets of boxes, the faces, closed under
+taking subsets, such that each m ∈ ∇ₙ is ∂t for exactly one real table t ≥ 0 with supp t a
+face. Uniqueness is taken over all faces, and the empty face gives the origin. This replaces
+the simplicial cones of the manuscript's `def:triangulation`; Lean does not prove the
+translation between the two (see the module docstring). The definition imposes no lattice
+condition. -/
 structure Triangulation (n : ℕ) where
-  /-- All faces, including the empty face. -/
+  /-- The faces, as sets of boxes. The empty set is a face by `empty_mem`. -/
   faces : Finset (Finset (Box n))
-  /-- Deleting generators gives a face. -/
+  /-- Every subset of a face is a face. -/
   subface : ∀ {F G}, F ⊆ G → G ∈ faces → F ∈ faces
-  /-- For each point of the real cone a unique nonnegative table of
-  coefficients is supported on a face. -/
+  /-- Each m ∈ ∇ₙ is ∂t for exactly one real table t ≥ 0 whose support is a face. -/
   partition : ∀ m : Pair n ℝ, InCone m → ∃! t : Box n → ℝ,
     (∀ e, 0 ≤ t e) ∧ support t ∈ faces ∧ boundary t = m
 
-/-- Casting integral tables commutes with the boundary. -/
+/-- Casting an integral table to ℝ commutes with the margin map. -/
 theorem boundary_cast (t : Box n → ℤ) :
     boundary (intVec t) = realPair (boundary t) := by
   ext <;> simp [boundary, realPair, intVec]
 
-/-- Every nonnegative real table with integral margins can be replaced
-by a nonnegative integral table with the same margins on a subset of its
-support. Freeze the boundary edges of the one-vertex network and bound
-each return edge by the ceiling of its value in t. -/
+/-- Let m be an integral pair in ∇ₙ and t ≥ 0 a real table with ∂t = m. Then some integral
+table s ≥ 0 has ∂s = m and supp s ⊆ supp t. In the one-vertex network, fix every forward edge
+at its value in the flow with zero direct table and through margins m, and bound the return
+edge at each box e between 0 and ⌈t(e)⌉. The table t gives a feasible real circulation, so
+the integrality theorem (`Network.exists_integral`) gives an integral one; its return table
+vanishes wherever t does. -/
 theorem integral_subtable {m : Margins n} (hm : InCone m)
     (t : Box n → ℝ) (ht : ∀ e, 0 ≤ t e) (hb : boundary t = realPair m) :
     ∃ s : Box n → ℤ, (∀ e, 0 ≤ s e) ∧ support s ⊆ support t ∧ boundary s = m := by
@@ -108,18 +148,20 @@ namespace Triangulation
 
 variable (D : Triangulation n)
 
-/-- Integral coordinates in an open face of D. -/
+/-- An integral table t is on a face of D when t ≥ 0 and supp t is a face of D. -/
 def OnFace (t : Box n → ℤ) : Prop := (∀ e, 0 ≤ t e) ∧ support t ∈ D.faces
 
-/-- An integral table on a face also gives real coordinates on that face. -/
+/-- If an integral table is on a face of D, so is its cast to ℝ. -/
 theorem cast_onFace {t : Box n → ℤ} (ht : D.OnFace t) :
     (∀ e, 0 ≤ intVec t e) ∧ support (intVec t) ∈ D.faces := by
   simpa [intVec,support,OnFace] using ht
 
-/-- Mickler, `lem:forestface` (ii) and `lem:tripartition`. Each lattice
-point belongs to exactly one relatively open face and its positive ray
-coefficients there are integers. The integral circulation may initially
-use fewer edges. Real uniqueness forces it to equal the original table. -/
+/-- For integral m ∈ ∇ₙ there is exactly one integral table t on a face of D with ∂t = m
+(`lem:forestface` (ii) and `lem:tripartition`). The real partition is part of the definition
+of a triangulation, so the content here is integrality. `integral_subtable` gives an
+integral table with margins m whose support is contained in the support of the real table.
+Subsets of faces are faces, and real uniqueness identifies the two tables. This proof is
+ours. -/
 theorem mickler2026_open_face_lattice_partition {m : Margins n} (hm : InCone m) :
     ∃! t : Box n → ℤ, D.OnFace t ∧ boundary t = m := by
   obtain ⟨t,⟨ht,hG,hb⟩,uniq⟩ := D.partition _ ((realPair_inCone m).mpr hm)
@@ -132,30 +174,32 @@ theorem mickler2026_open_face_lattice_partition {m : Margins n} (hm : InCone m) 
   funext i
   simpa [intVec] using congrFun ((eq a ha h).trans (eq s hs' he).symm) i
 
-/-- A margin pair determines the table on a face of D. -/
+/-- Two integral tables on faces of D with the same margins are equal. -/
 theorem unique {a b : Box n → ℤ} (ha : D.OnFace a) (hb : D.OnFace b)
     (h : boundary a = boundary b) : a = b :=
   (D.mickler2026_open_face_lattice_partition (boundary_inCone hb.1)).unique
     ⟨ha,h⟩ ⟨hb,rfl⟩
 
-/-- The empty set is a face, including when n = 0. -/
+/-- The empty set is a face of D, also when n = 0: it is a subset of the face of the table of
+the origin. -/
 theorem empty_mem : ∅ ∈ D.faces := by
   obtain ⟨_,⟨_,hg,_⟩,_⟩ := D.partition 0 (by simp [InCone])
   exact D.subface (empty_subset _) hg
 
 end Triangulation
 
-/-- Number of positive coordinates in a through-flow vector, v(m) of
-Mickler's `def:master`. -/
+/-- The number v(m) of positive coordinates of an integral pair m = (r,c), counting rows and
+columns separately. For m ∈ ∇ₙ it is the v(m) of `def:master`, the number of nonzero
+coordinates. -/
 def occupied (m : Margins n) : ℕ :=
   (univ.filter fun i => 0 < m.1 i).card + (univ.filter fun j => 0 < m.2 j).card
 
-/-- The incident vertices of a lattice diagram are counted in the
-bipartite graph, so the two ends of a diagonal are distinct. -/
+/-- The number #V(G) := v(∂1_G) of rows and columns met by a set G of boxes, counted as
+vertices of K_{n,n}. A diagonal box (i,i) meets row i and column i, which count as two
+vertices. -/
 def vertices (G : Finset (Box n)) : ℕ := occupied (boundary (bits G))
 
-/-- For nonnegative integral lists the set of positive indices determines
-whether their sum is positive. -/
+/-- A sum of nonnegative integers is positive if and only if some term is positive. -/
 theorem sum_positive_iff {t : Fin n → ℤ} (ht : ∀ i, 0 ≤ t i) :
     0 < ∑ i, t i ↔ ∃ i, 0 < t i := by
   constructor
@@ -165,9 +209,11 @@ theorem sum_positive_iff {t : Fin n → ℤ} (ht : ∀ i, 0 ≤ t i) :
   · rintro ⟨i,hi⟩
     exact hi.trans_le (single_le_sum (fun j _ => ht j) (mem_univ _))
 
-/-- Mickler, `lem:forestface` (iii), support assertion. In a relatively
-open face the positive coordinates of m are precisely the incident
-vertices. This part holds for every nonnegative table. -/
+/-- For every nonnegative integral table t, the number of positive coordinates of ∂t equals
+the number of rows and columns met by supp t: v(∂t) = #V(supp t). A row or column sum of t is
+positive exactly when that row or column meets supp t. This is the count in
+`lem:forestface` (iii). The manuscript states the set equality, for points of an open face;
+Lean states the count, for every nonnegative integral table. -/
 theorem mickler2026_positive_coordinates {t : Box n → ℤ} (ht : ∀ e, 0 ≤ t e) :
     occupied (boundary t) = vertices (support t) := by
   have hb (e : Box n) : 0 ≤ bits (support t) e := by unfold bits; split <;> decide

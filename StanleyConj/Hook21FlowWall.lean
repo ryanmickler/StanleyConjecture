@@ -4,13 +4,52 @@ import StanleyConj.Hook21FlowMeszaros
 /-!
 # Mickler's wall factorization
 
-Mickler, *Macdonald Littlewood-Richardson coefficients via congruences*,
-`hidden_structure_2/wall_factorization.tex`, blob
-`01e14a87271fab179fea2e302f5acce9b64ee76a`, `def:triwall` and
-`thm:wallfacttri`. We prove the product algebraically by putting the wall
-box at a staircase corner. First we give the cleared formula, valid also
-at intersections of walls. We then take the coefficient of the Mészáros
-variable x_b for any triangulation.
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via
+congruences*, unpublished manuscript `hidden_structure_2/wall_factorization.tex`,
+version of 5 September 2026 (Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`,
+commit `340f07f6`), `def:triwall`, `def:gfrak` and `thm:wallfacttri`.
+
+**Notation.** K is a field and n is the side of the lattice square. For node values
+X, Z : Fin n → K the lattice monomial of the box e = (i, j) is M_e := Z_i X_j
+(`node`), and the upper factor of e is 1 − M_e. For η ∈ K the variable of e is
+x_e := η M_e / (1 − M_e) (`meszaros`). The name Mészáros variables follows Mickler's
+draft *One decomposition and two kernels* (`hidden_structure_2/two_kernels.tex`,
+August 2026), which calls the variables x_e Mészáros variables; the September
+manuscript calls them the variables x_e (`def:kernel`). For a set G of boxes, V(G)
+is the set of rows and columns that G meets, counted separately, and
+c(G) := |V(G)| − |G| (`componentExponent`). For a weight F : ℕ → K, the bounded sum
+with weight F (`bounded`) is the signed sum over the integral points of the bounded
+flow polytope 𝒫_{n,1,1}. By `Triangulation.bounded_eq_faces` it equals, for every
+triangulation D of Mickler's cone, the sum over the faces G of D of the cleared face
+terms
+
+  F(|V(G)|) · ∏_{e ∈ G} M_e · ∏_{e ∉ G} (1 − M_e).
+
+The double star W_b of a box b is the union of its lattice row and column, including
+b, and W_b ∖ {b} is its window (`arms b`, `def:triwall`). The wall at b is M_b = 1.
+Δ := ∏_e (1 − M_e) (`delta`), Σₙ is the weight with Σₙ(0) := (1 − (1 − η)ⁿ)/η and
+Σₙ(h) := η^{h−1} for h > 0 (`sigma`), and 𝔤ₙ is Mickler's lattice factor
+(`def:gfrak`, `latticeFactor`).
+
+**Results.** At M_b = 1 every face term missing b vanishes. In the corner chart of
+`Hook21FlowCharts` the faces through b are b together with an arbitrary subset of
+the window. This gives a product formula for the bounded sum with any weight F such
+that F(2 + h) = d · ηʰ (`cleared_wall`), with no other upper factor required to be
+nonzero, so it holds at intersections of walls. For η ≠ 0 the bounded sum with
+weight Σₙ equals Δ · 𝔤ₙ off the walls (`Triangulation.bounded_sigma`). At M_b = 1 it
+equals
+
+  η · ∏_{e ∈ W_b ∖ {b}} (1 − (1 − η) M_e) · ∏_{e ∉ W_b} (1 − M_e)   (`sigma_wall`).
+
+Mickler defines the restriction R_b Φₙ of the master sum Φₙ (`def:master`) as a limit
+of Φₙ / x_b along rank-one families that approach a point of the wall from the region
+0 < M_e < 1 (`def:triwall`), and proves `thm:wallfacttri` by an analytic argument.
+Lean replaces R_b Φₙ by the coefficient of x_b in the face polynomial of a
+triangulation D (`residue`) and proves the identity for every D, over any field.
+This replacement and the proof through the corner chart are ours. A Lean
+`Triangulation` is a hereditary set of faces with unique nonnegative coordinates;
+the module docstring of `Hook21FlowTriangulation` compares it with the manuscript's
+triangulations.
 -/
 
 noncomputable section
@@ -18,7 +57,8 @@ open Finset
 namespace MacdonaldFlow.Hook
 variable {n : ℕ} {K : Type} [Field K]
 
-/-- The incident vertices are the disjoint union of the two projections. -/
+/-- For a set G of boxes, |V(G)| is the number of rows that G meets plus the number
+of columns that G meets. -/
 theorem vertices_eq (G : Finset (Box n)) :
     vertices G = (G.image Prod.fst).card + (G.image Prod.snd).card := by
   have hb (e) : 0 ≤ bits G e := by by_cases h : e ∈ G <;> simp [bits,h]
@@ -38,8 +78,8 @@ theorem vertices_eq (G : Finset (Box n)) :
     rw [sum_positive_iff (fun i => hb (i,j))]
     simp [hp]
 
-/-- The corner accounts for two vertices. Each other edge of its
-row or column accounts for exactly one further vertex. -/
+/-- If S lies in the window at b, then |V(S ∪ {b})| = 2 + |S|. The box b gives its
+row and its column, and each box of S gives exactly one further row or column. -/
 theorem vertices_corner (b : Box n) {S : Finset (Box n)} (hs : S ⊆ arms b) :
     vertices (insert b S) = 2 + S.card := by
   induction S using Finset.induction_on with
@@ -77,7 +117,9 @@ theorem vertices_corner (b : Box n) {S : Finset (Box n)} (hs : S ⊆ arms b) :
         card_insert_of_notMem hn]
       omega
 
-/-- At M_b = 1 every cleared face missing b vanishes. -/
+/-- If M_b = 1, then for every triangulation D and weight F the bounded sum with
+weight F is the sum of the cleared face terms of the faces of D that contain b. A
+face term missing b has the factor 1 − M_b = 0. -/
 theorem bounded_wall (D : Triangulation n) (F : ℕ → K)
     {X Z : Fin n → K} {b : Box n} (hb : node X Z b = 1) :
     bounded F X Z =
@@ -89,13 +131,20 @@ theorem bounded_wall (D : Triangulation n) (F : ℕ → K)
   have hbg : b ∉ G := fun he => h (mem_filter.mpr ⟨hg,he⟩)
   rw [clearedFace,prod_eq_zero (mem_sdiff.mpr ⟨mem_univ _,hbg⟩) (by rw [hb,sub_self]),mul_zero]
 
-/-- The product of upper factors away from the distinguished box and
-its lattice row and column. -/
+/-- The product ∏_{e ∉ W_b} (1 − M_e) of the upper factors outside the double star
+of b. -/
 def outside (b : Box n) (M : Box n → K) : K :=
   ∏ e ∈ univ \ insert b (arms b), (1 - M e)
 
-/-- The cleared product at M_b = 1 for any endpoint weight satisfying
-F(2+h) = d η^h. It applies to both the master sum and 𝔤ₙ. -/
+/-- Let F(2 + h) = d · ηʰ for every h. If M_b = 1, the bounded sum with weight F is
+
+  d · ∏_{e ∈ W_b ∖ {b}} (1 − (1 − η) M_e) · ∏_{e ∉ W_b} (1 − M_e).
+
+In the corner chart of b (`corner_chart`) a face through b is b ∪ S with S in the
+window. It has 2 + |S| incident rows and columns (`vertices_corner`), and the sum
+over S expands the product over the window. No other upper factor needs to be
+nonzero. The weight ηʰ of the cleared master sum (d = η²) and the weight Σₙ
+(d = η) satisfy the hypothesis. -/
 theorem cleared_wall (F : ℕ → K) (d η : K) (hf : ∀ h, F (2+h) = d * η^h)
     {X Z : Fin n → K} {b : Box n} (hb : node X Z b = 1) :
     bounded F X Z =
@@ -138,8 +187,14 @@ theorem cleared_wall (F : ℕ → K) (d η : K) (hf : ∀ h, F (2+h) = d * η^h)
       prod_mul_distrib,prod_const,outside]
     ring
 
-/-- The normalized bounded numerator Δ𝔤ₙ on a wall. There are no
-denominators, including on intersections with other walls. -/
+/-- If M_b = 1, the bounded sum with weight Σₙ is
+
+  η · ∏_{e ∈ W_b ∖ {b}} (1 − (1 − η) M_e) · ∏_{e ∉ W_b} (1 − M_e).
+
+For η ≠ 0 this bounded sum equals Δ · 𝔤ₙ off the walls (`Triangulation.bounded_sigma`).
+The formula has no denominators and holds at intersections with other walls. Since
+1 − (1 − η) M_b = η, it is `mickler2026_lattice_wall_factorization`, the form of
+Mickler's `thm:gwallsub` proved in `Hook21FlowPivot`. -/
 theorem sigma_wall (η : K) {X Z : Fin n → K} {b : Box n} (hb : node X Z b = 1) :
     bounded (sigma n η) X Z =
       η * (∏ e ∈ arms b, (1 - (1-η)*node X Z e)) * outside b (node X Z) := by
@@ -147,13 +202,18 @@ theorem sigma_wall (η : K) {X Z : Fin n → K} {b : Box n} (hb : node X Z b = 1
   intro h
   rw [sigma,ite_eq_right (by omega),show 2+h-1=h+1 by omega,pow_succ,mul_comm]
 
-/-- The coefficient of x_b in Mickler's multilinear face polynomial,
-evaluated in the other Mészáros variables. -/
+/-- The coefficient of x_b in the face polynomial of the triangulation D: the sum of
+η^{c(G)} ∏_{e ∈ G ∖ {b}} x_e over the faces G of D that contain b. The face
+polynomial ∑_{G ∈ D} η^{c(G)} ∏_{e ∈ G} x_e (`forestSum`) has degree at most one in
+each x_e. In `Triangulation.mickler2026_wall_factorization` this coefficient
+replaces Mickler's restriction R_b Φₙ, which the manuscript defines as a limit
+(`def:triwall`). -/
 def residue (D : Triangulation n) (b : Box n) (η : K) (x : Box n → K) :=
   ∑ G ∈ D.faces.filter (b ∈ ·), η ^ componentExponent G * ∏ e ∈ G.erase b, x e
 
-/-- The contribution of a face through b to the cleared master sum is
-its contribution to the residue times η and the upper factors away from b. -/
+/-- Let η ≠ 0, M_b = 1 and 1 − M_e ≠ 0 for every e ≠ b, and let G be a face that
+contains b. Then η · ∏_{e ≠ b} (1 − M_e) times the term η^{c(G)} ∏_{e ∈ G ∖ {b}} x_e
+of the coefficient of x_b equals the cleared face term of G for the weight ηʰ. -/
 theorem clear_residue_face {η : K} (hη : η ≠ 0) {M : Box n → K} {b : Box n}
     (hb : M b = 1) (hm : ∀ e, e ≠ b → 1 - M e ≠ 0)
     {G : Finset (Box n)} (hg : b ∈ G) :
@@ -178,11 +238,19 @@ theorem clear_residue_face {η : K} (hη : η ≠ 0) {M : Box n → K} {b : Box 
     ← mul_prod_erase G M hg,hb,one_mul,← hp]
   field_simp
 
-/-- Mickler, `thm:wallfacttri` (wall factorization, with constant).
-On the rank-one wall M_b = 1, with all other ray denominators and η
-nonzero, the coefficient of x_b is η times the product of 1 + x_e
-over the punctured row and column. The proof here uses the cleared
-identity in the corner chart and works over any field. -/
+/-- Mickler, `thm:wallfacttri` (wall factorization, with constant). Let D be a
+triangulation, η ≠ 0, M_b = 1 and 1 − M_e ≠ 0 for every e ≠ b. Then the coefficient
+of x_b in the face polynomial of D, evaluated at the variables x_e of the other
+boxes, is
+
+  η · ∏_{e ∈ W_b ∖ {b}} (1 + x_e).
+
+Mickler states this for the restriction R_b Φₙ, a limit at real points of the wall,
+and proves it analytically. Here the coefficient of x_b replaces the limit, the
+identity holds for every D and over any field, and the proof is ours. Multiplying
+the coefficient by η ∏_{e ≠ b} (1 − M_e) gives the bounded sum with weight ηʰ
+(`bounded_wall`, `clear_residue_face`), which `cleared_wall` evaluates in the corner
+chart. -/
 theorem Triangulation.mickler2026_wall_factorization (D : Triangulation n)
     {η : K} (hη : η ≠ 0) {X Z : Fin n → K} {b : Box n} (hb : node X Z b = 1)
     (hm : ∀ e, e ≠ b → 1 - node X Z e ≠ 0) :

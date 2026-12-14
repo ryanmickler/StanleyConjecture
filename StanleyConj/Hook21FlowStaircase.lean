@@ -1,13 +1,35 @@
 import StanleyConj.Hook21FlowTriangulation
 
 /-!
-# The staircase triangulation of the product of simplices
+# The staircase triangulation of ∇ₙ
 
-The noncrossing faces give a triangulation for every n. Its inverse
-margin map is the table of interval overlaps. Uniqueness follows because
-every southwest rectangle has total equal to the smaller cumulative
-margin. This gives an explicit choice for the triangulation in Mickler's
-open-face expansion, including the empty face.
+Notation is as in `Hook21FlowPolytope` and `Hook21FlowTriangulation`. Draw the lattice square
+E in French notation: the sink index i labels the rows, counted upward from the bottom row 0,
+and the source index j labels the columns, counted to the right. The southwest rectangle of a
+box (i,j) is the set of boxes (a,b) with a ≤ i and b ≤ j. A box (k,l) lies strictly northwest
+of (i,j) when k > i and l < j.
+
+A staircase face is a set of boxes no two of which lie strictly northwest of each other,
+equivalently a chain in the product order on E. The staircase faces form a triangulation of ∇ₙ
+in Lean's sense for every n, including the empty face (`staircase`). For m = (r,c) ∈ ∇ₙ, cut
+the interval from 0 to Σᵢ rᵢ into consecutive pieces of lengths r₀, …, r_{n−1}, and cut it
+again into pieces of lengths c₀, …, c_{n−1}. The table whose entry at (i,j) is the length of
+the intersection of the i-th piece of the first cut with the j-th piece of the second
+(`overlap`) is supported on a staircase face and has margins m. It is the only such table:
+for a nonnegative table on a staircase face, the sum over each southwest rectangle is the
+smaller of the two corresponding cumulative margins (`sum_rectangle`), and these sums
+determine the entries.
+
+The triangulation gives an explicit case of the open-face expansion `thm:triexpansion` of
+Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*, unpublished manuscript
+`hidden_structure_2/wall_factorization.tex`, version of 5 September 2026 (Git blob
+`01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`). This is the staircase
+triangulation of a product of two simplices. We have not checked a published source for it,
+so none is cited. By §3 of Kálmán and Postnikov, *Root polytopes, Tutte polynomials, and a
+duality theorem for bipartite graphs*, Proc. Lond. Math. Soc. 114 (2017), in the numbering of
+arXiv:1602.04449v1, all maximal simplices of Q_G have the same volume, so all triangulations
+of Q_{K_{n,n}} have the same number of maximal simplices; by their Theorem 3.10 they also have
+the same h-vector. The proofs here are ours.
 -/
 
 noncomputable section
@@ -17,37 +39,43 @@ namespace MacdonaldFlow.Hook
 
 variable {n : ℕ}
 
-/-- The edges form a chain in the product order on lattice boxes. -/
+/-- A set S of boxes is a staircase face when no box (k,l) of S lies strictly northwest of a
+box (i,j) of S, that is, with i < k and l < j. Equivalently S is a chain in the product order
+on E. -/
 def StaircaseFace (S : Finset (Box n)) : Prop :=
   ∀ i j k l : Fin n, i < k → l < j → (i,j) ∈ S → (k,l) ∉ S
 
-/-- Sum of the first h entries, extended constantly past n. -/
+/-- The prefix sum Σ_{i < h} vᵢ of the first h entries of v, for h ∈ ℕ. For h ≥ n it is the
+total Σᵢ vᵢ. -/
 def prefixSum (v : Fin n → ℝ) (h : ℕ) :=
   ∑ i ∈ range h, if hi : i < n then v ⟨i,hi⟩ else 0
 
-/-- A nonnegative margin gives increasing cuts of the interval. -/
+/-- If v ≥ 0, the prefix sums of v increase with h. -/
 theorem prefixSum_mono {v : Fin n → ℝ} (hv : ∀ i, 0 ≤ v i) : Monotone (prefixSum v) := by
   exact fun _ _ hab => sum_le_sum_of_subset_of_nonneg (range_mono hab)
     (fun i _ _ => by split <;> simp [hv])
 
-/-- The last cut is at the total mass. -/
+/-- The prefix sum at h = n is the total Σᵢ vᵢ. -/
 theorem prefixSum_total (v : Fin n → ℝ) : prefixSum v n = ∑ i, v i := by
   unfold prefixSum
   rw [← Fin.sum_univ_eq_sum_range]
   simp
 
-/-- A single interval has the prescribed length. -/
+/-- The prefix sums at i + 1 and at i differ by vᵢ. -/
 theorem prefixSum_step (v : Fin n → ℝ) (i : Fin n) :
     prefixSum v (i.val+1) - prefixSum v i.val = v i := by
   simp [prefixSum,sum_range_succ]
 
-/-- Sum consecutive differences along a finite row or column. -/
+/-- A telescoping sum: Σ_{i < n} (f(i + 1) − f(i)) = f(n) − f(0). -/
 private theorem telescope (f : ℕ → ℝ) :
     ∑ i : Fin n, (f (i.val+1) - f i.val) = f n - f 0 := by
   rw [Fin.sum_univ_eq_sum_range (fun i => f (i+1) - f i) n, sum_range_sub]
 
-/-- Mixed first difference of the minimum of the two cumulative sums.
-This is the length of the intersection of intervals i and j. -/
+/-- The overlap table of a pair m = (r,c). Let R(h) and C(h) be the prefix sums of r and c.
+The entry at (i,j) is
+    min(R(i+1), C(j+1)) − min(R(i), C(j+1)) − min(R(i+1), C(j)) + min(R(i), C(j)).
+When r ≥ 0 and c ≥ 0 this is the length of the intersection of the intervals [R(i), R(i+1)]
+and [C(j), C(j+1)]. -/
 def overlap (m : Pair n ℝ) (e : Box n) : ℝ :=
   let R := prefixSum m.1
   let C := prefixSum m.2
@@ -56,7 +84,8 @@ def overlap (m : Pair n ℝ) (e : Box n) : ℝ :=
   (min (R (i+1)) (C (j+1)) - min (R i) (C (j+1))) -
     (min (R (i+1)) (C j) - min (R i) (C j))
 
-/-- A nonnegative table on a staircase face with the prescribed margins. -/
+/-- For m ∈ ∇ₙ the overlap table is nonnegative, is supported on a staircase face and has
+margins m. -/
 theorem overlap_spec (m : Pair n ℝ) (hm : InCone m) :
     (∀ e, 0 ≤ overlap m e) ∧ StaircaseFace (support (overlap m)) ∧ boundary (overlap m) = m := by
   have hr := prefixSum_mono hm.1
@@ -101,8 +130,11 @@ theorem overlap_spec (m : Pair n ℝ) (hm : InCone m) :
         min_eq_left (h1 ▸ hc (Nat.zero_le (j.val+1)) : (0 : ℝ) ≤ _),
         min_eq_left (h1 ▸ hc (Nat.zero_le j.val) : (0 : ℝ) ≤ _),sub_zero,sub_zero,prefixSum_step]
 
-/-- The two rectangular complements cannot both contain positive
-entries. Hence the smaller cumulative margin gives the rectangle sum. -/
+/-- Let T ≥ 0 be a real table supported on a staircase face, with ∂T = (r,c). Then for each
+box (i,j) the sum of T over the southwest rectangle of (i,j) is the smaller of the cumulative
+sums Σ_{a ≤ i} r_a and Σ_{b ≤ j} c_b. Positive entries of T in rows a ≤ i east of column j and
+in columns b ≤ j north of row i cannot both occur, since one would lie strictly northwest of
+the other. -/
 theorem sum_rectangle {T : Box n → ℝ} (ht : ∀ e, 0 ≤ T e)
     (hs : StaircaseFace (support T)) (i j : Fin n) :
     ∑ a ∈ Iic i, ∑ b ∈ Iic j, T (a,b) =
@@ -129,7 +161,8 @@ theorem sum_rectangle {T : Box n → ℝ} (ht : ∀ e, 0 ≤ T e)
     exact le_antisymm (le_of_not_gt fun hp =>
       h ⟨a,b,mem_Iic.mp ha,lt_of_not_ge (mt mem_Iic.mpr hb),hp⟩) (ht _)
 
-/-- Equality of all cumulative sums determines the entries. -/
+/-- Two real vectors f and g on [n] with Σ_{a ≤ i} f(a) = Σ_{a ≤ i} g(a) for every i are
+equal. -/
 theorem entries_of_prefix {f g : Fin n → ℝ}
     (h : ∀ i, ∑ a ∈ Iic i, f a = ∑ a ∈ Iic i, g a) (i : Fin n) : f i = g i := by
   induction i using WellFoundedLT.induction with
@@ -143,9 +176,10 @@ theorem entries_of_prefix {f g : Fin n → ℝ}
     exact add_left_cancel hh
 
 open Classical in
-/-- The staircase triangulation of Mickler's cone in every size.
-Its real partition property implies the integral one by the network
-integrality theorem in `Hook21FlowTriangulation`. -/
+/-- The staircase triangulation of ∇ₙ, for every n. Its faces are the staircase faces, and the
+table of m ∈ ∇ₙ is the overlap table. Uniqueness follows from `sum_rectangle` and
+`entries_of_prefix`. By `Triangulation.mickler2026_open_face_lattice_partition` the tables
+of integral points are integral. -/
 def staircase (n : ℕ) : Triangulation n where
   faces := univ.filter StaircaseFace
   subface := by

@@ -47,7 +47,8 @@ and only if two conditions hold (`MacdonaldFlow.Cone.hasFlowResolution_iff`):
   presentation satisfying the ambient identity and a labelling, if the fibre
   identities hold at all fibres except one, they hold at that fibre too.
 * `MacdonaldFlow.Cone.hasFlowResolution_of_expansion`: the two conditions imply
-  the flow resolution property. The proof adds contractible pairs
+  the flow resolution property. The proof adds identity pairs, that is,
+  direct summands A(−a) → A(−a) with identity differential
   (`MacdonaldFlow.FreeTerms.prescribe_profiles`), labels all remaining generators
   by the fibre of `MacdonaldFlow.Cone.exists_saturated`, and applies
   `MacdonaldFlow.Cone.realizesWeights_of_except`. The resolution obtained is not
@@ -162,13 +163,13 @@ theorem realizesWeights_of_except {A : Presentation μ ν lam}
 
 /-- The resolved ambient condition and the fibre expansion condition imply the
 flow resolution property. Starting with the resolution of the first condition,
-add contractible pairs so that the generators at every fibre other than the
+add identity pairs so that the generators at every fibre other than the
 fibre c of `MacdonaldFlow.Cone.exists_saturated` form the shifted multisets of
 the second condition (`MacdonaldFlow.FreeTerms.prescribe_profiles`). All other
 generators receive the label c. Since c has empty direct mask and is the only
 fibre with its through margins, the exterior condition holds.
 `MacdonaldFlow.Cone.realizesWeights_of_except` gives the fibre identity at c.
-The resolution obtained has contractible summands and is not minimal. -/
+The resolution obtained contains identity pairs and is not minimal. -/
 theorem hasFlowResolution_of_expansion (ha : ResolvedAmbient μ ν lam)
     (hw : FibreExpansion μ ν lam) : HasFlowResolution μ ν lam := by
   classical

@@ -390,7 +390,7 @@ $`h^*`$-polynomial is not unimodal.
 
 Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*,
 working copy `hidden_structure_2/wall_factorization_2.tex` in the
-companion research repository, Git blob
+companion research repository, version of 7 December 2026, Git blob
 `0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`, Theorem 6.10 (the Fractional
 Subdivision theorem, label `thm:subdivision`, p. 38 of the PDF compiled
 from that blob), concerns weighted routes. Theorem 2 of the note

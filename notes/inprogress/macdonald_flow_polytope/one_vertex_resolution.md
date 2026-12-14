@@ -34,7 +34,9 @@ $T=((2,1),(2,1);(3,2,1))$.
   triples, its Lean formulation
   [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean),
   and the implications that Lean proves. [Stabilization](stabilization.md)
-  gives a written proof allowing two-term identity complexes. Lean
+  gives a written proof allowing identity pairs, that is, direct
+  summands consisting of two free generators of equal shift in adjacent
+  homological degrees, with the identity as differential. Lean
   deduces the statement from the ambient theorem together with two
   explicit hypotheses.
 
@@ -766,7 +768,7 @@ fibres of the 194,878 points. The
 construct the required exterior labels for the square. It proves the
 general statement from the written ambient and kernel formulas and the
 existence of graded free resolutions. Its construction allows
-contractible summands.
+identity pairs.
 
 **Lean implications.** In
 [`MacdonaldFlowResolution`](../../../StanleyConj/MacdonaldFlowResolution.lean)

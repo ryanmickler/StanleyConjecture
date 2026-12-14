@@ -48,7 +48,8 @@ lifts it to a free resolution of the coordinate ring of the tangent cone. These
 are written proofs with an exact computation. §9 of the same note states the
 flow resolution conjecture for triples with nonempty inputs and Schur
 support. See `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
-§§3–5, for the written argument by adding identity pairs and
+§§3–5, for the written argument by adding identity pairs, that is,
+direct summands A(−a) → A(−a) with identity differential, and
 `MacdonaldFlowDiagramCriterion` for the two hypotheses still needed in Lean.
 -/
 

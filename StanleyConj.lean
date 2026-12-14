@@ -376,4 +376,8 @@ import StanleyConj.Hook21FlowPairing
 import StanleyConj.Hook21FlowPivot
 import StanleyConj.Hook21FlowMixed
 import StanleyConj.Hook21FlowCone
+import StanleyConj.Hook21FlowFaceCounts
+import StanleyConj.Hook21FlowJack
+import StanleyConj.Hook21FlowSubdivisionAlgebra
+import StanleyConj.Hook21FlowVolume
 import StanleyConj.Examples

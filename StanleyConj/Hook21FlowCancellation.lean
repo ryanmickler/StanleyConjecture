@@ -3,16 +3,36 @@ import StanleyConj.Hook21FlowTriangulation
 /-!
 # Cancellation inside the bounded hook polytope
 
-This is our finite argument for the cleared form of Mickler's
-`thm:triexpansion`. With the through margins written on their unique
-open face, let T be the sum of that coefficient table and the direct
-mask. We may toggle a direct edge whenever T has entry at least two
-there. We prove cancellation for *every* function of the total margins
-and the number of occupied through endpoints. In particular, the proof
-works separately in each margin fibre. It makes no assertion about the
-differentials in a free resolution.
+Notation is as in `Hook21FlowPolytope` and `Hook21FlowTriangulation`. Fix a triangulation D of
+∇ₙ in Lean's sense.
 
-See `notes/inprogress/macdonald_flow_polytope/hook_triangulation.md`.
+* A marking (T,P) consists of an integral table T on E, the combined table, and a set P of
+  boxes, the direct mask (`Marking`). Its through table is T − 1_P (`through`).
+* The flow of (T,P) is the flow of 𝒫_{n,1,1} with direct table 1_P and through margins
+  ∂(T − 1_P) (`decode`). Its total margins are ∂T.
+* (T,P) is valid for D when its through table is on a face of D and ∂T is attainable
+  (`Triangulation.Valid`).
+* A box e is repeated in T when T(e) ≥ 2 (`Repeated`).
+
+By `Triangulation.mickler2026_open_face_lattice_partition` each lattice point of 𝒫_{n,1,1} is
+the flow of exactly one valid marking (`Triangulation.sum_markings`). If T has a repeated box,
+choose one as a function of T alone and toggle its membership in P. The through table changes
+by one at that box and stays positive there, so its support is unchanged, while |P| changes by
+one. This is a sign-reversing involution on the valid markings with a repeated box
+(`Triangulation.repeated_sum_zero`). The other valid markings are the markings
+(1_P + 1_G, P) of a face G of D and a mask P disjoint from G (`Triangulation.sum_eq_faces`).
+
+The cancellation holds for every weight W(∂T, h) of the total margins and of the number
+h = #V(supp(T − 1_P)) of rows and columns met by the through table, so it holds separately in
+each fibre of fixed total margins. It makes no assertion about the differentials of a free
+resolution; `Hook21FlowMatching` treats those.
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via congruences*,
+unpublished manuscript `hidden_structure_2/wall_factorization.tex`, version of 5 September 2026
+(Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, commit `340f07f6`). This finite argument
+for the cleared form of `thm:triexpansion` is ours. The manuscript proves `thm:triexpansion` by
+regrouping an absolutely convergent series. See
+`notes/inprogress/macdonald_flow_polytope/hook_triangulation.md`, §3.
 -/
 
 noncomputable section
@@ -22,36 +42,39 @@ open Finset
 namespace MacdonaldFlow.Hook
 variable {n : ℕ}
 
-/-- A table of combined multiplicities and its direct mask. The table is
-computed from the triangulation, independently of a return witness. -/
+/-- A marking (T,P): an integral table T on E, the combined table, and a set P of boxes, the
+direct mask. In a valid marking T is the sum of 1_P and the table of the through margins on a
+face of D, so T does not depend on a choice of return table. -/
 abbrev Marking (n : ℕ) := (Box n → ℤ) × Finset (Box n)
 
-/-- The through coefficients left after removing the direct edges. -/
+/-- The through table T − 1_P of a marking (T,P). -/
 def through (a : Marking n) : Box n → ℤ := a.1 - bits a.2
 
-/-- Forget the choice of triangulation and read the actual forward flow. -/
+/-- The flow of a marking (T,P): the forward flow with direct table 1_P and through margins
+∂(T − 1_P). It does not depend on D. -/
 def decode (a : Marking n) : Flow n 1 1 := assemble (bits a.2) (boundary (through a))
 
-/-- The table T records the total margins. -/
+/-- For a marking (T,P), ∂1_P + ∂(T − 1_P) = ∂T. -/
 theorem totals (a : Marking n) :
     boundary (bits a.2) + boundary (through a) = boundary a.1 := by
   rw [← boundary_add, through, add_sub_cancel]
 
-/-- Total margins agree with the margins used in the full lattice sum. -/
+/-- The sink and source margins of the flow of a marking (T,P) are ∂T. -/
 theorem margins_decode (a : Marking n) : margins (decode a) = boundary a.1 := by
   rw [decode, margins_assemble, totals]
 
-/-- The mask sign changes when an occupied direct edge is exchanged
-for an extra copy of the same through root. -/
+/-- The symmetric difference P △ {e}: remove e if e ∈ P and insert e otherwise. In a marking
+it exchanges the direct edge at e for one more unit of the through table at e, or the
+reverse. -/
 def flip {ι : Type} [DecidableEq ι] (P : Finset ι) (e : ι) : Finset ι :=
   if e ∈ P then P.erase e else insert e P
 
-/-- Flipping twice restores the mask. -/
+/-- Toggling e twice gives back P. -/
 theorem flip_twice {ι : Type} [DecidableEq ι] (P : Finset ι) (e : ι) :
     flip (flip P e) e = P := by
   by_cases h : e ∈ P <;> simp [flip,h]
 
-/-- Toggling one bit changes the parity of the cardinality. -/
+/-- Toggling one box changes the sign: (−1)^{|P △ {e}|} = −(−1)^{|P|}. -/
 theorem flip_sign {K : Type} [Ring K] (P : Finset (Box n)) (e : Box n) :
     (-1 : K) ^ (flip P e).card = -(-1 : K) ^ P.card := by
   unfold flip
@@ -62,23 +85,24 @@ theorem flip_sign {K : Type} [Ring K] (P : Finset (Box n)) (e : Box n) :
   · rename_i h
     rw [card_insert_of_notMem h, pow_succ, mul_neg_one]
 
-/-- A repeated root is an entry of T of multiplicity at least two. -/
+/-- The table T has a repeated box when T(e) ≥ 2 for some box e. -/
 def Repeated (T : Box n → ℤ) : Prop := ∃ e, 1 < T e
 
 open Classical in
-/-- Choose a repeated edge using T alone. Both members of a pair make
-the same choice. On a table without repetitions this is the identity. -/
+/-- The partner of a marking (T,P). If T has a repeated box, toggle P at a repeated box chosen
+as a function of T alone; otherwise the partner is the marking itself. Since the choice
+depends only on T, a marking and its partner choose the same box. -/
 def partner (a : Marking n) : Marking n :=
   (a.1, if h : Repeated a.1 then flip a.2 h.choose else a.2)
 
-/-- The selected exchange leaves T unchanged. -/
+/-- A marking and its partner have the same combined table. -/
 @[simp] theorem partner_table (a : Marking n) : (partner a).1 = a.1 := rfl
 
-/-- The exchange is an involution. -/
+/-- Taking the partner twice gives back the marking. -/
 theorem partner_partner (a : Marking n) : partner (partner a) = a := by
   by_cases h : Repeated a.1 <;> simp [partner,h,flip_twice]
 
-/-- There are no fixed points among the repeated tables. -/
+/-- A marking whose combined table has a repeated box differs from its partner. -/
 theorem partner_ne {a : Marking n} (h : Repeated a.1) : partner a ≠ a := by
   intro he
   have hf := congrArg Prod.snd he
@@ -88,8 +112,9 @@ theorem partner_ne {a : Marking n} (h : Repeated a.1) : partner a ≠ a := by
   rw [hf] at hm
   exact iff_not_self hm
 
-/-- Nonnegativity and the entire open support are preserved. At the
-chosen edge, both possible through multiplicities are strictly positive. -/
+/-- If the through table of a marking is nonnegative, so is that of its partner, and the two
+through tables have the same support. At the chosen box both through entries are
+positive. -/
 theorem through_partner (a : Marking n) (ha : ∀ e, 0 ≤ through a e) :
     (∀ e, 0 ≤ through (partner a) e) ∧ support (through (partner a)) = support (through a) := by
   by_cases h : Repeated a.1
@@ -110,21 +135,24 @@ theorem through_partner (a : Marking n) (ha : ∀ e, 0 ≤ through a e) :
 namespace Triangulation
 variable (D : Triangulation n)
 
-/-- Exactly the constraints left in triangulation coordinates. -/
+/-- A marking (T,P) is valid for D when its through table T − 1_P is on a face of D and the
+total margins ∂T are attainable. -/
 def Valid (a : Marking n) : Prop :=
   D.OnFace (through a) ∧ Attainable (boundary a.1)
 
-/-- Feasibility in the original polytope follows from the two constraints. -/
+/-- The flow of a valid marking is a lattice point of 𝒫_{n,1,1}. -/
 theorem decode_mem {a : Marking n} (ha : D.Valid a) : decode a ∈ flows n 1 1 := by
   rw [decode,mem_flows_assemble,totals]
   exact ⟨boundary_inCone ha.1.1,ha.2⟩
 
-/-- The exchange stays in the same open face and in the bounded polytope. -/
+/-- The partner of a valid marking is valid. Its through table has the same support, hence is
+on the same face, and its total margins are unchanged. -/
 theorem valid_partner {a : Marking n} (ha : D.Valid a) : D.Valid (partner a) := by
   obtain ⟨hl,he⟩ := through_partner a ha.1.1
   exact ⟨⟨hl,by rw [he]; exact ha.1.2⟩,ha.2⟩
 
-/-- There is a valid marking for each integral forward flow. -/
+/-- Every lattice point of 𝒫_{n,1,1} is the flow of a valid marking. Take its direct mask P
+and T := 1_P + t, where t is the integral table of its through margins on a face of D. -/
 theorem exists_marking {f : Flow n 1 1} (hf : f ∈ flows n 1 1) :
     ∃ a, D.Valid a ∧ decode a = f := by
   obtain ⟨P,m,rfl⟩ := exists_assemble hf
@@ -134,7 +162,7 @@ theorem exists_marking {f : Flow n 1 1} (hf : f ∈ flows n 1 1) :
   · simpa [Valid,through,boundary_add] using And.intro ha ht
   · simp [decode,through]
 
-/-- On valid markings decoding is injective. -/
+/-- Two valid markings with the same flow are equal. -/
 theorem decode_inj {a b : Marking n} (ha : D.Valid a) (hb : D.Valid b)
     (he : decode a = decode b) : a = b := by
   have hh : (bits a.2,boundary (through a)) = (bits b.2,boundary (through b)) :=
@@ -145,11 +173,12 @@ theorem decode_inj {a b : Marking n} (ha : D.Valid a) (hb : D.Valid b)
   rw [hp] at ht
   exact Prod.ext (sub_left_inj.mp ht) hp
 
-/-- Finite enumeration of the valid markings by the original flows. -/
+/-- The finite set of valid markings: the image of the lattice points of 𝒫_{n,1,1} under a
+choice of valid marking for each. -/
 def markings : Finset (Marking n) :=
   (flows n 1 1).attach.image fun f => (D.exists_marking f.property).choose
 
-/-- The enumeration includes all and only valid markings. -/
+/-- A marking belongs to this finite set if and only if it is valid. -/
 @[simp] theorem mem_markings (a : Marking n) : a ∈ D.markings ↔ D.Valid a := by
   rw [markings,mem_image]
   constructor
@@ -160,7 +189,8 @@ def markings : Finset (Marking n) :=
     exact ⟨⟨decode a,h⟩,mem_attach _ _,D.decode_inj
       (D.exists_marking h).choose_spec.1 ha (D.exists_marking h).choose_spec.2⟩
 
-/-- Reindex an arbitrary finite lattice sum by marked tables. -/
+/-- For every function f on flows, the sum of f over the flows of the valid markings equals
+the sum of f over the lattice points of 𝒫_{n,1,1}. -/
 theorem sum_markings {K : Type} [AddCommMonoid K] (f : Flow n 1 1 → K) :
     ∑ a ∈ D.markings, f (decode a) = ∑ x ∈ flows n 1 1, f x := by
   refine sum_bij (fun a _ => decode a) ?_ ?_ ?_ (fun _ _ => rfl)
@@ -170,15 +200,16 @@ theorem sum_markings {K : Type} [AddCommMonoid K] (f : Flow n 1 1 → K) :
     obtain ⟨a,ha,he⟩ := D.exists_marking hf
     exact ⟨a,(D.mem_markings _).mpr ha,he⟩
 
-/-- A face and a subset of the complementary boxes. Each box of the
-face contributes one through unit and the others in P contribute directly. -/
+/-- The marking (1_P + 1_G, P) of two sets G and P of boxes. Its through table is 1_G. -/
 def simple (G P : Finset (Box n)) : Marking n := (bits P + bits G, P)
 
-/-- The through table of a simple marking has unit entries on G. -/
+/-- The through table of the marking (1_P + 1_G, P) is 1_G. -/
 @[simp] theorem through_simple (G P : Finset (Box n)) :
     through (simple G P) = bits G := by simp [simple,through]
 
-/-- When P avoids G, the union is a binary return witness. -/
+/-- If G is a face of D and P is disjoint from G, then the marking (1_P + 1_G, P) is valid and
+its combined table has no repeated box. The combined table 1_{P ∪ G} has entries in {0,1}, so
+∂1_{P ∪ G} is attainable. -/
 theorem simple_valid {G P : Finset (Box n)} (hg : G ∈ D.faces) (hp : P ⊆ univ \ G) :
     D.Valid (simple G P) ∧ ¬ Repeated (simple G P).1 := by
   have ht : (simple G P).1 = bits (P ∪ G) := by
@@ -193,8 +224,9 @@ theorem simple_valid {G P : Finset (Box n)} (hg : G ∈ D.faces) (hp : P ⊆ uni
   unfold bits at he
   split at he <;> omega
 
-/-- Without a repeated root the through support and the mask are disjoint,
-and the through multiplicity is one at every occupied box. -/
+/-- If a valid marking (T,P) has no repeated box, then P is disjoint from
+G := supp(T − 1_P) and (T,P) = (1_P + 1_G, P). In particular the through table equals 1 at
+every box of G. -/
 theorem simple_of_not_repeated {a : Marking n} (ha : D.Valid a) (hr : ¬ Repeated a.1) :
     a.2 ⊆ univ \ support (through a) ∧ simple (support (through a)) a.2 = a := by
   have h (e : Box n) : a.1 e ≤ 1 := le_of_not_gt fun he => hr ⟨e,he⟩
@@ -219,14 +251,15 @@ theorem simple_of_not_repeated {a : Marking n} (ha : D.Valid a) (hr : ¬ Repeate
 
 variable {K : Type} [CommRing K]
 
-/-- The signed contribution of a marking with an arbitrary weight W
-depending on its total margins and occupied through endpoints. -/
+/-- The signed term (−1)^{|P|} · W(∂T, #V(supp(T − 1_P))) of a marking (T,P), for a weight W
+of the total margins and of the number of rows and columns met by the through table. -/
 def signedTerm (W : Margins n → ℕ → K) (a : Marking n) : K :=
   (-1) ^ a.2.card * W (boundary a.1) (vertices (support (through a)))
 
 open Classical in
-/-- Cancellation of all repeated tables. The choice of edge is a
-function of T, so interchanging the two labels gives the same pair. -/
+/-- For every weight W, the signed terms of the valid markings with a repeated box sum to
+zero. The partner map is a sign-reversing involution on these markings that preserves ∂T and
+the support of the through table. -/
 theorem repeated_sum_zero (W : Margins n → ℕ → K) :
     ∑ a ∈ D.markings with Repeated a.1, signedTerm W a = 0 := by
   apply sum_involution (fun a _ => partner a)
@@ -243,8 +276,11 @@ theorem repeated_sum_zero (W : Margins n → ℕ → K) :
   · exact fun a _ => partner_partner a
 
 open Classical in
-/-- The bounded signed sum reduces to the faces of any triangulation
-and the subsets of their complements. W may select a single total margin. -/
+/-- For every weight W, the signed terms of the valid markings sum to
+    Σ_{G ∈ D} Σ_{P ⊆ E∖G} (−1)^{|P|} · W(∂(1_P + 1_G), #V(G)).
+The markings with a repeated box cancel, and the others are the markings (1_P + 1_G, P) with G
+a face and P disjoint from G. A weight W supported on a single value of ∂T gives the identity
+in one fibre of total margins. -/
 theorem sum_eq_faces (W : Margins n → ℕ → K) :
     ∑ a ∈ D.markings, signedTerm W a =
       ∑ G ∈ D.faces, ∑ P ∈ (univ \ G).powerset,

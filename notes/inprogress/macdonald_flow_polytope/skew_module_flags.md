@@ -135,7 +135,7 @@ take $s\ge\max_j h_j$ as well. These constructions use the cleared
 numerator of a single word, formula (2), before the endpoint factors are
 applied. Compare Mickler, *Macdonald Littlewood–Richardson coefficients
 via congruences*, working copy `hidden_structure_2/wall_factorization_2.tex`
-of the companion research repository, Git blob
+of the companion research repository, version of 7 December 2026, Git blob
 `0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`: §3.3 (`subsec:kernels`) and
 §4 (`sec:triangulations`) in the PDF compiled from that blob. The
 triangulation average there (`subsec:triaverage`) is not used here.

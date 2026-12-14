@@ -376,8 +376,9 @@ direct slots of b (`maskShift`). The direct slots then act on the
 generators as exterior generators, as in Theorem 1 of
 `notes/inprogress/macdonald_flow_polytope/one_vertex_resolution.md`, §1. The
 condition compares lists of generators before alternating signs are
-taken. It applies also to the lists obtained by adding identity pairs
-in `notes/inprogress/macdonald_flow_polytope/stabilization.md`, §3. -/
+taken. It applies also to the lists obtained by adding identity pairs, that is,
+direct summands A(−a) → A(−a) with identity differential, in
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §3. -/
 def ExteriorLabels {F : FreeTerms} (L : Labelling μ ν lam F) : Prop :=
   ∃ base : Margins (growingColumns ν lam) → Multiset (ℕ × Weight),
     ∀ b ∈ fibres μ ν lam,
@@ -500,7 +501,7 @@ T = ((2,1),(2,1);(3,2,1)) in
 Section 9 of that note specifies the grouping by fibres for several
 positions. The written proof in
 `notes/inprogress/macdonald_flow_polytope/stabilization.md`, §§3–5,
-adds contractible pairs and permits maps between different labels.
+adds identity pairs and permits maps between different labels.
 After `ambientSpaceTheorem_holds`, the Lean implication
 `flowResolutionConjecture_of_freeDiagrams` still requires
 `GradedResolutionTheorem` and `FreeDiagramFormula`. -/

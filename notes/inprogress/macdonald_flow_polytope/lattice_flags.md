@@ -475,7 +475,8 @@ the common sites in the family where the flag is unique.
 For comparison, Mickler, *Macdonald Littlewood-Richardson coefficients
 via congruences* (unpublished manuscript,
 `hidden_structure_2/wall_factorization_2.tex` in the companion research
-repository, blob `0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`),
+repository, version of 7 December 2026, blob
+`0c766efe5fd62ec886e7a796b6f7aebf3c27cf9e`),
 `thm:wallfacttri` and `rem:wallgeometry`, obtains the simple wall from
 the projected star of a triangulation. Here the double star specifies
 linear equations on a dual matrix. The proof gives the common factors

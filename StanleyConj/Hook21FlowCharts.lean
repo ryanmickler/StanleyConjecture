@@ -3,10 +3,26 @@ import StanleyConj.Hook21FlowStaircase
 /-!
 # Staircase charts for lattice walls
 
-For a prescribed lattice box b we order the rows and columns to place
-b at the first row and last column. Its link is then the simplex on the
-other boxes of its row and column. We use this chart to prove Mickler's
-wall factorization. All indices concern the lattice diagram.
+The boxes of the n × n lattice square are the pairs (i, j) of a sink i and a
+source j (`Box`). For permutations a and c of the indices, a set S of boxes
+satisfies the staircase condition in the orders a, c if S contains no two
+boxes (a i, c j) and (a k, c l) with i < k and l < j. These sets are the
+faces of a triangulation of Mickler's cone ∇ₙ, in the sense of
+`Hook21FlowTriangulation`, obtained from the staircase triangulation
+(`staircase`) by permuting rows and columns.
+
+For a prescribed box b we choose the orders so that b is in the row of index
+zero and the column of index n − 1. A face through b then consists of b and
+an arbitrary set of other boxes of its lattice row and column. These boxes
+form the window W_b ∖ {b} of Mickler's double star W_b at b (`def:triwall`),
+and the Lean name of the window is `arms b`. `Hook21FlowWall` uses this chart
+to prove Mickler's wall factorization. The construction of the chart is ours.
+All indices refer to the lattice square, not to a physical diagram.
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via
+congruences*, unpublished manuscript `hidden_structure_2/wall_factorization.tex`,
+version of 5 September 2026 (Git blob `01e14a87271fab179fea2e302f5acce9b64ee76a`,
+commit `340f07f6`), `eq:cone` and `def:triwall`.
 -/
 
 noncomputable section
@@ -15,12 +31,16 @@ open Finset
 namespace MacdonaldFlow.Hook
 variable {n : ℕ}
 
-/-- The staircase condition in independently permuted row and column orders. -/
+/-- The staircase condition in the row order a and the column order c: S contains
+no two boxes (a i, c j) and (a k, c l) with i < k and l < j. -/
 def OrderedFace (a c : Equiv.Perm (Fin n)) (S : Finset (Box n)) : Prop :=
   ∀ i j k l : Fin n, i < k → l < j → (a i,c j) ∈ S → (a k,c l) ∉ S
 
-/-- The unique table of overlaps in arbitrary orders. Permuting the
-indices preserves every sum in the margin equations. -/
+/-- For any row and column orders a, c and any m in the real cone ∇ₙ, there is a
+unique nonnegative table T whose row and column sums are m and whose support
+satisfies the staircase condition in the orders a, c. The proof permutes the
+entries of m, applies the partition property of the staircase triangulation and
+permutes back. Permuting the indices preserves every row and column sum. -/
 theorem ordered_partition (a c : Equiv.Perm (Fin n)) (m : Pair n ℝ) (hm : InCone m) :
     ∃! T : Box n → ℝ, (∀ e, 0 ≤ T e) ∧ OrderedFace a c (support T) ∧ boundary T = m := by
   classical
@@ -59,7 +79,8 @@ theorem ordered_partition (a c : Equiv.Perm (Fin n)) (m : Pair n ℝ) (hm : InCo
     simp [← h]
 
 open Classical in
-/-- The staircase triangulation with independently chosen orders. -/
+/-- The triangulation of ∇ₙ whose faces are the sets of boxes that satisfy the
+staircase condition in the orders a, c. -/
 def orderedStaircase (a c : Equiv.Perm (Fin n)) : Triangulation n where
   faces := univ.filter (OrderedFace a c)
   subface := by
@@ -70,12 +91,16 @@ def orderedStaircase (a c : Equiv.Perm (Fin n)) : Triangulation n where
     intro m hm
     simpa only [mem_filter,mem_univ,true_and] using ordered_partition a c m hm
 
-/-- The lattice row and column through b, with b itself omitted. -/
+/-- The window at b: the boxes of the lattice row and column of b other than b.
+Together with b they form Mickler's double star W_b (`def:triwall`). -/
 def arms (b : Box n) : Finset (Box n) :=
   univ.filter fun e => e ≠ b ∧ (e.1 = b.1 ∨ e.2 = b.2)
 
-/-- A face through the chosen corner is the corner together with any
-subset of its two arms. In this chart the link has no further constraints. -/
+/-- For every lattice box b there is a triangulation D of ∇ₙ in which a set G of
+boxes containing b is a face exactly when G ∖ {b} lies in the window at b. The
+triangulation is the staircase triangulation in orders that put b in the row of
+index zero and the column of index n − 1. In these orders no box outside the row
+and column of b shares a face with b. -/
 theorem corner_chart (b : Box n) : ∃ D : Triangulation n, ∀ G : Finset (Box n),
     b ∈ G → (G ∈ D.faces ↔ G.erase b ⊆ arms b) := by
   classical

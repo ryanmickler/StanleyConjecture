@@ -21,8 +21,11 @@ prescribed by the flows in that fibre. Section 1 gives the definitions.
    [`MacdonaldFlow.Cone.hasFlowResolution_iff_integralFibres`](../../../StanleyConj/MacdonaldFlowCriterion.lean).
    The version for all triples is
    [`MacdonaldFlow.Cone.flowResolutionConjecture_iff_integralFibres`](../../../StanleyConj/MacdonaldFlowCriterion.lean).
-   The proof adds two-term identity complexes to a given resolution
-   (§§2–3). It uses no support hypothesis and gives no minimal resolution.
+   The proof adds identity pairs to a given resolution (§§2–3). An
+   identity pair is a direct summand consisting of two free generators of
+   equal shift in adjacent homological degrees, with the identity as
+   differential. The proof uses no support hypothesis and gives no
+   minimal resolution.
 2. **Reduction to two hypotheses. Lean proof.**
    [`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)
    deduces the conjecture from `AmbientSpaceTheorem`,
@@ -427,7 +430,7 @@ All declarations below are in the namespace `MacdonaldFlow`.
 
 | Module | Result |
 | --- | --- |
-| [MacdonaldFlowStabilization](../../../StanleyConj/MacdonaldFlowStabilization.lean) | `FreeTerms.Pair.resolution` adds one two-term identity complex. `FreeTerms.prescribe_profiles` realizes arbitrary lists of generators away from one label. |
+| [MacdonaldFlowStabilization](../../../StanleyConj/MacdonaldFlowStabilization.lean) | `FreeTerms.Pair.resolution` adds one identity pair. `FreeTerms.prescribe_profiles` realizes arbitrary lists of generators away from one label. |
 | [MacdonaldFlowSaturation](../../../StanleyConj/MacdonaldFlowSaturation.lean) | `Cone.exists_saturated` gives the saturated fibre of §3. |
 | [MacdonaldFlowReduction](../../../StanleyConj/MacdonaldFlowReduction.lean) | `Cone.hasFlowResolution_of_expansion` constructs the labelled resolution from the ordinary resolution, the ambient identity and the signed lists. `Cone.flowResolutionConjecture_iff` states the resulting equivalence for all triples. |
 | [MacdonaldFlowRouting](../../../StanleyConj/MacdonaldFlowRouting.lean) | `Cone.fibreSum_eq_routingSum` proves the mask factor of §2. |

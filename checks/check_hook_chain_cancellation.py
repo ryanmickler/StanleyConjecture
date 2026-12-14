@@ -1,10 +1,25 @@
-"""Check the hook cancellation on the conormal complex reduced at the origin.
+"""Check the repeated-edge cancellation of hook_chain_cancellation.md.
 
-Run python3 -B checks/check_hook_chain_cancellation.py. Standard library only.
-For n=2,3 build every feasible strand of the complex in one_vertex_resolution.md
-§§3, 4 and 7. Cancel the Euler contraction pairs and then the repeated entries.
-Check d² before and after, and compare the Tor ranks for every margin and form
-degree. Count the remaining free terms for n=2,...,5 by staircase faces.
+Run python3 -B checks/check_hook_chain_cancellation.py from the repository root.
+It uses the standard library and the sibling script
+check_flow_plucker_resolution.py, which supplies flow_tor.
+
+For n = 2, 3, every feasible vector of total margins and every form degree
+0 <= p <= 2n - 1, build the conormal complex reduced modulo the variables, in
+the logarithmic form of the Euler contraction model of one_vertex_resolution.md,
+§7. Cancel the Euler contraction pairs, then the repeated-edge pairs of the
+staircase matching with the corrected differential of §3 of the note. Check
+that d² = 0 at each stage, that each matched entry is a signed unit and that
+every other deletion from an upper member into a lower member raises the
+staircase cost. Compare the homology ranks, which give the Tor of the conormal
+ring L, with the ranks before the repeated-edge cancellation for n = 2 and with
+flow_tor for n = 3. Check that the retained generators agree with the counts by
+staircase faces, and check the example of §5 of the note. For n = 2, ..., 5
+print the counts by staircase faces.
+
+On 14 December 2026 the run reported 8 and 8,614 cancelled pairs of flows,
+Tor of total dimension 36 and 2,176 in homological degrees 0 to n², and
+1,480 changed retained columns at n = 3.
 """
 
 from collections import Counter, defaultdict

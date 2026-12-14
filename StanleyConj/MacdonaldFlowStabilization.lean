@@ -1,10 +1,10 @@
 import StanleyConj.MacdonaldFlowResolution
 
 /-!
-# Adding contractible pairs to a graded free resolution
+# Adding identity pairs to a graded free resolution
 
-This module adds a direct summand 0 → A(−a) → A(−a) → 0, with identity
-differential, in homological degrees d + 1 and d, to a finite graded free
+This module adds an identity pair, the direct summand 0 → A(−a) → A(−a) → 0 with
+identity differential in homological degrees d + 1 and d, to a finite graded free
 resolution of ℂ[z_σ]/I, where A = ℂ[z_σ] and a is a weight. The result is again
 a resolution of ℂ[z_σ]/I (`MacdonaldFlow.FreeTerms.Pair.resolution`). Repeating
 this with labelled generators gives a resolution in which the generators with
@@ -28,7 +28,7 @@ resolution nonminimal.
 ## Main results
 
 * `MacdonaldFlow.FreeTerms.Pair.resolution`: the direct sum of a resolution with
-  the identity complex A(−a) → A(−a) in degrees d + 1 and d is a resolution of
+  the identity pair A(−a) → A(−a) in degrees d + 1 and d is a resolution of
   the same quotient. The augmentation is zero on the new summand.
 * `MacdonaldFlow.FreeTerms.Pair.profile_label`: if the new generator in degree d
   has label b and the new generator in degree d + 1 has label c, then the profile
@@ -214,7 +214,7 @@ theorem mem_diff (i : ℕ) (γ : Weight)
   · rintro ⟨z, rfl⟩
     exact ⟨_, diff_join d a D i γ z⟩
 
-/-- The direct sum of a resolution of ℂ[z_σ]/I with the identity complex
+/-- The direct sum of a resolution of ℂ[z_σ]/I with the identity pair
 A(−a) → A(−a) in degrees d + 1 and d is a resolution of ℂ[z_σ]/I. The
 augmentation is zero on the new summand, also when d = 0. -/
 def resolution : Resolution w I (terms F d a) where
