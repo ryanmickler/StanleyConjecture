@@ -363,6 +363,8 @@ import StanleyConj.Hook21FlowStaircase
 import StanleyConj.Hook21FlowGeometry
 import StanleyConj.Hook21FlowTangent
 import StanleyConj.Hook21FlowCancellation
+import StanleyConj.Hook21FlowMatching
+import StanleyConj.Hook21FlowRetraction
 import StanleyConj.Hook21FlowMeszaros
 import StanleyConj.Hook21FlowSeries
 import StanleyConj.Hook21FlowCharts

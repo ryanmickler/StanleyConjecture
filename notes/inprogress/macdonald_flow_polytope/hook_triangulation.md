@@ -374,12 +374,13 @@ cited inputs `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
 and `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The polytope,
 lattice, wall and pairing proofs are independent of both.
 
-**Open question.** Can one realize the pairings of §3 by cancelling
-summands in a graded free resolution of the actual cone? The
-involution preserves the weight and reverses the sign. A lift would
-also need compatible maps between adjacent homological degrees and
-a proof that cancelling them preserves exactness. The
-[written hook resolution](hook_resolution.md) is a separate result.
+**Chain cancellation.** For a regular triangulation the
+[repeated-edge cancellation in the hook resolution](hook_chain_cancellation.md)
+lifts §3 to a choice of free resolution of the actual cone.
+The corrected differential includes paths through matched generators.
+Lean proves the matrix and homotopy statements. The geometric lift
+uses the written hook resolution. The general case without a
+maximizing cost remains open.
 
 ## 7. Exact finite check
 

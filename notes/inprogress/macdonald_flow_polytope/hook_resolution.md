@@ -15,6 +15,11 @@ proves the signed character identities and the cancellation to open
 faces in Lean. Its k counts the ones in the first input. The resolution
 and the maps below remain a written proof.
 
+For a regular triangulation of Mickler's cone, the
+[chain cancellation note](hook_chain_cancellation.md) identifies a
+specific set of simultaneous unit cancellations in this resolution.
+The generator counts and pointwise identities below precede them.
+
 **Theorem.** Assume $\nu$ is nonempty. In the ambient representation
 $𝒱_1$ of the [ambient theorem, (6)](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
 the coordinate ring of the scheme-theoretic union tangent cone

@@ -179,6 +179,9 @@ directly from operations on flows remains open in general. The
 - [The hook polytope and Mickler's lattice sum](inprogress/macdonald_flow_polytope/hook_triangulation.md)
   gives the bounded region, cancellation to open faces, wall products
   in Mészáros variables and the pivot completion for $(2,1^k)$.
+- [Cancelling repeated lattice edges](inprogress/macdonald_flow_polytope/hook_chain_cancellation.md)
+  proves simultaneous cancellation for regular triangulations and gives
+  the corrected differential in the hook resolution.
 - [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
   triple with first input $(2,1^{k-2})$. For nonempty second input, §7 proves
   Cohen–Macaulayness and gives the minimal length $n^2+k$ in the flow ambient

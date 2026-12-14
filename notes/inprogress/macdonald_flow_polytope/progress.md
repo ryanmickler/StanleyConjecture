@@ -1226,10 +1226,71 @@ for module in StanleyConj/Hook21Flow*.lean StanleyConj.lean; do
 done
 ```
 
-The involution proves cancellation of characters. Realizing these
-cancellations by compatible maps of graded free modules remains open.
-The comparison with physical Stanley diagrams would also require the
-separate exterior factor, observer factor and residual unit.
+## Cancellation in the hook resolution on 14 December 2026
+
+**Branch and inputs.** Local work on `codex/macdonald-flow-polytope`
+after `b08898b`. The new [proof note](hook_chain_cancellation.md)
+uses the repeated-edge matching of the
+[hook comparison](hook_triangulation.md) and the written
+[hook resolution](hook_resolution.md). The latter and the
+[one-vertex resolution](one_vertex_resolution.md) are the inputs
+for the differential and geometry.
+
+**Result.** For regular triangulations, including every staircase,
+the matched terms in the conormal resolution split simultaneously.
+The proof applies to all supported hooks by the two extensions, the
+three-column regular section and the smooth constructions. It applies
+to the original form labels, with the strict-degree corrections
+treated separately. Simple deletion fails already at three columns.
+The comparison with physical Stanley diagrams still requires the
+exterior factor, observer factor and residual unit.
+
+**Lean scope.** `StanleyConj/Hook21FlowMatching.lean` proves
+invertibility from the support and unit conditions and verifies
+the cost for the staircase. `StanleyConj/Hook21FlowRetraction.lean`
+proves the corrected square-zero identity and homotopy retraction on
+the total module. `Hook21FlowStaircase` now exposes
+`MacdonaldFlow.Hook.entries_of_prefix` for reuse. The umbrella imports
+both new modules. The geometric verification of the matrix hypotheses
+for the conormal complex and the application to the actual union cone
+are written proofs.
+
+**Checks.** `lake build` passed with 10,468 jobs. Kernel replay passed
+for the three affected modules and the umbrella. `bash scripts/audit.sh`,
+`bash tools/check_layers.sh` and `python3 -B scripts/sorry_report.py --strict`
+on the saved build log passed with no new admission. The declarations
+below have only `propext`, `Classical.choice` and `Quot.sound` and no
+transitive admissions. The proof does not use Claim K.
+
+```sh
+{
+  sed '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+  for name in \
+    staircase_maximizes \
+    Upper.deletes \
+    Triangulation.Maximizes.strict \
+    Triangulation.Maximizes.matched_det \
+    Triangulation.Maximizes.matched_isUnit \
+    Cancellation.reduced_apply \
+    Cancellation.retract \
+    Triangulation.Maximizes.matched_retraction
+  do
+    printf '#print axioms MacdonaldFlow.Hook.%s\n#sorry_deps MacdonaldFlow.Hook.%s\n' "$name" "$name"
+  done
+} | lake env lean --stdin
+```
+
+`python3 -B checks/check_hook_chain_cancellation.py` tested every
+feasible total and form degree at two and three columns over the
+rationals. In the conormal complex the 40 and 112,052 cancellations
+preserved all homology ranks. The three-column check also verified
+the correction of [§5](hook_chain_cancellation.md#5-why-deleting-rows-and-columns-fails).
+At four and five columns the check used face counts only.
+
+**Next step.** For triangulations without a maximizing cost, test
+invertibility of the matched blocks by total margins and form degree.
+For the staircase, determine which further cancellations explain
+the gap between the retained generators and minimal Tor.
 
 ## Blockers and pending checks
 

@@ -130,7 +130,7 @@ theorem sum_rectangle {T : Box n → ℝ} (ht : ∀ e, 0 ≤ T e)
       h ⟨a,b,mem_Iic.mp ha,lt_of_not_ge (mt mem_Iic.mpr hb),hp⟩) (ht _)
 
 /-- Equality of all cumulative sums determines the entries. -/
-private theorem recover {f g : Fin n → ℝ}
+theorem entries_of_prefix {f g : Fin n → ℝ}
     (h : ∀ i, ∑ a ∈ Iic i, f a = ∑ a ∈ Iic i, g a) (i : Fin n) : f i = g i := by
   induction i using WellFoundedLT.induction with
   | ind i ih =>
@@ -159,9 +159,9 @@ def staircase (n : ℕ) : Triangulation n where
     refine ⟨overlap m,⟨ht,mem_filter.mpr ⟨mem_univ _,hs⟩,hb⟩,?_⟩
     rintro T ⟨ht',hs',hb'⟩
     funext ⟨a,b⟩
-    apply recover (f := fun j => T (a,j)) (g := fun j => overlap m (a,j)) _ b
+    apply entries_of_prefix (f := fun j => T (a,j)) (g := fun j => overlap m (a,j)) _ b
     intro j
-    apply recover (f := fun i => ∑ d ∈ Iic j, T (i,d))
+    apply entries_of_prefix (f := fun i => ∑ d ∈ Iic j, T (i,d))
       (g := fun i => ∑ d ∈ Iic j, overlap m (i,d)) _ a
     intro i
     rw [sum_rectangle ht' (mem_filter.mp hs').2, sum_rectangle ht hs,hb,hb']
