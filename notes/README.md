@@ -134,6 +134,10 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   the parts of the tangent cone where a one-parameter subgroup has positive or negative
   weights. The rank bound has a Lean proof. The note also records further research on
   positivity.
+- [The chambers for C = 2](geometric_symmetries/c2_chambers.md): the chambers of the
+  Plücker frame of ((2,1),(2,1);(3,2,1)), and a rule that gives their Stanley expansions
+  from the Petersen graph on the ten boxes. Exact computation in the 912 chambers reached
+  from six representatives. No written proof, not in Lean.
 
 ## Macdonald flow polytopes and the geometry of the union
 
