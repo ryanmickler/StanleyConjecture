@@ -194,9 +194,10 @@ this geometrization. By his theorem, the class of the union correspondence induc
 product of symmetric functions, so each Littlewood–Richardson coefficient should be an
 invariant of the correspondence at the torus-fixed point of its triple
 ([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). With
-it these examples became one construction, described next, in which KTT factorization also
-has a geometric form. After the window factor is removed, its tangent cones give the cone
-over Gr(3,6) for $T_\star$ and the matrix varieties for $\nu=(2,1^k)$.
+it these examples became one construction, described next. After the window factor is
+removed, its tangent cones give the cone over Gr(3,6) for $T_\star$ and the matrix varieties
+for $\nu=(2,1^k)$. We conjecture that KTT factorization also has a geometric form there
+(GKTT, stated in [the next section](#the-geometry-the-union-correspondence)), which is open.
 
 ## The geometry: the union correspondence
 
