@@ -24,6 +24,11 @@ says that $g_{\mu\nu;\lambda}$ is a polynomial in $\alpha$ with nonnegative inte
 coefficients. Lean proves it when $\nu=(2,1^k)$, for every $k\ge 0$ and all $\mu$ and
 $\lambda$, with no admitted results
 (`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`).
+This family contains triples with every positive value of the Littlewood–Richardson
+coefficient $c^\lambda_{\mu\nu}$ of Schur functions. For example,
+$c^\lambda_{\mu\nu}=n-1$ for $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and
+$\lambda=(n,\dots,1)$. To our knowledge, it is the first infinite family of triples with
+$c^\lambda_{\mu\nu}>1$ for which Conjecture 8.3 has been proved.
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19))
@@ -36,8 +41,7 @@ $\nu=(2,1^k)$, assuming five published theorems
 (`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
 
 **Stanley's Conjecture 8.5** ([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36))
-concerns the triples whose Littlewood–Richardson coefficient $c^\lambda_{\mu\nu}$ for Schur
-functions is one. A box with arm $a$ and leg $\ell$ has the upper hook $(a+1)\alpha+\ell$
+concerns the triples with $c^\lambda_{\mu\nu}=1$. A box with arm $a$ and leg $\ell$ has the upper hook $(a+1)\alpha+\ell$
 and the lower hook $a\alpha+\ell+1$. The conjecture says that if $c^\lambda_{\mu\nu}=1$,
 then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of $\mu$, $\nu$ and
 $\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves it for all such

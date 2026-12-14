@@ -467,6 +467,12 @@ invariance of the full Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S
 
 **Proved without admissions.** For every `μ`, `λ` and `k ≥ 0`, the integral pairing
 `⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+When $\lambda/\mu$ is a vertical strip in $n$ columns, the Littlewood–Richardson coefficient
+is $c_{T}=n-1$, and otherwise $c_{T}\le 1$ (see [the hook matrix cone](notes/geometric_symmetries/hook_matrix_cone.md)).
+The family therefore contains triples with every positive value of $c_{T}$, for example
+$\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and $\lambda=(n,\dots,1)$ with $c_{T}=n-1$. To our
+knowledge, it is the first infinite family of triples with $c_{T}>1$ for which Conjecture 8.3
+has been proved.
 The [theorem](StanleyConj/Hook21Combined.lean#L37)
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
 uses only the higher-multiplicity part of the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family).
