@@ -44,6 +44,10 @@ alone specifies an alternating character. A resolution with the
 individual Macdonald weights and only the original bounded flow
 labels, without stabilization, remains open in capacity two.
 
+**Four columns.** The [four-column calculation](four-columns.md)
+determines the corresponding ideal through degree three.
+The collision contributes 52 minimal cubics beyond the quadrics.
+
 ## 1. Three tall columns and two roots
 
 We use the written proof in `62e77ad:notes/bdd_two_column_germ.md`,

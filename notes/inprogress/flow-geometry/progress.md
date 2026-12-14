@@ -237,3 +237,35 @@ For general shapes the relative board construction still needs
 scheme relations. Recovering them from the bounded flow weights
 and constructing the prescribed maps without stabilization are
 open questions.
+
+## Four tall columns through degree three
+
+**13 December 2026. Paused at Ryan's request.** The
+[four-column calculation](four-columns.md) and
+`tools/check_flow_four_columns.py` are the new files in this
+effort. We use the same two-root coordinates as the three-column
+proof at `e453678`, with the transpose convention specified
+in the new note. For a supported capacity-two input and a
+vertical strip with four growing columns each gaining at least
+two cells, the residual cone in 70 variables has 184 minimal
+quadrics, 52 minimal cubics and 1,448 linear syzygies on the
+quadrics. Equations (2) and (3) describe the cubic generators.
+
+~~~sh
+python3 -B tools/check_flow_four_columns.py
+~~~
+
+The exact comparison of equation spaces passed in all 10, 72 and
+386 representative weight blocks in degrees one through three.
+It includes every possible higher correction at the tested
+weights. The local Markdown checks covered `source_math`, inline
+lengths, display spacing, braces, local links, anchors and cited
+Git objects. No Lean code, admissions, push or GitHub preview
+were involved.
+
+The calculation uses the local determinant germ, the two-root
+parametrization and the one-root scheme ideal cited in the note.
+We have not proved generation in higher degrees, determined the
+depth or completed the four-column resolution. If work resumes,
+the first question is whether degree four requires any further
+minimal generators.
