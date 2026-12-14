@@ -12,6 +12,10 @@ the same family of flag complexes works for every first input.
 Conversely, the pairings determine the extracted coefficients of
 all the full words by a change of basis.
 
+See the [illustrated guide](guide.md) for the three corners and the
+[hook resolution](hook-resolution.md) for the family with one
+intermediate vertex.
+
 The scheme and complex comparisons are written proofs. Lean proves the
 equivalence of the finite chain and flag data and the square count.
 Section 7 gives exact tests and the remaining comparison with the union

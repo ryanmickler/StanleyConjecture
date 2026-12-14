@@ -15,6 +15,13 @@ sequences. The [checker](../tools/check_flow_plucker_resolution.py)
 recovers the characters before comparing them with the published
 resolution of the Plücker cone.
 
+**Further result.** The [resolution for the entire hook family](inprogress/flow-geometry/hook-resolution.md)
+extends this argument to all supported triples with first input
+$(2,1^{k-2})$ of size k. At four or more columns
+of a vertical strip it uses the scheme filtration instead of the
+regular section. The [illustrated guide](inprogress/flow-geometry/guide.md)
+explains how the polytope enters.
+
 The construction of the complex works for every number $n\ge2$
 of columns in the one-vertex problem. In that generality it resolves
 a regular section of the hook germ. It computes the K-polynomial of
