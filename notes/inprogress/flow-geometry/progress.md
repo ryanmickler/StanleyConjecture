@@ -98,3 +98,56 @@ complexes for different words. The next step is to vary the
 commuting pair and compare the flag pushforwards on the transverse
 slice to the cyclic module graph in §7. The two-chain example in
 §6 requires retaining nonreduced structure.
+
+## Hook resolution at `6991f6f10c83cd157ed7f27f3c504a21525c4ff3`
+
+The [illustrated guide](guide.md) compares the algebraic,
+combinatorial and geometric calculations on the three corners.
+The [hook construction](hook-resolution.md) resolves the actual
+scheme-theoretic cone for $\mu=(2,1^{k-2})$ on ordinary Schur
+support, including a separate argument for the diagonal. This
+effort also owns `tools/check_flow_hook_resolution.py` and the
+scope update in `notes/macdonald_flow_resolution.md`.
+
+For vertical strips in four or more columns use (2)–(4) of
+the new proof. The determinant layer and the pivot ideal supply
+two Koszul complexes and their extension maps. This uses the
+scheme ideal in [the strip calculation](../../strip_gsg.md), §4.
+The three-column lift works at arbitrary heights. At two columns
+the circular determinant becomes a linear pivot equation. With one
+horizontal adjacency the rank-one evaluation of the flow complex
+gives the normal equations. In these smooth cases the strict
+ordinary label convention may require extra identity pairs.
+Cancelling units gives length $n^2+k$ in the flow ambient space,
+where n counts the growing columns. The shorter complex need
+not retain all labels.
+
+The proof uses `b14e0a0:notes/bdd_hook_germ.md`, §§2–5 and the
+one-vertex conormal resolution in the earlier note. It identifies
+normal characters by the germ calculation independently of Claim K.
+These are written results. This update makes no Lean changes and
+introduces no admissions. The existing two Haiman inputs to the
+general ambient comparison are listed above.
+
+~~~sh
+PYTHONPATH=tools python3 -B -c 'import check_flow_tangent_cone as c; c.check_example()'
+sage -python -B tools/check_flow_hook_resolution.py --columns 5 --size 13
+~~~
+
+The independent Plücker check passed in 865 terms. The SageMath
+10.9 run passed the 884 symbolic comparisons in (7), 13,427
+nonempty-input candidates and 371 diagonal candidates through
+output size 13. Of these 5,795 and 12 respectively were supported.
+The ambient character checks passed at every supported triple.
+The graded numerators agreed with the ideals for two through five
+columns. The extra two gradings and both ordinary extension
+identities passed for four and five columns. The large resolution
+matrices have not been generated. The local Markdown checks used
+`source_math` from `scripts/check_markdown_math.py`, checked
+display spacing, inline lengths, braces, links, heading targets
+and cited local Git objects. No push or GitHub preview was made.
+
+The next open comparison is the analogue of the two extensions
+for a second column of height two. Determine the scheme filtration
+before assigning complexes to the two elementary words. A match
+of alternating characters alone does not supply the extension maps.
