@@ -39,6 +39,12 @@ For a quick test of a proposed positivity argument, see the
 [sign change](#6-why-a-positive-count-at-fixed-through-margins-is-insufficient)
 and the [next steps for capacity two](#9-what-to-try-next).
 
+**Further result.** The [capacity-two construction](chessboard-resolution.md)
+uses relative chessboard complexes to resolve the tangent-cone ring.
+In the three-column case with a vertical strip and all heights at
+least two, the scheme equations eliminate 223 candidate pairs in
+degree three. This is a calculation of the lifted differential.
+
 ## 1. Which positivity would prove the conjecture?
 
 Let $T=(\mu,\nu;\lambda)$ with $k:=|\mu| > 0$,

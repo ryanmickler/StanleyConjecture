@@ -182,6 +182,13 @@ a chosen vertex. This gives a generalized chessboard complex.
 See [Flow polytopes and positivity](literature.md), §§5–7, for the
 two different rings, the signed formula and its limits.
 
+For a vertical strip with three growing columns of heights at
+least two and first input $(2,2,1^{k-4})$ of size k, the
+[capacity-two resolution](chessboard-resolution.md) identifies
+the two levels with Plücker averages and divided differences.
+The ordinary tangent cone requires 21 collision quadrics in
+addition to the 35 Plücker equations and their 35 derivatives.
+
 ## 3. Where K-theory enters
 
 Let Y be an invariant affine cone in a torus representation V

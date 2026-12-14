@@ -15,6 +15,13 @@ Segre syzygies. It gives a cubical resolution for the direct masks,
 a regular unimodular triangulation and exact tests of sign and
 log-concavity.
 
+The [capacity-two resolution](inprogress/flow-geometry/chessboard-resolution.md)
+gives the tangent-cone ideal and a free resolution for a vertical
+strip with three growing columns of heights at least two. It
+also describes the relative chessboard algorithm for the other
+shapes and identifies two copies of the hook syzygies for every
+tall vertical strip.
+
 The [correspondence](inprogress/flow-geometry/correspondence.md) compares
 the algebraic shift coefficients, the two combinatorial sums and the
 geometry of flags of the skew module. The general scheme and complex
