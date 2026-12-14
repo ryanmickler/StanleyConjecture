@@ -1587,9 +1587,7 @@ Definition 2.21) constructs it, starting from the staircase triple
 (\delta_C,(2,1^{C-1});\delta_{C+1}),\qquad \delta_r:=(r,r-1,\dots,1),
 ```
 
-whose Littlewood–Richardson coefficient is C. For C = 2 it is $T_\star$. We found the
-lattice by studying the relations between the hooks of these triples, following the method
-of *Hidden Structure*.
+whose Littlewood–Richardson coefficient is C. For C = 2 it is $T_\star$.
 
 ![The staircase triple with C = 3, its boxes labelled, and the 4 by 4 lattice of its boxes](docs/hook-lattice.svg)
 
@@ -1625,6 +1623,31 @@ $`\zeta^{\mathrm c}_j`$ are the zeta characters. In the indexing of the report o
 characters cited above, the torus of the triple acts on the entry in row i and column j of
 the matrix A defined below with the weight of $`M_{ij}`$ (Theorem 3.1 and Corollary 3.2 of
 the report).
+
+**Wall factorization.** Mickler found this lattice in work on the family $\nu=(2,1^k)$ from
+March to August 2026. The draft *Macdonald Littlewood–Richardson coefficients via
+subdivision algebra* (`macd.tex`, 2 August 2026) arranges the boxes of the staircase triple
+in the lattice and records that the exponents of the $`M_{ij}`$ form a matrix of tropical rank
+one. It proposes a formula for the core of the triple, the factor of the pairing that
+remains after the exterior and observer factors are removed. For Jack polynomials the core
+is $P_C$. The formula is built from the subdivision algebra of Mészáros (*Root polytopes,
+triangulations, and the subdivision algebra* I and II, Trans. Amer. Math. Soc. 363 (2011)).
+The manuscript *Wall factorization from a fractional subdivision* (`wall_factorization.tex`,
+14 August 2026) conjectures that for every triple of the family the core is, up to a
+monomial unit, a product of hooks on each of the $n^2$ lattice walls $`M_{ij}=1`$ and on the
+wall where the lower hook of the pivot box $p$ vanishes. It derives this factorization at
+each wall where the pivoted triple has Schur coefficient one and the hooks of its Jack
+diagram match those of a diagram of the triple, box by box, modulo the hook that vanishes on
+the wall. The derivation assumes
+[Mickler's pivot congruences](#macdonald-laurent-and-pivot-congruences) and the Macdonald
+form of Conjecture 8.5 for the pivoted triple. Lean now proves the pivot congruences, and
+the Macdonald form of Conjecture 8.5 up to its five cited results. The manuscript constructs
+a lattice factor in the variables $`x_{ij}=\eta M_{ij}/(1-M_{ij})`$, with $\eta=1-t/q$, and
+checks by computer that it has the required wall factorization at every lattice wall for
+n = 3, …, 6. The December version proves this (`wall_factorization_2.tex`, Theorem 5.1,
+using the triangulations of Theorem 4.18). *Hidden Structure* had treated $T_\star$ through
+all ten of its boxes, in the Petersen model. The lattice gives a description that is the
+same for every C.
 
 Now let n ≥ 4. Write a and b for the two pivot coordinates and A and B for n × n
 matrices. The matrix variety $Y_n$ is the closure of the set of points with $b\ne 0$,
