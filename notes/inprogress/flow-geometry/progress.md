@@ -151,3 +151,40 @@ The next open comparison is the analogue of the two extensions
 for a second column of height two. Determine the scheme filtration
 before assigning complexes to the two elementary words. A match
 of alternating characters alone does not supply the extension maps.
+
+## Flow polytope literature and tests at `d02ae0d2bea68f3737503883009722a25d11b4a9`
+
+The [survey](literature.md) and `tools/check_flow_literature.py`
+belong to this effort. The survey identifies the margin zonotope
+and gives a regular unimodular triangulation after return projection.
+The count remains log-concave along root directions. Its factorial
+normalization can fail to be Lorentzian. At fixed through margins
+the mask ideal has a cubical resolution, with a subgraph formula
+for its Betti numbers. At fixed total margins the level-zero mask
+and the boundary at one vertex give a generalized chessboard
+complex. Section 7 expresses the signed contribution in terms of
+shifted Segre modules with the inactive-vertex correction.
+
+These are written deductions and finite computations. The
+literature results and their hypotheses appear beside each use.
+No Lean declaration or admission changed. The two Haiman inputs
+above apply to the geometric interpretation. The counting and
+chessboard arguments are independent of those inputs.
+
+~~~sh
+python3 -B tools/check_flow_literature.py
+~~~
+
+All assertions passed. The ranges and counts are in §10.
+The script verified the marked Euler formula separately for each
+power and activity state, including 21,629 and 49,201 groups for
+the two capacity-two graphs on two columns. The local Markdown
+checks used `source_math`, checked display spacing, inline lengths,
+braces, local links, heading targets and cited Git objects.
+The work remains local. There was no GitHub preview.
+
+The sign change in §6 precludes a fixed sign on each through
+group in the cleared sum. Next compute the maps on homology
+when a mark is removed in the capacity-two formula, starting
+with at most three columns. Comparing these maps with those in
+a resolution of the actual tangent cone remains open.
