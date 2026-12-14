@@ -17,10 +17,18 @@ checks the following facts against the recorded data and stops if one fails.
   for every box v not in Gamma, plus 2 X_{N(g)} and X_{N[g]} for every g in Gamma, plus
   X_{u, v} for every edge uv of the graph obtained from the Petersen graph by replacing,
   for every g in Gamma, the three edges at g by the triangle on the neighbours N(g) of g.
-* A wall x_a + x_b = 0 of a chamber adds or removes the edge {a, b} of Gamma. The other
-  walls (|x_i| = |x_j|) join two chambers whose graphs are stars with four edges.
+* A wall x_a + x_b = 0 of a chamber, with a and b different from i, adds or removes the
+  edge {a, b} of Gamma. On the other walls (|x_i| = |x_j|) the index changes. They join a
+  triangle to a star with three edges, or two stars with four edges.
 * The representatives without an edge and with one edge g have the same X. Their
   expansions differ only at transversals that agree with X outside g and its neighbours.
+* The Weyl symmetry group (the 720 permutations of {0, ..., 5}, with or without the
+  complement of 3-subsets) maps the chamber of a weight w with Stanley expansion s to the
+  chamber of the transformed weight with the transformed expansion. For each of the 1440
+  elements and each representative weight, the transformed weight is generic, X is the
+  transversal on which the ten 3-subsets of the design of sign * d_i do not vanish, and the
+  rule above gives the transformed expansion. The transformed weights have 912 different
+  types, and the expansions are different for different types.
 
 The figures are typeset with pdfLaTeX in Latin Modern and exported with Poppler, as in
 scripts/render_stanley_honeycomb.py.
@@ -144,6 +152,53 @@ def check(data, boxes):
     assert all(f <= near for f, n in diff.items() if n)
     assert sum(1 for n in diff.values() if n) == 10 and sum(diff.values()) == 0
     return walls, index_walls, chambers, sorted(lab.values(), key=sorted), g, p["type"]["i"]
+
+
+def chamber_type(data, w):
+    """The type (i, sign, Gamma) of a frame weight (i from 0, edges from 1), or None."""
+    d = data["d_vectors"]
+    x = [sum(d[a][k] * w[k] for k in range(20)) for a in range(6)]
+    size = [abs(v) for v in x]
+    if any(x[a] + x[b] == 0 for a, b in combinations(range(6), 2)) or \
+            size.count(max(size)) != 1:
+        return None
+    i = size.index(max(size))
+    sign = 1 if x[i] > 0 else -1
+    gamma = frozenset(frozenset((a + 1, b + 1)) for a, b in combinations(range(6), 2)
+                      if i not in (a, b) and sign * (x[a] + x[b]) > 0)
+    return i, sign, gamma
+
+
+def check_orbits(data, boxes):
+    """Check the rule in every chamber reached from a representative by the symmetry group."""
+    subsets = [frozenset(s) for s in data["subsets"]]
+    index = {s: k for k, s in enumerate(subsets)}
+    full = frozenset(range(6))
+    d = data["d_vectors"]
+    sums = {}
+    for p in permutations(range(6)):
+        for dual in (False, True):
+            g = [index[full - image if dual else image]
+                 for s in subsets for image in [frozenset(p[a] for a in s)]]
+            for r in data["orbits"]:
+                w = [0] * 20
+                for k in range(20):
+                    w[g[k]] = r["weight20"][k]
+                t = chamber_type(data, w)
+                assert t is not None
+                i, sign, gamma = t
+                top = {k for k in range(20) if sign * d[i][k] == -1}
+                lab = labels(data, boxes, i)
+                image, switched = {}, Counter()
+                for vanishing, mult in r["cycle"]:
+                    van = frozenset(g[k] for k in vanishing)
+                    image[van] = mult
+                    switched[frozenset(lab[b] for b in boxes if (b[0] in van) != (b[0] in top))] += mult
+                assert expansion_by_rule(list(lab.values()), gamma) == switched
+                assert sums.setdefault(t, image) == image
+    assert len(sums) == 912
+    assert len({frozenset(s.items()) for s in sums.values()}) == 912
+    return len(sums)
 
 
 # Pentagon positions for the canonical graph of each type: 0 at the top, then clockwise.
@@ -300,6 +355,8 @@ def main():
     data, boxes = load()
     walls, index_walls, chambers, vertices, g, i = check(data, boxes)
     print("Checked the six recorded chambers:", dict(chambers), "(total", sum(chambers.values()), ")")
+    print("Checked the rule in the chambers of", check_orbits(data, boxes),
+          "types reached from the six by the 1440 symmetries")
     print("Walls per chamber that add or remove an edge:",
           {f"{a}->{b}": n for (a, b), n in sorted(walls.items())})
     print("Walls per chamber that change the index:",
