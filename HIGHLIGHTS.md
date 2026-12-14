@@ -137,7 +137,8 @@ Conjecture 8.5 holds.
 
 **The Petersen symmetry.** Most of that study concerned
 $T_\star=((2,1),(2,1);(3,2,1))$, the smallest triple with $c_{T}>1$ (here $c_{T}=2$). For two
-families of windows $W$ of $T_\star$, each with seven parameters, we fitted Stanley sums
+families of windows $W$ of $T_\star$, each with seven parameters
+([drawn below](#the-seven-parameter-window-families)), we fitted Stanley sums
 
 ```math
 g_W = F_W \sum_D c_D\,[D]_W
@@ -1180,7 +1181,8 @@ hooks, reversing the hook choices on the output throughout, and sum with the Pet
 multipliers to obtain the predicted integral pairing.
 
 **Exact computation.** In [`S6MicklerWindows.lean`](StanleyConj/S6MicklerWindows.lean)
-this is the row family with `(m₁,m₂,m₃,n₁,n₂,r₁,r₂) = (1,0,1,1,0,1,0)`.
+this is the [family with extra rows](#the-seven-parameter-window-families) with
+`(m₁,m₂,m₃,n₁,n₂,r₁,r₂) = (1,0,1,1,0,1,0)`.
 The [Sage check](checks/stanley_examples.py) reads the diagrams and hook choices
 from Lean. For this tuple and the all-zero tuple the predicted pairing
 agrees with both double Pieri and an independent calculation using Jack
@@ -1192,25 +1194,37 @@ Run `lake build StanleyConj.S6MicklerWindows` followed by
 This also checks the five Schur coefficients, the six-hook specialization,
 the pivot and the [rectangular window](#a-two-column-window).
 
-### The extra-row Petersen window family
+### The seven-parameter window families
 
-![An example from the extra-row family in French notation, with the longest rows at the bottom](docs/petersen-extra-row.svg)
+*Hidden Structure* states its seven-parameter identity for the union of two families of
+windows of $T_\star$ ([v1, Eq. (25), p. 8](https://arxiv.org/pdf/2605.10608v1#page=8)).
+The figure draws them as in the paper. On the left is the family with the extra row block
+$r_2$, and on the right the family with the extra column block $n_4$.
 
-The example sets `m₁, m₂, m₃, n₁, n₂, r₁, r₂` to `1`. Amber shows the added rows.
-Teal marks the cells with flip labels. The single Petersen vertex `b3~` flips
-`b3`, `c1`, and `c6` together.
+![The two seven-parameter window families of the Petersen triple, each drawn as the two inputs over the output in French notation](docs/window-families.svg)
+
+A row labelled by a parameter stands for that many rows, and a column labelled by a
+parameter for that many columns. The sand cells are the twelve boxes of $T_\star$, named as
+in [the 26-term sum](#micklers-26-term-petersen-sum). The blue and green cells are the
+exterior cells, with hook choices U and L. Their hooks give the exterior factor $F_W$, with
+the hooks of the output in the denominator. The grey cells have no factor. With every
+parameter equal to zero both families give $T_\star$, and the
+[window with 13 output boxes](#a-window-with-13-output-boxes) belongs to the first family.
 
 For arbitrary nonnegative parameters, set `w = n₁ + n₂ + 2` and `d = n₁ + 2`.
 In the table, `x^h` means `h` rows of width `x`, listed from bottom to top as drawn.
 
-| Partition | Row blocks, bottom to top |
-|---|---|
-| `μ` | `w^(r₂+1), d^m₂, (d−1)^(r₁+1), 1^m₁` |
-| `ν` | `2, 1^(r₂+r₁+1+m₃)` |
-| `λ` | `(w+1)^(r₂+1), d^(m₂+r₁+1), 1^(m₁+m₃+1)` |
+| Partition | Extra rows, row blocks from the bottom | Extra columns, row blocks from the bottom |
+|---|---|---|
+| `μ` | `w^(r₂+1), d^m₂, (d−1)^(r₁+1), 1^m₁` | `w, d^m₂, (d−1)^(r₁+1), 1^m₁` |
+| `ν` | `2, 1^(r₂+r₁+1+m₃)` | `2+n₄, 1^(r₁+1+m₃)` |
+| `λ` | `(w+1)^(r₂+1), d^(m₂+r₁+1), 1^(m₁+m₃+1)` | `w+n₄+1, d^(m₂+r₁+1), 1^(m₁+m₃+1)` |
 
-See [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean) for the shapes and the
-locations of the marked cells at arbitrary parameters.
+[`MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean) states the identity
+for both families, and [`windowShape` and `windowMarks`](StanleyConj/S6MicklerWindows.lean)
+give the shapes and the marked cells. Run `python3 scripts/render_window_family.py` from the
+repository root to draw the figure. The script first checks, for every choice of the
+parameters in {0, 1, 2}, that the drawn diagrams expand to the partitions in the table.
 
 ## Jack pairings with rectangular output
 
@@ -1596,6 +1610,13 @@ lattice has the box $b_0$ of the second input in the top-left corner, the boxes 
 with $i\ge 1$ of the output on and below the diagonal, and the boxes $a_{ji}$ of the first input above the
 diagonal, where they are written $\bar a_{ji}$. The four grey boxes are not in the lattice.
 The box $p$ is the pivot.
+
+This lattice, and the matrix of the Macdonald monomials of its boxes defined below, which
+has tropical rank one, led us to the matrix variety form of the union correspondence for
+these triples ([How the geometry was found](#how-the-geometry-was-found)). For n ≥ 4 it
+describes $`\mathrm{TC}_{T}`$, modulo its vertex, as the tangent cone at zero of the matrix
+variety $Y_n$ of points $(a,A,B,b)$ defined below, where $a$ and $b$ are the two pivot
+coordinates.
 
 For a box with arm $a$ and leg $l$ write $M:=q^{a+1}t^l$. The upper Macdonald hook of the
 box is $1-M$ and its lower hook is $1-tM/q$. Each lattice box $(i,j)$ has a monomial
