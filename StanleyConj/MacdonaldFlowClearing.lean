@@ -323,8 +323,8 @@ theorem comparisons_width (k R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ gro
 
 end Width
 
-/-- Remaining finite word comparisons. Only blocks that fit in the alphabet
-need attention. The empty word only requires the strip comparison. -/
+/-- Finite word comparisons restricted to blocks that fit the alphabet.
+`fittingWordComparisons_iff` reduces this to clearing nonempty words. -/
 def FittingWordComparisons (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : Prop :=
   0 < μ.length → μ.size + ν.size = lam.size → ν ≤ lam → ¬ ExcessOverlap ν lam (μ.colLen 1) →
     ∀ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ ≠ 0 →

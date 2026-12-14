@@ -120,8 +120,9 @@ difference-operator expansion (6). Both sides are finite. -/
 def ClearedWordIdentity (ν lam : YoungDiagram) (R s : ℕ) (κ : YoungDiagram) : Prop :=
   wordSum ν lam R s κ = pathSum (Xnode ν lam) (clearedProduct ν lam s) κ.rowLens 0
 
-/-- Open comparison between the residual strip shift and the mixed Pieri
-chain for one word. The empty word includes the vertical-strip evaluation. -/
+/-- Comparison between the residual strip shift and the mixed Pieri chain.
+For nested endpoints of size difference k and words of size at most k,
+`MacdonaldFlow.stripShiftIdentity` proves this including the empty word. -/
 def StripShiftIdentity (ν lam : YoungDiagram) (k R s : ℕ) (κ : YoungDiagram) : Prop :=
   pieriSum ν lam k R s κ =
     endpointB ν lam / endpointA ν lam *

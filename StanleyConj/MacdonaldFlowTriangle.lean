@@ -14,8 +14,10 @@ Their comparison with the pairing uses `FittingWordComparisons`.
 
 For a presentation of the scheme-theoretic cone, the change of ambient space
 follows from equality of the graded Hilbert functions. On Schur support the
-remaining scalar identity (8) is necessary and sufficient for the passage
-from the pairing formula (3) to the new cone formula (4).
+scalar identity (8) is necessary and sufficient for the passage from the
+pairing formula (3) to the new cone formula (4). The proof of (8) is in
+`MacdonaldFlowEndpointIdentity`. The shift evaluation and its comparison
+with the cone are in `MacdonaldFlowShiftCone`.
 -/
 
 noncomputable section
@@ -266,9 +268,9 @@ theorem Presentation.changeAmbient (A : Presentation μ ν lam)
     mul_right_comm]
 
 /-- Equation (8) after cross multiplication, using the full ambient Euler
-products of (7). All terms depend only on the three diagrams. This is an
-open character identity on supported triples, separate from the existence
-of a presentation and from the comparison of weights on the polytope. -/
+products of (7). All terms depend only on the three diagrams. For positive
+first input size on Schur support, `HasAmbientWeights.endpointIdentity`
+proves it from the prescribed ambient character. -/
 def EndpointIdentity (μ ν lam : YoungDiagram) : Prop :=
   macClaimKFactor μ ν lam * planeEuler (vtWts μ ν lam) =
     prefactor ν lam (μ.colLen 1) * coneMonomial μ * planeEuler (ambientWeights μ ν lam)
