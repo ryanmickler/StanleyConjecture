@@ -69,11 +69,98 @@ certifies membership. The number of such tables contributes no factor.
   times the physical node monomial of the margins. For positive k,
   matching sizes and $\nu\subseteq\lambda$,
   `macPair_eq_prefactor_mul_clearedNumerator` proves the second
-  equality under `FittingWordComparisons`. The remaining comparisons
-  are `ClearedWordIdentity` for nonempty words and `StripShiftIdentity`
-  for all relevant words. Both are required only in the absence of
-  excess overlap, for words with nonzero coefficient whose blocks fit
-  the growing columns.
+  equality under `FittingWordComparisons`. The theorem
+  `fittingWordComparisons_iff` reduces this condition to
+  `FittingClearedWords`. Only the clearing of nonempty words with
+  nonzero coefficient whose blocks fit the alphabet is required,
+  and only in the absence of excess overlap.
+
+## The strip shift and the cone
+
+The [strip theorem](../../../StanleyConj/MacdonaldFlowStripShift.lean)
+proves `stripShiftIdentity` for $\nu\subseteq\lambda$, size
+difference k and any word index $\kappa$ with $|\kappa|\le k$.
+It allows every overlap. We use `e8b6749:notes/bdd_shifts.md`,
+§§1–2, and `f8eca6e:notes/bdd_triple_kernel.md`, §5, with the
+physical columns in their original orientation.
+
+Keep the increasing list c of growing columns fixed throughout
+the computation. Write $p_i$ for the height in column $c_i$ of an
+intermediate diagram $\rho$. For $\beta:=q/t$ define
+
+~~~math
+\begin{aligned}
+b(a,l)&:=\frac{1-q^a t^{l+1}}{1-q^{a+1}t^l},\\
+H_c(\rho)&:=\prod_i\prod_{x\in\rho\text{ in column }c_i}
+  b(\mathrm{arm}(x),\mathrm{leg}(x)),\\
+P_c(\rho)&:=\prod_{i < j}\frac{\beta^{p_j}}
+  {\prod_{l=0}^{p_i-p_j-1}b(c_j-c_i,l)},\\
+D_c(\rho)&:=P_c(\rho)/H_c(\rho).
+\end{aligned}
+~~~
+
+Here $D_c$ denotes `Strip.boundary`. With $c_\nu$ and $c'_\lambda$
+the lower and upper hook products, `Strip.endpoint_ratio` gives
+
+~~~math
+\frac{B}{A}=(-1)^k c_\nu\,c'_\lambda\,\frac{D_c(\nu)}{D_c(\lambda)}.
+~~~
+
+The shift vector a represents $\rho$ when $a_i+p_i=L_i$ at each
+growing column and $\nu\subseteq\rho\subseteq\lambda$.
+
+1. For a horizontal step from $\sigma$ to $\rho$,
+   `Strip.Step.shiftCoeff_eq` computes the backward shift coefficient
+   as the horizontal Pieri coefficient times
+   $D_c(\rho)/D_c(\sigma)$. The factors on each unchanged column
+   telescope by `MacDual.hstrip_unchanged_column`. An increase of the
+   proposed heights at adjacent columns forces a zero cross factor.
+   `Strip.State.before` constructs the previous diagram when the
+   shift coefficient is nonzero.
+2. For a vertical strip $\rho/\nu$, `Strip.State.stripProduct`
+   computes the terminal weight as the vertical Pieri coefficient
+   times $D_c(\rho)/D_c(\nu)$. We use Macdonald, *Symmetric
+   Functions and Hall Polynomials*, 2nd ed. (1995), VI (6.23), p. 340,
+   in [the general cell formula](../../../StanleyConj/MacVerticalPieriCell.lean).
+   The original `UnionCorr.Hook21Mac` names and `Hook21MacBox`
+   import still work. Reflecting the shift levels gives the rows of
+   the residual strip. A repeated row makes a numerator zero.
+   `Strip.exists_vertical_state` also excludes overshoots.
+3. `Strip.horizontal_indicator` and `Strip.vertical_indicator` sum
+   the local identities using the indicator of a shift vector
+   multiplied by $D_c(\rho)/D_c(\nu)$. The horizontal generators
+   commute, so reading the word from the other end gives the same
+   pairing. All intermediate boundary quotients cancel.
+4. `path_cancellation` replaces the terminal strip by the cleared
+   product without dividing by a possibly vanishing box factor.
+   [The sum over input words](../../../StanleyConj/MacdonaldFlowShiftCone.lean)
+   defines `shiftNumerator`. Write $a_{\mu,\kappa}$ for
+   `inputCoeff`, $C_s$ for `clearedProduct` and $S_\kappa$ for
+   `pathSum` starting at zero with word $\kappa$.
+
+~~~math
+N^{\mathrm{shift}}_s(T):=\sum_\kappa
+  a_{\mu,\kappa}\,S_\kappa(C_s),\qquad
+G_T=E_s\,N^{\mathrm{shift}}_s(T).
+~~~
+
+`macPair_eq_prefactor_mul_shiftNumerator` proves the identity for
+positive k, matching sizes and nested endpoints, including excess
+overlap. `prefactor_mul_shiftNumerator_eq` identifies the product
+with $D_{T}$ times $K_{V_T}$ using Claim K. For a prescribed graded
+presentation on Schur support, `Cone.Presentation.shiftNumerator_eq`
+and `Cone.Presentation.triangle_iff_numerators` give
+
+~~~math
+N^{\mathrm{shift}}_s(T)=m_\mu\,K_{\mathcal V_s},\qquad
+\text{Triangle}\ \Longleftrightarrow\
+\mathcal N_s(T)=N^{\mathrm{shift}}_s(T).
+~~~
+
+The shift sum uses subsets selected by the difference operators.
+The physical flow numerator uses the individual edge and block
+weights. The equality of these two sums is the remaining
+combinatorial claim.
 
 ## When can we divide by the endpoint factor?
 
@@ -225,12 +312,15 @@ a presentation, a nonempty first input and the word comparisons.
 
 `Cone.Presentation.triangle` combines the graded presentation
 and `FittingWordComparisons` on Schur support with positive k.
+`Cone.Presentation.triangle_of_clearedWords` needs only the clearing
+part of this comparison.
 `Cone.ambientSpaceTheorem_iff` proves that on supported triples
 with nonempty inputs the global theorem is equivalent to existence
 of a presentation and the physical pairing formula. The scalar
-identity is now proved. The general constructions of the presentation
-and the word comparison in `f8eca6e:notes/bdd_triple_kernel.md`,
-§§2–5, remain to be formalized.
+identity and the strip comparison are proved. The general construction
+of the presentation and the constant term proof for the edge and block
+weights in `fd31fdf:notes/bdd_kernel_flows.md`, §§1–2, remain to be
+formalized.
 
 The change of ambient space and the scalar transfer have no transitive
 admissions. Results using [Claim K](../../fk_to_claim_k.md) depend

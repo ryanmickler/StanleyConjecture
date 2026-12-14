@@ -8,7 +8,10 @@ the flow polytope and the Plücker cone. The
 [Lean triangle](inprogress/flow-geometry/triangle.md) distinguishes
 the two lattice sums and proves how the cone numerator changes
 with the embedding. It proves the endpoint identity for the
-prescribed ambient weights on Schur support.
+prescribed ambient weights on Schur support. The
+[strip comparison](inprogress/flow-geometry/triangle.md#the-strip-shift-and-the-cone)
+evaluates the cleared shift sum for every nested pair at matching
+sizes with nonempty first input.
 
 The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
 a free resolution for every supported triple with first input

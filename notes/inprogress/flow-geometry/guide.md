@@ -86,9 +86,10 @@ fails. For the [Lean formulation of the three equalities](triangle.md),
 the change of ambient space is proved for every supplied graded
 presentation at matching sizes. On Schur support with positive k,
 Lean also proves the endpoint identity from the ambient weights
-alone. The existence of
-these presentations and the general identities for the physical
-weights remain open in Lean.
+alone. The [cleared shift sum](triangle.md#the-strip-shift-and-the-cone)
+gives both the pairing and the cone formula in any such presentation.
+Constructing the presentation and identifying the physical edge
+and block sum with the shift sum remain open in Lean.
 
 ## 2. Where the polytope comes from
 

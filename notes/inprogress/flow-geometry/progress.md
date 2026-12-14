@@ -463,3 +463,80 @@ and `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 The remaining obligations are the physical word comparison and the
 construction of the graded presentation. The next step is to compare
 the residual strip weights with the Pieri sum.
+
+
+## The strip shift and the cone
+
+**13 December 2026, local only.** The [proof and scope](triangle.md#the-strip-shift-and-the-cone)
+are recorded in the triangle note. The work on
+`codex/macdonald-flow-polytope` owns the following changes.
+
+- `a609a09` exposes the unchanged-column calculation from
+  `StanleyConj.MacHPieri` and the general vertical cell form in
+  `StanleyConj.MacVerticalPieriCell`. The old import
+  `StanleyConj.Hook21MacBox` and the declaration names are preserved.
+- `37265f7` gives the endpoint normalization and the horizontal step.
+  `5878c87` proves the vertical evaluation and its vanishing outside
+  valid states. At `51c6f65a4f4aa4eeea8a4255c62cb596b6861128`,
+  import `StanleyConj.MacdonaldFlowStripShift` for
+  `MacdonaldFlow.stripShiftIdentity`.
+- At `97f3b13e0d4f55f15eaa4daf329771dd2a2f753e`, import
+  `StanleyConj.MacdonaldFlowShiftCone` for
+  `MacdonaldFlow.macPair_eq_prefactor_mul_shiftNumerator` and
+  `MacdonaldFlow.Cone.Presentation.shiftNumerator_eq`.
+  The umbrella includes the comparison. Updated the proof status in
+  the modules with suffixes `Pairing`, `Clearing` and `Triangle`.
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowStripShift
+lake build StanleyConj.MacdonaldFlowShiftCone
+lake build
+bash tools/check_layers.sh
+for mod in MacHPieri MacVerticalPieriCell Hook21MacBox MacdonaldFlowStripBoundary MacdonaldFlowShiftPair MacdonaldFlowHorizontalStep MacdonaldFlowVerticalRows MacdonaldFlowVerticalSegment MacdonaldFlowVerticalState MacdonaldFlowShiftState MacdonaldFlowShiftIndicator MacdonaldFlowStripShift
+do
+  REPLAY_MODULE=StanleyConj.$mod lake env lean -j1 scripts/Replay.lean
+done
+REPLAY_MODULE=StanleyConj.MacdonaldFlowShiftCone lake env lean -j1 scripts/Replay.lean
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowStripShift/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Strip.endpoint_ratio \
+  Strip.Step.shiftCoeff_eq \
+  Strip.Covers.segment_product \
+  Strip.State.stripProduct \
+  Strip.exists_vertical_state \
+  Strip.State.before \
+  Strip.horizontal_indicator \
+  Strip.vertical_indicator \
+  Strip.horizontal_word \
+  stripShiftIdentity \
+  fittingWordComparisons_iff \
+  macPair_eq_flowPairing_of_clearedWords
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowShiftCone/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in macPair_eq_prefactor_mul_shiftNumerator \
+  prefactor_mul_shiftNumerator_eq \
+  clearedNumerator_eq_shiftNumerator_iff \
+  Cone.Presentation.shiftNumerator_eq \
+  Cone.Presentation.triangle_iff_numerators \
+  Cone.Presentation.triangle_of_clearedWords
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+~~~
+
+The targeted builds, the full build (10,409 jobs), all thirteen targeted kernel replays and the
+layer check passed. The twelve results checked with the strip import,
+the identity of the pairing with the cleared shift sum and
+`MacdonaldFlow.clearedNumerator_eq_shiftNumerator_iff` have no
+transitive admissions. The other four results checked with the cone
+import use Claim K and therefore the two cited theorems
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`. No admissions were added.
+
+The two remaining tasks are the edge and block evaluation and the
+existence of the graded presentation. For the first, the next step
+is the partial fraction evaluation of a source alphabet, followed by
+the block inversion in `fd31fdf:notes/bdd_kernel_flows.md`, §2.
