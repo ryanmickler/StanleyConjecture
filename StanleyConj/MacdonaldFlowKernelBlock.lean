@@ -109,9 +109,13 @@ theorem marked_block {n d : ℕ} (hd : d ≤ n) (x : ι → QQt) (f : Finset ι 
       simp only [mem_range, mem_Icc]
       omega
 
-/-- A block with the edge table's weight for h active positions
-evaluates to the elementary difference operator. This holds for any
-following function of the selected subset, including oversized d. -/
+/-- For distinct nonzero shifted letters u^(aᵢ) Xᵢ, the weighted sum over
+activity patterns of d positions acts by the elementary shift of
+degree d. The marked expression tracks the available letters, so
+its complement is the subset I on which the terminal function is
+evaluated. `blockWeight` inverts the binomial average over active
+positions. When d > n, both the block weight and the sum over
+d-element subsets vanish. -/
 theorem marked_shift {n : ℕ} (X : Fin n → QQt) (a : Fin n → ℕ)
     (hx : Function.Injective (fun i => u ^ a i * X i)) (hn : ∀ i, u ^ a i * X i ≠ 0)
     (d : ℕ) (f : Finset (Fin n) → QQt) :

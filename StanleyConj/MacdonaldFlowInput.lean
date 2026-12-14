@@ -115,8 +115,10 @@ theorem skipped_bounds {μ ρ : YoungDiagram} (h : ρ ∈ skipped μ) :
     omega
 
 open Classical in
-/-- Partitions indexing the small g products. Their row lengths are the
-block sizes, with at most s blocks using at most R positions. -/
+/-- The partitions κ with at most s rows and at most R cells. Read
+`κ.rowLens` as the ordered list of horizontal degrees. Each row uses one
+block and its length is the number of intermediate positions in that
+block. The unused positions allow all words to share one graph. -/
 def words (R s : ℕ) : Finset YoungDiagram :=
   ((range (R + 1)).biUnion partitionsOf).filter fun κ => κ.length ≤ s
 
@@ -204,15 +206,21 @@ theorem horizontal_expansion (hP : IsMacdonaldP macQ macT P) (τ : YoungDiagram)
     rw [hz, zero_smul]
   · exact fun _ _ _ => rfl
 
-/-- Solve vertical Pieri for the leading term. Each recursive call on a
-nonleading output has fewer cells outside the first column. -/
+/-- Coefficient of the mixed word indexed by κ when solving vertical Pieri
+for the monic function P indexed by μ. The natural number is a recursion
+bound. Each skipped output has fewer cells outside the first column,
+so any bound strictly greater than `μ.size − μ.length` suffices in
+`first_expansion`. The initial term expands the diagram left after
+deleting the first column. -/
 def firstCoeff (P : YoungDiagram → SymFun QQt) : ℕ → YoungDiagram → YoungDiagram → QQt
   | 0, _, _ => 0
   | a + 1, μ, κ => horizontalCoeff P (remainder μ) κ -
       ∑ ρ ∈ skipped μ, vPieriCoeff (remainder μ) ρ * firstCoeff P a ρ κ
 
-/-- A word represents a vertical generator for the large column and one
-horizontal generator per block. -/
+/-- For a first input of size k and a word κ of size at most k, use the
+vertical generator e of degree k − |κ| and one horizontal g generator
+for each row of κ. The vertical strip is applied first in `pieriWeight`.
+The row lengths also prescribe the blocks of the difference word. -/
 def mixedWord (k : ℕ) (κ : YoungDiagram) : SymFun QQt :=
   eFun (k - κ.size) * horizontal κ.rowLens
 
@@ -261,14 +269,20 @@ theorem first_expansion (hP : IsMacdonaldP macQ macT P) (a : ℕ) (μ : YoungDia
     unfold skipped
     rw [hv, add_sub_cancel_left]
 
-/-- Signed scalar multiplying the elementary word indexed by κ in the
-cleared kernel. The sign changes the library's hooks 1−qᵃtˡ to the reversed
-hooks used in the endpoint formula. -/
+/-- The coefficient of `mixedWord μ.size κ` in the expansion of
+`(−1)^|μ| J_μ`. Multiplying `firstCoeff` by the lower hook product
+`macC` converts the monic P to the integral form J. The sign accounts
+for the reversed hook convention in the endpoint calculation. Only the
+first input enters these coefficients. -/
 def inputCoeff (P : YoungDiagram → SymFun QQt) (μ κ : YoungDiagram) : QQt :=
   (-1) ^ μ.size * macC macQ macT μ * firstCoeff P (μ.size - μ.length + 1) μ κ
 
-/-- The signed integral form of the first input is the sum over the same
-word indices as the universal flow graph. -/
+/-- For a nonempty μ, expand its signed integral Macdonald function as a
+sum over `words (μ.size − μ.length) (μ.colLen 1)`. Vertical Pieri gives
+a triangular recursion with leading coefficient one, and Macdonald
+duality supplies the horizontal words. The two bounds ensure each
+summand fits the same flow graph. This is the first-column expansion of
+`8ee4644:notes/bdd_first_column.md`, §§1–2, at the actual height of μ. -/
 theorem input_expansion (hP : IsMacdonaldP macQ macT P) {μ : YoungDiagram} (hm : 0 < μ.length) :
     ((-1 : QQt) ^ μ.size) • macJ macQ macT P μ =
       ∑ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ • mixedWord μ.size κ := by

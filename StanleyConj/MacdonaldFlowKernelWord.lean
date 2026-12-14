@@ -142,16 +142,22 @@ theorem partialMap_succ (X : Fin n → QQt) (w : List ℕ) (b : ℕ → QQt)
     (fun a => marked (nodes X a) (fun S => f (a,S)) b k univ)
     (fun a => marked (nodes X a) (positive (nodes X a) (fun S => f (a,S))) (fun h => b (h+1)) k univ)
 
-/-- A node alphabet stays regular when every coordinate is shifted
-independently by a nonnegative power of u. -/
+/-- A source alphabet X is regular if, for every vector a of nonnegative
+shifts, the letters u^(aᵢ) Xᵢ are nonzero and pairwise distinct.
+This condition permits the residue computation at every intermediate
+state. It concerns only the sources. The sink letters may coincide
+or vanish. The physical sources satisfy it by `regular_Xnode`. -/
 structure Regular (X : Fin n → QQt) : Prop where
   /-- Distinct letters stay distinct. -/
   inj : ∀ a, Function.Injective (nodes X a)
   /-- No shifted letter vanishes. -/
   ne : ∀ a i, nodes X a i ≠ 0
 
-/-- A completed block acts by one more elementary shift on the
-coordinates chosen in that block. -/
+/-- For a regular alphabet, completing a block of d positions with
+`blockWeight n d` appends a degree-d shift to the word already
+processed. At the end of a block the complement of the available
+letters is the selected subset. Advance those coordinates once,
+then begin the next block with the full alphabet. -/
 theorem partialMap_complete {X : Fin n → QQt} (hx : Regular X) (w : List ℕ)
     (d : ℕ) (f : (Fin n → ℕ) → QQt) :
     partialMap X w (blockWeight n d) d (fun r => f (advance r.1 r.2ᶜ)) =

@@ -19,9 +19,11 @@ namespace MacdonaldFlow.Kernel
 
 open Polynomial
 
-/-- The sampled values f(m) agree after clearing a denominator with
-a polynomial multiple of the d-th power of the scaling variable.
-The denominator must have nonzero constant term. -/
+/-- A lower bound d on the order at zero of a sampled rational expression.
+There must be polynomials p and q with q(0) ≠ 0 such that multiplying
+f(m) by q(u^m) gives (u^m)^d p(u^m) for every m. The definition uses
+cleared equalities. It requires no analytic convergence and applies
+also to an identically zero expression. -/
 def AtLeast (d : ℕ) (f : ℕ → QQt) : Prop :=
   ∃ p q : Polynomial QQt, q.eval 0 ≠ 0 ∧
     ∀ m, q.eval (u^m) * f m = (u^m)^d * p.eval (u^m)
@@ -86,8 +88,11 @@ theorem prod {α : Type*} (A : Finset α) (k : α → ℕ) (f : α → ℕ → Q
     simp only [sum_insert ha, prod_insert ha]
     exact (h a (mem_insert_self _ _)).mul (ih fun i hi => h i (mem_insert_of_mem hi))
 
-/-- A polynomial satisfying the bound on every sample has zero
-coefficient in all smaller degrees. -/
+/-- If the sampled values of p have order at least d, every coefficient
+of p in degree k < d vanishes. The infinitely many distinct powers
+u^m promote the cleared equalities to a polynomial identity. Since
+the clearing denominator has nonzero constant term it is coprime to
+X^d, so X^d divides p. -/
 theorem vanishing {p : Polynomial QQt} (hf : AtLeast d (fun m => p.eval (u^m)))
     (hk : k < d) : p.coeff k = 0 := by
   obtain ⟨a,q,hq,he⟩ := hf
@@ -103,7 +108,10 @@ theorem vanishing {p : Polynomial QQt} (hf : AtLeast d (fun m => p.eval (u^m)))
   have hc : IsCoprime (X^d) q := (irreducible_X.coprime_pow_of_not_dvd d hn).symm
   exact X_pow_dvd_iff.mp (hc.dvd_of_dvd_mul_left hd) k hk
 
-/-- All terms of one forbidden degree sum to zero. -/
+/-- In a finite sum of monomials satisfying the order bound d, the
+coefficients with common exponent k < d sum to zero. This is a
+cancellation within a degree. It allows individual summands of
+that degree to be nonzero. -/
 theorem fibre {α : Type*} (S : Finset α) (r : α → ℕ) (c : α → QQt)
     (h : AtLeast d (fun m => ∑ i ∈ S, (u^m)^(r i) * c i)) (hk : k < d) :
     ∑ i ∈ S with r i = k, c i = 0 := by

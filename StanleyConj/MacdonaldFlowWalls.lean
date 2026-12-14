@@ -26,9 +26,12 @@ open Side
 
 variable {n : ℕ}
 
-/-- The remaining sum in the cleared version of (11) and (12). Each step
-chooses a subset of the other columns and one pivot bit, encoded by a
-subset of the full alphabet. The terminal weight rejects incorrect counts. -/
+/-- For one word, sum over its shift histories after removing the common
+window. At each step I records both a subset of the other columns and
+the decision to select the pivot j. `residualStep` updates the pair
+interactions and `residualTerminal` rejects histories with a forbidden
+pivot count. This is the residual sum of (11)–(12) in
+`b0e09dd:notes/bdd_route_walls.md`, §4. -/
 def residualSum (side : Side) (s p : ℕ) (X Z : Fin n → QQt) (i j : Fin n) :
     List ℕ → (Fin n → ℕ) → QQt
   | [], a => residualTerminal side s p X Z i j a
@@ -77,8 +80,12 @@ def residual (side : Side) (R s p : ℕ) (c : YoungDiagram → QQt)
     (X Z : Fin n → QQt) (i j : Fin n) : QQt :=
   ∑ κ ∈ words R s, c κ * residualSum side s p X Z i j κ.rowLens 0
 
-/-- Equation (14), with its explicit quotient, for any first-column
-coefficients. The product is independent of the word. -/
+/-- Equation (14) of `b0e09dd:notes/bdd_route_walls.md`, §4. At either
+wall of level p < s, the operator numerator factors as the common
+window times the sum of residual walks for the same word coefficients.
+The proof factors each path sum and takes the window outside the word
+sum. No regularity of the nodes is needed for the operator identity.
+For the corresponding edge sum use `latticeSum_factorization`. -/
 theorem numerator_factorization {side : Side} {s p : ℕ} {X Z : Fin n → QQt}
     {i j : Fin n} (hp : p < s) (hw : u ^ p * (Z i * X j) = target side)
     (R : ℕ) (c : YoungDiagram → QQt) :
@@ -132,10 +139,12 @@ theorem lower_factorization {s p : ℕ} {X Z : Fin n → QQt} {i j : Fin n}
     rw [hf]
   · simp [he]
 
-/-- The paired vanishing of *A characterization of the lattice numerators
-by their walls*, `f8eca6e:notes/bdd_kernel_space.md`, §1, (1).
-On a common row or column the lower level cannot exceed the upper one.
-The result uses no symmetry assumption exchanging the two alphabets. -/
+/-- Suppose an upper wall at level p < s and a lower wall at level d ≤ p
+share a row or a column. The lower wall kills a normalized factor of
+the upper window, so the whole operator numerator vanishes. This is
+the paired vanishing in `f8eca6e:notes/bdd_kernel_space.md`, §1, (1),
+for arbitrary word coefficients. At physical nodes this configuration
+is excluded by the height conditions. -/
 theorem paired_vanishing {s p d : ℕ} {X Z : Fin n → QQt} {i j r l : Fin n}
     (hd : d ≤ p) (hp : p < s) (he : r = i ∨ l = j)
     (hupper : u ^ p * (Z i * X j) = 1) (hlower : u ^ d * (Z r * X l) = beta)

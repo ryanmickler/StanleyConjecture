@@ -43,8 +43,10 @@ theorem first_mem {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
   rw [Ideal.eq_top_of_isUnit_mem _ hu isUnit_one]
   trivial
 
-/-- The coordinate vector obtained by testing the classes of the
-specified weight against one linear functional. -/
+/-- Turn a functional on the degree-one span of weight d into a coordinate
+vector by evaluating it on the coordinate classes of that weight and
+using zero elsewhere. The coordinate classes span the space by definition,
+so `direction_injective` recovers the functional from its values. -/
 def direction (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)) (d : Weight) :
     Module.Dual ℂ (piece w I d) →ₗ[ℂ] (σ → ℂ) :=
   LinearMap.pi fun i => if hi : w i = d then
@@ -78,9 +80,11 @@ theorem direction_injective (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)
     exact (map_add l ⟨x,h1⟩ ⟨y,h2⟩).trans (by rw [hx,hy,add_zero])
   | smul a x h1 hx => exact (map_smul l a ⟨x,h1⟩).trans (by rw [hx,smul_zero])
 
-/-- In a plane-homogeneous ideal the weight component of every
-linear part is again an equation of the cone. Thus the functional
-annihilates the differential of every defining equation. -/
+/-- For a plane-homogeneous ideal I, a functional on the weight-d span in
+the cone ring yields a direction annihilating the linear part of every
+equation of I. Take the weight-d part of the equation first, then use
+`first_mem` in the lowest-form ideal. This compares the quotient
+generators with the tangent equations of the original scheme. -/
 theorem direction_tangent (hI : IsHomogeneousIdeal w I)
     (l : Module.Dual ℂ (piece w (tangentConeIdeal I) d)) {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
     lin1 (direction w (tangentConeIdeal I) d l) f = 0 := by
@@ -108,8 +112,12 @@ theorem direction_tangent (hI : IsHomogeneousIdeal w I)
   · simp [hi,hh i hi]
   · simp [hi,direction]
 
-/-- A linear map that detects all tangent vectors supported on
-one weight bounds the number of generators needed in that weight. -/
+/-- Suppose a linear map L detects all tangent directions supported in
+weight d, meaning that a direction killed by L and every linearized
+equation is zero. Then the degree-one multiplicity of d in the cone
+ring is at most the dimension of the target of L. Compose L with
+`direction` on the dual of the degree-one span. Injectivity gives
+the inequality without requiring a parametrization of the tangent space. -/
 theorem number_le_of_detect {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E]
     (hI : IsHomogeneousIdeal w I) (d : Weight) (L : (σ → ℂ) →ₗ[ℂ] E)
     (h : ∀ x ∈ wtPiece w d, (∀ f ∈ I, lin1 x f = 0) → L x = 0 → x = 0) :

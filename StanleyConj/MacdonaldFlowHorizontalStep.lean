@@ -112,8 +112,12 @@ theorem Step.arm_product (h : Step c σ ρ I) :
         ext j
         simp [and_comm]
 
-/-- At a horizontal step the shift coefficient is the horizontal Pieri
-coefficient multiplied by the ratio of boundary factors. -/
+/-- For a horizontal step σ ⊆ ρ with selected columns I, assume the
+shifted source letters equal the physical nodes of ρ. The elementary
+shift coefficient equals the horizontal Pieri coefficient times
+D_c(ρ)/D_c(σ), where D_c is `boundary`. Split the shift into column
+pairs and collect the changed arm factors in the unselected columns.
+The boundary quotient then cancels against the next step's denominator. -/
 theorem Step.shiftCoeff_eq (h : Step c σ ρ I) {X : Fin n → QQt} {a : Fin n → ℕ}
     (hx : ∀ i, u ^ a i * X i = node ρ (c i)) :
     shiftCoeff X a I = hPieriCoeff σ ρ * (boundary c ρ / boundary c σ) := by

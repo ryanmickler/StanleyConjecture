@@ -83,9 +83,13 @@ open Character
 
 variable {μ ν lam : YoungDiagram}
 
-/-- The endpoint identity (8) for any ambient character satisfying the
-weight balance, given containment, size matching and the overlap bound.
-The proof cancels weights in the character group before specializing. -/
+/-- For ν ⊆ λ with |λ| = |μ| + |ν| and no excess overlap, the ambient
+weight balance implies the scalar identity (8). Pass first to the
+additive record of Euler factors, so common terms cancel before
+specialization. Evaluate the resulting equality only after the
+subtractions have been removed. This avoids division by Euler
+factors of weight one. No equations of the cone or Schur support
+are needed. -/
 theorem HasAmbientWeights.endpointIdentity_of_not_excessOverlap
     {w : Fin (ambientDim μ ν lam) → Weight} (hw : HasAmbientWeights μ ν lam w)
     (h : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (ho : ¬ ExcessOverlap ν lam (μ.colLen 1)) :
@@ -118,8 +122,10 @@ theorem HasAmbientWeights.endpointIdentity {w : Fin (ambientDim μ ν lam) → W
     EndpointIdentity μ ν lam :=
   hw.endpointIdentity_of_not_excessOverlap h.diagrams_le.2 h.size (h.not_excessOverlap hm)
 
-/-- The triangle on Schur support now needs only the graded presentation
-and the fitting-word comparisons. The endpoint identity is proved here. -/
+/-- For a nonempty first input on Schur support, the prescribed weights
+of A imply the endpoint identity. The fitting-word comparisons then
+give all three equalities. `Presentation.triangle_holds` in
+`MacdonaldFlowLatticeTriangle` also discharges the word hypothesis. -/
 theorem Presentation.triangle (A : Presentation μ ν lam) {P : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.size) (h : Supported μ ν lam)
     (hc : FittingWordComparisons P μ ν lam) : Triangle A P :=
@@ -135,10 +141,12 @@ theorem Presentation.ambientIdentity_iff (A : Presentation μ ν lam)
       prefactor ν lam (μ.colLen 1) * clearedNumerator P μ ν lam :=
   (A.ambient.endpointIdentity h hm).ambientIdentity_iff A hP h.size
 
-/-- On Schur support the global ambient theorem splits into two independent
-assertions. One constructs the graded presentation of the actual cone and
-the other identifies the physical lattice sum with the pairing. The scalar
-identity is a consequence of the first assertion. -/
+/-- Separate the geometric and algebraic parts of the ambient theorem
+on Schur support with nonempty inputs. A presentation gives the
+endpoint identity, so the remaining comparison is exactly the
+pairing formula with its prefactor. These two parts are proved in
+`MacdonaldFlowPresentation` and `MacdonaldFlowLatticeTriangle`
+respectively. -/
 theorem ambientSpaceTheorem_iff :
     AmbientSpaceTheorem ↔ ∀ μ ν lam : YoungDiagram,
       0 < μ.size → 0 < ν.size → Supported μ ν lam →

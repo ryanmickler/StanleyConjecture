@@ -81,8 +81,12 @@ theorem mem_restricted {a : Forward n R s → ℕ} {r : Fin n → ℕ} :
     rw [sink_asFlow,source_asFlow] at ht
     exact ⟨⟨⟨edge_le hf,hz⟩,⟨hc,rfl⟩,hb.mpr hd⟩,ht⟩
 
-/-- The projected sum splits by sink degrees with no multiplicity
-for the possible return tables. Off the word prefix its weight is zero. -/
+/-- Regroup the projected lattice sum of κ by the sink demand vector r.
+Each demand is at most ns and the total at most n²s. Convert the
+nonnegative integer edge values to natural degrees in that finite box.
+The weight vanishes on flows with activity after position |κ|, and
+the other flows occur exactly once in the corresponding `restricted`
+sum. This rearrangement needs no regularity of X or Z. -/
 theorem lattice_by_sink (x Z : Fin n → QQt) (κ : YoungDiagram) (R s : ℕ) :
     (latticeSum fun f : Flow n R s => wordWeight κ f * kernel x Z (margins f)) =
       ∑ r ∈ demands n s, (∏ i, Z i ^ r i) *

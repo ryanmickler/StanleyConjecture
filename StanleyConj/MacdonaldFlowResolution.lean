@@ -56,20 +56,41 @@ abbrev quotientPiece (γ : Weight) :=
 def coordinates {F : FreeTerms} {i : ℕ} {γ : Weight} (x : F.piece w i γ) :
     Fin (F.rank i) → MvPolynomial σ ℂ := fun j => x j
 
-/-- A graded free resolution of the quotient by I with the specified shifts.
-The last two conditions require a homogeneous augmentation and differentials
-over the polynomial ring. The augmentation condition compares all representatives
-of a given class, so the target is the actual quotient by I. -/
+/-- A finite graded free resolution of the quotient by I with ranks
+and shifts given by F. In weight γ the j-th entry of term i is a
+polynomial of weight γ − F.shift i j. Exactness is tested separately
+at each refined weight, including ordinary degree.
+
+The last two fields require polynomial-linear maps inducing the
+specified maps simultaneously on all weights. These conditions
+ensure that the piecewise complexes describe maps of free modules
+and an augmentation to the actual quotient. -/
 structure Resolution (F : FreeTerms) where
+  /-- Augment the degree-zero free term in each weight γ to the
+  corresponding piece of the quotient ring. -/
   aug : ∀ γ, F.piece w 0 γ →ₗ[ℂ] quotientPiece w I γ
+  /-- The differential indexed by i maps term i + 1 to term i
+  and preserves the refined weight. -/
   d : ∀ i γ, F.piece w (i+1) γ →ₗ[ℂ] F.piece w i γ
+  /-- Every homogeneous class in the quotient has a lift of
+  the same weight to term zero. -/
   onto : ∀ γ, Function.Surjective (aug γ)
+  /-- In each weight the first differential generates exactly
+  the relations among the images of the degree-zero generators. -/
   exact_zero : ∀ γ, LinearMap.range (d 0 γ) = LinearMap.ker (aug γ)
+  /-- At every positive homological degree the boundaries
+  equal the cycles in each weight. -/
   exact_succ : ∀ i γ, LinearMap.range (d (i+1) γ) = LinearMap.ker (d i γ)
+  /-- One map over the polynomial ring induces all the augmentations.
+  The equivalence tests equality with any homogeneous representative f
+  of a class modulo I. -/
   aug_linear : ∃ a : (Fin (F.rank 0) → MvPolynomial σ ℂ) →ₗ[MvPolynomial σ ℂ]
       (MvPolynomial σ ℂ ⧸ I), ∀ γ (x : F.piece w 0 γ) (f : gradedPiece w γ),
       aug γ x = Submodule.Quotient.mk f ↔
         a (coordinates w x) = Ideal.Quotient.mk I f.val
+  /-- For each i a single polynomial-linear map induces every
+  weight component of the differential after forgetting the weight
+  restriction on the coordinates. -/
   d_linear : ∀ i, ∃ δ : (Fin (F.rank (i+1)) → MvPolynomial σ ℂ) →ₗ[MvPolynomial σ ℂ]
       (Fin (F.rank i) → MvPolynomial σ ℂ), ∀ γ (x : F.piece w (i+1) γ),
       coordinates w (d i γ x) = δ (coordinates w x)
@@ -138,8 +159,12 @@ theorem hilb_eq_sum (D : Resolution w I F) (hw : IsPositiveGrading w) (γ : Weig
 
 variable [DecidableEq σ]
 
-/-- Each shift contributes a signed delta to the K-polynomial. This uses the
-definition by alternating subsets of ambient coordinates, before evaluation. -/
+/-- At each refined weight γ the K-polynomial of the quotient counts
+generators shifted by γ with sign (−1)ⁱ in homological degree i.
+Positivity of the grading makes the pieces finite dimensional.
+Apply the ambient alternating subset sum to the Hilbert series
+identity for the resolution. The zero ideal contributes a delta
+at zero, which each free summand translates by its shift. -/
 theorem kPoly_eq_sum (D : Resolution w I F) (hw : IsPositiveGrading w) (γ : Weight) :
     kPoly w I γ = ∑ g ∈ F.generators,
       if γ = F.shift g.1 g.2 then (-1 : ℤ)^g.1 else 0 := by
@@ -159,8 +184,11 @@ theorem kPoly_eq_sum (D : Resolution w I F) (hw : IsPositiveGrading w) (γ : Wei
   rw [h]
   simp
 
-/-- After forgetting total degree, the K-polynomial is the signed sum of
-the physical characters of the resolution generators, with multiplicities. -/
+/-- Evaluate the Euler formula for a resolution in a positive grading
+at the two plane characters q and u. The refined shifts first give
+the coefficients in `kPoly_eq_sum`. Evaluation then forgets ordinary
+degree and sums the signed monomials with multiplicity. The flow
+comparison takes q = macQ and u = macT⁻¹. -/
 theorem kEval_eq_sum {K : Type*} [Field K] (D : Resolution w I F) (hw : IsPositiveGrading w)
     (q u : K) :
     kEval q u (kPoly w I) = ∑ g ∈ F.generators, F.signedMonomial q u g := by

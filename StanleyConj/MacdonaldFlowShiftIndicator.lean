@@ -22,13 +22,20 @@ open Classical
 
 variable {a : Fin (growingColumns ν lam) → ℕ}
 
-/-- The indicator of an intermediate diagram in shift coordinates,
-normalized at the lower boundary ν. -/
+/-- The function of a shift vector a supported on the state of σ.
+Its value there is D_c(σ)/D_c(ν), with c the fixed growing alphabet
+of λ ∖ ν. That ratio absorbs the boundary factors introduced by
+`Step.shiftCoeff_eq`, so the coefficients on these functions are the
+ordinary horizontal Pieri coefficients. -/
 def indicator (ν lam σ : YoungDiagram) (a : Fin (growingColumns ν lam) → ℕ) : QQt :=
   if State ν lam a σ then boundary (column ν lam) σ / boundary (column ν lam) ν else 0
 
-/-- The horizontal step intertwines multiplication by a horizontal
-generator with the elementary difference operator. -/
+/-- For ν ⊆ σ, applying a degree-d shift to the indicator of σ gives the
+sum of the indicators of all horizontal d-strip extensions ρ weighted
+by their Pieri coefficients. A nonzero term recovers a valid step in
+the fixed alphabet. Its normalization cancels by `Step.shiftCoeff_eq`.
+The identity holds at every shift vector, even if it represents no
+diagram. -/
 theorem horizontal_indicator (hν : ν ≤ σ) (d : ℕ) (a : Fin (growingColumns ν lam) → ℕ) :
     pathSum (Xnode ν lam) (indicator ν lam σ) [d] a =
       ∑ ρ ∈ hStrips σ d, hPieriCoeff σ ρ * indicator ν lam ρ a := by
@@ -55,8 +62,11 @@ theorem horizontal_indicator (hν : ν ≤ σ) (d : ℕ) (a : Fin (growingColumn
         exact he ⟨ρ, by rw [← (mem_powersetCard.mp hi).2]; exact hstep.mem, ha⟩
       rw [indicator, ite_eq_right hn, mul_zero]
 
-/-- On the appropriate degree the terminal product is exactly the
-sum of vertical Pieri coefficients times their normalized indicators. -/
+/-- For ν ⊆ λ, suppose removing the total shift leaves |ν| + k cells.
+Then the terminal product is the sum over vertical k-strips above ν
+of their Pieri coefficients times the normalized state indicators.
+At most one state contributes by `State.unique`. If none exists,
+`exists_vertical_state` forces the product to vanish. -/
 theorem vertical_indicator {k : ℕ} (h : ν ≤ lam) (ha : (∑ i, a i) + (ν.size + k) = lam.size) :
     stripProduct ν lam a = ∑ σ ∈ vStrips ν k, vPieriCoeff ν σ * indicator ν lam σ a := by
   by_cases he : ∃ σ ∈ vStrips ν k, State ν lam a σ

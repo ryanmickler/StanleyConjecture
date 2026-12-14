@@ -223,8 +223,11 @@ theorem split_step (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) 
     rw [hpair, erase_eq_of_notMem hj, ← prod_mul_distrib]
     exact prod_congr rfl fun l _ => (prod_erase_mul Iᶜ (g l) (mem_compl.mpr hj)).symm
 
-/-- After separating the pivot, multiply the deleted-board coefficient
-by the explicit remaining pair interactions. -/
+/-- The factor of one residual shift. Remove the pivot column j from
+the elementary shift, then multiply by the remaining interaction
+`pairRest` of j with every other column. Whether I contains j
+determines the pivot increment. The walk for column l is determined
+by the difference of its shift count and the pivot count. -/
 def residualStep (side : Side) (s p : ℕ) (X : Fin n → QQt) (Z : QQt)
     (a : Fin n → ℕ) (I : Finset (Fin n)) (j : Fin n) :=
   deletedStep X a I j * ∏ l ∈ univ.erase j, pairRest side s p X Z a I j l

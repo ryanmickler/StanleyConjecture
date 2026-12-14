@@ -49,8 +49,11 @@ theorem end_char (d : Weight) :
   refine sum_congr rfl fun b _ => ?_
   simp [sub_eq_add_neg, conj, ex, AddMonoidAlgebra.single_mul_single]
 
-/-- On matrix coordinates the first index is the target. Reversing
-the order of summation gives the same twisted character. -/
+/-- A matrix coefficient has the weight of the source cell divided
+by that of the target cell, with an additional twist d. Reversing
+the summation order matches `endWeights`, since matrix indices are
+in target-source order. The resulting character is the twist times
+the skew cell character and its reflection. -/
 theorem matrix_char (d : Weight) :
     (∑ p : Skew ν lam × Skew ν lam, ex (d + cellWt p.2.val - cellWt p.1.val)) =
       ex d * qChar (skew ν lam) * conj (qChar (skew ν lam)) := by
@@ -75,9 +78,17 @@ theorem y_char :
   have hy : dirWt .y = wt2 0 1 := by simp [dirWt, wt2]
   simpa only [yWeight, hy, M] using matrix_char ν lam (wt2 0 1)
 
-/-- Multiset form of the ambient character comparison, before cancelling
-the frame. The direct slots are included on both sides so the right side
-contains every term of `framed_bound`. -/
+/-- Suppose ν ⊆ λ and L lists the free chart weights with character
+`smoothChar ν lam`. Let D denote the skew endomorphism character,
+M the mixed hooks, Dₛ the direct slots and β = qu. The equality
+
+`V_T + Dₛ + βD + D = T_μ + uD + Dₛ + L + M + qD`
+
+holds as an equality of multisets, for any number s of levels.
+The proof combines `mixed_char` with the Hilbert tangent character
+and the decomposition of the cells of λ into ν and its complement.
+The extra D on the left and the first four terms on the right
+match `framed_bound`. This is why we keep Dₛ on both sides. -/
 theorem balance {ι : Type} [Fintype ι] (h : ν ≤ lam) (s : ℕ) (L : ι → Weight)
     (hL : ∑ i, ex (L i) = smoothChar ν lam) :
     vtWts μ ν lam + directWeights ν lam s + endWeights ν lam (wt2 1 1) +

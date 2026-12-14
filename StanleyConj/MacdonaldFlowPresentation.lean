@@ -27,8 +27,11 @@ variable {μ ν lam : YoungDiagram}
 theorem tangent_card (μ : YoungDiagram) : (tangentWts μ).card = 2 * μ.size := by
   simp [tangentWts, YoungDiagram.size, two_mul]
 
-/-- The ambient character equation gives the coordinate count of (6).
-The twisted endomorphism terms have equal dimensions. -/
+/-- Given the exact ambient weight equation and matching sizes, the
+prescribed multiset has cardinality 2|λ| + |μ| + n²s, where n counts
+the growing columns and s is the second column length of μ. The two
+twists of End(W) have equal cardinality. Each diagram cell contributes
+two tangent weights and the mixed list has |λ| + |ν| entries. -/
 theorem ambient_card (h : ambientWeights μ ν lam + mixedWeights ν lam +
     endWeights ν lam (wt2 1 0) = vtWts μ ν lam + directWeights ν lam (μ.colLen 1) +
       endWeights ν lam (wt2 1 1)) (hs : μ.size + ν.size = lam.size) :
@@ -78,9 +81,17 @@ open Generators
 
 variable {μ ν lam : YoungDiagram}
 
-/-- The embedding step of §3 works at every monomial point of the union
-with nonempty inputs, nested second diagram and matching sizes. This
-form uses no comparison between symmetric functions and K-theory. -/
+/-- Construct a graded presentation of the scheme-theoretic union tangent
+cone for two nonempty diagrams, ν ⊆ λ and |μ| + |ν| = |λ|, assuming
+the monomial point is on the union. This is the embedding step of
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §3, (6).
+
+`Generators.ambient_bound` supplies both exact subtraction of the
+prescribed weights and a dimension bound in every plane weight.
+Enumerate the multiset and choose a basis of each degree-one span.
+Sending surplus coordinates to zero presents the original quotient
+with its refined grading. This form uses no Schur specialization,
+comparison with the pairing or hypothesis on a resolution. -/
 theorem nonempty_presentation_of_onUnion (hm : 0 < μ.size) (hn : 0 < ν.size)
     (hle : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion μ ν lam) :
     Nonempty (Presentation μ ν lam) := by
@@ -99,9 +110,12 @@ theorem nonempty_presentation_of_onUnion (hm : 0 < μ.size) (hn : 0 < ν.size)
       exact hb d)
   exact ⟨⟨v, hp, hw, J, hJ, e, hf, hg⟩⟩
 
-/-- On Schur support, Claim K places the origin on the union and
-the geometric construction supplies the prescribed ambient space.
-The construction allows any positive LR multiplicity. -/
+/-- On Schur support with both inputs nonempty, the scheme-theoretic cone
+has a presentation in 𝒱ₛ. Support gives containment and matching sizes.
+`Generators.on_union` deduces point membership from Claim K, so the
+remaining construction is `nonempty_presentation_of_onUnion`.
+The LR coefficient may be greater than one. No Macdonald family
+is part of the data of the presentation. -/
 theorem nonempty_presentation (hm : 0 < μ.size) (hn : 0 < ν.size)
     (h : Supported μ ν lam) : Nonempty (Presentation μ ν lam) :=
   nonempty_presentation_of_onUnion hm hn h.diagrams_le.2 h.size (on_union h)

@@ -9,7 +9,10 @@ In *A lattice sum for every integral Macdonald pairing*,
 word by word. We isolate two finite identities, the passage from the
 edge expansion to the cleared difference operators and the evaluation
 of the residual shifts by Pieri. The cancellation between them is
-`path_cancellation`.
+`path_cancellation`. The proofs of the two identities are
+`MacdonaldFlow.clearedWordIdentity` in `MacdonaldFlowKernelClearing`
+and `MacdonaldFlow.stripShiftIdentity` in `MacdonaldFlowStripShift`.
+The resulting all-triples theorem is `MacdonaldFlow.macPair_eq_flowPairing`.
 
 An excessive overlap is treated independently. Each horizontal step can
 add at most one box in a column. On the kernel side the physical overlap
@@ -24,8 +27,11 @@ namespace MacdonaldFlow
 
 variable {P : YoungDiagram → SymFun QQt} {μ ν lam : YoungDiagram}
 
-/-- Two consecutive columns of the skew diagram overlap in more than s
-rows. We use zero-based physical columns. -/
+/-- Two consecutive physical columns overlap in more than s rows.
+With zero-based columns, the test at b is `ν.colLen b + s < λ.colLen (b+1)`.
+For s = μ′₂ this forces vanishing of the pairing and of the endpoint
+factor by separate arguments. It does not justify cancelling that
+factor to deduce vanishing of the cleared numerator. -/
 def ExcessOverlap (ν lam : YoungDiagram) (s : ℕ) : Prop :=
   ∃ b, ν.colLen b + s < lam.colLen (b + 1)
 
@@ -129,8 +135,11 @@ def StripShiftIdentity (ν lam : YoungDiagram) (k R s : ℕ) (κ : YoungDiagram)
     endpointB ν lam / endpointA ν lam *
       pathSum (Xnode ν lam) (stripProduct ν lam) κ.rowLens 0
 
-/-- A word comparison needs only the two finite identities. The cancellation
-is valid at the physical nodes even with repeated rows of the skew shape. -/
+/-- For κ of length at most s, the two word identities imply that the
+Pieri sum equals Eₛ times the edge sum of κ. The common intermediate
+object is the shift recursion. `path_cancellation` changes its terminal
+factor at the physical nodes and remains valid at excess overlap.
+This comparison is after summing over flows of the word. -/
 theorem word_comparison {k R s : ℕ} {κ : YoungDiagram} (hk : κ.length ≤ s)
     (hc : ClearedWordIdentity ν lam R s κ) (hp : StripShiftIdentity ν lam k R s κ) :
     pieriSum ν lam k R s κ = prefactor ν lam s * wordSum ν lam R s κ := by
@@ -138,8 +147,12 @@ theorem word_comparison {k R s : ℕ} {κ : YoungDiagram} (hk : κ.length ≤ s)
     path_cancellation ν lam s κ hk]
 
 open Classical in
-/-- The edge and block sum for all triples, with the empty input
-and failed size or containment conditions evaluated separately. -/
+/-- The edge and block formula for the integral Macdonald pairing.
+When μ is empty, orthogonality gives the norm at ν = λ and zero
+otherwise. For nonempty μ, use `endpointSum` if |μ| + |ν| = |λ|
+and ν ⊆ λ, and zero otherwise. The valid branch includes excess
+overlap, where the endpoint factor vanishes. See
+`MacdonaldFlow.macPair_eq_flowPairing` for the proof. -/
 def flowPairing (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : QQt :=
   if μ.length = 0 then (if ν = lam then macNorm macQ macT lam else 0)
   else if μ.size + ν.size = lam.size ∧ ν ≤ lam then endpointSum P μ ν lam
@@ -153,9 +166,11 @@ def WordComparisons (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram)
       ClearedWordIdentity ν lam (μ.size - μ.length) (μ.colLen 1) κ ∧
       StripShiftIdentity ν lam μ.size (μ.size - μ.length) (μ.colLen 1) κ
 
-/-- Conditional form of the projected formula in
-`18994f9:notes/bdd_flow_precedents.md`, §1. The comparison hypothesis is
-explicit. The Pieri lattice sum in `macPair_eq_pieri_latticeSum` is unconditional. -/
+/-- Reduce the all-triples formula of `18994f9:notes/bdd_flow_precedents.md`,
+§1, to the two word comparisons for terms of nonzero input coefficient.
+Orthogonality, containment and vanishing at excess overlap handle the
+other cases. `MacdonaldFlow.macPair_eq_flowPairing` discharges the word
+hypotheses for every Macdonald family. -/
 theorem macPair_eq_flowPairing_of_wordComparisons (hP : IsMacdonaldP macQ macT P)
     (hc : WordComparisons P μ ν lam) :
     macPair macQ macT P μ ν lam = flowPairing P μ ν lam := by

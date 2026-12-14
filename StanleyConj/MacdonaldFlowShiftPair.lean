@@ -138,8 +138,11 @@ theorem cross_right (b d : ℕ) {y : QQt} (hy : y ≠ 0) :
 theorem levels_succ (b d : ℕ) : levels b (d+1) = levels b d * bN b d :=
   prod_range_succ _ _
 
-/-- The fixed alphabet records a horizontal strip with one new cell
-on each selected column and no other growth. -/
+/-- A horizontal step from σ to ρ supported on a fixed increasing
+alphabet c of physical columns. Add one cell in each column indexed
+by I, leave every other column unchanged and require containment.
+The alphabet can include columns that do not change on this step.
+Its indices are shared by all shifts in the word. -/
 structure Step (c : Fin n ↪o ℕ) (σ ρ : YoungDiagram) (I : Finset (Fin n)) : Prop where
   /-- The starting diagram is contained in the ending one. -/
   le : σ ≤ ρ

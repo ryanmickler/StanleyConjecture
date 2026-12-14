@@ -124,10 +124,13 @@ theorem AmbientSpaceTheorem.resolvedAmbient (ha : AmbientSpaceTheorem)
     A.ideal A.homogeneous
   exact ⟨A, F, hF, hA⟩
 
-/-- The conjecture for every supported triple with nonempty inputs, given
-the ambient comparison, ordinary graded resolutions and the free diagram
-formula. The exterior profiles and the common differential are constructed
-by stabilization. The three inputs remain explicit proof obligations. -/
+/-- Combine the ambient identity, a graded resolution theorem and the
+fixed-margin diagram expansion to produce a labelled resolution by
+stabilization. `MacdonaldFlow.Cone.ambientSpaceTheorem_holds` supplies
+the first input on Schur support with nonempty inputs. In this route
+`GradedResolutionTheorem` and `FreeDiagramFormula` remain explicit
+hypotheses. The equality of the total characters alone gives neither
+the exterior profiles nor the fibre identities. -/
 theorem flowResolutionConjecture_of_freeDiagrams (ha : AmbientSpaceTheorem)
     (hr : GradedResolutionTheorem) (hd : FreeDiagramFormula) :
     FlowResolutionConjecture := by

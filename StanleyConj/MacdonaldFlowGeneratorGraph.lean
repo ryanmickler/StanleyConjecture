@@ -24,8 +24,11 @@ open WGA Window
 
 variable {ν μ lam : YoungDiagram} {s : ℕ}
 
-/-- Matrix entries from the first cell of a chain into the last
-s cells of a chain. The target is the first matrix index. -/
+/-- A selected matrix entry for the x variation on the skew module.
+The second index is the initial cell of the source chain. The first
+index is one of the last s cells of the target chain. A shorter target
+chain contributes all its cells. The definition gives a detecting list
+and does not assert independence of its entries. -/
 abbrev Entry (ν lam : YoungDiagram) (s : ℕ) :=
   {p : Skew ν lam × Skew ν lam //
     p.2.val.1 = ν.colLen p.2.val.2 ∧ lam.colLen p.1.val.2 ≤ p.1.val.1 + s}
@@ -38,8 +41,11 @@ def index (a : Skew ν lam) : Fin (growingColumns ν lam) :=
 theorem column_index (a : Skew ν lam) : column ν lam (index a) = a.val.2 :=
   Classical.choose_spec (exists_column ((bounds a).1.trans_lt (bounds a).2))
 
-/-- Direct-edge label of a selected matrix entry. Its level counts
-the target's distance from the last cell of its column. -/
+/-- Map a selected matrix entry to a direct edge. The target chain of
+the matrix gives the source j of the network, and the initial cell
+of the matrix source gives its sink i. This reversal comes from the
+coefficient weight, which uses the cell character of the matrix source
+divided by that of its target. The level counts cells above the target. -/
 def label (p : Entry ν lam s) :
     Fin (growingColumns ν lam) × Fin (growingColumns ν lam) × Fin s :=
   (index p.val.1,index p.val.2,
@@ -71,8 +77,11 @@ def yWeight (ν lam : YoungDiagram) (p : Skew ν lam × Skew ν lam) : Weight :=
 def xWeight (ν lam : YoungDiagram) (s : ℕ) (p : Entry ν lam s) : Weight :=
   dirWt .x + cellWt p.val.2.val - cellWt p.val.1.val
 
-/-- The coefficient of a chain map has exactly its direct-slot
-weight at the physical nodes, including the extra x twist. -/
+/-- With the matrix source and target converted by `label`, the plane
+weight of an x variation is precisely the weight of the corresponding
+direct slot. Its extra x character supplies the factor q, and the
+distance to the last target cell supplies the power of u = t⁻¹.
+The index convention matters even for a single selected entry. -/
 theorem label_weight (p : Entry ν lam s) :
     directWeight ν lam (label p) = xWeight ν lam s p := by
   have h := (bounds p.val.1).2
@@ -124,8 +133,15 @@ theorem detect {x : ACoord ν μ lam → ℂ} (h0 : (0,0) ∈ μ.cells) {d : Wei
     · exact congrArg (fun M => M a b) hY
   · exact congrFun hz i
 
-/-- Degree-one multiplicity bound for the annihilator graph.
-The extra direct slots above the chain lengths need no generator. -/
+/-- Assume μ contains the unit cell. In each plane weight the degree-one
+multiplicity of the framed annihilator graph is bounded by the sum of
+the Hilbert tangent multiplicity of μ, the number of y matrix entries
+and the number of direct slots at s = μ′₂.
+
+Record the annihilator and y variations and the selected x entries.
+If the first two vanish, the x variation is a chain map killed by y^s.
+The selected entries detect it by `chain_zero`. The weight-preserving
+injection `label` then bounds their number by the available direct slots. -/
 theorem graph_bound (h0 : (0,0) ∈ μ.cells) (ν lam : YoungDiagram) (d : Weight) :
     number (wA ν μ lam) (tangentConeIdeal (Aideal ν μ lam)) d ≤
       Module.finrank ℂ (chartPiece μ d) + Fintype.card (Slot (yWeight ν lam) d) +

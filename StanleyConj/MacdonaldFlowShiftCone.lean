@@ -19,15 +19,20 @@ namespace MacdonaldFlow
 
 variable {P : YoungDiagram → SymFun QQt} {μ ν lam : YoungDiagram}
 
-/-- The cleared numerator computed by the difference operators. It uses
-the same input coefficients as the edge and block sum. -/
+/-- The difference-operator form of 𝒩ₛ(T). For each κ in the first-column
+expansion, apply the shifts of degrees `κ.rowLens` at the physical source
+nodes to `clearedProduct`, starting with zero shifts. The endpoint
+factor is omitted. `MacdonaldFlow.clearedNumerator_eq_shiftNumerator`
+identifies this sum with the projected edge sum for arbitrary diagrams. -/
 def shiftNumerator (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : QQt :=
   ∑ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ *
     pathSum (Xnode ν lam) (clearedProduct ν lam (μ.colLen 1)) κ.rowLens 0
 
-/-- For every positive first input and nested endpoints of the right
-sizes, the integral Macdonald pairing equals the cleared shift sum times
-the endpoint factor. The formula includes all overlaps. -/
+/-- For a nonempty first input, nested endpoints ν ⊆ λ and matching sizes,
+the integral pairing equals Eₛ times the shift numerator. The strip
+identity evaluates each word by Pieri, and `path_cancellation` restores
+the common endpoint factor. This product identity needs no lower bound
+on the LR coefficient and holds even when Eₛ vanishes. -/
 theorem macPair_eq_prefactor_mul_shiftNumerator (hP : IsMacdonaldP macQ macT P)
     (hm : 0 < μ.size) (hs : μ.size + ν.size = lam.size) (hn : ν ≤ lam) :
     macPair macQ macT P μ ν lam = prefactor ν lam (μ.colLen 1) * shiftNumerator P μ ν lam := by

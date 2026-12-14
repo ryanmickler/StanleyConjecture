@@ -22,8 +22,11 @@ variable {σ τ : Type} [Fintype σ] [Fintype τ]
     {w : σ → Weight} {v : τ → Weight} {I : Ideal (MvPolynomial σ ℂ)}
     {J : Ideal (MvPolynomial τ ℂ)}
 
-/-- The inverse of a refined graded isomorphism is graded. We use
-homogeneity of the target ideal to extract homogeneous preimages. -/
+/-- For an algebra isomorphism that preserves refined degrees, homogeneity
+of the target ideal implies homogeneity of the source ideal and gradedness
+of the inverse. Extract a homogeneous preimage for each target coordinate.
+Applied to the quotient by the kernel of the new presentation, this
+gives both the ideal condition and the return map in `Presentation`. -/
 theorem graded_inverse (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
     (hJ : IsHomogeneousIdeal (addDeg ∘ v) J)
     (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial τ ℂ ⧸ J))
@@ -41,9 +44,11 @@ theorem graded_inverse (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
   rw [AlgEquiv.apply_symm_apply,← hf,eq_comm,Ideal.Quotient.eq]
   exact hi _
 
-/-- Choose one linear combination for each available coordinate.
-The image spans all degree-one classes, even when a weight has
-more slots than the cone requires. -/
+/-- Suppose the coordinate system v has at least `number w I d` slots
+in every plane weight d. Choose a basis of each span of classes,
+inject its indices into the slots of that weight and send the unused
+slots to zero. The resulting family spans all original coordinate
+classes even if some weight occurs more often than necessary. -/
 theorem choose_slots (h : ∀ d, number w I d ≤ Fintype.card (Slot v d)) :
     ∃ y : τ → MvPolynomial σ ℂ ⧸ I,
       (∀ j, y j ∈ piece w I (v j)) ∧
@@ -89,9 +94,16 @@ theorem surjective_of_span {y : τ → MvPolynomial σ ℂ ⧸ I}
   | add p q hp hq => rw [map_add]; exact φ.range.add_mem hp hq
   | mul_X p i hp => rw [map_mul]; exact φ.range.mul_mem hp (hi (hy i))
 
-/-- A bound on the multiplicity in each weight gives an equivariant
-presentation by the requested coordinates with a homogeneous kernel.
-The quotient and its inverse preserve plane weights and ordinary degree. -/
+/-- Given two systems w and v of plane weights, assume that I is homogeneous
+after adjoining ordinary degree to w. If each weight d occurs among
+the v-coordinates at least as often as the dimension of `piece w I d`,
+the ring modulo I has a presentation by v-coordinates.
+
+Map the new polynomial ring onto the old quotient using `choose_slots`.
+Its kernel J defines the new scheme. The quotient isomorphism preserves
+the plane grading and ordinary degree in both directions. This construction
+allows linear relations and uses the whole ideal, including any nilpotent
+structure in the quotient. -/
 theorem presentation_of_bound (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
     (hI : IsHomogeneousIdeal (addDeg ∘ w) I)
     (h : ∀ d, number w I d ≤ Fintype.card (Slot v d)) :

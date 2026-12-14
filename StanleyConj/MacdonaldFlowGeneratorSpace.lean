@@ -21,24 +21,38 @@ open Classical
 
 variable {σ τ : Type} [Fintype σ] [Fintype τ]
 
-/-- A coordinate slot of the specified plane weight. -/
+/-- An index of an ambient coordinate with prescribed plane weight d.
+Two different indices give two slots even when their weights coincide.
+The cardinality of this subtype is the available multiplicity in
+`presentation_of_bound`. -/
 abbrev Slot (w : σ → Weight) (d : Weight) := {i : σ // w i = d}
 
 /-- Coordinate class in the quotient by the given ideal. -/
 def coord (I : Ideal (MvPolynomial σ ℂ)) (i : σ) : MvPolynomial σ ℂ ⧸ I :=
   Ideal.Quotient.mk I (X i)
 
-/-- Linear generators in a given plane weight. -/
+/-- The complex span in the quotient by I of the coordinate classes with
+plane weight d. When the variables have ordinary degree one and I is
+homogeneous for the refined grading, this is the entire component of
+weight `addDeg d`. A linear equation in I can identify classes of
+different slots of weight d. -/
 def piece (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)) (d : Weight) :=
   Submodule.span ℂ (Set.range fun i : Slot w d => coord I i.val)
 
-/-- Required number of generators of a given plane weight. -/
+/-- Dimension of `piece w I d`. It counts independent degree-one classes
+of weight d after imposing the linear relations. This is the number
+to compare with the available slots of that weight in a proposed
+presentation. A bound only on the sum of these dimensions would lose
+the torus grading. -/
 def number (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)) (d : Weight) : ℕ :=
   Module.finrank ℂ (piece w I d)
 
 variable {w : σ → Weight} {v : τ → Weight} {I : Ideal (MvPolynomial σ ℂ)}
     {J : Ideal (MvPolynomial τ ℂ)} {d : Weight}
 
+/-- For a finite ambient coordinate set, each plane weight has only
+finitely many slots. Their images span `piece w I d` even if the ideal
+imposes relations between the images. -/
 instance piece_finite : Module.Finite ℂ (piece w I d) :=
   Module.Finite.span_of_finite _ (Set.finite_range _)
 
@@ -92,9 +106,11 @@ theorem mk_mem (hw : ∀ i, w i .deg = 0) (hd : d .deg = 0)
   exact Submodule.smul_mem _ _ (coord_mem w I i)
 
 omit [Fintype σ] in
-/-- An equivariant isomorphism sends each space of generators into
-the corresponding space. The inequality needs equivariance in the
-displayed direction only. -/
+/-- A quotient isomorphism that preserves the refined weights of coordinate
+classes gives a multiplicity inequality in the forward direction.
+The representatives of the images have ordinary degree one, so each
+lies in the target span of the same plane weight. Equivariance of the
+inverse is unnecessary for this bound. -/
 theorem number_le_of_equivariant (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
     (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial τ ℂ ⧸ J))
     (he : IsEquivariant (addDeg ∘ w) (addDeg ∘ v) e) (d : Weight) :

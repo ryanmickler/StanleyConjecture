@@ -166,8 +166,12 @@ theorem source_eq (z : K) {x : ι → K} (hx : Function.Injective x)
     show m (C (1-z)) = 1 - a z by change a (1-z) = _; rw [map_sub, map_one]]
   exact hp
 
-/-- Evaluating a vertex of throughput d either uses the zero node
-or marks one available source. We use the convention 0⁰ = 1. -/
+/-- The degree-d coefficient of the incoming product for a set S of
+distinct nonzero source letters. Extracting coefficients from
+`source_eq` gives a contribution z^|S| at the zero node when d = 0,
+and a residue times the d-th power of each available letter. The
+convention 0^0 = 1 includes idle positions. `rowValue_sum` applies
+this coefficient formula to the outgoing edges of one vertex. -/
 theorem source_coeff (z : K) {x : ι → K} (hx : Function.Injective x)
     (hn : ∀ i, x i ≠ 0) (S : Finset ι) (d : ℕ) :
     coeff d (source z x S) = z ^ S.card * (0:K)^d +
@@ -183,8 +187,12 @@ theorem source_erase {z : K} (hz : z ≠ 0) (x : ι → K) {S : Finset ι} {i : 
   rw [source, ← mul_prod_erase S _ hi, mul_right_comm, omega_inverse hz, one_mul]
   rfl
 
-/-- Between blocks, the type A and B series together replace the old
-letter by the shifted one. -/
+/-- For z ≠ 0 and i ∈ S, multiply the source product by the series
+that cancels its i-th factor and then by the factor with new letter b.
+The result replaces xᵢ by b on the same index set. In the graph,
+the two internal edge types implement this substitution between blocks.
+Within one block only `source_erase` occurs, so a selected letter
+cannot be selected twice in that block. -/
 theorem source_shift {z : K} (hz : z ≠ 0) (x : ι → K) {S : Finset ι} {i : ι}
     (hi : i ∈ S) (b : K) :
     source z x S * omegaSeries z⁻¹ (z*x i) * omegaSeries z b =

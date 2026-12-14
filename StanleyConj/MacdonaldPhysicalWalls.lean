@@ -20,8 +20,12 @@ namespace MacdonaldFlow.Wall
 
 variable {ν lam : YoungDiagram} {i j : Fin (growingColumns ν lam)} {p : ℕ}
 
-/-- An upper wall uses consecutive physical columns. When ν is contained
-in λ, the overlap of those two skew columns is exactly p+1 rows. -/
+/-- At the physical nodes the upper wall u^p Zᵢ Xⱼ = 1 occurs precisely
+when source j is one physical column to the right of sink i and the
+output height there exceeds the initial height at i by p+1.
+For ν ⊆ λ this says that the skew columns overlap in p+1 rows.
+The column indices are physical positions, even if the list of
+growing columns has gaps. -/
 theorem physical_upper_iff :
     u ^ p * (Znode ν lam i * Xnode ν lam j) = 1 ↔
       column ν lam j = column ν lam i + 1 ∧
@@ -40,8 +44,11 @@ theorem physical_upper_iff :
       show (lam.colLen (column ν lam j) : ℤ) - ν.colLen (column ν lam i) - p - 1 = 0 by omega]
     simp
 
-/-- The only lower wall in column j is its diagonal site at the
-height of the corresponding physical skew column. -/
+/-- The lower wall u^p Zᵢ Xⱼ = β at the physical nodes requires i = j
+and p equal to the number of new cells in that column. Equality of
+the q exponents forces the diagonal, and equality of the t exponents
+then fixes the level. It lies inside the finite window only if the
+column grows by fewer than s cells. -/
 theorem physical_lower_iff :
     u ^ p * (Znode ν lam i * Xnode ν lam j) = beta ↔
       i = j ∧ p = height ν lam j := by
@@ -95,9 +102,12 @@ theorem upper_lt_heights (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = 1) :
   unfold height
   omega
 
-/-- At physical nodes the product (14) is nonzero on its own wall.
-This concerns the forced factors only. The prefactor or the residual
-sum can still vanish. -/
+/-- At a physical pivot on either wall every forced factor in
+`windowProduct` is nonzero. A zero would require the opposite
+wall in the same row or column in an order excluded by the height
+bounds. The endpoint factor and residual sum can each vanish
+independently of this test. This proves the division step in
+`clearedNumerator_div_windowProduct`. -/
 theorem physical_window_ne {side : Side}
     (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = target side) (s : ℕ) :
     windowProduct side s p (Xnode ν lam) (Znode ν lam) i j ≠ 0 := by

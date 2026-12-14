@@ -19,7 +19,10 @@ follows from equality of the graded Hilbert functions. On Schur support the
 scalar identity (8) is necessary and sufficient for the passage from the
 pairing formula (3) to the new cone formula (4). The proof of (8) is in
 `MacdonaldFlowEndpointIdentity`. The shift evaluation and its comparison
-with the cone are in `MacdonaldFlowShiftCone`.
+with the cone are in `MacdonaldFlowShiftCone`. For a supplied presentation
+use `MacdonaldFlow.Cone.Presentation.triangle_holds`. For the construction
+and all three comparisons together import `StanleyConj.MacdonaldFlowAmbient`
+and use `MacdonaldFlow.Cone.triangle_exists`.
 -/
 
 noncomputable section
@@ -30,9 +33,13 @@ namespace MacdonaldFlow
 
 variable {P : YoungDiagram → SymFun QQt} {μ ν lam : YoungDiagram}
 
-/-- Equation (1) for the integral pairing. At matching sizes `corrRestrK` divides
-the chart cone numerator by the chart tangent-space numerator at `(q,t⁻¹)`.
-In other degrees both sides vanish. -/
+/-- Equation (1) of `879bab1:notes/macdonald_flow_tangent_cone.md`, §1,
+with the zero convention at mismatched sizes. For T = (μ,ν;λ), multiply
+the relative K-restriction by `UnionCorr.macClaimKFactor` to recover
+the integral pairing ⟨J_μ J_ν,J_λ⟩. At matching sizes `corrRestrK` divides
+the chart K-polynomial of the union cone by that of the ambient tangent
+space, both at (q,t⁻¹). This uses Claim K through `UnionCorr.unionMacAll`.
+No Schur support or choice of a second ambient space is required. -/
 theorem macPair_eq_claimKFactor_mul_corrRestrK (hP : IsMacdonaldP macQ macT P)
     (μ ν lam : YoungDiagram) :
     macPair macQ macT P μ ν lam = macClaimKFactor μ ν lam * corrRestrK μ ν lam := by
@@ -49,8 +56,10 @@ theorem pieri_latticeSum_eq_claimKFactor_mul_corrRestrK (hP : IsMacdonaldP macQ 
       macClaimKFactor μ ν lam * corrRestrK μ ν lam := by
   rw [← macPair_eq_pieri_latticeSum hP, macPair_eq_claimKFactor_mul_corrRestrK hP]
 
-/-- The integral pairing specializes to the ordinary LR coefficient at
-`q = t = 0`, so it is nonzero on Schur support. -/
+/-- For positive ordinary LR coefficient the integral Macdonald pairing
+is nonzero in ℚ(q,t). Its specialization at q = t = 0 is the Schur
+coefficient. This is the source of nonvanishing used both to exclude
+excess overlap and to prove that the monomial point lies on the union. -/
 theorem Supported.macPair_ne_zero (h : Supported μ ν lam) (hP : IsMacdonaldP macQ macT P) :
     macPair macQ macT P μ ν lam ≠ 0 :=
   fun hz => ne_of_gt h (MacZero.hasRes_zero_iff (MacZero.hasRes_macPair hP μ ν lam) hz)
@@ -65,9 +74,11 @@ private theorem length_pos {ρ : YoungDiagram} (h : 0 < ρ.size) : 0 < ρ.length
   obtain ⟨c, hc⟩ := Finset.card_pos.mp h
   exact YoungDiagram.mem_iff_lt_colLen.mp (ρ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) hc)
 
-/-- Schur support rules out an overlap longer than the second column of μ.
-This follows from the vanishing of the Pieri sum, independently of the
-comparison with the physical weights. -/
+/-- If μ is nonempty and the ordinary LR coefficient is positive, adjacent
+skew columns cannot overlap in more than μ′₂ rows. Otherwise the Pieri
+calculation `macPair_overlap` would force a zero pairing, contradicting
+Schur specialization. Thus the endpoint factor can be cancelled on
+this support. -/
 theorem Supported.not_excessOverlap (h : Supported μ ν lam) (hm : 0 < μ.size) :
     ¬ ExcessOverlap ν lam (μ.colLen 1) := by
   obtain ⟨Q, hQ⟩ := macdonald1995_vi_eq_4_7_existence
@@ -96,9 +107,12 @@ private theorem endpoint_ratio_ne_zero (ν lam : YoungDiagram) :
   refine mul_ne_zero (prod_ne_zero_iff.mpr fun c _ => ?_) (prod_ne_zero_iff.mpr fun c _ => ?_)
   all_goals split <;> apply neg_ne_zero.mpr <;> apply hn <;> omega
 
-/-- The endpoint factor vanishes exactly when adjacent physical columns
-overlap in more than s rows. This accounts for all numerator zeros after
-the shared levels have been cancelled. -/
+/-- At the physical column nodes the common factor Eₛ vanishes precisely
+when adjacent columns overlap in more than s rows. The reversed hooks,
+the interaction and the denominators of the corrections are nonzero
+in ℚ(q,t). A zero numerator of a correction forces the physical
+columns to be consecutive and the level to reach the excess overlap.
+This criterion makes no assumption on the first diagram. -/
 theorem prefactor_eq_zero_iff {s : ℕ} :
     prefactor ν lam s = 0 ↔ ExcessOverlap ν lam s := by
   refine ⟨fun hz => Classical.byContradiction fun ho => ?_, prefactor_overlap⟩
@@ -130,9 +144,11 @@ theorem Supported.prefactor_ne_zero (h : Supported μ ν lam) (hm : 0 < μ.size)
     prefactor ν lam (μ.colLen 1) ≠ 0 :=
   mt prefactor_eq_zero_iff.mp (h.not_excessOverlap hm)
 
-/-- Equation (3) for nonempty first input and contained skew shape of the
-correct size. The finite comparisons concern only fitting words with
-nonzero coefficient. Schur support is unnecessary here. -/
+/-- On nested endpoints of matching size with nonempty μ, the finite word
+comparisons give G_T = Eₛ 𝒩ₛ(T). This is the reduction with explicit
+hypothesis `FittingWordComparisons`. Use `macPair_eq_prefactor_mul_latticeSum`
+in `MacdonaldFlowLatticeTriangle` for the result with that hypothesis
+discharged, including the case Eₛ = 0. -/
 theorem macPair_eq_prefactor_mul_clearedNumerator (hP : IsMacdonaldP macQ macT P)
     (hm : 0 < μ.size) (hs : μ.size + ν.size = lam.size) (hn : ν ≤ lam)
     (hc : FittingWordComparisons P μ ν lam) :
@@ -167,9 +183,12 @@ namespace Cone
 
 open StairTC
 
-/-- The candidate weights of (6), with equal weights cancelled as multisets
-before specialization. A presentation certifies that the subtractions are
-exact and identifies this multiset with the new ambient coordinates. -/
+/-- Candidate multiset of weights of 𝒱ₛ, formed by removing qD and M
+from V_T + Dₛ + βD in the notation of `HasAmbientWeights`.
+Multiset subtraction truncates multiplicities at zero. Exactness
+therefore needs proof. `HasAmbientWeights.weights_eq` identifies the
+weights of every prescribed presentation, and `Generators.ambient_bound`
+proves exactness directly from the framed generator estimate. -/
 def ambientWeights (μ ν lam : YoungDiagram) : Multiset Weight :=
   vtWts μ ν lam + directWeights ν lam (μ.colLen 1) + endWeights ν lam (wt2 1 1) -
     endWeights ν lam (wt2 1 0) - mixedWeights ν lam
@@ -181,8 +200,11 @@ theorem HasAmbientWeights.weights_eq {w : Fin (ambientDim μ ν lam) → Weight}
   unfold HasAmbientWeights at ha
   rw [ambientWeights, ← ha, Multiset.add_sub_cancel_right, Multiset.add_sub_cancel_right]
 
-/-- The new K-polynomial, before specialization, is obtained by applying the
-ambient differences to the Hilbert function of the original cone ring. -/
+/-- Compute the refined K-polynomial in a prescribed presentation by applying
+the finite difference operators of its ambient weights to the Hilbert
+function of the original cone ring. The equivariant isomorphism identifies
+the two Hilbert functions, including ordinary degree. This is why the
+choice of degree-one representatives does not affect the numerator. -/
 theorem Presentation.kPoly_eq (A : Presentation μ ν lam) :
     kPoly (addDeg ∘ A.weight) A.ideal =
       altSumM ((ambientWeights μ ν lam).map addDeg)
@@ -192,8 +214,11 @@ theorem Presentation.kPoly_eq (A : Presentation μ ν lam) :
     _ _ A.homogeneous A.equiv A.forward
   rw [kPoly_eq_altSum, altSum_eq_altSumM, ← A.ambient.weights_eq, Multiset.map_map, hh]
 
-/-- Any two such presentations give the same K-polynomial even with the
-ordinary degree retained. -/
+/-- Every pair of prescribed presentations of the same triple has equal
+K-polynomials for the full refined grading. Equality holds before
+specializing the plane characters or forgetting ordinary degree.
+The ambient weight equation and the original cone ring determine
+both difference operators and Hilbert function. -/
 theorem Presentation.kPoly_eq_of_presentation (A B : Presentation μ ν lam) :
     kPoly (addDeg ∘ A.weight) A.ideal = kPoly (addDeg ∘ B.weight) B.ideal :=
   A.kPoly_eq.trans B.kPoly_eq.symm
@@ -210,8 +235,11 @@ theorem AmbientIdentity.of_presentation {A : Presentation μ ν lam} (h : Ambien
   rw [B.coneK_eq A]
   exact h
 
-/-- Euler product for a multiset of weights at the physical plane torus.
-This specialization forgets the ordinary degree. -/
+/-- For a multiset of plane weights take the product of 1 − q^a u^b,
+where (a,b) are the two plane exponents and u = t⁻¹. The product
+counts repeated weights separately and ignores ordinary degree.
+A trivial plane character gives a zero factor. This is why the
+change of ambient space is stated as a cross-multiplied identity. -/
 def planeEuler (M : Multiset Weight) : QQt :=
   (M.map fun γ => 1 - macQ ^ γ .e1 * macT⁻¹ ^ γ .e2).prod
 
@@ -236,17 +264,24 @@ theorem tangentEuler_ne_zero (μ ν lam : YoungDiagram) : planeEuler (vtWts μ �
   · exact h.2
   · exact hd
 
-/-- Multiplying each numerator by the Euler factors of the other embedding
-gives the same refined character. Both orders act on one Hilbert function. -/
+/-- Apply the difference operators of both coordinate systems to the
+common refined Hilbert function of the scheme-theoretic cone.
+They commute, giving the same result whether one starts from the
+original chart numerator or from the numerator of A. This proves
+the comparison before the specialization (q,t⁻¹). -/
 theorem Presentation.changeAmbient_refined (A : Presentation μ ν lam) :
     altSumM ((ambientWeights μ ν lam).map addDeg) (kTC μ ν lam) =
       altSumM (univ.val.map (wT' μ ν lam)) (kPoly (addDeg ∘ A.weight) A.ideal) := by
   rw [A.kPoly_eq, kTC, kPoly_eq_altSum, altSum_eq_altSumM,
     ← altSumM_add, ← altSumM_add, add_comm]
 
-/-- Equation (7) after eliminating the common smaller presentation.
-Only the old chart tangent numerator is cancelled. In particular no Euler
-factor of an individual direct slot has to be inverted. -/
+/-- Change of ambient space at matching sizes, in the conventions of
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §4. Multiplying
+the original relative restriction by the Euler product of 𝒱ₛ gives
+the K-polynomial in A times the Euler product of V_T. The proof
+specializes `Presentation.changeAmbient_refined` and cancels the
+nonzero chart tangent numerator. It never inverts the individual
+factors of the direct slots. -/
 theorem Presentation.changeAmbient (A : Presentation μ ν lam)
     (hs : μ.size + ν.size = lam.size) :
     planeEuler (ambientWeights μ ν lam) * corrRestrK μ ν lam =
@@ -269,10 +304,12 @@ theorem Presentation.changeAmbient (A : Presentation μ ν lam)
     div_eq_iff (tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly μ ν lam hs.symm), h,
     mul_right_comm]
 
-/-- Equation (8) after cross multiplication, using the full ambient Euler
-products of (7). All terms depend only on the three diagrams. For positive
-first input size on Schur support, `HasAmbientWeights.endpointIdentity`
-proves it from the prescribed ambient character. -/
+/-- The scalar identity (8) in §4 of
+`879bab1:notes/macdonald_flow_tangent_cone.md`. Write D_T for the
+signed monomial of Claim K, Eₛ for the endpoint factor and m_μ for
+`coneMonomial`. The identity D_T e(V_T) = Eₛ m_μ e(𝒱ₛ) reconciles the
+two normalizations of the cone class. It depends only on the diagrams.
+The proof from the prescribed weights is `HasAmbientWeights.endpointIdentity`. -/
 def EndpointIdentity (μ ν lam : YoungDiagram) : Prop :=
   macClaimKFactor μ ν lam * planeEuler (vtWts μ ν lam) =
     prefactor ν lam (μ.colLen 1) * coneMonomial μ * planeEuler (ambientWeights μ ν lam)
@@ -315,16 +352,28 @@ theorem endpointIdentity_of_macPair_eq (A : Presentation μ ν lam)
     A.changeAmbient h.size]
   ring
 
-/-- The three equalities (1), (3), (4) with their different normalizations.
-The geometric vertex uses the same scheme-theoretic cone in two ambient
-spaces. The combinatorial vertex uses the physical edge and block weights. -/
+/-- The three equalities (1), (3) and (4) of
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §1, for a fixed graded
+presentation A and Macdonald family P. The algebraic quantity is the
+norm-cleared pairing G_T = ⟨J_μ J_ν,J_λ⟩. The combinatorial quantity
+is the physical edge sum 𝒩ₛ(T). The two geometric expressions use
+the same scheme-theoretic union tangent cone in different ambient
+spaces, so the two K-polynomials have different normalizations.
+
+For nonempty inputs and a positive ordinary LR coefficient,
+`triangle_exists` chooses one A for all P. With A already given,
+`Presentation.triangle_holds` supplies the three equalities directly. -/
 structure Triangle (A : Presentation μ ν lam) (P : YoungDiagram → SymFun QQt) : Prop where
-  /-- Claim K in the tangent space of the product of Hilbert schemes. -/
+  /-- Equation (1). Multiply the relative cone restriction in V_T by
+  the signed monomial D_T of Claim K to obtain G_T. -/
   pairing_cone : macPair macQ macT P μ ν lam = macClaimKFactor μ ν lam * corrRestrK μ ν lam
-  /-- The pairing from the physical signed sum, including the endpoint factor. -/
+  /-- Equation (3). Multiply the signed projected lattice numerator by
+  the reversed-hook and interaction ratio and the endpoint correction.
+  Their product is the single scalar Eₛ. -/
   pairing_flow : macPair macQ macT P μ ν lam =
     prefactor ν lam (μ.colLen 1) * clearedNumerator P μ ν lam
-  /-- The cleared numerator in the new ambient space. -/
+  /-- Equation (4). The same lattice numerator, before multiplication by Eₛ,
+  equals m_μ times the K-polynomial of the cone in A. -/
   flow_cone : AmbientIdentity A P
 
 /-- Given the endpoint identity and the embedding, either comparison with
@@ -354,9 +403,11 @@ theorem triangle_iff (A : Presentation μ ν lam) (hP : IsMacdonaldP macQ macT P
     exact ⟨macPair_eq_claimKFactor_mul_corrRestrK hP μ ν lam, hp,
       (he.ambientIdentity_iff A hP h.size).mpr hp⟩
 
-/-- The triangle for a nonempty first input on Schur support, conditional
-on the remaining word identities, the character calculation and the given
-presentation. No free resolution is required. -/
+/-- An intermediate criterion for the three comparisons on Schur support.
+Supply a graded presentation, the fitting-word comparisons and (8).
+`Presentation.triangle_holds` proves the conclusion without either
+comparison hypothesis. `triangle_exists` also provides the presentation
+when both inputs are nonempty. -/
 theorem triangle_of_fittingWords (A : Presentation μ ν lam) (hP : IsMacdonaldP macQ macT P)
     (hm : 0 < μ.size) (h : Supported μ ν lam) (hc : FittingWordComparisons P μ ν lam)
     (he : EndpointIdentity μ ν lam) : Triangle A P :=

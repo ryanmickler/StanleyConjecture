@@ -115,11 +115,19 @@ theorem diagonal_zero :
   rw [show (lam.colLen (column ν lam j) : ℤ) - ν.colLen (column ν lam j) -
     ↑(lam.colLen (column ν lam j) - ν.colLen (column ν lam j)) = 0 by omega, zpow_zero, sub_self]
 
-/-- The product of all lattice box factors in (6) at the physical nodes. -/
+/-- The terminal factor of the cleared difference word at the physical
+nodes. For a shift vector a, the first aⱼ levels at source j use
+the normalized box factor, and the rest up to s use the ordinary
+factor. The product runs over every sink-source pair, including
+the diagonal. Exceeding the source height forces a diagonal zero. -/
 def clearedProduct (s : ℕ) (a : Fin (growingColumns ν lam) → ℕ) : QQt :=
   ∏ i, ∏ j, clearedBox s (a j) (Znode ν lam i * Xnode ν lam j)
 
-/-- Endpoint product for the residual strip, zero when a shift overshoots. -/
+/-- The terminal strip factor for a shift vector a. If aⱼ exceeds
+the growth of any column j, assign zero. Otherwise each source j
+contributes the levels from aⱼ up to but excluding its growth, paired
+with every sink. The endpoint correction converts `clearedProduct`
+to this product on all paths of a word of length at most s. -/
 def stripProduct (a : Fin (growingColumns ν lam) → ℕ) : QQt :=
   if ∀ j, a j ≤ height ν lam j then
     ∏ i, ∏ j, stripBox (height ν lam j) (a j) (Znode ν lam i * Xnode ν lam j)
@@ -157,14 +165,20 @@ variable {n : ℕ}
 def advance (a : Fin n → ℕ) (I : Finset (Fin n)) (j : Fin n) :=
   a j + if j ∈ I then 1 else 0
 
-/-- One coefficient of the difference operator at parameters (u, β), in
-`e8b6749:notes/bdd_shifts.md`, §1, equation (1). -/
+/-- Coefficient of the elementary shift on the subset I after aⱼ previous
+shifts of each source letter Xⱼ. Use yⱼ = u^(aⱼ) Xⱼ in the product
+over selected and unselected letters. The scalar β raised to the number
+of unordered pairs in I is part of the operator normalization. -/
 def shiftCoeff (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) : QQt :=
   let y := fun j => u ^ a j * X j
   beta ^ I.card.choose 2 * ∏ j ∈ I, ∏ l ∈ Iᶜ, (y l - beta * y j) / (y l - y j)
 
-/-- Apply a word of elementary difference operators to the given terminal
-weight. A step shifts all its selected coordinates simultaneously. -/
+/-- Evaluate a list of elementary shift degrees on a terminal function F,
+starting at shift vector a. A step of degree d sums over d-element
+subsets of the source alphabet. It weights each choice by `shiftCoeff`
+and increments exactly the chosen coordinates. The empty list
+evaluates F at the current state. The two terminal functions in
+`path_cancellation` share this recursion. -/
 def pathSum (X : Fin n → QQt) (F : (Fin n → ℕ) → QQt) :
     List ℕ → (Fin n → ℕ) → QQt
   | [], a => F a
@@ -190,8 +204,11 @@ theorem pathSum_congr (X : Fin n → QQt) (F G : (Fin n → ℕ) → QQt) (b c :
       split <;> omega
     rw [mul_left_comm, ih _ hn, mul_left_comm]
 
-/-- The endpoint correction converts the cleared path calculation into the
-residual strip calculation for every word with at most s blocks. -/
+/-- For a word with at most s blocks, multiplying the cleared path sum
+by Eₛ gives B/A times the strip path sum. Each coordinate is shifted
+at most once per block. Hence every final state is in the range of
+`prefactor_mul_clearedProduct`, including states beyond a column height
+where both terms vanish. The proof never divides by Eₛ. -/
 theorem path_cancellation (s : ℕ) (κ : YoungDiagram) (hk : κ.length ≤ s) :
     prefactor ν lam s *
         pathSum (Xnode ν lam) (clearedProduct ν lam s) κ.rowLens 0 =

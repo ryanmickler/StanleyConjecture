@@ -49,8 +49,10 @@ theorem upper_sum :
   simp only [YoungDiagram.arm]
   exact M_congr (by omega) (by omega)
 
-/-- The initial value of the second hook sum is the reflected
-character of ν, by reversing the cells in each row. -/
+/-- Before adding the output cells, the lower mixed hook sum is the
+reflected cell character of ν. Within a row of length m the arm
+lengths run from m−1 down to zero. Reversing their order replaces
+each negative arm exponent by the negative physical column index. -/
 theorem lower_base :
     (∑ b ∈ ν.cells, M (-(ν.arm b : ℤ)) (-(b.1:ℤ))) = conj (qChar ν.cells) := by
   rw [qChar_eq,conj_sum,sum_cells_rows ν le_rfl,sum_cells_rows ν le_rfl]
@@ -103,8 +105,13 @@ theorem lower_sum (h : ν ≤ lam) :
   rw [hb,lower_column,lower_change]
   abel
 
-/-- The mixed character is the reflected initial diagram plus
-the output character times the common normalized increment. -/
+/-- For ν ⊆ λ let Q_ρ denote the sum of cell characters of a diagram ρ
+and Q_ρ* its reflection. The mixed hook multiset has character
+`Q_ν* + Q_λ (qu − (1 − q)(1 − u) Q_ν*)`. Sum the upper increments
+along rows of λ and the lower increments along columns. Their combined
+coefficient is independent of the column by `column_change`.
+This expresses the hook contribution to `balance` entirely in terms
+of cell characters. -/
 theorem mixed_char (h : ν ≤ lam) :
     ((mixedWeights ν lam).map ex).sum =
       conj (qChar ν.cells) + qChar lam.cells *

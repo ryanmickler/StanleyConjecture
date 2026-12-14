@@ -178,9 +178,15 @@ theorem endpointIdentity_iff_of_same_skew
           (coneMonomial μ * coneMonomial κ) := by ac_rfl
       _ = _ := by rw [prefactor_mul_planeEuler_eq ha hb]; ac_rfl
 
-/-- A proved triangle at one supported input supplies the scalar calculation
-for every supported input over the same skew shape. The target still needs
-its own presentation and its own comparison of word weights. -/
+/-- Transfer the endpoint calculation from μ to a nonempty input κ
+with the same ν and λ. Schur support at both triples implies |μ| = |κ|.
+Their second column lengths can differ. The change in direct slots
+compensates for the change in the endpoint factor.
+
+The target presentation B and the fitting word comparisons for Q are
+separate inputs to this argument. `Presentation.triangle_holds` proves
+the comparison for a given presentation without a word hypothesis.
+For two nonempty inputs `triangle_exists` also constructs the presentation. -/
 theorem Triangle.of_same_skew {A : Presentation μ ν lam} {P : YoungDiagram → SymFun QQt}
     (ht : Triangle A P) (hP : IsMacdonaldP macQ macT P) (h : Supported μ ν lam)
     (B : Presentation κ ν lam) {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonaldP macQ macT Q)

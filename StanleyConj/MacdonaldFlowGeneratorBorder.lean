@@ -75,8 +75,15 @@ theorem eval_cellPow (z : ACoord ν μ lam → ℂ) (c : ℕ × ℕ) (i j : Skew
     rw [cellPow,cellPow,Matrix.map_mul,Matrix.map_pow,Matrix.map_pow,eval_generic,eval_generic]
   exact congrArg (fun A => A i j) he
 
-/-- The polynomial second-column equation, entry by entry in the
-vanishing ideal. All remainder coefficients are input coordinates. -/
+/-- Let s be the length of the second column of a nonempty μ. On the
+framed graph for the skew diagram λ ∖ ν, each entry of the matrix
+of x y^s minus its universal remainder lies in the graph ideal.
+The coefficients of the remainder are coordinates from one border
+step of μ, chosen independently of the matrix entry.
+
+For s = 0 that step goes right from the unit cell. For s > 0 it goes
+up from the last cell of the second column. Thus fixing the annihilator
+chart fixes all coefficients in the linearization used by `variation_cutoff`. -/
 theorem second_equation (h0 : (0,0) ∈ μ.cells) (ν lam : YoungDiagram) :
     ∃ r : Cell μ → ChartVar μ, ∀ i j : Skew ν lam,
       (generic ν μ lam .x * generic ν μ lam .y ^ μ.colLen 1) i j -

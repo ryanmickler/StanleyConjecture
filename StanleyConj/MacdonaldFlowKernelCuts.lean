@@ -20,9 +20,11 @@ open Classical
 
 variable {n : ℕ}
 
-/-- A return table exists at these natural margins precisely when
-the source cuts hold, provided the two totals agree. This lemma
-compares just the cuts and needs no equality of totals. -/
+/-- Rewrite all sink-source cuts in terms of source subsets alone.
+For fixed B the strongest inequality is obtained by taking the sinks
+i with rᵢ > s |Bᶜ|. The total degree in B must be at least
+`forced s r B`. This equivalence of inequalities needs no equality
+of totals. To infer a return table one must also check the totals. -/
 theorem cuts_iff_forced (s : ℕ) (r c : Fin n → ℕ) :
     Table.Cuts s (fun i => (r i : ℝ)) (fun j => (c j : ℝ)) ↔
       ∀ B : Finset (Fin n), forced s r B ≤ ∑ j ∈ B, c j := by
@@ -66,9 +68,16 @@ theorem scale_monomial (x : Fin n → QQt) (c : Fin n → ℕ) (B : Finset (Fin 
   refine prod_congr rfl fun j _ => ?_
   by_cases hj : j ∈ B <;> simp [scale, hj, mul_pow]
 
-/-- A sum at fixed demands represented by a word is unchanged after
-imposing every return-table cut. The coefficients may have signs and
-no argument requires the sum to be nonzero. -/
+/-- Suppose a finite signed monomial sum at fixed sink demands r agrees
+with the difference word for every regular source alphabet, and the
+word has at most s steps. Restricting to terms satisfying all return
+cuts preserves its value.
+
+For each source subset B, scale its letters together. `path_order`
+bounds the order at zero and `AtLeast.restrict` discards the forbidden
+degrees by cancellation. After this cut the identity still holds
+at every regular alphabet, permitting induction over the other cuts.
+The argument does not require any individual excluded term to vanish. -/
 theorem restrict_cuts {s : ℕ} {α : Type*} (r : Fin n → ℕ)
     (S : Finset α) (c : α → Fin n → ℕ) (b : α → QQt) (w : List ℕ) (hw : w.length ≤ s)
     (he : ∀ x : Fin n → QQt, Regular x →

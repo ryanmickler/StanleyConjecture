@@ -273,8 +273,13 @@ def routingSum (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram)
   ∑ g ∈ routings (growingColumns ν lam) (μ.size - μ.length) (μ.colLen 1) m,
     physicalSummand P μ ν lam g
 
-/-- For all feasible fibres, the full mask dependence is exactly the exterior
-shift. The same routing sum works for every mask at these through margins. -/
+/-- For a feasible fibre b, set the direct entries to zero and subtract
+their source and sink totals from the margins. This gives a bijection
+with the routings at `through b`. The routing need not have a feasible
+return table of its own. Restoring the fixed mask multiplies each
+summand by the same signed character `character (maskShift ν lam b)`.
+Thus all feasible masks with these through margins share one routing
+sum, as in §2 of `aad9254:notes/macdonald_flow_stabilization.md`. -/
 theorem fibreSum_eq_routingSum (P : YoungDiagram → SymFun QQt)
     {b : Fibre (growingColumns ν lam) (μ.colLen 1)} (hb : b ∈ fibres μ ν lam) :
     fibreSum P μ ν lam b =

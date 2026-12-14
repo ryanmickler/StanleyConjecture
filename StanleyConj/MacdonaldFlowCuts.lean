@@ -116,10 +116,13 @@ theorem feasible_iff_margins (t : Return n → ℝ) :
     · exact hl e
     · exact ht.1 a
 
-/-- Proposition 1 of `notes/bdd_flow_examples.md` at `99aefe1`. A nonnegative
-forward vector with direct entries at most one and internal conservation
-belongs to 𝒫 exactly when r(A) − c(B) ≤ s |A| (n − |B|) for all sets A of
-sinks and B of sources. -/
+/-- For a real forward vector x, write r for the sink inflows and c for
+the source outflows. Membership in the projected polytope is equivalent
+to the forward constraints and
+`r(A) − c(B) ≤ s |A| (n − |B|)` for every sink set A and source set B.
+The forward constraints impose nonnegativity, the direct upper bounds
+and balance at intermediate vertices. They imply equality of the two
+boundary totals, so `Table.exists_iff` supplies precisely the cuts. -/
 theorem mem_polytope_iff_cuts :
     x ∈ polytope n R s ↔
       ForwardConditions x ∧ Table.Cuts s (sinkMargin x) (sourceMargin x) := by
@@ -135,8 +138,11 @@ theorem mem_flows_iff_cuts (z : Forward n R s → ℤ) :
       Table.Cuts s (sinkMargin (intVec z)) (sourceMargin (intVec z)) :=
   (mem_flows z).trans (mem_polytope_iff_cuts (intVec z))
 
-/-- For integral forward data the real cut inequalities already guarantee
-an integral completion with the required margins. -/
+/-- An integer forward vector has an integer return table if and only if
+its real image satisfies the forward constraints and all the source
+and sink cuts. First apply the real feasibility test `mem_polytope_iff_cuts`,
+then fix the forward coordinates and use the integral lift of
+`mem_latticePoints_iff`. No return table needs to be chosen to test a point. -/
 theorem exists_integral_return_iff_cuts (z : Forward n R s → ℤ) :
     (∃ t : Return n → ℤ, Feasible (intVec (Sum.elim z t))) ↔
       ForwardConditions (intVec z) ∧

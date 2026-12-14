@@ -84,10 +84,16 @@ namespace MacdonaldFlow
 
 open Strip Classical
 
-/-- For nested diagrams of size difference k, the residual strip
-evaluation agrees with the signed Pieri lattice sum for every word
-of size at most k. This includes the empty word and is independent
-of the spare capacities R and s of the graph. -/
+/-- For ν ⊆ λ with |λ| − |ν| = k and |κ| ≤ k, the Pieri sum for the
+mixed word κ equals B/A times the difference word evaluated on the
+residual strip product. This includes the empty word and all overlaps.
+No bound on R or s is needed for this equality of sums.
+
+In the proof of `e8b6749:notes/bdd_shifts.md`, §§1–2, the vertical
+strip supplies the terminal indicator and the horizontal operators
+are read backwards from λ. The boundary quotients telescope and
+`Strip.endpoint_ratio` restores the signed integral normalization.
+The separate clearing comparison uses the graph bounds on κ. -/
 theorem stripShiftIdentity {ν lam κ : YoungDiagram} {k : ℕ} (h : ν ≤ lam)
     (hs : k + ν.size = lam.size) (hk : κ.size ≤ k) (R s : ℕ) :
     StripShiftIdentity ν lam k R s κ := by
@@ -121,8 +127,11 @@ theorem fittingWordComparisons_iff {P : YoungDiagram → SymFun QQt} {μ ν lam 
   · intro hc hm hd hn ho κ hκ hz hw
     exact ⟨hc hm hd hn ho κ hκ hz hw, stripShiftIdentity hn hd (word_size_lt hm hκ).le _ _⟩
 
-/-- On arbitrary triples the edge and block evaluation gives the
-Macdonald pairing once the clearing identities are supplied. -/
+/-- For a Macdonald family on arbitrary diagrams, the strip calculation
+reduces the edge formula to `FittingClearedWords`. The later theorem
+`MacdonaldFlow.fittingClearedWords` supplies this input for every triple,
+giving `MacdonaldFlow.macPair_eq_flowPairing` without an extra word
+hypothesis. -/
 theorem macPair_eq_flowPairing_of_clearedWords {P : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) {μ ν lam : YoungDiagram}
     (hc : FittingClearedWords P μ ν lam) :

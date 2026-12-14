@@ -10,6 +10,16 @@ and *A lattice sum for every integral Macdonald pairing*,
 `f8eca6e:notes/bdd_triple_kernel.md`, §§1–2, (2)–(4).
 We use the original row convention with q and t independent. Edge labels
 belong to the lattice diagram. The two hook products use physical cells.
+
+To compute one summand, `wordWeight` combines local edge factors with
+one factor per block. `signedWeight` sums over the first-column expansion
+of μ. The two boundary margins give the exponents of `kernel`. Substituting
+`Xnode` and `Znode` gives `MacdonaldFlow.physicalSummand`. The endpoint
+factor is common to the entire sum and first enters in `endpointSum`.
+
+The plane characters are q and u = t⁻¹. Thus β = qu, z = β⁻¹ and η = 1 − z.
+The signed edge weight and the node monomial are kept separate so the
+same edge calculation can be used on a wall before specialization.
 -/
 
 noncomputable section
@@ -33,9 +43,12 @@ def eta : QQt := 1 - z
 /-- The finite product φ in the block inversion. -/
 def phi (d : ℕ) : QQt := ∏ i ∈ range d, (1 - z ^ (i + 1))
 
-/-- Equation (1) of the flow note. The ratio of binomial coefficients
-averages over placements of k retained positions containing h active ones.
-An elementary function with index above n is zero in n variables. -/
+/-- The scalar for a block of d positions with h positive throughputs,
+on an alphabet of size n. In equation (1) of
+`fd31fdf:notes/bdd_kernel_flows.md`, §1, the binomial ratio averages over
+retained sets containing all h active positions. The alternating sum
+inverts this choice. When d exceeds n the elementary operator vanishes,
+so the block has weight zero. Feasible active counts always satisfy h ≤ d. -/
 def blockWeight (n d h : ℕ) : QQt :=
   if d ≤ n then
     (z ^ (n * d - (d + 1).choose 2))⁻¹ / (d.choose h : QQt) *
@@ -55,7 +68,10 @@ def sameBlock (κ : YoungDiagram) (a b : ℕ) : Prop :=
 
 variable {n R s : ℕ}
 
-/-- Integral forward coordinates on the universal graph. -/
+/-- An integer assignment to the forward edges of the graph. Membership
+in `flows n R s` imposes the balance, nonnegativity and capacity tests.
+Keeping the type unrestricted lets the formulas extend by definition
+to assignments before those tests. -/
 abbrev Flow (n R s : ℕ) := Forward n R s → ℤ
 
 /-- Outgoing forward throughput at an intermediate vertex. For lattice
@@ -68,9 +84,12 @@ def activeCount (κ : YoungDiagram) (i : ℕ) (f : Flow n R s) : ℕ :=
   #{a : Fin R | a.val ∈ block κ i ∧ 0 < throughput f a}
 
 open Classical in
-/-- Edge table in §1. Boolean false labels type A and true labels type B.
-A direct edge is used at most once and contributes its signed clearing level.
-The value on a zero edge is one even when that edge is forbidden. -/
+/-- Weight of a forward edge with integer value b in the word κ.
+For a feasible flow an unused edge has weight one. A positive boundary
+edge contributes η. The two internal labels give −η z^(b−1) and η u^b,
+with the latter forbidden inside a block. A selected direct edge at level
+a contributes −u^a. Its source and sink factors enter later through
+`kernel`, giving −u^a Zᵢ Xⱼ at the physical nodes. -/
 def edgeWeight (κ : YoungDiagram) (e : Forward n R s) (b : ℤ) : QQt :=
   if b = 0 then 1 else
     match e with
@@ -80,24 +99,32 @@ def edgeWeight (κ : YoungDiagram) (e : Forward n R s) (b : ℤ) : QQt :=
         if sameBlock κ p.val.1 p.val.2 then 0 else eta * u ^ b.toNat
     | .inr (.inr (.inr (_, _, a))) => -(u ^ a.val)
 
-/-- The weight for one elementary word on the universal graph. Positions
-after its last block must be unused. -/
+/-- For a fixed word κ, multiply the edge factors and one `blockWeight`
+for each row of κ. Positions past the first |κ| slots must be idle.
+This convention permits a single graph of R positions for all words
+of size at most R. The first-column coefficient and the boundary
+monomial are both external to this weight. -/
 def wordWeight (κ : YoungDiagram) (f : Flow n R s) : QQt :=
   if ∀ a : Fin R, κ.size ≤ a.val → throughput f a = 0 then
     (∏ e, edgeWeight κ e (f e)) *
       ∏ i ∈ range κ.length, blockWeight n (κ.rowLen i) (activeCount κ i f)
   else 0
 
-/-- The signed weight W for a fixed first input and number of growing
-columns. All word coefficients are computed from the first input alone. -/
+/-- The coefficient W_μ(f) of a forward flow f, before evaluation of
+the boundary monomial. Sum `wordWeight` over the fitting words with
+coefficients `inputCoeff P μ κ`. The endpoints ν and λ influence the
+graph through the number n of growing columns. Their actual column
+indices and heights enter through `Xnode` and `Znode`. -/
 def signedWeight (P : YoungDiagram → SymFun QQt) (μ : YoungDiagram) (f : Flow n R s) : QQt :=
   ∑ κ ∈ words R s, inputCoeff P μ κ * wordWeight κ f
 
 /-- The pair of integral margins in sink, source order. -/
 abbrev Margins (n : ℕ) := (Fin n → ℤ) × (Fin n → ℤ)
 
-/-- Each edge incident to an endpoint contributes to the corresponding
-margin. A direct edge contributes at both ends. -/
+/-- The pair (r,c) of sink inflows and source outflows. A direct edge
+from j to i contributes to rᵢ and cⱼ, whereas an internal edge contributes
+to neither. On a feasible flow these are exactly the row and column sums
+of any completing return table, in sink-by-source order. -/
 def margins (f : Flow n R s) : Margins n :=
   (fun i => ∑ e with (graph n R s).dst (.inl e) = .inr (.inr i), f e,
    fun j => ∑ e with (graph n R s).src (.inl e) = .inl j, f e)
@@ -133,16 +160,24 @@ def column (ν lam : YoungDiagram) : Fin (growingColumns ν lam) ↪o ℕ :=
 def height (ν lam : YoungDiagram) (i : Fin (growingColumns ν lam)) : ℕ :=
   lam.colLen (column ν lam i) - ν.colLen (column ν lam i)
 
-/-- The source node on the final boundary. -/
+/-- The source character at the final boundary. If j indexes physical
+column b, counted from zero, with output height L = λ.colLen b, then
+Xⱼ = t^L q^(−b). Gaps between growing columns affect b. The rank j
+in the ordered list of growing columns cannot replace b in this formula. -/
 def Xnode (ν lam : YoungDiagram) (j : Fin (growingColumns ν lam)) : QQt :=
   macT ^ lam.colLen (column ν lam j) / macQ ^ column ν lam j
 
-/-- The sink node on the initial boundary. -/
+/-- The sink character at the initial boundary. For zero-based physical
+column b of height V = ν.colLen b, this is Zᵢ = q^(b+1) t^(−V−1).
+Together with `Xnode` it makes u^a Zᵢ Xⱼ the plane character of the
+direct slot labelled by source j, sink i and level a. -/
 def Znode (ν lam : YoungDiagram) (i : Fin (growingColumns ν lam)) : QQt :=
   macQ ^ (column ν lam i + 1) / macT ^ (ν.colLen (column ν lam i) + 1)
 
-/-- The hook product B. The initial diagram uses the upper reversed hook
-on growing columns and the final diagram uses the lower one there. -/
+/-- The reversed hook product B of `f8eca6e:notes/bdd_triple_kernel.md`,
+§2. In every growing column use the upper hook of ν and the lower
+hook of λ. In the other columns interchange these choices. Every
+physical cell contributes the negative of the library hook. -/
 def endpointB (ν lam : YoungDiagram) : QQt :=
   let S := colsOf (skew ν lam)
   (∏ c ∈ ν.cells, if c.2 ∈ S then -macUpper macQ macT ν c else -macLower macQ macT ν c) *
@@ -154,7 +189,10 @@ def endpointF (b d : ℕ) : QQt :=
     let v := macQ ^ b * macT ^ (p + 1)
     (1 - beta * v) / (1 - v) / beta
 
-/-- The interaction factor A for ordered pairs of distinct growing columns. -/
+/-- The interaction A over ordered pairs of growing columns with i < j.
+Each factor uses the physical column gap and the differences of the
+two heights before and after adding the skew shape. The power of β
+uses the growth of the left column. The endpoint ratio is B/A. -/
 def endpointA (ν lam : YoungDiagram) : QQt :=
   ∏ i : Fin (growingColumns ν lam), ∏ j with i < j,
     let a := column ν lam i
@@ -162,13 +200,21 @@ def endpointA (ν lam : YoungDiagram) : QQt :=
     beta ^ height ν lam i * endpointF (b - a) (lam.colLen a - lam.colLen b) /
       endpointF (b - a) (ν.colLen a - ν.colLen b)
 
-/-- Correction (3) for one lattice box. The shared levels in L_h and L_s
-have already been cancelled, including at overlapping physical columns. -/
+/-- Correction for a source column of added height h, uniform capacity s
+and node product v = Zᵢ Xⱼ. It converts a terminal product truncated
+at s into the strip product truncated at h. The extra levels from s
+to h contribute numerator factors when h > s. The reverse discrepancy
+gives denominator factors when h < s. See `MacdonaldFlow.correction_mul_box`. -/
 def correction (h s : ℕ) (v : QQt) : QQt :=
   (∏ p ∈ Ico s h, (1 - u ^ p * v)) /
     ((∏ p ∈ range h, (1 - u ^ p * v / beta)) * ∏ p ∈ Ico h s, (1 - u ^ p * v))
 
-/-- The scalar B/A times the endpoint correction in (4). -/
+/-- The common endpoint factor Eₛ = (B/A) C_{h,s} in (3) of
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §1. Multiply the
+reversed-hook to interaction ratio by the correction at each ordered
+sink-source pair, using the source height. This factor can vanish.
+`MacdonaldFlow.prefactor_eq_zero_iff` identifies its zero set with
+excess overlap. -/
 def prefactor (ν lam : YoungDiagram) (s : ℕ) : QQt :=
   endpointB ν lam / endpointA ν lam *
     ∏ i, ∏ j, correction (height ν lam j) s (Znode ν lam i * Xnode ν lam j)
@@ -178,8 +224,12 @@ def wordSum (ν lam : YoungDiagram) (R s : ℕ) (κ : YoungDiagram) : QQt :=
   latticeSum fun f : Flow (growingColumns ν lam) R s =>
     wordWeight κ f * kernel (Xnode ν lam) (Znode ν lam) (margins f)
 
-/-- The right side of the projected lattice formula on a nonempty input
-with matched sizes and containment. -/
+/-- The physical edge and block sum with the common endpoint factor restored.
+For a nonempty μ and ν ⊆ λ of matching sizes this is the integral
+Macdonald pairing by `MacdonaldFlow.macPair_eq_prefactor_mul_latticeSum`.
+For the version handling empty inputs and incompatible sizes see
+`MacdonaldFlow.flowPairing`. For the sum before multiplying by Eₛ
+see `MacdonaldFlow.clearedNumerator`. -/
 def endpointSum (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : QQt :=
   prefactor ν lam (μ.colLen 1) *
     latticeSum fun f : TripleForward μ ν lam → ℤ =>

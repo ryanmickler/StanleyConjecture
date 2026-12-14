@@ -61,13 +61,18 @@ theorem weight_completed (κ : YoungDiagram) (x : Fin n → QQt) {a : Forward n 
       fun hl => h.not_ge (hl j i p rfl)
     rw [prod_eq_zero (mem_univ (direct (R := R) j i p)) (by rw [edgeSeries_coeff,ite_eq_right hh]),zero_mul]
 
-/-- The finite set of assignments before imposing return-table cuts.
-Only the sinks may have a nonzero demand. -/
+/-- Natural forward edge degrees in the finite box of bound m for a
+fixed word κ and sink demands r. Require conservation at intermediate
+positions and binary direct choices. The restrictions on the two
+boundary margins are imposed separately in `restricted`. -/
 def slice (κ : YoungDiagram) (R s m : ℕ) (r : Fin n → ℕ) :=
   (box (initial κ.size : Finset (Forward n R s)) m).filter fun a =>
     incoming target a = outgoing origin a + demand r ∧ Binary a
 
-/-- Assignments whose margins admit a return table. -/
+/-- The part of `slice` satisfying the return-table cuts for the sink
+demands r and the source degrees `supply a`. The margins have equal
+total by conservation. A completion is a feasibility witness and
+does not add another summation index. -/
 def restricted (κ : YoungDiagram) (R s m : ℕ) (r : Fin n → ℕ) :=
   (slice κ R s m r).filter fun a =>
     Table.Cuts s (fun i => (r i : ℝ)) (fun j => (supply a j : ℝ))
@@ -93,8 +98,11 @@ theorem slice_sum (hx : Regular x) (hr : κ.size ≤ R) (s : ℕ)
   rw [weight_completed κ x (mem_box.mp ha).2]
   split_ifs <;> simp_all only [and_true, and_false, not_true_eq_false, false_and]
 
-/-- The same formula holds on the projected polytope after
-restriction to all the return-table cuts. -/
+/-- For a word fitting the graph and regular sources, the signed sum with
+sink demands r and all cuts imposed equals the difference word applied
+to `sinkProduct`. The box bound m need only dominate the total demand.
+`slice_sum` evaluates the sum before the cuts. `restrict_cuts` shows
+that the aggregate contribution excluded by imposing them is zero. -/
 theorem restricted_sum (hx : Regular x) (hr : κ.size ≤ R) (hs : κ.length ≤ s)
     {r : Fin n → ℕ} (hm : (∑ i, r i) ≤ m) :
     ∑ a ∈ restricted κ R s m r, wordWeight κ (asFlow a) * ∏ j, x j ^ supply a j =

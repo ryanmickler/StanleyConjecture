@@ -68,8 +68,11 @@ theorem rowEnds_zero (ν : YoungDiagram) :
   rw [he,← mul_assoc,geom_uinv,sub_mul,sub_add_cancel,M_mul]
   simp
 
-/-- The normalized change per output cell is independent of the
-column. This is the cancellation that yields the mixed character. -/
+/-- For a fixed initial diagram ν, the combined increment of the two mixed
+hook sums per output cell is independent of its column c. It equals
+`qu − (1 − q)(1 − u) Q_ν*`, where Q_ν* is the sum of inverse cell
+characters of ν. The step from c to c+1 follows from `rowEnds_succ`.
+This cancellation lets `mixed_char` sum the increments over λ at once. -/
 theorem column_change (ν : YoungDiagram) (c : ℕ) :
     M 1 0 * edgeNode ν c + (M 1 0 - 1) * (∑ j ∈ range c, edgeNode ν j) +
       (M 0 1 - 1) * rowEnds ν c =

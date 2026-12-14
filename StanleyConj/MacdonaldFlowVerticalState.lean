@@ -59,8 +59,11 @@ theorem Covers.size {c : Fin n ↪o ℕ} (hc : Covers c σ ρ) (h : σ ≤ ρ) :
   simp only [sum_const, Nat.card_Ico, smul_eq_mul, mul_one, skew, card_sdiff_of_subset hs] at hp
   rw [← hp, YoungDiagram.size, YoungDiagram.size, Nat.sub_add_cancel (card_le_card hs)]
 
-/-- A vector a records the difference between the output heights and
-the heights of ρ on all changing columns. -/
+/-- A vector a represents a diagram ρ between ν and λ if aᵢ cells have
+been removed from the top of column i of the growing alphabet of λ.
+Columns outside that fixed list agree by containment. Thus the zero
+vector represents λ, and incrementing a coordinate reads one step
+backwards from the output. A general vector need not represent a diagram. -/
 structure State (ν lam : YoungDiagram) (a : Fin (growingColumns ν lam) → ℕ)
     (ρ : YoungDiagram) : Prop where
   /-- The starting diagram lies in the current one. -/
@@ -94,7 +97,12 @@ theorem State.unique (hs : State ν lam a σ) (hr : State ν lam a ρ) : σ = ρ
     omega
   exact le_antisymm (le_of_columns fun j => (he j).le) (le_of_columns fun j => (he j).ge)
 
-/-- The full physical terminal weight of a vertical state. -/
+/-- When a represents ρ and ρ ∖ ν is a vertical strip, the terminal
+product is its vertical Pieri coefficient times D_c(ρ)/D_c(ν).
+Reflect the levels in each source column to identify them with the
+remaining cells of the strip. The fixed list c of columns is that of
+λ ∖ ν throughout, including columns already reduced to their initial
+heights. -/
 theorem State.stripProduct (ha : State ν lam a ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     MacdonaldFlow.stripProduct ν lam a =
@@ -109,9 +117,12 @@ theorem State.stripProduct (ha : State ν lam a ρ)
   exact prod_congr rfl fun i _ => prod_congr rfl fun j _ =>
     physical_segment i j (ha.eq j) (colLen_mono ha.lower _)
 
-/-- If the residual product is nonzero then the prescribed columns
-form a partition, and its difference with ν is a vertical strip.
-The vanishing factor is in the two adjacent columns at the violation. -/
+/-- For ν ⊆ λ, a nonzero terminal strip product forces the shifted
+heights to define a diagram ρ between the endpoints with ρ ∖ ν
+a vertical strip. A shift beyond the available height gives zero
+by definition. A violation at adjacent columns makes a numerator
+factor vanish. This implication excludes invalid endpoints when
+the terminal product is expanded into Pieri coefficients. -/
 theorem exists_vertical_state (h : ν ≤ lam) (hn : stripProduct ν lam a ≠ 0) :
     ∃ ρ, State ν lam a ρ ∧ ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1 := by
   have hb : ∀ i, a i ≤ height ν lam i := by

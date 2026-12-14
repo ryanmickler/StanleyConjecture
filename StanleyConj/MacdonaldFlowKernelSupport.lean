@@ -123,16 +123,26 @@ theorem sink_order (B : Finset (Fin n)) (x : Fin n → QQt) (a : Fin n → ℕ) 
   exact (AtLeast.prod I (fun e => if e.1 ∈ B then 1 else 0)
     (fun e m => -(slot (scale B x m) a e)) (fun e _ => slot_order B x a e)).mono ht
 
-/-- Total flow forced through B by the sink demands. -/
+/-- Minimum total source degree forced on a set B by the sink demands r.
+At each sink i at most s |Bᶜ| units can come from the complementary
+sources. Sum the positive parts of rᵢ − s |Bᶜ| over all sinks.
+The natural-number subtraction performs this truncation at zero. -/
 def forced (s : ℕ) (r : Fin n → ℕ) (B : Finset (Fin n)) : ℕ :=
   ∑ i, (r i - s * (Bᶜ).card)
 
-/-- The coefficient of the product of all sink series. -/
+/-- For a shift vector a and fixed sink demands r, take the degree rᵢ
+coefficient of the cleared sink series independently for each i
+and multiply. This is the terminal function of the shift recursion
+before the sink variables Z are evaluated. -/
 def sinkProduct (s : ℕ) (r : Fin n → ℕ) (x : Fin n → QQt) (a : Fin n → ℕ) : QQt :=
   ∏ i, PowerSeries.coeff (r i) (sink x s a)
 
-/-- A word of length at most s has the prescribed lower bound under
-source scaling, even when the word is empty or contains oversized blocks. -/
+/-- Scale the source letters indexed by B by the same parameter u^m.
+On a regular alphabet, provided the current shifts plus the number
+of remaining steps fit s, the resulting shift sum has order at least
+`forced s r B`. The shift coefficients have nonnegative order.
+The terminal sink coefficients supply the deficits at the sinks.
+The conclusion is valid even for words whose entire value vanishes. -/
 theorem path_order (hx : Regular x) (B : Finset (Fin n)) (r : Fin n → ℕ)
     (w : List ℕ) (a : Fin n → ℕ) (ha : ∀ i, a i + w.length ≤ s) :
     AtLeast (forced s r B) (fun m =>

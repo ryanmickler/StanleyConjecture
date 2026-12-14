@@ -18,7 +18,10 @@ open Finset YoungDiagram SymFun MacCongruence UnionCorr.Windowing
 
 namespace MacdonaldFlow.Wall
 
-/-- At level p the upper wall has u^p M = 1, the lower wall u^p M = β. -/
+/-- Choice of wall at sink i, source j and level p. For u = t⁻¹ and
+β = q/t, the upper wall is u^p Zᵢ Xⱼ = 1 and the lower wall is
+u^p Zᵢ Xⱼ = β. The level is zero-based. A restriction of the
+finite cleared product uses p < s. -/
 inductive Side
   | upper
   | lower
@@ -31,7 +34,10 @@ def target : Side → QQt
   | upper => 1
   | lower => beta
 
-/-- Levels in the forced double-star product (14). -/
+/-- Indices h of the forced window levels. On the upper wall take h ≤ p,
+and on the lower wall take p ≤ h. In `windowProduct` the independent
+bound h < s keeps exactly the available levels. The pivot level p
+belongs to both choices. -/
 def marked (side : Side) (p h : ℕ) : Prop :=
   match side with
   | upper => h ≤ p
@@ -61,7 +67,10 @@ def other (side : Side) (h : ℕ) (v : QQt) : QQt :=
 def ratio (side : Side) (h : ℕ) (v : QQt) : QQt :=
   forced side h v / other side h v
 
-/-- A count k in the pivot column that can contribute on the specified wall. -/
+/-- Admissible number k of shifts of the pivot column at the terminal
+state. At an upper wall a nonzero term needs k > p, so the vanishing
+ordinary factor is replaced by the normalized one. At a lower wall it
+needs k ≤ p, so the vanishing normalized factor is absent. -/
 def allowed (side : Side) (p k : ℕ) : Prop :=
   match side with
   | upper => p < k
@@ -171,7 +180,12 @@ theorem potential_zero (side : Side) (s p : ℕ) (X : Fin n → QQt) (Z : QQt) (
     potential side s p X Z j 0 = 1 := by
   simp [potential, balance_zero]
 
-/-- The double-star factors in (14), counting the pivot once. -/
+/-- The common window in `b0e09dd:notes/bdd_route_walls.md`, §4, (14).
+Take the union of pivot row i and pivot column j, counting their
+intersection once. For a site with node product v, the upper wall
+contributes `1 − u^h v/β` for 0 ≤ h ≤ p. The lower wall contributes
+`1 − u^h v` for p ≤ h < s. These factors depend on the pivot and the
+nodes but are independent of the word and its shift history. -/
 def windowProduct (side : Side) (s p : ℕ) (X Z : Fin n → QQt) (i j : Fin n) : QQt :=
   ∏ r, ∏ l, ∏ h ∈ range s,
     if (r = i ∨ l = j) ∧ marked side p h then forced side h (Z r * X l) else 1
@@ -187,8 +201,12 @@ def residualSite (side : Side) (p h k a : ℕ) (v : QQt) (i j r l : Fin n) : QQt
     if marked side p h then 1 else site a h v
   else if r = i then rowRest side p h k a v else site a h v
 
-/-- The remaining endpoint weight of a history, with forbidden counts
-set to zero before any evaluation of the other factors. -/
+/-- The terminal product after extracting the common window. First
+check the number of selections of the pivot column against `allowed`.
+For an allowed state remove the marked factors in that column,
+use the walk correction in the rest of the pivot row and leave
+off-window sites unchanged. This expression is defined without
+dividing by the full window product. -/
 def residualTerminal (side : Side) (s p : ℕ) (X Z : Fin n → QQt)
     (i j : Fin n) (a : Fin n → ℕ) : QQt :=
   if allowed side p (a j) then

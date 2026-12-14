@@ -29,8 +29,11 @@ theorem count_weights {ι : Type} [Fintype ι] (w : ι → Weight) (d : Weight) 
   rw [weights, Multiset.count_map, Fintype.card_subtype, Finset.card, Finset.filter_val]
   simp_rw [@eq_comm _ d]
 
-/-- The tangent character of the chart counts its tangent directions
-one weight at a time, including the weights missing from the chart. -/
+/-- The dimension of the weight-d part of the Hilbert tangent chart at μ
+equals the multiplicity of d in the two hook weights per cell.
+Take the coefficient of d in the equality of tangent characters.
+If d is absent from the chart coordinates then the corresponding
+weight space is zero. -/
 theorem chartPiece_dim (μ : YoungDiagram) (d : Weight) :
     Module.finrank ℂ (chartPiece μ d) = (tangentWts μ).count d := by
   have he := TSProof.sum_map_ex_apply (tangentWts μ) d
@@ -45,9 +48,12 @@ theorem chartPiece_dim (μ : YoungDiagram) (d : Weight) :
     rw [wtPiece_eq_bot (chartWt μ) h, inf_bot_eq, finrank_bot, Nat.cast_zero, zero_smul]
     rfl
 
-/-- The positive side of the ambient character contains both subtracted
-multisets and enough further copies of d for all degree-one generators of
-the union cone. The point hypothesis concerns the original union. -/
+/-- For a monomial point of the union with nonempty inputs, ν ⊆ λ and
+matching sizes, the character V_T + Dₛ + βD contains M + qD and the
+degree-one generators of the cone with their full multiplicities.
+Apply `framed_bound` after exchanging the inputs, read `balance`
+in weight d and cancel the common frame contribution. This avoids
+specializing the characters or dividing by any Euler factor. -/
 theorem number_add_le (h0 : (0,0) ∈ μ.cells) (hν : (0,0) ∈ ν.cells)
     (hn : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion μ ν lam)
     (d : Weight) :
@@ -64,8 +70,15 @@ theorem number_add_le (h0 : (0,0) ∈ μ.cells) (hν : (0,0) ∈ ν.cells)
   simp only [Multiset.count_add, count_weights, hd] at hc ⊢
   omega
 
-/-- The subtractions in the ambient multiset are exact, and every
-weight has enough slots to present the actual cone. -/
+/-- At a monomial point of the union, assume nonempty inputs, ν ⊆ λ
+and matching sizes. With s = μ′₂, both multiset subtractions in
+`ambientWeights` are exact. The resulting multiset contains at least
+`number` copies of each plane weight required by the cone ring.
+
+The first assertion identifies the prescribed ambient character.
+The second gives enough degree-one classes for `presentation_of_bound`.
+They follow from the same coefficient inequality `number_add_le`.
+Neither assertion requires a choice of homogeneous generators. -/
 theorem ambient_bound (h0 : (0,0) ∈ μ.cells) (hν : (0,0) ∈ ν.cells)
     (hn : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion μ ν lam) :
     ambientWeights μ ν lam + mixedWeights ν lam + endWeights ν lam (wt2 1 0) =

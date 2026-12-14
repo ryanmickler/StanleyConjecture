@@ -67,8 +67,12 @@ def pairs (c : Fin n ↪o ℕ) (ρ : YoungDiagram) : QQt :=
 theorem pairs_ne (c : Fin n ↪o ℕ) (ρ : YoungDiagram) : pairs c ρ ≠ 0 :=
   prod_ne_zero_iff.mpr fun _ _ => prod_ne_zero_iff.mpr fun _ _ => pair_ne _ _ _
 
-/-- Boundary multiplier for changing the Pieri rule into the shift
-operator. The same alphabet must be used at both ends. -/
+/-- The boundary quotient D_c(ρ) for an intermediate diagram ρ and a
+fixed increasing list c of physical columns. Divide the pair interaction
+`pairs c ρ` by the product `hooks c ρ` of box factors in those columns.
+The list c stays fixed throughout the chain, including steps on which
+some of its columns do not grow. This makes consecutive quotients
+telescope in the Pieri comparison. -/
 def boundary (c : Fin n ↪o ℕ) (ρ : YoungDiagram) : QQt := pairs c ρ / hooks c ρ
 
 /-- The boundary multiplier is invertible at every intermediate diagram. -/
@@ -176,8 +180,11 @@ theorem endpointB_eq {k : ℕ} (hs : k + ν.size = lam.size) :
   linear_combination ( (-1)^k * macC macQ macT ν * upper lam *
     (hooks c lam / hooks c ν)) * hz
 
-/-- The endpoint multiplier converts the quotient of the two
-boundary factors into the signed integral Pieri normalization. -/
+/-- For ν ⊆ λ of size difference k, the reversed hooks and interaction
+give `B/A = (−1)^k c_ν c′_λ D_c(ν)/D_c(λ)`. Here c_ν is the lower
+hook product at ν, c′_λ is the upper hook product at λ and c lists
+the growing columns of λ ∖ ν. The boundary ratio cancels the total
+change of normalization along the strip chain. -/
 theorem endpoint_ratio {k : ℕ} (h : ν ≤ lam) (hs : k + ν.size = lam.size) :
     endpointB ν lam / endpointA ν lam =
       (-1)^k * macC macQ macT ν * upper lam *

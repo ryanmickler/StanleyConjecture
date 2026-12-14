@@ -20,8 +20,11 @@ namespace MacdonaldFlow.Cone
 
 variable {μ ν lam : YoungDiagram}
 
-/-- Each feasible fibre sum is an integral Laurent polynomial in the
-two physical torus characters. This condition only involves the edge formula. -/
+/-- For every Macdonald family and each feasible direct mask and pair
+of total margins, the sum of the physical weights in that fibre is
+the specialization of an integral Laurent polynomial. Cancellation
+is allowed among the routings of the fibre. Integrality of the
+whole numerator alone would allow cancellation across fibres as well. -/
 def IntegralFibres (μ ν lam : YoungDiagram) : Prop :=
   ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT P →
     ∀ b ∈ fibres μ ν lam, ∃ p : TorusLaurent,
@@ -140,8 +143,13 @@ theorem HasFlowResolution.integralFibres (h : HasFlowResolution μ ν lam) :
   obtain ⟨_, _, _, _, _, hr⟩ := h
   exact fun P hP _ hb => (hr P hP).integral_fibre hb
 
-/-- Criterion for a single triple. The geometric side is independent of
-generator labels, and the arithmetic side only concerns the flow weights. -/
+/-- For a single triple, a flow-labelled resolution exists exactly when
+the triple satisfies `ResolvedAmbient` and the flow sums satisfy
+`IntegralFibres`. A labelling gives integral signed characters on each
+fibre. Conversely, removing the mask character gives one signed list
+per pair of through margins. Adding identity complexes to the given
+resolution realizes those lists. The equivalence has no support
+hypothesis and makes no assertion of minimality. -/
 theorem hasFlowResolution_iff_integralFibres (μ ν lam : YoungDiagram) :
     HasFlowResolution μ ν lam ↔ ResolvedAmbient μ ν lam ∧ IntegralFibres μ ν lam :=
   ⟨fun h => ⟨h.resolvedAmbient, h.integralFibres⟩,

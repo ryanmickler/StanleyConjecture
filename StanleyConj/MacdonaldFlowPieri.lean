@@ -14,8 +14,10 @@ A horizontal strip uses a subset of growing columns. Record its subset
 by the diagonal direct edges of one level. The reverse edges complete
 these records to integral circulations. The resulting signed Pieri sum
 gives an independent evaluation on the same finite domain as the cleared
-kernel. Its weights depend on the two endpoint diagrams. Equality with
-the edge and block evaluation requires a separate word identity.
+kernel. Its weights depend on the two endpoint diagrams.
+`MacdonaldFlow.macPair_eq_flowPairing` evaluates the pairing with the
+edge and block weights instead. The comparison is between sums. A
+general forward flow need not encode a Pieri chain.
 -/
 
 noncomputable section
@@ -30,8 +32,11 @@ variable {n R s : ℕ}
 backwards from the output. -/
 abbrev Record (n s : ℕ) := Fin n → Fin s → Bool
 
-/-- Realize a record on the direct edges with equal source and sink labels.
-All intermediate positions remain unused in this representation. -/
+/-- Embed a binary record in the graph by using only diagonal direct edges
+(j,j,a). The level a counts horizontal strips backwards from the output.
+No intermediate positions are used. `recordFlow_mem` constructs an
+integral return table for every such record, whether or not the record
+comes from an actual chain of diagrams. -/
 def recordFlow (D : Record n s) : Flow n R s
   | .inr (.inr (.inr (j, i, a))) => if j = i ∧ D j a then 1 else 0
   | _ => 0
@@ -140,8 +145,11 @@ theorem sum_horizontalFibre (hP : IsMacdonaldP macQ macT P)
     refine sum_congr rfl fun ρ _ => ?_
     rw [← mul_sum, ih _ _ hw']
 
-/-- The signed Pieri contribution of one word, including its large vertical
-step, the initial integral factor, and the sign from the reversed hooks. -/
+/-- For the word κ and total degree k, first add a vertical strip of
+size k − |κ| to ν. Follow it by horizontal strips of degrees `κ.rowLens`.
+Sum over chains ending at λ with record f, including the upper hook
+product at λ, the integral factor at ν and the sign (−1)^k. This
+word weight can be supported only on the diagonal direct records. -/
 def pieriWeight (ν lam : YoungDiagram) (k : ℕ) (κ : YoungDiagram)
     (f : Flow (growingColumns ν lam) R s) : QQt :=
   (-1) ^ k * macC macQ macT ν *
@@ -227,9 +235,11 @@ theorem macPair_empty (hP : IsMacdonaldP macQ macT P) {μ : YoungDiagram}
   · rw [ite_eq_right he, macJ_orthogonal hP he]
 
 open Classical in
-/-- Signed weights obtained by recording the horizontal steps, with
-the norm at the zero flow in the empty case. These weights use the
-Pieri coefficients at both diagrams. -/
+/-- The coefficient of a forward vector in the Pieri-chain evaluation.
+For nonempty μ, sum `pieriWeight` with the signed first-column
+coefficients of μ. For empty μ put the norm at the zero flow if
+ν = λ and zero elsewhere. This weight already includes the endpoint
+normalizations and requires no separate node monomial. -/
 def signedPieriWeight (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram)
     (f : TripleForward μ ν lam → ℤ) : QQt :=
   if μ.length = 0 then
@@ -238,8 +248,13 @@ def signedPieriWeight (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagra
     ∑ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ *
       pieriWeight ν lam μ.size κ f
 
-/-- An unconditional signed lattice sum for every triple. The Pieri weights
-are supported on diagonal direct edges and depend on the endpoints. -/
+/-- For any Macdonald family and every triple, the integral pairing
+⟨J_μ J_ν,J_λ⟩ is the lattice sum of `signedPieriWeight`. Each chain
+contributes at its recorded forward vector. Summing over the finite
+graph therefore recovers the vertical and horizontal Pieri expansion.
+For empty μ the zero flow and orthogonality give the same formula.
+The edge and block computation of this pairing is proved separately
+in `MacdonaldFlow.macPair_eq_flowPairing`. -/
 theorem macPair_eq_pieri_latticeSum (hP : IsMacdonaldP macQ macT P) (μ ν lam : YoungDiagram) :
     macPair macQ macT P μ ν lam = latticeSum (signedPieriWeight P μ ν lam) := by
   classical

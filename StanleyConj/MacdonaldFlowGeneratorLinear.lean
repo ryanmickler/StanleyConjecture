@@ -75,8 +75,11 @@ theorem chart_tangent (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0) :
     exact eval_chartIdeal hz.2.2.1 f hf
   simpa only [lin1,← rename_homogeneousComponent,eval_rename] using h _ he
 
-/-- Varying x with y fixed gives an endomorphism of the y-module.
-The relation is obtained by differentiating commutation. -/
+/-- Write B for multiplication by y in the monomial skew module. If a
+direction on the graph kills the linear parts of the equations and
+the y matrix is fixed to first order, its x variation a satisfies
+aB = Ba. Differentiate the two matrix products in the commutation
+equation. Thus a is a map of vertical chains. -/
 theorem variation_commutes (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0)
     (hy : variation x .y = 0) :
     variation x .x * skewMat ν lam .y = skewMat ν lam .y * variation x .x := by
@@ -94,9 +97,12 @@ theorem variation_commutes (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0)
   simpa only [A,B,linear_product,constant_generic,linear_generic,hy,
     Matrix.mul_zero,Matrix.zero_mul,zero_add,add_zero] using he
 
-/-- With y and the annihilator fixed, multiplying the x variation
-by the s-th power of y gives zero. The first input is nonempty,
-and s may be zero. -/
+/-- For nonempty μ set s = μ′₂. In a tangent direction with zero variation
+of the y matrix and of the annihilator chart, the x variation a satisfies
+a B^s = 0, where B is the monomial y matrix. In `second_equation` the
+remainder coefficients vanish at the monomial point and their variations
+vanish by hypothesis. Hence no remainder terms enter the derivative.
+When s = 0 the conclusion is a = 0. -/
 theorem variation_cutoff (h0 : (0,0) ∈ μ.cells)
     (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0) (hy : variation x .y = 0)
     (hz : x ∘ Sum.inr = 0) :

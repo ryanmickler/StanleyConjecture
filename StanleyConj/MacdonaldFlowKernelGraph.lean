@@ -21,15 +21,20 @@ open PowerSeries Classical YoungDiagram
 
 variable {n R s m : ℕ} {κ : YoungDiagram} {x : Fin n → QQt} {i j : ℕ}
 
-/-- Evaluation after the first i blocks. -/
+/-- Induction statement after the first i whole blocks of κ. For every
+demand of total at most m that vanishes on the positions already
+processed, the weighted edge sum on this prefix equals the shift
+word for those i rows of κ applied to the remaining coefficient. -/
 def Complete (x : Fin n → QQt) (κ : YoungDiagram) (R s m i : ℕ) : Prop :=
   ∀ d : Target n R → ℕ, (∑ j, d j) ≤ m → PastZero (start κ i) d →
     prefixSum origin target (edgeSeries (s := s) κ x) (initial (start κ i)) m
       (completed κ i) d =
       pathSum x (fun a => extract (ready x s a) d) (word κ i) 0
 
-/-- Evaluation with j positions of block i processed. The factor w
-is arbitrary, since adding the next vertex changes its argument. -/
+/-- Induction statement after i whole blocks and j positions of the next
+one. Remember the available letters and allow an arbitrary function w
+of the active count. This generality lets the next position be idle
+or replace w(h) by w(h+1) before `blockWeight` is applied. -/
 def Within (x : Fin n → QQt) (κ : YoungDiagram) (R s m i j : ℕ) : Prop :=
   ∀ (w : ℕ → QQt) (d : Target n R → ℕ), (∑ l, d l) ≤ m → PastZero (start κ i+j) d →
     prefixSum origin target (edgeSeries (s := s) κ x) (initial (start κ i+j)) m
@@ -146,10 +151,12 @@ theorem Complete.succ (hx : Regular x) (hi : i < κ.length) (hr : κ.size ≤ R)
   funext r
   exact extract_ready x s r hd
 
-/-- For all words that fit the graph, the sum over original source
-edges and the used positions is the difference word applied to the
-remaining demand coefficient. The argument allows arbitrary sink
-demands and any bound m at least their total. -/
+/-- For regular sources and |κ| ≤ R, eliminate all positions used by
+the word κ. Assume the remaining demands have total at most m and
+are zero on the processed positions. The resulting prefix sum is
+the shift recursion on `κ.rowLens` applied to the coefficients of
+the remaining target series. The return-table cuts are imposed
+later by `restrict_cuts`, after cancellation is available. -/
 theorem prefixSum_word (hx : Regular x) (hr : κ.size ≤ R)
     {d : Target n R → ℕ} (hm : (∑ j, d j) ≤ m) (hd : PastZero κ.size d) :
     prefixSum origin target (edgeSeries (s := s) κ x) (initial κ.size) m

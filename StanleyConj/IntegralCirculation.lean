@@ -254,8 +254,11 @@ def projection (H : Network (A ⊕ B) V) (l u : A ⊕ B → ℤ) : Set (A → �
 
 variable (H : Network (A ⊕ B) V) (lo hi : A ⊕ B → ℤ)
 
-/-- Coordinate projection takes the convex hull of a finite set of integer
-circulations to the convex hull of their integer restrictions. -/
+/-- For a network with integer lower and upper bounds, the projection onto
+the A-edges is the convex hull of finitely many integral vectors. Project
+the integral generating points of the circulation polytope. This proves
+integrality of the polytope. The separate lifting result
+`mem_latticePoints_projection_iff` deals with all of its lattice points. -/
 theorem isIntegralPolytope_projection : IsIntegralPolytope (H.projection lo hi) := by
   classical
   obtain ⟨S, hS⟩ := H.isIntegralPolytope_box lo hi
@@ -264,10 +267,11 @@ theorem isIntegralPolytope_projection : IsIntegralPolytope (H.projection lo hi) 
   rw [hS, LinearMap.image_convexHull, Finset.coe_image, Set.image_image, Set.image_image]
   rfl
 
-/-- An integer vector belongs to the projection exactly when it extends to an
-integer circulation. Fix its coordinates by tightening both bounds before
-applying existence of an integral point. This holds even if there are several
-feasible completions. -/
+/-- An integer vector on the retained A-edges extends to a real circulation
+in the box exactly when it extends to an integer one. For the forward
+implication, set the lower and upper bounds on each retained edge equal
+to its prescribed value and apply `exists_integral` to this smaller box.
+In the flow graph, the forgotten B-edges are the return table. -/
 theorem mem_latticePoints_projection_iff (y : A → ℤ) :
     y ∈ latticePoints (H.projection lo hi) ↔
       ∃ z ∈ latticePoints (H.box lo hi), (fun i => z (.inl i)) = y := by

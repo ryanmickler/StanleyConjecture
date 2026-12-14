@@ -35,8 +35,12 @@ def FibreExpansion (μ ν lam : YoungDiagram) : Prop :=
       ∀ b ∈ fibres μ ν lam, fibreSum P μ ν lam b = coneMonomial μ *
         euler ((base (through b)).map fun p => p + maskShift ν lam b)
 
-/-- The geometric inputs for a triple are the ambient identity and any
-finite graded free resolution in that presentation. No labels are required. -/
+/-- One presentation of the cone must both satisfy the ambient identity
+for every Macdonald family and admit a finite graded free resolution
+of its coordinate ring. The generators need no flow labels at this stage.
+On Schur support with nonempty inputs, `ambientSpaceTheorem_holds`
+supplies a presentation with the identity. The existence of the
+resolution in that presentation is a separate requirement. -/
 def ResolvedAmbient (μ ν lam : YoungDiagram) : Prop :=
   ∃ (A : Presentation μ ν lam) (F : FreeTerms),
     Nonempty (FreeTerms.Resolution (addDeg ∘ A.weight) A.ideal F) ∧
@@ -95,9 +99,15 @@ theorem realizesWeights_of_except {A : Presentation μ ν lam}
     exact add_left_cancel ht
   · exact he b hb hbc
 
-/-- Stabilize any resolution by adding the required generators at all
-fibres except the full one. Its empty direct mask and unique through margins
-allow the list there to be defined by the resulting resolution. -/
+/-- Given a resolved presentation and a signed list for each pair of
+through margins, construct a labelled resolution by adding two-term
+identity complexes. Prescribe the shifted lists away from one saturated
+fibre. Its direct mask is empty and no other fibre has its through
+margins, so the remaining generators may all receive this label.
+
+The ambient identity gives the total Euler sum. Subtracting the verified
+fibre sums proves the last identity by `realizesWeights_of_except`.
+The construction permits contractible summands and imposes no minimality. -/
 theorem hasFlowResolution_of_expansion (ha : ResolvedAmbient μ ν lam)
     (hw : FibreExpansion μ ν lam) : HasFlowResolution μ ν lam := by
   classical

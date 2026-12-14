@@ -109,6 +109,11 @@ theorem fac_eq {μ lam : YoungDiagram} {i j c a : ℕ} (hij : i < j) (ha : μ.ro
   unfold fac tf hU hL
   rw [h1, h2, h3, h4, h5, div_mul_div_comm]
 
+/-- If column j lies in row i of σ, the box factor is the lower hook
+divided by the upper hook, with arm `σ.rowLen i − j − 1` and leg
+`σ.colLen j − i − 1`. This is Macdonald, *Symmetric Functions and Hall
+Polynomials*, 2nd ed. (1995), VI (6.20), p. 340, in zero-based cell
+coordinates. The row bound supplies membership for `MacDual.macBox_eq`. -/
 theorem macBox_of_lt (σ : YoungDiagram) {i j : ℕ} (h : j < σ.rowLen i) :
     macBox σ (i, j) =
       hL (σ.rowLen i - j - 1) (σ.colLen j - i - 1) /

@@ -11,8 +11,10 @@ We use Proposition 2.4 and Corollary 4.5 of the algebraic window
 germ note (`window_germ_algebraic.tex`, build of 8 December 2026),
 with ν as nested input. Only the inclusion of the displayed equations
 in the ideal of the framed graph is needed. This avoids using
-irreducibility of the nested Hilbert scheme for this bound. The lemma `on_union` uses Claim K separately to obtain
-point membership from Schur support.
+irreducibility of the nested Hilbert scheme for this bound.
+`on_union` uses Claim K separately to obtain point membership from
+Schur support. The distinction allows `nonempty_presentation_of_onUnion`
+to be used directly whenever point membership is already known.
 -/
 
 noncomputable section
@@ -85,8 +87,10 @@ theorem cone_origin (h : OnUnion μ ν lam) :
     exact h g hg
   · rfl
 
-/-- We may bound generator multiplicities with the second input in
-the nested position and the first input as annihilator. -/
+/-- Swap the two input charts so that ν is nested in λ and μ is the
+annihilator diagram. The permutation of coordinates identifies the
+union ideals and their lowest-form ideals. Equivariance in the forward
+direction is enough to transfer the generator bound back to (μ,ν;λ). -/
 theorem number_swap_le (μ ν lam : YoungDiagram) (d : Weight) :
     number (wT μ ν lam) (tangentConeIdeal (unionIdeal μ ν lam)) d ≤
       number (wT ν μ lam) (tangentConeIdeal (unionIdeal ν μ lam)) d := by
@@ -105,8 +109,12 @@ theorem number_swap_le (μ ν lam : YoungDiagram) (d : Weight) :
   · change Ideal.Quotient.mk _ (rename (swap μ ν lam) (X i)) = _
     rw [rename_X]
 
-/-- Schur support puts the origin on the union. This follows from
-Claim K and specialization of the pairing at the Schur point. -/
+/-- Positive ordinary LR coefficient places the monomial point on the
+union correspondence. The integral pairing has nonzero specialization
+at the Schur point, whereas outside the union the cone restriction
+vanishes. Claim K equates these quantities up to a nonzero scalar.
+This is where the proof from Schur support uses `UnionCorr.unionMacAll`.
+The framed generator bound itself takes point membership as an input. -/
 theorem on_union (h : Supported μ ν lam) : OnUnion μ ν lam := by
   obtain ⟨P,hP⟩ := SymFun.macdonald1995_vi_eq_4_7_existence
   by_contra hn
@@ -132,15 +140,29 @@ theorem aWt_plane (ν μ lam : YoungDiagram) (i : AVar ν μ lam) : aWt ν μ la
     cases d <;> simp [pqWt,dirWt,cellWt]
   · exact wA_deg _ _ _ i
 
-/-- Character of the smooth factor on the framed incidence chart.
-The size of the skew module equals the size of μ. -/
+/-- Character L of the free chart coordinates in `UnionCorr.WGA.lowFormsA`,
+with ν in the nested position. For W = I_ν/I_λ and Q_ν the sum of the
+cell characters of ν, it is the tangent character of ν plus
+`(1 − (1 − q)(1 − u) Q_ν)` times the dual character of W.
+These free coordinates and the frame variables are separate summands
+of the comparison in `framed_bound`. -/
 def smoothChar (ν lam : YoungDiagram) : UnionCorr.Char :=
   tanChar ν + (1 - (1 - ex (wt2 1 0)) * (1 - ex (wt2 0 1)) * qChar ν.cells) *
     conj (qChar (lam.cells \ ν.cells))
 
-/-- Before cancelling the frame, the bound is the sum of four
-terms. These count the free chart parameters, the tangent of the
-annihilator, all y entries and the direct slots. -/
+/-- Assume both inputs contain the unit cell, ν ⊆ λ, the sizes match
+and the swapped monomial point lies on the union. Let C count the
+degree-one generators of the original cone by plane weight. Write
+D = End(W) for the frame character of W = I_ν/I_λ, uD for the y
+variation, T_μ for the first input tangent character and Dₛ for the
+direct slots. The conclusion supplies free weights L of character
+`smoothChar` and proves `C + D ≤ T_μ + uD + Dₛ + L` weight by weight.
+
+`UnionCorr.WGA.chartTC` adds the frame. Point membership gives exact
+additivity of its multiplicity by `number_extend`. On the other side,
+the inclusion `UnionCorr.WGA.aIdeal_le_piIdeal`, the lowest-form chart
+isomorphism and `graph_bound` suffice for the upper bound. No equality
+of the two framed ideals is assumed. -/
 theorem framed_bound (h0 : (0,0) ∈ μ.cells) (hν : (0,0) ∈ ν.cells)
     (hn : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion ν μ lam) :
     ∃ L : Fin (2*ν.size + μ.size) → Weight, (∀ i, L i .deg = 0) ∧

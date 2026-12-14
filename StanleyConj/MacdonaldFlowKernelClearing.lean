@@ -29,9 +29,15 @@ theorem demands_eval (x Z : Fin n → QQt) {a : Fin n → ℕ} (ha : ∀ i, a i 
   rw [prod_univ_sum]
   exact sum_congr rfl fun r _ => by rw [prod_mul_distrib,mul_comm]; rfl
 
-/-- On a regular source alphabet and any sink alphabet, the lattice
-sum of the word is the corresponding cleared shift. Only the bounds
-on the size and length of the word are required. -/
+/-- For a word κ with |κ| ≤ R and ℓ(κ) ≤ s, evaluate the edge and block
+sum on the projected polytope at a regular source alphabet x and
+any sink alphabet Z. It equals the difference word applied to the
+product of the cleared boxes over all ordered sink-source pairs.
+
+Group by sink demand using `lattice_by_sink`, apply `restricted_sum`
+at each demand and commute the finite sum with the linear operator.
+`demands_eval` restores the terminal product on every reachable shift.
+The proof includes the empty word and needs no diagram containment. -/
 theorem lattice_word (hx : Regular x) (Z : Fin n → QQt)
     (hr : κ.size ≤ R) (hs : κ.length ≤ s) :
     (latticeSum fun f : Flow n R s => wordWeight κ f * kernel x Z (margins f)) =
@@ -56,8 +62,12 @@ end MacdonaldFlow.Kernel
 
 namespace MacdonaldFlow
 
-/-- The clearing comparison holds for every word with enough positions
-and clearing levels. The endpoint diagrams need not be nested. -/
+/-- Equation (6) of `f8eca6e:notes/bdd_triple_kernel.md`, §3, at the
+physical nodes. For every word of size at most R and length at most s,
+its projected edge sum equals its cleared shift evaluation. The source
+letters satisfy `Kernel.Regular` for arbitrary endpoint diagrams.
+This step takes place before multiplication by the endpoint factor,
+so excess overlap causes no exception. -/
 theorem clearedWordIdentity (ν lam : YoungDiagram) {R s : ℕ} {κ : YoungDiagram}
     (hr : κ.size ≤ R) (hs : κ.length ≤ s) : ClearedWordIdentity ν lam R s κ :=
   Kernel.lattice_word (Kernel.regular_Xnode ν lam) (Znode ν lam) hr hs

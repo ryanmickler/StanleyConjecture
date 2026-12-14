@@ -76,8 +76,16 @@ def rowValue (t : E → V) (Q : E → PowerSeries QQt) (P : V → PowerSeries QQ
     (v : V) (d : V → ℕ) (b : E → ℕ) (B : Finset E) : QQt :=
   weight Q B b * if incoming t b ≤ d then extract P (earlier t v d b) else 0
 
-/-- Evaluating a row replaces the constant term by a sum over the zero
-node and every available source letter. -/
+/-- Eliminate one intermediate vertex v with no prescribed terminal
+demand at v. The incoming product uses a set S of distinct nonzero
+letters. Each outgoing series has constant term one and targets a
+different vertex from v. When m bounds each requested exponent,
+coefficient extraction only needs the finite box of outgoing degrees.
+
+Apply `source_coeff` at the total throughput. The zero node gives
+z^|S| times the old coefficient. Each i in S gives the outgoing
+product evaluated at xᵢ, multiplied by η and its residue.
+This sums idle and active choices together. -/
 theorem rowValue_sum {x : ι → QQt} (hx : Function.Injective x) (hn : ∀ i, x i ≠ 0)
     (S : Finset ι) (hP : P v = source z x S) (hQ : ∀ e ∈ B, coeff 0 (Q e) = 1)
     (ht : ∀ e ∈ B, t e ≠ v) (hd : d v = 0) (hm : ∀ j, d j ≤ m) :
@@ -111,8 +119,10 @@ theorem rowValue_zero (hQ : ∀ e ∈ B, coeff 0 (Q e) = 1) (P : V → PowerSeri
   have hw : weight Q B 0 = 1 := prod_eq_one fun e h => hQ e h
   simp [rowValue, he, hd, earlier, hw]
 
-/-- The positive-throughput row is the full constant term minus its
-unused assignment. -/
+/-- To require positive throughput, subtract the unique outgoing assignment
+of total degree zero from the full row sum. Every outgoing edge has
+constant coefficient one. The subtracted term is therefore the old
+coefficient, including any contributions of the other vertices. -/
 theorem rowValue_active {x : ι → QQt} (hx : Function.Injective x) (hn : ∀ i, x i ≠ 0)
     (S : Finset ι) (hP : P v = source z x S) (hQ : ∀ e ∈ B, coeff 0 (Q e) = 1)
     (ht : ∀ e ∈ B, t e ≠ v) (hd : d v = 0) (hm : ∀ j, d j ≤ m) :

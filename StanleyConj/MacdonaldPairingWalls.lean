@@ -61,9 +61,12 @@ theorem macPair_eq_numerator (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.length
   rw [path_cancellation ν lam _ κ (mem_words.mp hκ).2]
   exact hs
 
-/-- At a physical wall the norm-cleared pairing is the endpoint prefactor
-times the full double-star product and the smaller walk sum. The formula
-requires the explicit strip evaluations and no edge comparison. -/
+/-- Express the norm-cleared pairing on a physical wall as the endpoint
+factor times the window product and the residual walk sum. This
+reduction takes `StripEvaluations` as a hypothesis and does not use
+the edge comparison. At nested endpoints of matching sizes,
+`macPair_factorization_of_nested` gives this formula directly from
+the proved lattice expansion. -/
 theorem macPair_factorization (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.length)
     (hc : StripEvaluations P μ ν lam) {side : Side} {p : ℕ}
     {i j : Fin (growingColumns ν lam)} (hp : p < μ.colLen 1)

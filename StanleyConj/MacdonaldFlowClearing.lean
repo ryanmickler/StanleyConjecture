@@ -332,8 +332,12 @@ def FittingWordComparisons (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungD
       (κ ≠ ⊥ → ClearedWordIdentity ν lam (μ.size - μ.length) (μ.colLen 1) κ) ∧
       StripShiftIdentity ν lam μ.size (μ.size - μ.length) (μ.colLen 1) κ
 
-/-- Reduction of the all-triples edge formula to the remaining finite word
-identities. The empty clearing product and oversized blocks are discharged here. -/
+/-- Reduce the pairing formula to words of nonzero coefficient whose
+blocks fit the source alphabet. The empty clearing product and
+oversized blocks are handled directly. The strip and clearing
+identities used in this reduction are proved in `MacdonaldFlowStripShift`
+and `MacdonaldFlowKernelClearing` respectively. Their combination is
+`MacdonaldFlow.macPair_eq_flowPairing`. -/
 theorem macPair_eq_flowPairing_of_fittingWords {P : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) {μ ν lam : YoungDiagram}
     (hc : FittingWordComparisons P μ ν lam) :

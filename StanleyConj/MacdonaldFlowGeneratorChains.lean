@@ -31,8 +31,10 @@ theorem bounds (a : Skew ν lam) :
   have ha := mem_sdiff.mp a.property
   exact ⟨le_of_not_gt fun h => ha.2 (mem_iff_lt_colLen.mpr h),mem_iff_lt_colLen.mp ha.1⟩
 
-/-- A skew matrix entry below the last s rows of its column
-vanishes if multiplication by y to the power s kills the matrix. -/
+/-- Write B for the upward shift in each column of λ ∖ ν. If B^s M = 0,
+an entry of M whose target has at least s cells above it must vanish.
+Induction on s reads that entry in the row reached by shifting upwards.
+Only the last s cells of a target chain can have nonzero coefficients. -/
 theorem cutoff_entry (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     (h : skewMat ν lam .y ^ s * M = 0) (a b : Skew ν lam)
     (ha : a.val.1 + s < lam.colLen a.val.2) : M a b = 0 := by
@@ -53,9 +55,12 @@ theorem cutoff_entry (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     rw [Onto.skewMat_eq,Onto.shift_mul .y _ c a rfl b] at he
     exact he
 
-/-- If the selected entries vanish then the whole truncated chain
-map is zero. Commutation determines every successive source column
-from the previous one. -/
+/-- Let M commute with the vertical shift B and satisfy M B^s = 0.
+Its values on the first cell of each source chain determine M.
+Commutation gives B^s M = 0, so `cutoff_entry` restricts those values
+to the last s cells of the target chains. If these selected entries
+vanish, induction up each source column proves M = 0. This is the
+injectivity needed for the direct-slot bound, including s = 0. -/
 theorem chain_zero (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     (hc : M * skewMat ν lam .y = skewMat ν lam .y * M)
     (ht : M * skewMat ν lam .y ^ s = 0)
