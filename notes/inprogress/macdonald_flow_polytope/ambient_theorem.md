@@ -7,11 +7,11 @@ $s:=\mu'_2$, the height of the second column of $\mu$. The
 **ambient theorem** (§1, equation (4)) states that the signed sum
 $𝒩_s(T)$ over the lattice points of a flow polytope, evaluated at
 the physical nodes, equals a monomial in $\mu$ times the
-torus-equivariant K-polynomial of the tangent cone $\mathrm{TC}_T$
+torus-equivariant K-polynomial of the tangent cone $`\mathrm{TC}_T`$
 of the union correspondence. The K-polynomial is taken in a
-representation $𝒱_s$, not in the tangent space $V_T$ in which the
+representation $`𝒱_s`$, not in the tangent space $`V_T`$ in which the
 cone is first defined. The change of ambient space uses the relation
-$x y^s\in I_\mu$.
+$`x y^s\in I_\mu`$.
 
 The status of each claim is as follows.
 

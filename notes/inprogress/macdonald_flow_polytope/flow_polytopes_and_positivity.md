@@ -106,8 +106,8 @@ Then
 
 ```math
 \begin{aligned}
- G_T(q,t)&=E_s\,𝒩_s(T),\qquad E_s:=(B/A)\,C_{h,s},\\
- 𝒩_s(T)&=\sum_{F\in𝒫_{n,R,s}\cap ℤ^{ℰ}}
+ G_T(q,t)&=E_s\,𝒩_s(T),\qquad E_s:=(B/A)\,C_{h,s},
+ \\ 𝒩_s(T)&=\sum_{F\in𝒫_{n,R,s}\cap ℤ^{ℰ}}
              W_\mu(F)\,Z^{r(F)}X^{c(F)}.
 \end{aligned}
 ```
@@ -160,12 +160,12 @@ also gives the geometric interpretation
                       K_{𝒱_s}(\mathrm{TC}_T).
 ```
 
-Here $a(\mu)$ is the total arm length of μ, and $\mathrm{TC}_T$ is the
+Here $`a(\mu)`$ is the total arm length of μ, and $`\mathrm{TC}_T`$ is the
 scheme-theoretic tangent cone of the union correspondence at the
-monomial triple. The space $𝒱_s$ is the representation of dimension
-$2N+k+n^2s$ defined in (6) of the
+monomial triple. The space $`𝒱_s`$ is the representation of dimension
+$`2N+k+n^2s`$ defined in (6) of the
 [ambient theorem note](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
-and $K_{𝒱_s}$ is the equivariant K-polynomial of a cone in it. Lean
+and $`K_{𝒱_s}`$ is the equivariant K-polynomial of a cone in it. Lean
 proves this identity in a graded presentation of the cone as part of
 [`MacdonaldFlow.Cone.threeEqualities_exists`](../../../StanleyConj/MacdonaldFlowAmbient.lean).
 Its only transitive admissions are the two cited theorems of Haiman used
@@ -482,10 +482,10 @@ $(r_1, r_2, x_1, x_2)$. The Hessian is
 
 ```math
  \begin{pmatrix}
- 10&10&7&4\\
- 10&0&4&0\\
- 7&4&2&2\\
- 4&0&2&0
+ 10&10&7&4
+ \\ 10&0&4&0
+ \\ 7&4&2&2
+ \\ 4&0&2&0
  \end{pmatrix}.
 ```
 
@@ -638,8 +638,8 @@ cellular resolution of the ideal. Its total Betti numbers satisfy
 
 ```math
  \sum_i\beta_i(I_{\rho,\sigma})\,v^i
-   =\sum_{\substack{H\subseteq 𝒮\\
-             H\text{ can ship the demand}}}
+   =\sum_{\substack{H\subseteq 𝒮
+             \\ H\text{ can ship the demand}}}
                    (1+v)^{m-|H|}.
 ```
 
@@ -720,8 +720,8 @@ $s=1$. From left to right the physical site weights are
  (Z_i X_j)=\begin{pmatrix}qt&t^{-1}\\q^2t^2&q\end{pmatrix}.
 ```
 
-These follow from $Z_i=q^{1+i}u^{1+\nu'_{i+1}}$ and
-$X_j=q^{-j}u^{-\lambda'_{j+1}}$, using **zero-based physical** column
+These follow from $`Z_i=q^{1+i}u^{1+\nu'_{i+1}}`$ and
+$`X_j=q^{-j}u^{-\lambda'_{j+1}}`$, using **zero-based physical** column
 indices. The matrix uses **one-based** site labels, as in §5. With
 $\rho=(1,0)$ and $\sigma=(0,1)$, the three-cube and its extra vertex in
 §5 give
@@ -868,8 +868,8 @@ removed, the contribution of the group is
 ```math
  \begin{aligned}
   &L_1\sum_{D\subseteq [2n]}(-z)^{|D|}
-       \chi(a-𝟏_{D_r},b-𝟏_{D_c})\\
-  &\quad +(L_0-L_1)\,𝟏_{I=O=0}\,(-1)^{|a|}\theta(a,b).
+       \chi(a-𝟏_{D_r},b-𝟏_{D_c})
+  \\ &\quad +(L_0-L_1)\,𝟏_{I=O=0}\,(-1)^{|a|}\theta(a,b).
  \end{aligned}
 ```
 

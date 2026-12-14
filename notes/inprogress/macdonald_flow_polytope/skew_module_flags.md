@@ -98,7 +98,7 @@ histories, at the physical nodes
 ([`MacdonaldFlow.clearedWordIdentity`](../../../StanleyConj/MacdonaldFlowKernelClearing.lean)).
 
 **Notation.** Put $u:=t^{-1}$ and $\beta:=qu$. For a physical column j
-let $V_j:=\nu'_{j+1}$ and $L_j:=\lambda'_{j+1}$ be its heights in ν and λ,
+let $`V_j:=\nu'_{j+1}`$ and $`L_j:=\lambda'_{j+1}`$ be its heights in ν and λ,
 and $h_j:=L_j-V_j$. Only the n *growing* columns, those with $h_j>0$,
 enter below. They keep their physical indices j in all exponents. The
 overlaps are $o_0:=0$ and $o_j:=\max(0,L_j-V_{j-1})$ for $j>0$; thus

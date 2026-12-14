@@ -66,9 +66,9 @@ lists the renames, and the prose of this record uses the current names.
 ## Notation
 
 Partitions are in row notation, and diagrams are drawn in French notation
-with the longest row at the bottom. For a partition ρ, $\rho'_j$ is the
+with the longest row at the bottom. For a partition ρ, $`\rho'_j`$ is the
 height of its column j, with columns numbered from 1. Lean numbers columns
-from zero, so $\rho'_{j+1}$ is `ρ.colLen j`.
+from zero, so $`\rho'_{j+1}`$ is `ρ.colLen j`.
 
 * A **triple** $T=(\mu,\nu;\lambda)$ has first input μ, second input ν and
   output λ. Put $k:=|\mu|$.
@@ -92,7 +92,7 @@ from zero, so $\rho'_{j+1}$ is `ρ.colLen j`.
 * The triple has **excess overlap**
   ([`MacdonaldFlow.ExcessOverlap`](../../../StanleyConj/MacdonaldFlowPairing.lean))
   if the cells of λ/ν in two consecutive columns have more than s rows in
-  common, that is, $\lambda'_{b+2}>\nu'_{b+1}+s$ for some $b\ge0$.
+  common, that is, $`\lambda'_{b+2}>\nu'_{b+1}+s`$ for some $`b\ge0`$.
 * **The flow network and the polytope.** The network has n sources, n
   sinks and R intermediate vertices in a fixed order. Each source has an
   edge to each intermediate vertex, and each intermediate vertex has an
@@ -117,7 +117,7 @@ from zero, so $\rho'_{j+1}$ is `ρ.colLen j`.
   a projected flow is its 0–1 vector of values on the direct edges.
 * **Physical nodes.** Let the j-th growing column, counted from zero, be
   column b of λ, where b is counted from zero over all columns. Put
-  $L:=\lambda'_{b+1}$ and $V:=\nu'_{b+1}$. The physical nodes of this
+  $`L:=\lambda'_{b+1}`$ and $`V:=\nu'_{b+1}`$. The physical nodes of this
   column are the values $X_j:=q^{-b}u^{-L}$ of the source variable and
   $Z_j:=q^{1+b}u^{1+V}$ of the sink variable
   ([`MacdonaldFlow.Xnode`](../../../StanleyConj/MacdonaldFlowWeights.lean)
@@ -158,9 +158,9 @@ from zero, so $\rho'_{j+1}$ is `ρ.colLen j`.
   Hilbert schemes of k, $|\nu|$ and $|\lambda|$ points in the plane, of
   the triples $(Z_1,Z_2,Z_1\cup Z_2)$ with $Z_1$ and $Z_2$ disjoint. Its
   scheme-theoretic tangent cone at the monomial triple is
-  $\mathrm{TC}_{T}$, in the tangent space $V_T$ of the product.
-  **Claim K** expresses $G_T$ as a signed monomial times the
-  K-polynomial of $\mathrm{TC}_{T}$ divided by that of $V_T$, as stated
+  $`\mathrm{TC}_{T}`$, in the tangent space $`V_T`$ of the product.
+  **Claim K** expresses $`G_T`$ as a signed monomial times the
+  K-polynomial of $`\mathrm{TC}_{T}`$ divided by that of $`V_T`$, as stated
   in the note on
   [the K-theoretic Grojnowski union theorem](../../grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k).
 

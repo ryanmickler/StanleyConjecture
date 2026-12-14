@@ -49,8 +49,8 @@ the product. It lies on 𝔏 because the coefficient is positive; in
 Lean this is
 [`MacdonaldFlow.Cone.Generators.on_union`](../../../StanleyConj/MacdonaldFlowGeneratorFramedBound.lean),
 which uses Claim K and therefore Haiman's two theorems.
-Write $V_T$ for the tangent space of the product at $I_{T}$. The cone
-$\mathrm{TC}_T\subset V_T$ is the tangent cone of the reduced scheme 𝔏
+Write $`V_T`$ for the tangent space of the product at $`I_{T}`$. The cone
+$`\mathrm{TC}_T\subset V_T`$ is the tangent cone of the reduced scheme 𝔏
 at $I_{T}$ for the filtration by powers of the maximal ideal, in which
 every coordinate has degree one. Its ideal is spanned by the
 lowest-degree parts of the functions vanishing on 𝔏. The cone has the

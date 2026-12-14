@@ -88,8 +88,10 @@ flows.
 
 ## Branch
 
-`codex/macdonald-flow-polytope`, a local branch that has not been
-pushed. This stage started on 13 December 2026 at
+The work was done on the local branch `codex/macdonald-flow-polytope`
+and continued on `docs/macdonald-flow-polytope`. That branch was merged
+with `main` at `72e6502`, pushed on 14 December 2026, and is draft
+PR #41. This stage started on 13 December 2026 at
 `fea6c790ab59fcc316ab5c3de0e27ec218065a8b`. The earlier stage on the
 same branch is recorded in the [construction record](construction_record.md).
 The ambient proof is at `39c70af`. The documentation and declaration
@@ -1366,7 +1368,7 @@ docstrings and notes changed.
   (`def:kernel`). The manuscript's
   `def:Un` is called the reference hook product $\mathsf U_n$.
 - **Notes.** In `hook_triangulation.md` the nodes use the column
-  lengths $\lambda'_{a_j+1}$ and $\nu'_{a_j+1}$, as in `Xnode` and `Znode`.
+  lengths $`\lambda'_{a_j+1}`$ and $`\nu'_{a_j+1}`$, as in `Xnode` and `Znode`.
   The n = 3 step of [§7 of the hook resolution](hook_resolution.md#7-shortening-the-complex)
   now bounds projective dimension from the exact sequences (10) of the
   one-vertex note. The two-term complexes are called identity pairs
@@ -1527,10 +1529,14 @@ triangulations. The remaining Jack item is the Jack limit of
 
 - The four-column calculation is paused at Ryan's request
   (13 December 2026).
-- The branch has not been pushed and has no pull request. The Markdown
-  mathematics has been checked only locally. The GitHub check with
-  `scripts/check_markdown_math.py` on a pushed revision and the
-  **Preview** comparison are outstanding.
+- `python3 scripts/check_markdown_math.py 9ae6b52` reported 44
+  expressions in 14 files that GitHub renders differently: row breaks
+  `\\` at the end of a line in `aligned` and `cases` blocks, and lines on
+  which an underscore next to a prime or subscript is read as emphasis.
+  The fix moves each row break to the start of the next row and uses
+  the protected inline form on those lines. GitHub's Markdown render
+  endpoint shows no problems in the 14 fixed files. The check on the
+  pushed fix and the **Preview** comparison are outstanding.
 - Kernel replay has been run for each new module and, at two earlier
   stages, for the first of the eight shards. A full replay of all eight
   shards on the final code has not been recorded.

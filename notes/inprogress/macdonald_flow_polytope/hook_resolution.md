@@ -29,8 +29,8 @@ below refer to the resolution before these cancellations.
 **Theorem.** Assume $\nu$ is nonempty. In the ambient representation
 $𝒱_1$ of the [ambient theorem, (6)](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
 the coordinate ring of the scheme-theoretic union tangent cone
-$\mathrm{TC}_T$ has a finite torus-equivariant graded free resolution
-whose free generators are indexed by decorated points of $𝒫_{n,1,1}$.
+$`\mathrm{TC}_T`$ has a finite torus-equivariant graded free resolution
+whose free generators are indexed by decorated points of $`𝒫_{n,1,1}`$.
 A decorated point is a lattice point of the polytope together with the
 index of a free generator over it, as listed in (3) and (6). At each
 lattice point the alternating character of its generators times
@@ -96,7 +96,7 @@ the [one-flag lemma](lattice_flags.md#5-one-flag-for-each-skew-shape-with-a-spec
 
 **Nodes and weights.** Use French notation and number the columns of
 the original diagram from zero. Set $u:=t^{-1}$ and $\beta:=qu$. For a
-growing column $i$ put $V_i:=\nu'_{i+1}$ and $L_i:=\lambda'_{i+1}$. On
+growing column $`i`$ put $`V_i:=\nu'_{i+1}`$ and $`L_i:=\lambda'_{i+1}`$. On
 the $n$ growing columns put
 
 ```math
@@ -179,7 +179,7 @@ resolution of the matrix tangent cone, extended by the free variables
 and tensored with the Koszul complex on $\Pi$, resolves the cone.
 
 The following character calculation includes the case $A_0\ne0$. Let
-$D_0:=\mathrm{End}_{ℂ}(W)$, $H:=\mathrm{End}_{ℂ[y]}(W)$ and
+$`D_0:=\mathrm{End}_{ℂ}(W)`$, $`H:=\mathrm{End}_{ℂ[y]}(W)`$ and
 $E:=\mathrm{End}_{ℂ[x,y]}(W)$, with weights in the coefficient
 convention above. As in the
 [ambient theorem, §3](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
@@ -201,8 +201,8 @@ ambient theorem and the trace identity $H-uH^\vee=(1-u)D_0$ give
 ```math
 \begin{aligned}
 𝒱_1+(D_0-E)
- &=L_0+T_\mu+(M-I)+uH^\vee+(D_0-E)\\
- &=L_0+\Gamma+(uD_0-\overline{M})
+ &=L_0+T_\mu+(M-I)+uH^\vee+(D_0-E)
+ \\ &=L_0+\Gamma+(uD_0-\overline{M})
    +(M+\overline{M}+\beta/v+v)+\Pi .
 \end{aligned}
 \tag{1}
@@ -300,8 +300,8 @@ and $𝒦(\cdot)$ is the Koszul complex on the listed elements.
 ```math
 \begin{aligned}
 0&\longrightarrow [v,1]\,S'/(A,ab)
-  \xrightarrow{\,b\,}G\longrightarrow Q\longrightarrow0,\\
-0&\longrightarrow [\beta v,n]\,S'/(A,b)
+  \xrightarrow{\,b\,}G\longrightarrow Q\longrightarrow0,
+\\ 0&\longrightarrow [\beta v,n]\,S'/(A,b)
   \xrightarrow{\,\delta\,}Q\longrightarrow L[a]\longrightarrow0 .
 \end{aligned}
 \tag{2}
@@ -365,9 +365,9 @@ so the middle one is exact.
 
 For example, lift $1$ to $1$. In the extension by $\delta$, the relation
 $\det B$ lifts to the negative of the generator of the new summand. In
-the extension by $b$, the relations $(AB)_{ii}$ and $(BA)_{ii}$ require
+the extension by $`b`$, the relations $`(AB)_{ii}`$ and $`(BA)_{ii}`$ require
 coefficient $+a$ on the new generator, so the first relation becomes
-$(AB)_{ii}+ab=0$. The relations $A_{ij}b=0$ and $ab^2=0$ enter in the
+$`(AB)_{ii}+ab=0`$. The relations $`A_{ij}b=0`$ and $`ab^2=0`$ enter in the
 submodule differential. This is where the nonreduced structure enters
 the resolution.
 
@@ -440,8 +440,8 @@ gives
 ```math
 \begin{aligned}
 &q t^{k(k+1)/2}\, 𝖾(\Pi)
-  \big((1-v)\Lambda_h+𝟏_{h=0}\, v(1-\beta v)\big)\\
-&\qquad=(q-1)\prod_{i=1}^{k-2}(t^i-1)
+  \big((1-v)\Lambda_h+𝟏_{h=0}\, v(1-\beta v)\big)
+\\ &\qquad=(q-1)\prod_{i=1}^{k-2}(t^i-1)
  \big((qt^{k-1}-1)\beta^{n-1} \Sigma_h-𝟏_{h=0}(t^k-1)\big).
 \end{aligned}
 \tag{7}

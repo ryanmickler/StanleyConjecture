@@ -69,8 +69,8 @@ is the factor in the [ambient theorem, (4)](ambient_theorem.md#1-the-two-formula
 In Lean it is `MacdonaldFlow.coneMonomial`.
 
 **The physical nodes.** Number the columns of $\lambda$ from zero. For
-growing columns $i$ and $j$ put $V_i:=\nu'_{i+1}$ and
-$L_j:=\lambda'_{j+1}$. The physical nodes of the
+growing columns $`i`$ and $`j`$ put $`V_i:=\nu'_{i+1}`$ and
+$`L_j:=\lambda'_{j+1}`$. The physical nodes of the
 [ambient theorem, §2](ambient_theorem.md#2-the-direct-edges-and-the-chain-maps)
 are
 
@@ -281,11 +281,11 @@ physical nodes only at the end. It uses four notes on the unpushed local
 branch `codex/bdd-circular-lattice`. They are not on this branch and can
 be read with `git show <commit>:notes/<file>.md`.
 
-**The first input.** Let $h:=\mu'_1$ be the height of the first column
-of $\mu$ and let $\tau$ be the partition left after deleting that column,
-so $\ell(\tau)=s$. The note `bdd_first_column.md`, *The first column as
+**The first input.** Let $`h:=\mu'_1`$ be the height of the first column
+of $`\mu`$ and let $`\tau`$ be the partition left after deleting that column,
+so $`\ell(\tau)=s`$. The note `bdd_first_column.md`, *The first column as
 a polynomial parameter* (commit `8ee4644`), §1, Theorem, (1)–(2),
-constructs symmetric functions $f_{\tau,d}(z)$ of degree $d$, polynomial
+constructs symmetric functions $`f_{\tau,d}(z)`$ of degree $`d`$, polynomial
 in $z$, and their Macdonald duals $C_{\tau,d}(z)$. Its §2, (3), gives the
 recursion and its §§3–4 prove that both have coefficients in
 $ℤ[q,t,z]$ in the elementary basis. Let $`g_j(\,\cdot\,;t,q)`$ be the

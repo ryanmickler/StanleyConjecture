@@ -32,11 +32,11 @@ are as follows.
 ## The three equalities
 
 For $T=(\mu,\nu;\lambda)$ write $k:=|\mu|$, $N:=|\lambda|$ and
-$s:=\mu'_2$. Assume that both inputs are nonempty, that $N=k+|\nu|$ and
+$`s:=\mu'_2`$. Assume that both inputs are nonempty, that $`N=k+|\nu|`$ and
 that the ordinary Littlewood–Richardson coefficient is positive. Lean
 states each result for every family P with
 [`SymFun.IsMacdonaldP`](../../../StanleyConj/Macdonald.lean) `macQ macT P`,
-that is, for the Macdonald functions $P_\rho$ of Macdonald, *Symmetric
+that is, for the Macdonald functions $`P_\rho`$ of Macdonald, *Symmetric
 Functions and Hall Polynomials*, 2nd ed. (1995), VI (4.7). The integral
 form is $J_\rho:=c_\rho P_\rho$ (VI (8.3)), where $c_\rho$ is the lower
 hook product.
@@ -49,10 +49,10 @@ column i. The integral Macdonald pairing and the three factors are
 
 ```math
 \begin{aligned}
-G_T &:= \langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t},\\
-D_T &:= (-1)^N q^{a(\mu)+a(\nu)}t^{b(\lambda)},\\
-E_s &:= \frac{B}{A}\,C_{h,s},\\
-m_\mu &:= q^{a(\mu)}t^{k(k+1)/2}.
+G_T &:= \langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t},
+\\ D_T &:= (-1)^N q^{a(\mu)+a(\nu)}t^{b(\lambda)},
+\\ E_s &:= \frac{B}{A}\,C_{h,s},
+\\ m_\mu &:= q^{a(\mu)}t^{k(k+1)/2}.
 \end{aligned}
 ```
 
@@ -68,10 +68,10 @@ In Lean $D_T$, $E_s$ and $m_\mu$ are
 and [`MacdonaldFlow.coneMonomial`](../../../StanleyConj/MacdonaldFlowCone.lean).
 
 Write $K_V$ for the K-polynomial of the scheme-theoretic union tangent
-cone $\mathrm{TC}_T$ in a representation V, evaluated at $(q,t^{-1})$.
-The original ambient space $V_T$ is the tangent space of the product of
+cone $`\mathrm{TC}_T`$ in a representation V, evaluated at $`(q,t^{-1})`$.
+The original ambient space $`V_T`$ is the tangent space of the product of
 Hilbert schemes at the **monomial point**
-$(I_\mu,I_\nu,I_\lambda)$ given by the monomial ideals. The second
+$`(I_\mu,I_\nu,I_\lambda)`$ given by the monomial ideals. The second
 ambient space $𝒱_s$ is the representation of dimension $2N+k+n^2s$
 defined in (6). A **graded presentation** of the cone in $𝒱_s$ (Lean
 structure
@@ -89,9 +89,9 @@ assert
 
 ```math
 \begin{aligned}
-G_T &= D_T\,K_{V_T},                         &&\text{pairing and cone},\\
-G_T &= E_s\,𝒩_s(T),                 &&\text{pairing and polytope},\\
-𝒩_s(T) &= m_\mu\,K_{𝒱_s},  &&\text{polytope and cone}.
+G_T &= D_T\,K_{V_T},                         &&\text{pairing and cone},
+\\ G_T &= E_s\,𝒩_s(T),                 &&\text{pairing and polytope},
+\\ 𝒩_s(T) &= m_\mu\,K_{𝒱_s},  &&\text{polytope and cone}.
 \end{aligned}
 ```
 
@@ -131,9 +131,9 @@ example {μ ν lam : YoungDiagram}
 
 Both sums run over the integral points of the flow polytope
 $𝒫_{n,R,s}$ of [three computations, §2](three_computations.md#2-where-the-polytope-comes-from),
-where $R:=k-\mu'_1$. That section also defines the margins of a flow,
-the physical nodes $X_j$ and $Z_i$, and the words κ of the first-column
-expansion of $J_\mu$. Each integral point is counted once. A feasible return table certifies
+where $`R:=k-\mu'_1`$. That section also defines the margins of a flow,
+the physical nodes $`X_j`$ and $`Z_i`$, and the words κ of the first-column
+expansion of $`J_\mu`$. Each integral point is counted once. A feasible return table certifies
 that a forward vector belongs to the polytope, and the number of such
 tables contributes no factor.
 
@@ -329,12 +329,12 @@ $\beta:=q/t$ and define
 
 ```math
 \begin{aligned}
-b(a,l)&:=\frac{1-q^a t^{l+1}}{1-q^{a+1}t^l},\\
-H_c(\rho)&:=\prod_i\prod_{x\in\rho\text{ in column }c_i}
-  b(a_x,l_x),\\
-P_c(\rho)&:=\prod_{i < j}\frac{\beta^{p_j}}
-  {\prod_{l=0}^{p_i-p_j-1}b(c_j-c_i,l)},\\
-D_c(\rho)&:=P_c(\rho)/H_c(\rho).
+b(a,l)&:=\frac{1-q^a t^{l+1}}{1-q^{a+1}t^l},
+\\ H_c(\rho)&:=\prod_i\prod_{x\in\rho\text{ in column }c_i}
+  b(a_x,l_x),
+\\ P_c(\rho)&:=\prod_{i < j}\frac{\beta^{p_j}}
+  {\prod_{l=0}^{p_i-p_j-1}b(c_j-c_i,l)},
+\\ D_c(\rho)&:=P_c(\rho)/H_c(\rho).
 \end{aligned}
 ```
 
@@ -432,10 +432,10 @@ identifies the two sums for every family P and all diagrams.
 
 ## When can we divide by the endpoint factor?
 
-For a diagram ρ write $\rho'_b$ for the height of its column b,
-counting columns from 1. The pair $(\nu,\lambda)$ has **excess overlap**
+For a diagram ρ write $`\rho'_b`$ for the height of its column b,
+counting columns from 1. The pair $`(\nu,\lambda)`$ has **excess overlap**
 at capacity s if two adjacent columns of λ/ν overlap in more than s
-rows, that is, $\lambda'_{b+1} > \nu'_b+s$ for some b (Lean
+rows, that is, $`\lambda'_{b+1} > \nu'_b+s`$ for some b (Lean
 [`MacdonaldFlow.ExcessOverlap`](../../../StanleyConj/MacdonaldFlowPairing.lean)).
 [`MacdonaldFlow.endpointFactor_eq_zero_iff`](../../../StanleyConj/MacdonaldFlowThreeEqualities.lean)
 proves, with no containment hypothesis,
@@ -535,9 +535,9 @@ in `MacdonaldFlow.Cone.Generators` give distinct direct slots with the
 required weights, even if several weights coincide.
 
 **Step 4: the character bound.** Write D for the character of
-$\mathrm{End}_{ℂ}(W)$, L for the character of the free chart coordinates
+$`\mathrm{End}_{ℂ}(W)`$, L for the character of the free chart coordinates
 ([`MacdonaldFlow.Cone.Generators.smoothChar`](../../../StanleyConj/MacdonaldFlowGeneratorFramedBound.lean)),
-$T_\mu$ for the character of the tangent space of the first Hilbert
+$`T_\mu`$ for the character of the tangent space of the first Hilbert
 scheme at $I_\mu$, $D_s$ for the character of the direct slots and M
 for the mixed hook character of [the ambient theorem note, §4](ambient_theorem.md#4-the-exact-endpoint-identity).
 Write C for the character counted by `number`, $u:=t^{-1}$ and
@@ -549,8 +549,8 @@ give
 
 ```math
 \begin{aligned}
-C+D &\le T_\mu+uD+D_s+L,\\
-V_T+D_s+\beta D+D &= T_\mu+uD+D_s+L+M+qD.
+C+D &\le T_\mu+uD+D_s+L,
+\\ V_T+D_s+\beta D+D &= T_\mu+uD+D_s+L+M+qD.
 \end{aligned}
 ```
 

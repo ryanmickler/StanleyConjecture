@@ -307,8 +307,8 @@ function written $\Lambda_n(\eta)$ in `def:gfrak`.
 \qquad
 \Sigma_n(h):=
 \begin{cases}
-(1-B^n)/\eta & h=0,\\
-\eta^{h-1} & h>0.
+(1-B^n)/\eta & h=0,
+\\ \eta^{h-1} & h>0.
 \end{cases}
 ```
 
@@ -367,8 +367,8 @@ common scalar and the combined coefficient put
 
 ```math
 \begin{aligned}
-H_k&:=(q-1)\prod_{i=1}^k(t^i-1),\\
-F_{k,n}(h)&:=H_k\left((qt^{k+1}-1)\beta^{n-1}\Sigma_n(h)
+H_k&:=(q-1)\prod_{i=1}^k(t^i-1),
+\\ F_{k,n}(h)&:=H_k\left((qt^{k+1}-1)\beta^{n-1}\Sigma_n(h)
                      -(t^{k+2}-1)\mathbf 1_{h=0}\right).
 \end{aligned}
 ```
@@ -384,10 +384,10 @@ unpublished manuscript `hidden_structure_2/wall_factorization_2.tex`, version of
 [double Pieri](../../hook_family/double_pieri.md), (2)–(3).
 
 Let the j-th growing column be column $a_j$ of the diagram, counted
-from zero. Its lengths in λ and ν are $\lambda'_{a_j+1}$ and
-$\nu'_{a_j+1}$. Use
-$X_j:=t^{\lambda'_{a_j+1}}q^{-a_j}$ and
-$Z_j:=q^{a_j+1}t^{-\nu'_{a_j+1}-1}$, as in Lean `Xnode` and `Znode`.
+from zero. Its lengths in λ and ν are $`\lambda'_{a_j+1}`$ and
+$`\nu'_{a_j+1}`$. Use
+$`X_j:=t^{\lambda'_{a_j+1}}q^{-a_j}`$ and
+$`Z_j:=q^{a_j+1}t^{-\nu'_{a_j+1}-1}`$, as in Lean `Xnode` and `Znode`.
 For $\nu\subseteq\lambda$ and $|\lambda|-|\nu|=k+2$, let $E_1$ be the
 endpoint factor and $\mathcal N_1(T)$ the cleared numerator of the
 [three computations](three_computations.md). Then

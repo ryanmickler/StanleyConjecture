@@ -189,8 +189,8 @@ $dQ_i(X)[Y]=0$. With the Plücker signs above,
 ```math
 \begin{aligned}
 \omega(p_+,p_-)
-&=V_+U_- -U_+V_-+\mathrm{tr}(A_+B_--A_-B_+)\\
-&=2C=-2r\,\omega(X,Y).
+&=V_+U_- -U_+V_-+\mathrm{tr}(A_+B_--A_-B_+)
+\\ &=2C=-2r\,\omega(X,Y).
 \end{aligned}
 ```
 

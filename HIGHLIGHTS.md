@@ -1795,8 +1795,8 @@ other boxes.
 For a Macdonald family, $\nu\subseteq\lambda$ and $|\lambda|=|\nu|+k+2$, Lean proves that
 the pairing $G_{T}$ is an explicit endpoint factor times a face sum of the same kind. Suppose
 in addition that ν is nonempty and $c_{T}>0$. Then, with Claim K, Lean proves that there is a
-graded presentation of $\mathrm{TC}_{T}$ in which this face sum is $`q\,t^{(k+2)(k+3)/2}`$
-times the K-polynomial of $\mathrm{TC}_{T}$ relative to the ambient representation. Here the
+graded presentation of $`\mathrm{TC}_{T}`$ in which this face sum is $`q\,t^{(k+2)(k+3)/2}`$
+times the K-polynomial of $`\mathrm{TC}_{T}`$ relative to the ambient representation. Here the
 two directions meet.
 
 **The Jack case.** Lean obtains the Jack forms from the Macdonald identities by a

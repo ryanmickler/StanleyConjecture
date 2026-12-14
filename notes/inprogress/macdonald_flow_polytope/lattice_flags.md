@@ -131,10 +131,10 @@ E:=\mathrm{Tot}\,\mathrm{Hom}_{ℂ}(Q,U),\qquad V:=\mathrm{Hom}_{ℂ}(L_0/y^sL_0
 ```
 
 Here $E$ is the total space of the vector bundle over $Y$ whose fibre
-at a flag is $\mathrm{Hom}_ℂ(Q,U)$. The map $\pi:E\to V$ composes with
-the projection $L_0/y^sL_0\to Q$ and forgets the flag. It is proper,
-since $E$ is a closed subbundle of $Y\times V$. The coordinate of $V$
-that evaluates row $i$ of a map on $y^pe_j$ has weight $v_{ijp}$. The
+at a flag is $`\mathrm{Hom}_ℂ(Q,U)`$. The map $`\pi:E\to V`$ composes with
+the projection $`L_0/y^sL_0\to Q`$ and forgets the flag. It is proper,
+since $`E`$ is a closed subbundle of $`Y\times V`$. The coordinate of $`V`$
+that evaluates row $`i`$ of a map on $`y^pe_j`$ has weight $`v_{ijp}`$. The
 same coordinate is the coefficient of $y^{s-1-p}$ in a matrix $A$ over
 $R_s$. Indeed a linear map to $U$ has a unique lift to an
 $R_s$-linear map to $U\otimes R_s$ with prescribed top coefficient on
@@ -485,7 +485,7 @@ and leaves the residual polynomial to the calculation with words.
 ## 5. One flag for each skew shape with a specified first input
 
 Take nonempty partitions $\nu\subsetneq\lambda$. Number the columns
-from zero and put $V_i:=\nu'_{i+1}$, $L_i:=\lambda'_{i+1}$ and
+from zero and put $`V_i:=\nu'_{i+1}`$, $`L_i:=\lambda'_{i+1}`$ and
 $h_i:=L_i-V_i$. The growing columns are those with $h_i > 0$. Let
 $k:=|\lambda|-|\nu|$ and let $h$ be the number of rows of $\lambda$
 that contain a cell of $\lambda/\nu$. Define

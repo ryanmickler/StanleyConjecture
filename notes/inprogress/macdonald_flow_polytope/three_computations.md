@@ -163,9 +163,9 @@ every triple, would give $G_T=0$ (Lean
 [`MacdonaldFlow.Cone.Generators.on_union`](../../../StanleyConj/MacdonaldFlowGeneratorFramedBound.lean)).
 
 **The third identity.** The [ambient theorem](ambient_theorem.md#1-the-two-formulas-and-the-result)
-embeds the same cone $\mathrm{TC}_T$ in a second representation $𝒱_s$
-of dimension $2N+k+n^2s$, defined in (6) of that note. With
-$m_\mu:=q^{a(\mu)}t^{k(k+1)/2}$ it proves, for nonempty inputs on
+embeds the same cone $`\mathrm{TC}_T`$ in a second representation $`𝒱_s`$
+of dimension $`2N+k+n^2s`$, defined in (6) of that note. With
+$`m_\mu:=q^{a(\mu)}t^{k(k+1)/2}`$ it proves, for nonempty inputs on
 ordinary Schur support,
 
 ```math
@@ -312,8 +312,8 @@ and sink and source margins $r(F)$ and $c(F)$. The cleared numerator is
 The node symbols $X_j$ and $Z_i$ are independent variables while the
 polynomial is computed. The **physical nodes** are their values at the
 diagrams. Index the growing columns by their zero-based column numbers
-j and i in λ, keeping any gaps. With $L_j:=\lambda'_{j+1}$ and
-$V_i:=\nu'_{i+1}$, set
+j and i in λ, keeping any gaps. With $`L_j:=\lambda'_{j+1}`$ and
+$`V_i:=\nu'_{i+1}`$, set
 
 $$ X_j=q^{-j}u^{-L_j},\qquad Z_i=q^{1+i}u^{1+V_i}. $$
 
@@ -582,9 +582,9 @@ weights q and u, are set equal to zero. Thus
 
 ```math
 \begin{aligned}
-K_{V_{T_\star}}(\mathrm{TC}_{T_\star})&=(1-q)(1-u)\,K_{\mathrm{Gr}(3,6)},\\
-𝒩_1(T_\star)&=q t^6 (1-q)(1-u)\,K_{\mathrm{Gr}(3,6)},\\
-G_{T_\star}&=q t^4\,𝒩_1(T_\star),
+K_{V_{T_\star}}(\mathrm{TC}_{T_\star})&=(1-q)(1-u)\,K_{\mathrm{Gr}(3,6)},
+\\ 𝒩_1(T_\star)&=q t^6 (1-q)(1-u)\,K_{\mathrm{Gr}(3,6)},
+\\ G_{T_\star}&=q t^4\,𝒩_1(T_\star),
 \end{aligned}
 ```
 
