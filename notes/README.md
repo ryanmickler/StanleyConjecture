@@ -141,7 +141,7 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 
 ## Macdonald flow polytopes and the geometry of the union
 
-[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress on the branch `docs/macdonald-flow-polytope`, draft PR #41.
+[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress. The Lean results so far were merged into `main` in PR #41 on 14 December 2026.
 For every triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ is an
 endpoint factor times a signed sum over the lattice points of a flow polytope
 $𝒫_{n,R,s}$. The polytope depends only on the number n of growing columns, the number R
