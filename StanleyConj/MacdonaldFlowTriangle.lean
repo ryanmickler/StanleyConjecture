@@ -10,7 +10,9 @@ We use `879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, (1)–(8).
 The pairing and the relative cone restriction agree up to the signed monomial
 in Claim K. The Pieri weights give a lattice sum for this value on every triple.
 The physical edge weights instead give the cleared numerator in (2).
-Their comparison with the pairing uses `FittingWordComparisons`.
+Here we use the reduction to `FittingWordComparisons`. The unconditional
+comparison is `MacdonaldFlow.macPair_eq_flowPairing` in
+`MacdonaldFlowLatticeTriangle`.
 
 For a presentation of the scheme-theoretic cone, the change of ambient space
 follows from equality of the graded Hilbert functions. On Schur support the

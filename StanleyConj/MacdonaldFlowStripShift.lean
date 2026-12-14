@@ -102,8 +102,9 @@ theorem stripShiftIdentity {ν lam κ : YoungDiagram} {k : ℕ} (h : ν ≤ lam)
   ring
 
 
-/-- The only remaining word comparison concerns the clearing polynomial
-for nonempty words whose blocks fit the physical alphabet. -/
+/-- The clearing test for nonempty words whose blocks fit the physical
+alphabet. The proof is `MacdonaldFlow.fittingClearedWords` in
+`MacdonaldFlowLatticeTriangle`. -/
 def FittingClearedWords (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : Prop :=
   0 < μ.length → μ.size + ν.size = lam.size → ν ≤ lam → ¬ ExcessOverlap ν lam (μ.colLen 1) →
     ∀ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ ≠ 0 →

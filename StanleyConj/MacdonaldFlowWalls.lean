@@ -11,9 +11,9 @@ and arbitrary node lists in Q(q,t). The remaining sum uses the interactions
 on the deleted board and one walk per remaining column. The pivot choice
 is retained as membership in the selected subset at each step.
 
-The operator theorem is unconditional. Application to the signed flow
-sum at the physical nodes displays the existing `ClearedWordIdentity`
-hypothesis for each word.
+Here the application to physical nodes isolates `ClearedWordIdentity`.
+The lattice calculation in `MacdonaldFlowLatticeWalls` gives both wall
+formulas without any word hypotheses.
 -/
 
 noncomputable section

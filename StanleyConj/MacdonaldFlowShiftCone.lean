@@ -72,8 +72,8 @@ theorem Presentation.shiftNumerator_eq (A : Presentation μ ν lam)
   rw [← macPair_eq_prefactor_mul_shiftNumerator hP hm h.size h.diagrams_le.2,
     he.macPair_eq A hP h.size]
 
-/-- Once the prescribed presentation is given, the only remaining
-equality in the triangle compares two finite sums. -/
+/-- For a given presentation the triangle reduces to an equality of
+finite sums, proved in `MacdonaldFlow.clearedNumerator_eq_shiftNumerator`. -/
 theorem Presentation.triangle_iff_numerators (A : Presentation μ ν lam)
     (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.size) (h : Supported μ ν lam) :
     Triangle A P ↔ clearedNumerator P μ ν lam = shiftNumerator P μ ν lam := by

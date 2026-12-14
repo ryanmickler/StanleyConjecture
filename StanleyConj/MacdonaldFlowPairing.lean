@@ -115,8 +115,9 @@ theorem macPair_eq_endpointSum_overlap (hP : IsMacdonaldP macQ macT P) (hm : 0 <
     macPair macQ macT P μ ν lam = endpointSum P μ ν lam := by
   rw [macPair_overlap hP hm ho, endpointSum, prefactor_overlap ho, zero_mul]
 
-/-- Open comparison between the cleared edge sum for one word and its
-difference-operator expansion (6). Both sides are finite. -/
+/-- Comparison of the cleared edge sum for one word with the finite
+difference-operator expansion (6). `MacdonaldFlow.clearedWordIdentity`
+proves it for every word whose size and length fit R and s. -/
 def ClearedWordIdentity (ν lam : YoungDiagram) (R s : ℕ) (κ : YoungDiagram) : Prop :=
   wordSum ν lam R s κ = pathSum (Xnode ν lam) (clearedProduct ν lam s) κ.rowLens 0
 
@@ -137,7 +138,7 @@ theorem word_comparison {k R s : ℕ} {κ : YoungDiagram} (hk : κ.length ≤ s)
     path_cancellation ν lam s κ hk]
 
 open Classical in
-/-- The proposed edge and block sum for all triples, with the empty input
+/-- The edge and block sum for all triples, with the empty input
 and failed size or containment conditions evaluated separately. -/
 def flowPairing (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : QQt :=
   if μ.length = 0 then (if ν = lam then macNorm macQ macT lam else 0)
