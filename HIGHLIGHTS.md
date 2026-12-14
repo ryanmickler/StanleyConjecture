@@ -21,11 +21,13 @@ the declarations that themselves contain `sorry`.
 
 **Reading the figures**
 
-The Young diagrams use French notation, with the longest row at the bottom.
-Blue U and green L denote upper and lower hooks. When two diagrams appear above a
-line and one below, the letters show the states used in the hook ratio. Multiplying
-by the output norm replaces every denominator hook with its opposite hook in the
-integral pairing. See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L81).
+The Young diagrams use French notation, with the longest row at the bottom. The figures
+draw Stanley diagrams ([defined below](#the-conjectures)), in which blue U and green L mark
+upper and lower hooks. When two diagrams appear above a line and one below, the two above
+are the inputs and the one below is the output. The hook choices shown on the output are
+those recorded in the diagram. They name the hooks in the denominator of the coefficient
+$g^\lambda_{\mu\nu}$, and the integral pairing uses the opposite hook at each output box.
+See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L81).
 
 **Contents**
 
@@ -73,11 +75,12 @@ product of hooks, one for each box of $\mu$, $\nu$ and $\lambda$, with equally m
 and lower hooks.
 
 **Conjecture 8.5** (Stanley 1989, [p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)).
-If $c_{T}=1$, then $g_{\mu\nu;\lambda}$ is such a product. This is the strong form of
-Conjecture 8.3 in the case $c_{T}=1$.
+If $c_{T}=1$, then $g_{\mu\nu;\lambda}$ is such a product. Since every hook has
+nonnegative integer coefficients, Conjecture 8.5 implies Conjecture 8.3 for the triples
+with $c_{T}=1$.
 
 We describe these products with **Stanley diagrams**. A Stanley diagram $D$ for $T$
-assigns the letter U (upper) or L (lower) to each box of $\mu$, $\nu$ and $\lambda$. Its
+makes a hook choice, U (upper) or L (lower), at each box of $\mu$, $\nu$ and $\lambda$. Its
 value $`[D]_\alpha`$ is the product of the named hooks on the boxes of $\mu$ and $\nu$ and the
 opposite hooks on the boxes of $\lambda$. Its weight is the number of L boxes in $\mu$ and
 $\nu$ minus the number in $\lambda$. Conjecture 8.5 asks for a diagram of weight zero with
@@ -93,7 +96,7 @@ $G_{T}=[D]_{q,t}$, then $D$ has weight zero
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19)).
-Divide each integral Macdonald polynomial by $(1-t)^{|\lambda|}$, as in their (35)–(36), and set
+Divide each integral Macdonald polynomial $J_\rho$ by $(1-t)^{|\rho|}$, as in their (35)–(36), and set
 $q=1+\alpha\gamma$ and $t=1+\gamma$. The pairing of the normalized polynomials, the
 normalized Macdonald pairing, is a polynomial in $\alpha$ and $\gamma$ with nonnegative
 integer coefficients. Its constant term in $\gamma$ is the Jack pairing, so the
@@ -117,7 +120,7 @@ $`c^{p(K)}_{p(I)p(J)}=1`$. Suppose $I$, $J$ and $K$ are such sets of rows of $\m
 and $\lambda$, and the rows in $I$ and $J$ have the same total length as the rows in $K$.
 KTT prove that $`c_{T}`$ is then the product of the coefficient of the triple formed by these
 rows and the coefficient of the triple formed by the remaining rows. KTT factorization
-therefore trims boxes off a triple. *Revisited* (§4, Conjecture 4.4) conjectures that,
+therefore reduces the coefficient of a triple to the coefficients of two smaller triples. *Revisited* (§4, Conjecture 4.4) conjectures that,
 under some restrictions, the Jack coefficients factor in the same way.
 
 A **window** of a triple $T$ is a larger triple $W$ that reduces to $T$ by KTT
@@ -125,7 +128,7 @@ factorizations and by removing rows and columns that an input shares with the ou
 that each box of $T$ is also a box of $W$ (Mickler, *Hidden Structure of Jack
 Littlewood–Richardson Coefficients*, §2.1; *Hidden Structure* below). Windowing predicts
 that the coefficient of $W$ is a product $F_W$ of hooks of the boxes of $W$ that are not
-in $T$, the **window factor**, times an expression for the coefficient of $T$ evaluated at
+in $T$, the **exterior factor**, times an expression for the coefficient of $T$ evaluated at
 the hooks that the boxes of $T$ have in $W$. *The Stanley Conjecture Revisited* starts
 from the view that windowing is a substantial property. Throughout, we assumed that
 Conjecture 8.5 holds.
@@ -194,9 +197,9 @@ this geometrization. By his theorem, the class of the union correspondence induc
 product of symmetric functions, so each Littlewood–Richardson coefficient should be an
 invariant of the correspondence at the torus-fixed point of its triple
 ([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). With
-it these examples became one construction, described next. After the window factor is
-removed, its tangent cones give the cone over Gr(3,6) for $T_\star$ and the matrix varieties
-for $\nu=(2,1^k)$. We conjecture that KTT factorization also has a geometric form there
+it these examples became one construction, described next. Up to a factor of affine space,
+its tangent cone at $T_\star$ is the cone over Gr(3,6), and its tangent cones for
+$\nu=(2,1^k)$ are the matrix varieties. We conjecture that KTT factorization also has a geometric form there
 (GKTT, stated in [the next section](#the-geometry-the-union-correspondence)), which is open.
 
 ## The geometry: the union correspondence
@@ -215,16 +218,16 @@ $𝔏$ at $I_{T}$. Each box of each partition contributes two coordinates to $V_
 whose torus weights correspond to its upper and lower hooks.
 
 The tangent cone $`\mathrm{TC}_{T}`$ is taken in the scheme-theoretic sense. In Haiman's chart
-centered at $I_{T}$, its ideal is generated by the lowest-degree homogeneous parts of all
+centered at $I_{T}$ ([Haiman, Proposition 2.1](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6)), its ideal is generated by the lowest-degree homogeneous parts of all
 polynomials vanishing on $𝔏$ in that chart. If $I_{T}$ is off the correspondence,
 this ideal contains 1 and the cone is empty. See [`UnionChart.lean`](StanleyConj/UnionChart.lean).
 
-**The K-theoretic Grojnowski union theorem.** Matching the fixed point of each partition $\rho$ with the integral
-form $J_\rho$, suitably normalized, turns convolution along $𝔏$ into
+**The K-theoretic Grojnowski union theorem.** Write $n(\rho)=\sum_{i\ge 1}(i-1)\rho_i$ and
+$\rho'$ for the transpose of $\rho$. Matching the fixed point of each partition $\rho$ with
+$`(-1)^{|\rho|}q^{-n(\rho')}t^{-|\rho|}J_\rho`$ turns convolution along $𝔏$ into
 multiplication of symmetric functions. This is Grojnowski's union theorem in equivariant
 K-theory, and the result is his ([below](#the-k-theoretic-grojnowski-union-theorem)). It makes
-the pairings invariants of the cone. Write
-$n(\rho)=\sum_{i\ge 1}(i-1)\rho_i$ and $\rho'$ for the transpose of $\rho$. The equivariant
+the pairings invariants of the cone. The equivariant
 K-polynomial of the cone, the numerator of the torus-graded Hilbert series of its
 coordinate ring, gives the Macdonald pairing,
 
@@ -232,7 +235,8 @@ coordinate ring, gives the Macdonald pairing,
 G_T(q,t) = (-1)^N q^{n(\mu')+n(\nu')}\, t^{n(\lambda)+N}\, 𝒦_{V_T}(\mathrm{TC}_T)(q,t^{-1}),
 ```
 
-and its multidegree at the weights $\alpha$ and $-1$ gives the Jack pairing,
+and its multidegree, with the weights of $x$ and $y$ set to $\alpha$ and $-1$, gives the
+Jack pairing,
 
 ```math
 g_{\mu\nu;\lambda}(\alpha) = (-1)^N\, [\mathrm{TC}_T]_{V_T}(\alpha,-1).
@@ -247,16 +251,17 @@ to two theorems of Haiman ([the K-theoretic Grojnowski union theorem](#the-k-the
 [The derivation of Claim K](notes/grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k) derives the sign and the two powers from the
 fixed classes and the output norm. The
 [examples for outputs (2) and (3)](notes/grojnowski_union/k_theoretic_union_theorem.md#example-with-a-positive-sign)
-compute both tangent spaces and the resulting hook products. The proof of
-[`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean) is independent of the
-jet comparison. Outside the union, an equation becomes invertible near the point.
-The resolved module vanishes there, so the whole derived fibre is zero.
+compute both tangent spaces and the resulting hook products. The vanishing off $𝔏$
+([`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean)) has a separate argument.
+Outside the union some defining equation has a nonzero constant term. It is invertible near
+the point, so the local ring of $𝔏$ there is zero.
 
 The Jack formula (`UnionCorr.unionJack`) has an independent proof, from the cohomological
 form of the theorem described [below](#the-k-theoretic-grojnowski-union-theorem). Its Lean
-proof has [two admissions](StanleyConj/UnionJackTheorem.lean). The first is the product of
-stratum classes, which Costello and Grojnowski state and Theorem A.2 of the union note
-proves. The second is Nakajima's fixed-point formula for Jack polynomials, which Theorem A.6
+proof has [two admissions](StanleyConj/UnionJackTheorem.lean). The first is the product
+formula for the classes of the closures of the strata of $H_n$, the loci on which the
+support has given multiplicities. Costello and Grojnowski state it, and Theorem A.2 of the
+union note proves it. The second is Nakajima's fixed-point formula for Jack polynomials, which Theorem A.6
 of the note translates. The Jack formula reduces the
 geometric case of the $(2,1^k)$ proof to multidegree positivity.
 
@@ -295,12 +300,13 @@ products of hooks with positive multiplicities
 **Grojnowski's result, proved in Lean up to two cited results.** A class here is a finitely supported function on
 partitions with values in $ℚ(q,t)$. It records the restrictions to the torus-fixed
 points of a class in the equivariant K-theory of the Hilbert schemes. The class
-$\delta_\rho$ of the point $I_\rho$ has the value $E_\rho$, the cotangent Euler factor, at
-$\rho$ and the value zero elsewhere. Convolution along $𝔏$, written $a\star b$
+$\delta_\rho$ of the point $I_\rho$ has the value $E_\rho$ at $\rho$ and the value zero
+elsewhere, where $E_\rho$ is the cotangent Euler factor, a product over the boxes of $\rho$
+([formula](notes/grojnowski_union/k_theoretic_union_theorem.md#the-statement)). Convolution along $𝔏$, written $a\star b$
 (`corrProdK`), pulls the two classes back to $𝔏$ and pushes the result forward to
 the output Hilbert scheme. The map $\iota$ (`toSymK`) sends $\delta_\rho$ to
 $n_\rho J_\rho$, where $`n_\rho=(-1)^{|\rho|}q^{-n(\rho')}t^{-|\rho|}`$. The K-theoretic Grojnowski union theorem
-says that for every Macdonald family and all classes $a$ and $b$,
+says that for all classes $a$ and $b$,
 
 ```math
 \iota(a\star b)=\iota(a)\,\iota(b).
@@ -309,14 +315,14 @@ says that for every Macdonald family and all classes $a$ and $b$,
 The result is Grojnowski's, not ours. He announced it in cohomology in 1996. In *Instantons
 and affine algebras I: the Hilbert scheme and vertex operators*, Math. Res. Lett. 3 (1996),
 §3, Theorem 2, he states
-without proof that the class of the union correspondence defines a product on the homology
-of the Hilbert schemes of a surface. Costello and Grojnowski restate it in
+without proof that the class of the union correspondence defines a product on the
+cohomology of the Hilbert schemes of a surface, and in other cohomology theories. Costello and Grojnowski restate it in
 [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.1. For the plane,
 with the fixed points identified with Jack polynomials, this is the **Grojnowski union
 theorem**, Statement F of the union note, which Lean proves as `UnionCorr.statementF` from
 the two admissions of the Jack formula above. The theorem of this section is the same
 statement in equivariant K-theory, which the cohomological one strongly suggests, and we do
-not claim it. Grojnowski's Theorem 2 already gives a Hopf algebra structure on the
+not claim it as ours. Grojnowski's Theorem 2 already gives a Hopf algebra structure on the
 topological K-theory of the Hilbert schemes of a projective surface, but it does not
 identify the product with multiplication of symmetric functions. As far as our searches
 found, the union correspondence note is the first place where this K-theoretic form is
@@ -347,14 +353,16 @@ compares the two and lists the searches of the literature.
 4. **A resolution from ordered points.** A point of the isospectral Hilbert scheme is a
    point of $`H_n`$ together with an ordered list of the points of its support, repeated
    according to multiplicity. The map to $`H_n`$, the ordered cover, has degree $`n!`$. It is
-   flat because Haiman's Theorem 1 makes its source Cohen–Macaulay. On a chart where the ordered algebras of the
-   inputs and the output are free, the Koszul complex of the diagonal of the ordered plane,
-   made invariant under the permutations of each input block, is a free resolution of
+   flat because Haiman's Theorem 1 makes its source Cohen–Macaulay. On an open set of
+   Haiman's charts where the coordinate rings of the ordered covers of the inputs and the
+   output, the ordered algebras, are free modules, the invariants of the Koszul complex of the
+   diagonal of the ordered plane under the permutations of the points of each input form a
+   free resolution of
    $`R_{T}`$ ([ordered complex](StanleyConj/UnionFKLocalRestriction.lean)). This holds also
    at points where the two input supports meet.
 5. **The tangent cone computes the trace.** The K-polynomial of $`\mathrm{TC}_{T}`$ is
    determined by the torus traces on the jets $`R_{T}/𝔪^{n}`$. The same
-   finite-difference operator, applied to the jet traces of the resolution and of the cone,
+   finite differences, applied to the jet traces of the resolution and of the cone,
    shows that $`\mathrm{Tr}_{\mathrm{Tor}}`$ times the K-polynomial of $`V_{T}`$ is the
    K-polynomial of $`\mathrm{TC}_{T}`$. Thus $`\mathrm{Tr}_{\mathrm{Tor}}=K^\vee_{T}`$
    ([jet comparison](StanleyConj/UnionFKJetComparison.lean)).
@@ -397,8 +405,14 @@ Both transitive admissions are results of Haiman.
 
 ### Commutative algebra of the charts
 
-We use [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125) for the local algebra of the window germ.
-All of the applications below have Lean proofs without admissions.
+The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ uses the window germ theorem of our
+unpublished note `window_germ_algebraic.tex` (Theorem 1.2). For a triple with $\mu\subseteq\lambda$
+and $|\lambda|=|\mu|+|\nu|$, it identifies the tangent cone of $𝔏$ at $I_T$ with the product
+of an affine space and the tangent cone of a smaller variety. Its Lean proof and the chart
+lemmas of the union theorem use the commutative algebra of the Stacks Project, as formalized
+in [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+Lemmas 4.1 and 4.2 below are lemmas of the window germ note. All of the applications below
+have Lean proofs without admissions.
 
 * For [Lemma 4.1](StanleyConj/WGADimLowerBound.lean), the lower bound on
   the local dimension comes from an affine domain over $ℂ$.
@@ -438,11 +452,14 @@ which gives [Lemma 4.2(ii)](StanleyConj/WGAFlatT2.lean).
 
 ### Three-column symmetry
 
-The geometric class `classP 3` is invariant under the `S₆ × ℤ₂`
-substitutions on its six weight generators. For `ν = (2, 1^k)` and vertical strips in three
-columns, the factor `P_C` of the Jack formula agrees for triples whose weights are related by
-those substitutions. Both are proved without `sorry`; neither asserts invariance of the full
-Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S6WeylInvariance.lean)).
+For $\nu=(2,1^k)$ and $\lambda/\mu$ a vertical strip in three columns, the matrix variety of
+the geometric proof of Conjecture 8.3 is the cone over Gr(3,6). Its multidegree, `classP 3` in
+Lean, is invariant under the $`S_6\times ℤ_2`$ substitutions of its six weight generators. In
+the factorization of the Jack pairing in that proof
+([Conjecture 8.3](#conjecture-83-for-ν--2-1k)), the factor $`P_C`$ is this multidegree
+evaluated at the weights of the triple. It therefore agrees for triples whose weights are
+related by these substitutions. Both statements are proved without `sorry`. Neither asserts
+invariance of the full Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S6WeylInvariance.lean)).
 
 ## Stanley's conjectures
 
@@ -450,13 +467,20 @@ Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S6WeylInvariance.lean)).
 
 **Proved without admissions.** For every `μ`, `λ` and `k ≥ 0`, the integral pairing
 `⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+When $\lambda/\mu$ is a vertical strip in $n$ columns, the Littlewood–Richardson coefficient
+is $c_{T}=n-1$, and otherwise $c_{T}\le 1$ (see [the hook matrix cone](notes/geometric_symmetries/hook_matrix_cone.md)).
+The family therefore contains triples with every positive value of $c_{T}$, for example
+$\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and $\lambda=(n,\dots,1)$ with $c_{T}=n-1$. To our
+knowledge, it is the first infinite family of triples with $c_{T}>1$ for which Conjecture 8.3
+has been proved.
 The [theorem](StanleyConj/Hook21Combined.lean#L37)
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
 uses only the higher-multiplicity part of the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family).
 For a vertical strip occupying at least three columns, its expansion lies in
 $ℕ[\alpha,\gamma]$. Setting $\gamma=0$ gives the integral Jack pairing
 by [`SymFun.jack_nonneg_of_bdd`](StanleyConj/BddJackSpecialization.lean).
-In the other four cases the Jack double Pieri calculation suffices.
+In the other four cases, listed under [Five skew shapes](#five-skew-shapes), the Jack double
+Pieri calculation suffices.
 The [comparison guide](notes/hook_family/examples.md) gives the normalization and examples.
 
 The [independent Jack theorem](StanleyConj/Hook21Target.lean#L94)
@@ -465,26 +489,32 @@ case split and a geometric proof for the first case.
 
 1. The double Pieri rule writes the pairing as `g_T = c_μ c_ν c'_λ g^P_T`, with
    `g^P_T = Σ_ρ ψ'_{ρ/μ} ψ'_{λ/ρ} − c_k [λ/μ vertical] ψ'_{λ/μ}` (`Hook21.jackPair_hook21`).
+   Here `c_ρ` and `c'_ρ` are the products of the lower and of the upper Jack hooks of the
+   boxes of `ρ`, and `ψ'` is the coefficient in the vertical Pieri rule for Jack polynomials.
+   The sum runs over the `ρ` such that `ρ/μ` is a vertical strip of `k + 1` boxes and `λ/ρ`
+   is one box, and `c_k = (k + 2)α/(α + k + 1)`.
 2. The shape of `λ/μ` determines which argument applies.
-   * For a vertical strip in at least three columns, the [Jack link](StanleyConj/ZetaTarget.lean)
-     expresses the window factor as a signed multidegree. In a monomial
-     degeneration the top-dimensional components contribute products of
-     linear hooks with positive multiplicities.
+   * For a vertical strip in $n\ge 3$ columns, the [Jack link](StanleyConj/ZetaTarget.lean)
+     `UnionCorr.Zeta.jackLink` writes the pairing as the exterior factor, a product of hooks
+     of the boxes outside a set of core boxes, times the observer factor, $\alpha$ times
+     $n-3$ lower hooks of $\nu$, times a signed multidegree $P_C$ of the matrix variety,
+     where $C=n-1$. In a monomial degeneration the top-dimensional components contribute
+     products of linear hooks with positive multiplicities.
    * For a two-column vertical strip, `Hook21.natPoly_twoCol` cancels
      the Pieri denominators against hooks. For a horizontal domino with
-     one box in each of `k` other rows, `Hook21.natPoly_domino` uses a
-     Stanley diagram with switches. Both proofs have no admissions.
+     one box in each of `k` other rows, `Hook21.natPoly_domino` uses an
+     explicit Stanley diagram. Both proofs have no admissions.
    * For a one-column vertical strip and all remaining shapes, the
      Pieri expression `g^P_T` vanishes, also without admissions.
 
 All five admissions of this second proof occur in the geometric case. None assumes a case of Conjecture 8.3.
 
-**Two are external results.** Knutson and Miller prove additivity and positivity of
+**Two are published results used as stated.** Knutson and Miller prove additivity and positivity of
 [multidegrees](StanleyConj/GeoExternal.lean) in
 [Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
 The [commutative algebra of the charts](#commutative-algebra-of-the-charts) is proved in Lean.
 
-**Three include arguments from our notes.**
+**Three are published results, admitted in a translation that uses arguments from our notes.**
 
 * [Nested pairs in two charts](StanleyConj/WGANested.lean). Gangopadhyay, Rasul and Sebastian
   [prove irreducibility for a smooth projective surface](https://arxiv.org/pdf/2209.09003v2#page=8)
@@ -516,15 +546,15 @@ one box still leaves two in the same row. These counts explain the case split
 in [`Hook21Target.lean`](StanleyConj/Hook21Target.lean). The third shape is the
 [Petersen example](#micklers-26-term-petersen-sum).
 
-These counts follow Mickler's $L$ rule in *Macdonald Littlewood–Richardson coefficients
-via congruences* (`wall_factorization_2.tex`, 7 December 2026, Lemma 2.3,
-pp. 1–2). Proposition 2.5 gives the double Pieri formula.
+These counts follow Lemma 2.3 of Mickler, *Macdonald Littlewood–Richardson coefficients
+via congruences* (unpublished manuscript `wall_factorization_2.tex`, 7 December 2026,
+pp. 1–2). Proposition 2.5 there gives the double Pieri formula.
 
 ### Stanley's Conjecture 8.5
 
 **Proved, up to five cited results.** For any triple of Schur multiplicity one, the
 integral Jack pairing factors into one hook per box of the three diagrams. Exactly
-`λ.size` hooks are upper and `λ.size` are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
+$|\lambda|$ hooks are upper and $|\lambda|$ are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
 also give a single weight-zero diagram for the Jack and Macdonald pairings. The proof is
 constructive: the honeycomb rule defines the diagram from the three partitions alone
 ([the canonical Stanley diagram](#the-canonical-stanley-diagram)). This is stronger than
@@ -563,8 +593,8 @@ for the characters by which the torus scales the two coordinates of the plane; t
 scales the symplectic form by $\varepsilon_1+\varepsilon_2$. On $V_{T}$ we use the form
 $\omega_\mu+\omega_\nu-\omega_\lambda$ built from the forms on the three factors. The two
 coordinates of a box have weights that add up to $\varepsilon_1+\varepsilon_2$, and the
-form pairs a coordinate of weight $\gamma$ only with coordinates of weight
-$\varepsilon_1+\varepsilon_2-\gamma$. A subspace is Lagrangian when the form vanishes on it
+form pairs a coordinate of weight $w$ only with coordinates of weight
+$\varepsilon_1+\varepsilon_2-w$. A subspace is Lagrangian when the form vanishes on it
 and its dimension is half that of $V_{T}$, here $2N$.
 
 1. **At a smooth point the cone is linear.** If $`𝔏`$ is smooth at $`I_{T}`$, then
@@ -584,7 +614,7 @@ and its dimension is half that of $V_{T}$, here $2N$.
 4. **Sign, monomial and weight.** The K-theoretic Grojnowski union theorem and steps 1–3 give
    $`G_{T}=\varepsilon\,q^{i}t^{j}[D]`$ with $`\varepsilon=\pm1`$ and integers $`i`$ and $`j`$. Two
    properties of the pairing remove the sign and the monomial.
-   * *Inversion.* Inverting $`q`$ and $`t`$ multiplies $`G_{T}`$ by a signed monomial $`\kappa_{T}`$
+   * *Inversion.* Inverting $`q`$ and $`t`$ multiplies $`G_{T}`$ by a monomial $`\kappa_{T}`$
      that depends only on the partitions (I. G. Macdonald, *Symmetric Functions and Hall
      Polynomials*, 2nd ed., VI (8.5), p. 353). It multiplies $`[D]`$ by
      $`\kappa_{T}(t/q)^{-\mathrm{wt}(D)}`$, because an upper and a lower hook of the same box
@@ -628,7 +658,7 @@ If one input is empty, $𝔏$ is a diagonal and is smooth.
   Belkale's flag sections and the theorem of Knutson, Tao and Woodward that stretching
   a triple preserves $`c_{T}=1`$.
 * **Splitting the support.** If two tangent vectors at $`I_{T}`$ had nonzero pairing, a
-  polynomial vector field would carry such a pair to a point of $`𝔏`$ whose support
+  polynomial vector field would move such a pair to a point of $`𝔏`$ whose support
   splits into two groups. Near that point $`𝔏`$ is a product of two smaller union
   correspondences.
 * **[Induction](notes/stanley_8_5/smoothness_and_8_5.md#4-smoothness-and-stanleys-product).** The two smaller triples have positive Schur coefficients, each at most
@@ -641,10 +671,14 @@ Two geometric facts used above have Lean proofs without admissions.
 
 | Result | Lean name | Status |
 |---|---|---|
-| At a smooth, size-matched point of the correspondence, the tangent cone is Lagrangian of dimension `2 * λ.size` | `UnionCorr.StanleySmooth.tangentCone_lagrangian` | Proved |
-| At a size-matched point on the correspondence, the local dimension is at least `2 * λ.size` | `UnionCorr.StanleySmooth.unionDimLowerBound` | Proved |
+| At a smooth point of the correspondence with matching sizes, the tangent cone is Lagrangian of dimension $2\lvert\lambda\rvert$ | `UnionCorr.StanleySmooth.tangentCone_lagrangian` | Proved |
+| At a point on the correspondence with matching sizes, the local dimension is at least $2\lvert\lambda\rvert$ | `UnionCorr.StanleySmooth.unionDimLowerBound` | Proved |
 
 #### The power-sum presentation over a field of characteristic zero
+
+The library writes symmetric functions as polynomials in the power sums. This section
+identifies that presentation with the symmetric functions of Axiom Math's library, which
+defines the Schur functions and Littlewood–Richardson coefficients used here.
 
 For the Jack and Macdonald functions we use $\text{SymFun}(F) := F[p_1,p_2,\ldots]$,
 with $F=ℚ(\alpha)$ or $F=ℚ(q,t)$. [Axiom Math](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/Definitions.lean#L4810-L4814)
@@ -690,11 +724,11 @@ These results have no admissions.
 
 Take $T=((1),(2);(2,1))$ as in R. Mickler, *Macdonald Littlewood–Richardson
 coefficients via congruences* (`wall_factorization_2.tex`, 7 December 2026,
-Definition 2.6, p. 3, and Example 8.1, pp. 50–51). In the hook ratio the inputs have
-states U and UL. The output has UU in its bottom row and L above. The diagram
-has weight zero because each side of the ratio has one L.
+Definition 2.6, p. 3, and Example 8.1, pp. 50–51). In the diagram the inputs have the
+hook choices U and UL. The output has UU in its bottom row and L above. The diagram has weight
+zero because the inputs and the output each have one L.
 
-For the integral pairing, reverse the output states. The picture shows the
+For the integral pairing, reverse the hook choices on the output. The picture shows the
 **factors after this reversal**. Each arrow gives the Jack limit of one
 Macdonald hook divided by $1-t$.
 
@@ -715,9 +749,10 @@ $$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bi
 
 The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
 The [coefficient table](notes/hook_family/examples.md#six-hooks-and-four-coefficients)
-shows the other three powers of $\gamma$ required for BDD in this example.
-[Simultaneous inversion](notes/hook_family/examples.md#what-the-jack-term-determines)
-recovers the linear coefficient from the Jack pairing and the three shapes.
+shows the other three powers of $\gamma$ required by Ben Dali and D'Adderio's conjecture
+in this example. Inverting $q$ and $t$ together
+([examples](notes/hook_family/examples.md#what-the-jack-term-determines)) recovers the linear
+coefficient from the Jack pairing and the three shapes.
 The quadratic coefficient needs additional information in general.
 [Polynomiality and specialization](#polynomiality-for-all-triples) hold for
 all triples. The library leaves general nonnegativity open.
@@ -738,7 +773,7 @@ To evaluate the brackets, interchange L and U on the output $\lambda$
 and multiply one factor per box. Here $a$ counts boxes to the right and
 $\ell$ counts boxes above.
 
-| Letter in the product | Jack | Macdonald |
+| Hook choice in the product | Jack | Macdonald |
 | --- | --- | --- |
 | L | $a\alpha+\ell+1$ | $1-q^a t^{\ell+1}$ |
 | U | $(a+1)\alpha+\ell$ | $1-q^{a+1}t^\ell$ |
@@ -750,8 +785,9 @@ each list of row lengths by zeros. Let $E_{T}(a,\ell)$ have a basis over
 $ℚ$ consisting of one vector $e_{\rho,i}$ for each shape $\rho$
 and row $0\le i < \lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
 Keep the three lists separate even when two shapes coincide.
-The [boundary cuts](notes/stanley_8_5/canonical_diagram/canonical_diagram.md)
-define a subspace $H_{T}(a,\ell)$ of row relations.
+The recursion below, which cuts $T$ into smaller triples along its boundary
+([canonical diagram note](notes/stanley_8_5/canonical_diagram/canonical_diagram.md)), defines a subspace $H_{T}(a,\ell)$ of relations among the row
+coordinates.
 
 ##### Recursion for the row relations
 
@@ -780,7 +816,7 @@ on either input and $-1$ on the output. All other entries are zero.
 H_{T}(a,\ell)=\lbrace u\in E_{T}(a,\ell):u^{𝖳}M v=0\text{ for all }v\in H_{V}(\ell,a)\rbrace.
 ```
 
-##### Assigning the hook letters
+##### Making the hook choices
 
 Read the boxes of arm $a$ and leg $\ell$ in $\mu$, then $\nu$, then
 $\lambda$, from the bottom up in each shape. A box in row $i$ of $\rho$
@@ -791,9 +827,10 @@ of lower hooks in this class is
 
 $$ n_L(a,\ell)=\dim_{ℚ}E_{T}(a,\ell)-\dim_{ℚ}H_{T}(a,\ell). $$
 
-Reverse the output letters to obtain $D_{T}$. The [labelled diagram](StanleyConj/HoneycombCuts.lean#L136)
-is independent of the cuts and padding. Permuting the product letters
-within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L158).
+Reverse the hook choices on the output to obtain $D_{T}$. The [diagram](StanleyConj/HoneycombCuts.lean#L136)
+is independent of the cuts and padding. Permuting the hook choices of the product
+within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L158),
+the weight-zero diagrams whose values are both the Jack and the Macdonald pairing.
 The rule requires no further Littlewood–Richardson coefficients.
 
 **[Example](notes/stanley_8_5/canonical_diagram/examples.md#3-two-equal-rows).**
@@ -806,10 +843,10 @@ $$ x_0+z_0=0,\qquad y_0+z_0=0. $$
 
 Thus the two input vectors form a basis of the quotient and the output
 vector is their sum. These three boxes contribute L, L, U to the product,
-or $(\alpha+2)^2(2\alpha+1)$ in the Jack case. All three are labelled L
+or $(\alpha+2)^2(2\alpha+1)$ in the Jack case. All three have the hook choice L
 in $D_{T}$.
 
-![The twelve arm and leg pairs above the product letters and the Stanley diagram obtained by reversing the output.](notes/stanley_8_5/canonical_diagram/figures/diagram.svg)
+![The twelve arm and leg pairs above the hook choices of the product and the Stanley diagram obtained by reversing the output.](notes/stanley_8_5/canonical_diagram/figures/diagram.svg)
 
 $$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)(3\alpha+1). $$
 
@@ -817,8 +854,9 @@ $$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)
 Macdonald pairing to prove necessity without admissions
 ([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)).
 [`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268) also gives
-existence and sufficiency using the five cited inputs. The uniqueness of the
-counts concerns common diagrams. The Jack identity alone is a separate question.
+existence and sufficiency using the five cited inputs. The counts are unique among common
+diagrams. Whether a diagram whose value is only the Jack pairing must have the same counts
+is a separate question.
 
 **Other Lean forms.** Schur coefficient one means that there is exactly one
 Littlewood–Richardson tableau of shape $\lambda/\mu$ and content $\nu$.
@@ -827,8 +865,8 @@ hypothesis directly.
 [`UnionCorr.StanleySmooth.Honeycomb.Cuts.common_iff`](StanleyConj/HoneycombCuts.lean#L158)
 shows that a weight-zero diagram gives both pairings exactly when, in every arm and leg
 class, its number of lower hooks equals the count computed from any tree of boundary cuts.
-The [Lean proof status](notes/stanley_8_5/canonical_diagram/canonical_diagram.md#lean-proof-status) describes the
-two-center lift and the independence of the cuts and padding.
+The [Lean proof status](notes/stanley_8_5/canonical_diagram/canonical_diagram.md#lean-proof-status) describes how
+Lean proves that the diagram does not depend on the cuts and the padding.
 
 **Computing the counts.** The [tableau algorithm](notes/stanley_8_5/canonical_diagram/tableau_splits.md) and its
 [Python implementation](scripts/stanley_tableau_hooks.py) compute the hook counts from one
@@ -875,11 +913,11 @@ Put $m=n-1$.
 
 1. **Double Pieri.** The vertical Pieri rule writes $`P_{(2,1^k)}`$ as $`e_1e_{k+1}`$ minus a
    multiple of $`e_{k+2}`$. Applying the Pieri rule to each term writes $`G_{T}`$ as a
-   product of $`2N-n^2-1`$ Macdonald hooks and a window factor, a rational function
-   determined by the $`n`$ columns of the strip
+   product of $`2N-n^2-1`$ Macdonald hooks and a core factor, a rational function of the
+   hooks of the boxes that meet the strip, which Lean calls the window
    ([double Pieri calculation](notes/hook_family/double_pieri.md);
    [`UnionCorr.Hook21Mac.macPair_hook21_eq_window`](StanleyConj/Hook21BddResidue.lean#L281)).
-2. **A lattice series.** The window factor is $`(-1)^m`$ times a product of $`n^2+1+2m`$
+2. **A lattice series.** The core factor is $`(-1)^m`$ times a product of $`n^2+1+2m`$
    binomials $`1-h_z`$ times a rational function $`H`$ ([labels](StanleyConj/Hook21BddLabels.lean)).
    Here $`z`$ runs over a set of labels and each $`h_z`$ is a monomial with nonnegative
    exponents. The [path identity](notes/hook_family/hook_family_nonnegativity.md#3-an-identity-on-a-path) writes
@@ -919,17 +957,23 @@ before clearing denominators avoids them.
 [The specialization at one](StanleyConj/StanleySumJackAtOne.lean)
 proves `UnionCorr.StanleySum.jackAtOne_holds` without `sorry`. The
 norm-cleared Jack pairing at α = 1 equals the Littlewood–Richardson
-coefficient times the three hook products. Supplying this proof of
-`JackAtOne` leaves `StanleyDegeneration` as the remaining hypothesis
-in the Stanley sum theorems. The two admissions for `unionJack` include
-the local arguments in Theorems A.2 and A.6 of the merged union note.
+coefficient times the three hook products. This proves one hypothesis of the Stanley sum
+theorems, the evaluation at α = 1 (`JackAtOne`). Their other hypothesis, the degeneration
+hypothesis (`StanleyDegeneration`), says that the tangent cone degenerates, through
+one-parameter subgroups of the torus, to a union of coordinate subspaces of Stanley diagrams
+with multiplicities. The theorems also use the union theorem for Jack polynomials
+(`unionJack`). Its two admitted results use the arguments of Theorems A.2 and A.6 of the
+union note.
 
-For Mickler's [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3),
+*Revisited*, [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), asserts that every
+pairing is an integer combination of values of Stanley diagrams whose coefficients satisfy a
+weight condition.
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
-integer coefficients for every size-matched triple. For triples containing boxes with arm and
+integer coefficients for every triple with $|\lambda|=|\mu|+|\nu|$. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
-Both conclusions assume `StanleyDegeneration` and `JackAtOne` and use the two admissions
-for `unionJack`, the product of stratum classes and the translated Jack fixed-point formula.
+Both conclusions assume the degeneration hypothesis. They also use the evaluation at
+α = 1, which Lean proves, and the two admitted results behind the union theorem for Jack
+polynomials: the product of stratum classes and the translated Jack fixed-point formula.
 
 ## Other results proved along the way
 
@@ -978,9 +1022,11 @@ Published theorems formalized with no admitted results:
 
 Lean proves the results in this section without `sorry`.
 
-**Background: Laurentness.** The normalized shifted Macdonald coefficients
-`g^λ_{μν}(q,t) = j_λ d^λ_{μν}(q,t)` lie in `R = ℚ[q^±, t^±]`, where `d` is the multiplication
-coefficient in the shifted integral basis and `j_λ` is the squared norm of `J_λ`.
+**Background: Laurentness.** Let $d^\lambda_{\mu\nu}(q,t)$ be the coefficient of
+$`J^\#_\lambda`$ in $`J^\#_\mu J^\#_\nu`$, where $`J^\#_\rho`$ is the shifted integral Macdonald
+function of *Congruences*, §3, and let $j_\lambda$ be the squared norm of $J_\lambda$. The
+norm-cleared coefficients $`G^\#_{\mu\nu;\lambda}:=j_\lambda\,d^\lambda_{\mu\nu}(q,t)`$, written
+$g^\lambda_{\mu\nu}$ in *Congruences*, lie in $`R=ℚ[q^{\pm1},t^{\pm1}]`$.
 
 Lean proves this in
 [`MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent`](StanleyConj/MacCongruenceMain.lean#L102).
@@ -988,13 +1034,13 @@ Lean proves this in
 **Mickler's pivot congruences** (R. Mickler, *Congruences of shifted Jack
 Littlewood–Richardson coefficients*, [arXiv:2606.17822v3](https://arxiv.org/abs/2606.17822v3),
 Theorem 2).
-Write `n(σ) = Σ_{i≥1} (i−1)σ_i` and `N(μ,ν,λ) = n(μ) + n(ν) + n(λ)`.
+Write `n(σ) = Σ_{i≥1} (i−1)σ_i` and `n(μ,ν,λ) = n(μ) + n(ν) + n(λ)`.
 A pivot moves one box from row `a` of the changed partition `σ` to row `b > a`, producing
-`σ'`. The shared hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
+`σ̃`. The pivot hook is `h_σ = 1 − q^{σ_a−σ_b−1} t^{b−a}`. With the other two partitions fixed,
 the three congruences in `R` are:
 
 ```math
-\begin{aligned} t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu,\lambda')}g^{\lambda'}_{\mu\nu} &&\pmod{h_\lambda},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu',\nu,\lambda)}g^\lambda_{\mu'\nu} &&\pmod{h_\mu},\\ t^{-N(\mu,\nu,\lambda)}g^\lambda_{\mu\nu} &\equiv t^{-N(\mu,\nu',\lambda)}g^\lambda_{\mu\nu'} &&\pmod{h_\nu}. \end{aligned}
+\begin{aligned} t^{-n(\mu,\nu,\lambda)}G^\#_{\mu\nu;\lambda} &\equiv t^{-n(\mu,\nu,\tilde\lambda)}G^\#_{\mu\nu;\tilde\lambda} &&\pmod{h_\lambda},\\ t^{-n(\mu,\nu,\lambda)}G^\#_{\mu\nu;\lambda} &\equiv t^{-n(\tilde\mu,\nu,\lambda)}G^\#_{\tilde\mu\nu;\lambda} &&\pmod{h_\mu},\\ t^{-n(\mu,\nu,\lambda)}G^\#_{\mu\nu;\lambda} &\equiv t^{-n(\mu,\tilde\nu,\lambda)}G^\#_{\mu\tilde\nu;\lambda} &&\pmod{h_\nu}. \end{aligned}
 ```
 
 The three congruences are
@@ -1037,7 +1083,7 @@ $$ g_{321}-g_{2211}=2\alpha^4(1+2\alpha)(3+2\alpha)(\alpha^2+6\alpha-4). $$
 At $\alpha=-3/2$ the shared Jack hook vanishes and both values are $1215/4$.
 The move changes the Schur coefficient from two to one. The
 [diagram for `2211`, equation (106)](https://arxiv.org/pdf/2605.10608v1#page=36)
-has U everywhere in the ratio, so the pairing uses six upper input hooks and
+has the hook choice U on every box, so the pairing uses six upper input hooks and
 six lower output hooks.
 
 ## Mickler's 26-term Petersen sum
@@ -1055,8 +1101,8 @@ arXiv:2605.10608v1, Observation 1.9, Eq. (15)](https://arxiv.org/pdf/2605.10608v
 The ten flip labels form the vertex set $B$ of the Petersen graph $\Theta$.
 For $F\subseteq B$, apply the flips in $F$ to the
 [reference diagram](StanleyConj/S6DirectStanleySum.lean) to obtain $D_{F}$.
-Its Jack hook product $[D_{F}]_\alpha$ uses the displayed letters on the
-inputs and the opposite letters on the output. The
+Its Jack hook product $[D_{F}]_\alpha$ uses the displayed hook choices on the
+inputs and the opposite ones on the output. The
 [fifteen edges](StanleyConj/S6StanleySumsData.lean#L384) select the double flips.
 
 ![The Petersen graph and the reference diagram with b₃, c₁ and c₆ outlined](docs/petersen.svg)
@@ -1075,12 +1121,13 @@ $$ g_{21,21;321} = 6\alpha^4(2+\alpha)(1+2\alpha)(2+11\alpha+2\alpha^2). $$
 | Result at the base triple | Lean declaration | Status |
 |---|---|---|
 | The 26 terms evaluate to the integral Jack pairing. | [`jackPair_eq_petersenJackValue`](StanleyConj/S6DirectStanleySum.lean) | Proved by double Pieri and an exact polynomial identity. |
-| The same sum in Mickler's hook-ratio convention gives the coefficient of `J_λ` in `J_μ J_ν`. | [`micklerWindow_zero`](StanleyConj/S6MicklerWindows.lean) | Proved at zero parameters in both window families, with division by the Jack norm of `λ`. |
+| The same sum, with the hook choices on the output read as hooks in the denominator, gives the coefficient of `J_λ` in `J_μ J_ν`. | [`micklerWindow_zero`](StanleyConj/S6MicklerWindows.lean) | Proved at zero parameters in both window families, with division by the Jack norm of `λ`. |
 | The same 26 diagrams give a Macdonald Stanley sum with Laurent coefficients and the diagram-weight factor. | [`phiPetersen_represents`](StanleyConj/S6DirectStanleySum.lean) | Proved by double Pieri and an exact polynomial identity after `t = s² q`. |
 
 The declarations are in the namespace `MacStanleySums.C2`. These evaluations use no
-`sorry` and need no chamber certificate. The 27-term direct sum is a
-separate presentation of both pairings at the same triple (`jackPair_eq_directJackValue` and
+`sorry` and do not use the chamber identifications of
+[Stanley sums of chambers](#stanley-sums-of-chambers). A second Stanley sum, with 27 terms,
+also gives both pairings at the same triple (`jackPair_eq_directJackValue` and
 `c2PaperSum_holds`). Mickler's seven-parameter identity
 ([*Hidden Structure*, Conjecture 1.7, Eq. (11)](https://arxiv.org/pdf/2605.10608v1#page=4))
 remains open in Lean for arbitrary parameters.
@@ -1091,19 +1138,21 @@ Mickler's *Macdonald Littlewood–Richardson coefficients via congruences*
 (`wall_factorization_2.tex`, 7 December 2026, Example 2.20 and Figure 1,
 pp. 8–9) gives a larger triple with the same Schur coefficient two.
 
-$$ E_3 := \bigl((3,2,2,1),(2,1,1,1);(4,3,3,1,1,1)\bigr). $$
+$$ T_{13} := \bigl((3,2,2,1),(2,1,1,1);(4,3,3,1,1,1)\bigr). $$
 
-![The twelve white cells of the 13-box example match the staircase cells. The fourteen exterior cells have upper or lower states.](docs/staircase-window.svg)
+The manuscript calls this triple $E_3$.
+
+![The twelve white cells of the 13-box example match the staircase cells. The fourteen exterior cells have the hook choice U or L.](docs/staircase-window.svg)
 
 Read rows from the bottom and columns from the left, starting at one. Delete
 row 4 and column 2 of the first input and output. Factoring off the extra
 row of the middle strip component and removing a common row of the second
-input and output leaves the staircase triple. The letters identify the
-twelve cells in the original diagrams that correspond to the core.
+input and output leaves the staircase triple $T_\star$. The cell names identify the
+twelve cells in the original diagrams that correspond to the boxes of $T_\star$.
 
 The fourteen colored cells give the exterior factor. For example, the
 second box in the bottom row of the output has arm and leg both equal
-to two. Its state is L, so in the integral pairing it contributes the
+to two. Its hook choice is L, so in the integral pairing it contributes the
 upper Macdonald hook $1-q^3t^2$, with Jack limit $3\alpha+2$ after
 division by $1-t$.
 
@@ -1111,12 +1160,12 @@ For the Jack window formula, apply the 26 flip sets to the white cells.
 Compute each hook **in the larger partition**. For instance, the upper
 hook at `c₄` is $4\alpha+5$ in the output, compared with $3\alpha+2$ in
 the staircase. Multiply each core product by the same fourteen exterior
-hooks, reversing output states throughout, and sum with the Petersen
+hooks, reversing the hook choices on the output throughout, and sum with the Petersen
 multipliers to obtain the predicted integral pairing.
 
 **Exact computation.** In [`S6MicklerWindows.lean`](StanleyConj/S6MicklerWindows.lean)
 this is the row family with `(m₁,m₂,m₃,n₁,n₂,r₁,r₂) = (1,0,1,1,0,1,0)`.
-The [Sage check](checks/stanley_examples.py) reads the diagrams and states
+The [Sage check](checks/stanley_examples.py) reads the diagrams and hook choices
 from Lean. For this tuple and the all-zero tuple the predicted pairing
 agrees with both double Pieri and an independent calculation using Jack
 orthogonality. The check uses exact polynomial identities in $\alpha$.
@@ -1176,19 +1225,19 @@ equations (5)–(6), p. 4, specify the hooks for this pairing. The
 `SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_6_rectangular_diagram`
 proves that both assignments have weight zero and give the same integral pairing.
 
-| Diagram | State on $\mu$ | State on $\nu$ | Output cells $(i,j)$ in state L |
+| Diagram | Hook choice on $\mu$ | Hook choice on $\nu$ | Output cells $(i,j)$ with hook choice L |
 |---|---|---|---|
 | `rectangularDiagram` | L | U | Those with $(s-1-i,j)\in\mu$ |
 | `swappedRectangularDiagram` | U | L | Those with $(s-1-i,j)\in\nu$ |
 
-Every other output cell has state U. The pairing uses the opposite hook at
-each output cell. Dividing by the squared norm $j_\lambda$ leaves the stored
-output hooks in the denominator. Write $D_\rho$ for their product when
-$\rho$ determines the reflection. Lean proves both expressions from
+Every other output cell has the hook choice U. The pairing uses the opposite hook at
+each output cell. Dividing by the squared norm $j_\lambda$ leaves the recorded
+output hooks in the denominator. Write $\Delta_\rho$ for their product in the diagram
+whose hook choices on the output are determined by $\rho$. Lean proves both expressions from
 [Corollary 2.8 and equation (21), pp. 14–15](https://arxiv.org/pdf/2309.13870v3#page=14).
 
 ```math
-g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{D_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{D_\nu}
+g^\lambda_{\mu\nu} = \frac{g_{\mu\nu;\lambda}}{j_\lambda} = \frac{c_\mu(\alpha)\,c'_\nu(\alpha)}{\Delta_\mu} = \frac{c'_\mu(\alpha)\,c_\nu(\alpha)}{\Delta_\nu}
 ```
 
 ## Union with a rectangle
@@ -1214,12 +1263,12 @@ g^{\lambda}_{\mu\bar\sigma} = F\,g^{(k^\ell)}_{\mu_2\bar\sigma}
 The factor $F$ uses lower hooks to the left of $K$ and upper hooks below
 it, with the hooks of $\mu$ in the numerator and those of $\lambda$ in the
 denominator. All other exterior hooks cancel. If $R$ is already contained in
-$\mu$, the window is empty and $F=1$.
+$\mu$, then $K$ is empty and $F=1$.
 
 Following R. Mickler, *The Stanley conjecture revisited*,
 [arXiv:2401.01582v3](https://arxiv.org/pdf/2401.01582v3#page=11), Corollary 2.11,
-p. 11, we first apply [locality](StanleyConj/JackWindow.lean), proved here by
-vertical Pieri induction for common initial rows and columns. We then apply
+p. 11, we first apply [windowing](StanleyConj/JackWindow.lean), which Lean proves in this
+case by vertical Pieri induction on the common initial rows and columns. We then apply
 Cai–Jing inside $K$. [Extending the two diagrams](StanleyConj/JackWindowDiagram.lean)
 gives two explicit weight-zero assignments for the same integral pairing,
 proving [Alexandersson–Mickler Theorem 1.7, p. 4](https://arxiv.org/pdf/2309.13870v3#page=4)
@@ -1232,9 +1281,9 @@ adds the four cells marked +. Rotating them by 180° gives $\nu=(2,1,1)$.
 This is [Mickler, *The Stanley conjecture revisited*, v3, Example 1.16,
 p. 7](https://arxiv.org/pdf/2401.01582v3#page=7).
 
-![The outlined two-by-three window contains two cells of μ and the four added cells. The dotted cells cancel.](docs/rectangular-union.svg)
+![The outlined two-by-three rectangle contains two cells of μ and the four added cells. The dotted cells cancel.](docs/rectangular-union.svg)
 
-The smallest window $K$ has two columns and three rows. Translating its
+The smallest rectangle $K$ has two columns and three rows. Translating its
 intersection with $\mu$ to the origin gives $\mu_2=(1,1)$. In the exterior
 ratio $F$, take the three L hooks on the left and the two U hooks below
 from each diagram. The dotted cells have identical hooks and cancel.
@@ -1344,7 +1393,7 @@ positivity theorem have no `sorry` dependencies.
   permutations preserving the content gives [orbits](StanleyConj/JackTableau.lean)
   of size `u_μ` and preserves every critical cell. Summing one weight per
   orbit gives the polynomial in `ℕ[α]` after division by `u_μ`. The
-  [vertical Pieri criterion](StanleyConj/JackTableauPieri.lean) now also
+  [vertical Pieri criterion](StanleyConj/JackTableauPieri.lean)
   gives the recurrence for the normalized tableau sums.
 
 Lapointe–Vinet's Theorem 2 also has a proof from their Rodrigues identity (Theorem 1,
@@ -1422,14 +1471,14 @@ two lower input hooks and one upper output hook.
 The [proof note](notes/shifted_jack/shifted_strong_stanley.md) gives the identity and
 the incidence calculation. The [seven admissions](notes/progress/shifted_strong_stanley.md#published-inputs)
 are Molev’s double Schur rule, Lassalle’s shift and the five inputs of
-ordinary Stanley 8.5. The shift alone now suffices for the degree bound,
+ordinary Stanley 8.5. The shift alone suffices for the degree bound,
 the integral-basis expansion and agreement in top degree. The interpolation
 proof of Laurent integrality still uses Naqvi–Sahi–Sergel.
 
 ## Jack and Macdonald polynomials
 
-**Proved.** The orthogonality and triangularity conditions determine unique Jack and
-Macdonald families over `ℚ(α)` and `ℚ(q,t)`. Lean also proves the norm formulas and the
+**Proved.** The orthogonality and triangularity conditions determine the Jack polynomials
+over `ℚ(α)` and the Macdonald polynomials over `ℚ(q,t)` uniquely. Lean also proves the norm formulas and the
 Pieri rules. References in the table are to I. G. Macdonald,
 [*Symmetric Functions and Hall Polynomials*](https://academic.oup.com/book/52932), 2nd ed.,
 Chapter VI.
@@ -1447,7 +1496,7 @@ Lean also proves the Macdonald eigen-equation (VI (4.15)), the vertical Pieri ru
 polynomials of Knop–Sahi (Theorem 6.3), and Stanley's Theorem 6.1 (one-row Pieri rule) and
 Corollary 3.5 (duality).
 
-The Jack results are obtained as residues at the Jack limit of the Macdonald ones
+The Jack results are obtained from the Macdonald ones by the Jack limit
 (`JackLimit*.lean`), and also directly over `ℚ(α)` for Stanley's two.
 
 ## Matveev–Wei, and the weight of a Stanley diagram
@@ -1464,33 +1513,60 @@ The Jack results are obtained as residues at the Jack limit of the Macdonald one
 
 ## Geometric symmetries
 
-The **geometric symmetry group (GSG)** is the linear stabilizer of the cone ideal. For a
-chosen diagonal subgroup, the **geometric Weyl group (GWG)** is its normalizer modulo its
-centralizer in the GSG. [`GenGeometricWeyl.lean`](StanleyConj/GenGeometricWeyl.lean) proves that
-when the subgroup separates the coordinate lines, every normalizer element is monomial.
-The induced action by inverse conjugation on characters permutes the coordinate characters
-by the coordinate-line permutation. For the full separating diagonal subgroup, the GWG is
-isomorphic to the group of permutations realized by monomial symmetries. The **Weyl symmetry
-group (WSG)** of a frame is then the subgroup preserving its unordered coordinate pairs
-([`frameSymmEquiv`](StanleyConj/GenStanleyChambers.lean)). With a compatible action on the
-weight lattice, Lean proves invariance of the specialized multidegree
-([`UnionCorr.MonSymm.specialize_mdeg_invariant`](StanleyConj/GenGeometricWeyl.lean#L575))
-without any partition-shape assumption.
+The tangent cone of $𝔏$ at a torus-fixed point $I_{T}$ is the zero set of a homogeneous
+ideal, the cone ideal, in coordinates on which the torus acts diagonally. Three groups of
+symmetries of the cone ideal appear below. Their definitions are those of §58.1 of our
+unpublished positivity notes.
 
-| Model | Proved in Lean | Not proved in Lean |
+* The **geometric symmetry group** is the group of invertible linear maps of the ambient
+  space that preserve the cone ideal.
+* Fix a subgroup of diagonal matrices in the geometric symmetry group. The **geometric Weyl
+  group** is the normalizer of this subgroup in the geometric symmetry group modulo its
+  centralizer.
+* A **frame** pairs the coordinates, two for each box of the triple, and marks one
+  coordinate of each pair as upper. The **Weyl symmetry group** of a frame consists of the
+  permutations of the coordinates that come from monomial symmetries of the cone and
+  preserve the pairs.
+
+[`GenGeometricWeyl.lean`](StanleyConj/GenGeometricWeyl.lean) proves that when the diagonal
+subgroup has distinct characters on distinct coordinate lines, every element of its
+normalizer is monomial, that is, a permutation matrix times a diagonal matrix. The action
+on characters by inverse conjugation permutes the characters of the coordinates as the
+element permutes the coordinate lines. For the full diagonal subgroup, the geometric Weyl
+group is therefore isomorphic to the group of coordinate permutations of monomial
+symmetries. The Weyl symmetry group of a frame is the subgroup of these permutations that
+preserve its pairs ([`frameSymmEquiv`](StanleyConj/GenStanleyChambers.lean)). With a
+compatible action on the weight lattice, Lean proves that the specialized multidegree is
+invariant ([`UnionCorr.MonSymm.specialize_mdeg_invariant`](StanleyConj/GenGeometricWeyl.lean#L575))
+with no assumption on the shapes of the partitions.
+
+For $\nu=(2,1^k)$ and $\lambda/\mu$ a vertical strip in $n$ columns, write $C$ for the
+Littlewood–Richardson coefficient $c_{T}$. Then $C=n-1$. The matrix variety of this family
+has coordinates indexed by the rows and columns of an $n\times n$ lattice
+([below](#the-hook-matrix-cone-for-c--3)). The torus of the triple acts on them through
+characters assigned to the rows, the columns and one further character $\beta$. Our
+unpublished report *The lattice group and the zeta characters from the tangent cone of the
+union correspondence* (8 December 2026) calls these the **zeta characters** of the triple.
+
+| Triple | Proved in Lean | Not proved in Lean |
 |---|---|---|
-| Hook family, `C = 2` | The exterior cube of `GL₆` and signed Plücker duality preserve the cone. The exterior-cube kernel consists of scalar cube roots of unity. Both the full diagonal subgroup and the exterior-cube diagonal torus give GWG `S_6 × Z_2`. The frame WSG is the full group, and the character action gives the zeta substitution. See [`S6GeometricWeyl.lean`](StanleyConj/S6GeometricWeyl.lean), [`S6ExteriorTorus.lean`](StanleyConj/S6ExteriorTorus.lean) and [`frameSymmC2`](StanleyConj/S6StanleySums.lean). | Classification of the full linear stabilizer (`PluckerLinearClassification`). |
-| Hook family, `C > 2`, `n = C + 1` | [`stripGSGEquivOfCoeff`](StanleyConj/ZetaStripGSG.lean) identifies the full GSG of the matrix cone over ℂ. The group formula appears below. For the matrix cone the GWG relative to the full diagonal subgroup and the WSG of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The graph has the same monomial permutations. [`UnionCorr.WeylInv.latticeGroupY_le_frameSymm`](StanleyConj/ZetaStanleyChambers.lean#L50) shows that row permutations, column permutations and transposition preserve the pairs of the lattice frame. The class of the pivot product ab is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor, and an admissible transformed zeta determines unique gap counts for the partition family. | The identification with the matrix cone for a general triple uses the written germ comparison. The family theorem does not assert that every Weyl transform is admissible. |
-| CASE2, `((3, 2, 1), (2, 2); (4, 3, 2, 1))` | The GWG and WSG of the **explicit quadratic model** are the type `D_6` group of order 23,040 ([`UnionCorr.Case2.case2GeometricWeyl_card`](StanleyConj/Case2GeometricWeyl.lean#L50)). Its action on even-subset labels gives the zeta substitution and preserves the specialized cone class. The proposed zeta weights determine the six family parameters. See [`Case2GeometricWeyl.lean`](StanleyConj/Case2GeometricWeyl.lean) and [`frameSymmCase2`](StanleyConj/Case2StanleySums.lean). | Identification of this model with the reduced tangent cone modulo its vertex space, and realization of the proposed weights by the partition family. |
+| ν = (2,1^k), λ/μ a vertical strip in three columns, C = 2 | The matrix cone is the cone over Gr(3,6). The exterior cube of `GL₆` and the signed Plücker duality preserve it. The kernel of `GL₆` acting on the exterior cube consists of the scalar cube roots of unity. Both the full diagonal subgroup and the diagonal torus of the exterior cube give the geometric Weyl group `S_6 × Z_2`. The Weyl symmetry group of the Plücker frame is the whole of this group, and its action on characters is a substitution of the zeta characters. See [`S6GeometricWeyl.lean`](StanleyConj/S6GeometricWeyl.lean), [`S6ExteriorTorus.lean`](StanleyConj/S6ExteriorTorus.lean) and [`frameSymmC2`](StanleyConj/S6StanleySums.lean). | That these maps generate the whole geometric symmetry group, a linear form of Chow's theorem in Plücker coordinates (`PluckerLinearClassification`). |
+| ν = (2,1^k), λ/μ a vertical strip in n ≥ 4 columns, C = n − 1 | [`stripGSGEquivOfCoeff`](StanleyConj/ZetaStripGSG.lean) identifies the geometric symmetry group of the matrix cone over ℂ. The formula is in the next subsection. For the matrix cone, the geometric Weyl group of the full diagonal subgroup and the Weyl symmetry group of the lattice frame both equal `(S_n × S_n) ⋊ Z_2`. The involution exchanges the two permutation factors. The matrix variety has the same monomial permutations. [`UnionCorr.WeylInv.latticeGroupY_le_frameSymm`](StanleyConj/ZetaStanleyChambers.lean#L50) shows that row permutations, column permutations and transposition preserve the pairs of the lattice frame. The class of the product ab of the two pivot coordinates is nonzero and has square zero. See [`ZetaStripWeyl.lean`](StanleyConj/ZetaStripWeyl.lean) and [`ZetaStripQuadrics.lean`](StanleyConj/ZetaStripQuadrics.lean). The action preserves the specialized cone factor. When transformed zeta characters are those of a triple of the family, they determine the parameters of that triple uniquely. | The identification of the tangent cone of a general triple with the matrix cone uses the germ comparison of our unpublished KTT note (Theorem 2.3). The theorem for the family does not assert that every transform of the zeta characters comes from a triple. |
+| ((3,2,1),(2,2);(4,3,2,1)), which our notes call CASE2 | Our positivity notes (§58.10) propose a model of the tangent cone modulo its vertex: the ideal of 67 explicit quadratic forms in 32 coordinates. Its geometric Weyl group and Weyl symmetry group are the Weyl group of type `D_6`, of order 23,040 ([`UnionCorr.Case2.case2GeometricWeyl_card`](StanleyConj/Case2GeometricWeyl.lean#L50)). Each coordinate is labelled by an even subset of a six-element set. The action on these labels is a substitution of the zeta characters and preserves the specialized cone class. The zeta characters proposed in the notes determine the six parameters of a proposed family of triples that contains this one. See [`Case2GeometricWeyl.lean`](StanleyConj/Case2GeometricWeyl.lean) and [`frameSymmCase2`](StanleyConj/Case2StanleySums.lean). | That this model is the tangent cone modulo its vertex, and that a family of triples realizes the proposed characters. |
 
 ### The hook matrix cone for C ≥ 3
 
-Let n = C + 1 and let P(n,n) denote the quotient of two copies of GLₙ by their
-common scalar matrices. Write d for the dimension of the shear parameter space.
-The group of complex linear symmetries of the scheme tangent cone of Y at zero is
+Let n = C + 1 ≥ 4. Write a and b for the two pivot coordinates and A and B for n × n
+matrices. The matrix variety $Y_n$ is the closure of the set of points with $b\ne 0$,
+$A=\mathrm{adj}(B)/b$ and $a=-\det(B)/b^2$. By Theorem 2.3 of our unpublished KTT note,
+the tangent cone of $𝔏$ at $I_{T}$ modulo its vertex is the tangent cone of $Y_n$ at zero
+modulo its vertex. Let P(n,n) denote the quotient of two copies of GLₙ by their common
+scalar matrices. The group of complex linear symmetries of the scheme tangent cone of $Y_n$
+at zero is
 
 $$ (ℂ^d,+)\rtimes\left((P(n,n)\times(ℂ^\times)^2)\rtimes C_2\right),\qquad d=2n^2+\binom{n}{2}^2. $$
 
+Here d is the number of independent additive parameters described below.
 [`mem_linSymm_iff_normalForm`](StanleyConj/ZetaStripClassification.lean) tests membership in
 this group. After removing changes of bases and simultaneous transposition, the map is
 
@@ -1510,70 +1586,160 @@ the separate question of generators for the ideal.
 ### Weyl invariance in K-theory
 
 [`GenGeometricWeyl.lean`](StanleyConj/GenGeometricWeyl.lean) proves that a monomial symmetry
-with a compatible weight-lattice automorphism fixes the `K`-polynomial coefficient by
+with a compatible automorphism of the weight lattice fixes the `K`-polynomial coefficient by
 coefficient under reindexing. Consequently the evaluated `K`-polynomial is invariant under
 the induced action on character specializations. Neither result uses `sorry`.
 
-[`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies `normalizedMacPair` (the integral
-Macdonald pairing divided by the signed monomial of Claim K) with `corrRestrK` (the
-specialized cone numerator divided by the chart tangent-space numerator). If two size-matched
-triples have relative cone `K`-polynomials given by the same model at Weyl-related
-specializations, their normalized pairings agree. There is no hook or chamber hypothesis.
-The model comparisons and `UnionMacAll` are explicit hypotheses. The library's proof of
-`UnionMacAll` uses [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem) with its two
-cited inputs.
+The **normalized Macdonald pairing** is the integral Macdonald pairing divided by the sign
+and monomial of Claim K (`normalizedMacPair`). The **relative cone `K`-polynomial** is the
+specialized `K`-polynomial of the tangent cone divided by that of the tangent space of the
+chart (`corrRestrK`). [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies the two.
+Suppose that two triples with $|\lambda|=|\mu|+|\nu|$ have relative cone `K`-polynomials
+given by the same model at characters related by its Weyl group. Then their normalized
+pairings agree. There is no hypothesis on hooks or chambers. The comparisons with the model
+and Claim K for all triples (`UnionMacAll`) are explicit hypotheses. The library's proof of
+Claim K for all triples uses [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)
+with its two cited inputs.
 
 ## Jack to Macdonald
 
-These statements do not restrict the shape of the input partitions.
+These statements do not restrict the shapes of the input partitions. They use the frames
+and Weyl symmetry groups of [Geometric symmetries](#geometric-symmetries). The **frame
+torus** of a frame acts on the upper coordinate of each box by a character $t_b$ and on the
+other coordinate by $c-t_b$, with one character $c$ common to all boxes. A chamber is a
+class of generic weights with the same initial ideal of the cone
+([Stanley sums of chambers](#stanley-sums-of-chambers)).
 
 | Result | Lean status |
 |---|---|
-| Common-grading chamber evaluation and WSG transport | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the full frame `K`-polynomial is reindexed under the WSG and gives the same `K`-polynomial in the common grading at every chamber. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that evaluation with the normalized Macdonald pairing under Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
-| Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero clause in the existence conjecture. |
-| Window factors | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves the exterior Euler-factor ratio for the relative cone, including the row-shift character after deletion of empty rows. The common factors are cancelled in the total-degree refinement before evaluation. The remaining denominator must have no trivial two-torus character. The theorem assumes `WindowGermTC` and Claim K. The proof of `WGA.windowGermTCw` uses one admission for [nested pairs in charts](StanleyConj/WGANested.lean). The proof of Claim K uses Statement `F_K`. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also gives the multiplicative evaluations of (D), the connected case and Proposition 65.2. |
-| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the ordinary integral-pairing congruences from the shifted congruences by taking top homogeneous parts. It gives the corresponding normalized cone congruences under Claim K. The geometric route instead assumes that the actual cone classes are the restrictions on the pivot projective line. The specialization and determinant correction are proved. The higher cyclotomic transfer assumes the geometric fixed-component congruence. The hook lattice walls KW1–KW4 are separate cone-model identities in `GeoKWallsLattice`, `GeoKWallsPivot` and `GeoKWallsReverse`. |
-| Obstruction for a frame-torus expansion | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that any one-hook-per-box expansion has two consecutive possible exponents in each box character, after a monomial shift. Three distinct exponents, or two at distance at least two, rule out that expansion. Exact computations find obstructions in the five stored `C = 2` edge representatives and the 250 CASE2 walk representatives. The exponent computations are not Lean proofs about those initial ideals. |
+| Evaluation at chambers and transport by the Weyl symmetry group | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the Weyl symmetry group reindexes the `K`-polynomial of the initial ideal in the grading of the frame torus. After specialization to a coarser grading that contains the scalings, every chamber gives the same `K`-polynomial. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that `K`-polynomial with the normalized Macdonald pairing, assuming Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
+| Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero condition for every Stanley sum that represents the pairing. |
+| The exterior factor of the window germ theorem | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves that, given the window germ theorem for tangent cones and Claim K, the normalized Macdonald pairing is a ratio of the Euler factors of the two ambient weight sets of that theorem. The ratio includes the character of the shift of rows after empty rows are deleted. Common factors are cancelled in the grading refined by the total degree, before evaluation. The theorem needs that no weight of the remaining denominator restricts to the trivial character of the two-dimensional torus. Lean proves the window germ theorem for tangent cones with one admitted result for [nested pairs in charts](StanleyConj/WGANested.lean), and proves Claim K from the K-theoretic Grojnowski union theorem. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also proves three identities of §65 of our positivity notes for the hook factors of windowing as identities of rational functions in ε₁ and ε₂: their invariance under translation, the case of a connected strip, and their Proposition 65.2. |
+| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the congruences for the ordinary integral pairing from the shifted congruences of *Congruences* by taking top homogeneous parts. Under Claim K it gives the corresponding congruences for the relative cone `K`-polynomials. The geometric route instead assumes that the cone classes are the restrictions to the projective line of the pivot. The specialization and the determinant correction are proved. The extension to higher cyclotomic factors assumes a geometric congruence for the fixed components. The four wall identities for the `K`-polynomials of the two lattice varieties of the hook family (positivity notes, Proposition 17.3) are separate identities of the cone model ([`GeoKWalls.lean`](StanleyConj/GeoKWalls.lean)). |
+| Obstruction to expansions in the frame torus | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that, after a monomial shift, an expansion with one hook per box in the characters of the frame torus allows only two consecutive exponents of each box character. Three distinct exponents, or two exponents that differ by at least two, rule out such an expansion. Exact computations find these obstructions in the representative chambers of the five orbits with edges for C = 2 ([below](#stanley-sums-of-chambers)) and in the 250 representatives of a chamber walk for ((3,2,1),(2,2);(4,3,2,1)). The computations of exponents are not Lean proofs about those initial ideals. |
 
-The Jack dimension criterion `FrameSums.degeneration_nonneg_of_dim_eq` has no partition-shape
-hypothesis. It requires a positively graded homogeneous prime ideal, a chamber and equality
-of the sum of the two section dimensions with the dimension of the cone. This is a multidegree
-result and uses the cited multidegree positivity theorem. The chamber `K`-polynomial includes
-intersection data absent from the top-dimensional cycle, so this argument gives no general
-Macdonald positivity theorem. The support obstruction concerns the finer frame torus. It does
-not rule out Macdonald hook identities at the characters of an individual triple.
+The Jack dimension criterion
+([`FrameSums.degeneration_nonneg_of_dim_eq`](StanleyConj/GenStanleySumsConj.lean)) has no
+hypothesis on the shapes of the partitions. It requires a positively graded homogeneous
+prime ideal, a chamber, and that the sum of the two section dimensions equals the dimension
+of the cone. This is a multidegree result and uses the cited multidegree positivity
+theorem. The chamber `K`-polynomial includes intersection data absent from the
+top-dimensional cycle, so this argument gives no general Macdonald positivity theorem. The
+obstruction above concerns expansions in the characters of the frame torus, whose grading is
+finer than that of the torus of the triple. It does not rule out Macdonald hook identities
+at the characters of an individual triple.
 
 ## Stanley sums of chambers
 
-For a fixed frame, a chamber is a class of generic weights with the same initial ideal.
-The [WSG](#geometric-symmetries) acts on chambers and sends any unsigned multiplicity expansion
-to an expansion of the transformed chamber. It sends the set of diagrams of largest multiplicity
-to the corresponding set of the transformed chamber. An attracting diagram is a unique maximizer.
-A chamber with tied maxima does not have one.
+Fix a frame. A weight on the coordinates is a frame weight when the two coordinates of each
+box have weights with the same sum. It is generic when the initial ideal of the cone for
+this weight is stable under the frame torus. A chamber is a class of generic weights with
+the same initial ideal. A Stanley expansion of a chamber writes the cycle of its initial
+ideal as a sum of the coordinate subspaces of Stanley diagrams with nonnegative
+multiplicities. The [Weyl symmetry group](#geometric-symmetries) acts on chambers and sends
+a Stanley expansion of a chamber to a Stanley expansion of the transformed chamber. It sends
+the diagrams of largest multiplicity to those of the transformed chamber. A chamber has an
+attracting diagram when one diagram has strictly the largest multiplicity. A chamber with
+tied maxima has none.
+
+For C = 2 the cone is the cone over Gr(3,6). Its coordinates are the Plücker coordinates
+$p_S$ for the 3-subsets $S$ of $`\{0,\dots,5\}`$, and the Plücker frame pairs $p_S$ with
+$`p_{S^c}`$. The chambers of this frame are described through designs. A 2-(6,3,2) design is
+a set of ten 3-subsets, one from each complementary pair, such that every pair of points lies
+in exactly two of them. Six of the twelve designs have vectors $d_1,\dots,d_6$, equal to
+$+1$ on the design and $-1$ off it, with sum zero. A frame weight $\omega$ has the six
+coordinates $`x_i=\sum_S d_i(S)\,\omega_S`$, which sum to zero. When the largest $\lvert x_i\rvert$ is
+attained at a single index $i$, let $\varepsilon$ be the sign of $x_i$. Let $\Gamma$ be the
+graph on the other five indices in which $`\{a,b\}`$ is an edge when
+$\varepsilon(x_a+x_b)>0$. Lean proves that $\Gamma$ has no two disjoint edges
+([`c2NoDisjoint`](StanleyConj/S6StanleySums.lean)), so $\Gamma$ is a star with at most four
+edges or a triangle.
+
+The rest of the description is a computation in our unpublished brief
+`stanley_sums_weyl_action_lean_brief.md` (9 December 2026, Part 2), which no one else has
+checked. A frame weight is generic exactly when no two of the $x_i$ sum to zero and the
+largest $\lvert x_i\rvert$ is attained at a single index. Two generic weights lie in the same chamber
+exactly when they have the same index $i$, sign $\varepsilon$ and graph $\Gamma$, which gives
+912 chambers. When $\Gamma$ has $e$ edges, the Stanley expansion of the chamber has one
+diagram of multiplicity $7-e$, ten of multiplicity 2 and $15+e$ of multiplicity 1. With no
+edge this is the 26-term Petersen sum, and with one edge the 27-term sum. The Weyl symmetry
+group has six orbits on the chambers, one for each isomorphism type of $\Gamma$: no edge, one
+edge, a path with two edges, a triangle, a star with three edges and a star with four edges.
+Lean states these computations as propositions (`C2Generic`, `C2Chambers`,
+`C2StanleySums`, `C2OrbitSizes`) and does not prove them.
+
+![The six types of chambers for C = 2, ordered by the number of edges of their graphs, with the walls between them](docs/chamber-types.svg)
+
+The figure shows the graph $\Gamma$ of each type, with $e$ edges, and the number of chambers
+of that type. A solid line joins two types whose chambers meet across a wall
+$x_a+x_b=0$ with $a$ and $b$ different from $i$. Crossing such a wall adds or removes the
+edge $`\{a,b\}`$ of $\Gamma$. A dashed line marks the walls
+$\lvert x_i\rvert=\lvert x_j\rvert$, on which the index $i$ changes. The number at each end
+of a line is the number of walls of one chamber of that type. For example, a chamber with no
+edge has ten walls, each to a chamber with one edge, and a chamber with one edge has one wall
+back. The counts are read from [`checks/chamber_fan_c2.json`](checks/chamber_fan_c2.json).
+
+Each box of the cone is a pair $`\{S,S^c\}`$ of complementary 3-subsets. Fix a chamber of
+type $(i,\varepsilon,\Gamma)$. At $S$ the six design vectors split the indices into two
+triples, and the triple that contains $i$, without $i$, labels the box by a pair
+$`\{a,b\}`$ of the five other indices. An edge $`\{a,b\}`$ of $\Gamma$ is therefore a
+box. Join two boxes when their labels are disjoint. The resulting graph is the Petersen
+graph, and $\Gamma$ is a set of boxes no two of which are joined.
+
+![Two copies of the Petersen graph on the ten boxes. In the second the box 24 is filled, its three edges are dashed and the triangle on its neighbours is thick.](docs/chamber-wall.svg)
+
+Write $X$ for the transversal of largest multiplicity and $X_F$ for the transversal obtained
+from $X$ by switching the boxes in $F$. In each of the six recorded representatives, the
+Stanley expansion of a chamber whose graph has $e$ edges is
+
+```math
+(7-e)\,X+2\sum_{v\notin\Gamma}X_{\{v\}}+\sum_{\{u,v\}\in E(P_\Gamma)}X_{\{u,v\}}+\sum_{g\in\Gamma}\bigl(2X_{N(g)}+X_{N(g)\cup\{g\}}\bigr).
+```
+
+Here $N(g)$ is the set of the three neighbours of $g$ in the Petersen graph, and $P_\Gamma$
+is the graph obtained from the Petersen graph by replacing the three edges at each box $g$
+of $\Gamma$ with the triangle on $N(g)$. The figure uses the representative with $i=3$, so
+the labels are pairs from $`\{1,2,4,5,6\}`$. At left is the chamber with no edge: $X$ has
+multiplicity 7, each box gives a single switch with multiplicity 2 and each edge a double
+switch with multiplicity 1. At right is the neighbouring chamber across the wall of the box
+24, which has the same $X$. Its expansion has $X$ with multiplicity 6, the triple switch of
+15, 16 and 56 with multiplicity 2, and the switch of all four boxes with multiplicity 1. The
+two expansions differ only at transversals that agree with $X$ outside 24, 15, 16 and 56.
+This is the four-box formula that Lean proves
+([`petersenWall_table_difference`](StanleyConj/S6StanleyChamberWall.lean)).
+[`scripts/render_chamber_figures.py`](scripts/render_chamber_figures.py) checks the labels,
+the expansion above, the walls and the counts against the recorded data before it draws the
+figures. The checks cover the six representatives, not the other 906 chambers. The graph
+$\Theta$ of [Mickler's 26-term Petersen sum](#micklers-26-term-petersen-sum) has Mickler's
+flip labels as vertices, and each flip changes three cells. Lean matches the two tables of
+26 terms after an explicit symmetry ([`S6DirectStanleySum.lean`](StanleyConj/S6DirectStanleySum.lean)).
 
 | Result | Status |
 |---|---|
-| WSG action on chambers and equivariance of maximal diagrams | Proved in [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean). Uniqueness of Stanley expansions is proved. Geometric existence for arbitrary triples is a hypothesis in Lean. |
-| Chamber-wall congruence | [`GenStanleyChamberWalls.lean`](StanleyConj/GenStanleyChamberWalls.lean) proves that two refinements of a common wall ideal have the same restricted `K`-polynomial. The difference in the full frame grading is divisible by `1 - e^χ` when restriction kills exactly the multiples of `χ`. The WSG transports the congruence by acting on both chambers and the character. The weight-refinement identity is proved in [`GenInitialRefinement.lean`](StanleyConj/GenInitialRefinement.lean). These results do not require a Stanley expansion or Claim K. |
-| Jack evaluation in each chamber of a triple | `TripleFrame.evalJack_chamberClass` proves the sign-adjusted evaluation from existence, compatibility with the triple, and `unionJack`. The WSG transport theorem does not require these geometric hypotheses or the physical hook labels. |
-| Hook family, `C > 2` | An exact check at `n = 4` computes three sample cycles of degree 287, with 151, 152 and 161 diagrams, each with a unique maximizer. |
-| Hook family, `C = 2` | Lean verifies the attracting diagrams of the six stored tables. An exact check matches all six initial-ideal cycles and verifies that their translates give 912 distinct sums. Exhaustion of the chambers is not proved in Lean. |
-| [Petersen sum](#micklers-26-term-petersen-sum) and 27-term alternate | In [`S6DirectStanleySum.lean`](StanleyConj/S6DirectStanleySum.lean), the unsigned tables match a no-edge and a one-edge representative, respectively, after explicit permutations. The chamber realization theorems assume initial-ideal certificates. |
-| Petersen-to-one-edge wall | [`S6StanleyChamberWall.lean`](StanleyConj/S6StanleyChamberWall.lean) verifies the primitive wall character, the signs of the two perturbations, the common attracting diagram, and the four-box formula for the difference of the 26- and 27-term tables. The application in Lean assumes the wall homogeneity and the two initial-ideal identifications. The exact Sage check verifies those conditions for the Plücker model, the common facet, both cycles, and equality of the restricted `K`-polynomials despite distinct full frame `K`-polynomials. |
+| Action of the Weyl symmetry group on chambers, and equivariance of the diagrams of largest multiplicity | Proved in [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean). Uniqueness of Stanley expansions is proved. The existence of a Stanley expansion for arbitrary triples is a hypothesis in Lean. |
+| Chamber-wall congruence | [`GenStanleyChamberWalls.lean`](StanleyConj/GenStanleyChamberWalls.lean) proves that two refinements of a common wall ideal have the same restricted `K`-polynomial. Their difference in the grading of the frame torus is divisible by `1 - e^χ` when restriction kills exactly the multiples of `χ`. The Weyl symmetry group transports the congruence by acting on both chambers and on the character. The identity for refinements of weights is proved in [`GenInitialRefinement.lean`](StanleyConj/GenInitialRefinement.lean). These results do not require a Stanley expansion or Claim K. |
+| Jack evaluation in each chamber of a triple | Lean proves the evaluation, with a sign, from the existence of a Stanley expansion, its compatibility with the triple and the union theorem for Jack polynomials (`TripleFrame.evalJack_chamberClass`). The transport by the Weyl symmetry group needs neither these geometric hypotheses nor the hook choices of the diagrams. |
+| ν = (2,1^k), λ/μ a vertical strip in four columns, C = 3 | An exact check computes three sample cycles of degree 287, with 151, 152 and 161 diagrams, each with a unique maximizer. |
+| ν = (2,1^k), λ/μ a vertical strip in three columns, C = 2 | Lean verifies the attracting diagrams of the six tables of representatives recorded in the library. An exact check matches all six cycles of initial ideals and verifies that their translates give 912 distinct sums. Lean does not prove that these are all the chambers. |
+| [Petersen sum](#micklers-26-term-petersen-sum) and 27-term alternate | In [`S6DirectStanleySum.lean`](StanleyConj/S6DirectStanleySum.lean), the tables of multiplicities match the representatives of the chambers with no edge and with one edge, respectively, after explicit permutations. The theorems that realize these sums as chambers assume that the initial ideals are those computed. |
+| Wall between the chamber with no edge and a chamber with one edge | [`S6StanleyChamberWall.lean`](StanleyConj/S6StanleyChamberWall.lean) verifies the primitive character of the wall, the signs of the two perturbations, the common attracting diagram, and the four-box formula for the difference of the 26- and 27-term tables. The application in Lean assumes that the wall ideal is homogeneous and the two identifications of initial ideals. The exact Sage check verifies those conditions for the Plücker model, the common facet and both cycles. It also verifies that the restricted `K`-polynomials are equal although the `K`-polynomials in the grading of the frame torus differ. |
 | Mickler's seven-parameter window conjecture | [`S6MicklerWindows.lean`](StanleyConj/S6MicklerWindows.lean) states the conjecture with the marked cells and exterior hook factors of both families in the paper. Lean proves the all-zero case in the paper's coefficient convention and reduces the extra-row family to an explicit double Pieri identity. The general identities remain open in Lean. |
-| CASE2 | Exact checks match the 250 stored cycles of the explicit quadratic model and reproduce two ties among 30 sampled generic weights. The chamber walk is not exhaustive. |
+| ((3,2,1),(2,2);(4,3,2,1)) | Exact checks match the 250 cycles of the quadratic model recorded from a chamber walk and reproduce two ties among 30 sampled generic weights. The chamber walk is not exhaustive. |
 
 The exact checks are in [`checks/stanley_chambers.py`](checks/stanley_chambers.py). They include
 a recomputation of the 27-term cycle at the direct weight, but do not certify completeness of
 a chamber fan. The optional `--kpoly` flag recomputes exponent support by refining the weight
 initial ideal to monomials and computing the multigraded numerator. This was rerun for the six
-stored `C = 2` representatives and the first stored CASE2 representative. The 250 CASE2 support
-counts are from the separate recorded computations, not a new full recomputation. In Lean,
-`OneEdgeExpansion` is the remaining geometric hypothesis for chamber realization of the 27-term
-sum and its cone-class formula. The corresponding chamber statement for
-the Petersen sum assumes an initial-ideal certificate at the no-edge weight. The one-edge
-cone-class formula gives a conditional Jack formula in zeta characters for L-shaped hook triples
-with `C = 2`, using `jackLink`. Independently, [`checks/mickler_windows.py`](checks/mickler_windows.py)
+representatives for C = 2 recorded in the library and for the first recorded representative
+of ((3,2,1),(2,2);(4,3,2,1)). The 250 support counts for that triple are from the separate
+recorded computations, not a new full recomputation. In Lean, the remaining geometric
+hypothesis for realizing the 27-term sum as a chamber, and for its cone-class formula, is that
+the one-edge weight is generic and that its initial ideal has the 27-term Stanley expansion
+(`OneEdgeExpansion`). The corresponding chamber statement for the Petersen sum assumes that
+the initial ideal at the weight of the chamber with no edge is the one computed. With the
+Jack link, the cone-class formula of the chamber with one edge gives a Jack formula in the
+zeta characters, conditional on that hypothesis, for $\nu=(2,1^k)$ with $\lambda/\mu$ a
+vertical strip in three columns. Independently, [`checks/mickler_windows.py`](checks/mickler_windows.py)
 tests the 26-term window identity over the rational function field in the Jack parameter. It
 reads the Lean definitions and checks 21 row-branch and 30 column-branch instances with gaps in
 `{0,1}` and output size at most 9 against Sage's integral Jack basis.
@@ -1590,14 +1756,19 @@ last column.
 | [Mickler, *The Stanley conjecture revisited*, v3, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [Conditional diagram expansions](#jack-stanley-sums) |
 | [Mickler, *Hidden Structure*, v1, Conjecture 1.7, (11)](https://arxiv.org/pdf/2605.10608v1#page=4) | [`MacStanleySums.C2.MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean#L138) | [The base triple](#micklers-26-term-petersen-sum) |
 
-* Statement (W) and `StanleyDegeneration` remain explicit hypotheses in the results using them.
+* Statement (W) and the degeneration hypothesis of the Stanley sum theorems remain explicit
+  hypotheses in the results that use them.
+  Statement (W) (`UnionCorr.StanleySmooth.StatementW`, from our unpublished positivity notes,
+  59.2) says that at a smooth point $I_T$ every Stanley diagram in a degeneration of the
+  tangent cone has exactly $|\lambda|$ lower hooks. Only an earlier route to Conjecture 8.5
+  uses it, and the proof of 8.5 above does not.
   Lean proves the expansion of *Revisited*, Conjecture 1.7, without its weight condition,
   assuming that the cone degenerates to Stanley diagrams
   (`UnionCorr.StanleySum.StanleyDegeneration`).
 * Geometric KTT factorization ([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249),
   stated from our unpublished notes) and the Jack factorization conjecture (*Revisited*,
   Conjecture 4.4) remain open.
-* Mickler's maximal-filling theorem (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
+* The maximal-filling theorem of *Revisited* (Theorem 1.11, Stanley's Proposition 8.6) is stated but not
   fully formalized. The hook cancellation and the diagram weight are proved
   (`MaxFill.maxFill_cancellation`, `weight_maxFillDiagram`); the assembly with the Pieri rules
   and Jack limit remains.
