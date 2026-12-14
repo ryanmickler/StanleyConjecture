@@ -281,7 +281,7 @@ each jump of the convolution is the sum of the two jumps. Thus the
 degree, defined as the sum of the jumps with multiplicity, is additive.
 Equivalently
 
-$$ \deg F=\sum_{k\in\mathbb Z}\left(\dim F_k-\mathbf 1_{k\le0}\dim V_s\right). $$
+$$ \deg F=\sum_{k\in ℤ}\left(\dim F_k-𝟏_{k\le0}\dim V_s\right). $$
 
 The $B$ filtrations also have additive degree since their row differences
 add. Finally the family of separated points and its limit are fixed
@@ -303,7 +303,7 @@ adapted basis. Here the extra information is (1) for **all** nonnegative
 integral combinations, including those with repeated components.
 
 **Lemma.** Suppose finite integer filtrations $F(z)$ of a fixed space
-$V$ are indexed by $z\in\mathbb N^h$, with all jumps of $F(0)$ zero
+$V$ are indexed by $z\in ℕ^h$, with all jumps of $F(0)$ zero
 and $F(z+w)=F(z)*F(w)$. There is one basis adapted to them all.
 The jump of each basis vector is a linear form in $z$.
 
@@ -331,7 +331,7 @@ additivity just proved forces equality at every level. Induction gives
 a common adapted basis on the quotient.
 
 It remains to lift that basis. Write $\epsilon_j$ for the unit vectors
-of $\mathbb N^h$ and set
+of $ℕ^h$ and set
 
 $$ S_j=F(\epsilon_j)_{d(\epsilon_j)+1}. $$
 

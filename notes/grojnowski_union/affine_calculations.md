@@ -1042,7 +1042,7 @@ from `UnionResolutionChart.torEuler_eq_corrRestrK_iff_mul_kTS` and
 ### The alternative calculation on a basis
 
 To recover $F_{K}$, take $z=(q,t^{-1})$ through a field embedding of
-$\mathbb Q(q,t)$ into $\mathbb C$. The input parameter is then $(q^{-1},t)$.
+$ℚ(q,t)$ into $ℂ$. The input parameter is then $(q^{-1},t)$.
 Assuming Haiman's fibre identification, the input with label $\kappa$ has
 Frobenius characteristic $\pi(n_\kappa J_\kappa)$. Assuming the Euler trace
 computes $K^\vee_T$, the geometric empty-input diagonal gives the value of the

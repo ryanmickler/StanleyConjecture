@@ -40,7 +40,7 @@ arm at least $a$ and leg at least $\ell$ gives a $+1$ in either input
 and a $-1$ in the output. All other entries are zero.
 
 ```math
-H_T(a,\ell)=\{u\in E_T(a,\ell):u^{\mathsf T}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
+H_T(a,\ell)=\{u\in E_T(a,\ell):u^{𝖳}M v=0\text{ for every }v\in H_{T^t}(\ell,a)\}.
 ```
 
 Stop with $H=E$ whenever no box has the requested exact arm and leg.
@@ -64,7 +64,7 @@ leg-zero formula evaluates this recursion in one step.
 Equivalently, at a split into distinct primitive components $T_j$ take
 
 ```math
-H_T(a,\ell)=\sum_{\substack{b\in\mathbb N^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell).
+H_T(a,\ell)=\sum_{\substack{b\in ℕ^h\\ m\cdot b\le a}}\ \bigcap_{j=1}^h H_{T_j}(b_j,\ell).
 ```
 
 For leg zero this amounts to one linear equation for each root denser

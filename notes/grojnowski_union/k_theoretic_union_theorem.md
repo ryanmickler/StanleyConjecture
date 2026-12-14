@@ -14,40 +14,40 @@ Appendix F, Theorem F.2. The Lean theorem is
 
 ## The statement
 
-Write $H_n$ for the Hilbert scheme of $n$ points of $\mathbb C^2$. The torus
-$(\mathbb C^\times)^2$ scales the two coordinates, and its fixed points on $H_n$ are the
+Write $H_n$ for the Hilbert scheme of $n$ points of $ℂ^2$. The torus
+$(ℂ^\times)^2$ scales the two coordinates, and its fixed points on $H_n$ are the
 monomial ideals $I_\rho$, one for each partition $\rho$ of $n$. For $r,s\ge 0$ the **union
 correspondence**
 
-$$ \mathfrak L_{r,s}\subset H_r\times H_s\times H_{r+s} $$
+$$ 𝔏_{r,s}\subset H_r\times H_s\times H_{r+s} $$
 
 is the closure of the set of triples $(Z_1,Z_2,Z_1\cup Z_2)$ with $Z_1$ and $Z_2$ disjoint.
 In terms of ideals, these are the triples $(I_1,I_2,I_1\cap I_2)$ with
-$I_1+I_2=\mathbb C[x,y]$. Fix a triple $T=(\mu,\nu;\lambda)$ of partitions with
+$I_1+I_2=ℂ[x,y]$. Fix a triple $T=(\mu,\nu;\lambda)$ of partitions with
 $N=|\mu|+|\nu|=|\lambda|$, and write $I_{T}$ for the fixed point $(I_\mu,I_\nu,I_\lambda)$.
 
 **Classes.** A class is a finitely supported function on partitions with values in
-$\mathbb Q(q,t)$. It records the restrictions to the fixed points of a class in the
+$ℚ(q,t)$. It records the restrictions to the fixed points of a class in the
 localized equivariant K-theory of the Hilbert schemes. Write $E_\rho$ for the cotangent
 Euler factor at $I_\rho$ ([`eulerK`](../../StanleyConj/UnionFK.lean#L57)). The class
 $\delta_\rho$ of the point $I_\rho$ ([`fixedClassK`](../../StanleyConj/UnionFK.lean#L83))
 has the value $E_\rho$ at $\rho$ and zero elsewhere.
 
 **Convolution.** Let $V_{T}$ be the tangent space of $H_{|\mu|}\times H_{|\nu|}\times H_N$
-at $I_{T}$, and $`\mathrm{TC}_{T}\subset V_{T}`$ the tangent cone of $\mathfrak L$ at
+at $I_{T}$, and $`\mathrm{TC}_{T}\subset V_{T}`$ the tangent cone of $𝔏$ at
 $I_{T}$. Write $K^\vee_{T}$ for the K-polynomial of $`\mathrm{TC}_{T}`$ divided by that of
 $V_{T}$, evaluated at $(q,t^{-1})$ ([`corrRestrK`](../../StanleyConj/UnionFK.lean#L69)).
-Off $\mathfrak L$ the cone is empty and $K^\vee_{T}=0$. The convolution
+Off $𝔏$ the cone is empty and $K^\vee_{T}=0$. The convolution
 $a\star b$ ([`corrProdK`](../../StanleyConj/UnionFK.lean#L76)) is the localization formula,
-equation (C.4) of the note, for pulling $a$ and $b$ back to $\mathfrak L$ and pushing the
+equation (C.4) of the note, for pulling $a$ and $b$ back to $𝔏$ and pushing the
 product forward to $H_N$,
 
 ```math
 (a\star b)(\lambda)=\sum_{\mu,\nu}\left(\frac tq\right)^N K^\vee_{(\mu,\nu;\lambda)}\,\frac{a(\mu)\,b(\nu)}{E_\mu E_\nu}.
 ```
 
-The kernel of this convolution is $e^{-N\beta}[\mathcal O_{\mathfrak L}]^\vee$, the dual of
-the structure sheaf of $\mathfrak L$ twisted by the character $e^{-N\beta}$, where $\beta$
+The kernel of this convolution is $e^{-N\beta}[𝒪_{𝔏}]^\vee$, the dual of
+the structure sheaf of $𝔏$ twisted by the character $e^{-N\beta}$, where $\beta$
 is the sum of the two weights of the torus.
 
 **The fixed-point map.** Let $J_\rho$ be Macdonald's integral form and let $A(\rho)$ and
@@ -145,7 +145,7 @@ quantized form of the work of Costello and Grojnowski to describe the equivarian
 of the Hilbert schemes of the plane.
 
 Theorem F.1 of the union note identifies the kernel of the restriction functor with the
-structure sheaf of $\mathfrak L_{r,s}$ and shows that $\mathfrak L_{r,s}$ is Cohen–Macaulay.
+structure sheaf of $𝔏_{r,s}$ and shows that $𝔏_{r,s}$ is Cohen–Macaulay.
 Theorem F.2 deduces the K-theoretic statement above by passing to adjoints.
 
 **Credit.** The theorem is Grojnowski's. His cohomological statement strongly suggests the
@@ -169,7 +169,7 @@ Write $`G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}`$ for the Macdonald p
 **Claim K** is the formula for $G_{T}$ at a point of the correspondence,
 
 ```math
-\boxed{G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}\,\mathcal K_{V_T}(\mathrm{TC}_{T})\big|_{u=q,\,v=t^{-1}}}
+\boxed{G_{T}=(-1)^N q^{A(\mu)+A(\nu)}t^{L(\lambda)+N}\,𝒦_{V_T}(\mathrm{TC}_{T})\big|_{u=q,\,v=t^{-1}}}
 ```
 
 and off the correspondence $G_{T}=0$. The deduction below is Proposition C.2,
@@ -261,7 +261,7 @@ a factor $1-w$. These common factors form the
 leaves the K-polynomial in $V_{T}$.
 
 The [ambient factor is nonzero](../../StanleyConj/UnionFKProofs.lean#L460) in
-$\mathbb Q(q,t)$. Multiplying through gives the Lean statement
+$ℚ(q,t)$. Multiplying through gives the Lean statement
 [`UnionCorr.UnionMacAll`](../../StanleyConj/UnionFK.lean#L115).
 
 ```math
@@ -321,7 +321,7 @@ a graph over $(x_1,\sigma_1,\sigma_2,\chi_0,\chi_1,\chi_2)$. Their linear parts 
 The slope equation has character $vu^{-1}$ because a slope is a change in $y$ divided by a
 change in $x$. The six characters in order are $u,u^2,u^3,v,vu^{-1},v$, giving
 
-$$ \mathcal K_{V_T}(\mathrm{TC}_{T})=(1-u)(1-u^2)(1-u^3)(1-v)^2(1-vu^{-1}). $$
+$$ 𝒦_{V_T}(\mathrm{TC}_{T})=(1-u)(1-u^2)(1-u^3)(1-v)^2(1-vu^{-1}). $$
 
 At $u=q$ and $v=t^{-1}$ the last three factors satisfy
 
@@ -376,8 +376,8 @@ example (hF : union_correspondence_k_product_eq_macdonald_j_product) : UnionMacA
 The note proves the theorem globally. Theorem F.1 shows, by the argument of Bridgeland,
 King and Reid applied to the restriction from $S_N$ to $S_r\times S_s$, that the kernel of
 the restriction functor on the Hilbert schemes is the structure sheaf of
-$\mathfrak L_{r,s}$. Theorem F.2 passes to the adjoint functor, induction, whose kernel has
-the class $e^{-N\beta}[\mathcal O_{\mathfrak L}]^\vee$. Induction is multiplication of
+$𝔏_{r,s}$. Theorem F.2 passes to the adjoint functor, induction, whose kernel has
+the class $e^{-N\beta}[𝒪_{𝔏}]^\vee$. Induction is multiplication of
 symmetric functions under the Frobenius characteristic, which gives the theorem.
 
 Lean proves the theorem one triple at a time. It proves Claim K at every matching triple
@@ -385,12 +385,12 @@ Lean proves the theorem one triple at a time. It proves Claim K at every matchin
 theorem, and then deduces the theorem by Proposition C.2, (iii) ⇒ (i)
 ([proof](../../StanleyConj/UnionFKTheorem.lean#L97)). The local calculation at a triple
 computes one torus character in two ways. It is the pointwise form of Theorem F.1: the
-derived fibre of the kernel at $I_{T}$ is the Tor of the local ring of $\mathfrak L$.
+derived fibre of the kernel at $I_{T}$ is the Tor of the local ring of $𝔏$.
 
 ### The fixed-point reduction
 
 Both sides of the theorem are bilinear, so it suffices to take $a=\delta_\mu$ and
-$b=\delta_\nu$. Two numbers in $\mathbb Q(q,t)$ are compared at each triple.
+$b=\delta_\nu$. Two numbers in $ℚ(q,t)$ are compared at each triple.
 
 **Geometric coefficient.** In $\delta_\mu\star\delta_\nu$ the two input values cancel the
 two input Euler factors. Expanding in fixed classes divides by $E_\lambda$. Passing to the
@@ -516,7 +516,7 @@ import StanleyConj.UnionFKTheorem
 
 Statement (S) and Conjecture 8.5 use the theorem through the membership criterion
 `UnionCorr.StanleySmooth.onUnion_of_lrCoeff`: at matching sizes, a nonzero Schur
-Littlewood–Richardson coefficient puts $I_{T}$ on $\mathfrak L$
+Littlewood–Richardson coefficient puts $I_{T}$ on $𝔏$
 ([Statement (S) and Conjecture 8.5](../stanley_8_5/smoothness_and_8_5.md)). The chart
 results used there are listed in the
 [affine calculations](affine_calculations.md#chart-interfaces).

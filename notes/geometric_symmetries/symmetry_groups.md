@@ -112,7 +112,7 @@ rows of length one. Suppose λ/μ is a vertical strip of s boxes in
 n distinct columns, with n ≥ 4. Inputs may be exchanged.
 The [uniform proof](hook_matrix_cone.md) gives the **full GSG**
 
-$$ G\simeq \mathbb G_a^{d_n}\rtimes\left((P(n,n)\times T^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
+$$ G\simeq 𝔾_a^{d_n}\rtimes\left((P(n,n)\times T^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
 
 For n = 4 and 5 this gives dimensions 101 and 201 and Weyl groups
 S₄ ≀ S₂ and S₅ ≀ S₂ respectively. Among the
@@ -283,7 +283,7 @@ Write H for the matrix of simple coroot columns and J for an integral
 basis matrix of the simultaneous kernel of the simple roots. The
 coroot for a root a is obtained from the inverse trace metric M by
 
-$$ h_a=2M a/(a^{\mathsf T} M a). $$
+$$ h_a=2M a/(a^{𝖳} M a). $$
 
 The map from a maximal torus of B times Z to S has cocharacter matrix
 formed by adjoining J to H. Smith form enumerates the kernel of this
@@ -291,7 +291,7 @@ map on rational vectors modulo integral ones. This is also the central
 kernel of the covering of L by B times Z. On a chain for SL of size m
 the scalar of exponent s/m has simple coroot coordinates
 
-$$ (s/m,2s/m,\ldots,(m-1)s/m)\pmod{\mathbb Z}. $$
+$$ (s/m,2s/m,\ldots,(m-1)s/m)\pmod{ℤ}. $$
 
 The program verifies this condition on every kernel element. Let C be
 the projection of the kernel into the center of B, and D its intersection

@@ -47,7 +47,7 @@ tangent vectors themselves need not be fixed.
 
 ## Conventions and inputs
 
-Work over $\mathbb C$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $`2\,d`$. Thus $X$ has dimension $`2\,N`$ and the graph on distinct reduced points is dense.
+Work over $ℂ$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $`2\,d`$. Thus $X$ has dimension $`2\,N`$ and the graph on distinct reduced points is dense.
 
 Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y^{i-1}$ for all $i$, and these monomials generate it. Denote the monomial triple by $p_{T}$. The K-theoretic product identity $F_{K}$ has the following consequence for membership.
 
@@ -81,7 +81,7 @@ B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i < 
 
 Each determinant is divisible by the Vandermonde, so $B$ still contains one Vandermonde factor. Division is performed before evaluation. Consider the Laurent expansion at infinity
 
-$$ \mathcal R(t)= B(t,y_1,\ldots,y_k)\prod_{j=1}^k(t-x_j)^{-1}\quad\text{in } R^{\otimes k}((t^{-1})). $$
+$$ ℛ(t)= B(t,y_1,\ldots,y_k)\prod_{j=1}^k(t-x_j)^{-1}\quad\text{in } R^{\otimes k}((t^{-1})). $$
 
 **Lemma 1.** On $X$ this series is a polynomial in $t$. All its negative coefficients vanish as sections, including after base change to dual numbers.
 
@@ -97,7 +97,7 @@ $$ \prod_{r\in K}p_{\lambda,r}(t)\ \mid\ \prod_{i\in I}p_{\mu,i}(t)\prod_{j\in J
 
 $$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i < j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
 
-Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
+Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $ℛ(t)$ the coefficient of the tensor of standard monomials
 
 $$ \bigotimes_{s=1}^k x^{\lambda_{r_s}-1}y^{r_s-1}. $$
 
@@ -141,7 +141,7 @@ start with these four positive triples.
 
 We test when a system of linear equations has only the zero solution. The link with the Schur coefficient comes from the nonvanishing and diagonal evaluations in [Belkale, *Geometric proof of a conjecture of Fulton*, v1, Definition 2.4, (2.2), (3.1)–(3.2) and §3.5, pp. 3–6](https://arxiv.org/pdf/math/0511664v1#page=6).
 
-For a triple in a rectangle of height $r$ and width $w$, take three ordered bases of $\mathbb C^r$ and three of the dual of $\mathbb C^w$. Write the vectors as rows of matrices $A_s,B_s$, where $s$ indexes the three sides. Test a matrix $M$ of size $r\times w$ by setting the entries of $A_s M B_s^t$ equal to zero on each input diagram and outside the output diagram. Call the pair of lists transverse if the equations force $M=0$.
+For a triple in a rectangle of height $r$ and width $w$, take three ordered bases of $ℂ^r$ and three of the dual of $ℂ^w$. Write the vectors as rows of matrices $A_s,B_s$, where $s$ indexes the three sides. Test a matrix $M$ of size $r\times w$ by setting the entries of $A_s M B_s^t$ equal to zero on each input diagram and outside the output diagram. Call the pair of lists transverse if the equations force $M=0$.
 
 In Belkale's notation take $n=r+w$. The weights are the two inputs and the rotated complement of the output. The first $k$ covectors cut out a subspace of dimension $w-k$. Thus for a part of size $k$ the image of the corresponding basis vector must lie in the common kernel of these first $k$ covectors. The earlier basis vectors already satisfy that condition since the parts decrease. On the output side reverse both orders. This gives exactly the tests above. The size equality makes the product a class of top degree. Its intersection number is $c(T)$ by [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (21)–(23), pp. 16–17 and Proposition 3, p. 22](https://arxiv.org/pdf/math/9908012v3#page=17).
 
@@ -164,7 +164,7 @@ At that pair the coefficient matrix has a left inverse. Keep this inverse
 fixed and multiply it by the coefficient matrix as $B$ varies. The determinant
 of the resulting square matrix, times the three basis determinants, is a
 polynomial in $B$ that is nonzero at the chosen pair. The product of the
-two polynomials takes a nonzero value over $\mathbb C$.
+two polynomials takes a nonzero value over $ℂ$.
 
 **Two splittings of one rectangle.** Let $D(p,q)$ replace each box by
 a rectangle of height $p$ and width $q$. Set $r=\ell(\lambda)$ and
@@ -205,7 +205,7 @@ The Lean declarations are `UnionCorr.StanleySmooth.Horn.detecting_or_transpose` 
 
 ### Alternative eigenbasis proof of Lemma 3
 
-This written proof uses the same perturbations and an invariant function on three eigenbases. For partitions $\alpha,\beta,\gamma$ of length at most $d$, use the irreducible polynomial representations $V_\rho$ of $G=GL_d(\mathbb C)$ with highest weights $\rho$. The space of invariant linear forms on
+This written proof uses the same perturbations and an invariant function on three eigenbases. For partitions $\alpha,\beta,\gamma$ of length at most $d$, use the irreducible polynomial representations $V_\rho$ of $G=GL_d(ℂ)$ with highest weights $\rho$. The space of invariant linear forms on
 
 $$ V_\alpha\otimes V_\beta\otimes V_\gamma^\vee $$
 

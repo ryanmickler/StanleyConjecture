@@ -132,7 +132,7 @@ Define $H_{T}^{\rm geom}$ to be the annihilator of these observations
 $$ \dim E-\dim H_{T}^{\rm geom}=\dim W_{T}(a,\ell)=n_L(a,\ell). $$
 
 Thus it suffices to identify our computed $H$ with this geometric
-space after extending scalars to $\mathbb C$. At a one-box leaf the
+space after extending scalars to $ℂ$. At a one-box leaf the
 nonempty input and output move together. At $(0,0)$ the observation
 is a multiple of $(1,1)$ on those two coordinates. Its annihilator
 has equation $x_0+z_0=0$ or $y_0+z_0=0$. The other weights in question
@@ -158,7 +158,7 @@ by [`incidence_lift`](../../../StanleyConj/HoneycombIncidence.lean).
    original row observations. Consequently it is a union tangent
    precisely when $u$ lies in $H_{T}^{\rm geom}$.
 2. Its row observations paired with a transposed test vector $v$
-   give $u^{\mathsf T}Mv$. Consequently the same membership test
+   give $u^{𝖳}Mv$. Consequently the same membership test
    requires this expression to vanish for every transposed relation.
 
 The change of monomial basis contributes commutators to the two
@@ -359,7 +359,7 @@ before any particular honeycomb diagram has been selected.
 
 The [induction on trees](../../../StanleyConj/HoneycombFormula.lean)
 now identifies the calculated relations with the geometric ones over
-$\mathbb C$. [Rational comparison](../../../StanleyConj/HoneycombRational.lean)
+$ℂ$. [Rational comparison](../../../StanleyConj/HoneycombRational.lean)
 preserves each membership test, including tests after adjoining the
 previous box rows. Each box tests a particular functional on the
 tangent space, independent of the amount of padding. Thus changing

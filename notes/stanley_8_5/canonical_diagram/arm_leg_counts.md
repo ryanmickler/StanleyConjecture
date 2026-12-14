@@ -62,7 +62,7 @@ A_{ij}=\langle m_i,m_j\rangle_{q,t},\qquad b_i=-\langle m_i,m_\rho\rangle_{q,t},
 ```
 
 At the origin the matrix is the positive definite Hall Gram matrix, hence
-$A$ is invertible over $\mathbb Q(q,t)$. Orthogonality and monicity give
+$A$ is invertible over $ℚ(q,t)$. Orthogonality and monicity give
 $v_\rho=P_\rho$ in VI (4.7). This is
 [`gramP_eq`](../../../StanleyConj/SmoothArmLeg.lean#L45). The empty system gives
 $v_\rho=m_\rho$.
@@ -84,7 +84,7 @@ power sums are
 $$ w_\alpha=\prod_{r\ge 1} r^{d_r(\alpha)}d_r(\alpha)!\left(\frac{1-q^r}{1-t^r}\right)^{d_r(\alpha)}. $$
 
 In particular the Gram entries are entries of
-$C^{-1}\mathrm{diag}(w)(C^{-1})^\mathsf{T}$. Write $v_{\rho,\alpha}$
+$C^{-1}\mathrm{diag}(w)(C^{-1})^𝖳$. Write $v_{\rho,\alpha}$
 for the power-sum coefficients of $v_\rho$. With $\alpha\sqcup\beta$
 denoting multiset union of parts, form
 

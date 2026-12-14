@@ -158,7 +158,7 @@ a primitive root of the stated order raised to the listed exponents.
 
 Take μ = (3,2,2), λ = (5,4,3,2,1) and ν equal to (4,2,2), (3,3,2) or
 (3,3,1,1). In all three cases, the linear space has dimension 51 and the
-quadratic vertex has dimension 9. Let $V=\mathbb C^7$. The 42 coordinates
+quadratic vertex has dimension 9. Let $V=ℂ^7$. The 42 coordinates
 of the quotient are entries of alternating matrices $A\in\bigwedge^2 V$
 and $B\in\bigwedge^2 V^*$. The 84 independent quadrics are the 35 order-four
 Pfaffians of A and the 49 entries of $AB$. In exterior notation the model is
@@ -175,10 +175,10 @@ indices. This identifies it with $S_7$.
 
 The following description of the linear stabilizer follows from the exact
 Lie dimension and normalizer calculation. For $g\in GL(V)$ and
-$d\in\mathbb C^*$ the transformations
+$d\in ℂ^*$ the transformations
 
 ```math
-(A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1})
+(A,B)\longmapsto (gAg^{𝖳},\ d\,g^{-𝖳}Bg^{-1})
 ```
 
 preserve the ideal. Their kernel is $`\{(I,1),(-I,1)\}`$. They normalize the
@@ -193,7 +193,7 @@ Every component meets the normalizer by conjugacy of maximal tori in
 the identity component. Thus the model stabilizer is connected and equals
 
 ```math
-(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times ℂ^*)/\{(\pm I,1)\}\right).
 ```
 
 The quadratic model and the full tangent cone have the same dimension. When A has

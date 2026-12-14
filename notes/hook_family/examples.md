@@ -21,7 +21,7 @@ for the integral form indexed by the partition $\rho$ in the
 indicated scalar product. Define the Macdonald pairing and the
 normalized forms by
 
-$$ G_{T}(q,t):=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad \mathfrak J_\rho:=\frac{J_\rho}{(1-t)^{|\rho|}}. $$
+$$ G_{T}(q,t):=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad 𝔍_\rho:=\frac{J_\rho}{(1-t)^{|\rho|}}. $$
 
 [Ben Dali and D’Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, arXiv:2404.03904v2, (35)–(36) and Conjecture 3,
@@ -30,10 +30,10 @@ $q=1+\alpha\gamma$ and $t=1+\gamma$. The three partitions have
 $2\cdot N$ boxes altogether. Thus the total divisor is
 $(1-t)^{2\cdot N}=\gamma^{2\cdot N}$. Write
 
-$$ B_{T}(\alpha,\gamma):=\left.\langle\mathfrak J_\mu\mathfrak J_\nu,\mathfrak J_\lambda\rangle_{q,t}\right|_{q=1+\alpha\gamma,\ t=1+\gamma}=\frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^{2\cdot N}}. $$
+$$ B_{T}(\alpha,\gamma):=\left.\langle 𝔍_\mu 𝔍_\nu,𝔍_\lambda\rangle_{q,t}\right|_{q=1+\alpha\gamma,\ t=1+\gamma}=\frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^{2\cdot N}}. $$
 
 For **every triple**, [`SymFun.bddPair_polynomial_with_jack_specialization`](../../StanleyConj/BddPairPolynomial.lean#L166)
-proves that $B_{T}$ is a polynomial over $\mathbb Q$ and that
+proves that $B_{T}$ is a polynomial over $ℚ$ and that
 
 $$ B_{T}(\alpha,0)=g_{\mu\nu;\lambda}(\alpha):=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
@@ -49,8 +49,8 @@ concerns the pairing before dividing by this squared norm.
 
 | Claim | Polynomial required | Lean witness |
 | --- | --- | --- |
-| [Ben Dali–D’Adderio (BDD), Conjecture 3](../../StanleyConj/Hook21BddTarget.lean#L77) | $B_{T}\in\mathbb N[\alpha,\gamma]$ | [`SymFun.BddNonneg`](../../StanleyConj/BddNonneg.lean) uses `MvPolynomial (Fin 2) ℕ` |
-| [Stanley, Conjecture 8.3](../../StanleyConj/Hook21Combined.lean) | $g_{\mu\nu;\lambda}\in\mathbb N[\alpha]$ | [`SymFun.NatPoly`](../../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
+| [Ben Dali–D’Adderio (BDD), Conjecture 3](../../StanleyConj/Hook21BddTarget.lean#L77) | $B_{T}\in ℕ[\alpha,\gamma]$ | [`SymFun.BddNonneg`](../../StanleyConj/BddNonneg.lean) uses `MvPolynomial (Fin 2) ℕ` |
+| [Stanley, Conjecture 8.3](../../StanleyConj/Hook21Combined.lean) | $g_{\mu\nu;\lambda}\in ℕ[\alpha]$ | [`SymFun.NatPoly`](../../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
 
 Lean works in the rational function field with
 $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$. The two changes of variables
@@ -211,7 +211,7 @@ flowchart TD
 At $c>1$, the [Jack link](../../StanleyConj/ZetaTarget.lean) factors the
 pairing into exterior hooks, observer hooks and the window contribution.
 
-$$ g_{\mu\nu;\lambda}=F_{T}^{J}\cdot \mathcal O^{J}\cdot P_{C},\qquad C:=n-1. $$
+$$ g_{\mu\nu;\lambda}=F_{T}^{J}\cdot 𝒪^{J}\cdot P_{C},\qquad C:=n-1. $$
 
 The first two factors are products of linear hooks. The third,
 [`PCat`](../../StanleyConj/ZetaLink.lean), evaluates the signed multidegree
@@ -240,7 +240,7 @@ four-space with all four coordinates of weight $t$. They meet at the
 origin. The exact sequence for their union subtracts the Hilbert series
 of the origin once. Multiplying by the common denominator gives
 
-$$ \mathcal K(L\cup M)=(1-t)^4\left(\frac{2}{(1-t)^2}-1\right)=2(1-t)^2-(1-t)^4. $$
+$$ 𝒦(L\cup M)=(1-t)^4\left(\frac{2}{(1-t)^2}-1\right)=2(1-t)^2-(1-t)^4. $$
 
 After division by $(1-t)^2$ and substitution $t=1+\gamma$ the result
 is $2-\gamma^2$. The two components give the correct constant term 2.
@@ -253,10 +253,10 @@ The example lies outside the hook family.
 **1. Separate the physical hooks.** The [double Pieri calculation](double_pieri.md)
 gives an exact identity in $q,t$ on the same vertical strips.
 
-$$ G_{T}=\underbrace{F_{T}^{\mathrm{Mac}}\cdot \mathcal O^{\mathrm{Mac}}}_{\text{outside product}}\ \underbrace{U_{\mathrm{res}}\cdot G^{\mathrm{act}}_{*,n-1}}_{P^{\mathrm{Mac}}},\qquad U_{\mathrm{res}}:=-(t/q)^{-(n-1)}. $$
+$$ G_{T}=\underbrace{F_{T}^{\mathrm{Mac}}\cdot 𝒪^{\mathrm{Mac}}}_{\text{outside product}}\ \underbrace{U_{\mathrm{res}}\cdot G^{\mathrm{act}}_{*,n-1}}_{P^{\mathrm{Mac}}},\qquad U_{\mathrm{res}}:=-(t/q)^{-(n-1)}. $$
 
 Here $F_{T}^{\mathrm{Mac}}$ is the exterior factor and
-$\mathcal O^{\mathrm{Mac}}$ is the observer factor. Together they contain
+$𝒪^{\mathrm{Mac}}$ is the observer factor. Together they contain
 $2\cdot N-n^2-1$ physical hooks. [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean)
 uses their combined value `outsideProduct`. This avoids a separate
 reassignment of physical boxes in `MacLink`. The residual unit $U_{\mathrm{res}}$
@@ -265,14 +265,14 @@ The proof establishes positivity for their normalized product.
 
 **2. Count every lattice point once.** Put $m=n-1$. The
 [labels of the path series](hook_family_nonnegativity.md#2-the-rational-function-to-expand)
-form an index set $\mathcal L$ of size $n^2+1+2\cdot m$. After physical
+form an index set $ℒ$ of size $n^2+1+2\cdot m$. After physical
 substitution, each label $z$ has a monomial $h_z=q^{a_z}t^{b_z}$
 with nonnegative exponents. Its character $\chi_z$ is $h_z$ for a
 positive label and $h_z^{-1}$ for a negative label. In Lean's
 ordinary hook convention [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean)
 gives
 
-$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in\mathcal L}(1-h_z)\right)H. $$
+$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in ℒ}(1-h_z)\right)H. $$
 
 The [path calculation](hook_family_nonnegativity.md#3-an-identity-on-a-path)
 identifies $H$ with a sum over lattice points. The two exponents
@@ -310,7 +310,7 @@ normalized window summand to
 
 $$ q^{A'}t^{B'}\prod_{z\notin F}D_{a_z,b_z}. $$
 
-All factors belong to $\mathbb N[\alpha,\gamma]$. The $n^2+1$
+All factors belong to $ℕ[\alpha,\gamma]$. The $n^2+1$
 binomials outside the support and the $2\cdot N-n^2-1$ physical hooks
 account for exactly $2\cdot N$ factors of $1-t$ in the normalization.
 At $\gamma=0$ the monomial becomes 1 and every binomial becomes a

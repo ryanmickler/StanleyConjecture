@@ -4,10 +4,10 @@
 $\nu=(2,1^{s-2})$ and λ/μ is a vertical strip of s boxes in n distinct
 columns. Let C be the Littlewood–Richardson coefficient of T. Then
 C = n − 1. Suppose $C\ge 3$ and write
-$P(n,n):=(GL_n\times GL_n)/\Delta\mathbb G_m$, with one common scalar
+$P(n,n):=(GL_n\times GL_n)/\Delta 𝔾_m$, with one common scalar
 subgroup. The geometric symmetry group of T is
 
-$$ G_n\simeq \mathbb G_a^{d_n}\rtimes\left((P(n,n)\times\mathbb G_m^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
+$$ G_n\simeq 𝔾_a^{d_n}\rtimes\left((P(n,n)\times 𝔾_m^2)\rtimes C_2\right),\qquad d_n:=2n^2+\binom{n}{2}^2. $$
 
 The identity component has unipotent radical the displayed vector
 group. Transposition represents the second component. The dimension,
@@ -95,8 +95,8 @@ irreducible because over nonzero rank-one A the condition on B is a
 vector bundle of rank $(n-1)^2$, and a is free. In M the points with
 A zero are exactly those with b zero and B singular. Indeed B must be
 singular by closure, and for any such B there are nonzero x and y with
-$Bx=0$ and $y^{\mathsf T}B=0$. Let A tend to zero along the line
-through $xy^{\mathsf T}$. These facts also show that none of the
+$Bx=0$ and $y^{𝖳}B=0$. Let A tend to zero along the line
+through $xy^{𝖳}$. These facts also show that none of the
 three sets is contained in the union of the other two.
 
 All three occur in the tangent cone. For $L_1$, use graph points with
@@ -114,7 +114,7 @@ the vector bundle description.
 For $L_2$ we need the first infinitesimal neighborhood as well.
 Fix any invertible $B_0$ and nonzero $a_0$. Work over the ring
 
-$$ D:=\mathbb C[t,e]/(e^2+t^{n-3}\det(B_0)/a_0). $$
+$$ D:=ℂ[t,e]/(e^2+t^{n-3}\det(B_0)/a_0). $$
 
 The following scaled point lies on the graph after t is inverted.
 
@@ -123,13 +123,13 @@ The following scaled point lies on the graph after t is inverted.
 ```
 
 Indeed e is then invertible and both graph formulas follow from its
-square. The ring D is free over $\mathbb C[t]$ with basis 1, e. For a
+square. The ring D is free over $ℂ[t]$ with basis 1, e. For a
 vanishing polynomial of order m substitute the scaled point, divide
 by $t^m$ and reduce modulo t. This is valid because the divided
 expression is in D and D injects into its localization. Consequently
 every element of I vanishes at
 
-$$ (a_0,-a_0 e B_0^{-1},B_0,e)\quad\text{over}\quad\mathbb C[e]/(e^2). $$
+$$ (a_0,-a_0 e B_0^{-1},B_0,e)\quad\text{over}\quad ℂ[e]/(e^2). $$
 
 Setting e to zero gives a dense subset of $L_2$. Keeping e proves
 that the class of ab is nonzero. In the cone ring its annihilator is
@@ -165,7 +165,7 @@ Substitution in the two graph equations shows that this divided
 transformation preserves the graph. Linear graph symmetries preserve
 I, and the remaining homothety preserves I by homogeneity. Simultaneous
 transposition of A and B also preserves the graph and acts on the pair
-of groups by $(g,h)\mapsto(h^{-\mathsf T},g^{-\mathsf T})$.
+of groups by $(g,h)\mapsto(h^{-𝖳},g^{-𝖳})$.
 
 The proposed additive group U consists of the shears
 
@@ -225,7 +225,7 @@ with P and Q invertible and v and w nonzero. The projection of M
 onto the A-space is exactly the rank-at-most-one locus. Hence P is a
 left-right change of bases, possibly followed by transpose. Here is
 an elementary justification. The maximal linear spaces in this locus
-fix one of the two projective factors of $xy^{\mathsf T}$, since the
+fix one of the two projective factors of $xy^{𝖳}$, since the
 sum of two rank-one matrices has rank two if both factors are
 independent. Distinct spaces in the same ruling intersect trivially
 and spaces in opposite rulings intersect in a line. After a possible
@@ -246,16 +246,16 @@ H_A:=\{B: AB=BA=0\}.
 Preservation of M implies $R(A)\in H_A$ and $Q(H_A)=H_A$. For each
 nonzero rank-one B the intersection of the spaces $H_A$ containing
 B is its line. Indeed one may independently vary x in the kernel
-of B and y in its left kernel in $A=xy^{\mathsf T}$. Thus every
+of B and y in its left kernel in $A=xy^{𝖳}$. Thus every
 matrix in the intersection factors through the one-dimensional
 quotient by the kernel of B and takes values in its image. It follows
 that Q fixes all rank-one lines. The matrix units and their pairwise
 sums within rows and columns force $`Q=c\,\mathrm{id}`$.
 
 Write $`T_{ij,kl}=R(E_{kl})_{ji}`$, where $`E_{kl}`$ is a matrix unit.
-The two conditions on $R(xy^{\mathsf T})$ are
+The two conditions on $R(xy^{𝖳})$ are
 
-$$ R(xy^{\mathsf T})x=0,\qquad y^{\mathsf T}R(xy^{\mathsf T})=0. $$
+$$ R(xy^{𝖳})x=0,\qquad y^{𝖳}R(xy^{𝖳})=0. $$
 
 Comparing coefficients shows that T is skew in i, k and separately in
 j, l. It is therefore symmetric under interchange of the two index
@@ -296,7 +296,7 @@ Then K is radical. Moreover $K+(\det B)$ is the prime ideal of the
 closure of the part with A of rank one.
 
 **Proof.** Give A and B separate degrees. The ideals and loci respect
-both scalings, so work in bidegree $(p,q)$. Substitute $A=xy^{\mathsf T}$.
+both scalings, so work in bidegree $(p,q)$. Substitute $A=xy^{𝖳}$.
 Modulo the minors, degree p in A identifies with bidegree $(p,p)$ in
 x and y. Indeed all pairings of a fixed multiset of row indices with a
 fixed multiset of column indices are equivalent by interchanging two
@@ -306,19 +306,19 @@ monomials after substitution.
 Suppose $p\ge1$ and a polynomial vanishes on the locus with A of rank
 one. Its substitute vanishes when x and y are nonzero and
 
-$$ Bx=0,\qquad y^{\mathsf T}B=0. $$
+$$ Bx=0,\qquad y^{𝖳}B=0. $$
 
 We show that it is a polynomial combination of these linear equations
 in B. The degrees of the coefficients in x and y will be $(p-1,p)$
 and $(p,p-1)$ respectively. For $q=0$ the assertion is immediate.
-For positive q work on $X=\mathbb P^{n-1}_x\times\mathbb P^{n-1}_y$.
+For positive q work on $X=ℙ^{n-1}_x\times ℙ^{n-1}_y$.
 Write W for the space of linear functions of B and E for the subbundle
-of $W\otimes\mathcal O_X$ spanned by the equations. They have constant
+of $W\otimes 𝒪_X$ spanned by the equations. They have constant
 rank $2n-1$, since in bases adapted to x and y they specify a column
 and a row with one common entry. The single relation is the equality
-of the two expressions for $y^{\mathsf T}Bx$. Thus we have
+of the two expressions for $y^{𝖳}Bx$. Thus we have
 
-$$ 0\longrightarrow D\longrightarrow F\longrightarrow E\longrightarrow0,\qquad D=\mathcal O(-1,-1),\qquad F=\mathcal O(-1,0)^n\oplus\mathcal O(0,-1)^n. $$
+$$ 0\longrightarrow D\longrightarrow F\longrightarrow E\longrightarrow0,\qquad D=𝒪(-1,-1),\qquad F=𝒪(-1,0)^n\oplus 𝒪(0,-1)^n. $$
 
 The Koszul complex for the equations, taken in degree q in B and
 twisted by $(p,p)$, has terms
@@ -344,7 +344,7 @@ The maps wedge with the included line D and the resolution is exact
 by locally splitting off that line. After twisting it suffices by
 the same exact-sequence argument to have
 
-$$ H^{i-1+j}\big(X,\mathcal O(p-j-r,p-j-s)\big)=0,\qquad r+s=i-j,\quad r,s\ge0. $$
+$$ H^{i-1+j}\big(X,𝒪(p-j-r,p-j-s)\big)=0,\qquad r+s=i-j,\quad r,s\ge0. $$
 
 Use the Stacks Project, [Lemma 30.8.1, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 and [Lemma 33.29.1, Tag 0BED](https://stacks.math.columbia.edu/tag/0BED),
@@ -401,10 +401,10 @@ degree and torus character supply the corresponding shift.
 
 | Quotient | Module | Reason |
 | --- | --- | --- |
-| $(b^2)$ | $`\mathbb C[B,b]\,[b^2]`$ | A and a kill $b^2$. Restriction to $`L_1`$ detects every remaining coefficient. |
-| $(b)/(b^2)$ | $`\mathbb C[a,B]\,[b]`$ | A and b kill the class. Evaluation in the dual numbers of §1 detects every remaining coefficient. |
-| $(b,\delta)/(b)$ | $`\mathbb C[a,B]\,[\delta]`$ | Modulo b, $A\delta=0$ by the product equation. Restriction to $`L_2`$ detects every remaining coefficient. |
-| $R/(b,\delta)$ | $\mathbb C[M]$ | Apply the prime ideal assertion of §4 with a free. |
+| $(b^2)$ | $`ℂ[B,b]\,[b^2]`$ | A and a kill $b^2$. Restriction to $`L_1`$ detects every remaining coefficient. |
+| $(b)/(b^2)$ | $`ℂ[a,B]\,[b]`$ | A and b kill the class. Evaluation in the dual numbers of §1 detects every remaining coefficient. |
+| $(b,\delta)/(b)$ | $`ℂ[a,B]\,[\delta]`$ | Modulo b, $A\delta=0$ by the product equation. Restriction to $`L_2`$ detects every remaining coefficient. |
+| $R/(b,\delta)$ | $ℂ[M]$ | Apply the prime ideal assertion of §4 with a free. |
 
 In particular the generic multiplicities along M, $L_1$ and $L_2$ are
 1, 1 and 2. This also gives the character identity by additivity with

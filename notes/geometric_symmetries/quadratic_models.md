@@ -69,7 +69,7 @@ Type D₆ has Weyl group the even signed permutations of six indices.
   of the indices on both. For V = ℂ⁷ the full group is
 
   ```math
-  G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+  G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times ℂ^*)/\{(\pm I,1)\}\right).
   ```
 
   The additive group consists of shears by contraction with a four-form.
@@ -237,7 +237,7 @@ Weyl group, start with the one-dimensional blocks. When a substitution
 U on one block is known up to scale, every projected coefficient matrix
 B between another block and this block must obey
 
-$$ X^{\mathsf T} B U\in\text{the target projected subspace}. $$
+$$ X^{𝖳} B U\in\text{the target projected subspace}. $$
 
 This gives linear conditions on the unknown block X. Repeating the
 calculation determines all blocks up to scalar in each of the ten tests.

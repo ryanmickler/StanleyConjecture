@@ -111,7 +111,7 @@ At intermediate nodes a zero width on one child still has its coordinate.
 
 ### Calculate the relation space
 
-Compute $H_{T}(a,\ell)\subseteq E_{T}(a,\ell)$ over $\mathbb Q$. Omitted
+Compute $H_{T}(a,\ell)\subseteq E_{T}(a,\ell)$ over $ℚ$. Omitted
 coordinates are zero. A free coordinate can take any value.
 
 **Leaf.** At $(0,0)$ impose $x_0+z_0=0$ for $A$, or $y_0+z_0=0$
@@ -133,7 +133,7 @@ All other entries, including those between different sides, are zero.
 Require one equation per basis vector $v$ of the child space.
 
 ```math
-H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
+H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{𝖳}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
 ```
 
 ### Scan columns of the equations

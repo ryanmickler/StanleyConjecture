@@ -40,7 +40,7 @@ there are zero or one Schur contributions after subtraction of
 the column term. The [geometric argument](../../StanleyConj/BddSmallMultiplicity.lean)
 gives either a zero Macdonald pairing or one Stanley diagram.
 Every [normalized hook](../../StanleyConj/BddNonneg.lean) then belongs to
-$\mathbb N[\alpha,\gamma]$. The geometric argument uses the external
+$ℕ[\alpha,\gamma]$. The geometric argument uses the external
 inputs listed in the [progress note](../progress/bdd_hook21.md).
 
 Now suppose $\lambda/\nu$ is a vertical strip. Reverse every
@@ -134,9 +134,9 @@ replaced by lower hooks of the same legs in $\lambda$. The corner of $\lambda$ t
 Equivalently the two lists of values agree by the following
 product split.
 
-$$ F^+\cdot \mathcal O^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad \mathcal O^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \tag{4} $$
+$$ F^+\cdot 𝒪^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad 𝒪^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \tag{4} $$
 
-The observer factor $\mathcal O^+$ uses the two corner observers
+The observer factor $𝒪^+$ uses the two corner observers
 and the first-column boxes of legs $h_0-1+i$ for $1\le i\le n-3$.
 These factors occur on the right since $h_0+n-3\le k-2$.
 The remaining factors form the exterior factor $F^+$ in reversed
@@ -157,7 +157,7 @@ normalized sign and the count.
 Put $\omega(z):=(1-Bz)/(1-z)$. It satisfies
 $\omega(z)\omega(1/(Bz))=B$. The physical ratio $Z$ satisfies
 
-$$ \frac{t-1}{q-1}Z=B^{-(n-1)}\mathfrak g_n,\qquad \mathfrak g_n:=\sum_j\prod_i\omega(M_{ij})\prod_{i\ne j}\omega(x_i/x_j). \tag{5} $$
+$$ \frac{t-1}{q-1}Z=B^{-(n-1)}𝔤_n,\qquad 𝔤_n:=\sum_j\prod_i\omega(M_{ij})\prod_{i\ne j}\omega(x_i/x_j). \tag{5} $$
 
 This is the term-by-term computation in Mickler's
 `wall_factorization_2.tex`, `thm:family` in the conventions above.
@@ -185,9 +185,9 @@ $M_{00}=qt^{k-1}$ and $BM_{00}=t^k$.
 
 For $n\ge2$ define the signed polynomial to be tested by
 
-$$ P_n^+:=U^+\left((p-1)B^{-(n-1)}\mathfrak g_n-(d-1)\right). \tag{6} $$
+$$ P_n^+:=U^+\left((p-1)B^{-(n-1)}𝔤_n-(d-1)\right). \tag{6} $$
 
-Thus $G_{\xi\nu;\lambda}=F^+\mathcal O^+ P_n^+$ by (3)–(5).
+Thus $G_{\xi\nu;\lambda}=F^+𝒪^+ P_n^+$ by (3)–(5).
 Here $P_n^+=(-1)^{n^2+1}P^{\rm Mac}$ in the window draft. In the
 notation of `wall_factorization.tex`, `eq:stanleydef`, the residual
 unit is $-B^{-(n-1)}$ and the active factor is $G^{\rm act}_{*,n-1}$.
