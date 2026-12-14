@@ -280,8 +280,9 @@ theorem AmbientIdentity.endpointSum_eq {A : Presentation μ ν lam}
   rw [endpointSum_eq_prefactor_mul, show clearedNumerator P μ ν lam = _ from h]
 
 /-- The ambient theorem of `879bab1:notes/macdonald_flow_tangent_cone.md`,
-§1, (4), as an open Lean statement. The geometry is chosen before a
-Macdonald family is supplied. -/
+§1, (4). The geometry is chosen before a Macdonald family is supplied.
+See `MacdonaldFlow.Cone.ambientSpaceTheorem_holds` in
+`MacdonaldFlowAmbient` for the proof. -/
 def AmbientSpaceTheorem : Prop :=
   ∀ μ ν lam : YoungDiagram, 0 < μ.size → 0 < ν.size → Supported μ ν lam →
     ∃ A : Presentation μ ν lam, ∀ P : YoungDiagram → SymFun QQt,
