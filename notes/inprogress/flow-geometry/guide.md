@@ -175,6 +175,13 @@ The subscripts 1, 2, 3 in the network just enumerate the retained
 columns. Evaluating an individual rational routing too soon can
 encounter a pole. First sum and clear in the independent variables.
 
+Two groupings of this sum have different algebraic interpretations.
+For fixed through margins the direct masks give a cubical resolution.
+For fixed totals one can replace a direct edge by a path through
+a chosen vertex. This gives a generalized chessboard complex.
+See [Flow polytopes and positivity](literature.md), §§5–7, for the
+two different rings, the signed formula and its limits.
+
 ## 3. Where K-theory enters
 
 Let Y be an invariant affine cone in a torus representation V

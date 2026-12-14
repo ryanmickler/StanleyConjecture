@@ -9,6 +9,12 @@ the flow polytope and the Plücker cone. The
 a free resolution for every supported triple with first input
 $(2,1^{k-2})$ of size k, including the diagonal case.
 
+[Flow polytopes and positivity](inprogress/flow-geometry/literature.md)
+relates the signed sum to generalized chessboard complexes and
+Segre syzygies. It gives a cubical resolution for the direct masks,
+a regular unimodular triangulation and exact tests of sign and
+log-concavity.
+
 The [correspondence](inprogress/flow-geometry/correspondence.md) compares
 the algebraic shift coefficients, the two combinatorial sums and the
 geometry of flags of the skew module. The general scheme and complex
