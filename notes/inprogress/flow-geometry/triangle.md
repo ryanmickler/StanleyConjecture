@@ -4,9 +4,10 @@
 proves the change of ambient space for a given presentation of the
 union tangent cone. It reduces the [three equalities](guide.md#1-what-each-side-computes)
 to a comparison of lattice weights and an identity of rational functions.
-The [transfer module](../../../StanleyConj/MacdonaldFlowEndpointTransfer.lean)
-shows that the scalar identity only needs to be proved once for each
-fixed skew diagram with the prescribed ambient characters.
+The [endpoint proof](../../../StanleyConj/MacdonaldFlowEndpointIdentity.lean)
+establishes the scalar identity on Schur support from the prescribed
+weights alone. It needs neither a choice of equations nor a comparison
+of lattice weights.
 
 We use [the ambient calculation](../../macdonald_flow_tangent_cone.md),
 `879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, (1)–(8).
@@ -97,7 +98,7 @@ vanish, so `Supported.not_excessOverlap` rules it out for positive k.
 Thus `Supported.prefactor_ne_zero` justifies division independently
 of the physical weights and of any new embedding.
 
-For any candidate numerator x, `Supported.eq_claimKFactor_mul_corrRestrK_diV_iff`
+For any candidate numerator x, `Supported.eq_claimKFactor_mul_corrRestrK_div_iff`
 now gives
 
 ~~~math
@@ -134,7 +135,7 @@ weight one, so their Euler product cannot be cancelled in general.
 `Cone.HasAmbientWeights.weights_eq` certifies that the subtraction
 is exact when the proposed character is realized.
 
-Cross multiplying (8) gives the remaining scalar identity
+Cross multiplying (8) gives the scalar identity
 `Cone.EndpointIdentity`,
 
 ~~~math
@@ -150,7 +151,42 @@ it recovers the scalar identity. These two implications explain
 equalities hold exactly when the physical sum gives the pairing with
 factor $E_s$ and the scalar identity holds.
 
-## One scalar calculation for each skew diagram
+## Proof of the endpoint identity
+
+`Cone.Character.character_identity` sums (9)–(11) against any
+function on the two weight exponents with values in an additive
+commutative group. In each row the successive changes in arm
+length telescope. In each pair of columns, taking the difference
+between the two twists of the endomorphism character leaves only
+the chain endpoints. The diagonal terms cancel. The two orientations
+of a strict pair contribute the interaction plus a character minus
+its dual.
+
+The [Euler calculation](../../../StanleyConj/MacdonaldFlowEuler.lean)
+records a product as an integer counting its zero factors and a
+unit giving the product of all its nonzero factors. This permits
+cancellation of the same trivial slots on both sides. For a nontrivial
+weight w the ratio of the factor for w and that for its inverse
+is $-w$. Applying this to the antisymmetric part leaves the
+determinant. The sign of each reversed initial hook cancels the
+sign from its inversion. The remaining sign is $(-1)^N$.
+
+Write $h_i:=L_i-V_i$ and $\tau(k):=k(k+1)/2$. The
+[determinant proof](../../../StanleyConj/MacdonaldFlowDeterminant.lean)
+uses
+
+~~~math
+\tau(k)=\sum_i\tau(h_i)+\sum_{i < j}h_i h_j.
+~~~
+
+The first sum comes from the mixed hooks and the second from the
+strict pairs. `Cone.Character.virtual_endpoint` gives (8) at the
+level of these additive data under containment, matching sizes
+and no excess overlap. `Cone.HasAmbientWeights.endpointIdentity`
+uses the weight balance to recover the specialized Euler products
+on Schur support with positive k. These proofs have no admissions.
+
+## Transfer across first inputs
 
 Fix $\nu,\lambda$. Write $U_s$ for the new level of direct slots
 when the capacity increases from s to $s+1$. Its Euler product is
@@ -187,14 +223,14 @@ a presentation, a nonempty first input and the word comparisons.
 
 ## What remains open
 
-`Cone.triangle_of_fittingWords` combines the three inputs for one
-supported triple. For all supported triples with nonempty inputs,
-`Cone.ambientSpaceTheorem_iff_of_fittingWords` reduces the existing
-`Cone.AmbientSpaceTheorem`, under the word comparisons, to existence
-of the prescribed graded presentation and the scalar identity.
-The written proofs are in the ambient calculation and the
-word calculation at `f8eca6e:notes/bdd_triple_kernel.md`, §§2–5.
-The Lean proofs of these inputs in general remain open.
+`Cone.Presentation.triangle` combines the graded presentation
+and `FittingWordComparisons` on Schur support with positive k.
+`Cone.ambientSpaceTheorem_iff` proves that on supported triples
+with nonempty inputs the global theorem is equivalent to existence
+of a presentation and the physical pairing formula. The scalar
+identity is now proved. The general constructions of the presentation
+and the word comparison in `f8eca6e:notes/bdd_triple_kernel.md`,
+§§2–5, remain to be formalized.
 
 The change of ambient space and the scalar transfer have no transitive
 admissions. Results using [Claim K](../../fk_to_claim_k.md) depend

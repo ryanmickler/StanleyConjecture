@@ -7,8 +7,8 @@ Its diagrams follow the three corners from physical cells to
 the flow polytope and the Plücker cone. The
 [Lean triangle](inprogress/flow-geometry/triangle.md) distinguishes
 the two lattice sums and proves how the cone numerator changes
-with the embedding. It reduces the scalar comparison to one
-calculation per skew diagram with the prescribed weights.
+with the embedding. It proves the endpoint identity for the
+prescribed ambient weights on Schur support.
 
 The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
 a free resolution for every supported triple with first input

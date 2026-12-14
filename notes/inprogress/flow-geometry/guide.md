@@ -84,9 +84,9 @@ others. Section 3 explains their effect on the K-polynomial.
 The algebraic pairing formula also applies when Schur support
 fails. For the [Lean formulation of the three equalities](triangle.md),
 the change of ambient space is proved for every supplied graded
-presentation at matching sizes. On Schur support, the remaining
-scalar identity needs only one calculation for each fixed skew
-diagram with the specified ambient characters. The existence of
+presentation at matching sizes. On Schur support with positive k,
+Lean also proves the endpoint identity from the ambient weights
+alone. The existence of
 these presentations and the general identities for the physical
 weights remain open in Lean.
 

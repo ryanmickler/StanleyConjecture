@@ -400,7 +400,7 @@ the numerator is $11118272/27$ and the pairing is 66,709,632.
 These computations check the written formulas on those inputs.
 They do not supply the general Lean hypotheses.
 
-### Remaining proof obligations
+### Proof obligations at b08e9b2
 
 The general Lean statement still needs `MacdonaldFlow.FittingWordComparisons`,
 a `MacdonaldFlow.Cone.Presentation` for each supported triple with nonempty
@@ -410,3 +410,56 @@ fixed skew diagram. The written argument is in
 word calculation in `f8eca6e:notes/bdd_triple_kernel.md`, §§2–5.
 The next step is the comparison of virtual characters (9)–(11) in
 §4, cancelling equal weights before evaluating the Euler products.
+
+## Endpoint identity
+
+**13 December 2026, local only.** At
+`cf83d59df461feb6d65efeef938ff592dc609e92` the scalar identity (8)
+of `879bab1:notes/macdonald_flow_tangent_cone.md`, §4, follows in Lean
+from the prescribed ambient character on Schur support with positive
+first input size. See the [proof outline](triangle.md#proof-of-the-endpoint-identity).
+
+This effort owns `StanleyConj.MacdonaldFlowCharacter` and
+`StanleyConj.MacdonaldFlowHookCharacter` at `bcfc13c` and
+the modules with suffixes `Euler`, `Interaction`, `Determinant` and
+`EndpointIdentity` at `cf83d59`, with the umbrella import.
+Import `StanleyConj.MacdonaldFlowEndpointIdentity` for all of them.
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowEndpointIdentity
+lake build
+for mod in Character HookCharacter Euler Determinant Interaction EndpointIdentity
+do
+  REPLAY_MODULE=StanleyConj.MacdonaldFlow$mod lake env lean -j1 scripts/Replay.lean
+done
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowEndpointIdentity/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in \
+  Cone.Character.character_identity \
+  Cone.Character.record_endpointB \
+  Cone.Character.antisymmetric_eq \
+  Cone.Character.record_prefactor \
+  Cone.Character.virtual_endpoint \
+  Cone.HasAmbientWeights.endpointIdentity_of_not_excessOverlap \
+  Cone.HasAmbientWeights.endpointIdentity \
+  Cone.Presentation.triangle \
+  Cone.Presentation.ambientIdentity_iff \
+  Cone.ambientSpaceTheorem_iff
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+~~~
+
+The two builds and all six targeted kernel replays passed.
+`MacdonaldFlow.Cone.Character.virtual_endpoint` and
+`MacdonaldFlow.Cone.HasAmbientWeights.endpointIdentity` have no
+transitive admissions, as do the other five character calculations
+checked above. `MacdonaldFlow.Cone.Presentation.triangle`,
+`MacdonaldFlow.Cone.Presentation.ambientIdentity_iff` and
+`MacdonaldFlow.Cone.ambientSpaceTheorem_iff` use Claim K with the
+two cited inputs `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
+and `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+
+The remaining obligations are the physical word comparison and the
+construction of the graded presentation. The next step is to compare
+the residual strip weights with the Pieri sum.
