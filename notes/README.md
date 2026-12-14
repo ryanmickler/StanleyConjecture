@@ -9,19 +9,20 @@ only, or a computational check.
 The folders were created on 13 December 2026 from a flat folder. Notes marked *to be merged*
 are still separate files and will be combined with the main note of their folder.
 
-## The union product theorem
+## The K-theoretic Grojnowski union theorem
 
-[`union_product/`](union_product/). Convolution along the union correspondence in equivariant
-K-theory is multiplication of integral Macdonald polynomials. Our notes and the Lean files
-call this result Statement F_K. See the
-[guide's section](../HIGHLIGHTS.md#the-union-product-theorem).
+[`grojnowski_union/`](grojnowski_union/). Convolution along the union correspondence in
+equivariant K-theory is multiplication of integral Macdonald polynomials. This is
+Grojnowski's result, which he announced in cohomology in 1996. Our notes and the Lean files
+call its K-theoretic form Statement F_K. See the [guide's section](../HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem).
 
-- [The union product theorem](union_product/union_product_theorem.md): the definitions, the
-  derivation of Claim K and two worked examples. Lean proof, with two admitted results,
-  Theorems 1 and 2 of Haiman.
-- [Proof map](union_product/proof_map.md): the steps of the Lean proof. *To be merged.*
-- [Affine calculations](union_product/affine_calculations.md): the commutative algebra,
-  homological, character and jet lemmas used in the proof.
+- [The K-theoretic Grojnowski union theorem](grojnowski_union/k_theoretic_union_theorem.md): the statement, its relation
+  to Grojnowski's theorem, the derivation of Claim K with two worked examples, the steps of
+  the Lean proof and the checks. Lean proof, with two admitted results, Theorems 1 and 2 of
+  Haiman.
+- [Affine calculations](grojnowski_union/affine_calculations.md): the commutative algebra,
+  homological, character and jet lemmas used in the proof, the chart interfaces used
+  elsewhere, and the lemmas taken from the Stacks Project.
 
 ## Statement (S) and Conjecture 8.5
 

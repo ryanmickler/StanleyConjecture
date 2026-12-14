@@ -42,7 +42,7 @@ the statement changes.
 State the mathematical claim in the language of the project. Mention any
 hypothesis that affects how the result can be used. For a key proof step,
 explain briefly how it advances the argument. For example, in the work on
-the union product theorem (`F_K`), say whether an ideal equality holds over
+the K-theoretic Grojnowski union theorem (`F_K`), say whether an ideal equality holds over
 an arbitrary affine base, on a free chart, or only after passing to the
 radical.
 
@@ -62,7 +62,7 @@ outside the current effort. State the input faithfully and prove any local
 translation or consequence separately when possible. Results of Ryan's papers
 and our notes are proof targets. Until proved, use explicit hypotheses for
 them. An admission of our own result requires Ryan's explicit decision, as
-recorded for the union product theorem (Statement `F_K`). Keep definitions
+recorded for the K-theoretic Grojnowski union theorem (Statement `F_K`). Keep definitions
 free of admissions, and avoid `admit` and user-declared axioms.
 
 Preserve the docstring markers recognized by `scripts/sorry_report.py`.
