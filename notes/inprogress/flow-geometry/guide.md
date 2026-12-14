@@ -88,8 +88,10 @@ presentation at matching sizes. On Schur support with positive k,
 Lean also proves the endpoint identity from the ambient weights
 alone. The [cleared shift sum](triangle.md#the-strip-shift-and-the-cone)
 gives both the pairing and the cone formula in any such presentation.
-Constructing the presentation and identifying the physical edge
-and block sum with the shift sum remain open in Lean.
+The [edge calculation](triangle.md#from-edges-to-shifts) identifies
+the physical numerator with the shift sum before restoring the
+endpoint factor. The existence of the prescribed presentation
+is the remaining geometric step.
 
 ## 2. Where the polytope comes from
 
@@ -485,8 +487,10 @@ words.
 - **Algebraic and combinatorial.** The
   [polytope record](../../progress/macdonald_flow_polytope.md)
   lists the Lean proofs of integrality and the Pieri-weighted
-  lattice sum. The general edge and block expansion has a written
-  proof. Its Lean comparison with the pairing is conditional.
+  lattice sum. The [signed edge and block formula](../../../StanleyConj/MacdonaldFlowLatticeTriangle.lean)
+  is proved in Lean for every triple without admissions. Both
+  [wall restrictions](../../../StanleyConj/MacdonaldFlowLatticeWalls.lean)
+  apply without word hypotheses.
 - **Fixed flags.** [The Lean module](../../../StanleyConj/MacdonaldFlowFlags.lean)
   proves the equivalence of the finite flag and chain data and
   the square count without admissions. The scheme and complex

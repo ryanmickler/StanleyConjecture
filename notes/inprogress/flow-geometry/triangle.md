@@ -1,13 +1,13 @@
 # The pairing, the cone and the flow numerator in Lean
 
-**13 December 2026.** The [triangle module](../../../StanleyConj/MacdonaldFlowTriangle.lean)
-proves the change of ambient space for a given presentation of the
-union tangent cone. It reduces the [three equalities](guide.md#1-what-each-side-computes)
-to a comparison of lattice weights and an identity of rational functions.
-The [endpoint proof](../../../StanleyConj/MacdonaldFlowEndpointIdentity.lean)
-establishes the scalar identity on Schur support from the prescribed
-weights alone. It needs neither a choice of equations nor a comparison
-of lattice weights.
+**14 December 2026.** The [lattice theorem](../../../StanleyConj/MacdonaldFlowLatticeTriangle.lean)
+proves the edge and block formula for every integral Macdonald
+pairing. It also identifies the original relative cone restriction
+with the normalized flow formula. For a given graded presentation
+with the prescribed weights, Lean proves all
+[three equalities](guide.md#1-what-each-side-computes) on Schur
+support with nonempty first input. The comparison of the two
+numerators holds even when the endpoint factor vanishes.
 
 We use [the ambient calculation](../../macdonald_flow_tangent_cone.md),
 `879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, (1)–(8).
@@ -68,12 +68,67 @@ certifies membership. The number of such tables contributes no factor.
   $\mathcal N_s(T)$. The weight is the signed edge and block coefficient
   times the physical node monomial of the margins. For positive k,
   matching sizes and $\nu\subseteq\lambda$,
-  `macPair_eq_prefactor_mul_clearedNumerator` proves the second
-  equality under `FittingWordComparisons`. The theorem
-  `fittingWordComparisons_iff` reduces this condition to
-  `FittingClearedWords`. Only the clearing of nonempty words with
-  nonzero coefficient whose blocks fit the alphabet is required,
-  and only in the absence of excess overlap.
+  `macPair_eq_prefactor_mul_latticeSum` proves the second
+  equality without word hypotheses. For all triples
+  `macPair_eq_flowPairing` includes the empty input by orthogonality
+  and gives zero at failed size or containment tests.
+
+## From edges to shifts
+
+The proof uses `fd31fdf:notes/bdd_kernel_flows.md`, §§1–2, and
+`f8eca6e:notes/bdd_triple_kernel.md`, §3. Fix the word, the sink
+degrees r and the source alphabet X. The alphabet is regular if
+the shifted letters stay distinct and nonzero as required by
+`Kernel.Regular`. The physical alphabet always qualifies.
+
+1. `Kernel.source_shift` evaluates one intermediate position by
+   partial fractions. A position of positive throughput contributes
+   the full operator minus its constant term. In a block of d
+   positions the binomial average over active subsets with the
+   original `blockWeight` gives one elementary shift by a subset of
+   d letters. This is [Kernel.marked_shift](../../../StanleyConj/MacdonaldFlowKernelBlock.lean).
+2. `Kernel.prefixSum_transfer` eliminates one vertex with a fixed
+   incoming demand. `Kernel.prefixSum_word` iterates the elimination
+   over the actual graph. At this stage the return table has yet to
+   be imposed. The terminal function is the product of the indicated
+   sink coefficients.
+3. Fix a set B of sources and scale just its letters by one
+   parameter. At sink i at most $s|B^c|$ slots come from unscaled
+   sources. For every shift path the order of vanishing at zero
+   is at least the sum of the remaining deficits. Writing c for
+   the source degrees, the resulting bound is
+
+~~~math
+\sum_{j\in B}c_j \ \ge\ \sum_i \max(0,r_i-s|B^c|).
+~~~
+
+   `Kernel.cuts_iff_forced` identifies these inequalities with the
+   return-table cuts. Interpolation shows that the sum of the terms
+   of each smaller degree is zero. The identity still holds for
+   every regular alphabet after a cut is imposed. Thus the same
+   argument applies to the next cut.
+   [Kernel.restrict_cuts](../../../StanleyConj/MacdonaldFlowKernelCuts.lean)
+   imposes all cuts without assuming the individual discarded
+   weights vanish.
+
+4. `Kernel.lattice_by_sink` changes from integer lattice points to
+   natural degrees at fixed r. Each sink degree is at most ns.
+   Evaluating each finite sink polynomial and using linearity of
+   the difference word proves
+   [Kernel.lattice_word](../../../StanleyConj/MacdonaldFlowKernelClearing.lean)
+   for arbitrary sink letters. The word must fit the graph in size
+   and length. No containment or support test enters this comparison.
+
+The [wall formulas](../../../StanleyConj/MacdonaldFlowLatticeWalls.lean)
+now apply directly. `Wall.latticeSum_factorization` allows arbitrary
+word coefficients on either wall. At physical nodes,
+`Wall.clearedNumerator_div_windowProduct` gives the residual walk
+sum without dividing by the endpoint factor.
+`Wall.macPair_factorization_of_nested` restores that factor at
+matching sizes and nested endpoints for positive k.
+`Wall.coneK_factorization` gives the same window and residual
+product for the monomial times the K-polynomial in a prescribed
+presentation on Schur support.
 
 ## The strip shift and the cone
 
@@ -159,8 +214,8 @@ N^{\mathrm{shift}}_s(T)=m_\mu\,K_{\mathcal V_s},\qquad
 
 The shift sum uses subsets selected by the difference operators.
 The physical flow numerator uses the individual edge and block
-weights. The equality of these two sums is the remaining
-combinatorial claim.
+weights. `clearedNumerator_eq_shiftNumerator` identifies the two
+sums for arbitrary diagrams and arbitrary input coefficients.
 
 ## When can we divide by the endpoint factor?
 
@@ -193,8 +248,11 @@ G_T=E_s\,x \quad\Longleftrightarrow\quad
 x=\frac{D_T}{E_s}\,K_{V_T}.
 ~~~
 
-With the fitting-word comparisons, `Supported.clearedNumerator_eq`
-proves this formula for $x=\mathcal N_s(T)$.
+`clearedNumerator_eq_corrRestrK_ratio` proves the formula for
+$x=\mathcal N_s(T)$ at matching nested endpoints with positive k
+and no excess overlap, even outside Schur support. For all triples
+`corrRestrK_eq_flowPairing_div` divides the full pairing formula
+by the nonzero signed monomial $D_{T}$.
 
 ## What changes with the embedding
 
@@ -310,17 +368,14 @@ a presentation, a nonempty first input and the word comparisons.
 
 ## What remains open
 
-`Cone.Presentation.triangle` combines the graded presentation
-and `FittingWordComparisons` on Schur support with positive k.
-`Cone.Presentation.triangle_of_clearedWords` needs only the clearing
-part of this comparison.
-`Cone.ambientSpaceTheorem_iff` proves that on supported triples
-with nonempty inputs the global theorem is equivalent to existence
-of a presentation and the physical pairing formula. The scalar
-identity and the strip comparison are proved. The general construction
-of the presentation and the constant term proof for the edge and block
-weights in `fd31fdf:notes/bdd_kernel_flows.md`, §§1–2, remain to be
-formalized.
+`Cone.Presentation.triangle_holds` proves all three equalities
+on Schur support with positive k in every prescribed presentation.
+`Cone.Presentation.triangle_of_not_excessOverlap` needs only
+matching nested endpoints with positive k and no excess overlap.
+`Cone.ambientSpaceTheorem_iff_nonempty_presentation` reduces the
+global theorem for supported triples with nonempty inputs to the
+construction of a presentation. The original cone formula needs
+no such choice.
 
 The change of ambient space and the scalar transfer have no transitive
 admissions. Results using [Claim K](../../fk_to_claim_k.md) depend

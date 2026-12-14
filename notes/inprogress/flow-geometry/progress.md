@@ -615,3 +615,101 @@ The next step is to evaluate the incoming series after each block
 of the actual graph, then prove that the cutoff by the return-table
 inequalities preserves the result. The graded presentation is a
 separate remaining task.
+
+## The signed edge and block formula
+
+**14 December 2026.** Import `StanleyConj.MacdonaldFlowLatticeTriangle`
+at `1756f3f3b81fde2e3f157bc984478cd350462eda` or
+`StanleyConj.MacdonaldFlowLatticeWalls` at
+`0b76acce2a35a9e3dbed699987cc0b004e927a53`. The latter is included
+in the umbrella. This effort owns these modules, the
+`MacdonaldFlowKernel` modules and their notes.
+
+[From edges to shifts](triangle.md#from-edges-to-shifts) gives the
+proof of `MacdonaldFlow.clearedNumerator_eq_shiftNumerator`.
+`MacdonaldFlow.macPair_eq_flowPairing` holds for every triple.
+`MacdonaldFlow.corrRestrK_eq_flowPairing_div` uses the original
+relative cone class. In every prescribed graded presentation,
+`MacdonaldFlow.Cone.Presentation.triangle_holds` proves all three
+equalities on Schur support with positive first size. Both wall
+restrictions now hold for the physical lattice sum and the pairing
+without any finite word hypotheses.
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowKernelCuts
+lake build StanleyConj.MacdonaldFlowLatticeTriangle
+lake build
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowKernelCuts/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Kernel.edgeSeries_coeff \
+  Kernel.initial_sink \
+  Kernel.emit_series \
+  Kernel.completed_add \
+  Kernel.prefixSum_word \
+  Kernel.regular_Xnode \
+  Kernel.sink_evaluation \
+  Kernel.AtLeast.restrict \
+  Kernel.path_order \
+  Kernel.cuts_iff_forced \
+  Kernel.restrict_cuts
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+for mod in Edges Targets State Positions Graph Sink Order Support Cuts
+do
+ REPLAY_MODULE=StanleyConj.MacdonaldFlowKernel$mod lake env lean -j1 scripts/Replay.lean
+ echo "replay $mod passed"
+done
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowLatticeTriangle/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Kernel.balance_demand_iff \
+  Kernel.restricted_sum \
+  Kernel.lattice_by_sink \
+  Kernel.lattice_word \
+  clearedWordIdentity \
+  clearedNumerator_eq_shiftNumerator \
+  fittingClearedWords \
+  macPair_eq_flowPairing \
+  macPair_eq_prefactor_mul_latticeSum \
+  corrRestrK_eq_flowPairing_div \
+  clearedNumerator_eq_corrRestrK_ratio \
+  Cone.Presentation.triangle_of_not_excessOverlap \
+  Cone.Presentation.triangle_holds \
+  Cone.ambientSpaceTheorem_iff_nonempty_presentation
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+for mod in KernelMargins KernelSlice KernelFibres KernelClearing LatticeTriangle
+do
+ REPLAY_MODULE=StanleyConj.MacdonaldFlow$mod lake env lean -j1 scripts/Replay.lean
+ echo "replay $mod passed"
+done
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowLatticeWalls/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Wall.latticeSum_factorization \
+  Wall.clearedNumerator_factorization \
+  Wall.clearedNumerator_div_windowProduct \
+  Wall.macPair_factorization_of_nested \
+  Wall.coneK_factorization
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+REPLAY_MODULE=StanleyConj.MacdonaldFlowLatticeWalls lake env lean -j1 scripts/Replay.lean
+echo "replay LatticeWalls passed"
+bash scripts/audit.sh
+bash tools/check_layers.sh
+python3 -B scripts/sorry_report.py --strict | tail -10
+~~~
+
+The full build passed with 10,434 jobs. All 15 targeted module
+replays passed. The layer and audit checks passed. The strict
+inventory was unchanged at 17 direct admissions, 14 cited and
+three published with our part. There are no transitive admissions
+in the lattice, pairing or algebraic wall results. The cone
+comparisons use only the two cited Haiman inputs to Claim K,
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+
+The remaining geometric task is to construct the presentation.
+The next step is to compare degree-one generators weight by
+weight using the framed chart of the algebraic window germ.

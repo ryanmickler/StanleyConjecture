@@ -5,6 +5,14 @@ started at `7b6c069` on `codex/stanley-ec-integration`. It uses the existing
 Lean 4.34.0-rc2 toolchain and Axiom Math EnumerativeCombinatorics at
 `21382f1a5df31de0b713e59fd2bd0f8318cd6bfa`. No dependencies changed.
 
+## Current comparison
+
+At `1756f3f`, `MacdonaldFlow.macPair_eq_flowPairing` proves the
+signed edge and block formula for every triple. At `0b76acc` both
+wall restrictions apply without word hypotheses. The conditional
+reductions below record earlier stages of this work. See the
+[proof and dependency record](../inprogress/flow-geometry/triangle.md).
+
 ## Construction and scope
 
 Import `StanleyConj.MacdonaldFlowCuts` at

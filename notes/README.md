@@ -6,12 +6,12 @@ Start with [Three ways to compute a Macdonald pairing](inprogress/flow-geometry/
 Its diagrams follow the three corners from physical cells to
 the flow polytope and the Plücker cone. The
 [Lean triangle](inprogress/flow-geometry/triangle.md) distinguishes
-the two lattice sums and proves how the cone numerator changes
-with the embedding. It proves the endpoint identity for the
-prescribed ambient weights on Schur support. The
-[strip comparison](inprogress/flow-geometry/triangle.md#the-strip-shift-and-the-cone)
-evaluates the cleared shift sum for every nested pair at matching
-sizes with nonempty first input.
+the two lattice sums. The [edge and block proof](inprogress/flow-geometry/triangle.md#from-edges-to-shifts)
+evaluates the signed lattice formula for every triple and gives
+both wall restrictions. It determines the relative K-polynomial
+in the original tangent space via Claim K. In a prescribed graded
+presentation on Schur support with nonempty first input, the
+cleared numerator itself gives the cone class up to a monomial.
 
 The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
 a free resolution for every supported triple with first input

@@ -563,13 +563,12 @@ These tests of the character identity do not require selecting a
 supported first input. The two flow enumerations and their independent geometric
 calculations are described in §§6–7.
 
-The proof of (4) uses the written edge formula (3) and the written
-skew module calculation. The [Lean comparison](inprogress/flow-geometry/triangle.md)
-proves the change of ambient space for a prescribed graded presentation,
-the scalar identity (8) on Schur support from the weight balance, and
-the cleared shift formula. The general construction of that presentation
-and the identification of the cleared shift sum with the edge and block
-sum (2) remain open in Lean. The signed Pieri sum in
+The [Lean comparison](inprogress/flow-geometry/triangle.md)
+proves (3) by identifying (2) with the cleared shift sum before
+restoring the endpoint factor. It proves (8) from the prescribed
+weight balance on Schur support and proves (4) for any such graded
+presentation. The construction of this presentation in §3 is
+the remaining geometric step in Lean. The signed Pieri sum in
 [MacdonaldFlowPieri](../StanleyConj/MacdonaldFlowPieri.lean)
 uses different weights from (2).
 The geometric comparison (1) in Lean uses the two Haiman inputs
