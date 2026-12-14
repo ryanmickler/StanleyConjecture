@@ -97,9 +97,8 @@ def ambientWeights (μ ν lam : YoungDiagram) : Multiset Weight :=
 
 /-- The character condition fixes the multiset of ambient weights, independently
 of any complements used to embed the cone. -/
-theorem Presentation.weights_eq (A : Presentation μ ν lam) :
-    univ.val.map A.weight = ambientWeights μ ν lam := by
-  have ha := A.ambient
+theorem HasAmbientWeights.weights_eq {w : Fin (ambientDim μ ν lam) → Weight}
+    (ha : HasAmbientWeights μ ν lam w) : univ.val.map w = ambientWeights μ ν lam := by
   unfold HasAmbientWeights at ha
   rw [ambientWeights, ← ha, Multiset.add_sub_cancel_right, Multiset.add_sub_cancel_right]
 
@@ -112,7 +111,7 @@ theorem Presentation.kPoly_eq (A : Presentation μ ν lam) :
   have hh := Window.hilb_eq_of_isEquivariant (wT' μ ν lam) (addDeg ∘ A.weight)
     (Window.refineW_ne_zero _ (wT_deg μ ν lam)) (fun i => addDeg_ne_zero _ (A.plane i))
     _ _ A.homogeneous A.equiv A.forward
-  rw [kPoly_eq_altSum, altSum_eq_altSumM, ← A.weights_eq, Multiset.map_map, hh]
+  rw [kPoly_eq_altSum, altSum_eq_altSumM, ← A.ambient.weights_eq, Multiset.map_map, hh]
 
 /-- Any two such presentations give the same K-polynomial even with the
 ordinary degree retained. -/
