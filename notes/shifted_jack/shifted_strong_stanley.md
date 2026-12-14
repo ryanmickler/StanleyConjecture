@@ -171,7 +171,7 @@ differences $z_{t-j}-z_{t-j+1}$ over the unbarred entries.
 Interchanging the two inputs gives the same polynomial by
 commutativity. To detect a particular difference of index $r$, set
 
-$$ z_m:=-m+\mathbf{1}_{m>r}. $$
+$$ z_m:=-m+𝟏_{m>r}. $$
 
 Every simple difference is one except the one at $r$, which is zero.
 Thus the two products have exactly the same set of indices. Distinct
@@ -240,7 +240,7 @@ contained in $\lambda$, then $\beta$ is not contained in $\gamma$
 either. Both sides vanish by interpolation and passage to top degree
 as below. We can therefore suppose $\nu\subseteq\lambda$.
 
-**A finite difference.** Work over $\mathbb Q(\alpha)$ with at least
+**A finite difference.** Work over $ℚ(\alpha)$ with at least
 $|\mu|+|\nu|$ variables, padding every partition with zeros.
 The shifted power sums
 

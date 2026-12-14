@@ -19,7 +19,7 @@ add the umbrella imports to `StanleyConj.lean`, document the results in
 ## Results available to other proofs
 
 Import `StanleyConj.CaiJingRectangle`. Both theorems take `IsJackP jackAlpha P`
-for a monic family over $\mathbb{Q}(\alpha)$.
+for a monic family over $ℚ(\alpha)$.
 
 * `SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing`
   proves that the integral pairing with the rectangle of width $r$ and height $s$

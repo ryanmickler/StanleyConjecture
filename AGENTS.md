@@ -175,6 +175,12 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
 - Use supported commands such as `\mathrm{tr}` for named operators and
   `\lVert` and `\rVert` for norms. GitHub rejects `\operatorname`.
   See [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions).
+- Write letters in special alphabets as Unicode characters inside the
+  math, for example `$𝔏$`, `$ℂ^2$`, `$𝒪$`, `$𝖳$` and `$𝐱$`. GitHub
+  renders math as MathML, and Chrome and other Chromium-based browsers
+  ignore the fonts that `\mathfrak`, `\mathbb`, `\mathcal`, `\mathsf`
+  and `\mathbf` request, so `$\mathfrak L$` shows as a plain L. These
+  browsers also omit the frame of `\boxed` and the brace of `\underbrace`.
 - After pushing changes to Markdown equations, run
   `python3 scripts/check_markdown_math.py` on the pushed revision. Open each
   changed page in GitHub’s **Preview** and compare the affected expressions

@@ -143,7 +143,7 @@ in every slot before returning.
 
 ## 2. Why the atoms and axis counts are canonical
 
-Use the reduced union correspondence $\mathfrak L$ on the monomial
+Use the reduced union correspondence $𝔏$ on the monomial
 chart of $T$. We use three results from the
 [proof of smoothness](../smoothness_and_8_5.md).
 
@@ -177,7 +177,7 @@ one would change the sum. In particular every further integral splitting
 gives multiplicity-one summands. Decompose them until all are atoms.
 For each possible decomposition of $X$ the space of abscissas is
 
-$$ \prod_i\mathrm{Sym}^{m_i}\mathbb A^1. $$
+$$ \prod_i\mathrm{Sym}^{m_i}𝔸^1. $$
 
 Its map to $Y$ multiplies the row polynomials. This map is finite. Each
 ordered abscissa is integral over the image ring by the monic first row

@@ -75,7 +75,7 @@ For an integer change $\delta$ of the three boundaries, preserving each
 size, let
 
 ```math
-N_x(\delta)=\#\{v\in\mathbb Z^{r(r+3)/2}:Bv=\delta,\ Av\ge -Ax\}.
+N_x(\delta)=\#\{v\in ℤ^{r(r+3)/2}:Bv=\delta,\ Av\ge -Ax\}.
 ```
 
 If the new boundaries $(\alpha,\beta;\gamma)$ are partitions, adding $x$
@@ -139,7 +139,7 @@ $b_i=\rho_i+L-i$ for $1\le i\le L$, padding with zeros.
 For $k\ge1$, the operator $R_k$ adds $k$ to one coordinate, sums over the
 choices, discards collisions and sorts back into decreasing order with the
 sign of the sorting permutation. Its transpose subtracts $k$ instead,
-discarding negative results as well. Thus $R_kR_k^\mathsf{T}$ removes
+discarding negative results as well. Thus $R_kR_k^𝖳$ removes
 $k$ boxes and adds back $k$ boxes, possibly elsewhere. To see the size
 bound directly, decreasing one coordinate cannot increase any order
 statistic, and the sum drops by $k$. Increasing one coordinate reverses
@@ -148,7 +148,7 @@ this argument.
 Use these operators only on vectors reached from the three original
 partitions within the degree budget $h$. Define $E_0=1$ and for $j>0$ put
 
-$$ E_j=\frac1j\sum_{m=1}^j(1-y^m)\sum_{k\mid m} R_k R_k^\mathsf{T} E_{j-m}. $$
+$$ E_j=\frac1j\sum_{m=1}^j(1-y^m)\sum_{k\mid m} R_k R_k^𝖳 E_{j-m}. $$
 
 Every move of $k$ boxes costs at least $k$ units of degree. Thus the padding
 suffices even when rows are created. A step of cost $m$ can change the
@@ -207,7 +207,7 @@ $$ \prod_{k\in\eta}\frac{1-y^kz^k}{1-z^k}. $$
 
 Its logarithmic derivative with respect to $z$, multiplied by $z$, has
 coefficient at $z^m$ equal to $`(1-y^m)\sum_{k\mid m} k\,d_k(\eta)`$,
-where $`d_k`$ is part multiplicity. The operator $`R_kR_k^\mathsf{T}`$
+where $`d_k`$ is part multiplicity. The operator $`R_kR_k^𝖳`$
 acts on $`p_\eta`$ by $`k\,d_k(\eta)`$. Comparing coefficients of the
 differential equation proves that the change of form is
 $`E(z)=\sum_j E_jz^j`$.
@@ -266,7 +266,7 @@ $b(\lambda)$ be the number of removable corners. Then
 
 $$ n_U(0,0)=b(\lambda)+\sum_{\gamma\in\lambda^\uparrow}c^\gamma_{\mu\nu}-\sum_{\alpha\in\mu^\downarrow}c^\lambda_{\alpha\nu}-\sum_{\beta\in\nu^\downarrow}c^\lambda_{\mu\beta}. $$
 
-Indeed $E_1=(1-y)R_1R_1^\mathsf{T}$. Returning the box gives the corner
+Indeed $E_1=(1-y)R_1R_1^𝖳$. Returning the box gives the corner
 multiplicity, and each genuine move has coefficient one. The input
 projection retains moves to later rows with a minus sign, and the output
 retains the diagonal and moves to earlier rows. Each coefficient here counts

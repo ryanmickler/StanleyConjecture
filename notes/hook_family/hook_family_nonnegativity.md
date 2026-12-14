@@ -55,7 +55,7 @@ $$ G_{\mu\nu;\lambda}:=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}. $$
 
 Then
 
-$$ G_{\mu\nu;\lambda}(1+X,1+Y)\in\mathbb N[X,Y],\qquad \gamma^{-2N}G_{\mu\nu;\lambda}(1+\alpha\gamma,1+\gamma)\in\mathbb N[\alpha,\gamma]. $$
+$$ G_{\mu\nu;\lambda}(1+X,1+Y)\in ℕ[X,Y],\qquad \gamma^{-2N}G_{\mu\nu;\lambda}(1+\alpha\gamma,1+\gamma)\in ℕ[\alpha,\gamma]. $$
 
 Thus [Ben Dali and D'Adderio, *Macdonald characters from a new
 formula for Macdonald polynomials*, arXiv:2404.03904v2,
@@ -76,7 +76,7 @@ lose the intersection corrections. For instance for coordinate
 subspaces $L,M$ in one ambient space the exact sequence of their
 union gives
 
-$$ \mathcal K(L\cup M)=\mathcal K(L)+\mathcal K(M)-\mathcal K(L\cap M). $$
+$$ 𝒦(L\cup M)=𝒦(L)+𝒦(M)-𝒦(L\cap M). $$
 
 Our method partitions the lattice into disjoint pieces *before*
 multiplying by the ambient denominator. We prove the resulting
@@ -129,7 +129,7 @@ following Laurent monomials, also called labels.
 
 $$ d_i:=\beta/A_{ii},\qquad s_i:=\beta/A_{i-1,i}\ (1\le i\le m),\qquad D:=\prod_{i=0}^m d_i,\qquad \pi:=D/\beta. $$
 
-Use $\tau:=A_{m0}$ and let $\mathcal L$ consist of all $A_{ij}$
+Use $\tau:=A_{m0}$ and let $ℒ$ consist of all $A_{ij}$
 except $\tau$, all $d_i,s_i$, and the pivot $\pi$. These are the
 coordinate characters of the proposed slice. We use the sign and
 positive hook monomial $h_z$ of each label $z$ as follows.
@@ -153,7 +153,7 @@ $$ P_n^+=U^+\big((\pi^{-1}-1)\chi-(D^{-1}-1)\big),\qquad \chi:=B^{-m}\sum_{j=0}^
 
 The residual unit of the lattice formula is already included in
 $P_n^+$. The physical pairing is the product of $P_n^+$ with the
-exterior and observer factors $F^+\mathcal O^+$ of [equation (4)](double_pieri.md#3-the-lattice-and-the-physical-hooks),
+exterior and observer factors $F^+𝒪^+$ of [equation (4)](double_pieri.md#3-the-lattice-and-the-physical-hooks),
 together consisting of $2N-n^2-1$ reversed physical hooks.
 
 Put $W:=\prod_i(1-d_i)\prod_i(1-s_i)$, using each index in its
@@ -163,7 +163,7 @@ $$ H:=\frac{1-\tau}{W}\left(-D\chi+\frac{\pi(1-D)}{1-\pi}\right). \tag{2} $$
 
 Then with $c_+:=\binom{n+1}{2}-1$,
 
-$$ P_n^+=(-1)^{c_+}\prod_{z\text{ negative}}h_z\ H\prod_{z\in\mathcal L}(1-z). \tag{3} $$
+$$ P_n^+=(-1)^{c_+}\prod_{z\text{ negative}}h_z\ H\prod_{z\in ℒ}(1-z). \tag{3} $$
 
 Indeed multiplying (2) by the last product gives
 $\prod_{i,j}(1-A_{ij})$ times $-D\pi$ times the bracket in
@@ -185,8 +185,8 @@ $$ v_0,\ u_0,\ v_1,\ u_1,\ \ldots,\ v_m,\ u_m. $$
 Number the vertices from 0 to $2m+1$. Edge $i$ joins vertices
 $i,i+1$. Its label is $b$ times the product of those two variables,
 so the consecutive edge labels are $d_0,s_1,d_1,\ldots,s_m,d_m$.
-Write $\mathbf x$ for the ordered list of the interior variables.
-Then $\pi=b^m\mathbf x^{\mathbf 1}/\tau$.
+Write $𝐱$ for the ordered list of the interior variables.
+Then $\pi=b^m𝐱^{𝟏}/\tau$.
 
 For an integer vector $r$ of demands at interior vertices, let
 $T(r)$ be the maximum of the sums of demands on sets of pairwise
@@ -204,7 +204,7 @@ $$ l:=\max_{i\text{ even}}\sigma_i,\qquad h:=\min_{i\text{ odd}}\sigma_i,\qquad 
 
 **Path identity.** As a generating function in these variables,
 
-$$ H=\sum_{r\in\mathbb Z^{2m}} \mathbf x^r b^{T(r)}\tau^{E(r)}. \tag{4} $$
+$$ H=\sum_{r\in ℤ^{2m}} 𝐱^r b^{T(r)}\tau^{E(r)}. \tag{4} $$
 
 Thus this series has a single monomial above each projected
 lattice point. This assertion concerns the rational function (2).
@@ -277,7 +277,7 @@ $\beta=b\tau$ is the corresponding edge label. Denote the endpoint
 weights by $w_0,w_{2m+1}$ and write $T_{\rm full}$ for the
 independent maximum on the full path. The prefix recursion gives
 
-$$ F:=\sum_{p\in\mathbb Z^{2m+2}} w^p\beta^{T_{\rm full}(p)}=\frac{(1-\beta)\prod_{i=1}^{2m}(1-\beta w_i)}{W\prod_{i=0}^{2m+1}(1-1/w_i)}. \tag{6} $$
+$$ F:=\sum_{p\in ℤ^{2m+2}} w^p\beta^{T_{\rm full}(p)}=\frac{(1-\beta)\prod_{i=1}^{2m}(1-\beta w_i)}{W\prod_{i=0}^{2m+1}(1-1/w_i)}. \tag{6} $$
 
 In fact, given incoming $f_{i-1}$, a zero outgoing value allows
 $p_i=f_{i-1}-j$ for $j\ge0$. A positive outgoing value forces
@@ -480,7 +480,7 @@ $$ M_{ij}:=T_{\rm full}(\delta-V-i,r,\delta-U-j)=\max(T,\delta+a-i,\delta+c-j,2\
 
 These four alternatives correspond to including neither endpoint,
 just the left, just the right, or both. The coefficient of
-$\mathbf x^r$ in $J$ is the sum over integer $\delta$ of
+$𝐱^r$ in $J$ is the sum over integer $\delta$ of
 
 $$ \frac{\tau^{-\delta}}{(1-\beta)^2}\left(\beta^{M_{00}}-\beta^{1+M_{10}}-\beta^{1+M_{01}}+\beta^{2+M_{11}}\right). \tag{8} $$
 
@@ -502,23 +502,23 @@ By (5), $f=a+c-T-g$. There are three possibilities.
   nonempty only if $g>0$, in which case $e=0$ by (5). Its sum
   is $\sum_{j=1}^g b^{T+j}/(1-\beta)$.
 
-The last sum is exactly the coefficient of $\mathbf x^r$ in
+The last sum is exactly the coefficient of $𝐱^r$ in
 $D/((1-\beta)W)$. Indeed $1/W$ counts exact interior covers,
 and multiplication by $D$ requires every even edge to occur.
 Their parameter therefore satisfies $l+1\le z\le h$, and their
 sizes are $T+1,\ldots,T+g$. Subtract this term from (7). We get
 
-$$ [\mathbf x^r]\frac{-D\chi}{W}=\frac{b^T\tau^e}{1-\tau}. \tag{9} $$
+$$ [𝐱^r]\frac{-D\chi}{W}=\frac{b^T\tau^e}{1-\tau}. \tag{9} $$
 
 Finally $(1-D)/W$ counts exact covers with at least one even
 edge absent. Their parameter must be $l$. Multiplication by
 $\pi^j$ adds $j$ to every interior demand, at cost $b^{mj}\tau^{-j}$.
-For $r-j\mathbf 1$ the even alternating sums are unchanged and
+For $r-j𝟏$ the even alternating sums are unchanged and
 the odd ones decrease by $j$. Thus a cover of that vector at
 parameter $l$ exists for positive $j$ precisely for $1\le j\le g$.
 Its size is $T-mj$. Consequently
 
-$$ [\mathbf x^r]\frac{\pi(1-D)}{(1-\pi)W}=b^T\sum_{j=1}^g\tau^{-j}. $$
+$$ [𝐱^r]\frac{\pi(1-D)}{(1-\pi)W}=b^T\sum_{j=1}^g\tau^{-j}. $$
 
 If $g>0$ then $e=0$, so adding (9) and multiplying by $1-\tau$
 gives $b^T\tau^{-g}$. If $g=0$ the result is $b^T\tau^e$.
@@ -534,8 +534,8 @@ $\delta=T-e+g$, with monomial $\beta^T\tau^{-T+e-g}$ as required.
 
 ## 4. A common subdivision for the two exponents
 
-Write each label $z\in\mathcal L$ uniquely as
-$\mathbf x^{v(z)} b^{t_z}\tau^{e_z}$. In the table a symbol
+Write each label $z\in ℒ$ uniquely as
+$𝐱^{v(z)} b^{t_z}\tau^{e_z}$. In the table a symbol
 for an interior vertex stands for its unit vector, and the
 endpoint symbols stand for zero.
 
@@ -543,7 +543,7 @@ endpoint symbols stand for zero.
 | --- | --- | ---: | ---: |
 | $A_{ij}$ | $-u_i-v_j$ | 0 | 1 |
 | Edge | Sum of the two incident vectors | 1 | 0 |
-| $\pi$ | $\mathbf 1$ | $m$ | $-1$ |
+| $\pi$ | $𝟏$ | $m$ | $-1$ |
 
 Use real demands $r$ for now. Among the representations
 $r=\sum_z\lambda_z v(z)$ with $\lambda_z\ge0$, the two costs
@@ -742,7 +742,7 @@ parallelepiped with these intervals in that basis.
 
 Each lattice point assigned to the cone has a unique expression
 
-$$ r=r_0+\sum_{z\in F} k_z v(z),\qquad r_0\in\Pi_{F},\qquad k_z\in\mathbb N. $$
+$$ r=r_0+\sum_{z\in F} k_z v(z),\qquad r_0\in\Pi_{F},\qquad k_z\in ℕ. $$
 
 Indeed the original coordinates must be nonnegative, and must
 be strictly positive at every negative displacement coefficient.
@@ -750,7 +750,7 @@ Subtracting integer parts with the stated endpoint convention
 gives the formula. This works at any lattice index.
 
 For $r_0=\sum_{z\in F}\lambda_z v(z)$ in this parallelepiped,
-its lift $\mathbf x^{r_0} b^{T(r_0)}\tau^{E(r_0)}$ has integral
+its lift $𝐱^{r_0} b^{T(r_0)}\tau^{E(r_0)}$ has integral
 exponents and equals $\prod_{z\in F}z^{\lambda_z}$ at the level
 of exponent vectors, by optimality. The two costs are linear
 on the cone. Thus (4) sums on this piece by multiplication by
@@ -758,7 +758,7 @@ $\prod_{z\in F}(1-z)^{-1}$. In the convergence range of Section
 3 all labels have modulus less than 1 if $|b|$ is sufficiently
 small. This also proves equality as rational functions.
 
-The number of positive labels in $\mathcal L$ is $c_++m$.
+The number of positive labels in $ℒ$ is $c_++m$.
 Consequently exactly $c_+$ positive labels are outside $F$ by
 the balance lemma. In (3) their factors contribute the common
 sign $(-1)^{c_+}$. Each negative label outside $F$ uses its
@@ -775,7 +775,7 @@ uses only Laurent monomials with integral exponents. In particular
 the formula uses ordinary monomials even without a lattice basis
 assumption.
 
-Each term has $|\mathcal L|-2m=n^2+1$ reversed lattice hooks.
+Each term has $|ℒ|-2m=n^2+1$ reversed lattice hooks.
 After the physical substitution and multiplication by the exterior
 and observer factors of Section 2, it has $2N$ binomials of the
 form $q^a t^b-1$ with $a,b\ge0$, and a monomial with nonnegative
@@ -788,7 +788,7 @@ In [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean),
 all hooks use the ordinary signs. Replacing the missing corner
 by the pivot in the index set gives
 
-$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in\mathcal L}(1-h_z)\right)H. $$
+$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in ℒ}(1-h_z)\right)H. $$
 
 The sign cancels the $m$ negative labels in each basis upon
 clearing its geometric denominators. This is the convention

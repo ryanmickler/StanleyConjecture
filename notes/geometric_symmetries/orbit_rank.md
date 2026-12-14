@@ -25,9 +25,9 @@ cocharacter $\xi$ evaluating the two coordinate weights at 1 and −1.
 Its positive and negative tangent spaces $V^\pm$ are respectively the
 upper and negative lower hook directions. Write
 
-$$ D_\pm:=\dim(TC_{T}\cap V^\pm),\qquad d_\pm:=\dim(\mathfrak L\cap W^\pm_{T}), $$
+$$ D_\pm:=\dim(TC_{T}\cap V^\pm),\qquad d_\pm:=\dim(𝔏\cap W^\pm_{T}), $$
 
-where $\mathfrak L$ is the correspondence and $W^\pm_{T}$ are the
+where $𝔏$ is the correspondence and $W^\pm_{T}$ are the
 attracting and repelling cells of the ambient product of Hilbert schemes.
 
 We use the merged note *The Littlewood–Richardson coefficient of a triple
@@ -120,7 +120,7 @@ class comparison in `UnionCorr.JackConeModel`. At the Jack specialization
 one must identify the tangent-cone class with the chart tangent class
 times the signed exterior factor and the model multidegree. The
 sign-corrected exterior factor and coordinate weights must belong to
-$\mathbb N[\alpha]$. The proof uses the library's degeneration theorem
+$ℕ[\alpha]$. The proof uses the library's degeneration theorem
 on the model itself, so it needs no comparison with dimensions of cells.
 One can fix the sign by parity computed from ranks, or by nonnegativity
 of the Schur coefficient using
@@ -134,7 +134,7 @@ and the translated Jack fixed-point formula.
 
 Take μ = (3,2,2), λ = (5,4,3,2,1) and ν as in the table. The [cone
 identification, §§1–6](alternating_tangent_cone.md) gives membership,
-the cone $\mathbb A^9\times K_7$ and its plane weights. For the parameters
+the cone $𝔸^9\times K_7$ and its plane weights. For the parameters
 $s_i$ there, put $x_i:=2s_i-1/2$. The weights of $A_{ij}$ and $B_{ij}$
 evaluate on $\xi$ to $x_i+x_j$ and its negative. Order the indices by
 increasing absolute value of $x_i$, omit the first and write 1 for a
@@ -183,7 +183,7 @@ integers. The hook-product assertion above uses the dimension argument.
 
 ## 3. The chamber criterion for alternating matrices
 
-Over ℂ let $V:=\mathbb C^n$ with $n\ge4$. Write $M:=\binom n2$.
+Over ℂ let $V:=ℂ^n$ with $n\ge4$. Write $M:=\binom n2$.
 Consider the reduced cone of pairs of alternating matrices
 
 ```math

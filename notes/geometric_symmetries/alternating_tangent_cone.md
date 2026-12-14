@@ -8,8 +8,8 @@ $T=(\mu,\nu;\lambda)$ with
 ```
 
 For each T the tangent cone of the union correspondence at the monomial
-triple is linearly isomorphic, as a scheme, to $\mathbb A^9\times K$.
-For $V=\mathbb C^7$, write A for an alternating bivector on V and B for an
+triple is linearly isomorphic, as a scheme, to $𝔸^9\times K$.
+For $V=ℂ^7$, write A for an alternating bivector on V and B for an
 alternating two-form on V. In the 42 coordinates of the two matrices, K has ideal
 
 $$ I=\big(\mathrm{Pf}_4(A),\ AB,\ \mathrm{Pf}_6(B)\big). $$
@@ -26,7 +26,7 @@ permutation of the seven indices. Swapping μ and ν or transposing all
 three diagrams gives the corresponding statements by exchanging the
 input factors or the two coordinates of the plane.
 
-The proof below uses exact computations over $\mathbb Q$. It requires no
+The proof below uses exact computations over $ℚ$. It requires no
 formula for the Jack or Macdonald coefficient. It is a mathematical proof
 with a SageMath calculation and has not been formalized in Lean.
 
@@ -257,10 +257,10 @@ sign from reordering each pair, realizes this order. This gives the
 geometric Weyl group $S_7$.
 
 Solving the infinitesimal preservation equations for the 84 quadrics
-gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in\mathbb C^*$,
+gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in ℂ^*$,
 
 ```math
-(A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1}),
+(A,B)\longmapsto (gAg^{𝖳},\ d\,g^{-𝖳}Bg^{-1}),
 ```
 
 give a connected subgroup of dimension 50, with kernel
@@ -276,7 +276,7 @@ connected subgroup, and the diagonal stabilizer is connected. Hence the
 full GSG is
 
 ```math
-(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right).
+(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times ℂ^*)/\{(\pm I,1)\}\right).
 ```
 
 ## 6. The three plane actions
