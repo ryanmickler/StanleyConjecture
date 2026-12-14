@@ -750,8 +750,9 @@ $$ \frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^6} = \alpha^3(2+\alpha\gamma)\bi
 The constant term in $\gamma$ is the Jack pairing $2\alpha^3(\alpha+2)$.
 The [coefficient table](notes/hook_family/examples.md#six-hooks-and-four-coefficients)
 shows the other three powers of $\gamma$ required by Ben Dali and D'Adderio's conjecture
-in this example. [Inverting $q$ and $t$ together](notes/hook_family/examples.md#what-the-jack-term-determines)
-recovers the linear coefficient from the Jack pairing and the three shapes.
+in this example. Inverting $q$ and $t$ together
+([examples](notes/hook_family/examples.md#what-the-jack-term-determines)) recovers the linear
+coefficient from the Jack pairing and the three shapes.
 The quadratic coefficient needs additional information in general.
 [Polynomiality and specialization](#polynomiality-for-all-triples) hold for
 all triples. The library leaves general nonnegativity open.
@@ -784,8 +785,8 @@ each list of row lengths by zeros. Let $E_{T}(a,\ell)$ have a basis over
 $ℚ$ consisting of one vector $e_{\rho,i}$ for each shape $\rho$
 and row $0\le i < \lvert\lambda\rvert$ with $\rho_i-\rho_{i+\ell}\le a$.
 Keep the three lists separate even when two shapes coincide.
-The recursion below, which [cuts $T$ into smaller triples](notes/stanley_8_5/canonical_diagram/canonical_diagram.md)
-along its boundary, defines a subspace $H_{T}(a,\ell)$ of relations among the row
+The recursion below, which cuts $T$ into smaller triples along its boundary
+([canonical diagram note](notes/stanley_8_5/canonical_diagram/canonical_diagram.md)), defines a subspace $H_{T}(a,\ell)$ of relations among the row
 coordinates.
 
 ##### Recursion for the row relations

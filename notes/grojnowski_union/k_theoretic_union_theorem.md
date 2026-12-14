@@ -131,8 +131,8 @@ stated by Costello
 and Grojnowski (arXiv:math/0310189v1, Theorem 6.1.2) and proved in Theorem A.2 of the note.
 The second is Nakajima's fixed-point formula for Jack polynomials (arXiv:1401.6782v1,
 Theorem 3.18), which Theorem A.6 of the note translates. Its consequence for Jack pairings
-is `UnionCorr.unionJack`: $g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]$, where
-$[\mathrm{TC}_{T}]$ is the multidegree of the tangent cone, its equivariant cohomology class
+is `UnionCorr.unionJack`: $`g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]`$, where
+$`[\mathrm{TC}_{T}]`$ is the multidegree of the tangent cone, its equivariant cohomology class
 written in $\epsilon_1$ and $\epsilon_2$, evaluated at $(\epsilon_1,\epsilon_2)=(\alpha,-1)$. No
 proof of the equivariant statement for the plane has been found in print. The nearest proved
 result found is in Chávez Sarmiento, *The Hilbert–Chow algebra of a proper surface and
