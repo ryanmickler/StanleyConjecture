@@ -56,6 +56,76 @@ theorem Supported.diagrams_le (h : Supported μ ν lam) : μ ≤ lam ∧ ν ≤ 
   obtain ⟨Q, hQ⟩ := macdonald1995_vi_eq_4_7_existence
   exact of_not_not fun hn => h.macPair_ne_zero hQ (macPair_eq_zero_of_not_diagrams_le hQ hn)
 
+/-- Positive size supplies the first column and hence a positive number of rows. -/
+private theorem length_pos {ρ : YoungDiagram} (h : 0 < ρ.size) : 0 < ρ.length := by
+  obtain ⟨c, hc⟩ := Finset.card_pos.mp h
+  exact YoungDiagram.mem_iff_lt_colLen.mp (ρ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) hc)
+
+/-- Schur support rules out an overlap longer than the second column of μ.
+This follows from the vanishing of the Pieri sum, independently of the
+comparison with the physical weights. -/
+theorem Supported.not_excessOverlap (h : Supported μ ν lam) (hm : 0 < μ.size) :
+    ¬ ExcessOverlap ν lam (μ.colLen 1) := by
+  obtain ⟨Q, hQ⟩ := macdonald1995_vi_eq_4_7_existence
+  exact fun ho => h.macPair_ne_zero hQ (macPair_overlap hQ (length_pos hm) ho)
+
+/-- All reversed hooks and both binomials in the interaction are nonzero
+at the generic Macdonald parameters. -/
+private theorem endpoint_ratio_ne_zero (ν lam : YoungDiagram) :
+    endpointB ν lam / endpointA ν lam ≠ 0 := by
+  have hn (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0) : 1 - macQ ^ a * macT ^ b ≠ 0 := by
+    apply sub_ne_zero.mpr
+    apply Ne.symm
+    simpa using (MacPieri.qt_zpow_ne_one (A := a) (B := b) (by exact_mod_cast h))
+  have hb : beta ≠ 0 := div_ne_zero macQ_ne_zero macT_ne_zero
+  have hf (b d : ℕ) : endpointF b d ≠ 0 := by
+    refine prod_ne_zero_iff.mpr fun p _ => div_ne_zero (div_ne_zero ?_ (hn b (p+1) (by omega))) hb
+    rw [show beta * (macQ ^ b * macT ^ (p + 1)) = macQ ^ (b + 1) * macT ^ p by
+      unfold beta
+      have := macT_ne_zero
+      rw [pow_succ, pow_succ]
+      field_simp]
+    exact hn _ _ (by omega)
+  refine div_ne_zero ?_ (prod_ne_zero_iff.mpr fun i _ => prod_ne_zero_iff.mpr fun j _ =>
+    div_ne_zero (mul_ne_zero (pow_ne_zero _ hb) (hf _ _)) (hf _ _))
+  unfold endpointB
+  refine mul_ne_zero (prod_ne_zero_iff.mpr fun c _ => ?_) (prod_ne_zero_iff.mpr fun c _ => ?_)
+  all_goals split <;> apply neg_ne_zero.mpr <;> apply hn <;> omega
+
+/-- The endpoint factor vanishes exactly when adjacent physical columns
+overlap in more than s rows. This accounts for all numerator zeros after
+the shared levels have been cancelled. -/
+theorem prefactor_eq_zero_iff {s : ℕ} :
+    prefactor ν lam s = 0 ↔ ExcessOverlap ν lam s := by
+  refine ⟨fun hz => Classical.byContradiction fun ho => ?_, prefactor_overlap⟩
+  refine mul_ne_zero (endpoint_ratio_ne_zero ν lam)
+    (prod_ne_zero_iff.mpr fun i _ => prod_ne_zero_iff.mpr fun j _ => ?_) hz
+  refine div_ne_zero (prod_ne_zero_iff.mpr fun p hp => ?_)
+    (mul_ne_zero (prod_ne_zero_iff.mpr fun p hp => normalized_ne ν lam i j p (mem_range.mp hp))
+      (prod_ne_zero_iff.mpr fun p hp => linear_ne ν lam i j p (mem_Ico.mp hp).1))
+  have hb : beta ≠ 0 := div_ne_zero macQ_ne_zero macT_ne_zero
+  rw [← div_mul_cancel₀ (u ^ p * _) hb, normalized_node]
+  unfold beta
+  rw [div_eq_mul_inv, mul_mul_mul_comm, ← zpow_add_one₀ macQ_ne_zero,
+    ← zpow_sub_one₀ macT_ne_zero]
+  apply sub_ne_zero.mpr
+  apply Ne.symm
+  apply MacPieri.qt_zpow_ne_one
+  by_cases he : column ν lam j = column ν lam i + 1
+  · have hh := not_lt.mp (fun h => ho ⟨column ν lam i, h⟩)
+    have hs := (mem_Ico.mp hp).1
+    rw [he]
+    right
+    omega
+  left
+  omega
+
+/-- On Schur support the endpoint factor can be inverted before either
+the word comparisons or the scalar identity has been proved. -/
+theorem Supported.prefactor_ne_zero (h : Supported μ ν lam) (hm : 0 < μ.size) :
+    prefactor ν lam (μ.colLen 1) ≠ 0 :=
+  mt prefactor_eq_zero_iff.mp (h.not_excessOverlap hm)
+
 /-- Equation (3) for nonempty first input and contained skew shape of the
 correct size. The finite comparisons concern only fitting words with
 nonzero coefficient. Schur support is unnecessary here. -/
@@ -65,24 +135,29 @@ theorem macPair_eq_prefactor_mul_clearedNumerator (hP : IsMacdonaldP macQ macT P
     macPair macQ macT P μ ν lam =
       prefactor ν lam (μ.colLen 1) * clearedNumerator P μ ν lam := by
   classical
-  obtain ⟨c, h⟩ := Finset.card_pos.mp hm
-  have hlen : 0 < μ.length :=
-    YoungDiagram.mem_iff_lt_colLen.mp (μ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) h)
+  have hlen := length_pos hm
   rw [macPair_eq_flowPairing_of_fittingWords hP hc, flowPairing, ite_eq_right hlen.ne',
     ite_eq_left ⟨hs, hn⟩, endpointSum_eq_prefactor_mul]
 
+/-- On Schur support, comparing any proposed numerator with the original
+cone restriction is equivalent to the endpoint formula for the pairing.
+There is no presentation or word hypothesis in this equivalence. -/
+theorem Supported.eq_claimKFactor_mul_corrRestrK_div_iff (h : Supported μ ν lam)
+    (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.size) (x : QQt) :
+    x = macClaimKFactor μ ν lam * corrRestrK μ ν lam / prefactor ν lam (μ.colLen 1) ↔
+      macPair macQ macT P μ ν lam = prefactor ν lam (μ.colLen 1) * x := by
+  rw [← macPair_eq_claimKFactor_mul_corrRestrK hP, eq_div_iff (h.prefactor_ne_zero hm),
+    mul_comm x, eq_comm]
+
 /-- On Schur support the cleared numerator is determined by the original cone
-restriction under the fitting-word comparisons. Nonvanishing of the pairing
-justifies division by the entire endpoint factor. -/
+restriction under the fitting-word comparisons. The overlap bound justifies
+division by the entire endpoint factor. -/
 theorem Supported.clearedNumerator_eq (h : Supported μ ν lam) (hP : IsMacdonaldP macQ macT P)
     (hm : 0 < μ.size) (hc : FittingWordComparisons P μ ν lam) :
     clearedNumerator P μ ν lam =
-      macClaimKFactor μ ν lam * corrRestrK μ ν lam / prefactor ν lam (μ.colLen 1) := by
-  have hp := macPair_eq_prefactor_mul_clearedNumerator hP hm h.size h.diagrams_le.2 hc
-  have he := h.macPair_ne_zero hP
-  rw [hp] at he
-  rw [← macPair_eq_claimKFactor_mul_corrRestrK hP, hp,
-    mul_div_cancel_left₀ _ (left_ne_zero_of_mul he)]
+      macClaimKFactor μ ν lam * corrRestrK μ ν lam / prefactor ν lam (μ.colLen 1) :=
+  (h.eq_claimKFactor_mul_corrRestrK_div_iff hP hm _).mpr
+    (macPair_eq_prefactor_mul_clearedNumerator hP hm h.size h.diagrams_le.2 hc)
 
 namespace Cone
 
