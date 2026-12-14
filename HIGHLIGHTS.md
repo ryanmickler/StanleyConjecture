@@ -1620,10 +1620,10 @@ of the $n^2$ lattice boxes depend on $2n-1$ parameters (Proposition 2.25). Lean 
 these expressions for the hooks for every vertical strip in n columns
 ([`UnionCorr.Hook21Mac.lower_triangle` and `upper_triangle`](StanleyConj/Hook21BddSquare.lean)).
 In place of $b_0$ it uses the bottom box of the first strip column of the output, which has
-the same monomial. The row and column characters $\zeta^{\mathrm r}_i$ and
-$\zeta^{\mathrm c}_j$ are the zeta characters. In the indexing of the report on zeta
+the same monomial. The row and column characters $`\zeta^{\mathrm r}_i`$ and
+$`\zeta^{\mathrm c}_j`$ are the zeta characters. In the indexing of the report on zeta
 characters cited above, the torus of the triple acts on the entry in row i and column j of
-the matrix A defined below with the weight of $M_{ij}$ (Theorem 3.1 and Corollary 3.2 of
+the matrix A defined below with the weight of $`M_{ij}`$ (Theorem 3.1 and Corollary 3.2 of
 the report).
 
 Now let n ≥ 4. Write a and b for the two pivot coordinates and A and B for n × n
