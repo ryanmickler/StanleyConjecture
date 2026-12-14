@@ -540,3 +540,78 @@ The two remaining tasks are the edge and block evaluation and the
 existence of the graded presentation. For the first, the next step
 is the partial fraction evaluation of a source alphabet, followed by
 the block inversion in `fd31fdf:notes/bdd_kernel_flows.md`, §2.
+
+## The edge calculation at one vertex and one block
+
+**14 December 2026, local only.** On `codex/macdonald-flow-polytope`,
+the constant term calculation of `fd31fdf:notes/bdd_kernel_flows.md`,
+§2, now has the following components in Lean. All declaration names
+below are in `MacdonaldFlow.Kernel`.
+
+* At `09b48d10c3ac740539ef0eb3857dca1a110f8859` the new modules with
+  suffixes `KernelSource`, `KernelInversion`, `KernelSubset` and
+  `KernelBlock` prove the partial fractions, coefficient identities,
+  inversion and the binomial average. Import
+  `StanleyConj.MacdonaldFlowKernelBlock` for `marked_shift`. Its
+  terminal function may depend arbitrarily on the selected letters.
+* At `d49080ed74877f7161bb375a4ca7a77484087d3d` the modules with
+  suffixes `KernelBox`, `KernelReceive`, `KernelPrefix`, `KernelVertex`
+  and `KernelTransfer` prove the finite graph calculation under
+  conservation. Import `StanleyConj.MacdonaldFlowKernelTransfer` for
+  `prefixSum_transfer`. The incoming series must be the source product
+  on the available letters. The outgoing edges must end at later
+  vertices. Each demand is at most the chosen bound on the assignments.
+* At `4c58e6d1da1a366ef8280ae44365c7c94a96a52e` the modules with
+  suffixes `KernelWord` and `KernelEdges` give `partialMap_complete`
+  and the edge series for the original graph. The former composes
+  any earlier word with one more block on a regular alphabet.
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowKernelBlock
+lake build StanleyConj.MacdonaldFlowKernelWord
+lake build StanleyConj.MacdonaldFlowKernelEdges
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowKernelBlock/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Kernel.residue_sum \
+  Kernel.source_coeff \
+  Kernel.source_erase \
+  Kernel.source_shift \
+  Kernel.invertBlock_succ \
+  Kernel.subset_inversion \
+  Kernel.elementary_shift \
+  Kernel.marked_succ \
+  Kernel.marked_block \
+  Kernel.marked_shift
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+for mod in Source Inversion Subset Block
+do
+ REPLAY_MODULE=StanleyConj.MacdonaldFlowKernel$mod lake env lean -j1 scripts/Replay.lean
+done
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowKernelWord/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in Kernel.sum_box_union \
+  Kernel.extract_receive \
+  Kernel.prefixSum_split \
+  Kernel.prefixSum_sources \
+  Kernel.rowValue_sum \
+  Kernel.rowValue_active \
+  Kernel.prefixSum_transfer \
+  Kernel.partialMap_succ \
+  Kernel.partialMap_complete
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+for mod in Box Receive Prefix Vertex Transfer Word
+do
+ REPLAY_MODULE=StanleyConj.MacdonaldFlowKernel$mod lake env lean -j1 scripts/Replay.lean
+done
+~~~
+
+All three builds and the ten targeted kernel replays passed. The
+nineteen declarations checked above have no transitive admissions.
+The next step is to evaluate the incoming series after each block
+of the actual graph, then prove that the cutoff by the return-table
+inequalities preserves the result. The graded presentation is a
+separate remaining task.
