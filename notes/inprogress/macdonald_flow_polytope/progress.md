@@ -90,8 +90,11 @@ flows.
 
 The work was done on the local branch `codex/macdonald-flow-polytope`
 and continued on `docs/macdonald-flow-polytope`. That branch was merged
-with `main` at `72e6502`, pushed on 14 December 2026, and is draft
-PR #41. This stage started on 13 December 2026 at
+with `main` at `72e6502` and pushed on 14 December 2026. Ryan merged it
+into `main` as PR #41, squash commit `6e4a6f2`, on 14 December 2026.
+The guide section on the flow polytope of a triple is on the branch
+`docs/flow-polytope-of-a-triple`, based on `6e4a6f2`. Further work
+starts from `main`. This stage started on 13 December 2026 at
 `fea6c790ab59fcc316ab5c3de0e27ec218065a8b`. The earlier stage on the
 same branch is recorded in the [construction record](construction_record.md).
 The ambient proof is at `39c70af`. The documentation and declaration
@@ -1529,17 +1532,9 @@ triangulations. The remaining Jack item is the Jack limit of
 
 - The four-column calculation is paused at Ryan's request
   (13 December 2026).
-- `python3 scripts/check_markdown_math.py 9ae6b52` reported 44
-  expressions in 14 files that GitHub renders differently: row breaks
-  `\\` at the end of a line in `aligned` and `cases` blocks, and lines on
-  which an underscore next to a prime or subscript is read as emphasis.
-  The fix moves each row break to the start of the next row and uses
-  the protected inline form on those lines. GitHub's Markdown render
-  endpoint shows no problems in the 14 fixed files. The check on the
-  pushed fix and the **Preview** comparison are outstanding.
-- Kernel replay has been run for each new module and, at two earlier
-  stages, for the first of the eight shards. A full replay of all eight
-  shards on the final code has not been recorded.
+- Kernel replay was run locally for each new module and, at two earlier
+  stages, for the first of the eight shards. On PR #41 at `7c4527b`, CI
+  ran all eight kernel replay jobs, and each passed.
 - Some citations in the docstrings have not been checked against their
   sources: Stanley, *Enumerative Combinatorics*, §4.6.2, p. 569
   (`IntegralCirculation`); Fulkerson (1959), pp. 445–446, cited through
@@ -1550,6 +1545,40 @@ triangulations. The remaining Jack item is the Jack limit of
   arXiv:2209.09003v2, Theorem 3.8 (`MacdonaldFlowGeneratorFramedBound`);
   and the equation numbers of the notes on the unpushed branch
   `codex/bdd-circular-lattice` (14 December 2026).
+
+## The flow polytope in the guide on 14 December 2026
+
+At Ryan's request the guide presents the flow polytope of a triple as a
+result in its own right. This change was made after PR #41 merged, on
+the branch `docs/flow-polytope-of-a-triple`. `HIGHLIGHTS.md` has a new section,
+*The flow polytope of a triple*, after *Stanley's conjectures*, with a
+contents entry. It defines $𝒫_{n,R,s}$, states the cut description and
+the formula $`G_T=E_s\,𝒩_s(T)`$ for every triple, explains how the
+first-column expansion gives the weights, states the ambient theorem
+and the flow resolution conjecture, and lists nine declarations. A
+paragraph in *How the geometry was found* tells when the polytope was
+found, *The hook flow polytope* links to the new section as the case
+R = s = 1, and *What remains open or unformalized* lists the flow
+resolution conjecture. Section 2 of
+[three computations](three_computations.md#2-where-the-polytope-comes-from)
+has a new paragraph, *Precedents*, which summarizes the comparison with
+earlier formulas in `bdd_flow_precedents.md` (commit `18994f9`). No Lean
+changed. On commit `a88b28d`, which has the same guide section,
+`python3 scripts/check_markdown_math.py` exits 0 after checking 8804
+expressions in 46 files. In GitHub's **Preview** the four changed pages
+render all their formulas (935, 188, 95 and 25) with no rendering
+errors.
+
+Before this change, `python3 scripts/check_markdown_math.py 9ae6b52`
+reported 44 expressions in 14 files that GitHub rendered differently:
+row breaks `\\` at the end of a line in `aligned` and `cases` blocks, and
+lines on which an underscore next to a prime or subscript was read as
+emphasis. Commit `7c4527b` moves each row break to the start of the next
+row and uses the protected inline form on those lines. On `7c4527b` the
+check exits 0 after checking 8747 expressions in 46 files. In GitHub's
+**Preview** each of the 14 changed pages renders as many formulas as its
+source has, 4495 in all, with no rendering errors, and each of the 19
+formulas with row breaks has as many rows as its source.
 
 ## Next step
 

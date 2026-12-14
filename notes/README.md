@@ -141,8 +141,13 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 
 ## Macdonald flow polytopes and the geometry of the union
 
-[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress on the branch `codex/macdonald-flow-polytope`.
-For a triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ can be
+[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress. The Lean results so far were merged into `main` in PR #41 on 14 December 2026.
+For every triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ is an
+endpoint factor times a signed sum over the lattice points of a flow polytope
+$𝒫_{n,R,s}$. The polytope depends only on the number n of growing columns, the number R
+of cells of μ outside its first column and the height s of the second column of μ, so
+all triples with the same three numbers use the same polytope
+([the guide](../HIGHLIGHTS.md#the-flow-polytope-of-a-triple)). The pairing can therefore be
 computed in three ways: with Macdonald difference operators, as a signed sum over the
 lattice points of a flow polytope, and as the K-polynomial of the tangent cone of the
 union correspondence. The identity between the operators and the polytope has a Lean

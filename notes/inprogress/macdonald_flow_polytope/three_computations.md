@@ -355,6 +355,42 @@ numerator by one triangulation of Mickler's cone, including both terms
 at zero through flow. The same sum computes the K-polynomial in the
 ambient theorem under its support hypotheses.
 
+**Precedents.** The note `bdd_flow_precedents.md`, §§1–5, on the
+unpushed branch `codex/bdd-circular-lattice` (commit `18994f9`),
+compares the construction with earlier formulas. Its conclusions are
+as follows.
+
+- Schlosser, *Explicit computation of the q,t-Littlewood–Richardson
+  coefficients*, author's nine-page version, Theorems 3.2–3.4 and
+  (3.1)–(3.5), pp. 5–8, expands one input into one-row factors and
+  iterates the Pieri rule. The two arrays of (3.2), before the last row
+  is eliminated, can be read as flows on an acyclic network. This
+  reading is ours. In it the parts of the three partitions enter the
+  balance conditions, so each triple has its own polytope. In
+  $𝒫_{n,R,s}$ all triples with the same n, R and s use one polytope,
+  and the margin monomial and the endpoint factor are separate from the
+  input weights.
+- Fulkerson, *A network-flow feasibility theorem and combinatorial
+  applications*, Canad. J. Math. 11 (1959), end of §3 and §4,
+  Theorem 3, pp. 445–446, treats integral feasibility of capacitated
+  bipartite networks with prescribed intervals for the margins. Here
+  each interval is a single value.
+- The combined weight of the two internal edges between vertices of
+  different blocks is the local factor for positive flow of Liu,
+  Mészáros and Morales, *Flow polytopes and the space of diagonal
+  harmonics*, arXiv:1610.08370v1, §2.1, (2.1) and the next display,
+  p. 5, up to an overall power. The graph, the block weights and the
+  endpoint data differ.
+
+The search covered web and arXiv results on Macdonald and Jack
+structure constants, weighted honeycombs, difference operators and
+Macdonald processes, Tesler matrices, triangulations of flow polytopes
+and tables with bounded margins. It found no source for the
+combination of one polytope for fixed n, R and s, the signed weights,
+the margin monomial and the separate endpoint factor. It did not
+cover unpublished work, and no priority is claimed. The citations in
+this paragraph are those of that note and were not checked again here.
+
 ## 3. Where K-theory enters
 
 Let Y be a torus-invariant affine cone in a representation V of the

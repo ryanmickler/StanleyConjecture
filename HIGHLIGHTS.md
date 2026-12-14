@@ -36,6 +36,7 @@ See [`StanleyDiagram.value`](StanleyConj/StanleyDiagram.lean#L81).
 * [How the geometry was found](#how-the-geometry-was-found)
 * [The geometry: the union correspondence](#the-geometry-the-union-correspondence)
 * [Stanley's conjectures](#stanleys-conjectures)
+* [The flow polytope of a triple](#the-flow-polytope-of-a-triple)
 * [Other results proved along the way](#other-results-proved-along-the-way)
 * [Macdonald Laurent and pivot congruences](#macdonald-laurent-and-pivot-congruences)
 * [Mickler's 26-term Petersen sum](#micklers-26-term-petersen-sum)
@@ -206,6 +207,12 @@ its tangent cone at $T_\star$ is the cone over Gr(3,6), and its tangent cones fo
 $\nu=(2,1^k)$ are the matrix varieties. We conjecture that KTT factorization also has a
 geometric form there (GKTT, stated in [the next section](#the-geometry-the-union-correspondence)),
 which is open.
+
+**The flow polytope.** On 12 and 13 December 2026, the kernel of Mickler's manuscript for
+ν = (2,1^k) led to a polytope for every triple. A signed sum over its lattice points gives
+every Macdonald pairing, and up to a monomial the same sum is the K-polynomial of the tangent
+cone. So the polytope gives a combinatorial route to the geometry of the union correspondence
+([the flow polytope of a triple](#the-flow-polytope-of-a-triple)).
 
 ## The geometry: the union correspondence
 
@@ -992,6 +999,188 @@ Both conclusions assume the degeneration hypothesis. They also use the evaluatio
 α = 1, which Lean proves, and the two admitted results behind the union theorem for Jack
 polynomials: the product of stratum classes and the translated Jack fixed-point formula.
 
+## The flow polytope of a triple
+
+Let $T=(\mu,\nu;\lambda)$ be a triple with μ nonempty, ν ⊆ λ and |λ| = |μ| + |ν|. The
+integral Macdonald pairing $`G_{T}`$ is a product of binomials in q and t times a signed sum
+over the lattice points of a polytope $`𝒫_{n,R,s}`$. The polytope depends only on three
+numbers read off the triple, so every triple with the same three numbers uses the same
+polytope. The rest of the triple enters separately. The first input μ determines the signed
+weights of the lattice points, and ν and λ determine the monomials at which the sum is
+evaluated and the factor in front. Lean proves this formula with no admissions, together with
+a companion statement for the remaining triples. When in addition ν is nonempty and the
+Littlewood–Richardson coefficient is positive, the same sum is, up to a monomial, the
+K-polynomial of the union tangent cone $`\mathrm{TC}_{T}`$ in a second ambient space. Lean
+proves this comparison using Claim K. The polytope therefore gives a third computation of $`G_{T}`$, which
+connects the Macdonald difference operators with the geometry of
+[the union correspondence](#the-geometry-the-union-correspondence).
+
+```text
+                       Macdonald pairing G_T
+                        ↗                  ↖
+          endpoint factor                  Claim K
+                    ↗                          ↖
+   signed sum over the polytope ──────────▶ K-polynomial of TC_T
+                             ambient theorem
+```
+
+**How the polytope was found.** It grew out of the hook family. Mickler's manuscript
+*Macdonald Littlewood–Richardson coefficients via congruences*
+(`hidden_structure_2/wall_factorization.tex`) studies the family ν = (2,1^k) with a kernel
+summed over the lattice points of a cone over a product of two simplices
+([below](#the-hook-flow-polytope)). On 12 December 2026 we extended his kernel to every triple
+on the same cone, with capacity s at each of the n² boxes that index the generators of the
+cone. On 13 December we wrote each
+term of the resulting sum as a sum over the lattice points of a flow polytope with fixed
+margins, and then combined these polytopes into the single polytope $`𝒫_{n,R,s}`$ described
+here. The construction is ours. A literature search found no earlier source for one polytope
+of this kind shared by all triples with the same three numbers. The arrays in Schlosser's
+explicit computation of the q,t-Littlewood–Richardson coefficients can be read as flows on a
+network, but there the parts of the partitions enter the balance conditions, so each triple
+has its own polytope. This reading of Schlosser's formula is ours. The search was not
+exhaustive and we claim no priority.
+[Where the polytope comes from](notes/inprogress/macdonald_flow_polytope/three_computations.md#2-where-the-polytope-comes-from)
+records the comparison.
+
+**The three numbers.** A column of λ is **growing** if it is longer in λ than in ν. Let n be
+the number of growing columns, $`R:=|\mu|-\mu'_1`$ the number of cells of μ outside its first
+column and $`s:=\mu'_2`$ the height of the second column of μ. For the staircase triple
+$`T_\star=((2,1),(2,1);(3,2,1))`$ they are n = 3 and R = s = 1.
+
+**The network.** The flow network has n sources $`X_1,\dots,X_n`$ and n sinks
+$`Z_1,\dots,Z_n`$, both indexed by the growing columns, and R intermediate vertices in a fixed
+order. Its forward edges are of three kinds.
+
+* **Boundary edges** go from each source to each intermediate vertex and from each
+  intermediate vertex to each sink.
+* Two **internal edges**, of types A and B, go from each intermediate vertex to each later
+  one.
+* s **direct edges** go from each source to each sink, one for each level 0 ≤ p < s. Each
+  has capacity one. A **direct slot** is one of these edges, given by its sink i, its source
+  j and its level p.
+
+A **return edge** of capacity s goes from each sink back to each source. A circulation on
+all the edges is **feasible** if it is nonnegative, balanced at every vertex and within these
+capacities. The **flow polytope** $`𝒫_{n,R,s}`$ is the set of vectors on the forward edges that
+extend to a feasible circulation. Write $`r_i`$ for the total that such a vector brings to sink
+i and $`c_j`$ for the total that leaves source j. Lean proves that a nonnegative forward
+vector, balanced at the intermediate vertices and at most one on the direct edges, lies in
+$`𝒫_{n,R,s}`$ exactly when
+
+```math
+\sum_{i\in I}r_i-\sum_{j\in J}c_j\le s\,\lvert I\rvert\,(n-\lvert J\rvert)
+```
+
+for every set I of sinks and every set J of sources. For all n, R and s, Lean also proves
+that $`𝒫_{n,R,s}`$ is a compact polytope with integral vertices and that each of its lattice
+points extends to an integral feasible circulation. The sums below count a lattice point
+once, however many circulations extend it.
+
+**The formula.** Each lattice point F has a signed weight $`W_\mu(F)`$, a rational function of
+q and t that depends on μ and on nothing else in the triple, and margins $r(F)$ and $c(F)$.
+The **cleared numerator** is
+
+```math
+𝒩_s(T)=\sum_{F}W_\mu(F)\,Z^{r(F)}X^{c(F)},
+```
+
+where F runs over the lattice points of $`𝒫_{n,R,s}`$ and the variables take their values at
+the **physical nodes**. The growing column with zero-based index a in λ, of height L in λ
+and V in ν, has the source node $X=q^{-a}t^{L}$ and the sink node $`Z=q^{a+1}t^{-V-1}`$.
+Suppose that μ is nonempty, ν ⊆ λ and |λ| = |μ| + |ν|. Lean proves
+
+```math
+G_T=E_s\,𝒩_s(T),
+```
+
+where the **endpoint factor** $`E_s`$ is a product of binomials in q and t determined by ν, λ
+and s. The identity holds whatever the Littlewood–Richardson coefficient, including zero.
+For the remaining triples Lean proves the companion statement that $`G_{T}`$ is the norm of
+$`J_\lambda`$ when μ is empty and ν = λ, and zero otherwise. For $`T_\star`$ the polytope has
+26,732 lattice points.
+
+The weights come from the operators. Solving the vertical Pieri rule for the first column of
+μ writes $`J_\mu`$, up to sign, as a combination of products $`e_{|\mu|-|\kappa|}\,g_\kappa`$,
+where κ runs over the partitions with at most R cells and at most s rows and $`g_\kappa`$ is
+the product of Macdonald's functions $`g_{\kappa_i}`$ (Macdonald, *Symmetric Functions and
+Hall Polynomials*, 2nd ed., VI (2.8)). The rows of κ give the blocks of a word in Macdonald
+difference operators. The word groups the first |κ| intermediate vertices into consecutive
+blocks of sizes $`\kappa_1,\kappa_2,\dots`$. It gives a flow the product of the weights of its
+edges and blocks, or zero if the flow uses a vertex or an internal edge that the word
+excludes. So one network serves every word, and $`W_\mu(F)`$ combines the word weights with
+the coefficients of the expansion. The proof evaluates each word by a strip shift identity
+and a clearing identity, and it does not use Claim K. Lean also proves a factorization on the
+walls. Suppose that the source nodes stay distinct and nonzero after multiplication by powers
+of t, as the physical nodes do. Where the monomial $`t^{-p}Z_iX_j`$ of a direct slot equals 1
+or q/t, the sum is a product of factors for the pairs (i, j′) and (i′, j) of a sink and a
+source, times a residual sum.
+
+**The geometry.** Put N := |λ| and k := |μ|. The
+[ambient theorem](notes/inprogress/macdonald_flow_polytope/ambient_theorem.md) embeds the
+cone $`\mathrm{TC}_{T}`$ in a representation $`𝒱_s`$ of dimension $`2N+k+n^2s`$, where $n^2s$
+is the number of direct slots. For nonempty inputs with $`c^\lambda_{\mu\nu}>0`$ it states
+
+```math
+𝒩_s(T)=q^{a(\mu)}\,t^{k(k+1)/2}\,𝒦_{𝒱_s}(\mathrm{TC}_T)(q,t^{-1}),
+```
+
+where a(μ) is the sum of the arm lengths of the cells of μ and $`𝒦_{𝒱_s}`$ is the K-polynomial
+of the cone in $`𝒱_s`$. Lean proves the ambient theorem. For the same triples it constructs
+one graded presentation of $`\mathrm{TC}_{T}`$ in $`𝒱_s`$ in which this identity, Claim K and
+$`G_{T}=E_s\,𝒩_s(T)`$ hold together. Both results use Claim K, so they are proved up to the
+two cited theorems of Haiman.
+[Three ways to compute a Macdonald pairing](notes/inprogress/macdonald_flow_polytope/three_computations.md)
+follows the staircase triple through all three computations, where the cone is the cone
+over Gr(3,6).
+
+**Resolutions.** The polytope also suggests a resolution of the cone. A **fibre** is the set
+of lattice points with given occupied direct slots and given total margins. The **flow
+resolution conjecture** says that for nonempty inputs with $`c^\lambda_{\mu\nu}>0`$, the
+coordinate ring of $`\mathrm{TC}_{T}`$ has a finite equivariant free resolution over the
+polynomial ring of $`𝒱_s`$ whose generators are assigned to fibres in the following way. For
+each fibre, the sum of $`W_\mu(F)\,Z^{r(F)}X^{c(F)}`$ over its lattice points is the
+alternating character of the generators assigned to it, times the monomial in the ambient
+theorem. The conjecture is stated in Lean. Lean derives it from the ambient theorem and two
+explicit hypotheses. The first is the graded form of Hilbert's syzygy theorem. The second
+compares the fibre sums with a formula indexed by lattice diagrams.
+[Stabilization](notes/inprogress/macdonald_flow_polytope/stabilization.md) gives written
+arguments for both. It allows identity pairs, direct summands of two free generators of equal
+shift in adjacent degrees with the identity as differential. Written proofs with exact checks
+give resolutions for every supported triple with first input $`(2,1^m)`$
+([the hook resolution](notes/inprogress/macdonald_flow_polytope/hook_resolution.md)) and
+for the staircase triple
+([the one-vertex resolution](notes/inprogress/macdonald_flow_polytope/one_vertex_resolution.md#6-lifting-to-the-three-corner-tangent-cone)).
+Constructing the differentials directly from operations on flows is open in general.
+
+The weights $`W_\mu(F)`$ are signed, so the formula does not by itself prove the positivity in
+[Conjecture 3 of Ben Dali and D'Adderio](#the-conjectures).
+[Flow polytopes and positivity](notes/inprogress/macdonald_flow_polytope/flow_polytopes_and_positivity.md)
+compares it with results on flow polytopes, chessboard complexes and Segre syzygies, and asks
+which of them could give that positivity.
+
+**The hook case.** For μ = (2,1^k), R = s = 1, so the polytope has one intermediate vertex
+and one level of direct edges. The flows through the vertex form Mickler's cone, and
+[the hook flow polytope](#the-hook-flow-polytope) studies this case through the
+triangulations of the cone.
+
+The first five results below have no admissions. The next two use Claim K and through it two
+cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
+the two explicit hypotheses above. The
+[Lean note](notes/inprogress/macdonald_flow_polytope/lean_formalization.md) gives the steps of
+the proofs.
+
+| Result | Lean |
+| --- | --- |
+| The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
+| Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
+| Pairing as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
+| The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
+| Factorization on the walls | [`MacdonaldFlow.Wall.latticeSum_factorization`](StanleyConj/MacdonaldFlowLatticeWalls.lean) |
+| Ambient theorem, with Claim K | [`MacdonaldFlow.Cone.ambientSpaceTheorem_holds`](StanleyConj/MacdonaldFlowAmbient.lean) |
+| The three identities in one presentation, with Claim K | [`MacdonaldFlow.Cone.threeEqualities_exists`](StanleyConj/MacdonaldFlowAmbient.lean) |
+| Flow resolution conjecture | [`MacdonaldFlow.Cone.FlowResolutionConjecture`](StanleyConj/MacdonaldFlowCone.lean) |
+| Flow resolution conjecture from two hypotheses | [`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`](StanleyConj/MacdonaldFlowDiagramCriterion.lean) |
+
 ## Other results proved along the way
 
 Conjectures from our papers and related work:
@@ -1720,7 +1909,8 @@ with its two cited inputs.
 
 In this section the hook is the first input, $\mu=(2,1^k)$, and λ/ν is a vertical strip in
 n columns. The pairing is symmetric in its inputs, so this is the family of
-[the matrix variety](#how-the-geometry-was-found) with the roles of μ and ν exchanged.
+[the matrix variety](#how-the-geometry-was-found) with the roles of μ and ν exchanged. It is
+the case R = s = 1 of [the flow polytope of a triple](#the-flow-polytope-of-a-triple).
 
 **How the polytope was found.** The hooks that vary with the window form an n × n matrix
 $t_{ij}=a_i+b_j$ of tropical rank one. This matrix led in two directions. The first led to
@@ -1763,7 +1953,7 @@ triangulations of $Q_G$ have the same h-vector. The lattice points (r, c) of the
 $\sum_i r_i=s$ are the lattice points of $`s\,Q_{K_{n,n}}`$.
 
 **The flow polytope.** For the hook, the
-[flow polytope](notes/inprogress/macdonald_flow_polytope/three_computations.md#2-where-the-polytope-comes-from)
+[flow polytope](#the-flow-polytope-of-a-triple)
 of the triple has one intermediate vertex. Its flows go from the n growing columns of λ, as
 sources, to the same columns, as sinks, either through the intermediate vertex or along
 direct edges of capacity one. Lean proves that its tangent cone at the origin is the
@@ -2045,6 +2235,12 @@ last column.
   (`UnionCorr.StanleySum.StanleyDegeneration`) says that the cone degenerates to Stanley
   diagrams. It remains an explicit hypothesis. Assuming it, Lean proves the expansion of
   *Revisited*, Conjecture 1.7, without its weight condition.
+* The flow resolution conjecture
+  ([`MacdonaldFlow.Cone.FlowResolutionConjecture`](StanleyConj/MacdonaldFlowCone.lean)) says
+  that the union tangent cone has a free resolution whose generators are assigned to fibres
+  of the lattice points of the flow polytope
+  ([the flow polytope of a triple](#the-flow-polytope-of-a-triple)). Lean derives it from two
+  explicit hypotheses, which have written arguments.
 * Geometric KTT factorization ([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249),
   stated from our unpublished notes) and the Jack factorization conjecture (*Revisited*,
   Conjecture 4.4) remain open.
