@@ -1,0 +1,100 @@
+# Flow polytopes and flags of the skew module
+
+**13 December 2026.** Local branch `codex/macdonald-flow-polytope`,
+starting at `fea6c790ab59fcc316ab5c3de0e27ec218065a8b`. This continues
+the [flow polytope work](../../progress/macdonald_flow_polytope.md).
+The goal is to compare the algebraic, combinatorial and geometric
+computations for arbitrary input, including multiple flags.
+This effort owns this folder, `StanleyConj/MacdonaldFlowFlags.lean`,
+its umbrella import, the two scripts in §7 of the
+[correspondence note](correspondence.md) and the local notes index.
+
+## Result at `6ab38529232e58e2a4a287f66eef26e3c634dc14`
+
+Import `StanleyConj.MacdonaldFlowFlags`. For any contained skew shape,
+`MacdonaldFlow.SkewFlag.pieriEquivFixedFlag` identifies Pieri chains
+with flags of coordinate submodules for any list of horizontal steps
+and any terminal vertical strip size. For the frame directions,
+`MacdonaldFlow.SkewFlag.card_betaEntries` counts the diagonal entries
+of the specified displacement by the two-by-two squares. These are
+Lean proofs about finite sets of cells.
+
+Sections 2–5 of the note give written proofs of the critical scheme
+comparison for arbitrary words and the complex comparisons for full
+words. At fixed skew diagram one family of complexes gives every
+pairing by (9). Each square contributes an exterior generator of
+weight one. Extract the coefficient at −1 of order the square count
+before restoring the scalar factors. The change of basis is invertible
+on the indicated first inputs. The scheme, complexes and comparison
+of characters have not been formalized in Lean.
+
+## Checks
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowFlags
+lake build
+REPLAY_MODULE=StanleyConj.MacdonaldFlowFlags lake env lean -j1 scripts/Replay.lean
+python3 -B scripts/replay.py 0 8
+bash scripts/audit.sh
+bash tools/check_layers.sh
+python3 -B scripts/sorry_report.py --strict
+~~~
+
+Both builds passed, including the umbrella. Kernel replay passed for
+the new module and for the first shard (93 of 741 modules). The
+remaining seven shards were not run. Audit and layer checks passed.
+The strict inventory reported the same 17 direct admissions, 14 cited
+and three published with our part. No new admissions were introduced.
+
+~~~sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowFlags/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in stageEquiv lowers_iff terminal_iff pieriEquivFixedFlag card_betaEntries
+do
+  printf '#print axioms MacdonaldFlow.SkewFlag.%s\n#sorry_deps MacdonaldFlow.SkewFlag.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.UnionFKTheorem/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+  echo '#print axioms UnionCorr.unionMacAll'
+  echo '#sorry_deps UnionCorr.unionMacAll'
+} | lake env lean --stdin
+~~~
+
+The five flag declarations use only `propext`, `Classical.choice` and
+`Quot.sound`. Each has an empty `#sorry_deps` list. The separate
+identification of the pairing with the signed monomial times the
+union tangent cone K-polynomial on ordinary Schur support uses Claim K.
+`UnionCorr.unionMacAll` in `StanleyConj.UnionFKTheorem` depends on
+two cited published Haiman inputs,
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
+and `UnionCorr.haiman2001_theorem_2_monomial_fibre`. Neither enters
+the proof of (9).
+
+~~~sh
+python3 -B tools/check_flow_flags.py --size 10 --steps 3 --columns 4 --evaluate 8
+python3 -B tools/check_flow_flag_pairing.py --size 9
+~~~
+
+Both exact checks passed. The first covered 2,412 skew pairs with at
+most four growing columns and up to three steps, 1,747,946 histories
+and 74,929 accepted flags. The two tangent calculations agreed at
+each flag. Of 17,364 flags for full words, 2,898 had at least one
+square and 599 had multiple squares. There were 14,261 rational
+comparisons through size eight at $(q,u)=(2,3)$, including 4,242
+for full words.
+
+At each of $(q,t)=(2,1/3)$ and $(2/5,3/4)$, the second check
+compared the flag formula with direct power-sum orthogonalization
+on all 9,284 contained triples of matching sizes with nonempty
+first input through output size nine. Of these, 2,573 had squares.
+There were 2,623 nonzero pairings, including 272 with squares.
+The check tests the extracted coefficient and the normalization.
+It does not compute the individual homology groups in (5).
+
+## Remaining comparison
+
+The algebraic expansion only determines a sum of characters.
+A resolution of the union tangent cone needs maps between the
+complexes for different words. The next step is to vary the
+commuting pair and compare the flag pushforwards on the transverse
+slice to the cyclic module graph in §7. The two-chain example in
+§6 requires retaining nonreduced structure.
