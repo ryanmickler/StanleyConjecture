@@ -80,7 +80,7 @@ and the same section lists the old and new names.
 
 - **Notes.** This folder and its entries in the
   [notes index](../../README.md).
-- **Check scripts.** In `checks/`: `check_flow_flags.py`,
+- **Check scripts.** In `checks/`: `check_hook_triangulation.py`, `check_flow_flags.py`,
   `check_flow_flag_pairing.py`, `check_flow_hook_resolution.py`,
   `check_flow_positivity.py`, `check_flow_chessboard_resolution.py` and
   `check_flow_four_columns.py`. The scripts
@@ -89,6 +89,8 @@ and the same section lists the old and new names.
   in the construction record.
 - **Lean modules**, all in `StanleyConj/`, with their imports in
   `StanleyConj.lean`.
+  - Hook polytope and Mickler's lattice sum, the 17 modules named
+    `Hook21Flow*` listed below.
   - Flags: `MacdonaldFlowFlags`.
   - The three identities and the transfer: `MacdonaldFlowThreeEqualities` and
     `MacdonaldFlowEndpointTransfer`.
@@ -1129,6 +1131,105 @@ the graded numerators for two through five columns. These computations
 check the identities in [§8](hook_resolution.md#8-verification-and-scope).
 The proof of the length bound uses cohomology. Local checks of links,
 heading targets, math delimiters and spacing passed.
+
+## Hook polytope, lattice sum and walls on 14 December 2026
+
+**Lean proofs on `codex/macdonald-flow-polytope`, kept local.** The
+[hook comparison](hook_triangulation.md) gives the arguments and the
+source labels in Mickler's `wall_factorization.tex`, Git blob
+`01e14a87271fab179fea2e302f5acce9b64ee76a`. Here k counts the ones in
+$(2,1^k)$. The new modules in `StanleyConj/` use prefix `Hook21Flow`
+and namespace `MacdonaldFlow.Hook`. They are imported by the umbrella.
+
+- `Polytope`, `Geometry` and `Tangent` give the bounded region,
+  orthant times Mickler's cone at zero, unit slice and dimensions.
+- `Triangulation`, `Staircase`, `Cancellation`, `Meszaros`, `Series` and
+  `Forest` give the integral open-face partition, the sign-reversing
+  involution, the component count and Mickler's expansion in the
+  Mészáros variables. They include the analytic series theorem and a
+  field identity for rational specialization.
+- `Charts`, `Wall`, `Pivot` and `Mixed` give the wall coefficient,
+  the cleared lattice product of `thm:gwallsub` including intersections,
+  the pivot completion and the mixed product of `eq:UnvsUall`.
+- `Weights`, `Input` and `Pairing` compute both hook words, including the
+  column correction at zero through flow. `Cone` identifies the same
+  numerator with the monomial times the K-polynomial of the actual
+  union tangent cone in the ambient presentation for a nonempty second
+  input and positive Schur coefficient.
+
+`lake build` passed with 10,466 jobs. Targeted kernel replay passed for
+all 17 new modules and the umbrella. `bash scripts/audit.sh` and
+`bash tools/check_layers.sh` passed. The strict run of
+`python3 -B scripts/sorry_report.py --strict` on the saved build log reported the existing 14 cited and
+three mixed admissions, with no new or unclassified admission.
+`python3 -B checks/check_hook_triangulation.py` reproduced the counts
+in [§7](hook_triangulation.md#7-exact-finite-check).
+Local checks of relative links, math delimiters, braces, inline lengths
+and display spacing passed.
+
+The 33 declaration checks below used `#print axioms` and `#sorry_deps`.
+The only result with a transitive admission was `exists_presentation_faces`,
+through the cited inputs
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`. The 32 other results
+use only `propext`, `Classical.choice` and `Quot.sound`.
+
+```sh
+{
+  sed '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+  for name in \
+    mem_polytope_assemble \
+    mem_flows_assemble \
+    positive_tangent \
+    region_affine_dimension \
+    mickler2026_rootPolytope_dimension \
+    mickler2026_cone_dimension \
+    Triangulation.mickler2026_open_face_lattice_partition \
+    staircase \
+    Triangulation.repeated_sum_zero \
+    Triangulation.sum_eq_faces \
+    Triangulation.bounded_eq_faces \
+    Triangulation.mickler2026_triangulation_expansion \
+    Triangulation.mickler2026_master_sum \
+    Triangulation.mickler2026_triangulation_hasSum \
+    Triangulation.mickler2026_lattice_factor_expansion \
+    Triangulation.mickler2026_wall_factorization \
+    mickler2026_lattice_wall_factorization \
+    input_hook \
+    signedWeight_hook \
+    growing_eq_lr_add_one \
+    macPair_eq_faces \
+    macPair_eq_latticeFactor \
+    pivot_dictionary \
+    macPair_eq_active \
+    faceNumerator_eq_cleared \
+    exists_presentation_faces \
+    Triangulation.mickler2026_face_independent \
+    Triangulation.mickler2026_face_components \
+    Triangulation.mickler2026_master_eq_forest_sum \
+    Triangulation.mickler2026_lattice_sum_eq_forest_sum \
+    mickler2026_mixed_lattice_product \
+    macPair_eq_mixed_active \
+    bounded_hook_wall
+  do
+    printf '#print axioms MacdonaldFlow.Hook.%s\n#sorry_deps MacdonaldFlow.Hook.%s\n' "$name" "$name"
+  done
+} | lake env lean --stdin
+
+export PATH=$HOME/.elan/bin:$PATH
+export LEAN_NUM_THREADS=1
+export LEAN_PATH=$(lake env printenv LEAN_PATH)
+for module in StanleyConj/Hook21Flow*.lean StanleyConj.lean; do
+  mod=${module%.lean}
+  REPLAY_MODULE=${mod/\//.} lean -j1 scripts/Replay.lean || exit 1
+  echo "replay $mod passed"
+done
+```
+
+The involution proves cancellation of characters. Realizing these
+cancellations by compatible maps of graded free modules remains open.
+The comparison with physical Stanley diagrams would also require the
+separate exterior factor, observer factor and residual unit.
 
 ## Blockers and pending checks
 

@@ -10,6 +10,11 @@ the first column and the second column has height $s=1$, so the flow
 polytope is $𝒫_{n,1,1}$, with one intermediate vertex and one level of
 direct slots (§3).
 
+The [comparison with Mickler's lattice sum](hook_triangulation.md)
+proves the signed character identities and the cancellation to open
+faces in Lean. Its k counts the ones in the first input. The resolution
+and the maps below remain a written proof.
+
 **Theorem.** Assume $\nu$ is nonempty. In the ambient representation
 $𝒱_1$ of the [ambient theorem, (6)](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone),
 the coordinate ring of the scheme-theoretic union tangent cone

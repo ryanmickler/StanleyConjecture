@@ -345,6 +345,14 @@ levels to Plücker averages and divided differences. The tangent cone
 in its original coordinates requires 21 collision quadrics in addition
 to the 35 Plücker equations and their 35 derivatives.
 
+For first input $(2,1^k)$, the
+[hook polytope and Mickler's lattice sum](hook_triangulation.md)
+identify the positive tangent cone of the bounded region at zero and
+give a sign-reversing involution. It expresses the full cleared
+numerator by one triangulation of Mickler's cone, including both terms
+at zero through flow. The same sum computes the K-polynomial in the
+ambient theorem under its support hypotheses.
+
 ## 3. Where K-theory enters
 
 Let Y be a torus-invariant affine cone in a representation V of the

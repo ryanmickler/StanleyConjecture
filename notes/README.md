@@ -176,6 +176,9 @@ directly from operations on flows remains open in general. The
 - [Stabilization](inprogress/macdonald_flow_polytope/stabilization.md): the reduction of the flow resolution conjecture
   to two conditions on a triple. The reduction has a Lean proof. The two conditions
   have written arguments.
+- [The hook polytope and Mickler's lattice sum](inprogress/macdonald_flow_polytope/hook_triangulation.md)
+  gives the bounded region, cancellation to open faces, wall products
+  in Mészáros variables and the pivot completion for $(2,1^k)$.
 - [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
   triple with first input $(2,1^{k-2})$. For nonempty second input, §7 proves
   Cohen–Macaulayness and gives the minimal length $n^2+k$ in the flow ambient
