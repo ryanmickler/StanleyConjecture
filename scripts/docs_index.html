@@ -1,7 +1,9 @@
 <h1 id="top">Stanley’s conjectures in Lean 4</h1>
 <p>Start with the <a href="lean:SymFun.IsMacdonaldP">monic Macdonald polynomials</a>
-  P<sub>ρ</sub>(q, t). Multiplying P<sub>ρ</sub> by the
-  <a href="lean:SymFun.macC">product of its lower hooks</a> gives the
+  P<sub>ρ</sub>(q, t). Diagrams are drawn with the longest row at the bottom. The arm a of a
+  box counts the boxes to its right and the leg ℓ counts the boxes above it. The box has the
+  Macdonald lower hook 1 − q<sup>a</sup>t<sup>ℓ+1</sup>. Multiplying P<sub>ρ</sub> by the
+  <a href="lean:SymFun.macC">product of the lower hooks of its boxes</a> gives the
   <a href="lean:SymFun.macJ">integral form</a> J<sub>ρ</sub>(q, t).
   For a triple of partitions T = (μ, ν; λ) we study the
   <a href="lean:SymFun.macPair">integral Macdonald pairing</a></p>
@@ -9,8 +11,9 @@
 <p>Homogeneity makes this zero unless the inputs and output have the same total size,
   so put N := |μ| + |ν| = |λ|. Two specializations explain why this pairing
   addresses Stanley’s questions. At q = t = 0 we get the
-  <a href="lean:lrCoeff">Schur coefficient</a> c of the triple. Near q = t = 1, set
-  q = 1 + αγ and t = 1 + γ. The coefficient of γ<sup>2N</sup> gives the
+  <a href="lean:lrCoeff">Schur coefficient</a> c of the triple, the coefficient of the Schur
+  function s<sub>λ</sub> in s<sub>μ</sub>s<sub>ν</sub>. Near q = t = 1, set
+  q = 1 + αγ and t = 1 + γ. The lowest term, the coefficient of γ<sup>2N</sup>, gives the
   <a href="lean:SymFun.jackPair">integral Jack pairing</a>. For a box with arm a and
   leg ℓ, the Jack upper hook is (a + 1)α + ℓ and the Jack lower hook is aα + ℓ + 1.</p>
 <p>Lean proves three results.</p>
@@ -29,20 +32,24 @@
     chooses the hook of each box from μ, ν and λ alone. This is stronger than the conjecture,
     which asserts only that such a product exists.</li>
 </ul>
-<p>The last two admit published theorems of Haiman, Fulton, Belkale, and Knutson, Tao and
-  Woodward. The <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">guide</a> lists every
+<p>The proofs of the last two assume five published theorems, two of Haiman and one each of
+  Fulton, Belkale, and Knutson, Tao and Woodward. Lean states these theorems and admits them
+  without proof. The <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">guide</a> lists every
   admitted result and how the library uses it.</p>
 <p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
-  in the plane. <a href="#story">How it was found</a> is a story of windows, symmetries and
-  factorization. The <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each pairing into an invariant
-  of a tangent cone of the correspondence. The Schur coefficient then selects the argument.
+  in the plane. <a href="#story">How it was found</a> describes the computations with windows,
+  symmetries and factorization that led to it. The
+  <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each pairing into an invariant
+  of a tangent cone of the correspondence. The proofs then divide according to c.
   For c = 1 the correspondence is smooth at the point indexed by T, and its normal weights give
   the single hook product in <a href="#stanley-85">Stanley 8.5</a>. For
-  <span class="formula">ν = (2, 1<sup>k</sup>)</span> with c ≥ 2, one product cannot suffice.
-  The <a href="#stanley-83">Jack proof of 8.3</a> degenerates a matrix variety. The
-  <a href="#macdonald-hooks">Macdonald proof</a> counts lattice points and gives nonnegativity
-  in both α and γ. For <a href="#shifted">shifted Jack products</a>, the input and output sizes
-  may differ. Deleting a common corner brings multiplicity one back to the ordinary problem.</p>
+  <span class="formula">ν = (2, 1<sup>k</sup>)</span> with c ≥ 2, no single hook product equals
+  the pairing. The <a href="#stanley-83">geometric proof of 8.3</a> degenerates a matrix variety
+  to a union of coordinate subspaces. The <a href="#macdonald-hooks">Macdonald proof</a> counts
+  lattice points and gives nonnegativity in both α and γ. For
+  <a href="#shifted">shifted Jack products</a>, the input and output sizes may differ. Deleting a
+  box that is removable from all three partitions reduces the case of multiplicity one to the
+  ordinary problem.</p>
 
 <nav class="internal_nav guide-nav" aria-label="Story, proof guides and references">
   <h3>The geometry</h3>
@@ -73,15 +80,19 @@
   <p><strong>Windowing.</strong> The work began with the spectral theory of the
     Nazarov–Sklyanin Lax operator, developed with Moll. It gave an identity that constrains
     Jack Littlewood–Richardson coefficients. With Alexandersson we used it to compute every
-    coefficient in which λ is the union of μ with a rectangle. We then saw that the answer
+    coefficient in which the diagram of λ is the union of the diagram of μ with a rectangle
+    (Alexandersson and Mickler, <em>New cases of the Strong Stanley Conjecture</em>,
+    arXiv:2309.13870v3). We then saw that the answer
     follows from a <a href="lean:SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing">theorem
     of Cai and Jing</a> together with a conjectural property we call windowing.</p>
   <p><strong>Factorization.</strong> The
     <a href="lean:UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn">factorization
-    theorem</a> of King, Tollu and Toumazet (KTT) was a breakthrough for us. Suppose the indices of some rows of μ, ν and λ form an
-    essential Horn triple, a condition on three sets of indices given by a Littlewood–Richardson
-    coefficient equal to one, and the chosen input rows have the same total length as the chosen
-    output rows. KTT prove that c is then the product of the coefficients of the triple formed
+    theorem</a> of King, Tollu and Toumazet (KTT; J. Combin. Theory Ser. A 116 (2009),
+    Theorem 1.4) was a breakthrough for us. For a set I = {i<sub>1</sub> &lt; ⋯ &lt; i<sub>r</sub>}
+    of row indices, let p(I) be the partition with parts i<sub>n</sub> − n. Sets I, J and K of
+    the same size form an essential Horn triple when the Schur coefficient of
+    (p(I), p(J); p(K)) is one. Suppose I, J and K are such sets of rows of μ, ν and λ, and the
+    rows in I and J have the same total length as the rows in K. KTT prove that c is then the product of the coefficients of the triple formed
     by these rows and of the triple formed by the remaining rows. A <em>window</em> of T is a
     larger triple W that reduces to T by such factorizations and by removing rows and columns
     that an input shares with the output. Windowing predicts that the coefficient of W is a
@@ -91,16 +102,20 @@
     T<sub>⋆</sub> = ((2, 1), (2, 1); (3, 2, 1)), the first triple with c &gt; 1 (here c = 2).
     For two families of windows of T<sub>⋆</sub>, we wrote the coefficient as a Stanley sum,
     an integer combination of hook products that each choose an upper or a lower hook for every
-    box. The answer has 26 terms, indexed by the vertices and edges of the Petersen graph, and
-    the automorphism group S<sub>5</sub> of the graph preserves it. Two further reflections
-    preserve the polynomial that the sum defines, which enlarges its symmetry group to
-    S<sub>6</sub> × ℤ<sub>2</sub>. This led to the Grassmannian Gr(3, 6), whose Plücker
+    box. The answer has 26 terms: a reference product, ten products obtained from it by one
+    flip, which exchanges the upper and lower hooks of a few boxes, and fifteen obtained by two
+    flips. The ten flips are the vertices of the Petersen graph, the fifteen pairs are its
+    edges, and the automorphism group S<sub>5</sub> of the graph preserves the sum. Across the
+    two families the sum is a polynomial in α and five of the hooks of the flips, which we call
+    the window polynomial. Two further reflections preserve the window polynomial, which
+    enlarges its symmetry group to S<sub>6</sub> × ℤ<sub>2</sub>. This led to the Grassmannian Gr(3, 6), whose Plücker
     coordinates are indexed by the three-element subsets of {1, …, 6}. Here S<sub>6</sub>
     permutes the six elements and ℤ<sub>2</sub> exchanges each subset with its complement. Up
-    to sign, the polynomial is the multidegree of the affine cone over Gr(3, 6), its
+    to sign, the window polynomial is the multidegree of the affine cone over Gr(3, 6), its
     equivariant cohomology class written in the torus weights.</p>
-  <p><strong>One construction.</strong> In parallel, Mickler’s pivot congruences suggested a
-    role for the torus-fixed points of Hilbert schemes of points in the plane, and since that
+  <p><strong>One construction.</strong> In parallel, the pivot congruences of Mickler,
+    <em>Congruences of shifted Jack Littlewood–Richardson coefficients</em>
+    (arXiv:2606.17822v3), suggested a role for the torus-fixed points of Hilbert schemes of points in the plane, and since that
     work we had imagined some kind of union correspondence. From June 2026 we looked for the
     same kind of structure for <span class="formula">ν = (2, 1<sup>k</sup>)</span> and found a
     matrix variety. In October 2026 we conjectured a geometric form of KTT factorization. On
@@ -108,9 +123,10 @@
     correspondence of Hilbert schemes of points. His theorem, that its class induces the
     product of symmetric functions, made it the most likely candidate: each coefficient should
     then be an invariant of the correspondence at the torus-fixed point of its triple. With it
-    these examples became one construction, the union correspondence described next. After
-    the window factor is removed, its tangent cones give the cone over Gr(3, 6) for
-    T<sub>⋆</sub> and the matrix varieties for <span class="formula">ν = (2, 1<sup>k</sup>)</span>.
+    these examples became one construction, the union correspondence described next. Up to a
+    factor of affine space, its tangent cone at T<sub>⋆</sub> is the cone over Gr(3, 6), and its
+    tangent cones for <span class="formula">ν = (2, 1<sup>k</sup>)</span> are the matrix
+    varieties.
     We stated the geometric form of KTT factorization precisely in December.
     This <a href="lean:UnionCorr.KTT.KTTStatement">geometric KTT factorization</a> is open, and
     the proofs below do not use it.</p>
@@ -130,51 +146,72 @@
     coordinates to V<sub>T</sub>, whose torus weights correspond to its upper and lower hooks.</p>
 
   <h3 id="fk">The K-theoretic Grojnowski union theorem · Why is the pairing an invariant of the cone?</h3>
-  <p>Expand classes on the Hilbert schemes in the basis of classes supported at fixed
-    points. <a href="lean:UnionCorr.toSymK">Send</a> the class of the point of ρ to a normalized
-    J<sub>ρ</sub>. The <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">K-theoretic Grojnowski union theorem</a>,
+  <p>In localized torus-equivariant K-theory, every class on the Hilbert schemes is a
+    combination of the classes of the fixed points. <a href="lean:UnionCorr.toSymK">Send</a> the
+    class of the fixed point of ρ to J<sub>ρ</sub> times
+    (−1)<sup>|ρ|</sup>q<sup>−A(ρ)</sup>t<sup>−|ρ|</sup>, where A(ρ) is the sum of the arms of
+    the boxes of ρ. After the substitution p<sub>k</sub> ↦ p<sub>k</sub>/(1 − t<sup>−k</sup>)
+    this is Haiman’s identification of the fixed-point classes with modified Macdonald
+    polynomials. The <a href="lean:UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds">K-theoretic Grojnowski union theorem</a>,
     Statement F<sub>K</sub> of our notes, says that this map turns
     <a href="lean:UnionCorr.corrProdK">convolution along 𝔏</a> into multiplication of symmetric
-    functions. The result is Grojnowski's: he announced it in homology in 1996, and this is
-    its form in equivariant K-theory. Taking one coefficient, the Macdonald pairing is, up to a sign and a monomial,
-    the equivariant K-polynomial of TC<sub>T</sub> relative to V<sub>T</sub>, evaluated at
+    functions. The result is Grojnowski's: he announced it in cohomology in 1996, and this is
+    its form in equivariant K-theory. Taking one coefficient, the Macdonald pairing is a
+    signed monomial in q and t, determined by the three partitions, times the equivariant
+    K-polynomial of TC<sub>T</sub> relative to V<sub>T</sub>, evaluated at
     (q, t<sup>−1</sup>). This holds at
     <a href="lean:UnionCorr.unionMacAll">every triple with matching sizes</a>. Off the
     correspondence the cone is empty and
     <a href="lean:UnionCorr.offUnionVanish">the pairing vanishes</a>.</p>
-  <p>The proof computes one trace in two ways. Fix a triple and let R<sub>T</sub> be the
-    local ring of 𝔏 at I<sub>T</sub>. When the two input supports collide, the ordinary
-    fibre alone can miss terms, so take the alternating torus trace on the derived fibre, the
-    groups Tor<sub>i</sub>(R<sub>T</sub>, ℂ).</p>
+  <p>The proof computes one torus character in two ways. Fix a triple and let R<sub>T</sub> be
+    the local ring of 𝔏 at I<sub>T</sub>. Take the alternating sum of the torus characters of
+    the groups Tor<sub>i</sub>(R<sub>T</sub>, ℂ), the derived fibre of 𝔏 at I<sub>T</sub>.
+    The derived fibre is needed because at I<sub>T</sub> the supports of the two inputs meet,
+    and there the ordinary fibre alone does not give the right character.</p>
   <p><strong>Resolve the local ring.</strong> A point of the isospectral Hilbert scheme is a
-    point of H<sub>n</sub> together with an ordering of its support. Haiman proved that this
-    ordered cover is <a href="lean:UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat">flat</a>.
-    On a chart where the ordered algebras are free, a Koszul complex made invariant under the
-    permutations of each input block resolves R<sub>T</sub>, also where the supports meet.</p>
-  <p><strong>Geometric side.</strong> Finite differences of the traces on successive jets give
+    point of H<sub>n</sub> together with an ordered list of the points of its support, each
+    repeated according to its multiplicity. Haiman proved that the map from it to
+    H<sub>n</sub>, the ordered cover, is
+    <a href="lean:UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat">flat</a>.
+    On an open set of Haiman’s charts where the coordinate rings of the ordered covers are free
+    modules, the invariants of a Koszul complex under the permutations of the points of each
+    input resolve R<sub>T</sub>, also where the supports meet.</p>
+  <p><strong>Geometric side.</strong> Finite differences of the characters of the successive
+    jets, the quotients by powers of the maximal ideal, give
     the <a href="lean:UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK">ratio of K-polynomials</a>
     of the tangent cone and the ambient tangent space.</p>
   <p><strong>Symmetric-function side.</strong> At I<sub>T</sub> the resolution is built from
     the fibres of the ordered cover. Hopf’s trace formula and an average over permutations of
-    the input points turn the same trace into a Hall pairing of the Frobenius series of these
-    fibres. Haiman’s <a href="lean:UnionCorr.haiman2001_theorem_2_monomial_fibre">fibre formula</a>
+    the input points turn the same character into a Hall pairing of the Frobenius series of
+    these fibres, their graded characters as representations of the symmetric groups written as
+    symmetric functions. Haiman’s <a href="lean:UnionCorr.haiman2001_theorem_2_monomial_fibre">fibre formula</a>
     identifies each series with a modified Macdonald polynomial.</p>
-  <p>Equating the two traces identifies the
-    <a href="lean:UnionCorr.coefK_eq_shiftedLR">top-degree shifted multiplication coefficient</a>.
-    The empty-input case follows from the diagonal. The
-    <a href="repo:notes/grojnowski_union/k_theoretic_union_theorem.md">proof of the comparison</a> explains the
-    two cited inputs. We use this calculation twice in 8.5, first to locate the monomial point
-    and then to evaluate the linear cone there.</p>
+  <p>Equating the two characters shows that the coefficient read from the tangent cone equals
+    the coefficient of J<sub>λ</sub> in J<sub>μ</sub>J<sub>ν</sub>. Lean computes the latter as
+    the <a href="lean:UnionCorr.coefK_eq_shiftedLR">top-degree coefficient of a product of shifted
+    integral Macdonald functions</a>. When an input is empty, a direct calculation on the
+    diagonal gives the same answer on both sides. The
+    <a href="repo:notes/grojnowski_union/k_theoretic_union_theorem.md">note on the theorem</a>
+    explains the two cited inputs. The proof of 8.5 uses this result twice, first to show that
+    I<sub>T</sub> lies on 𝔏 and then to compute the pairing from the linear tangent cone
+    there.</p>
 
   <h3>The Jack comparison · Change the basis before localizing</h3>
-  <p>Start instead with classes of stratum closures indexed by partitions.
-    In this basis the admitted product formula gives binomial factors for merging
-    equal parts. The normalization of the power sums absorbs these factors and
+  <p>The cohomological form of Grojnowski’s theorem, which we call the Grojnowski union
+    theorem (Statement F of our notes), uses another basis. For a partition d, the stratum of
+    H<sub>n</sub> indexed by d consists of the subschemes whose support points have
+    multiplicities d. Costello and Grojnowski (arXiv:math/0310189v1, Theorem 6.1.2) state that
+    the product of the classes of two stratum closures is the class for the merged partition
+    times binomial coefficients for merging equal parts. Sending the power sum p<sub>d</sub> to
+    the class of its stratum closure times the factorials of the multiplicities of the parts of
+    d absorbs these factors and
     <a href="lean:UnionCorr.statementFPsi">identifies multiplication with convolution</a>.
-    The admitted fixed-point identity identifies the image of each integral Jack polynomial
-    after the appropriate twist. Localizing the product and cancelling the ambient tangent
+    Nakajima’s fixed-point formula (arXiv:1401.6782v1, Theorem 3.18) identifies the image of
+    each integral Jack polynomial, up to sign and an automorphism of the symmetric functions,
+    with the class of a fixed point. Localizing the product and cancelling the ambient tangent
     factor gives <a href="lean:UnionCorr.unionJack">the Jack pairing as a signed multidegree</a>
-    of TC<sub>T</sub>. Both admissions include arguments from the union note.</p>
+    of TC<sub>T</sub>. Lean admits both published results in our translation, which uses
+    arguments from our union note.</p>
 </section>
 
 <section>
@@ -188,9 +225,11 @@
     <span class="formula">1 − q<sup>a+1</sup>t<sup>ℓ</sup></span> and the
     <a href="lean:SymFun.macLower">lower hook</a> is
     <span class="formula">1 − q<sup>a</sup>t<sup>ℓ+1</sup></span>.
-    Keeping q and t independent lets us recover the hook counts by inversion. The conjecture
-    asks only that some such product exist. Our proof also <a href="#canonical">constructs
-    it</a>.</p>
+    Keeping q and t independent lets us recover the hook counts by inversion. A Stanley
+    diagram of T makes a hook choice, L or U, at each box of μ, ν and λ. Its value is the product of one
+    factor per box: the lower hook for L and the upper hook for U on the inputs, and the
+    opposite choice on the output. The conjecture asks only that some diagram have the pairing
+    as its value. Our proof also <a href="#canonical">constructs one</a>.</p>
 
   <h3>Reduce the product to a smoothness statement</h3>
   <p>Why must I<sub>T</sub> lie on the union correspondence?
@@ -207,44 +246,56 @@
     <a href="lean:UnionCorr.StanleySmooth.statementS_holds">smoothness when c = 1</a>.</p>
 
   <h3 id="smoothness">How a failure of smoothness would give a smaller counterexample</h3>
-  <p>The ambient tangent space has dimension 4N and a nondegenerate alternating trace form.
+  <p>The ambient tangent space V<sub>T</sub> has dimension 4N. In Haiman’s chart of
+    H<sub>n</sub>, write X and Y for the matrices of multiplication by x and y on the
+    quotient. The form tr(dX ∧ dY) is the symplectic form of H<sub>n</sub>, and V<sub>T</sub>
+    has the symplectic form given by the forms of the two inputs minus the form of the output.
     If this form vanishes on the tangent space to the correspondence, that space has
     dimension at most 2N. The <a href="lean:UnionCorr.StanleySmooth.unionDimLowerBound">local dimension</a>
     is at least 2N. Equality forces smoothness. The
     <a href="lean:UnionCorr.StanleySmooth.smoothAtDim_iff_tanAt_isotropic">tangent criterion</a>
     therefore reduces everything to ruling out two tangent vectors with nonzero pairing.</p>
   <p>A nonempty monomial subscheme is supported at the origin, so there is no smaller support to
-    which we can immediately apply induction. The key is to
-    <a href="lean:UnionCorr.StanleySmooth.Horn.fixed_conclusion">strengthen the induction hypothesis</a>.
+    which we can immediately apply induction. The proof therefore
+    <a href="lean:UnionCorr.StanleySmooth.Horn.fixed_conclusion">strengthens the induction hypothesis</a>.
     Allow every point in the chart fixed by scaling the first coordinate. Such a point
-    can have support at several heights on the second axis. We prove positivity of the
-    chart’s Schur coefficient and, when it is one, vanishing of the form on the
-    <em>full</em> tangent space.</p>
+    can have support at several heights on the second axis. For the triple T of the chart, we
+    prove that c is positive and that, when c = 1, the form vanishes on the <em>full</em>
+    tangent space of 𝔏 at every such point.</p>
   <p><strong>First handle separated support.</strong> Split the support into two nonempty
     groups. The local union problem <a href="lean:UnionCorr.StanleySmooth.Horn.of_split">splits into two smaller ones</a>,
     and their tangent pairings add. Induction gives two positive coefficients.
     Each counts <a href="lean:SchurFacts.lrCoeff_eq_card_tableaux">LR tableaux</a>.
-    The original diagrams are row unions of the smaller diagrams, so the
+    The rows of each original partition are the rows of the two smaller ones together, so the
     <a href="lean:UnionCorr.StanleySmooth.Horn.gutschwager2011_lem_3_1_row_union">row-union inequality</a>
-    bounds each coefficient by c. Since c = 1, both equal one. Both tangent
+    of Gutschwager (<em>Generalised stretched Littlewood–Richardson coefficients</em>,
+    arXiv:0904.4778v3, Lemma 3.1) bounds each coefficient by c. Since c = 1, both equal one. Both tangent
     pairings therefore vanish. We have settled every split point of this size before
     treating the origin.</p>
-  <p><strong>Now force a separation.</strong> An empty input gives a diagonal. Otherwise a
+  <p><strong>Now force a separation.</strong> If an input is empty, 𝔏 is the diagonal and is
+    smooth. Otherwise use the Horn inequalities. For sets I, J and K of row indices with
+    positive Schur coefficient of (p(I), p(J); p(K)), the rows of λ in K have total length at
+    most that of the rows of μ in I and of ν in J. The inequality is tight when equality
+    holds. A
     <a href="lean:UnionCorr.StanleySmooth.Horn.detecting_or_transpose">tight Horn inequality</a>,
     after transposing all three partitions if necessary, detects an infinitesimal motion
     that translates the inputs in opposite directions while keeping their weighted center fixed. Differentiating the corresponding equation shows that
     <a href="lean:UnionCorr.StanleySmooth.Horn.obstruction_or_transpose">this translation is not tangent</a>.
     A defining equation with that nonzero derivative yields a
     <a href="lean:UnionCorr.StanleySmooth.Horn.separating_field">polynomial vector field</a>
-    that preserves the fixed locus and changes the relative trace.</p>
+    that preserves the fixed locus and changes the relative trace. With a = |μ| and
+    b = |ν|, the relative trace is b s<sub>μ</sub> − a s<sub>ν</sub>, where s<sub>μ</sub> and
+    s<sub>ν</sub> are the traces of multiplication by y on the two input quotients.</p>
   <details>
     <summary>Why must some tight inequality detect the translation?</summary>
     <p>Failure in both orientations would allow
       <a href="lean:UnionCorr.StanleySmooth.Horn.exists_opposite">opposite perturbations</a>
       of the inputs in both the row and column directions. They give two transverse
-      flag configurations for the same dilated triple. Stretching and conjugation
-      preserve multiplicity one, so the relevant space of sections is one-dimensional.
-      Its nonzero sections are proportional. This lets us
+      flag configurations for the same dilated triple. Stretching the triple preserves
+      multiplicity one (Knutson, Tao and Woodward), and Belkale (arXiv:math/0511664v1, §3.5)
+      gives a space of invariant sections whose dimension is the Schur coefficient and whose
+      sections detect transversality. Here that space is one-dimensional, so its nonzero
+      sections are proportional. This lets us
       <a href="lean:UnionCorr.StanleySmooth.Horn.Flags.recombines_of_one">exchange the two lists of bases</a>
       while retaining transversality.</p>
     <p>In the mixed configuration, restrict the linear tests to one rectangular block.
@@ -265,13 +316,13 @@
   <p>The linear cone gives the Macdonald product
     <a href="lean:UnionCorr.StanleySmooth.macPair_eq_monomial_value">up to a signed monomial</a>
     ±q<sup>i</sup>t<sup>j</sup>. Two properties of the pairing remove the sign and the monomial.</p>
-  <p><strong>Inversion.</strong> Inverting q and t multiplies the pairing by a signed monomial
-    κ<sub>T</sub> that depends only on the three partitions. This is the
+  <p><strong>Inversion.</strong> Inverting q and t multiplies the pairing by a monomial
+    κ<sub>T</sub> in q and t that depends only on the three partitions. This is the
     <a href="lean:SymFun.macPair_map_inversion">inversion identity</a>, from Macdonald’s
     book, VI (8.5). Inversion also multiplies each hook by a signed monomial, and the monomials
     of the upper and lower hooks of one box differ by the factor t/q. The diagram value is
     therefore multiplied by κ<sub>T</sub> (t/q)<sup>−w</sup>, where w is the diagram weight,
-    the number of lower labels on the inputs minus the number on the output. Comparing the
+    the number of L hook choices on the inputs minus the number on the output. Comparing the
     two sides
     <a href="lean:UnionCorr.StanleySmooth.monomial_value_count">forces j = −i</a> and makes the
     diagram weight equal to 2i.</p>
@@ -280,8 +331,8 @@
     q = t it is 1, which forces the positive sign. On the line q = 2t it is 2<sup>i</sup>, which
     <a href="lean:UnionCorr.StanleySmooth.macPair_eq_sign_mul_value_of_monomial">forces i = 0</a>.</p>
   <p><a href="lean:StanleyDiagram.weight">Weight zero</a> means that the two inputs together
-    have as many lower labels as the output. Evaluating the integral pairing
-    <a href="lean:StanleyDiagram.value">reverses the output labels</a>, so exactly N lower
+    have as many L hook choices as the output. Evaluating the integral pairing
+    <a href="lean:StanleyDiagram.value">reverses the hook choices on the output</a>, so exactly N lower
     and N upper factors occur. Substitute q = 1 + αγ and t = 1 + γ. Divide each hook by 1 − t.
     The upper and lower hooks tend to (a + 1)α + ℓ and aα + ℓ + 1, respectively.
     The total divisor is γ<sup>2N</sup>, so the <a href="lean:JackLimit.macPair_limit">pairing</a>
@@ -296,16 +347,18 @@
     <a href="lean:UnionCorr.StanleySmooth.canonical_arm_leg_counts">how many lower hooks</a>
     occur in each class, but exchanging equal factors can hide their positions.
     The <a href="lean:UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula">honeycomb rule</a>
-    turns the choice into linear algebra. Boundary cuts compute
-    <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.space_eq">relations among row coordinates</a>
-    recursively. For each arm and leg, scan μ, ν and λ in order, from the bottom up.
-    In the quotient by those relations, select a lower product hook exactly when the
-    next row vector increases the rank. The relation space is independent of the cuts,
-    so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same labelled diagram</a>.
+    turns the choice into linear algebra. Fix an arm and a leg. Take one coordinate for each row
+    of μ, ν and λ, and compute a space of
+    <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.space_eq">relations among these row coordinates</a>
+    recursively, by cutting the rigid Knutson–Tao honeycomb of T into smaller triples. Scan the
+    boxes with this arm and leg in μ, then ν, then λ, each from the bottom up. In the quotient
+    by the relations, a box gets the lower hook in the product exactly when the coordinate of
+    its row is not in the span of the coordinates already scanned. The relation space is independent of the cuts,
+    so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same diagram</a>.
     <a href="../stanley_honeycomb_explorer.html">Follow the rank calculation</a>.</p>
   <p class="status">The proof admits two theorems of Haiman, which enter
-    the K-theoretic Grojnowski union theorem, and published results of Fulton on Horn inequalities, Belkale on
-    flag sections, and Knutson, Tao and Woodward on stretching. See the
+    the K-theoretic Grojnowski union theorem, and published results of Fulton on Horn
+    inequalities, Belkale on invariant sections, and Knutson, Tao and Woodward on stretching. See the
     <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">guide to Conjecture 8.5</a>.</p>
 </section>
 
@@ -314,12 +367,16 @@
   <p><a href="lean:stanley1989_conj_8_3_nonnegativity">Conjecture 8.3</a> asks whether the
     Jack pairing has nonnegative integer coefficients in α. When c = 1 this
     follows from 8.5 because every Jack hook has nonnegative coefficients.
-    The <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
-    allows any μ and λ and every k ≥ 0. It uses no admissions. For c &gt; 1,
-    <a href="lean:SymFun.jack_nonneg_of_bdd">setting γ = 0</a> in the normalized
-    Macdonald expansion proves the Jack result. Double Pieri gives the other cases.
-    Its difficulty is already visible for
-    μ = ν = (2, 1) and λ = (3, 2, 1). Here c = 2. A single hook product cannot work,
+    Lean proves the case <span class="formula">ν = (2, 1<sup>k</sup>)</span> in two ways. The
+    <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
+    allows any μ and λ and every k ≥ 0, and uses no admitted results. For c &gt; 1,
+    <a href="lean:SymFun.jack_nonneg_of_bdd">setting γ = 0</a> in the
+    <a href="#macdonald-hooks">Macdonald theorem</a> proves the Jack result. Two applications of
+    the vertical Pieri rule, which we call double Pieri, give the cases with c ≤ 1. An
+    independent geometric proof of the case c &gt; 1, through a matrix variety, is described
+    <a href="#positivity">below</a> and admits five published results.
+    The difficulty of the case c &gt; 1 is already visible for
+    T<sub>⋆</sub> = ((2, 1), (2, 1); (3, 2, 1)). Here c = 2. A single hook product cannot work,
     since at <a href="lean:UnionCorr.StanleySum.jackAtOne_holds">α = 1</a> it would give
     the ordinary hook product only once, whereas the pairing gives twice that product.</p>
 
@@ -329,8 +386,9 @@
     <a href="lean:macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds">Macdonald’s vertical Pieri rule, VI (6.24)(iv)</a>,
     multiplying by this polynomial adds r boxes in distinct rows.
     In particular, adding one box to a column of length k + 1 produces just two
-    shapes. The hook has coefficient one. Subtract the longer column to
-    <a href="lean:UnionCorr.Hook21Mac.macP_hook21">isolate the hook</a>.</p>
+    shapes, (2, 1<sup>k</sup>) with coefficient one and the column of length k + 2. Subtract
+    the longer column to <a href="lean:UnionCorr.Hook21Mac.macP_hook21">isolate
+    P<sub>(2, 1<sup>k</sup>)</sub></a>.</p>
   <p class="guide-formula">
     <span class="formula">P<sub>(2, 1<sup>k</sup>)</sub> = P<sub>1</sub> P<sub>1<sup>k+1</sup></sub></span>
     <span class="formula">− c<sub>k</sub>(q, t) P<sub>1<sup>k+2</sup></sub>,</span>
@@ -374,16 +432,18 @@
     multidegree of the union tangent cone. This is a polynomial in the torus weights.
     It lets us separate the dependence on the gaps between columns from a calculation
     common to every strip with n columns.</p>
-  <p>The <a href="lean:UnionCorr.WGA.windowGermTCw">window germ theorem</a> replaces the
-    tangent cone of 𝔏 by the tangent cone of a smaller variety, after adjoining free
-    coordinates. For this family the smaller cone has a
+  <p>The <a href="lean:UnionCorr.WGA.windowGermTCw">window germ theorem</a> of our notes shows
+    that the tangent cone of 𝔏 at I<sub>T</sub> is the product of an affine space with the
+    tangent cone of a smaller variety. For this family the smaller cone has a
     <a href="lean:UnionCorr.KTT.hookModel">matrix model</a>.
     A <a href="lean:UnionCorr.Zeta.schurTCw">Schur complement</a> reduces the matrix size
     from k + 2 to n. The matching free weights cancel in the
     <a href="lean:UnionCorr.Zeta.classStrip_of">class calculation</a>.
     The remaining weights give two explicit hook products, the
-    <a href="lean:UnionCorr.Zeta.Assembly.isNat_extProdJ">exterior factor</a> and the
-    <a href="lean:UnionCorr.Zeta.Assembly.isNat_obsJ">observer factor</a>. Thus the <a href="lean:UnionCorr.Zeta.jackLink">factorization</a> is</p>
+    <a href="lean:UnionCorr.Zeta.Assembly.isNat_extProdJ">exterior factor</a>, a product of
+    hooks of the boxes outside a set of core boxes in the rows and columns that meet the strip,
+    and the <a href="lean:UnionCorr.Zeta.Assembly.isNat_obsJ">observer factor</a>, α times the
+    lower hooks of n − 3 boxes in the first column of ν. Thus the <a href="lean:UnionCorr.Zeta.jackLink">factorization</a> is</p>
   <p class="guide-formula">Jack pairing = exterior factor × observer factor × specialized signed multidegree.</p>
   <p>The first two factors have nonnegative coefficients. The last one comes from
     a <a href="lean:UnionCorr.Zeta.tcYClass">single matrix variety</a> for each n.
@@ -392,12 +452,13 @@
     each coordinate subspace. Bounds for the <a href="lean:Geo.dimP_plus">positive</a>
     and <a href="lean:Geo.dimP_minus">negative</a> slices force their dimensions to add up
     to the dimension of the variety.</p>
-  <p>That equality is decisive. In a
+  <p>By this equality, in a
     <a href="lean:Geo.degeneration_nonneg">degeneration to products</a>, every component
-    of largest dimension must be a product of components of the two slices.
+    of largest dimension is a product of components of the two slices.
     Every summand therefore contains the same number of negative weights. One common sign
-    removes all the minus signs. Additivity and positivity of multidegrees now give a
-    <a href="lean:Geo.classP_nonneg">sum of products of lattice hooks with natural coefficients</a>.</p>
+    removes all the minus signs. Additivity and positivity of multidegrees give a
+    <a href="lean:Geo.classP_nonneg">sum of products of lattice hooks with natural coefficients</a>,
+    where the lattice hooks are the torus weights of the matrix coordinates.</p>
   <details>
     <summary>How does the matrix class agree with the explicit hook formula?</summary>
     <p>After correcting the sign, compare the two polynomials on hyperplanes where
@@ -410,10 +471,12 @@
   </details>
   <p>Finally, <a href="lean:UnionCorr.Zeta.classPReversal">reversal symmetry</a> lets us use
     the strip coordinates. Each lattice hook then becomes a linear polynomial in α
-    whose coefficients are <a href="lean:UnionCorr.Zeta.gapNonneg">nonnegative gap counts</a>.
+    whose coefficients are <a href="lean:UnionCorr.Zeta.gapNonneg">nonnegative gap counts</a>,
+    numbers of boxes determined by the gaps between the columns of the strip.
     This proves <a href="lean:UnionCorr.Zeta.Assembly.isNat_PCat">nonnegativity of the remaining factor</a>,
     which completes the <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds">geometric case</a>.
-    The five cases exhaust the possibilities for the hook family.</p>
+    With the domino, the other shapes that are not vertical strips, and vertical strips in one
+    and in two columns, this completes the five cases of the hook family.</p>
   <p class="status">The independent <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">geometric proof</a>
     admits two results of Knutson and Miller on multidegrees. It also admits three published
     results in our translation: Gangopadhyay, Rasul and Sebastian on nested charts, Costello
@@ -432,8 +495,9 @@
   <p class="guide-formula">G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup>.</p>
   <p>Even polynomiality requires two cancellations.</p>
   <p><strong>Remove negative powers of q and t.</strong> The product of the two inputs
-    belongs to a <a href="lean:MacCongruence.macJ_isLaurent">Laurent lattice</a> and the output
-    to its <a href="lean:MacCongruence.macJ_isDualLaurent">dual</a>. Their pairing can therefore
+    belongs to the <a href="lean:MacCongruence.macJ_isLaurent">Laurent lattice</a>, the
+    symmetric functions whose power-sum coefficients lie in ℚ[q<sup>±1</sup>, t<sup>±1</sup>],
+    and the output to its <a href="lean:MacCongruence.macJ_isDualLaurent">dual lattice</a>. Their pairing can therefore
     have only powers of q and t in the denominator. Regularity at the origin rules out
     both poles. This gives an <a href="lean:SymFun.macPair_is_polynomial">ordinary polynomial</a>.</p>
   <p><strong>Remove the power of γ.</strong> After substitution, the same Jack limit
@@ -457,21 +521,22 @@
   <h3 id="linear">What does the Jack pairing determine beyond the constant term?</h3>
   <p>For a matching triple, write g<sub>i</sub> for the coefficient of α<sup>i</sup> in
     the Jack pairing and h<sub>i</sub> for the coefficient of α<sup>i</sup>γ in
-    the normalized Macdonald pairing. Let A be N plus the sum of the arm lengths in
-    all three diagrams, and B be N plus the sum of the leg lengths. The
+    the normalized Macdonald pairing. Let A<sub>T</sub> be N plus the sum of the arm lengths in
+    all three diagrams, and B<sub>T</sub> be N plus the sum of the leg lengths. The
     <a href="lean:SymFun.macPair_map_inversion">inversion identity</a> gives</p>
-  <p class="guide-formula">G<sub>T</sub>(q, t) = q<sup>A</sup>t<sup>B</sup>
+  <p class="guide-formula">G<sub>T</sub>(q, t) = q<sup>A<sub>T</sub></sup>t<sup>B<sub>T</sub></sup>
     G<sub>T</sub>(q<sup>−1</sup>, t<sup>−1</sup>).</p>
   <p>Expand about (1, 1). The first possible total degree is 2N. In degree 2N + 1,
     inversion changes the sign of the unknown term. The only other contribution comes
     from multiplying the degree 2N part by a linear term. Comparing coefficients gives</p>
-  <p class="guide-formula"><span class="formula">2h<sub>i</sub> = (A − i + 1)g<sub>i−1</sub></span>
-    <span class="formula">+ (B − 2N + i)g<sub>i</sub>.</span></p>
-  <p>Take missing coefficients to be zero. Inversion bounds the q and t degrees by A and B,
+  <p class="guide-formula"><span class="formula">2h<sub>i</sub> = (A<sub>T</sub> − i + 1)g<sub>i−1</sub></span>
+    <span class="formula">+ (B<sub>T</sub> − 2N + i)g<sub>i</sub>.</span></p>
+  <p>Take missing coefficients to be zero. Inversion bounds the q and t degrees by
+    A<sub>T</sub> and B<sub>T</sub>,
     so each multiplier is nonnegative whenever its coefficient is nonzero. Thus Stanley
     8.3 for a triple implies nonnegativity through the linear term in γ.
     For μ = (1), ν = (2) and λ = (2, 1), the Jack pairing is 4α<sup>3</sup> + 2α<sup>4</sup>.
-    Here N = 3, A = 5 and B = 4. At i = 4 we get 2h<sub>4</sub> = 2 · 4 + 2 · 2,
+    Here N = 3, A<sub>T</sub> = 5 and B<sub>T</sub> = 4. At i = 4 we get 2h<sub>4</sub> = 2 · 4 + 2 · 2,
     giving the coefficient 6 of α<sup>4</sup>γ.</p>
   <p>In degree 2N + 2 the sign is positive again and the unknown terms cancel from
     the comparison. The first-order formula is a <a href="repo:notes/hook_family/examples.md#what-the-jack-term-determines">written
@@ -499,12 +564,12 @@
     The <a href="repo:notes/hook_family/examples.md#what-changes-in-the-full-numerator">example
     of two planes meeting at the origin</a> shows how subtracting their overlap
     can introduce a negative quadratic term.</p>
-  <p><strong>Separate the physical hooks.</strong> Keep q and t independent in
+  <p><strong>Separate the hooks of the boxes.</strong> Keep q and t independent in
     <a href="lean:UnionCorr.Hook21Mac.macPair_hook21_eq_window">double Pieri</a>.
     The exterior factor and the observer factor together account for 2N − n² − 1
-    hooks of the three diagrams. Put m := n − 1. The remaining window is the
-    residual unit −(t/q)<sup>−m</sup> times the active factor. We expand these
-    two factors together as a <a href="lean:UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries">path series
+    of the hooks of the boxes of the three diagrams. Put m := n − 1. The remaining factor,
+    which Lean calls the window, is −(t/q)<sup>−m</sup> times a rational function of the
+    hooks that meet the strip, the active factor. We expand the two together as a <a href="lean:UnionCorr.Zeta.HookFan.PMacF_eq_pathSeries">path series
     times binomials</a>.</p>
   <p><strong>Count each lattice point once.</strong> The two exponents in a point’s
     weight are linear on each cone of a common subdivision. A small generic displacement
@@ -534,9 +599,13 @@
 
 <section>
   <h2 id="shifted">Shifted Jack products · Why can the sizes differ?</h2>
-  <p>A shifted Jack function has lower-degree terms. In the
+  <p>The integral shifted Jack function J<sup>#</sup><sub>λ</sub> is the interpolation
+    polynomial of Knop and Sahi, and of Okounkov and Olshanski, whose top-degree part is
+    J<sub>λ</sub>. It vanishes at every partition ρ ≠ λ with |ρ| ≤ |λ|, and unlike
+    J<sub>λ</sub> it has terms of lower degree. In the
     <a href="lean:ShiftedJack.shiftedJ_mul">product of two integral shifted functions</a>,
-    multiply the coefficient of the output by its squared norm j<sub>λ</sub>.
+    multiply the coefficient of J<sup>#</sup><sub>λ</sub> by the norm
+    j<sub>λ</sub> = ⟨J<sub>λ</sub>, J<sub>λ</sub>⟩<sub>α</sub>.
     Write <a href="lean:ShiftedJack.pairing">G<sup>#</sup></a> for this pairing
     and d := |μ| + |ν| − |λ| for the size defect. Above the product degree the
     <a href="lean:ShiftedJack.pairing_eq_zero_of_size_lt">pairing vanishes</a>.
@@ -562,9 +631,10 @@
   <p><a href="lean:ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds">Alexandersson–Mickler,
     Conjecture 4.1</a> assumes that the
     <a href="lean:ShiftedJack.Molev.shiftedLR">monic shifted Schur coefficient</a>
-    is one. Molev’s barred tableaux force <a href="lean:ShiftedJack.Molev.defect">d to be zero or one</a>.
+    is one, and says that G<sup>#</sup> is then a product of one Jack hook for each box of
+    μ, ν and λ, with |λ| upper hooks. Molev’s barred tableaux force <a href="lean:ShiftedJack.Molev.defect">d to be zero or one</a>.
     In defect zero, ordinary 8.5 applies. In defect one, there is a
-    <a href="lean:ShiftedJack.Molev.strict_iff">unique common removable corner</a>.
+    <a href="lean:ShiftedJack.Molev.strict_iff">unique box removable from all three partitions</a>.
     Deleting it in all three shapes removes two input boxes and one output box.
     The sizes now match, and the <a href="lean:ShiftedJack.Molev.deletion">tableau deletion</a>
     gives ordinary Schur coefficient one.</p>
@@ -600,12 +670,12 @@
     replaces those dimension calculations by a sufficient inequality on torus ranks.
     Given the cone comparison, grading and chamber hypotheses, one still has to fix
     the overall sign. <a href="lean:UnionCorr.StanleySum.jackAtOne_holds">Evaluation at α = 1</a>
-    does this when the Schur coefficient is nonnegative.
+    does this, since there the pairing is c times a product of positive numbers.
     The <a href="repo:notes/geometric_symmetries/orbit_rank.md">rank argument</a> explains the hypotheses.</p>
   <p><strong>Can we compute the product without the smoothness proof?</strong>
     For the union of μ with a rectangle, remove common initial rows and columns by
-    vertical Pieri induction. <a href="lean:SymFun.JackWindow.coefficient_crop">Windowing</a>
-    factors the multiplication coefficient into an exterior hook ratio and a coefficient
+    vertical Pieri induction. <a href="lean:SymFun.JackWindow.coefficient_crop">Windowing</a>,
+    which Lean proves in this case, factors the multiplication coefficient into an exterior hook ratio and a coefficient
     with rectangular output. The <a href="lean:SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing">Cai–Jing formula</a>
     evaluates the smaller problem. Restoring the exterior hooks gives the
     <a href="lean:SymFun.AlexanderssonMickler.alexandersson_mickler_2309_13870v3_thm_1_7_rectangular_union">Alexandersson–Mickler diagram</a>.</p>
@@ -615,8 +685,9 @@
     The <a href="lean:MacStanleySums.C2.phiPetersen_represents">Macdonald sum</a>
     introduces a parameter s by t = s²q and uses Laurent coefficients. The
     <a href="lean:MacStanleySums.C2.jackPair_eq_petersenJackValue">Jack sum</a> uses the same diagrams.
-    This checks the base triple. The <a href="repo:HIGHLIGHTS.md#micklers-26-term-petersen-sum">general window identity</a>
-    remains open.</p>
+    This verifies the sum at T<sub>⋆</sub> itself. The
+    <a href="repo:HIGHLIGHTS.md#micklers-26-term-petersen-sum">identity for the two families of
+    windows</a> remains open.</p>
 </section>
 <footer><a href="#top">Back to top</a> · <a href="repo:HIGHLIGHTS.md">The guide</a> ·
   <a href="repo:README.md">Project overview</a> ·

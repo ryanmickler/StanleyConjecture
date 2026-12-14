@@ -8,7 +8,8 @@ symmetric functions, numbered 8.3 and 8.5 in his paper. Ben Dali and D'Adderio l
 proposed a Macdonald form of Conjecture 8.3. This repository formalizes in Lean 4 our work
 on these conjectures. The [guide](HIGHLIGHTS.md) explains the proofs and how the geometry
 behind them was found, and describes the other results proved along the way, among them
-the shifted analogue of Conjecture 8.5.
+the analogue of Conjecture 8.5 for shifted Jack functions conjectured by Alexandersson and
+Mickler.
 
 ## What Lean proves
 
@@ -26,11 +27,12 @@ $\lambda$, with no admitted results
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19))
-is a Macdonald form of Conjecture 8.3. Divide each integral Macdonald polynomial by
-$(1-t)^{|\lambda|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that
-the pairing of the normalized polynomials is a polynomial in $\alpha$ and $\gamma$ with
-nonnegative integer coefficients. Its constant term in $\gamma$ is $g_{\mu\nu;\lambda}$.
-Lean proves the conjecture when $\nu=(2,1^k)$, up to five published theorems
+is a Macdonald form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$
+by $(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that
+the Macdonald pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
+polynomials is a polynomial in $\alpha$ and $\gamma$ with nonnegative integer coefficients.
+Its constant term in $\gamma$ is $g_{\mu\nu;\lambda}$. Lean proves the conjecture when
+$\nu=(2,1^k)$, assuming five published theorems
 (`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
 
 **Stanley's Conjecture 8.5** ([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36))
@@ -39,18 +41,23 @@ functions is one. A box with arm $a$ and leg $\ell$ has the upper hook $(a+1)\al
 and the lower hook $a\alpha+\ell+1$. The conjecture says that if $c^\lambda_{\mu\nu}=1$,
 then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of $\mu$, $\nu$ and
 $\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves it for all such
-triples, up to the same five published theorems
+triples, assuming the same five published theorems
 (`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`). The proof also
-constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, an explicit rule chooses the
-upper or the lower hook of each box, and Lean proves that the resulting product equals both
-$g_{\mu\nu;\lambda}$ and its Macdonald analogue
+constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from
+Knutson–Tao honeycombs, which the guide calls the
+[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the lower
+hook of each box. Lean proves that the product of the chosen hooks equals
+$g_{\mu\nu;\lambda}$. The same choice of Macdonald hooks $1-q^{a+1}t^{\ell}$ and
+$1-q^{a}t^{\ell+1}$ gives the Macdonald pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture 8.5,
 which asserts only that such a product exists.
 
 The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
-and of Knutson, Tao and Woodward. They are stated in Lean and admitted without a Lean
-proof. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its
-source. The library declares no axioms.
+and of Knutson, Tao and Woodward. They are stated in Lean and admitted, that is, assumed
+without a Lean proof by `sorry`. The guide
+[lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart
+from these admissions the proofs use only Lean's standard axioms. The library declares no
+axioms of its own.
 
 ## Building
 
@@ -98,8 +105,9 @@ and OpenAI's GPT models (GPT-5 through GPT-6.3) have been used for mathematical 
 writing, and automated formalization in Lean.
 
 * GPT Astra 6.2 and Claude Opus 5.5 found the proof of
-  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved), the smoothness theorem behind
-  Conjecture 8.5.
+  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). It says that the union correspondence is
+  smooth at the torus-fixed point of each triple with $c^\lambda_{\mu\nu}=1$, and the proof
+  of Conjecture 8.5 rests on it.
 * AI found the proof in our notes of
   [the K-theoretic form of Grojnowski's union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem) (Statement F_K),
   which expresses the Macdonald pairing through a tangent cone. The result is Grojnowski's.
@@ -107,7 +115,7 @@ writing, and automated formalization in Lean.
   ([the canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram)) was found
   together with AI, after we suggested Knutson–Tao honeycombs.
 * AI found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$, building
-  on that joint work.
+  on the work we had done together with AI.
 
 ## Citing
 
