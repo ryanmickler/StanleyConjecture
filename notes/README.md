@@ -5,7 +5,12 @@
 Start with [Three ways to compute a Macdonald pairing](inprogress/flow-geometry/guide.md).
 Its diagrams follow the three corners from physical cells to
 the flow polytope and the Plücker cone. The
-[hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
+[Lean triangle](inprogress/flow-geometry/triangle.md) distinguishes
+the two lattice sums and proves how the cone numerator changes
+with the embedding. It reduces the scalar comparison to one
+calculation per skew diagram with the prescribed weights.
+
+The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
 a free resolution for every supported triple with first input
 $(2,1^{k-2})$ of size k, including the diagonal case.
 

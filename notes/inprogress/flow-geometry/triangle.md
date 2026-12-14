@@ -1,0 +1,205 @@
+# The pairing, the cone and the flow numerator in Lean
+
+**13 December 2026.** The [triangle module](../../../StanleyConj/MacdonaldFlowTriangle.lean)
+proves the change of ambient space for a given presentation of the
+union tangent cone. It reduces the [three equalities](guide.md#1-what-each-side-computes)
+to a comparison of lattice weights and an identity of rational functions.
+The [transfer module](../../../StanleyConj/MacdonaldFlowEndpointTransfer.lean)
+shows that the scalar identity only needs to be proved once for each
+fixed skew diagram with the prescribed ambient characters.
+
+We use [the ambient calculation](../../macdonald_flow_tangent_cone.md),
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, (1)–(8).
+The Lean results below are in `MacdonaldFlow` or its namespace `Cone`.
+
+## The three equalities
+
+For $T=(\mu,\nu;\lambda)$ write $k:=|\mu|$, $N:=|\lambda|$ and
+$s:=\mu'_2$. Take $N=k+|\nu|$ and positive ordinary LR coefficient.
+Write $a(\rho)$ for the total arm length of a diagram and $b(\rho)$
+for its total leg length plus its size. The integral Macdonald
+pairing and the three multipliers are
+
+~~~math
+\begin{aligned}
+G_T &:= \langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t},\\
+D_T &:= (-1)^N q^{a(\mu)+a(\nu)}t^{b(\lambda)},\\
+E_s &:= \frac{B}{A}C_{h,s},\\
+m_\mu &:= q^{a(\mu)}t^{k(k+1)/2}.
+\end{aligned}
+~~~
+
+Here B is the reversed-hook product, A is the interaction between
+growing columns and $C_{h,s}$ is the correction for their added heights h.
+In Lean, $D_{T}$, $E_s$ and $m_\mu$ are
+`UnionCorr.macClaimKFactor`, `prefactor` and `coneMonomial`.
+
+Write $K_{V}$ for the K-polynomial of the scheme-theoretic cone
+$\mathrm{TC}_{T}$ in the ambient representation V, evaluated at
+$(q,t^{-1})$. The original ambient space $V_{T}$ is the tangent
+space of the product of Hilbert schemes. A `Cone.Presentation`
+specifies the second ambient space $\mathcal V_s$ and a graded
+isomorphism of its cone ring with the original ring. The three
+fields of `Cone.Triangle` assert
+
+~~~math
+\begin{aligned}
+G_T &= D_T\,K_{V_T},                         &&\text{pairing and cone},\\
+G_T &= E_s\,\mathcal N_s(T),                 &&\text{pairing and polytope},\\
+\mathcal N_s(T) &= m_\mu\,K_{\mathcal V_s},  &&\text{polytope and cone}.
+\end{aligned}
+~~~
+
+The geometric term in the first line is `UnionCorr.corrRestrK`.
+It divides the chart value of `kTC` by that of `kTS`. The last
+line uses `Cone.Presentation.coneK` in the new coordinates.
+
+## Two sums over the same polytope
+
+Each projected integral flow is counted once. A feasible return table
+certifies membership. The number of such tables contributes no factor.
+
+* With `signedPieriWeight` the sum equals $G_{T}$ for every triple
+  by `macPair_eq_pieri_latticeSum`. Combining this with Claim K gives
+  `pieri_latticeSum_eq_claimKFactor_mul_corrRestrK`. In mismatched
+  degrees both the pairing and the restriction are zero.
+* With `physicalSummand` the sum is `clearedNumerator`, denoted by
+  $\mathcal N_s(T)$. The weight is the signed edge and block coefficient
+  times the physical node monomial of the margins. For positive k,
+  matching sizes and $\nu\subseteq\lambda$,
+  `macPair_eq_prefactor_mul_clearedNumerator` proves the second
+  equality under `FittingWordComparisons`. The remaining comparisons
+  are `ClearedWordIdentity` for nonempty words and `StripShiftIdentity`
+  for all relevant words. Both are required only in the absence of
+  excess overlap, for words with nonzero coefficient whose blocks fit
+  the growing columns.
+
+## When can we divide by the endpoint factor?
+
+For a contained skew diagram write $V_i$ and $L_i$ for the heights
+of column i in $\nu$ and $\lambda$, starting at column zero.
+`prefactor_eq_zero_iff` gives the exact obstruction
+
+~~~math
+E_s=0 \quad\Longleftrightarrow\quad
+  \exists i,\quad L_{i+1} > V_i+s.
+~~~
+
+The reversed hooks and the pair interactions are nonzero. A zero of
+the remaining numerator forces the source column to be immediately
+to the right of the sink column, at level $L_{i+1}-V_i-1$.
+This level belongs to the uncancelled numerator precisely when the
+two columns overlap in more than s rows.
+
+On Schur support, `Supported.macPair_ne_zero` uses the value of
+the pairing at $q=t=0$. An excess overlap forces the Pieri sum to
+vanish, so `Supported.not_excessOverlap` rules it out for positive k.
+Thus `Supported.prefactor_ne_zero` justifies division independently
+of the physical weights and of any new embedding.
+
+For any candidate numerator x, `Supported.eq_claimKFactor_mul_corrRestrK_diV_iff`
+now gives
+
+~~~math
+G_T=E_s\,x \quad\Longleftrightarrow\quad
+x=\frac{D_T}{E_s}\,K_{V_T}.
+~~~
+
+With the fitting-word comparisons, `Supported.clearedNumerator_eq`
+proves this formula for $x=\mathcal N_s(T)$.
+
+## What changes with the embedding
+
+Let $`\mathsf e(V):=\prod_{w\in V}(1-w)`$ with weights counted
+with multiplicity. For any presentation, `Cone.Presentation.kPoly_eq`
+writes the new K-polynomial as the ambient difference operators
+applied to the original Hilbert function. The graded isomorphism
+retains ordinary degree. Consequently two such presentations have
+identical refined K-polynomials, by `Cone.Presentation.kPoly_eq_of_presentation`.
+
+The difference operators commute. Applying those for both coordinate
+systems to this common Hilbert function gives
+`Cone.Presentation.changeAmbient_refined`. Specializing, using the
+chart tangent formula and cancelling the nonzero chart factor gives
+`Cone.Presentation.changeAmbient` at matching sizes,
+
+~~~math
+\mathsf e(\mathcal V_s)\,K_{V_T}
+  = \mathsf e(V_T)\,K_{\mathcal V_s}.
+~~~
+
+The weights of $V_{T}$ are nontrivial. Some direct slots can have
+weight one, so their Euler product cannot be cancelled in general.
+`Cone.ambientWeights` subtracts multisets before specialization.
+`Cone.HasAmbientWeights.weights_eq` certifies that the subtraction
+is exact when the proposed character is realized.
+
+Cross multiplying (8) gives the remaining scalar identity
+`Cone.EndpointIdentity`,
+
+~~~math
+D_T\,\mathsf e(V_T)
+   = E_s\,m_\mu\,\mathsf e(\mathcal V_s).
+~~~
+
+Multiplying the change of ambient space by $E_s m_\mu$ and using
+this identity gives $G_{T}=E_s m_\mu K_{\mathcal V_s}$. Conversely,
+on Schur support the original cone restriction is nonzero. Cancelling
+it recovers the scalar identity. These two implications explain
+`Cone.triangle_iff`. Given a presentation and Schur support, the three
+equalities hold exactly when the physical sum gives the pairing with
+factor $E_s$ and the scalar identity holds.
+
+## One scalar calculation for each skew diagram
+
+Fix $\nu,\lambda$. Write $U_s$ for the new level of direct slots
+when the capacity increases from s to $s+1$. Its Euler product is
+
+~~~math
+\mathsf e(U_s)=\prod_{i,j}(1-u^s Z_i X_j),\qquad u:=t^{-1},
+~~~
+
+where $Z_i$ and $X_j$ are the sink and source nodes.
+`Cone.directWeight_eval` identifies each slot with the corresponding
+node monomial. Below the source height the factor occurs in the
+numerator of the old correction. From that height onwards it is
+nonzero and occurs in the denominator of the new correction. Hence
+`Cone.prefactor_succ` gives $E_s=E_{s+1}\mathsf e(U_s)$ even
+when a new slot has weight one.
+
+Take another input $\kappa$ of size k and set $r:=\kappa'_2$.
+Write $T'=(\kappa,\nu;\lambda)$ and $\mathcal V'_r$ for its
+second ambient space. Subtracting the two character equations
+cancels the mixed hook and endomorphism terms. Iterating the level
+identity gives `Cone.prefactor_mul_planeEuler_eq`,
+
+~~~math
+E_s\,\mathsf e(\mathcal V_s)\,\mathsf e(V_{T'})
+  = E_r\,\mathsf e(\mathcal V'_r)\,\mathsf e(V_T).
+~~~
+
+The arm contribution of the first input cancels in $D_{T}/m_\mu$.
+Thus `Cone.endpointIdentity_iff_of_same_skew` transfers (8) in
+either direction. It needs just the two `Cone.HasAmbientWeights`
+equalities and equal input sizes. `Cone.Triangle.of_same_skew`
+transfers a proved triangle on Schur support when the target has
+a presentation, a nonempty first input and the word comparisons.
+
+## What remains open
+
+`Cone.triangle_of_fittingWords` combines the three inputs for one
+supported triple. For all supported triples with nonempty inputs,
+`Cone.ambientSpaceTheorem_iff_of_fittingWords` reduces the existing
+`Cone.AmbientSpaceTheorem`, under the word comparisons, to existence
+of the prescribed graded presentation and the scalar identity.
+The written proofs are in the ambient calculation and the
+word calculation at `f8eca6e:notes/bdd_triple_kernel.md`, §§2–5.
+The Lean proofs of these inputs in general remain open.
+
+The change of ambient space and the scalar transfer have no transitive
+admissions. Results using [Claim K](../../fk_to_claim_k.md) depend
+on two cited Haiman inputs,
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`. The
+[progress record](progress.md#the-three-equalities) lists the
+verification commands and code revision.

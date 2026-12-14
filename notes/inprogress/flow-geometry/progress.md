@@ -269,3 +269,144 @@ We have not proved generation in higher degrees, determined the
 depth or completed the four-column resolution. If work resumes,
 the first question is whether degree four requires any further
 minimal generators.
+
+## The three equalities
+
+**13 December 2026. Local only.** The
+[triangle note](triangle.md) gives the normalizations and the
+proof of the reduction. This effort owns the two modules below,
+their imports in `StanleyConj.lean`, this note and the links in
+the guide and notes index. The final code revision is
+`af79ff68bd3610c45d0d9b079d3a6820bf37e1eb` on
+`codex/macdonald-flow-polytope`.
+
+* `StanleyConj.MacdonaldFlowTriangle`, introduced at `7ae1001`,
+  proves `MacdonaldFlow.pieri_latticeSum_eq_claimKFactor_mul_corrRestrK`
+  for all triples. For the physical weights,
+  `MacdonaldFlow.Cone.triangle_iff` proves the criterion on Schur
+  support for any given graded presentation.
+  `MacdonaldFlow.Cone.Presentation.changeAmbient` follows from
+  the common Hilbert function. It requires only size matching
+  once the presentation is supplied.
+  At `af79ff6`, `MacdonaldFlow.prefactor_eq_zero_iff` identifies all
+  zeros of the endpoint factor. `MacdonaldFlow.Supported.prefactor_ne_zero`
+  excludes them under Schur support with a nonempty first input.
+* `StanleyConj.MacdonaldFlowEndpointTransfer` at `83f36d6` proves
+  `MacdonaldFlow.Cone.endpointIdentity_iff_of_same_skew` for
+  equal-size first inputs with the specified ambient weights.
+  `MacdonaldFlow.Cone.Triangle.of_same_skew` applies this to the
+  comparison of pairings. Only the scalar identity transfers.
+  The new input still needs its own presentation and word comparison.
+
+### Local verification
+
+~~~sh
+lake build StanleyConj.MacdonaldFlowTriangle
+lake build StanleyConj.MacdonaldFlowEndpointTransfer
+lake build
+for mod in MacdonaldFlowTriangle MacdonaldFlowEndpointTransfer
+do
+  REPLAY_MODULE=StanleyConj.$mod lake env lean -j1 scripts/Replay.lean
+done
+REPLAY_MODULE=StanleyConj lake env lean -j1 scripts/Replay.lean
+python3 -B scripts/replay.py 0 8
+bash scripts/audit.sh
+bash tools/check_layers.sh
+python3 -B scripts/sorry_report.py --strict
+~~~
+
+Both module builds and the full library build passed. The first replay
+shard checked 93 of 743 modules. It began before the overlap proof
+was added. Both new modules and the umbrella also passed direct
+kernel replay on the final code. The other seven shards were not run.
+The audit passed and the layer check found zero violations. The
+strict inventory has the same 17 admissions, 14 cited and three
+published with our part.
+
+Local Markdown checks used `source_math` from
+`scripts/check_markdown_math.py`, checked display spacing, inline
+lengths, braces, links, anchors and cited Git objects, and ran
+`git diff --check`. The branch remains local, so no GitHub preview
+was performed.
+
+~~~sh
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowEndpointTransfer/' -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+for name in \
+  macPair_eq_claimKFactor_mul_corrRestrK \
+  pieri_latticeSum_eq_claimKFactor_mul_corrRestrK \
+  Supported.macPair_ne_zero \
+  Supported.diagrams_le \
+  Supported.not_excessOverlap \
+  prefactor_eq_zero_iff \
+  Supported.prefactor_ne_zero \
+  macPair_eq_prefactor_mul_clearedNumerator \
+  Supported.eq_claimKFactor_mul_corrRestrK_div_iff \
+  Supported.clearedNumerator_eq \
+  Cone.HasAmbientWeights.weights_eq \
+  Cone.Presentation.kPoly_eq \
+  Cone.Presentation.kPoly_eq_of_presentation \
+  Cone.Presentation.coneK_eq \
+  Cone.AmbientIdentity.of_presentation \
+  Cone.planeEuler_addDeg \
+  Cone.tangentEuler_ne_zero \
+  Cone.Presentation.changeAmbient_refined \
+  Cone.Presentation.changeAmbient \
+  Cone.EndpointIdentity.prefactor_ne_zero \
+  Cone.EndpointIdentity.macPair_eq \
+  Cone.endpointIdentity_of_macPair_eq \
+  Cone.EndpointIdentity.ambientIdentity_iff \
+  Cone.triangle_iff \
+  Cone.triangle_of_fittingWords \
+  Cone.ambientSpaceTheorem_iff_of_fittingWords \
+  Cone.directWeights_succ \
+  Cone.directWeight_eval \
+  Cone.planeEuler_levelWeights \
+  Cone.correction_succ \
+  Cone.prefactor_succ \
+  Cone.planeEuler_add \
+  Cone.prefactor_mul_planeEuler_of_le \
+  Cone.prefactor_mul_planeEuler_eq \
+  Cone.claimKFactor_mul_coneMonomial \
+  Cone.endpointIdentity_iff_of_same_skew \
+  Cone.Triangle.of_same_skew
+do
+  printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+done
+} | lake env lean --stdin
+~~~
+
+The checks covered all 37 public theorems. The 26 without transitive
+admissions include the Hilbert-function argument, the conditional
+comparison of the physical sum with the pairing and the transfer of
+the scalar identity. The other eleven use Claim K and depend on exactly
+the two cited inputs `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
+and `UnionCorr.haiman2001_theorem_2_monomial_fibre`. There are no
+new admissions.
+
+### Exact calculations
+
+~~~sh
+PYTHONPATH=tools python3 -B -c 'import check_flow_tangent_cone as c; c.check_shapes(13); c.check_example()'
+~~~
+
+`tools/check_flow_tangent_cone.py` checked the virtual characters,
+signs and monomial exponents for all nonempty skew diagrams with
+output size at most 13. The 14,688 shapes include 2,890 with
+two-by-two squares. Taking each capacity from the maximum adjacent
+overlap through the skew size gave 78,890 cases. In the three-corner
+example the 26,732 projected flows give 328 margins and the two
+Laurent polynomials agree in all 865 terms. At $q=2$ and $t=3$
+the numerator is $11118272/27$ and the pairing is 66,709,632.
+These computations check the written formulas on those inputs.
+They do not supply the general Lean hypotheses.
+
+### Remaining proof obligations
+
+The general Lean statement still needs `MacdonaldFlow.FittingWordComparisons`,
+a `MacdonaldFlow.Cone.Presentation` for each supported triple with nonempty
+inputs and `MacdonaldFlow.Cone.EndpointIdentity` for one such input per
+fixed skew diagram. The written argument is in
+`879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, with the
+word calculation in `f8eca6e:notes/bdd_triple_kernel.md`, §§2–5.
+The next step is the comparison of virtual characters (9)–(11) in
+§4, cancelling equal weights before evaluating the Euler products.

@@ -82,8 +82,13 @@ $\mathcal V_s$. The lower arrow has the particularly simple form
 Changing the ambient space removes some linear equations and adds
 others. Section 3 explains their effect on the K-polynomial.
 The algebraic pairing formula also applies when Schur support
-fails. The assertion about the actual cone has the support
-hypothesis throughout.
+fails. For the [Lean formulation of the three equalities](triangle.md),
+the change of ambient space is proved for every supplied graded
+presentation at matching sizes. On Schur support, the remaining
+scalar identity needs only one calculation for each fixed skew
+diagram with the specified ambient characters. The existence of
+these presentations and the general identities for the physical
+weights remain open in Lean.
 
 ## 2. Where the polytope comes from
 
