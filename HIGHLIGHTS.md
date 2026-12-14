@@ -1635,10 +1635,31 @@ the diagrams of largest multiplicity to those of the transformed chamber. A cham
 attracting diagram when one diagram has strictly the largest multiplicity. A chamber with
 tied maxima has none.
 
-For C = 2 the cone is the cone over Gr(3,6) with the Plücker frame. Our unpublished Stanley
-sums note labels the six orbits of its chambers under the Weyl symmetry group by graphs:
-no edge, one edge, a path with two edges, a triangle, a star with three edges and a star with
-four edges.
+For C = 2 the cone is the cone over Gr(3,6). Its coordinates are the Plücker coordinates
+$p_S$ for the 3-subsets $S$ of $`\{0,\dots,5\}`$, and the Plücker frame pairs $p_S$ with
+$`p_{S^c}`$. The chambers of this frame are described through designs. A 2-(6,3,2) design is
+a set of ten 3-subsets, one from each complementary pair, such that every pair of points lies
+in exactly two of them. Six of the twelve designs have vectors $d_1,\dots,d_6$, equal to
+$+1$ on the design and $-1$ off it, with sum zero. A frame weight $\omega$ has the six
+coordinates $`x_i=\sum_S d_i(S)\,\omega_S`$, which sum to zero. When the largest $|x_i|$ is
+attained at a single index $i$, let $\varepsilon$ be the sign of $x_i$. Let $\Gamma$ be the
+graph on the other five indices in which $`\{a,b\}`$ is an edge when
+$\varepsilon(x_a+x_b)>0$. Lean proves that $\Gamma$ has no two disjoint edges
+([`c2NoDisjoint`](StanleyConj/S6StanleySums.lean)), so $\Gamma$ is a star with at most four
+edges or a triangle.
+
+The rest of the description is a computation in our unpublished brief
+`stanley_sums_weyl_action_lean_brief.md` (9 December 2026, Part 2), which no one else has
+checked. A frame weight is generic exactly when no two of the $x_i$ sum to zero and the
+largest $|x_i|$ is attained at a single index. Two generic weights lie in the same chamber
+exactly when they have the same index $i$, sign $\varepsilon$ and graph $\Gamma$, which gives
+912 chambers. When $\Gamma$ has $e$ edges, the Stanley expansion of the chamber has one
+diagram of multiplicity $7-e$, ten of multiplicity 2 and $15+e$ of multiplicity 1. With no
+edge this is the 26-term Petersen sum, and with one edge the 27-term sum. The Weyl symmetry
+group has six orbits on the chambers, one for each isomorphism type of $\Gamma$: no edge, one
+edge, a path with two edges, a triangle, a star with three edges and a star with four edges.
+Lean states these computations as propositions (`C2Generic`, `C2Chambers`,
+`C2StanleySums`, `C2OrbitSizes`) and does not prove them.
 
 | Result | Status |
 |---|---|
