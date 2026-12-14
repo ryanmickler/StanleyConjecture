@@ -185,6 +185,79 @@ theorem mem_filter_not_col (hle : μ ≤ κ) (p : ℕ × ℕ) :
     rw [mem_iff_lt_colLen] at hxμ
     omega
 
+/-- In a column unchanged by a horizontal strip, the product of old
+box factors divided by new ones is the product of the arm increments
+from the growing columns to its right. This is the column calculation
+in the proof of Macdonald VI (6.23) with (6.22). -/
+theorem hstrip_unchanged_column (hle : μ ≤ κ)
+    (hstrip : ∀ i, κ.rowLen (i + 1) ≤ μ.rowLen i) {i : ℕ} (hci : κ.colLen i = μ.colLen i) :
+    (∏ j ∈ (Finset.range (κ.rowLen 0)).filter
+      (fun j => i < j ∧ κ.colLen j = μ.colLen j + 1),
+      bN (j - i - 1) (μ.colLen i - μ.colLen j - 1) / bN (j - i) (μ.colLen i - μ.colLen j - 1)) =
+      ∏ r ∈ Finset.range (μ.colLen i), macBox μ (r, i) / macBox κ (r, i) := by
+  let n := κ.rowLen 0
+  have hcle1 := colLen_le_succ_of_hstrip hstrip
+  have hrle := rowLen_le_of_le' hle
+  let Gf (i j : ℕ) := bN (j - i - 1) (μ.colLen i - μ.colLen j - 1) /
+    bN (j - i) (μ.colLen i - μ.colLen j - 1)
+  have hset : (Finset.range n).filter (fun j => i < j ∧ κ.colLen j = μ.colLen j + 1) =
+      (Finset.range (μ.colLen i)).biUnion fun r =>
+        Finset.Ico (μ.rowLen r) (κ.rowLen r) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_biUnion, Finset.mem_Ico]
+    constructor
+    · rintro ⟨_, hij, hcj⟩
+      refine ⟨μ.colLen j, ?_, ?_, ?_⟩
+      · have h1 := μ.colLen_anti i j hij.le
+        have h2 := κ.colLen_anti i j hij.le
+        omega
+      · by_contra hlt
+        push_neg at hlt
+        exact lt_irrefl _ (mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 hlt))
+      · exact mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 (by omega))
+    · rintro ⟨r, hr, h1, h2⟩
+      have hri : i < μ.rowLen r := mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 hr)
+      have hjn : j < n := lt_of_lt_of_le h2 (κ.rowLen_anti 0 r (Nat.zero_le r))
+      have h3 : r < κ.colLen j := mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 h2)
+      have h4 : ¬ r < μ.colLen j := fun h =>
+        absurd (mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 h)) (by omega)
+      have := hcle1 j
+      exact ⟨hjn, by omega, by omega⟩
+  rw [hset, Finset.prod_biUnion]
+  · refine Finset.prod_congr rfl fun r hr => ?_
+    rw [Finset.mem_range] at hr
+    have hri : i < μ.rowLen r := mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 hr)
+    have hmemμ : (r, i) ∈ μ := mem_iff_lt_colLen.2 hr
+    have hmemκ : (r, i) ∈ κ := hle hmemμ
+    set l := μ.colLen i - r - 1 with hl
+    have hcongr : ∀ j ∈ Finset.Ico (μ.rowLen r) (κ.rowLen r),
+        Gf i j = (fun x => bN (x - i - 1) l) j / (fun x => bN (x - i - 1) l) (j + 1) := by
+      intro j hj
+      rw [Finset.mem_Ico] at hj
+      have h3 : r < κ.colLen j := mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 hj.2)
+      have h4 : ¬ r < μ.colLen j := fun h =>
+        absurd (mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 h)) (by omega)
+      have h5 := hcle1 j
+      have h6 : μ.colLen j = r := by omega
+      simp only [Gf, h6]
+      rw [show j + 1 - i - 1 = j - i by omega]
+    rw [Finset.prod_congr rfl hcongr,
+      prod_Ico_div_succ₀ (fun x => bN (x - i - 1) l) (fun x => bN_ne_zero _ _) (hrle r),
+      macBox_eq hmemμ, macBox_eq hmemκ]
+    simp only [arm, leg, hci, hl]
+  · intro r hr r' hr' hne
+    simp only [Function.onFun]
+    rw [Finset.disjoint_left]
+    intro j hj hj'
+    rw [Finset.mem_Ico] at hj hj'
+    rcases lt_or_gt_of_ne hne with h | h
+    · have h1 := κ.rowLen_anti (r + 1) r' h
+      have h2 := hstrip r
+      omega
+    · have h1 := κ.rowLen_anti (r' + 1) r h
+      have h2 := hstrip r'
+      omega
+
 /-- **Macdonald VI (6.23) with (6.22).** For a horizontal strip `κ/μ`, the image under `σ` of
 `ψ'_{κ'/μ'}` (VI (6.13)) is the product of `b_μ(s) / b_κ(s)` over the cells `s` of `κ` in the
 columns that do not meet `κ/μ`. -/
@@ -196,7 +269,6 @@ theorem dualAut_vPieriCoeff (hle : μ ≤ κ) (hstrip : ∀ i, κ.rowLen (i + 1)
   set n := κ.rowLen 0 with hn
   have hcle : ∀ j, μ.colLen j ≤ κ.colLen j := colLen_le_of_le hle
   have hcle1 : ∀ j, κ.colLen j ≤ μ.colLen j + 1 := colLen_le_succ_of_hstrip hstrip
-  have hrle : ∀ r, μ.rowLen r ≤ κ.rowLen r := rowLen_le_of_le' hle
   -- the factor for the columns `i < j`
   set Gf : ℕ → ℕ → QQt := fun i j =>
     bN (j - i - 1) (μ.colLen i - μ.colLen j - 1) / bN (j - i) (μ.colLen i - μ.colLen j - 1)
@@ -242,64 +314,7 @@ theorem dualAut_vPieriCoeff (hle : μ ≤ κ) (hstrip : ∀ i, κ.rowLen (i + 1)
       ∏ j ∈ (Finset.range n).filter (fun j => i < j ∧ κ.colLen j = μ.colLen j + 1), Gf i j =
         ∏ r ∈ Finset.range (μ.colLen i), macBox μ (r, i) / macBox κ (r, i) := by
     intro i hi
-    obtain ⟨_, hci⟩ := Finset.mem_filter.1 hi
-    have hset : (Finset.range n).filter (fun j => i < j ∧ κ.colLen j = μ.colLen j + 1) =
-        (Finset.range (μ.colLen i)).biUnion fun r =>
-          Finset.Ico (μ.rowLen r) (κ.rowLen r) := by
-      ext j
-      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_biUnion, Finset.mem_Ico]
-      constructor
-      · rintro ⟨_, hij, hcj⟩
-        refine ⟨μ.colLen j, ?_, ?_, ?_⟩
-        · have h1 := μ.colLen_anti i j hij.le
-          have h2 := κ.colLen_anti i j hij.le
-          omega
-        · by_contra hlt
-          push_neg at hlt
-          exact lt_irrefl _ (mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 hlt))
-        · exact mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 (by omega))
-      · rintro ⟨r, hr, h1, h2⟩
-        have hri : i < μ.rowLen r := mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 hr)
-        have hjn : j < n := lt_of_lt_of_le h2 (κ.rowLen_anti 0 r (Nat.zero_le r))
-        have h3 : r < κ.colLen j := mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 h2)
-        have h4 : ¬ r < μ.colLen j := fun h =>
-          absurd (mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 h)) (by omega)
-        have := hcle1 j
-        exact ⟨hjn, by omega, by omega⟩
-    rw [hset, Finset.prod_biUnion]
-    · refine Finset.prod_congr rfl fun r hr => ?_
-      rw [Finset.mem_range] at hr
-      have hri : i < μ.rowLen r := mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 hr)
-      have hmemμ : (r, i) ∈ μ := mem_iff_lt_colLen.2 hr
-      have hmemκ : (r, i) ∈ κ := hle hmemμ
-      set l := μ.colLen i - r - 1 with hl
-      have hcongr : ∀ j ∈ Finset.Ico (μ.rowLen r) (κ.rowLen r),
-          Gf i j = (fun x => bN (x - i - 1) l) j / (fun x => bN (x - i - 1) l) (j + 1) := by
-        intro j hj
-        rw [Finset.mem_Ico] at hj
-        have h3 : r < κ.colLen j := mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 hj.2)
-        have h4 : ¬ r < μ.colLen j := fun h =>
-          absurd (mem_iff_lt_rowLen.1 (mem_iff_lt_colLen.2 h)) (by omega)
-        have h5 := hcle1 j
-        have h6 : μ.colLen j = r := by omega
-        simp only [hGf, h6]
-        rw [show j + 1 - i - 1 = j - i by omega]
-      rw [Finset.prod_congr rfl hcongr,
-        prod_Ico_div_succ₀ (fun x => bN (x - i - 1) l) (fun x => bN_ne_zero _ _) (hrle r),
-        macBox_eq hmemμ, macBox_eq hmemκ]
-      simp only [arm, leg, hci, hl]
-    · intro r hr r' hr' hne
-      simp only [Function.onFun]
-      rw [Finset.disjoint_left]
-      intro j hj hj'
-      rw [Finset.mem_Ico] at hj hj'
-      rcases lt_or_gt_of_ne hne with h | h
-      · have h1 := κ.rowLen_anti (r + 1) r' h
-        have h2 := hstrip r
-        omega
-      · have h1 := κ.rowLen_anti (r' + 1) r h
-        have h2 := hstrip r'
-        omega
+    exact hstrip_unchanged_column hle hstrip (Finset.mem_filter.1 hi).2
   rw [step1, step2, Finset.prod_congr rfl step3]
   symm
   exact Finset.prod_finset_product_right _ _ _ (mem_filter_not_col hle)
