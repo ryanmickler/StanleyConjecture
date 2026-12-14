@@ -1641,7 +1641,7 @@ $`p_{S^c}`$. The chambers of this frame are described through designs. A 2-(6,3,
 a set of ten 3-subsets, one from each complementary pair, such that every pair of points lies
 in exactly two of them. Six of the twelve designs have vectors $d_1,\dots,d_6$, equal to
 $+1$ on the design and $-1$ off it, with sum zero. A frame weight $\omega$ has the six
-coordinates $`x_i=\sum_S d_i(S)\,\omega_S`$, which sum to zero. When the largest $|x_i|$ is
+coordinates $`x_i=\sum_S d_i(S)\,\omega_S`$, which sum to zero. When the largest $\lvert x_i\rvert$ is
 attained at a single index $i$, let $\varepsilon$ be the sign of $x_i$. Let $\Gamma$ be the
 graph on the other five indices in which $`\{a,b\}`$ is an edge when
 $\varepsilon(x_a+x_b)>0$. Lean proves that $\Gamma$ has no two disjoint edges
@@ -1651,7 +1651,7 @@ edges or a triangle.
 The rest of the description is a computation in our unpublished brief
 `stanley_sums_weyl_action_lean_brief.md` (9 December 2026, Part 2), which no one else has
 checked. A frame weight is generic exactly when no two of the $x_i$ sum to zero and the
-largest $|x_i|$ is attained at a single index. Two generic weights lie in the same chamber
+largest $\lvert x_i\rvert$ is attained at a single index. Two generic weights lie in the same chamber
 exactly when they have the same index $i$, sign $\varepsilon$ and graph $\Gamma$, which gives
 912 chambers. When $\Gamma$ has $e$ edges, the Stanley expansion of the chamber has one
 diagram of multiplicity $7-e$, ten of multiplicity 2 and $15+e$ of multiplicity 1. With no
@@ -1660,6 +1660,52 @@ group has six orbits on the chambers, one for each isomorphism type of $\Gamma$:
 edge, a path with two edges, a triangle, a star with three edges and a star with four edges.
 Lean states these computations as propositions (`C2Generic`, `C2Chambers`,
 `C2StanleySums`, `C2OrbitSizes`) and does not prove them.
+
+![The six types of chambers for C = 2, ordered by the number of edges of their graphs, with the walls between them](docs/chamber-types.svg)
+
+The figure shows the graph $\Gamma$ of each type, with $e$ edges, and the number of chambers
+of that type. A solid line joins two types whose chambers meet across a wall
+$x_a+x_b=0$ with $a$ and $b$ different from $i$. Crossing such a wall adds or removes the
+edge $`\{a,b\}`$ of $\Gamma$. A dashed line marks the walls
+$\lvert x_i\rvert=\lvert x_j\rvert$, on which the index $i$ changes. The number at each end
+of a line is the number of walls of one chamber of that type. For example, a chamber with no
+edge has ten walls, each to a chamber with one edge, and a chamber with one edge has one wall
+back. The counts are read from [`checks/chamber_fan_c2.json`](checks/chamber_fan_c2.json).
+
+Each box of the cone is a pair $`\{S,S^c\}`$ of complementary 3-subsets. Fix a chamber of
+type $(i,\varepsilon,\Gamma)$. At $S$ the six design vectors split the indices into two
+triples, and the triple that contains $i$, without $i$, labels the box by a pair
+$`\{a,b\}`$ of the five other indices. An edge $`\{a,b\}`$ of $\Gamma$ is therefore a
+box. Join two boxes when their labels are disjoint. The resulting graph is the Petersen
+graph, and $\Gamma$ is a set of boxes no two of which are joined.
+
+![Two copies of the Petersen graph on the ten boxes. In the second the box 24 is filled, its three edges are dashed and the triangle on its neighbours is thick.](docs/chamber-wall.svg)
+
+Write $X$ for the transversal of largest multiplicity and $X_F$ for the transversal obtained
+from $X$ by switching the boxes in $F$. In each of the six recorded representatives, the
+Stanley expansion of a chamber whose graph has $e$ edges is
+
+```math
+(7-e)\,X+2\sum_{v\notin\Gamma}X_{\{v\}}+\sum_{\{u,v\}\in E(P_\Gamma)}X_{\{u,v\}}+\sum_{g\in\Gamma}\bigl(2X_{N(g)}+X_{N(g)\cup\{g\}}\bigr).
+```
+
+Here $N(g)$ is the set of the three neighbours of $g$ in the Petersen graph, and $P_\Gamma$
+is the graph obtained from the Petersen graph by replacing the three edges at each box $g$
+of $\Gamma$ with the triangle on $N(g)$. The figure uses the representative with $i=3$, so
+the labels are pairs from $`\{1,2,4,5,6\}`$. At left is the chamber with no edge: $X$ has
+multiplicity 7, each box gives a single switch with multiplicity 2 and each edge a double
+switch with multiplicity 1. At right is the neighbouring chamber across the wall of the box
+24, which has the same $X$. Its expansion has $X$ with multiplicity 6, the triple switch of
+15, 16 and 56 with multiplicity 2, and the switch of all four boxes with multiplicity 1. The
+two expansions differ only at transversals that agree with $X$ outside 24, 15, 16 and 56.
+This is the four-box formula that Lean proves
+([`petersenWall_table_difference`](StanleyConj/S6StanleyChamberWall.lean)).
+[`scripts/render_chamber_figures.py`](scripts/render_chamber_figures.py) checks the labels,
+the expansion above, the walls and the counts against the recorded data before it draws the
+figures. The checks cover the six representatives, not the other 906 chambers. The graph
+$\Theta$ of [Mickler's 26-term Petersen sum](#micklers-26-term-petersen-sum) has Mickler's
+flip labels as vertices, and each flip changes three cells. Lean matches the two tables of
+26 terms after an explicit symmetry ([`S6DirectStanleySum.lean`](StanleyConj/S6DirectStanleySum.lean)).
 
 | Result | Status |
 |---|---|
