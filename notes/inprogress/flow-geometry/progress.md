@@ -188,3 +188,52 @@ group in the cleared sum. Next compute the maps on homology
 when a mark is removed in the capacity-two formula, starting
 with at most three columns. Comparing these maps with those in
 a resolution of the actual tangent cone remains open.
+
+## Capacity two at `e4536782064d1678bc030eb98ad9bbf15b51f187`
+
+[The resolution note](chessboard-resolution.md) and
+`tools/check_flow_chessboard_resolution.py` belong to this effort.
+For supported first input $(2,2,1^{k-4})$ of size k and a vertical
+strip in three columns of heights at least two, (2) gives the
+scheme ideal after removing free parameters and linear equations.
+The residual cone is Cohen–Macaulay of dimension 21 and
+multiplicity 1,765 in 42 variables. Section 5 gives the complete
+matrix recipe for a length-21 free resolution. Section 6 gives
+an algorithm using relative boards and the actual cone ideal
+for the whole family. Section 7 gives the two-copy subcomplex
+for any number of columns of a vertical strip if every height
+is at least two.
+
+The local written inputs are the determinant graph in
+`62e77ad:notes/bdd_two_column_germ.md` and the collision coordinates
+in `614540e:notes/bdd_diagonal.md`. The scheme calculation uses
+the exact finite-field certificate of §4 to bound a
+characteristic-zero Hilbert series. These are written proofs
+with exact computation. There are no new Lean statements or
+admissions. The proof of exactness is independent of Claim K.
+
+~~~sh
+sage -python -B tools/check_flow_chessboard_resolution.py
+~~~
+
+The run passed with SageMath 10.9. It checked the Artinian section
+over the field of 32,003 elements, the ten prolonged polynomial
+maps, the 91 quadrics and all 560 linear syzygies over the
+rationals. Relative chessboard chains were checked through degree
+three, including all 223 cancellations in the lifted differential.
+The full large matrices of §5 were not expanded. The first
+direct 40-variable standard basis attempt was stopped for memory
+usage. The 20-variable section suffices for the proof. Local
+Markdown checks used `source_math`, inline lengths, display
+spacing, braces, links, anchors, cited objects and `git diff --check`.
+No push or GitHub preview was made.
+
+The next case is four tall columns. Determine the ordinary
+initial ideal at the two-root collision including the products
+with the extra scalar. The three-column proof uses dominance
+of the secant parametrization and ordinary homogeneity of the
+hook equations. These require separate arguments in higher rank.
+For general shapes the relative board construction still needs
+scheme relations. Recovering them from the bounded flow weights
+and constructing the prescribed maps without stabilization are
+open questions.
