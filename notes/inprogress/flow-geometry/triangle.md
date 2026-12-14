@@ -1,13 +1,14 @@
 # The pairing, the cone and the flow numerator in Lean
 
-**14 December 2026.** The [lattice theorem](../../../StanleyConj/MacdonaldFlowLatticeTriangle.lean)
-proves the edge and block formula for every integral Macdonald
-pairing. It also identifies the original relative cone restriction
-with the normalized flow formula. For a given graded presentation
-with the prescribed weights, Lean proves all
-[three equalities](guide.md#1-what-each-side-computes) on Schur
-support with nonempty first input. The comparison of the two
-numerators holds even when the endpoint factor vanishes.
+**14 December 2026.** [MacdonaldFlowAmbient](../../../StanleyConj/MacdonaldFlowAmbient.lean)
+proves `MacdonaldFlow.Cone.triangle_exists`. For nonempty inputs
+and any positive ordinary Littlewood–Richardson coefficient,
+Lean constructs a single graded presentation of the union tangent
+cone and proves all [three equalities](guide.md#1-what-each-side-computes)
+for every Macdonald family. The [lattice theorem](../../../StanleyConj/MacdonaldFlowLatticeTriangle.lean)
+also gives the signed edge and block formula and the original
+relative cone restriction for every triple. The two numerator
+expansions agree even when the endpoint factor vanishes.
 
 We use [the ambient calculation](../../macdonald_flow_tangent_cone.md),
 `879bab1:notes/macdonald_flow_tangent_cone.md`, §§1–4, (1)–(8).
@@ -16,7 +17,8 @@ The Lean results below are in `MacdonaldFlow` or its namespace `Cone`.
 ## The three equalities
 
 For $T=(\mu,\nu;\lambda)$ write $k:=|\mu|$, $N:=|\lambda|$ and
-$s:=\mu'_2$. Take $N=k+|\nu|$ and positive ordinary LR coefficient.
+$s:=\mu'_2$. Take nonempty inputs, $N=k+|\nu|$ and a positive ordinary
+LR coefficient.
 Write $a(\rho)$ for the total arm length of a diagram and $b(\rho)$
 for its total leg length plus its size. The integral Macdonald
 pairing and the three multipliers are
@@ -54,6 +56,28 @@ G_T &= E_s\,\mathcal N_s(T),                 &&\text{pairing and polytope},\\
 The geometric term in the first line is `UnionCorr.corrRestrK`.
 It divides the chart value of `kTC` by that of `kTS`. The last
 line uses `Cone.Presentation.coneK` in the new coordinates.
+
+The three fields can be used together under the umbrella import.
+
+~~~lean
+import StanleyConj
+
+open MacdonaldFlow UnionCorr SymFun
+
+example {μ ν lam : YoungDiagram}
+    (hm : 0 < μ.size) (hn : 0 < ν.size) (h : Supported μ ν lam) :
+    ∃ A : Cone.Presentation μ ν lam, ∀ P : YoungDiagram → SymFun QQt,
+      IsMacdonaldP macQ macT P →
+        macPair macQ macT P μ ν lam = macClaimKFactor μ ν lam * corrRestrK μ ν lam ∧
+        macPair macQ macT P μ ν lam =
+          prefactor ν lam (μ.colLen 1) * clearedNumerator P μ ν lam ∧
+        clearedNumerator P μ ν lam = coneMonomial μ * A.coneK := by
+  obtain ⟨A, hA⟩ := Cone.triangle_exists hm hn h
+  refine ⟨A, ?_⟩
+  intro P hP
+  have t := hA P hP
+  exact ⟨t.pairing_cone, t.pairing_flow, t.flow_cone⟩
+~~~
 
 ## Two sums over the same polytope
 
@@ -254,6 +278,82 @@ and no excess overlap, even outside Schur support. For all triples
 `corrRestrK_eq_flowPairing_div` divides the full pairing formula
 by the nonzero signed monomial $D_{T}$.
 
+## Constructing the presentation
+
+[MacdonaldFlowPresentation](../../../StanleyConj/MacdonaldFlowPresentation.lean)
+proves `Cone.nonempty_presentation_of_onUnion`. It suffices that both
+inputs are nonempty, the sizes match, $\nu\subseteq\lambda$ and the
+monomial point belongs to the union. This proof uses no admissions.
+The construction uses the following lemmas in `Cone.Generators`.
+
+1. For each plane weight d, `number` is the dimension of the span
+   of the corresponding coordinate classes in the cone ring. For a
+   plane-homogeneous ideal, a functional on this span gives a
+   tangent direction supported on the coordinates of weight d.
+   It kills the linear parts of all equations. Thus, to bound
+   `number`, it suffices to find coordinates that detect every
+   such direction. This is `number_le_of_detect`.
+2. Add a frame for $W:=I_\nu/I_\lambda$. Use the chart and lowest
+   forms of the algebraic window germ note, `window_germ_algebraic.tex`,
+   build of 8 December 2026, Proposition 2.4 and Corollary 4.5.
+   The comparison uses `UnionCorr.WGA.chartTC` and `UnionCorr.WGA.lowFormsA`.
+   The inclusion `UnionCorr.WGA.aIdeal_le_piIdeal` suffices. Additional
+   equations can only decrease the generator count.
+3. Keep the variation of the first input ideal, all entries of the
+   variation of multiplication by y, and selected entries for x.
+   To check injectivity, set the first two variations to zero.
+   Let B denote multiplication by y on W and let a be the remaining
+   variation of multiplication by x. Differentiating commutation
+   and the equation of $xy^s$ minus its universal remainder gives
+
+   ~~~math
+   aB=Ba,\qquad aB^s=0.
+   ~~~
+
+   The remainder equation is `second_equation` and the cutoff is
+   `variation_cutoff`. A y-linear map is determined by the image of
+   the first cell of each vertical chain. Only the last s cells of a
+   target chain can occur in that image. The distance from the last
+   target cell gives the direct level. The lemmas `chain_zero`,
+   `label_injective` and `label_weight` give distinct direct slots
+   with the required weights even if several weights coincide.
+4. Let D denote the endomorphism character of W, L the free chart
+   character `smoothChar`, $T_\mu$ the first Hilbert tangent character,
+   $D_s$ the direct slots and M the mixed hook character. Write C
+   for the character counted by `number`, $u:=t^{-1}$ and $\beta:=qu$.
+   The bound `framed_bound` and the multiset identity `balance` give
+
+   ~~~math
+   \begin{aligned}
+   C+D &\le T_\mu+uD+D_s+L,\\
+   V_T+D_s+\beta D+D &= T_\mu+uD+D_s+L+M+qD.
+   \end{aligned}
+   ~~~
+
+   The inequality is coefficient by coefficient. The second line
+   uses `mixed_char`, proved by telescoping row and column changes.
+   Cancelling the frame D now gives `ambient_bound`,
+
+   ~~~math
+   C+M+qD\le V_T+D_s+\beta D.
+   ~~~
+
+5. It follows that subtraction in `Cone.ambientWeights` is exact.
+   The result has $2N+k+n^2s$ entries, where n counts the growing
+   columns. Choose a basis in each degree-one weight space, assign
+   it to ambient coordinates and send the unused coordinates to zero.
+   The map from the new polynomial ring onto the original cone ring
+   has homogeneous kernel. The resulting quotient isomorphism and its
+   inverse preserve the two plane weights and ordinary degree.
+   This is `presentation_of_bound`. All these steps use the
+   lowest-form ideal with its scheme structure.
+
+On Schur support, specialization at the Schur point gives a nonzero
+Macdonald pairing. Claim K then places the monomial point on the
+union by `on_union`. This proves `Cone.nonempty_presentation`.
+The argument does not require an identification of the individual
+summands of the transverse slice in (6).
+
 ## What changes with the embedding
 
 Let $`\mathsf e(V):=\prod_{w\in V}(1-w)`$ with weights counted
@@ -366,21 +466,31 @@ equalities and equal input sizes. `Cone.Triangle.of_same_skew`
 transfers a proved triangle on Schur support when the target has
 a presentation, a nonempty first input and the word comparisons.
 
-## What remains open
+## Scope and proof dependencies
 
-`Cone.Presentation.triangle_holds` proves all three equalities
-on Schur support with positive k in every prescribed presentation.
-`Cone.Presentation.triangle_of_not_excessOverlap` needs only
-matching nested endpoints with positive k and no excess overlap.
-`Cone.ambientSpaceTheorem_iff_nonempty_presentation` reduces the
-global theorem for supported triples with nonempty inputs to the
-construction of a presentation. The original cone formula needs
-no such choice.
+`Cone.ambientSpaceTheorem_holds` proves (4) for nonempty inputs
+and every positive ordinary LR multiplicity.
+`Cone.triangle_exists_of_onUnion` also works outside Schur support
+when the monomial triple is on the union, the sizes match, both
+inputs are nonempty, the second diagram is nested and there is
+no excess overlap. For a supplied presentation,
+`Cone.Presentation.triangle_of_not_excessOverlap` only needs a
+nonempty first input, matching sizes, nested second diagram and
+no excess overlap.
 
-The change of ambient space and the scalar transfer have no transitive
-admissions. Results using [Claim K](../../fk_to_claim_k.md) depend
-on two cited Haiman inputs,
+The edge sum, its comparison with the pairing, the construction
+from a point of the union, the change of ambient space and the
+endpoint identity have no transitive admissions. The geometric
+comparison and the proof of point membership from Schur support
+use [Claim K](../../fk_to_claim_k.md). Their only transitive
+admissions are two cited inputs from Haiman,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
 `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The
-[progress record](progress.md#the-three-equalities) lists the
+[progress record](progress.md#the-ambient-theorem) lists the
 verification commands and code revision.
+
+The separate `Cone.FlowResolutionConjecture` asks for a free
+resolution with a labelling that realizes individual flow weights
+in the prescribed groups. The three equalities constrain the
+alternating character. They do not produce the differentials
+or the labelling.

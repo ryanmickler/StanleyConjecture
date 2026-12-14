@@ -1,6 +1,6 @@
 # Three ways to compute a Macdonald pairing
 
-**13 December 2026.** A Macdonald difference operator, a sum over
+**14 December 2026.** A Macdonald difference operator, a sum over
 lattice points and the K-polynomial of a tangent cone give three
 descriptions of the same calculation. The normalization matters.
 The lattice sum gives a **cleared numerator**. Recovering the pairing
@@ -90,8 +90,11 @@ alone. The [cleared shift sum](triangle.md#the-strip-shift-and-the-cone)
 gives both the pairing and the cone formula in any such presentation.
 The [edge calculation](triangle.md#from-edges-to-shifts) identifies
 the physical numerator with the shift sum before restoring the
-endpoint factor. The existence of the prescribed presentation
-is the remaining geometric step.
+endpoint factor. For two nonempty inputs on Schur support,
+[the presentation proof](triangle.md#constructing-the-presentation)
+constructs the graded embedding. After adding a frame, the
+relation $xy^s\in I_\mu$ bounds the needed degree-one generators
+by the available direct slots and the other chart coordinates.
 
 ## 2. Where the polytope comes from
 
@@ -495,8 +498,10 @@ words.
   proves the equivalence of the finite flag and chain data and
   the square count without admissions. The scheme and complex
   identifications are written proofs.
-- **Geometry.** The general ambient comparison uses
-  [Claim K](../../fk_to_claim_k.md). The underlying Lean theorem
+- **Geometry.** [The ambient theorem](../../../StanleyConj/MacdonaldFlowAmbient.lean)
+  proves all three identities in one presentation for every supported
+  triple with nonempty inputs. It uses [Claim K](../../fk_to_claim_k.md).
+  The underlying Lean theorem
   `UnionCorr.unionMacAll` depends on two cited Haiman inputs,
   `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
   and `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The hook

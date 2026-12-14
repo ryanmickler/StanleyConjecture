@@ -710,6 +710,89 @@ comparisons use only the two cited Haiman inputs to Claim K,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
 `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 
-The remaining geometric task is to construct the presentation.
-The next step is to compare degree-one generators weight by
-weight using the framed chart of the algebraic window germ.
+## The ambient theorem
+
+**14 December 2026.** On local branch `codex/macdonald-flow-polytope`,
+import `StanleyConj.MacdonaldFlowAmbient` at
+`39c70afd569dfceb6a24c9a3d1ff6b6eeaa28ea5`.
+[The triangle](triangle.md) now includes the construction of the
+prescribed presentation. This step owns the `MacdonaldFlowGenerator`
+modules, `MacdonaldFlowPresentation`, `MacdonaldFlowAmbient`, the
+proof reference in `MacdonaldFlowCone` and the umbrella import.
+
+* `4b839fd` constructs homogeneous quotient presentations from bounds
+  on the multiplicities of degree-one generators.
+* `8173c76` proves the framed bound. The linearized relation for the
+  second column restricts the x variation to the direct slots when
+  the other recorded variations vanish.
+* `e047555` computes the mixed hooks and cancels the frame.
+  `MacdonaldFlow.Cone.Generators.ambient_bound` gives exact subtraction
+  and the requisite inequality in every plane weight.
+* `39c70af` proves `MacdonaldFlow.Cone.nonempty_presentation_of_onUnion`
+  for nested second diagram, matching sizes, nonempty inputs and
+  a monomial point of the union. On Schur support with nonempty inputs,
+  `MacdonaldFlow.Cone.triangle_exists` supplies one presentation for
+  all families. `MacdonaldFlow.Cone.ambientSpaceTheorem_holds` proves
+  §1, (4) of `879bab1:notes/macdonald_flow_tangent_cone.md`.
+
+The full build passed all 10,449 jobs. All 15 new geometry modules
+passed targeted kernel replay. The explicit use of the three fields
+in [the example](triangle.md#the-three-equalities) passed
+`lake env lean --stdin` with the umbrella import. The audit and
+layer checks passed. The strict inventory from the full build
+contained the same 17 direct admissions, 14 cited and three
+published with our part.
+
+The signed pairing formula and the geometric construction from a point
+of the union have no transitive admissions. Membership from Schur
+support and the comparison with the cone use only the two cited
+Haiman results in Claim K,
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+`UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+
+The following commands reproduce the geometry checks from the
+combined import. The initial module checks used the first import
+containing each result.
+
+~~~sh
+export PATH=$HOME/.elan/bin:$PATH
+lake build StanleyConj.MacdonaldFlowPresentation
+lake build StanleyConj.MacdonaldFlowAmbient
+lake build > /private/tmp/MacdonaldFlowAmbientFull.log 2>&1
+bash scripts/audit.sh
+bash tools/check_layers.sh
+python3 -B scripts/sorry_report.py --log /private/tmp/MacdonaldFlowAmbientFull.log \
+  --out /private/tmp/MacdonaldFlowAmbientReport --strict
+{ sed -e '1s/^import StanleyConj$/import StanleyConj.MacdonaldFlowAmbient/' \
+    -e '/^-- congruences.tex/,$d' tools/SorryDeps.lean
+  for name in Cone.Generators.number_le_of_equivariant \
+    Cone.Generators.presentation_of_bound Cone.Generators.number_extend \
+    Cone.Generators.number_le_of_detect Cone.Generators.second_equation \
+    Cone.Generators.variation_cutoff Cone.Generators.chain_zero \
+    Cone.Generators.label_weight Cone.Generators.graph_bound \
+    Cone.Generators.number_swap_le Cone.Generators.on_union \
+    Cone.Generators.framed_bound Cone.Generators.column_change \
+    Cone.Generators.mixed_char Cone.Generators.balance \
+    Cone.Generators.ambient_bound Cone.nonempty_presentation_of_onUnion \
+    Cone.nonempty_presentation Cone.triangle_exists_of_onUnion \
+    Cone.triangle_exists Cone.ambientSpaceTheorem_holds \
+    macPair_eq_flowPairing macPair_eq_prefactor_mul_latticeSum \
+    corrRestrK_eq_flowPairing_div Wall.coneK_factorization
+  do
+    printf '#print axioms MacdonaldFlow.%s\n#sorry_deps MacdonaldFlow.%s\n' "$name" "$name"
+  done
+} | lake env lean --stdin
+for mod in GeneratorSpace GeneratorBound GeneratorFrame GeneratorTangent \
+  GeneratorBorder GeneratorLinear GeneratorChains GeneratorGraph \
+  GeneratorFramedBound GeneratorBoundary GeneratorMixed GeneratorBalance \
+  GeneratorMultiplicity Presentation Ambient
+do
+  REPLAY_MODULE=StanleyConj.MacdonaldFlow$mod lake env lean -j1 scripts/Replay.lean
+done
+~~~
+
+The three comparisons are complete in the stated scope. The
+separate resolution problem is open. A next step is to realize
+the labelling in `MacdonaldFlow.Cone.HasFlowResolution` for the
+[hook construction](hook-resolution.md) and verify exactness
+for the actual cone ideal.

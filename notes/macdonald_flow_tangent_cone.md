@@ -1,6 +1,6 @@
 # The cleared flow numerator as a class of the union tangent cone
 
-**13 December 2026. Written argument and exact checks.** For a supported
+**14 December 2026. Lean proof of (4), written argument and exact checks.** For a supported
 triple, the signed sum on the flow polytope, evaluated at the physical
 nodes, is the equivariant K-polynomial of the **same tangent cone** in
 a different ambient representation, times a monomial depending only on
@@ -567,8 +567,13 @@ The [Lean comparison](inprogress/flow-geometry/triangle.md)
 proves (3) by identifying (2) with the cleared shift sum before
 restoring the endpoint factor. It proves (8) from the prescribed
 weight balance on Schur support and proves (4) for any such graded
-presentation. The construction of this presentation in §3 is
-the remaining geometric step in Lean. The signed Pieri sum in
+presentation. [MacdonaldFlowAmbient](../StanleyConj/MacdonaldFlowAmbient.lean)
+proves `MacdonaldFlow.Cone.ambientSpaceTheorem_holds` for the
+hypotheses in §1. The [Lean construction](inprogress/flow-geometry/triangle.md#constructing-the-presentation)
+proves the required weight bound directly on the framed chart.
+It uses the differential of the same second-column relation
+as in §3. It obtains the character in (6) by cancelling the frame
+weight by weight. The signed Pieri sum in
 [MacdonaldFlowPieri](../StanleyConj/MacdonaldFlowPieri.lean)
 uses different weights from (2).
 The geometric comparison (1) in Lean uses the two Haiman inputs

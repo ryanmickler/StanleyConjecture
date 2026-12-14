@@ -9,9 +9,10 @@ the flow polytope and the Plücker cone. The
 the two lattice sums. The [edge and block proof](inprogress/flow-geometry/triangle.md#from-edges-to-shifts)
 evaluates the signed lattice formula for every triple and gives
 both wall restrictions. It determines the relative K-polynomial
-in the original tangent space via Claim K. In a prescribed graded
-presentation on Schur support with nonempty first input, the
-cleared numerator itself gives the cone class up to a monomial.
+in the original tangent space via Claim K. For nonempty inputs on
+Schur support, the [ambient theorem](inprogress/flow-geometry/triangle.md#constructing-the-presentation)
+constructs graded coordinates for the same cone in which the
+cleared numerator gives its K-polynomial up to a monomial.
 
 The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
 a free resolution for every supported triple with first input
