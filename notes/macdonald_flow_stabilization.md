@@ -9,10 +9,14 @@ differentials over the ambient polynomial ring. The labelling specifies
 the generators, with no restriction on which labels a differential
 can join.
 
-Lean proves the equivalence in §1 and the implication from the three
-inputs in §5. The proofs of those inputs are written arguments.
-Section 6 gives an obstruction to requiring minimality, using an
-exact computation for the square.
+**Lean status on 14 December.** Lean proves the equivalence in §1,
+the implication from the three inputs in §5 and the ambient comparison.
+The [proof of the comparison](inprogress/flow-geometry/triangle.md)
+applies to every positive ordinary Littlewood–Richardson multiplicity
+with both inputs nonempty. The ordinary graded resolution theorem
+and the free diagram formula have written arguments and remain
+explicit Lean hypotheses. Section 6 gives an obstruction to requiring
+minimality using an exact computation for the square.
 
 ## 1. What the labels require
 
@@ -210,11 +214,14 @@ the trace identity there gives
 
 $$ \mathcal V_s+M+qD=V_{T}+D_s+\beta D. $$
 
-This is the character required by `Presentation`. The equation
-in §1 is (4), with the endpoint factor removed. This step uses
-the written ambient proof, including its comparison of the edge
-sum with the Macdonald pairing and its geometric description of
-the cone.
+This is the character required by `Cone.Presentation`. The equation
+in §1 is (4), with the endpoint factor removed. In
+[MacdonaldFlowAmbient](../StanleyConj/MacdonaldFlowAmbient.lean),
+`MacdonaldFlow.Cone.triangle_exists` constructs a single such
+presentation and proves the three equalities for every Macdonald
+family. Its only transitive admissions are the two cited Haiman
+inputs to Claim K listed in the
+[dependency record](inprogress/flow-geometry/triangle.md#scope-and-proof-dependencies).
 
 **Ordinary graded resolution.** Let A be a polynomial ring over
 the complex numbers in N variables of ordinary degree one, with
@@ -253,13 +260,13 @@ from `b5711f0:notes/macdonald_flow_resolution.md`, §9.
 | [Criterion](../StanleyConj/MacdonaldFlowCriterion.lean) | `Cone.hasFlowResolution_iff_integralFibres` and `Cone.flowResolutionConjecture_iff_integralFibres` prove the criterion for one triple and for the full domain. |
 | [Diagram criterion](../StanleyConj/MacdonaldFlowDiagramCriterion.lean) | `Cone.flowResolutionConjecture_of_freeDiagrams` deduces the conjecture from the three inputs. `Cone.flowResolutionConjecture_iff_ambientSpaceTheorem` proves equivalence given the two auxiliary inputs. |
 
-The three open Lean propositions are `Cone.AmbientSpaceTheorem`,
-`Cone.GradedResolutionTheorem` and `Cone.FreeDiagramFormula`.
-The last asks for a single integral coefficient family for the
-reachable margins for each first input and n. It does not require
-an algorithm for computing the coefficients. Lean proves that
-this identity implies `Cone.IntegralFibres`. None of these
-propositions is admitted.
+Applying `Cone.flowResolutionConjecture_of_freeDiagrams` with
+`Cone.ambientSpaceTheorem_holds` leaves two hypotheses.
+`Cone.GradedResolutionTheorem` supplies finite graded resolutions
+before labelling. `Cone.FreeDiagramFormula` asks for one integral
+coefficient family for all reachable margins at fixed first input
+and n. Lean proves that this formula implies `Cone.IntegralFibres`.
+Neither remaining hypothesis is admitted.
 
 ## 6. The square excludes minimality
 

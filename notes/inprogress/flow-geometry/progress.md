@@ -796,3 +796,45 @@ separate resolution problem is open. A next step is to realize
 the labelling in `MacdonaldFlow.Cone.HasFlowResolution` for the
 [hook construction](hook-resolution.md) and verify exactness
 for the actual cone ideal.
+
+## Documentation after merging main
+
+**14 December 2026.** The local branch `codex/macdonald-flow-polytope`
+includes `origin/main` at `0a9672a` through merge `36e06d1`. The
+proofs at `39c70af` and the scope of the results are unchanged.
+The merge updates the links to the reorganized notes.
+
+At `cd778a71046365914143fe29d350fc234385021d` the Lean edits
+are confined to docstrings. They cover the projection of integral
+flows, the two weight formulas, the kernel calculation, the wall
+restrictions and the graded presentation of the cone. In particular,
+the [three comparisons](triangle.md#the-three-equalities) specify the
+ambient space and factors used in each equality. The
+[resolution criterion](../../macdonald_flow_stabilization.md#5-geometric-inputs-and-lean-status)
+separates the proved ambient identity from the remaining hypotheses.
+
+The full `lake build` passed all 10,449 jobs. With `import StanleyConj`,
+the example in [the triangle note](triangle.md#the-three-equalities)
+passed `lake env lean --stdin`. Comparing the text in the imported
+environment with the source using `Lean.findDocString?` and
+`Lean.getModuleDoc?` verified all 209 updated declaration and field
+docstrings and all eight updated module introductions in 59 files.
+The comparison ignored whitespace.
+
+The commands above for `scripts/audit.sh`, `tools/check_layers.sh`
+and `scripts/sorry_report.py --strict` passed with the new build log.
+The direct inventory remains 14 cited admissions and three published
+inputs with our part. Kernel replay passed for
+`StanleyConj.MacdonaldFlowAmbient`. The checks with `#print axioms`
+and `#sorry_deps` found no admissions for `MacdonaldFlow.macPair_eq_flowPairing`
+or `MacdonaldFlow.Cone.nonempty_presentation_of_onUnion`. The only
+admitted dependencies of `MacdonaldFlow.Cone.triangle_exists`,
+`MacdonaldFlow.Cone.ambientSpaceTheorem_holds` and
+`MacdonaldFlow.Wall.coneK_factorization` are the
+[two cited Haiman results](triangle.md#scope-and-proof-dependencies)
+in Claim K.
+
+The next step for the general flow resolution via stabilization is
+to prove `MacdonaldFlow.Cone.GradedResolutionTheorem` and
+`MacdonaldFlow.Cone.FreeDiagramFormula`. Both are explicit hypotheses
+of `MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`.

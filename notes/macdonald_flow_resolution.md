@@ -739,6 +739,10 @@ requirement on the proposed construction.
 The converse under two additional hypotheses is now
 `flowResolutionConjecture_iff_ambientSpaceTheorem` in
 [MacdonaldFlowDiagramCriterion](../StanleyConj/MacdonaldFlowDiagramCriterion.lean).
-The hypotheses are the finite graded resolution theorem and the
-free diagram coefficient formula. Both and the ambient theorem
-remain open in Lean. See the [proof and precise scope](macdonald_flow_stabilization.md).
+The [ambient theorem](inprogress/flow-geometry/triangle.md#scope-and-proof-dependencies)
+is now proved by `ambientSpaceTheorem_holds` for nonempty inputs
+on Schur support. This gives the total alternating character.
+To obtain the generator labels and differentials by
+[stabilization](macdonald_flow_stabilization.md#5-geometric-inputs-and-lean-status),
+the Lean proof still requires `GradedResolutionTheorem` and
+`FreeDiagramFormula`.

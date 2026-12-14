@@ -105,12 +105,16 @@ degrees r and the source alphabet X. The alphabet is regular if
 the shifted letters stay distinct and nonzero as required by
 `Kernel.Regular`. The physical alphabet always qualifies.
 
-1. `Kernel.source_shift` evaluates one intermediate position by
-   partial fractions. A position of positive throughput contributes
-   the full operator minus its constant term. In a block of d
-   positions the binomial average over active subsets with the
-   original `blockWeight` gives one elementary shift by a subset of
-   d letters. This is [Kernel.marked_shift](../../../StanleyConj/MacdonaldFlowKernelBlock.lean).
+1. [Kernel.source_eq](../../../StanleyConj/MacdonaldFlowKernelSource.lean)
+   expands the source product in partial fractions. `Kernel.source_coeff`
+   extracts the coefficient for one intermediate position. A position
+   of positive throughput contributes the full operator minus its
+   constant term. Within a block, `Kernel.source_erase` removes the
+   selected letter so it cannot be selected twice. Between blocks,
+   `Kernel.source_shift` replaces that letter by its shifted value.
+   For a block of d positions, the binomial average over active
+   subsets with `blockWeight` gives one elementary shift by a subset
+   of d letters. This is [Kernel.marked_shift](../../../StanleyConj/MacdonaldFlowKernelBlock.lean).
 2. `Kernel.prefixSum_transfer` eliminates one vertex with a fixed
    incoming demand. `Kernel.prefixSum_word` iterates the elimination
    over the actual graph. At this stage the return table has yet to

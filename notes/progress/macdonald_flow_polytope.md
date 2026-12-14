@@ -9,8 +9,12 @@ Lean 4.34.0-rc2 toolchain and Axiom Math EnumerativeCombinatorics at
 
 At `1756f3f`, `MacdonaldFlow.macPair_eq_flowPairing` proves the
 signed edge and block formula for every triple. At `0b76acc` both
-wall restrictions apply without word hypotheses. The conditional
-reductions below record earlier stages of this work. See the
+wall restrictions apply without word hypotheses. At `39c70af`,
+`MacdonaldFlow.Cone.triangle_exists` constructs the graded
+presentation and compares the pairing, the lattice numerator
+and the cone for nonempty inputs and every positive ordinary
+Littlewood–Richardson multiplicity. The conditional reductions
+below record earlier stages of this work. See the
 [proof and dependency record](../inprogress/flow-geometry/triangle.md).
 
 ## Construction and scope
