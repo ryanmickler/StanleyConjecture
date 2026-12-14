@@ -171,9 +171,9 @@ a fixed order. Its set $ℰ$ of forward edges consists of
    from every intermediate vertex to every sink;
 2. internal edges from each intermediate vertex to each later one, of
    two types A and B; both types exist between every pair of
-   intermediate vertices, and when a word groups the vertices into
-   blocks, the weight of §2 is zero on a used type B edge inside a
-   block;
+   intermediate vertices. A word κ groups the first $|\kappa|$ vertices
+   into blocks. Its weight is zero if a later vertex has positive
+   throughput or a type B edge inside a block is used;
 3. for every source $j$, sink $i$ and level $0\le p < s$, a direct
    edge from $X_j$ to $Z_i$ with capacity one.
 

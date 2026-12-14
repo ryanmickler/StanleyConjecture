@@ -33,9 +33,10 @@ $T=((2,1),(2,1);(3,2,1))$.
 - **§9.** The flow resolution conjecture for arbitrary supported
   triples, its Lean formulation
   [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean),
-  and the implications that Lean proves. The statement is not proved
-  in Lean. In Lean it follows from the ambient theorem together with
-  two explicit hypotheses.
+  and the implications that Lean proves. [Stabilization](stabilization.md)
+  gives a written proof allowing two-term identity complexes. Lean
+  deduces the statement from the ambient theorem together with two
+  explicit hypotheses.
 
 The [resolution for the hook family](hook_resolution.md) extends the
 argument to all supported triples with first input $(2,1^{k-2})$ of

@@ -93,9 +93,12 @@ The **cleared numerator** $N_{n,s}[w]$ is the polynomial in the $Z_i$
 and $X_j$ of `bdd_triple_kernel.md`, §1, (1), for the input $w$. The
 **unbounded kernel** is the series $ℋ_n[w]:=N_{n,s}[w]/\Delta$. It does
 not depend on $s$, and `bdd_triple_kernel.md`, §3, Theorem 2, (5),
-gives it as a sum over partitions. By `bdd_kernel_flows.md`, §1,
-Theorem 1, a fixed multiple of $ℋ_n[w]$ is the sum of the edge and
-block weights over the integral flows. Put
+gives it as a sum over partitions. By `bdd_kernel_flows.md`, commit
+`fd31fdf`, §1, Theorem 1, the coefficient of $Z^\rho X^\sigma$ in
+$ℋ_n[w]$ is the sum of the products of edge and block weights over
+integral flows with sink margins $\rho$ and source margins $\sigma$.
+These flows have no direct edges. Multiplication by $\Delta$ introduces
+the direct edges of the bounded numerator. Put
 
 $$ r:=\sum_a d_a,\quad b:=\sum_a d_a(n-d_a),\quad m:=nr+b,\quad e:=\sum_a\left(nd_a-\binom{d_a+1}{2}\right). $$
 

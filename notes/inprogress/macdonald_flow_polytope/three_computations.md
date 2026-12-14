@@ -52,9 +52,12 @@ status of each claim is as follows.
   [`MacdonaldFlow.SkewFlag.card_betaEntries`](../../../StanleyConj/MacdonaldFlowFlags.lean).
 - **Free resolutions (§7).** For first input $(2,1^{k-2})$ there is a
   written proof with exact checks in [the hook resolution](hook_resolution.md).
-  For general triples the existence of a resolution labelled by flows is
-  open. Its Lean form is the predicate
-  [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean).
+  For nonempty inputs with positive ordinary Littlewood–Richardson
+  coefficient, [stabilization](stabilization.md) gives a written proof of
+  [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean)
+  allowing two-term identity complexes. The Lean argument still requires
+  `MacdonaldFlow.Cone.GradedResolutionTheorem` and
+  `MacdonaldFlow.Cone.FreeDiagramFormula`.
 
 The diagram shows the three computations and the identity on each edge.
 
@@ -254,12 +257,21 @@ vertex the two kinds of route look like this.
 The two internal edges from a vertex a to a later vertex b have types
 A and B (Lean
 [`MacdonaldFlow.Internal`](../../../StanleyConj/MacdonaldFlowPolytope.lean)).
-A word κ of the first-column expansion groups the intermediate vertices
-into consecutive blocks of sizes $\kappa_1,\kappa_2,\ldots$. Its weight
-allows a type A edge between any $a < b$ and gives weight zero to a
-used type B edge between two vertices of the same block (Lean
-[`MacdonaldFlow.edgeWeight`](../../../StanleyConj/MacdonaldFlowWeights.lean)).
-Thus one network serves every word.
+A word κ of the first-column expansion groups the first $|\kappa|$
+intermediate vertices into consecutive blocks of sizes
+$\kappa_1,\kappa_2,\ldots$. Its weight is zero if any later vertex has
+positive throughput. Among the covered vertices, type A edges are
+allowed between any two in increasing order. A used type B edge within
+one block gives weight zero. Otherwise the word weight is the product
+of the edge and block weights
+([`MacdonaldFlow.wordWeight`](../../../StanleyConj/MacdonaldFlowWeights.lean)).
+This lets one graph serve every word, as in `bdd_kernel_flows.md`,
+commit `fd31fdf`, §1, after Theorem 1.
+
+For example, the empty word permits only direct edges. A path sending
+one unit through a single intermediate vertex would get $(1-t/q)^2$
+from its two boundary edges. The word assigns it zero because the
+vertex lies outside every block.
 
 A **flow** puts a nonnegative amount on each forward edge, subject to
 the following conditions.
@@ -304,9 +316,19 @@ $V_i:=\nu'_{i+1}$, set
 $$ X_j=q^{-j}u^{-L_j},\qquad Z_i=q^{1+i}u^{1+V_i}. $$
 
 The subscripts 1, 2, 3 in the figures enumerate the growing columns.
-The rational weight of an individual flow can have a pole at the
-physical nodes. The sum is therefore formed and cleared in independent
-variables before the nodes are specialized.
+With $q$ and $t$ independent, we can substitute the physical nodes
+term by term in this finite sum. The coefficient $W_\mu(F)$ is
+independent of the nodes, and its multiplier is a monomial with
+nonnegative exponents
+([`MacdonaldFlow.physicalSummand`](../../../StanleyConj/MacdonaldFlowCone.lean)).
+The unbounded kernel of §4 can have a pole on a physical wall. Multiply
+that kernel by the clearing factor $Δ_{n,s}$ before substituting.
+
+A separate specialization of the parameters can give a pole in a
+single routing. In the [square example](one_vertex_resolution.md#9-the-flow-resolution-conjecture),
+multiplying the four summands by $1+t/q$ before setting $q=2$ and
+$t=-2$ gives −1260, −1260, 2520 and 0. The simple poles cancel in
+the sum over this fibre.
 
 The sum can be grouped in two ways with different algebraic meanings.
 Fixing the margins of the routes through intermediate vertices, the
@@ -625,12 +647,17 @@ recover a square-zero class that is lost on passing to the reduced
 support. For three columns the two pivots form a regular sequence
 instead. The two smooth cases use linear Koszul resolutions, with extra
 identity pairs where needed to keep the grading on the flow labels.
-Cancelling identity pairs shortens the resolution and can remove labels.
+For nonempty second input, [§7 of the hook proof](hook_resolution.md#7-shortening-the-complex)
+shows that the cone is Cohen–Macaulay. Cancellation gives a minimal
+resolution of length $n^2+k$ in $𝒱_1$ and can remove labels.
 
-For general inputs, [stabilization](stabilization.md) shows that adding
-identity pairs weakens the labelling condition. The open question is
-how to construct the differentials from the geometry of several
-intermediate vertices. In particular, the change of basis in the first
+For any two nonempty inputs with positive ordinary Littlewood–Richardson
+coefficient, [stabilization](stabilization.md) starts from an ordinary
+graded resolution. Adding two-term identity complexes realizes the
+prescribed alternating character for each direct mask and pair of
+total margins. A differential can connect
+arbitrary labels. It remains open in general how to construct the
+differentials from the geometry of several intermediate vertices. In particular, the change of basis in the first
 input gives signed characters but no maps between the complexes of
 different words. The [Plücker formalization](plucker_resolution.md)
 records the Lean results for $T_\star$. A Lean proof of the hook

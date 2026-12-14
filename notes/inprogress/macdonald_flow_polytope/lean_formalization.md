@@ -25,8 +25,9 @@ are as follows.
   the edge and block numerator equals the difference-operator numerator
   for all diagrams, also when the endpoint factor is zero. It has no
   admissions.
-- A free resolution with generators labelled by flows is not
-  constructed. Its existence is the open predicate of the last section.
+- For the labelled resolution, Lean proves the reduction in
+  [stabilization, §5](stabilization.md#5-geometric-inputs-and-lean-status).
+  The two remaining hypotheses have written arguments.
 
 ## The three equalities
 
@@ -149,7 +150,11 @@ tables contributes no factor.
   [`MacdonaldFlow.physicalSummand`](../../../StanleyConj/MacdonaldFlowCone.lean)
   is the signed edge and block coefficient $W_\mu(F)$ times the
   monomial of the margins of F at the physical nodes. At fixed n the
-  coefficient depends only on μ. The sum is the cleared numerator
+  coefficient depends only on μ. In the sum defining it,
+  [`MacdonaldFlow.wordWeight`](../../../StanleyConj/MacdonaldFlowWeights.lean)
+  gives zero for a word κ if F uses a vertex beyond the first
+  $|\kappa|$ intermediate vertices or a type B edge inside one block.
+  The sum over F is the cleared numerator
   $𝒩_s(T)$,
   [`MacdonaldFlow.clearedNumerator`](../../../StanleyConj/MacdonaldFlowCone.lean).
   For $k > 0$, matching sizes and $\nu\subseteq\lambda$,
@@ -747,3 +752,13 @@ asks for a free resolution whose generators are labelled so that they
 realize the individual flow weights in prescribed groups. The three
 equalities constrain the alternating character. They do not produce the
 differentials or the labelling.
+
+[Stabilization, §§3–5](stabilization.md#3-realizing-the-lists-by-a-single-exact-complex)
+gives a written proof of existence by adding two-term identity complexes.
+The Lean theorem
+[`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)
+takes three hypotheses. Applying `MacdonaldFlow.Cone.ambientSpaceTheorem_holds`
+leaves `MacdonaldFlow.Cone.GradedResolutionTheorem`, which supplies an
+ordinary graded free resolution, and `MacdonaldFlow.Cone.FreeDiagramFormula`,
+which supplies integral coefficients at fixed margins. Both remain
+explicit hypotheses. Neither is admitted.

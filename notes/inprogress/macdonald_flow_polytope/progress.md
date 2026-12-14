@@ -43,9 +43,13 @@ the results is as follows.
 - **Exact computations without a general proof.** The equations of the
   cone for four tall columns through degree three
   ([four tall columns](four_tall_columns.md)).
-- **Open.** A free resolution labelled by flows for general triples,
-  the Lean predicate
-  [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean).
+- **Written proof by stabilization.** For nonempty inputs with positive
+  ordinary Littlewood–Richardson coefficient, [stabilization](stabilization.md)
+  proves [`MacdonaldFlow.Cone.FlowResolutionConjecture`](../../../StanleyConj/MacdonaldFlowCone.lean)
+  allowing two-term identity complexes. The Lean proof still requires
+  `MacdonaldFlow.Cone.GradedResolutionTheorem` and
+  `MacdonaldFlow.Cone.FreeDiagramFormula`. Constructing differentials
+  directly from operations on flows remains open in general.
 
 ## Goal
 
@@ -61,8 +65,8 @@ flows.
 pushed. This stage started on 13 December 2026 at
 `fea6c790ab59fcc316ab5c3de0e27ec218065a8b`. The earlier stage on the
 same branch is recorded in the [construction record](construction_record.md).
-The last Lean proof commit is `39c70af`, the last Lean docstring commit
-is `cd778a7` and the last commit recorded here is `19f8446`.
+The ambient proof is at `39c70af`. The documentation and declaration
+renames at `68c6781` are the basis of the corrections recorded below.
 
 The check scripts were in `tools/` when the runs below were recorded.
 They are now in `checks/`, and the commands below use the new paths.
@@ -219,7 +223,9 @@ one horizontal adjacency the rank-one evaluation of the flow complex
 gives the normal equations. In these smooth cases the strict ordinary
 label convention may require extra identity pairs. Cancelling units
 gives length $n^2+k$ in the flow ambient space, where n counts the
-growing columns. The shorter complex need not keep all labels.
+growing columns. The shorter complex need not keep all labels. The
+[revised proof](hook_resolution.md#7-shortening-the-complex) of this
+length statement is dated 14 December 2026.
 
 The proof uses the note `bdd_hook_germ.md`, §§2–5, on the unpushed
 branch `codex/stanley-83` (commit `b14e0a0`), and the one-vertex
@@ -990,10 +996,9 @@ or proof changed.
   [hook resolution](hook_resolution.md#7-shortening-the-complex)
   deduced the length bound $n^2$ from $f\le m-p$. The bound obtained
   there is $m-p+j-i\le n^2-(p-f)$, which gives $n^2$ only for $f\le p$.
-  The note now states that the length $n^2+k$ and the Cohen–Macaulay
-  conclusion are not established for the vertical strips in at least
-  three columns. The other corrections are listed in
-  the notes where they occur.
+  At `68c6781` this left the length and Cohen–Macaulayness unresolved
+  for the vertical strips in at least three columns. The revision below
+  proves both conclusions.
 
 **Verification.** `~/.elan/bin/lake build` passed all 10,449 jobs, with
 the same warnings per file as before the pass. `scripts/audit.sh` and
@@ -1072,12 +1077,63 @@ of `MacdonaldFlow.Wall.coneK_factorization` and
 theorems. `scripts/audit.sh`, `tools/check_layers.sh` and
 `python3 scripts/sorry_report.py --strict` passed.
 
+## Hook length and corrections on 14 December 2026
+
+**Written proof.** [Section 7 of the hook resolution](hook_resolution.md#7-shortening-the-complex)
+proves that for $\mu=(2,1^{k-2})$, $k\ge2$, nonempty $\nu$ and positive
+ordinary Littlewood–Richardson coefficient the union tangent cone is
+Cohen–Macaulay. For $n$ growing columns and $N:=|\lambda|$, the minimal
+length is $n^2+k$ in $𝒱_1$ and $2N$ in the Hilbert ambient space.
+Cancellation can remove labels. In (8) the degree bound is immediate
+for $p\ge d$. For $p < d$ the twist $m-p-f$ is positive even for $f>p$.
+Keeping the differential forms together and resolving only the exterior
+power of $R_0$ gives $d-i\le l-j$ by Serre duality. This proves the
+Tor bound for the conormal ring. Sections 4–6 give the extensions,
+regular lift and smooth cases needed for the actual cone. This argument
+has no Lean formalization.
+
+**Corrections.** The [guide](three_computations.md) and Lean docstrings
+now distinguish the written stabilization argument from the two remaining
+Lean hypotheses and the question of constructing the maps from flows.
+They specify zero throughput after the last block of a word. The notes
+distinguish fixed-margin coefficients from the cleared numerator and
+physical node substitution from specialization at $t=-q$. Only docstrings
+changed in the Lean files and the Python checker.
+
+**Verification.** All commands ran locally.
+
+```sh
+lake build
+bash scripts/audit.sh
+bash tools/check_layers.sh
+python3 -B scripts/sorry_report.py --log /private/tmp/FlowLengthCheck.log --out /private/tmp/FlowLengthReport --strict
+python3 -B checks/check_flow_tangent_cone.py --size 13
+sage -python -B checks/check_flow_hook_resolution.py --columns 5 --size 13
+```
+
+The build passed all 10,449 jobs. The audit and layer checks passed.
+The strict inventory has 14 cited admissions and three published inputs
+with our part. Using `#print axioms` and `#sorry_deps` in
+`lake env lean --stdin` with the command from `tools/SorryDeps.lean`
+gave no admissions for `MacdonaldFlow.macPair_eq_flowPairing` or
+`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`.
+`MacdonaldFlow.Cone.threeEqualities_exists` and
+`MacdonaldFlow.Cone.ambientSpaceTheorem_holds` depend only on the two
+cited Haiman admissions named above.
+
+The square check verified all 4,624 fibres and the four values after
+multiplication by $1+t/q$ in [the one-vertex note, §9](one_vertex_resolution.md#9-the-flow-resolution-conjecture).
+The hook run reproduced the 5,795 supported nonempty cases, 12 supported
+empty-second-input cases and 884 pointwise comparisons, and verified
+the graded numerators for two through five columns. These computations
+check the identities in [§8](hook_resolution.md#8-verification-and-scope).
+The proof of the length bound uses cohomology. Local checks of links,
+heading targets, math delimiters and spacing passed.
+
 ## Blockers and pending checks
 
 - The four-column calculation is paused at Ryan's request
   (13 December 2026).
-- The length bound in §7 of the [hook resolution](hook_resolution.md#7-shortening-the-complex)
-  does not cover the summands with $f>p$ (14 December 2026).
 - The branch has not been pushed and has no pull request. The Markdown
   mathematics has been checked only locally. The GitHub check with
   `scripts/check_markdown_math.py` on a pushed revision and the

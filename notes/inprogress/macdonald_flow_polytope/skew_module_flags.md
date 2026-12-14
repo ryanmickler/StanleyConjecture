@@ -80,8 +80,10 @@ There are two different ways to sum. At the origin of the matrix space,
 expand the exterior algebra of the graph equations and group the
 internal flows by their margins; this gives the sum over the flow
 polytope. At the physical pair, sum over the fixed flags. A single
-internal routing can have a pole, and no bijection between routings and
-flags is asserted. In the Lean Pieri sum of
+internal routing can have a pole on specializing the parameters, as at
+$t=-q$ in the [square example](one_vertex_resolution.md#9-the-flow-resolution-conjecture).
+Substitution of the physical nodes alone is regular in each summand of
+the cleared numerator. No bijection between routings and flags is asserted. In the Lean Pieri sum of
 [MacdonaldFlowPieri](../../../StanleyConj/MacdonaldFlowPieri.lean), a
 chain is recorded by the binary record of the columns used at each
 horizontal step, placed on diagonal direct edges

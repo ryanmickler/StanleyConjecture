@@ -7,11 +7,9 @@ import StanleyConj.MacdonaldFlowClearing
 This module proves that the sum of the weights of the flows in a fibre of the
 flow polytope is the product of a routing sum, which depends only on the through
 margins of the fibre, and a signed monomial of the direct mask
-(`MacdonaldFlow.Cone.fibreSum_eq_routingSum`). This is the first step of the
-reduction of the flow resolution conjecture
-(`MacdonaldFlow.Cone.FlowResolutionConjecture`, an open statement): it shows
-that one list of generators for each pair of through margins can serve all
-fibres with those through margins.
+(`MacdonaldFlow.Cone.fibreSum_eq_routingSum`). Thus one list of generators per
+pair of through margins can serve all fibres with those through margins
+in the reduction of `MacdonaldFlow.Cone.FlowResolutionConjecture`.
 
 ## Notation
 

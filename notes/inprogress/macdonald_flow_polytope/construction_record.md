@@ -60,7 +60,7 @@ lists the renames, and the prose of this record uses the current names.
   `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 * The propositions `MacdonaldFlow.Cone.FlowResolutionConjecture`,
   `MacdonaldFlow.Cone.GradedResolutionTheorem` and
-  `MacdonaldFlow.Cone.FreeDiagramFormula` remain open, and no
+  `MacdonaldFlow.Cone.FreeDiagramFormula` remain unproved in Lean, and no
   `Gr36.Resolution.Selection` has been constructed.
 
 ## Notation
@@ -896,7 +896,9 @@ Lean.
 **Later status.** `MacdonaldFlow.Cone.AmbientSpaceTheorem` is proved by
 [`MacdonaldFlow.Cone.ambientSpaceTheorem_holds`](../../../StanleyConj/MacdonaldFlowAmbient.lean),
 with the two cited Haiman inputs as its only transitive admissions.
-`MacdonaldFlow.Cone.FlowResolutionConjecture` remains open.
+[Stabilization, §§3–5](stabilization.md#3-realizing-the-lists-by-a-single-exact-complex)
+gives a written proof of `MacdonaldFlow.Cone.FlowResolutionConjecture`
+allowing contractible summands. Section 7 records the Lean reduction.
 
 ## 7. Stabilization and integral fibres
 
@@ -938,7 +940,7 @@ The Lean proof is conditional. The six new modules are imported through
   the fibre sums are integral Laurent polynomials.
 * [MacdonaldFlowDiagramCriterion](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)
   proves [`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)
-  from three open propositions in `MacdonaldFlow.Cone`:
+  from three propositions then open in `MacdonaldFlow.Cone`:
   `AmbientSpaceTheorem`, `GradedResolutionTheorem` and
   `FreeDiagramFormula`. Given the last two,
   [`MacdonaldFlow.Cone.flowResolutionConjecture_iff_ambientSpaceTheorem`](../../../StanleyConj/MacdonaldFlowDiagramCriterion.lean)

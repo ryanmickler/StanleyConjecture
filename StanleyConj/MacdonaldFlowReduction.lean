@@ -12,7 +12,10 @@ polytope, such that the labelling satisfies the exterior condition and the
 labelled generators of each fibre have the alternating character prescribed by
 the flows in it. The flow resolution conjecture
 (`MacdonaldFlow.Cone.FlowResolutionConjecture`) asserts this property for every
-triple with nonempty inputs and Schur support. It is open.
+triple with nonempty inputs and Schur support. The written proof in
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §§3–5,
+uses this reduction. `MacdonaldFlowDiagramCriterion` records the remaining
+Lean hypotheses.
 
 This module proves that, for each triple, the flow resolution property holds if
 and only if two conditions hold (`MacdonaldFlow.Cone.hasFlowResolution_iff`):

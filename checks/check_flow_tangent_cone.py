@@ -26,8 +26,10 @@ Statements and ranges of inputs.
    evaluates the cleared numerator and the integral Macdonald pairing at
    q = 2, t = 3.
 3. check_square() treats the square T = ((2,2),(2);(2,2,2)) of §7. It
-   evaluates the four single-unit path weights at q = 2, t = -2, where
-   individual paths have a pole at t = -q. It enumerates the 194,878
+   multiplies each of the four single-unit path weights by 1 + t/q
+   before evaluating at q = 2, t = -2. The resulting values sum to zero,
+   verifying cancellation of the simple poles in this fibre at that
+   specialization. It enumerates the 194,878
    projected flows in 65 margins. Each of the 4,624 fibres fixes a direct
    mask and both total margins; for each of the 85 pairs of through
    margins it checks by exact division that the fibre sums are integral

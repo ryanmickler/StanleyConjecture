@@ -143,8 +143,11 @@ computed in three ways: with Macdonald difference operators, as a signed sum ove
 lattice points of a flow polytope, and as the K-polynomial of the tangent cone of the
 union correspondence. The identity between the operators and the polytope has a Lean
 proof without admissions. The other two identities have Lean proofs that use Claim K,
-whose only admissions are Theorems 1 and 2 of Haiman. Whether the tangent cone has a free
-resolution labelled by the lattice points of the polytope is open. The
+whose only admissions are Theorems 1 and 2 of Haiman. For nonempty inputs with
+positive ordinary Littlewood–Richardson coefficient, [stabilization](inprogress/macdonald_flow_polytope/stabilization.md)
+gives a written proof of existence of a resolution labelled by flow fibres
+when two-term identity complexes are allowed. Constructing the differentials
+directly from operations on flows remains open in general. The
 [progress record](inprogress/macdonald_flow_polytope/progress.md) gives the status, the checks and the next step.
 
 - [Three ways to compute a Macdonald pairing](inprogress/macdonald_flow_polytope/three_computations.md): the three
@@ -169,13 +172,15 @@ resolution labelled by the lattice points of the polytope is open. The
 - [The one-vertex resolution](inprogress/macdonald_flow_polytope/one_vertex_resolution.md): free resolutions indexed
   by the lattice points of the flow polytope with one intermediate vertex, their lift
   for the triple $((2,1),(2,1);(3,2,1))$, and the statement of the flow resolution
-  conjecture. Written proofs and exact checks. The conjecture is open.
+  conjecture. Written proofs and exact checks.
 - [Stabilization](inprogress/macdonald_flow_polytope/stabilization.md): the reduction of the flow resolution conjecture
   to two conditions on a triple. The reduction has a Lean proof. The two conditions
   have written arguments.
 - [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
-  triple with first input $(2,1^{k-2})$. Written proof and exact checks. The bound on
-  the length after cancellation (§7) is incomplete.
+  triple with first input $(2,1^{k-2})$. For nonempty second input, §7 proves
+  Cohen–Macaulayness and gives the minimal length $n^2+k$ in the flow ambient
+  space for $n$ growing columns. Cancellation can remove labels. Written proof
+  and exact checks of the character identities.
 - [The chessboard resolution](inprogress/macdonald_flow_polytope/chessboard_resolution.md): the ideal and a free
   resolution of the tangent cone for first input $(2,2,1^{k-4})$ and a vertical strip in
   three columns that each gain at least two cells. Written proofs, a finite certificate

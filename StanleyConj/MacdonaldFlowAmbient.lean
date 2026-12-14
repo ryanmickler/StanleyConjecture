@@ -45,10 +45,14 @@ cited theorems of Haiman,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
 `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 
-The equalities compare characters of the two-dimensional torus. The
-stronger `MacdonaldFlow.Cone.FlowResolutionConjecture`, which is open,
-asks for a resolution whose labelled generators give the individual fibre
-sums.
+The equalities compare characters of the two-dimensional torus.
+`MacdonaldFlow.Cone.FlowResolutionConjecture` asks for a resolution
+whose labelled generators give the individual fibre sums. The written
+argument in `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
+§§3–5, allows contractible summands. The Lean deduction in
+`MacdonaldFlowDiagramCriterion` still assumes the graded resolution
+theorem and the free diagram formula. Constructing the differentials
+directly from operations on flows remains open in general.
 
 ## Sources
 

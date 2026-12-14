@@ -7,7 +7,7 @@ This module defines finite graded free resolutions of a quotient of a polynomial
 ring and proves that the K-polynomial of the quotient is the alternating sum of
 the shifts of the free generators. It is general commutative algebra. It is
 used to state the flow resolution conjecture
-(`MacdonaldFlow.Cone.FlowResolutionConjecture`, an open statement), which asks
+(`MacdonaldFlow.Cone.FlowResolutionConjecture`), which asks
 for a resolution of the coordinate ring of the tangent cone of the union
 correspondence whose generators are labelled by flows.
 
@@ -46,7 +46,10 @@ correspondence whose generators are labelled by flows.
 with one intermediate vertex. For the three corners ((2,1),(2,1);(3,2,1)), §6
 lifts it to a free resolution of the coordinate ring of the tangent cone. These
 are written proofs with an exact computation. §9 of the same note states the
-flow resolution conjecture for all triples, which is open.
+flow resolution conjecture for triples with nonempty inputs and Schur
+support. See `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
+§§3–5, for the written argument by adding identity pairs and
+`MacdonaldFlowDiagramCriterion` for the two hypotheses still needed in Lean.
 -/
 
 noncomputable section

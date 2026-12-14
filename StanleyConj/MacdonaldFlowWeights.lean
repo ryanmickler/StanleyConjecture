@@ -59,8 +59,10 @@ as a combination of the sums for single words.
   positive. For a word κ, ε_κ(e, b) is the weight of a forward edge e with
   value b (`MacdonaldFlow.edgeWeight`), and L_{n,d,h} is the weight of a
   block of d positions of which h are active (`MacdonaldFlow.blockWeight`).
-  The *word weight* ω_κ(f) (`MacdonaldFlow.wordWeight`) is the product of the
-  edge weights ε_κ(e, f(e)) and of the block weights of the blocks of κ.
+  The blocks of κ occupy the first |κ| positions. The *word weight* ω_κ(f)
+  (`MacdonaldFlow.wordWeight`) is zero if any later position is active.
+  Otherwise it is the product of the edge weights ε_κ(e, f(e)) and the
+  block weights of κ. Thus the empty word allows only direct edges.
 * w_{μ,κ} (`MacdonaldFlow.inputCoeff`) is the coefficient of
   e_{|μ|−|κ|} g_κ in the first-column expansion of (−1)^{|μ|} J_μ of
   `MacdonaldFlowInput`, and the signed weight is W_μ(f) := Σ_κ w_{μ,κ} ω_κ(f).
@@ -160,7 +162,8 @@ open Classical in
 value b = 0 has weight 1. For b ≠ 0 (at an integral point of 𝒫_{n,R,s},
 b > 0): a boundary edge has weight η; a type A internal edge (label `false`)
 has weight −η z^{b−1}; a type B internal edge (label `true`) has weight η u^b
-if its two positions lie in different blocks of κ and weight 0 otherwise; a
+unless the two positions share a block of κ, in which case it has weight 0.
+The word weight separately excludes active positions outside the blocks. A
 direct edge at level p has weight −u^p. The node factor Z_i X_j of a direct
 edge from source j to sink i is part of the margin monomial Z^r X^c, so at
 the diagram an occupied direct edge contributes −u^p Z_i X_j in total. -/

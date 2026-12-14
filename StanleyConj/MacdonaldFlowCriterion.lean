@@ -15,10 +15,10 @@ conditions hold (`MacdonaldFlow.Cone.hasFlowResolution_iff_integralFibres`):
   of the flow polytope, the fibre sum is the image of an integral Laurent
   polynomial in two variables under q ↦ q, u ↦ t⁻¹.
 
-The equivalence uses no support hypothesis and gives no minimal resolution. The
-flow resolution conjecture (`MacdonaldFlow.Cone.FlowResolutionConjecture`) is
-open. `MacdonaldFlow.Cone.flowResolutionConjecture_iff_integralFibres` restates it
-as the two conditions for every triple with nonempty inputs and Schur support.
+The equivalence uses no support hypothesis and gives no minimal resolution.
+`MacdonaldFlow.Cone.flowResolutionConjecture_iff_integralFibres` restates
+`MacdonaldFlow.Cone.FlowResolutionConjecture` as the two conditions for
+every triple with nonempty inputs and Schur support.
 This module completes the reduction begun in `MacdonaldFlowRouting` and
 `MacdonaldFlowReduction`.
 

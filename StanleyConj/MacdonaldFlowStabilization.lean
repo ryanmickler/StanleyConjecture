@@ -10,10 +10,10 @@ a resolution of ℂ[z_σ]/I (`MacdonaldFlow.FreeTerms.Pair.resolution`). Repeati
 this with labelled generators gives a resolution in which the generators with
 any label other than one chosen label c form any prescribed finite multisets of
 homological degrees and weights
-(`MacdonaldFlow.FreeTerms.prescribe_profiles`). This is the step of the reduction
-of the flow resolution conjecture (`MacdonaldFlow.Cone.FlowResolutionConjecture`,
-an open statement) that realizes prescribed generator lists in a single exact
-complex. The resolutions obtained are not minimal.
+(`MacdonaldFlow.FreeTerms.prescribe_profiles`). In the reduction of
+`MacdonaldFlow.Cone.FlowResolutionConjecture` this realizes the prescribed
+lists in one exact complex. Adding any identity pair makes the resulting
+resolution nonminimal.
 
 ## Notation
 

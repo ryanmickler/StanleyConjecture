@@ -8,8 +8,8 @@ import StanleyConj.UnionMacWalls
 # The cleared numerator, graded presentations of the union tangent cone and the flow resolution conjecture
 
 This module states the ambient theorem, equation (4) of
-`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §1, and an
-open strengthening of it. For a triple T = (μ, ν; λ) with s := μ′₂, the
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §1, and a
+stronger statement about free resolutions. For a triple T = (μ, ν; λ) with s := μ′₂, the
 ambient theorem says
 
   𝒩_s(T) = m_μ · K_{𝒱_s}(TC_T),
@@ -29,7 +29,7 @@ ambient space 𝒱_s. The module defines:
   and the ambient theorem as a statement (`MacdonaldFlow.Cone.AmbientSpaceTheorem`),
   which `MacdonaldFlow.Cone.ambientSpaceTheorem_holds` in `MacdonaldFlowAmbient`
   proves;
-* the open flow resolution conjecture (`MacdonaldFlow.Cone.FlowResolutionConjecture`),
+* the flow resolution conjecture (`MacdonaldFlow.Cone.FlowResolutionConjecture`),
   which asks for a graded free resolution of the cone whose generators are
   assigned to the fibres of the flows, a fibre being a direct mask
   together with a pair of margins.
@@ -376,7 +376,8 @@ direct slots of b (`maskShift`). The direct slots then act on the
 generators as exterior generators, as in Theorem 1 of
 `notes/inprogress/macdonald_flow_polytope/one_vertex_resolution.md`, §1. The
 condition compares lists of generators before alternating signs are
-taken. It is part of the conjectural construction for several positions. -/
+taken. It applies also to the lists obtained by adding identity pairs
+in `notes/inprogress/macdonald_flow_polytope/stabilization.md`, §3. -/
 def ExteriorLabels {F : FreeTerms} (L : Labelling μ ν lam F) : Prop :=
   ∃ base : Margins (growingColumns ν lam) → Multiset (ℕ × Weight),
     ∀ b ∈ fibres μ ν lam,
@@ -492,12 +493,17 @@ def HasFlowResolution (μ ν lam : YoungDiagram) : Prop :=
 
 /-- The flow resolution conjecture: every triple with nonempty inputs and
 Schur support, including Littlewood–Richardson coefficients greater than
-one, has the property `HasFlowResolution`. It is open and is used only as
-an explicit hypothesis. It extends the resolution for the three corners
+one, has the property `HasFlowResolution`. This statement extends the
+resolution for the three corners
 T = ((2,1),(2,1);(3,2,1)) in
 `notes/inprogress/macdonald_flow_polytope/one_vertex_resolution.md`, §6.
-The grouping by fibres for several positions is proposed in §9 of that
-note. -/
+Section 9 of that note specifies the grouping by fibres for several
+positions. The written proof in
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §§3–5,
+adds contractible pairs and permits maps between different labels.
+After `ambientSpaceTheorem_holds`, the Lean implication
+`flowResolutionConjecture_of_freeDiagrams` still requires
+`GradedResolutionTheorem` and `FreeDiagramFormula`. -/
 def FlowResolutionConjecture : Prop :=
   ∀ μ ν lam : YoungDiagram, 0 < μ.size → 0 < ν.size → SchurSupported μ ν lam →
     HasFlowResolution μ ν lam

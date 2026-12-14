@@ -1,6 +1,6 @@
 # A flow resolution for every hook with second column of height one
 
-**13 December 2026. Written proof and exact checks. No Lean proof.**
+**13 December 2026, revised 14 December 2026. Written proof and exact checks. No Lean proof.**
 Work over $ℂ$. Let $\mu=(2,1^{k-2})$ with $k\ge2$, and let
 $T=(\mu,\nu;\lambda)$ have positive ordinary Littlewood–Richardson
 coefficient. Put $N:=|\lambda|$. A growing column is a column of
@@ -37,22 +37,19 @@ The status of the parts is as follows.
   identity summands so that every label keeps its prescribed ordinary
   degree. The construction does not compute a minimal Betti table in
   general.
-- **Shortening.** Section 7 cancels unit pairs, that is, pairs of
-  generators in adjacent homological degrees joined by a nonzero constant
-  entry of the differential. The aim is a resolution of length $n^2+k$,
-  the codimension of the cone in $𝒱_1$. Cancellation can remove labels.
-  For the cases built from $F$, the vertical strips in at least three
-  columns, the written bound on the length does not cover one family
-  of summands (those with $f>p$ in §7), so the length $n^2+k$ and the
-  Cohen–Macaulay conclusion are not established there. The smooth
-  cases of §6 have linear cones resolved by Koszul complexes.
+- **Length after cancellation.** Section 7 proves that the cone is
+  Cohen–Macaulay. The shortest free resolution has length $n^2+k$ in
+  $𝒱_1$ and $2N$ in the original Hilbert ambient space. Cancelling
+  pairs of generators joined by a nonzero constant entry can remove
+  labels, so the length bound concerns resolutions without a prescribed
+  labelling.
 - **Inputs.** The proof uses written results in two notes on the
   unpushed local branch `codex/stanley-83`, the scheme ideal theorem of
   [the hook matrix cone](../../geometric_symmetries/hook_matrix_cone.md#4-the-quadrics-generate-the-scheme-ideal)
   and the [one-vertex resolution](one_vertex_resolution.md#1-the-complex-indexed-by-flows).
   Section 8 lists them.
 - **Exact checks.** `checks/check_flow_hook_resolution.py`, run on
-  13 December 2026, tests the support rule, the character identities,
+  13 and 14 December 2026, tests the support rule, the character identities,
   the pointwise identity (7) and the graded numerators for up to five
   columns (§8). It does not construct the large polynomial matrices.
 - **Lean.** There are no Lean declarations for this construction. The
@@ -580,84 +577,168 @@ locality in the flows is claimed for the correction maps.
 
 ## 7. Shortening the complex
 
-The large flow tables give the character. One can cancel unit entries in
-$F$ before performing either extension. This section gives an argument
-that the resulting resolution of $L$ has length at most $n^2$. The
-argument bounds the homology in every degree and does not require a
-spectral sequence to degenerate. It is incomplete in one case, stated
-below.
+**Proposition.** Under the hypotheses of the theorem the coordinate
+ring of the union tangent cone is Cohen–Macaulay. Its projective
+dimension over the polynomial ring of $𝒱_1$ is $n^2+k$. In the original
+Hilbert ambient space it is $2N$. These lengths concern the resolutions
+after cancellation. The pointwise identities (7) refer to the labelled
+generators before cancellation.
 
-In this section let $ℙ:=ℙ^{n-1}$, $d:=n-1$ and
-$E_0:=\mathrm{Tot}(𝒪_ℙ(-1)^{\oplus n})$, as in
+**The conormal ring.** First we show that the resolution $F$ of
+$L=S/(K,\delta)$ from §3 can be shortened to length at most $n^2$.
+It suffices to show that $\mathrm{Tor}^S_h(L,ℂ)$ vanishes for $h>n^2$.
+Indeed, a nonzero constant entry of a graded differential joins two
+generators with equal shifts. Homogeneous changes of basis split off
+the identity between them. After all such pairs are cancelled, the
+differential modulo the variables is zero, and the generators left in
+each degree give a basis of Tor.
+
+Put $d:=n-1$, $m:=2n-1=2d+1$, $l:=n(n-1)$ and $ℙ:=ℙ^d$.
+Use the bundle $E_0:=\mathrm{Tot}(𝒪_ℙ(-1)^{\oplus n})$ in
 [the construction of F](one_vertex_resolution.md#3-a-resolution-before-imposing-the-margin-bound).
-Put $K_0:=\ker(𝒪_ℙ^n\to𝒪_ℙ(1))$ and let $R_0:=K_0^{\oplus n}$, of rank
-$l:=n(n-1)$. Reduce the resolution modulo all entries of $A$ and $B$. By
-(6)–(7) of that construction, the critical differential vanishes and the
-homology sheaves of the graph complex are the exterior powers of the
-redundant equations $R_0$ on the zero section. Let $\Theta$ be the
-restriction of $\Omega^1_{E_0}$ to the zero section. The only possible
-contributions to Tor are subquotients of
+Let $K_0$ be the kernel of evaluation from $𝒪_ℙ^n$ to $𝒪_ℙ(1)$ and
+put $R_0:=K_0^{\oplus n}$, of rank $l$. Write $\Theta$ for the
+restriction of $\Omega^1_{E_0}$ to the zero section.
+
+Compute Tor using the bounded free Čech and Koszul complex of
+[the one-vertex construction, §3](one_vertex_resolution.md#3-a-resolution-before-imposing-the-margin-bound)
+before cancelling any pairs. Reduce modulo all entries of $A$ and $B$.
+The critical differential is linear in $B$ and vanishes. On a chart
+where $y_a$ is invertible, the graph equations $y_a x_b$ for
+$1\le b\le n$ form a regular sequence cutting out the zero section.
+For each $i\ne a$ subtract $y_i/y_a$ times the equation $y_a x_b$
+from $y_i x_b$. The redundant generators have zero differential and,
+for each $b$, identify with the kernel $K_0$ of evaluation. Thus the
+homology sheaf in degree $j$ of the graph complex is $\bigwedge^j R_0$
+on the zero section.
+By (6), (7) and (9) of the
+[one-vertex calculation](one_vertex_resolution.md#4-why-the-bounded-polytope-suffices),
+the spectral sequence for the cohomology of the complex has possible
+contributions to Tor from
 
 ```math
-H^i\left(ℙ,\ \bigwedge^j R_0\otimes\bigwedge^p \Theta\right),
+H^i\left(ℙ,\ \bigwedge^j R_0\otimes\bigwedge^p\Theta\right),
 \qquad
 \text{homological degree }m-p+j-i .
 \tag{8}
 ```
 
-The zero section gives $\Theta=\Omega_ℙ^1\oplus𝒪_ℙ(1)^{\oplus n}$. In
-particular $\det\Theta$ is trivial after forgetting the torus, and
-$\det R_0=𝒪_ℙ(-n)$. By complementary exterior powers the bundle in (8)
-is the dual of
+Here $0\le j\le l$, $0\le p\le m$ and $0\le i\le d$.
+The shift $m-p$ comes from the critical Koszul degree. The torus
+twist in (6) of the one-vertex note does not affect vanishing.
+We bound the degree of every nonzero group in (8), so the argument
+needs no degeneration of the spectral sequence.
 
-$$ \bigwedge^{l-j}R_0\otimes\bigwedge^{m-p}\Theta $$
+**The degree estimate.** If $p\ge d$, then
 
-twisted by $𝒪_ℙ(-n)$. Split the second exterior power according to the
-number $f$ of factors from $\Omega_ℙ^1$. Each summand before dualizing
-is a sum of copies of
+$$ m-p+j-i\le m-d+l=n^2. $$
 
-$$ \bigwedge^{l-j}R_0\otimes\bigwedge^f K_0\otimes𝒪_ℙ(m-p-2f). $$
+Suppose $p < d$. The zero section splits the cotangent sequence, so
 
-Here $\Omega^1_ℙ\simeq K_0\otimes𝒪_ℙ(-1)$ by the Euler sequence, or by
-evaluating linear forms on a line. Resolve each exterior power of a
-kernel by exterior powers of the source and symmetric powers of the
-quotient. This is exact: split the surjection locally and apply the
-homogeneous strands of the Koszul complex. The tensor
-product gives a coresolution of length $l-j+f$, with line bundles of
-degree $m-p-2f+s$ in position $s$. All degrees are at least
-$-f\ge-d$. Dualize and twist by $𝒪_ℙ(-n)$. Every resulting line bundle
-has strictly negative degree, so its only possible cohomology is in
-degree $d$, by the
-[Stacks Project, Lemma 30.8.1, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT).
-It follows that $i\ge d-(l-j+f)$ for every nonzero contribution. Since
-$m+l-d=n^2$, this gives
+$$ \Theta=\Omega^1_ℙ\oplus 𝒪_ℙ(1)^{\oplus n}. $$
 
-$$ m-p+j-i\le n^2-(p-f). $$
+By the Euler sequence
+([Stacks Project, Lemma 50.11.1](https://stacks.math.columbia.edu/tag/0FMH)),
+the canonical bundle of $ℙ$ is $𝒪_ℙ(-n)$. Thus $\det\Theta$ is trivial
+and $\det R_0=𝒪_ℙ(-n)$ after forgetting the torus. Put $e:=l-j$.
+Complementary exterior powers identify the bundle in (8) with
 
-For the summands with $f\le p$ this is the bound $m-p+j-i\le n^2$. The
-summands with $f>p$ can occur only when $p < d$, and for them the
-inequality above does not give the bound $n^2$. The written argument is
-incomplete in this case. The next two paragraphs assume the bound for
-all summands.
+```math
+\left(\bigwedge^e R_0\otimes\bigwedge^{m-p}\Theta\right)^\vee
+\otimes 𝒪_ℙ(-n).
+```
 
-After unit cancellation a graded free resolution has zero differential
-modulo the variables, so the bound limits its length. The two extra
-Koszul complexes in (3) have length $n^2+1$. Tensoring $F$ with the
-complex on $b$ adds one, and an extension has the larger of the two
-lengths. The same bound follows for (6) from its single shift and the
-length of the last complex: cancel the pairs in $F$ before the two
-mapping cones and lift at three columns. Both smooth cases use the
-linear Koszul resolution. Adding $\Pi$ gives length at most $n^2+k$.
+Split $\bigwedge^{m-p}\Theta$ according to the number $f$ of
+factors from $\Omega^1_ℙ$. Before dualizing and twisting, the summands are
+copies of
 
-This is the codimension and hence the least possible length. To see the
-lower bound, localize at a minimal prime of that height. The localized
-quotient has finite length and a nonzero socle. A Koszul resolution of
-the residue field on a regular system of parameters of the localized
-polynomial ring detects this socle in the top Tor. In the original
-Hilbert ambient space the corresponding length is $2N$. Where the upper
-bound holds, the shortened complexes show that these cones are
-Cohen–Macaulay. They need not retain the separate pointwise identities
-(7).
+```math
+B_f:=\bigwedge^e R_0\otimes\Omega^f_ℙ(c),
+\qquad c:=m-p-f,\qquad 0\le f\le d,\quad 0\le c\le n .
+```
+
+The key inequality is $c\ge d+1-p>0$. It holds also when $f>p$.
+We keep $\Omega^f_ℙ(c)$ intact and resolve only $\bigwedge^e R_0$.
+Put $U:=𝒪_ℙ^{n^2}$ and $V:=𝒪_ℙ(1)^{\oplus n}$. Taking n copies of
+the evaluation sequence gives
+
+```math
+0\longrightarrow R_0\longrightarrow U\longrightarrow V\longrightarrow 0.
+```
+
+The coresolution of $\bigwedge^e R_0$ has in degree $r$ the term
+
+```math
+C^r:=\bigwedge^{e-r}U\otimes\mathrm{Sym}^r V,
+\qquad 0\le r\le e.
+```
+
+The differential projects one exterior factor to $V$ and multiplies
+it into the symmetric power, with alternating signs. To check
+exactness, split $U=R_0\oplus V$ locally. For each fixed number of
+factors from $R_0$, the remaining complex is a homogeneous strand
+of the Koszul complex on a basis of $V$ over its symmetric algebra.
+Each positive strand is exact since the variables form a regular
+sequence
+([Stacks Project, Lemma 15.31.2](https://stacks.math.columbia.edu/tag/062F)).
+The degree-zero strand gives $\bigwedge^e R_0$ in position
+zero.
+
+Tensor with $\Omega^f_ℙ(c)$. Each term in position $r$ is now a sum
+of copies of $\Omega^f_ℙ(c+r)$, which have zero higher cohomology by
+[Stacks Project, Lemma 50.11.2(3)](https://stacks.math.columbia.edu/tag/0FUK),
+since $c+r>0$. Thus global sections of a complex in degrees 0 through
+$e$ compute the cohomology of $B_f$. In particular $H^t(ℙ,B_f)=0$
+for $t>e$.
+
+Serre duality on the smooth projective space $ℙ$ over $ℂ$
+([Stacks Project, Lemma 48.27.1(5), (7)](https://stacks.math.columbia.edu/tag/0FVV))
+identifies the corresponding group in (8) with the dual of
+$H^{d-i}(ℙ,B_f)$. Nonvanishing requires $d-i\le e=l-j$. Consequently
+
+$$ m-p+j-i\le m-p+j-d+(l-j)=n^2-p\le n^2. $$
+
+This proves the Tor bound in both ranges of $p$. Resolving the
+cotangent factors separately would add $f$ to the length of the
+coresolution and give only $n^2-p+f$ in the last estimate.
+
+**From the conormal ring to the union cone.** For a vertical strip
+with $n\ge4$, use the shortened resolution of $L$ in (3). Tensoring
+with the Koszul complex on $b$ adds one to its length. Each of the
+other two complexes in (3) has length $n^2+1$. The two extensions
+take direct sums in each homological degree by (4), so the length
+is at most $n^2+1$.
+
+For $n=3$ use the shortened resolution before forming the two mapping
+cones in (6). The shifted copy has length at most $n^2+1$ and the
+Koszul complex on the entries of $A$ and $\delta$ has the same
+bound. Lifting through the regular sequence $a,b$ as in §5 preserves
+the length. In both cases adjoining free variables preserves the
+length and tensoring with the Koszul complex on the $k-1$ independent
+equations of $\Pi$ gives the bound $n^2+k$. In the smooth cases of
+§6 the cone is linear and its Koszul resolution has length equal to
+its codimension.
+
+The cone has dimension $2N$ in $𝒱_1$ of dimension $2N+k+n^2$
+by the [dimension count in the ambient theorem, §3](ambient_theorem.md#3-changing-the-ambient-space-of-the-actual-cone).
+Put $h:=n^2+k$, the codimension of the cone. Localize at any prime
+of the ambient polynomial ring containing the cone ideal. If the prime
+has height $t$, this gives a regular local ring of dimension $t$
+and a nonzero finite quotient of projective dimension at most $h$.
+By the Auslander–Buchsbaum formula
+([Stacks Project, Proposition 10.111.1](https://stacks.math.columbia.edu/tag/090V)),
+the quotient has depth at least $t-h$. Its dimension is at most $t-h$
+since every prime containing the ideal has height at least $h$.
+Depth is at most dimension, so equality holds throughout. This proves
+Cohen–Macaulayness and gives projective dimension $h$ at the vertex.
+
+The original Hilbert ambient space has dimension $4N$. The graded
+coordinate ring of the cone is unchanged by the embedding of §2,
+so the same formula there gives projective dimension $4N-2N=2N$.
+In either embedding a minimal graded resolution stays minimal at
+the homogeneous maximal ideal, since its differential has entries
+in that ideal. Thus the projective dimensions at the vertex give the
+asserted lengths.
 
 ## 8. Verification and scope
 
@@ -668,10 +749,11 @@ from the repository root with SageMath 10.9.
 sage -python -B checks/check_flow_hook_resolution.py --columns 5 --size 13
 ```
 
-The run on 13 December 2026 passed. It tested the support rule by dual
-Jacobi–Trudi on 13,427 triples with both inputs nonempty, second input
-contained in the output, matching sizes and output size at most 13. Of
-the 5,795 supported triples, 3,033 had one horizontal adjacency.
+The runs on 13 and 14 December 2026 passed. The script tested the
+support rule by dual Jacobi–Trudi on 13,427 triples with both inputs
+nonempty, second input contained in the output, matching sizes and
+output size at most 13. Of the 5,795 supported triples, 3,033 had one
+horizontal adjacency.
 Vertical strips occupied two, three and four columns in 2,076, 651 and
 35 cases respectively. For all supported triples the script compared
 (1) with the explicit block weights and checked the smooth normal

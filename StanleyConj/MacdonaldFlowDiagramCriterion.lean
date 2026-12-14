@@ -4,7 +4,7 @@ import StanleyConj.MacdonaldFlowCriterion
 # From the free diagram formula to the flow resolution conjecture
 
 This module deduces the flow resolution conjecture
-(`MacdonaldFlow.Cone.FlowResolutionConjecture`, open) from three statements
+(`MacdonaldFlow.Cone.FlowResolutionConjecture`) from three statements
 (`MacdonaldFlow.Cone.flowResolutionConjecture_of_freeDiagrams`):
 
 * `MacdonaldFlow.Cone.AmbientSpaceTheorem`, proved in Lean as
@@ -20,8 +20,9 @@ This module deduces the flow resolution conjecture
   of the signed weights of the routings at every margin that has a routing. It
   compares two written theorems, cited below.
 
-Neither hypothesis is admitted. With `MacdonaldFlow.Cone.ambientSpaceTheorem_holds`,
-the conjecture follows from the other two hypotheses.
+The written argument in `notes/inprogress/macdonald_flow_polytope/stabilization.md`,
+§§3–5, supplies the latter two inputs and uses contractible pairs to realize
+the labels. Both inputs remain explicit hypotheses in Lean. Neither is admitted.
 
 ## Notation
 

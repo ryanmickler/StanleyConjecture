@@ -7,7 +7,7 @@ This module proves that for every triple T = (μ, ν; λ) there is a fibre of th
 integer points of the flow polytope with empty direct mask that is the only
 fibre with its through margins (`MacdonaldFlow.Cone.exists_saturated`). In the
 reduction of the flow resolution conjecture
-(`MacdonaldFlow.Cone.FlowResolutionConjecture`, an open statement), all
+(`MacdonaldFlow.Cone.FlowResolutionConjecture`), all
 generators that do not belong to a prescribed list receive this fibre as their
 label.
 

@@ -12,8 +12,9 @@ to the cone class of Claim K.
 **Notation.** Work in QQt = ℚ(q, t) with u := t⁻¹ and β := q/t. The flow polytope 𝒫_{n,R,s}
 has n sources, n sinks, R intermediate positions and capacity s, and
 `MacdonaldFlow.flows n R s` is the finite set of its integral forward vectors f. For a word κ,
-the word weight ω_κ(f) (`MacdonaldFlow.wordWeight κ f`) is the product of the edge weights and
-the block weights of f. The margins of f (`MacdonaldFlow.margins f`) are the sink inflows rᵢ(f)
+the word weight ω_κ(f) (`MacdonaldFlow.wordWeight κ f`) is zero if any position
+after the first |κ| has positive throughput. Otherwise it is the product of the edge
+and block weights. The margins of f (`MacdonaldFlow.margins f`) are the sink inflows rᵢ(f)
 and the source outflows dⱼ(f), and the margin monomial of f is
 M(f) := ∏ Zᵢ^{rᵢ(f)} ∏ Xⱼ^{dⱼ(f)} (`MacdonaldFlow.marginMonomial X Z (margins f)`). For a
 coefficient function c on partitions, the signed lattice sum is
