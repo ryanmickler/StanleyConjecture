@@ -137,54 +137,58 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 
 ## Macdonald flow polytopes and the geometry of the union
 
-Start with [Three ways to compute a Macdonald pairing](inprogress/flow-geometry/guide.md).
-Its diagrams follow the three corners from physical cells to
-the flow polytope and the Plücker cone. The
-[Lean triangle](inprogress/flow-geometry/triangle.md) distinguishes
-the two lattice sums. The [edge and block proof](inprogress/flow-geometry/triangle.md#from-edges-to-shifts)
-evaluates the signed lattice formula for every triple and gives
-both wall restrictions. It determines the relative K-polynomial
-in the original tangent space via Claim K. For nonempty inputs on
-Schur support, the [ambient theorem](inprogress/flow-geometry/triangle.md#constructing-the-presentation)
-constructs graded coordinates for the same cone in which the
-cleared numerator gives its K-polynomial up to a monomial.
+[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress on the branch `codex/macdonald-flow-polytope`.
+For a triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ can be
+computed in three ways: with Macdonald difference operators, as a signed sum over the
+lattice points of a flow polytope, and as the K-polynomial of the tangent cone of the
+union correspondence. The identity between the operators and the polytope has a Lean
+proof without admissions. The other two identities have Lean proofs that use Claim K,
+whose only admissions are Theorems 1 and 2 of Haiman. Whether the tangent cone has a free
+resolution labelled by the lattice points of the polytope is open. The
+[progress record](inprogress/macdonald_flow_polytope/progress.md) gives the status, the checks and the next step.
 
-The [hook resolution](inprogress/flow-geometry/hook-resolution.md) constructs
-a free resolution for every supported triple with first input
-$(2,1^{k-2})$ of size k, including the diagonal case.
-
-[Flow polytopes and positivity](inprogress/flow-geometry/literature.md)
-relates the signed sum to generalized chessboard complexes and
-Segre syzygies. It gives a cubical resolution for the direct masks,
-a regular unimodular triangulation and exact tests of sign and
-log-concavity.
-
-The [capacity-two resolution](inprogress/flow-geometry/chessboard-resolution.md)
-gives the tangent-cone ideal and a free resolution for a vertical
-strip with three growing columns of heights at least two. It
-also describes the relative chessboard algorithm for the other
-shapes and identifies two copies of the hook syzygies for every
-tall vertical strip.
-
-For [four tall columns](inprogress/flow-geometry/four-columns.md)
-the residual cone has 184 independent quadrics and 52 minimal
-cubics. The calculation determines the ideal through degree three.
-
-The [correspondence](inprogress/flow-geometry/correspondence.md) compares
-the algebraic shift coefficients, the two combinatorial sums and the
-geometry of flags of the skew module. The general scheme and complex
-comparisons have written proofs and exact checks. The fixed flag
-bijection and the square count have Lean proofs. See the
-[progress record](inprogress/flow-geometry/progress.md) for the scope.
-
-The earlier notes on this local branch cover the
-[ambient theorem](macdonald_flow_tangent_cone.md),
-[lattice flags](macdonald_flow_jets.md),
-[three-corner calculation](macdonald_flow_resolution.md),
-[Plücker resolution](macdonald_flow_schreyer.md) and
-[stabilization](macdonald_flow_stabilization.md).
-The [polytope construction record](progress/macdonald_flow_polytope.md)
-lists the Lean modules and the preceding computational checks.
+- [Three ways to compute a Macdonald pairing](inprogress/macdonald_flow_polytope/three_computations.md): the three
+  computations, the identities between them, and the triple
+  $((2,1),(2,1);(3,2,1))$ followed through each. Start here.
+- [The Lean proof of the three identities](inprogress/macdonald_flow_polytope/lean_formalization.md): the steps of the
+  Lean proof, from the edge and block weights of the polytope to the wall restrictions
+  and the presentation of the cone, with the declarations. Lean proof.
+- [The ambient theorem](inprogress/macdonald_flow_polytope/ambient_theorem.md): for nonempty inputs and positive
+  Littlewood–Richardson coefficient, graded coordinates on the same cone in which the
+  signed lattice sum is its K-polynomial up to a monomial. Written proof and Lean proof.
+- [Lattice flags](inprogress/macdonald_flow_polytope/lattice_flags.md): complexes on pairs of matrices over
+  $ℂ[y]/(y^s)$ whose Euler characteristics give the signed lattice sums up to a
+  monomial, and the geometry of the two wall products. Written proofs.
+- [Flags of the skew module](inprogress/macdonald_flow_polytope/skew_module_flags.md): torus-fixed flags of the skew
+  module, chains of Pieri strips and the shift coefficients. Written proofs and exact
+  checks. The bijection between fixed flags and Pieri chains and the square count have
+  Lean proofs.
+- [Flow polytopes and positivity](inprogress/macdonald_flow_polytope/flow_polytopes_and_positivity.md): a comparison
+  of the signed sum with the literature on flow polytopes, chessboard complexes, Segre
+  syzygies and Lorentzian polynomials, with exact tests of sign and log-concavity.
+- [The one-vertex resolution](inprogress/macdonald_flow_polytope/one_vertex_resolution.md): free resolutions indexed
+  by the lattice points of the flow polytope with one intermediate vertex, their lift
+  for the triple $((2,1),(2,1);(3,2,1))$, and the statement of the flow resolution
+  conjecture. Written proofs and exact checks. The conjecture is open.
+- [Stabilization](inprogress/macdonald_flow_polytope/stabilization.md): the reduction of the flow resolution conjecture
+  to two conditions on a triple. The reduction has a Lean proof. The two conditions
+  have written arguments.
+- [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
+  triple with first input $(2,1^{k-2})$. Written proof and exact checks. The bound on
+  the length after cancellation (§7) is incomplete.
+- [The chessboard resolution](inprogress/macdonald_flow_polytope/chessboard_resolution.md): the ideal and a free
+  resolution of the tangent cone for first input $(2,2,1^{k-4})$ and a vertical strip in
+  three columns that each gain at least two cells. Written proofs, a finite certificate
+  and exact checks.
+- [Four tall columns](inprogress/macdonald_flow_polytope/four_tall_columns.md): the same first input with four such
+  columns. The ideal is computed through degree three: 184 minimal quadrics and 52
+  minimal cubics. Exact computation.
+- [The Plücker resolution](inprogress/macdonald_flow_polytope/plucker_resolution.md): a free resolution of length at
+  most ten of the cone over $\mathrm{Gr}(3,6)$, with a Lean proof, and the minimal
+  resolution, by an exact computation.
+- Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
+  modules and checks while the polytope formula was built) and the
+  [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).
 
 ## Work in progress and records
 

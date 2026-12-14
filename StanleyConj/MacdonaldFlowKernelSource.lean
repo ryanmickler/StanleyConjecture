@@ -5,14 +5,64 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
-# The constant term at one intermediate vertex
+# Partial fractions of the source product at one intermediate vertex
 
-In `fd31fdf:notes/bdd_kernel_flows.md`, §2, the first constant term
-in a block either leaves the source alphabet unchanged or selects one
-letter. We prove the partial fractions on every subset of the alphabet
-using the Lagrange identity in `KernelSymmetry`. Clearing each factor
-in the fraction field of a power series ring then gives the coefficient
-identity for all nonnegative throughputs.
+The modules `MacdonaldFlowKernel*`, in the namespace
+`MacdonaldFlow.Kernel`, prove `MacdonaldFlow.clearedWordIdentity`. For
+a word κ, the signed edge and block sum over the integral points of the
+projected flow polytope equals the shift sum of κ
+(`MacdonaldFlow.shiftSum`), the expansion of a product of Macdonald
+difference operators, applied to the cleared product
+(`MacdonaldFlow.clearedProduct`). The proof has four steps, numbered as
+in `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 1 shows that one block of intermediate
+vertices acts on the source letters as one elementary shift. This
+module proves the partial fraction expansion used at each single vertex
+of a block.
+
+## Notation
+
+Let K be a field, z an element of K and x : ι → K an alphabet of
+letters indexed by ι. For a finite set S of indices put
+
+    Ω_z(v) := (1 − z v)/(1 − v),
+    ρ_S(i) := ∏_{j ∈ S, j ≠ i} (xᵢ − z xⱼ)/(xᵢ − xⱼ)   (`residue`).
+
+The series of Ω_z(xT) in the power series ring K⟦T⟧ is `omegaSeries`.
+Its coefficient of T^b is 1 for b = 0 and (1 − z) x^b for b > 0. In the
+flow graph this is the series of a boundary edge with letter x, and the
+exponent b is the flow on the edge. The *source product* over S is
+∏_{i ∈ S} Ω_z(xᵢ T) (`source`). At an intermediate vertex it is the
+product of the series of the boundary edges arriving from the sources
+in S, and the exponent of T is the throughput of the vertex. Later
+modules take z := t/q in the field ℚ(q,t).
+
+## Main results
+
+* `MacdonaldFlow.Kernel.partial_fractions`: for pairwise distinct
+  nonzero letters and y different from every xᵢ with i ∈ S,
+    ∏_{i ∈ S} (y − z xᵢ)/(y − xᵢ) = z^|S| + (1 − z) ∑_{i ∈ S} ρ_S(i) y/(y − xᵢ).
+* `MacdonaldFlow.Kernel.source_eq`: the same expansion of the source
+  product in K⟦T⟧, with y = T⁻¹.
+* `MacdonaldFlow.Kernel.source_coeff`: the coefficient of T^d in the
+  source product is z^|S| 0^d + ∑_{i ∈ S} (1 − z) ρ_S(i) xᵢ^d. Thus a
+  vertex either uses the zero node, which contributes only at
+  throughput zero, or selects one letter xᵢ.
+* `MacdonaldFlow.Kernel.source_erase` and
+  `MacdonaldFlow.Kernel.source_shift`: multiplying by the series of a
+  type A edge removes a selected letter from the source product, and
+  multiplying in addition by the series of a type B edge replaces it by
+  another letter.
+
+## Sources
+
+The partial fraction identity for A_X(y) := ∏ⱼ Ω(Xⱼ/y) and its use in
+the proof of (3) are in the note `bdd_kernel_flows.md`, §2, on the
+unpushed branch `codex/bdd-circular-lattice` (commit `fd31fdf`). The
+proof here uses the Lagrange interpolation identity in
+`StanleyConj.KernelSymmetry`. The Lean outline is step 1 of
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”.
 -/
 
 noncomputable section
@@ -23,13 +73,21 @@ namespace MacdonaldFlow.Kernel
 
 variable {K : Type*} [Field K] {ι : Type*} [DecidableEq ι]
 
-/-- The coefficient of a chosen letter before the factor 1−z.
-The set S is the current alphabet. -/
+/-- The residue ρ_S(i) := ∏_{j ∈ S, j ≠ i} (xᵢ − z xⱼ)/(xᵢ − xⱼ) of the
+letter xᵢ in the alphabet indexed by S. In `partial_fractions` it is
+the coefficient of (1 − z) y/(y − xᵢ). For distinct nonzero letters it
+equals ∏_{j ∈ S, j ≠ i} Ω_z(xⱼ/xᵢ), with Ω_z(v) := (1 − z v)/(1 − v). -/
 def residue (z : K) (x : ι → K) (S : Finset ι) (i : ι) : K :=
   ∏ j ∈ S.erase i, (x i - z * x j) / (x i - x j)
 
-/-- Add the argument y as an interpolation node. Its term is the
-product of all boundary factors at y. -/
+/-- For an injective alphabet x, a finite set S and an element y different
+from every xᵢ with i ∈ S,
+
+    ∏_{i ∈ S} (y − z xᵢ)/(y − xᵢ) + ∑_{i ∈ S} (1 − z) xᵢ/(xᵢ − y) ρ_S(i) = 1.
+
+This is `Lagrange.sum_prod_sub_div_prod_sub_eq_one` for the nodes y and
+xᵢ (i ∈ S) and the values z xᵢ. The first product is the term of the
+node y. -/
 theorem lagrange (z : K) {x : ι → K} (hx : Function.Injective x) (S : Finset ι)
     (y : K) (hy : ∀ i ∈ S, y ≠ x i) :
     (∏ i ∈ S, (y - z * x i) / (y - x i)) +
@@ -59,8 +117,8 @@ theorem lagrange (z : K) {x : ι → K} (hx : Function.Injective x) (S : Finset 
     change _ = (x i - z*x i) / (x i-y) * residue z x S i
     rw [sub_mul, one_mul]
 
-/-- The residues on any subalphabet sum to the numerator of its
-z-integer. This is the interpolation identity at y = 0. -/
+/-- For an injective alphabet of nonzero letters and a finite set S,
+(1 − z) ∑_{i ∈ S} ρ_S(i) = 1 − z^|S|. This is `lagrange` at y = 0. -/
 theorem residue_sum (z : K) {x : ι → K} (hx : Function.Injective x)
     (hn : ∀ i, x i ≠ 0) (S : Finset ι) :
     (1-z) * ∑ i ∈ S, residue z x S i = 1 - z ^ S.card := by
@@ -70,7 +128,13 @@ theorem residue_sum (z : K) {x : ι → K} (hx : Function.Injective x)
   simp only [hd, prod_const, sub_zero, mul_div_cancel_right₀ _ (hn _), ← mul_sum] at he
   exact eq_sub_of_add_eq (by rw [add_comm]; exact he)
 
-/-- Boundary partial fractions for any subalphabet. -/
+/-- Partial fraction expansion of the source product. For an injective
+alphabet of nonzero letters, a finite set S and y different from every
+xᵢ with i ∈ S,
+
+    ∏_{i ∈ S} (y − z xᵢ)/(y − xᵢ) = z^|S| + (1 − z) ∑_{i ∈ S} ρ_S(i) y/(y − xᵢ).
+
+It follows from `lagrange` and `residue_sum`. -/
 theorem partial_fractions (z : K) {x : ι → K} (hx : Function.Injective x)
     (hn : ∀ i, x i ≠ 0) (S : Finset ι) {y : K} (hy : ∀ i ∈ S, y ≠ x i) :
     (∏ i ∈ S, (y - z * x i) / (y - x i)) = z ^ S.card +
@@ -89,43 +153,53 @@ theorem partial_fractions (z : K) {x : ι → K} (hx : Function.Injective x)
 
 open PowerSeries
 
-/-- Geometric series at the source letter x. -/
+/-- The geometric series ∑_{k ≥ 0} x^k T^k = 1/(1 − xT) in K⟦T⟧. -/
 def geometric (x : K) : PowerSeries K := rescale x (mk 1)
 
-/-- The geometric series has the expected linear inverse. -/
+/-- The geometric series at x times 1 − xT equals 1. -/
 theorem geometric_mul (x : K) : geometric x * (1 - C x * X) = 1 := by
   simpa only [geometric, map_mul, map_sub, map_one, rescale_X] using
     congrArg (rescale x) (mk_one_mul_one_sub_eq_one (S := K))
 
-/-- The series Ω(xT) in T for a boundary edge. -/
+/-- The power series of Ω_z(xT) = (1 − z x T)/(1 − x T), defined as
+z + (1 − z)/(1 − xT). It is the series of a boundary edge with letter x. -/
 def omegaSeries (z x : K) : PowerSeries K := C z + C (1-z) * geometric x
 
-/-- Positive throughput gives the boundary weight times the source
-monomial, and an unused edge has constant term one. -/
+/-- The coefficient of T^d in Ω_z(xT) is 1 for d = 0 and (1 − z) x^d for
+d > 0. Thus an unused edge has weight 1, and an edge with flow d > 0
+has weight 1 − z times x^d. -/
 theorem omega_coeff (z x : K) (d : ℕ) :
     coeff d (omegaSeries z x) = (if d = 0 then 1 else 1-z) * x ^ d := by
   simp only [omegaSeries, map_add, coeff_C, coeff_C_mul, geometric, coeff_rescale,
     coeff_mk, Pi.one_apply]
   cases d <;> simp
 
-/-- Clearing the power series denominator gives the linear numerator. -/
+/-- Ω_z(xT) (1 − xT) = 1 − z x T in K⟦T⟧. -/
 theorem omega_mul (z x : K) :
     omegaSeries z x * (1 - C x * X) = 1 - C (z*x) * X := by
   rw [omegaSeries, add_mul, mul_assoc, geometric_mul, map_sub, map_one, map_mul]
   ring
 
-/-- The type A series cancels a source factor at the selected letter. -/
+/-- For z ≠ 0 the series Ω_z(xT) and Ω_{z⁻¹}(z x T) = (1 − xT)/(1 − z x T)
+are inverse to each other. The second series is the series of a type A
+edge after the substitution T ↦ xT. -/
 theorem omega_inverse {z : K} (hz : z ≠ 0) (x : K) :
     omegaSeries z x * omegaSeries z⁻¹ (z*x) = 1 := by
   apply mul_right_cancel₀ (right_ne_zero_of_mul_eq_one (geometric_mul (z*x)))
   rw [mul_assoc, omega_mul, inv_mul_cancel_left₀ hz, omega_mul, one_mul]
 
-/-- The source series for a currently available set of letters. -/
+/-- The source product ∏_{i ∈ S} Ω_z(xᵢ T) over the letters indexed by the
+finite set S. At an intermediate vertex it is the product of the series
+of the boundary edges from the sources in S. -/
 def source (z : K) (x : ι → K) (S : Finset ι) := ∏ i ∈ S, omegaSeries z (x i)
 
-/-- The partial fraction identity in the power series ring, with no
-choice of convergence domain. Use the reciprocal series variable as
-the additional Lagrange node. -/
+/-- Partial fraction expansion of the source product in K⟦T⟧. For an
+injective alphabet of nonzero letters and a finite set S,
+
+    ∏_{i ∈ S} Ω_z(xᵢ T) = z^|S| + (1 − z) ∑_{i ∈ S} ρ_S(i)/(1 − xᵢ T).
+
+The proof maps K⟦T⟧ into its fraction field and applies
+`partial_fractions` at y = T⁻¹. No domain of convergence is chosen. -/
 theorem source_eq (z : K) {x : ι → K} (hx : Function.Injective x)
     (hn : ∀ i, x i ≠ 0) (S : Finset ι) :
     source z x S = C (z ^ S.card) +
@@ -166,12 +240,16 @@ theorem source_eq (z : K) {x : ι → K} (hx : Function.Injective x)
     show m (C (1-z)) = 1 - a z by change a (1-z) = _; rw [map_sub, map_one]]
   exact hp
 
-/-- The degree-d coefficient of the incoming product for a set S of
-distinct nonzero source letters. Extracting coefficients from
-`source_eq` gives a contribution z^|S| at the zero node when d = 0,
-and a residue times the d-th power of each available letter. The
-convention 0^0 = 1 includes idle positions. `rowValue_sum` applies
-this coefficient formula to the outgoing edges of one vertex. -/
+/-- Coefficient form of `source_eq`. For an injective alphabet of nonzero
+letters and a finite set S, the coefficient of T^d in the source
+product is
+
+    z^|S| 0^d + ∑_{i ∈ S} (1 − z) ρ_S(i) xᵢ^d,   with 0⁰ = 1.
+
+At an intermediate vertex of throughput d, the first term is the
+contribution of the zero node, which occurs only for d = 0, and the
+term of i selects the letter xᵢ. `rowValue_sum` applies this formula at
+the throughput of one vertex. -/
 theorem source_coeff (z : K) {x : ι → K} (hx : Function.Injective x)
     (hn : ∀ i, x i ≠ 0) (S : Finset ι) (d : ℕ) :
     coeff d (source z x S) = z ^ S.card * (0:K)^d +
@@ -180,19 +258,22 @@ theorem source_coeff (z : K) {x : ι → K} (hx : Function.Injective x)
   simp only [coeff_C_mul, geometric, coeff_rescale, coeff_mk, Pi.one_apply, mul_one, mul_assoc]
   cases d <;> simp
 
-/-- A selected source is removed from the available alphabet for
-later vertices in its block by the type A edge. -/
+/-- For z ≠ 0 and i ∈ S, multiplying the source product over S by
+Ω_{z⁻¹}(z xᵢ T) gives the source product over S ∖ {i}. In the graph,
+this is the type A edge from a vertex that selected xᵢ to a later vertex
+of the same block. The letter xᵢ is removed from the alphabet of the
+later vertex. -/
 theorem source_erase {z : K} (hz : z ≠ 0) (x : ι → K) {S : Finset ι} {i : ι} (hi : i ∈ S) :
     source z x S * omegaSeries z⁻¹ (z*x i) = source z x (S.erase i) := by
   rw [source, ← mul_prod_erase S _ hi, mul_right_comm, omega_inverse hz, one_mul]
   rfl
 
-/-- For z ≠ 0 and i ∈ S, multiply the source product by the series
-that cancels its i-th factor and then by the factor with new letter b.
-The result replaces xᵢ by b on the same index set. In the graph,
-the two internal edge types implement this substitution between blocks.
-Within one block only `source_erase` occurs, so a selected letter
-cannot be selected twice in that block. -/
+/-- For z ≠ 0 and i ∈ S, multiplying the source product over S by
+Ω_{z⁻¹}(z xᵢ T) and by Ω_z(bT) gives the source product over S with xᵢ
+replaced by b. In the graph, the type A and type B edges from a vertex
+that selected xᵢ to a vertex of a later block give this substitution
+with b = u xᵢ (`emit_series`). Within one block only `source_erase`
+occurs, so a letter is selected at most once in a block. -/
 theorem source_shift {z : K} (hz : z ≠ 0) (x : ι → K) {S : Finset ι} {i : ι}
     (hi : i ∈ S) (b : K) :
     source z x S * omegaSeries z⁻¹ (z*x i) * omegaSeries z b =

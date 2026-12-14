@@ -2,13 +2,48 @@ import StanleyConj.MacdonaldFlowGeneratorChains
 import StanleyConj.WindowCor
 
 /-!
-# The degree-one bound on the framed graph
+# The degree-one bound on the window chart
 
-Keep the tangent vector of the input ideal, all entries of the
-y variation and the selected entries of the x variation. On
-each weight space these data detect every tangent vector.
-The selected entries inject into the direct labels, including
-their multiplicities.
+This module proves `MacdonaldFlow.Cone.Generators.graph_bound`. Let μ be
+nonempty and s := μ′₂. For every plane weight d, the degree-one
+multiplicity of d in the tangent cone of the window chart, the tangent
+cone of its ideal `UnionCorr.Window.Aideal ν μ lam`, is at most
+
+  dim T_μ(d) + #{entries of Y of weight d} + #{direct slots of weight d},
+
+where T_μ(d) is the weight-d part of the tangent space of Haiman's chart of
+μ (`chartPiece`) and the direct slots are those of
+`MacdonaldFlow.Cone.directWeight` with s levels.
+
+The proof applies `weightMultiplicity_le_of_detect` to the linear map that records,
+for a tangent vector of weight d, its component in the chart of μ, its
+y-component and its x-entries at the selected positions (`Entry`). If
+these vanish, the x-component is a matrix commuting with y and killed by
+y^s (`variation_commutes`, `variation_cutoff`), so it is zero by
+`chain_zero` (`detect`). The selected positions map injectively to direct
+slots of the same weight (`label`, `label_injective`, `label_weight`), so
+their number in weight d is at most the number of direct slots of weight
+d (`slot_le`), even when several slots have the same weight.
+
+## Notation
+
+W := I_ν/I_λ is the skew module with the basis of the cells of λ/ν, and a
+*chain* is the set of cells of λ/ν in one column. Diagrams are in French
+notation and Lean cells are pairs (row, column), counted from zero. A cell
+(r, c) has weight wt(r, c) := q^c u^r with u := t⁻¹. The window chart has
+as coordinates the entries of two matrices X and Y on W, centred at the
+matrices of multiplication by x and by y, and the coordinates of Haiman's
+chart of the Hilbert scheme at I_μ. The x-component and the y-component of
+a vector of the window chart are its components in the entries of X and
+of Y. The matrix entry in position (a, b) is the coefficient of the cell a
+in the image of the cell b; its coordinate has weight q · wt(b)/wt(a) for
+X and u · wt(b)/wt(a) for Y.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 3;
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §2, (5).
 -/
 
 noncomputable section
@@ -24,28 +59,31 @@ open WGA Window
 
 variable {ν μ lam : YoungDiagram} {s : ℕ}
 
-/-- A selected matrix entry for the x variation on the skew module.
-The second index is the initial cell of the source chain. The first
-index is one of the last s cells of the target chain. A shorter target
-chain contributes all its cells. The definition gives a detecting list
-and does not assert independence of its entries. -/
+/-- The selected positions (a, b) of the x-component: b is the bottom cell of
+its chain and a is among the top s cells of its chain (all cells of the
+chain if it has at most s cells). By `chain_zero` these entries determine
+the x-component of a tangent vector with zero y-component. They need not
+be independent. -/
 abbrev Entry (ν lam : YoungDiagram) (s : ℕ) :=
   {p : Skew ν lam × Skew ν lam //
     p.2.val.1 = ν.colLen p.2.val.2 ∧ lam.colLen p.1.val.2 ≤ p.1.val.1 + s}
 
-/-- Physical column index in the growing alphabet. -/
+/-- The rank, among the growing columns in increasing order, of the column of a
+cell of λ/ν. -/
 def index (a : Skew ν lam) : Fin (growingColumns ν lam) :=
   Classical.choose (exists_column ((bounds a).1.trans_lt (bounds a).2))
 
-/-- The physical label recovered from a skew cell. -/
+/-- The growing column whose rank is assigned to a (`index`) is the column
+of a. -/
 theorem column_index (a : Skew ν lam) : column ν lam (index a) = a.val.2 :=
   Classical.choose_spec (exists_column ((bounds a).1.trans_lt (bounds a).2))
 
-/-- Map a selected matrix entry to a direct edge. The target chain of
-the matrix gives the source j of the network, and the initial cell
-of the matrix source gives its sink i. This reversal comes from the
-coefficient weight, which uses the cell character of the matrix source
-divided by that of its target. The level counts cells above the target. -/
+/-- The direct slot (j, i, p) of a selected position (a, b): the source j of the
+network is the rank of the column of a, the sink i is the rank of the
+column of b, and the level p := L − 1 − (row of a) is the number of cells
+of λ/ν above a in its column, where L is the length of that column in λ.
+The column of the target cell a gives the source of the network because
+the weight of the entry is q · wt(b)/wt(a). -/
 def label (p : Entry ν lam s) :
     Fin (growingColumns ν lam) × Fin (growingColumns ν lam) × Fin s :=
   (index p.val.1,index p.val.2,
@@ -54,8 +92,9 @@ def label (p : Entry ν lam s) :
       have := p.property.2
       omega⟩)
 
-/-- The source has its prescribed initial height, and the level
-determines the target. Hence different entries use different slots. -/
+/-- The assignment of direct slots to selected positions (`label`) is
+injective: the row of b is fixed by its column, and the level determines
+the row of a. -/
 theorem label_injective : Function.Injective (label (ν := ν) (lam := lam) (s := s)) := by
   intro p q h
   have ha := congrArg (fun r => column ν lam r.1) h
@@ -69,19 +108,19 @@ theorem label_injective : Function.Injective (label (ν := ν) (lam := lam) (s :
     omega
   · exact p.property.1.trans ((congrArg ν.colLen hb).trans q.property.1.symm)
 
-/-- Plane weight of the variation of the y matrix. -/
+/-- The plane weight u · wt(b)/wt(a) of the coordinate of the entry (a, b) of Y. -/
 def yWeight (ν lam : YoungDiagram) (p : Skew ν lam × Skew ν lam) : Weight :=
   dirWt .y + cellWt p.2.val - cellWt p.1.val
 
-/-- Plane weight of the selected variation of the x matrix. -/
+/-- The plane weight q · wt(b)/wt(a) of the coordinate of a selected entry (a, b)
+of X. -/
 def xWeight (ν lam : YoungDiagram) (s : ℕ) (p : Entry ν lam s) : Weight :=
   dirWt .x + cellWt p.val.2.val - cellWt p.val.1.val
 
-/-- With the matrix source and target converted by `label`, the plane
-weight of an x variation is precisely the weight of the corresponding
-direct slot. Its extra x character supplies the factor q, and the
-distance to the last target cell supplies the power of u = t⁻¹.
-The index convention matters even for a single selected entry. -/
+/-- The weight of the direct slot assigned to a selected entry p of X
+(`label`) equals the weight of p: for p = (a, b), both are
+q^{1 + c_b − c_a} u^{r_b − r_a}, where
+(r_a, c_a) and (r_b, c_b) are the cells a and b. -/
 theorem label_weight (p : Entry ν lam s) :
     directWeight ν lam (label p) = xWeight ν lam s p := by
   have h := (bounds p.val.1).2
@@ -90,8 +129,9 @@ theorem label_weight (p : Entry ν lam s) :
   cases i <;> simp
   omega
 
-/-- The multiplicity of any selected x weight is bounded by the
-multiplicity in the entire direct representation. -/
+/-- For every plane weight d, the number of selected positions of weight d is
+at most the number of direct slots of weight d, by `label_injective` and
+`label_weight`. -/
 theorem slot_le (ν lam : YoungDiagram) (s : ℕ) (d : Weight) :
     Fintype.card (Slot (xWeight ν lam s) d) ≤
       Fintype.card (Slot (directWeight ν lam (s := s)) d) := by
@@ -99,13 +139,17 @@ theorem slot_le (ν lam : YoungDiagram) (s : ℕ) (d : Weight) :
     (fun i => ⟨label i.val,(label_weight i.val).trans i.property⟩)
   exact fun _ _ h => Subtype.ext (label_injective (congrArg Subtype.val h))
 
-/-- At the annihilator chart use the degree-d part of the Hilbert
-tangent space. -/
+/-- The weight-d part T_μ(d) of the tangent space of Haiman's chart of μ at
+the origin (`UnionCorr.WGA.tanSpace`): the tangent vectors supported on
+the chart coordinates of weight d. -/
 abbrev chartPiece (μ : YoungDiagram) (d : Weight) :=
   tanSpace μ ⊓ wtPiece (chartWt μ) d
 
-/-- A framed tangent direction is determined by the input deformation,
-the y matrix, and the chosen coefficients of the truncated chain maps. -/
+/-- Let μ be nonempty and let x be a tangent vector of weight d of the window
+chart, so the linear part of every element of its ideal (`Aideal ν μ lam`)
+vanishes at x. If the components of x in the chart of μ vanish, its y-component
+vanishes on the entries of weight d, and its x-component vanishes on the
+selected positions of weight d, then x = 0. -/
 theorem detect {x : ACoord ν μ lam → ℂ} (h0 : (0,0) ∈ μ.cells) {d : Weight}
     (hw : x ∈ wtPiece (wA ν μ lam) d)
     (ht : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0)
@@ -133,17 +177,17 @@ theorem detect {x : ACoord ν μ lam → ℂ} (h0 : (0,0) ∈ μ.cells) {d : Wei
     · exact congrArg (fun M => M a b) hY
   · exact congrFun hz i
 
-/-- Assume μ contains the unit cell. In each plane weight the degree-one
-multiplicity of the framed annihilator graph is bounded by the sum of
-the Hilbert tangent multiplicity of μ, the number of y matrix entries
-and the number of direct slots at s = μ′₂.
+/-- Let μ be nonempty and s := μ′₂. For every plane weight d, the degree-one
+multiplicity of d in the tangent cone of the window chart is at most
+dim T_μ(d) (`chartPiece`) plus the number of entries of Y of weight d plus
+the number of direct slots of weight d with s levels.
 
-Record the annihilator and y variations and the selected x entries.
-If the first two vanish, the x variation is a chain map killed by y^s.
-The selected entries detect it by `chain_zero`. The weight-preserving
-injection `label` then bounds their number by the available direct slots. -/
+The proof applies `weightMultiplicity_le_of_detect` to the map that records the
+component in the chart of μ, the y-component and the selected x-entries
+of weight d. It is injective on tangent vectors of weight d by `detect`,
+and `slot_le` bounds the number of selected entries. -/
 theorem graph_bound (h0 : (0,0) ∈ μ.cells) (ν lam : YoungDiagram) (d : Weight) :
-    number (wA ν μ lam) (tangentConeIdeal (Aideal ν μ lam)) d ≤
+    weightMultiplicity (wA ν μ lam) (tangentConeIdeal (Aideal ν μ lam)) d ≤
       Module.finrank ℂ (chartPiece μ d) + Fintype.card (Slot (yWeight ν lam) d) +
         Fintype.card (Slot (directWeight ν lam (s := μ.colLen 1)) d) := by
   let Z := chartPiece μ d
@@ -154,7 +198,7 @@ theorem graph_bound (h0 : (0,0) ∈ μ.cells) (ν lam : YoungDiagram) (d : Weigh
     LinearMap.funLeft ℂ ℂ (fun p => .inl (.y,p.val))
   let H : (ACoord ν μ lam → ℂ) →ₗ[ℂ] (Slot (xWeight ν lam (μ.colLen 1)) d → ℂ) :=
     LinearMap.funLeft ℂ ℂ (fun p => .inl (.x,p.val.val))
-  refine le_trans (number_le_of_detect (Aideal_homogeneous_wA ν μ lam) d
+  refine le_trans (weightMultiplicity_le_of_detect (Aideal_homogeneous_wA ν μ lam) d
     ((F.prod G).prod H) ?_) ?_
   · intro x hw ht he
     have hz : x ∘ Sum.inr ∈ Z :=

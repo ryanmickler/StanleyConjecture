@@ -1,12 +1,32 @@
 import StanleyConj.MacdonaldFlowGeneratorSpace
 
 /-!
-# Choosing a graded presentation from multiplicity bounds
+# A graded presentation from bounds on the multiplicities
 
-A plane weight may occur on several ambient coordinates. For each
-weight we put a basis of its degree-one piece into the available
-slots, and set all surplus coordinates to zero. The kernel gives
-the scheme-theoretic equations in the new ambient space.
+This module proves `MacdonaldFlow.Cone.Generators.presentation_of_bound`.
+Let ℂ[x]/I be a quotient whose coordinates have plane weights w and
+ordinary degree one, with I homogeneous. If a second coordinate system
+with plane weights v has, for every plane weight d, at least as many
+coordinates of weight d as the degree-one multiplicity of d in ℂ[x]/I,
+then ℂ[x]/I is isomorphic to a
+quotient ℂ[y]/J of the polynomial ring in the new coordinates, with J
+homogeneous and the isomorphism and its inverse preserving refined
+weights. For each weight d, a basis of the degree-one piece of weight d is
+assigned to coordinates of weight d, and the remaining coordinates of
+weight d are sent to zero (`choose_slots`). The ideal J is the kernel of the
+resulting surjection ℂ[y] → ℂ[x]/I. The construction uses the whole ideal
+I, without passing to its radical.
+
+This is the last step of the construction of a graded presentation of the
+union tangent cone in the ambient space 𝒱_s
+(`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 5). The bounds on the
+multiplicities are proved in `MacdonaldFlowGeneratorMultiplicity`.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation".
 -/
 
 noncomputable section
@@ -22,11 +42,13 @@ variable {σ τ : Type} [Fintype σ] [Fintype τ]
     {w : σ → Weight} {v : τ → Weight} {I : Ideal (MvPolynomial σ ℂ)}
     {J : Ideal (MvPolynomial τ ℂ)}
 
-/-- For an algebra isomorphism that preserves refined degrees, homogeneity
-of the target ideal implies homogeneity of the source ideal and gradedness
-of the inverse. Extract a homogeneous preimage for each target coordinate.
-Applied to the quotient by the kernel of the new presentation, this
-gives both the ideal condition and the return map in `Presentation`. -/
+/-- Let w and v be plane weights and e : ℂ[x]/I ≃ ℂ[y]/J a ℂ-algebra
+isomorphism that sends each coordinate class to the class of a polynomial
+of the same refined weight. If J is homogeneous, then I is homogeneous
+and the inverse of e also sends each coordinate class to the class of a
+polynomial of the same refined weight. In `presentation_of_bound` this
+gives the homogeneity of the kernel and the equivariance of the inverse
+map. -/
 theorem graded_inverse (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
     (hJ : IsHomogeneousIdeal (addDeg ∘ v) J)
     (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial τ ℂ ⧸ J))
@@ -44,21 +66,24 @@ theorem graded_inverse (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
   rw [AlgEquiv.apply_symm_apply,← hf,eq_comm,Ideal.Quotient.eq]
   exact hi _
 
-/-- Suppose the coordinate system v has at least `number w I d` slots
-in every plane weight d. Choose a basis of each span of classes,
-inject its indices into the slots of that weight and send the unused
-slots to zero. The resulting family spans all original coordinate
-classes even if some weight occurs more often than necessary. -/
-theorem choose_slots (h : ∀ d, number w I d ≤ Fintype.card (Slot v d)) :
+/-- If for every plane weight d the coordinate system v has at least as many
+slots of weight d as the degree-one multiplicity of d in ℂ[x]/I, there is a
+family y of classes in ℂ[x]/I, indexed by the v-coordinates, such that
+y_j lies in the span of the coordinate classes of weight v_j for every j,
+and every coordinate class of ℂ[x]/I lies in the span of the y_j. The
+family is obtained by assigning, for each d, a basis of the span of the
+coordinate classes of weight d to slots of weight d and sending the other
+slots to zero. -/
+theorem choose_slots (h : ∀ d, weightMultiplicity w I d ≤ Fintype.card (Slot v d)) :
     ∃ y : τ → MvPolynomial σ ℂ ⧸ I,
-      (∀ j, y j ∈ piece w I (v j)) ∧
+      (∀ j, y j ∈ weightSpan w I (v j)) ∧
         ∀ i, coord I i ∈ Submodule.span ℂ (Set.range y) := by
-  have hm (d : Weight) : Nonempty (Fin (number w I d) ↪ Slot v d) :=
+  have hm (d : Weight) : Nonempty (Fin (weightMultiplicity w I d) ↪ Slot v d) :=
     Function.Embedding.nonempty_of_card_le (by simpa using h d)
   let a (d : Weight) := Classical.choice (hm d)
-  let b (d : Weight) : Module.Basis (Fin (number w I d)) ℂ (piece w I d) :=
+  let b (d : Weight) : Module.Basis (Fin (weightMultiplicity w I d)) ℂ (weightSpan w I d) :=
     Module.finBasis ℂ _
-  let f (d : Weight) : Slot v d → piece w I d :=
+  let f (d : Weight) : Slot v d → weightSpan w I d :=
     Function.extend (a d) (b d) 0
   let y (j : τ) := (f (v j) ⟨j,rfl⟩).val
   refine ⟨y,fun j => (f (v j) ⟨j,rfl⟩).property,fun i => ?_⟩
@@ -66,18 +91,19 @@ theorem choose_slots (h : ∀ d, number w I d ≤ Fintype.card (Slot v d)) :
     obtain ⟨j,rfl⟩ := j
     rfl
   have hh (d : Weight) :
-      ⊤ ≤ (Submodule.span ℂ (Set.range y)).comap (piece w I d).subtype := by
+      ⊤ ≤ (Submodule.span ℂ (Set.range y)).comap (weightSpan w I d).subtype := by
     rw [← (b d).span_eq,Submodule.span_le]
     rintro _ ⟨j,rfl⟩
     apply Submodule.subset_span
     refine ⟨(a d j).val, ?_⟩
     rw [← he d (a d j)]
     simp [f, (a d).injective.extend_apply]
-  exact hh (w i) (Submodule.mem_top (x := (⟨_,coord_mem w I i⟩ : piece w I (w i))))
+  exact hh (w i) (Submodule.mem_top (x := (⟨_,coord_mem w I i⟩ : weightSpan w I (w i))))
 
 omit [Fintype σ] [Fintype τ] in
-/-- Linear spanning of the original coordinates suffices to generate
-the quotient as an algebra. -/
+/-- If every coordinate class of ℂ[x]/I lies in the linear span of the family y,
+then the algebra map from the polynomial ring in the y-variables to ℂ[x]/I
+that sends each variable to y_j is surjective. -/
 theorem surjective_of_span {y : τ → MvPolynomial σ ℂ ⧸ I}
     (hy : ∀ i, coord I i ∈ Submodule.span ℂ (Set.range y)) :
     Function.Surjective (aeval y : MvPolynomial τ ℂ →ₐ[ℂ] _) := by
@@ -94,19 +120,22 @@ theorem surjective_of_span {y : τ → MvPolynomial σ ℂ ⧸ I}
   | add p q hp hq => rw [map_add]; exact φ.range.add_mem hp hq
   | mul_X p i hp => rw [map_mul]; exact φ.range.mul_mem hp (hi (hy i))
 
-/-- Given two systems w and v of plane weights, assume that I is homogeneous
-after adjoining ordinary degree to w. If each weight d occurs among
-the v-coordinates at least as often as the dimension of `piece w I d`,
-the ring modulo I has a presentation by v-coordinates.
+/-- Let w and v be plane weights on finite coordinate sets and let I be
+homogeneous for the refined weights of w. If every plane weight d has at
+least as many slots among the v-coordinates as its degree-one multiplicity
+in ℂ[x]/I, then there are an ideal J homogeneous for the refined weights
+of v and a ℂ-algebra isomorphism
+e : ℂ[x]/I ≃ ℂ[y]/J such that e and its inverse send each coordinate class
+to the class of a polynomial of the same refined weight.
 
-Map the new polynomial ring onto the old quotient using `choose_slots`.
-Its kernel J defines the new scheme. The quotient isomorphism preserves
-the plane grading and ordinary degree in both directions. This construction
-allows linear relations and uses the whole ideal, including any nilpotent
-structure in the quotient. -/
+The ideal J is the kernel of the surjection given by `choose_slots` and
+`surjective_of_span`. The construction allows linear relations in I and
+uses the whole ideal, including nilpotent elements of the quotient. Item 5
+of the section "Constructing the presentation" of `lean_formalization.md`
+applies this to the union tangent cone. -/
 theorem presentation_of_bound (hw : ∀ i, w i .deg = 0) (hv : ∀ i, v i .deg = 0)
     (hI : IsHomogeneousIdeal (addDeg ∘ w) I)
-    (h : ∀ d, number w I d ≤ Fintype.card (Slot v d)) :
+    (h : ∀ d, weightMultiplicity w I d ≤ Fintype.card (Slot v d)) :
     ∃ (J : Ideal (MvPolynomial τ ℂ))
       (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial τ ℂ ⧸ J)),
       IsHomogeneousIdeal (addDeg ∘ v) J ∧

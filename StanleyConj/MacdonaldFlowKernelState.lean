@@ -1,13 +1,71 @@
 import StanleyConj.MacdonaldFlowKernelTargets
 
 /-!
-# The state of the target series within a block
+# The target series in a state of the block elimination
 
-Keep a shift vector a from earlier blocks and a subset S of the
-letters still available in the current block. Later blocks already
-see the letters chosen in this block shifted by u. A sink receives
-one Ω factor for every such choice. See the product (5) in
-`fd31fdf:notes/bdd_kernel_flows.md`, §2.
+The modules `MacdonaldFlowKernel*` prove
+`MacdonaldFlow.clearedWordIdentity` in four steps, numbered as in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 2 eliminates the intermediate positions of
+the forward graph one at a time. This module describes the target
+series in a state (a, S) of that elimination and shows that selecting a
+letter moves the series from the state (a, S) to the state (a, S ∖ {i}).
+
+## Notation
+
+Work in ℚ(q,t) with z := t/q, u := t⁻¹ and Ω_z(v) := (1 − z v)/(1 − v).
+Let x be the alphabet of n source letters. A state r = (a, S) consists
+of the shift vector a after the completed blocks and the set S of
+letters still available in the current block. Its updated shift
+vector r⁺ := a + 1_{Sᶜ} (`updated`) advances the letters selected in
+the current block. The shifted letters at a shift vector b are
+u^(bⱼ) xⱼ (`nodes`), and u^b x denotes this alphabet. The series at a
+sink after the shift vector a is
+
+    𝔰_a := ∏ⱼ ∏_{p<s} (1 − u^p xⱼ T) · ∏ⱼ ∏_{p<aⱼ} Ω_z(u^p xⱼ T)   (`sink`).
+
+The first factor is the product of the series of the direct edges.
+Each selection of the letter j appends one boundary factor. Fix
+τ ∈ ℕ (`limit`). In the state r, during the elimination of a block
+whose positions lie before τ, the family 𝔗^τ_r of target series
+(`series`) has the source product over S with the letters u^a x at
+each position j < τ, the source product over all letters u^{r⁺} x at
+each position j ≥ τ, and 𝔰_{r⁺} at each sink. Between blocks, at the
+shift vector a, the family 𝔓_a of target series (`ready`) has the
+source product over all letters u^a x at every position and 𝔰_a at
+every sink.
+
+The coefficient [T^d] P of a family of target series (`extract`) and
+the family 𝔯_A P (`receive`) are those of `MacdonaldFlowKernelReceive`,
+and 𝔢(y) (`emit`) is the coefficient of `MacdonaldFlowKernelVertex` at
+the node value y. The edge series Q_e (`edgeSeries`), the set ℰ_{<k} of
+edges leaving a source or one of the first k positions (`initial`) and
+the set ℰ_j of outgoing edges of the position j (`row`) are those of
+`MacdonaldFlowKernelEdges`.
+
+## Main results
+
+* `MacdonaldFlow.Kernel.emit_series`: substitute the node value
+  u^(aᵢ) xᵢ of a selected letter i ∈ S into the outgoing series of a
+  position of the current block and multiply them into the series of
+  the state (a, S). If the demand d vanishes at the positions up to that
+  position, the coefficient at d equals the coefficient at d of the
+  series of the state (a, S ∖ {i}). This is the substitution (5) of the
+  source note.
+* `MacdonaldFlow.Kernel.ready_zero`: before any position is eliminated,
+  the target series are 𝔯_{ℰ_{<0}} 1 = 𝔓_0.
+* `MacdonaldFlow.Kernel.extract_ready`: at the end of a block,
+  [T^d] 𝔗^τ_r = [T^d] 𝔓_{r⁺} for every demand vector d that vanishes at
+  the positions j < τ.
+
+## Sources
+
+The substitution H[X + (u − 1)Y] and the factors (5) are in the
+subsection “Composing the blocks” of §2 of the note
+`bdd_kernel_flows.md`, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `fd31fdf`). The Lean outline is
+step 2 of `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`,
+section “From edges to shifts”.
 -/
 
 noncomputable section
@@ -20,16 +78,19 @@ open PowerSeries Classical
 
 variable {n R s : ℕ} {a : Fin n → ℕ} {S : Finset (Fin n)} {i : Fin n}
 
-/-- The shift when the selected letters of the current block are
-included. Its complement S is still available. -/
+/-- The updated shift vector r⁺ := a + 1_{Sᶜ} of the state r = (a, S). The letters
+selected in the current block form the complement of S, and each of
+them is advanced by one. -/
 def updated (r : RecordState n) := advance r.1 r.2ᶜ
 
-/-- At the start of a block no additional letter has been used. -/
+/-- At the start of a block no letter is selected, so the state (a, all
+letters) has updated shift vector (a, all letters)⁺ = a. -/
 theorem updated_univ (a : Fin n → ℕ) : updated (a,univ) = a := by
   ext i
   simp [updated, advance]
 
-/-- Selecting an available letter increments just that coordinate. -/
+/-- For i ∈ S, selecting i increments its coordinate: (a, S ∖ {i})⁺ is
+(a, S)⁺ with the i-th coordinate replaced by aᵢ + 1. -/
 theorem updated_erase (a : Fin n → ℕ) (_hi : i ∈ S) :
     updated (a,S.erase i) = Function.update (updated (a,S)) i (a i + 1) := by
   ext j
@@ -37,14 +98,15 @@ theorem updated_erase (a : Fin n → ℕ) (_hi : i ∈ S) :
   · subst j; simp [updated, advance]
   · simp [updated,advance,h]
 
-/-- The node used during the current block is the same as its value
-before the block, since each letter may be chosen at most once. -/
+/-- For i ∈ S, the shifted letter i at (a, S)⁺ equals u^(aᵢ) xᵢ, its
+value at a, since i has not been selected in the current block. -/
 theorem node_available (x : Fin n → QQt) (a : Fin n → ℕ) (hi : i ∈ S) :
     nodes x (updated (a,S)) i = nodes x a i := by
   simp [nodes, updated, advance, hi]
 
-/-- At later positions outside the current block the selected node
-is replaced by u times its old value. -/
+/-- For i ∈ S, the shifted letters at (a, S ∖ {i})⁺ are those at
+(a, S)⁺ with the i-th letter replaced by u · u^(aᵢ) xᵢ. These are
+the letters used at the positions of later blocks. -/
 theorem nodes_erase (x : Fin n → QQt) (a : Fin n → ℕ) (hi : i ∈ S) :
     nodes x (updated (a,S.erase i)) = Function.update (nodes x (updated (a,S))) i (u * nodes x a i) := by
   rw [updated_erase a hi]
@@ -53,14 +115,19 @@ theorem nodes_erase (x : Fin n → QQt) (a : Fin n → ℕ) (hi : i ∈ S) :
   · subst j; simp [nodes,pow_succ]; ring
   · simp [nodes,h]
 
-/-- The shifted direct product of a single sink. A fresh factor Ω
-records the choice of a source letter. -/
+/-- The series at a sink after the shift vector a,
+
+    𝔰_a := ∏ⱼ ∏_{p<s} (1 − u^p xⱼ T) · ∏ⱼ ∏_{p<aⱼ} Ω_z(u^p xⱼ T).
+
+The first factor is the product of the series of the direct edges. The
+p-th selection of the letter j, at the shifted value u^p xⱼ, appends
+the boundary factor Ω_z(u^p xⱼ T). -/
 def sink (x : Fin n → QQt) (s : ℕ) (a : Fin n → ℕ) : PowerSeries QQt :=
   (∏ j, ∏ p : Fin s, binomSeries (u ^ p.val * x j)) *
     ∏ j, ∏ p ∈ range (a j), omegaSeries z (u ^ p * x j)
 
-/-- One more letter at an available node multiplies the sink series
-by its boundary factor. -/
+/-- For i ∈ S, the sink series satisfy
+𝔰_{(a,S∖{i})⁺} = Ω_z(u^(aᵢ) xᵢ T) 𝔰_{(a,S)⁺}. -/
 theorem sink_erase (x : Fin n → QQt) (s : ℕ) (a : Fin n → ℕ) (hi : i ∈ S) :
     sink x s (updated (a,S.erase i)) = omegaSeries z (nodes x a i) * sink x s (updated (a,S)) := by
   rw [sink,sink,updated_erase a hi, mul_left_comm]
@@ -73,41 +140,48 @@ theorem sink_erase (x : Fin n → QQt) (s : ℕ) (a : Fin n → ℕ) (hi : i ∈
   congr 1
   exact prod_congr rfl fun j hj => by rw [Function.update_of_ne (mem_erase.mp hj).1]
 
-/-- Series at every target after processing part of a block.
-The index limit is the first position after that block. -/
+/-- The family 𝔗^τ_r of target series in the state r = (a, S) during the
+elimination of a block whose positions lie before τ. At a position j < τ it is
+the source product over S with the letters u^a x. Such a position is in
+the current block or has already been eliminated with demand zero. At a
+position j ≥ τ, in a later block, it is the source product over all
+letters u^{r⁺} x. At a sink it is 𝔰_{r⁺}. -/
 def series (x : Fin n → QQt) (s limit : ℕ) (r : RecordState n) :
     Target n R → PowerSeries QQt
   | .inl j => if j.val < limit then source z (nodes x r.1) r.2
       else source z (nodes x (updated r)) univ
   | .inr _ => sink x s (updated r)
 
-/-- With no partial block, every remaining position uses the
-entire shifted alphabet. -/
+/-- The family 𝔓_a of target series between blocks at the shift vector a:
+the source product over all letters u^a x at every position, and 𝔰_a at
+every sink. -/
 def ready (x : Fin n → QQt) (s : ℕ) (a : Fin n → ℕ) : Target n R → PowerSeries QQt
   | .inl _ => source z (nodes x a) univ
   | .inr _ => sink x s a
 
-/-- All letters are available just before the current block. -/
+/-- With all letters available, the series of the state (a, all letters)
+are those between blocks: 𝔗^τ_{(a, all letters)} = 𝔓_a. -/
 theorem series_univ (x : Fin n → QQt) (s limit : ℕ) (a : Fin n → ℕ) :
     series (R := R) x s limit (a,univ) = ready x s a := by
   funext j
   cases j <;> simp [series, ready, updated_univ]
 
-/-- All source products have constant term one. -/
+/-- Every source product has constant term 1. -/
 theorem source_zero (x : Fin n → QQt) (S : Finset (Fin n)) :
     coeff 0 (source z x S) = 1 := by
   rw [source, coeff_zero_eq_constantCoeff_apply, map_prod]
   exact prod_eq_one fun i _ => by rw [← coeff_zero_eq_constantCoeff_apply, omega_coeff]; simp
 
-/-- The target series in an intermediate position has constant term
-one even if it has already been processed. -/
+/-- The series at every intermediate position has constant term 1, also at
+positions already eliminated. -/
 theorem series_zero (x : Fin n → QQt) (s limit : ℕ) (r : RecordState n) (j : Fin R) :
     coeff 0 (series x s limit r (.inl j)) = 1 := by
   rw [series]
   split <;> exact source_zero _ _
 
-/-- At the end of the block all demands for its positions vanish.
-The ready series at the updated shift therefore give the same value. -/
+/-- If the demand vector d vanishes at the positions j < τ, then
+[T^d] 𝔗^τ_r = [T^d] 𝔓_{r⁺}. At the end of a
+block this replaces the state by the shift vector after the block. -/
 theorem extract_ready (x : Fin n → QQt) (s : ℕ) {limit : ℕ} (r : RecordState n)
     {d : Target n R → ℕ} (hd : PastZero limit d) :
     extract (series x s limit r) d = extract (ready x s (updated r)) d := by
@@ -119,8 +193,9 @@ theorem extract_ready (x : Fin n → QQt) (s : ℕ) {limit : ℕ} (r : RecordSta
     · rw [hd j h,series_zero,ready,source_zero]
     · rw [series,ite_eq_right h,ready]
 
-/-- The initial target series are exactly the ones obtained from the
-original sources and the binary direct edges of the graph. -/
+/-- Before any position is eliminated, the target series obtained from the
+boundary edges out of the sources and from the direct edges are those
+at the zero shift vector: 𝔯_{ℰ_{<0}} 1 = 𝔓_0 for the edge series Q_e. -/
 theorem ready_zero (κ : YoungDiagram) (x : Fin n → QQt) (s : ℕ) :
     receive target (edgeSeries (s := s) (R := R) κ x) (initial 0) (fun _ => 1) = ready x s 0 := by
   have hn : nodes x 0 = x := by ext; simp [nodes]
@@ -129,9 +204,20 @@ theorem ready_zero (κ : YoungDiagram) (x : Fin n → QQt) (s : ℕ) :
   | inl a => rw [initial_intermediate, ready, hn]
   | inr i => rw [initial_sink, ready]; simp [sink]
 
-/-- Selecting i removes it from the remaining source factors in the
-current block and shifts it at every later block. At a sink it appends
-the corresponding Ω factor. This is the graph substitution in (5). -/
+/-- Substitution of a selected letter. Let j be a position of the current
+block, in the sense that a later position l lies in the same block as j
+exactly when l < τ, and let the demand d vanish at the positions up
+to j. For i ∈ S, substitute the node value u^(aᵢ) xᵢ in the series of
+the outgoing edges ℰ_j of j and multiply them into the series 𝔗^τ_{(a,S)}
+of the state (a, S). At the demand d this gives the same coefficient as
+the series of the state (a, S ∖ {i}):
+
+    𝔢(u^(aᵢ) xᵢ) = [T^d] 𝔗^τ_{(a,S∖{i})},
+
+where 𝔢 is taken for the edges ℰ_j and the family 𝔗^τ_{(a,S)}. Within
+the block the letter i is removed (`source_erase`). In later blocks it is replaced by u^(aᵢ+1) xᵢ
+(`source_shift`). Each sink gains the factor Ω_z(u^(aᵢ) xᵢ T)
+(`sink_erase`). This is the substitution (5) of the source note. -/
 theorem emit_series (κ : YoungDiagram) (x : Fin n → QQt) (s limit : ℕ)
     (j : Fin R) (hj : ∀ l : Fin R, j < l → (sameBlock κ j.val l.val ↔ l.val < limit))
     {d : Target n R → ℕ} (hd : PastZero (j.val+1) d) (a : Fin n → ℕ) (hi : i ∈ S) :

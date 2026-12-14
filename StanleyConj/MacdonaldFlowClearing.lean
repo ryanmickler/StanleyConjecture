@@ -1,13 +1,51 @@
 import StanleyConj.MacdonaldFlowPairing
 
 /-!
-# The clearing factors and the empty word
+# The direct edges, the empty word and words with oversized blocks
 
-The direct edges in `fd31fdf:notes/bdd_kernel_flows.md`, §1,
-*Clearing and the pairing*, multiply the kernel by the finite product Δ.
-Here we give a bijection for the empty word in the full universal graph
-for arbitrary n, R, s. A binary choice at every lattice box and level
-gives one forward flow. All the intermediate positions are unused.
+This module proves the cleared word identity (`MacdonaldFlow.ClearedWordIdentity`)
+for the empty word and both word identities for words with a block larger than
+the number n of sources. It then reduces the edge and block formula for the
+integral Macdonald pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} to the word identities for
+the remaining words (`MacdonaldFlow.FittingWordComparisons`). This is a step in
+the proof of `MacdonaldFlow.macPair_eq_flowPairing`.
+
+## Notation
+
+* A direct label (`MacdonaldFlow.Label n s`) is a triple (j, i, a) of a source j,
+  a sink i and a level a < s. A set D of direct labels gives the flow
+  (`MacdonaldFlow.directFlow D`) with value 1 on the direct edges in D and value 0
+  on all other forward edges.
+* u := t⁻¹. For source nodes X and sink nodes Z, an occupied direct edge
+  (j, i, a) contributes −u^a Z_i X_j (`MacdonaldFlow.directTerm`).
+* The cleared numerator of a word κ, the Pieri sum of κ and the shift sum are as
+  in `MacdonaldFlowPairing`. A block of κ is a row of κ, and its size is the
+  row length.
+
+## Main results
+
+* `MacdonaldFlow.empty_word_marginMonomial`: for all n, R and s, the sum over the integer
+  points of the flow polytope of the edge and block weight of the empty word
+  times the monomial Z^r X^c of the margins is the product
+  ∏_{i,j} ∏_{p<s} (1 − u^p Z_i X_j). Only the flows of sets D of direct labels
+  can have nonzero weight, and each set D gives one integer point.
+* `MacdonaldFlow.clearedWordIdentity_empty`: the cleared word identity holds for
+  the empty word, for all ν, λ, R and s.
+* `MacdonaldFlow.comparisons_width`: if some row of κ is longer than n, both word
+  identities hold, since the cleared numerator, the Pieri sum and the shift sum
+  of κ are all zero.
+* `MacdonaldFlow.macPair_eq_flowPairing_of_fittingWords`: if P is a Macdonald
+  family and the word identities hold for the nonempty words with nonzero input
+  weight whose rows have length at most n (with only the strip shift identity
+  for the empty word; `MacdonaldFlow.FittingWordComparisons`), then G_T equals
+  the flow pairing (`MacdonaldFlow.flowPairing`).
+
+## Sources
+
+The direct edges are the clearing edges of the note `bdd_kernel_flows.md`, §1,
+"Clearing and the pairing", on the unpushed branch `codex/bdd-circular-lattice`
+(commit `fd31fdf`). They implement multiplication by the product
+∏_{i,j} ∏_{p<s} (1 − u^p Z_i X_j).
 -/
 
 noncomputable section
@@ -18,20 +56,24 @@ namespace MacdonaldFlow
 
 variable {n R s : ℕ}
 
-/-- Direct-edge labels in source, sink, level order. -/
+/-- The labels (j, i, a) of the direct edges: source j, sink i and level a < s,
+in that order. -/
 abbrev Label (n s : ℕ) := Fin n × Fin n × Fin s
 
-/-- Embed an arbitrary subset of the clearing edges in the forward graph. -/
+/-- The flow of a set D of direct labels: value 1 on the direct edges in D and
+value 0 on every other forward edge. -/
 def directFlow (D : Label n s → Bool) : Flow n R s
   | .inr (.inr (.inr e)) => if D e then 1 else 0
   | _ => 0
 
-/-- The return flow sends each direct edge back to its source. -/
+/-- The return table of a set D of direct labels: the entry at (sink i, source j)
+is the number of levels a with (j, i, a) in D. -/
 def directTable (D : Label n s → Bool) (r : Return n) : ℤ :=
   ∑ a : Fin s, if D (r.2, r.1, a) then 1 else 0
 
-/-- Every binary choice satisfies the return capacity and admits an
-integer completion, independently of the number of intermediate vertices. -/
+/-- For every set D of direct labels and every R, the flow of D is an integer
+point of the flow polytope (`MacdonaldFlow.flows n R s`). The return table of D
+(`MacdonaldFlow.directTable`) completes it to a feasible circulation. -/
 theorem directFlow_mem (D : Label n s → Bool) : directFlow D ∈ flows n R s := by
   rw [mem_flows, mem_latticePoints_iff]
   refine ⟨directTable D, ?_, ?_, ?_, ?_⟩
@@ -62,7 +104,8 @@ theorem directFlow_mem (D : Label n s → Bool) : directFlow D ∈ flows n R s :
       _ ≤ ∑ _ : Fin s, (1 : ℝ) := sum_le_sum fun _ _ => by split <;> norm_num
       _ = _ := by simp
 
-/-- A purely direct flow has zero intermediate throughput. -/
+/-- The flow of a set of direct labels has throughput zero at every intermediate
+vertex. -/
 theorem directFlow_zero (D : Label n s → Bool) (a : Fin R) :
     throughput (directFlow D) a = 0 := by
   refine sum_eq_zero fun e he => ?_
@@ -73,11 +116,13 @@ theorem directFlow_zero (D : Label n s → Bool) (a : Fin R) :
   · rfl
   · cases h
 
-/-- Read the direct edge subset of a forward flow. -/
+/-- The set of direct labels at which the flow f has value 1. -/
 def directBits (f : Flow n R s) (e : Label n s) := decide (f (direct e.1 e.2.1 e.2.2) = 1)
 
-/-- Conservation and nonnegativity force all other coordinates of a flow
-with no intermediate throughput to vanish. -/
+/-- If f is an integer point of the flow polytope with throughput zero at every
+intermediate vertex, then f is the flow of the set of direct labels at which f
+has value 1. Conservation and nonnegativity force all edges that meet an
+intermediate vertex to have value zero. -/
 theorem directFlow_bits {f : Flow n R s} (hf : f ∈ flows n R s)
     (hz : ∀ a, throughput f a = 0) : directFlow (directBits f) = f := by
   have h := (mem_flows_iff_cuts f).mp hf |>.1
@@ -111,14 +156,16 @@ theorem directFlow_bits {f : Flow n R s} (hf : f ∈ flows n R s)
     simp only [decide_eq_true_eq]
     split <;> omega
 
-/-- The contribution of one clearing label, including both endpoint variables. -/
+/-- The factor of one direct label e = (j, i, a): −u^a Z_i X_j if the edge is used
+and 1 otherwise. -/
 def directTerm (X Z : Fin n → QQt) (e : Label n s) (used : Bool) : QQt :=
   if used then -(u ^ e.2.2.val) * (Z e.2.1 * X e.1) else 1
 
-/-- The monomial of a direct flow is the product of its occupied lattice
-boxes, with multiplicity across distinct clearing levels. -/
-theorem direct_kernel (X Z : Fin n → QQt) (D : Label n s → Bool) :
-    kernel X Z (margins (directFlow D : Flow n R s)) =
+/-- The monomial Z^r X^c of the margins of the flow of D is the product of
+Z_i X_j over the labels (j, i, a) in D. A pair (j, i) occurs once for each level
+a with (j, i, a) in D. -/
+theorem direct_marginMonomial (X Z : Fin n → QQt) (D : Label n s → Bool) :
+    marginMonomial X Z (margins (directFlow D : Flow n R s)) =
       ∏ e, if D e then Z e.2.1 * X e.1 else 1 := by
   have hr (i : Fin n) : (margins (directFlow D : Flow n R s)).1 i =
       ∑ j : Fin n, ∑ a : Fin s, if D (j, i, a) then (1 : ℤ) else 0 := by
@@ -140,7 +187,7 @@ theorem direct_kernel (X Z : Fin n → QQt) (D : Label n s → Bool) :
     rw [ht, Int.toNat_natCast]
     simp only [← prod_pow_eq_pow_sum]
     exact prod_congr rfl fun i _ => prod_congr rfl fun a _ => by split <;> simp
-  unfold kernel
+  unfold marginMonomial
   simp only [hr, hc, hp, Fintype.prod_prod_type]
   rw [prod_comm (s := (univ : Finset (Fin n))), ← prod_mul_distrib]
   refine prod_congr rfl fun j _ => ?_
@@ -149,15 +196,17 @@ theorem direct_kernel (X Z : Fin n → QQt) (D : Label n s → Bool) :
   rw [← prod_mul_distrib]
   exact prod_congr rfl fun a _ => by split <;> simp_all only [one_mul]
 
-/-- There are no block factors for the empty word. All direct signs
-multiply independently, one for each occupied label. -/
+/-- For the flow of a set D of direct labels, the edge and block weight of the
+empty word times the monomial of the margins is the product, over all direct
+labels e = (j, i, a), of −u^a Z_i X_j if e ∈ D and of 1 otherwise
+(`MacdonaldFlow.directTerm`). The empty word has no block factors. -/
 theorem direct_weight (X Z : Fin n → QQt) (D : Label n s → Bool) :
     wordWeight ⊥ (directFlow D : Flow n R s) *
-      kernel X Z (margins (directFlow D : Flow n R s)) =
+      marginMonomial X Z (margins (directFlow D : Flow n R s)) =
       ∏ e, directTerm X Z e (D e) := by
   have hz : (⊥ : YoungDiagram).length = 0 :=
     Nat.eq_zero_of_le_zero ((length_le_size _).trans MacCongruence.size_bot'.le)
-  rw [direct_kernel, wordWeight, ite_eq_left (fun a _ => directFlow_zero D a), hz,
+  rw [direct_marginMonomial, wordWeight, ite_eq_left (fun a _ => directFlow_zero D a), hz,
     range_zero, prod_empty, mul_one]
   simp only [Fintype.prod_sum_type, directFlow, edgeWeight, ite_true, prod_const_one, one_mul]
   rw [← prod_mul_distrib]
@@ -165,14 +214,16 @@ theorem direct_weight (X Z : Fin n → QQt) (D : Label n s → Bool) :
   rcases e with ⟨j, i, a⟩
   by_cases h : D (j, i, a) = true <;> simp [directTerm, h]
 
-/-- For every number of intermediate positions the empty word gives the
-same clearing product. The sum ranges over the projected lattice points. -/
-theorem empty_word_kernel (X Z : Fin n → QQt) (R s : ℕ) :
-    latticeSum (fun f : Flow n R s => wordWeight ⊥ f * kernel X Z (margins f)) =
+/-- For all n, R and s, the sum over the integer points of the flow polytope of
+the edge and block weight of the empty word times Z^r X^c equals
+∏_{i,j} ∏_{p<s} (1 − u^p Z_i X_j). Only the flows of sets of direct labels have
+nonzero weight. -/
+theorem empty_word_marginMonomial (X Z : Fin n → QQt) (R s : ℕ) :
+    latticeSum (fun f : Flow n R s => wordWeight ⊥ f * marginMonomial X Z (margins f)) =
       ∏ i, ∏ j, ∏ p ∈ range s, (1 - u ^ p * (Z i * X j)) := by
   classical
   let S := (flows n R s).filter fun f => ∀ a : Fin R, throughput f a = 0
-  let v (f : Flow n R s) := wordWeight ⊥ f * kernel X Z (margins f)
+  let v (f : Flow n R s) := wordWeight ⊥ f * marginMonomial X Z (margins f)
   calc
     _ = ∑ f ∈ S, v f := by
       symm
@@ -203,23 +254,23 @@ theorem empty_word_kernel (X Z : Fin n → QQt) (R s : ℕ) :
       rw [← Fin.prod_univ_eq_prod_range (fun p => 1 - u ^ p * (Z i * X j)) s]
       exact prod_congr rfl fun a _ => by ring
 
-/-- Base case of the cleared operator identity for arbitrary endpoints
-and arbitrary R and s. -/
+/-- The cleared word identity holds for the empty word, for all ν, λ, R and s. -/
 theorem clearedWordIdentity_empty (ν lam : YoungDiagram) (R s : ℕ) :
     ClearedWordIdentity ν lam R s ⊥ := by
   have hw : (⊥ : YoungDiagram).rowLens = [] := by
     apply List.eq_nil_of_length_eq_zero
     rw [length_rowLens]
     exact Nat.eq_zero_of_le_zero ((length_le_size _).trans MacCongruence.size_bot'.le)
-  rw [ClearedWordIdentity, wordSum, empty_word_kernel, hw, pathSum]
+  rw [ClearedWordIdentity, wordSum, empty_word_marginMonomial, hw, shiftSum]
   simp [clearedProduct, clearedBox, Nat.Ico_zero_eq_range]
 
 section Width
 
 variable {ν lam σ ρ κ : YoungDiagram}
 
-/-- A horizontal step in the interval from ν to λ has size at most the
-number of growing columns. Projecting its new cells onto columns is injective. -/
+/-- If ν ⊆ σ ⊆ ρ ⊆ λ and ρ/σ is a horizontal strip of size d, then d is at most
+the number of columns of λ that meet λ/ν. The cells of ρ/σ lie in distinct
+columns, and each of these columns meets λ/ν. -/
 theorem horizontal_step_le {d : ℕ} (hν : ν ≤ σ) (hρ : ρ ∈ hStrips σ d)
     (hl : ρ ≤ lam) : d ≤ growingColumns ν lam := by
   classical
@@ -245,8 +296,9 @@ theorem horizontal_step_le {d : ℕ} (hν : ν ≤ σ) (hρ : ρ ∈ hStrips σ 
   rw [← hcard, ← card_image_of_injOn hinj]
   exact card_le_card hsub
 
-/-- A nonzero horizontal fibre stays in the interval from ν to λ and
-uses at most n columns in every block. -/
+/-- If ν ⊆ σ and the horizontal fibre sum (`MacdonaldFlow.horizontalFibre`) for
+the list w starting at σ with the record D is nonzero, then σ ⊆ λ and every
+entry of w is at most the number of columns of λ that meet λ/ν. -/
 private theorem fibre_width (f : Flow (growingColumns ν lam) R s)
     (w : List ℕ) (σ : YoungDiagram) (D : Record (growingColumns ν lam) s)
     (hν : ν ≤ σ) (h : horizontalFibre ν lam f w σ D ≠ 0) :
@@ -268,7 +320,8 @@ private theorem fibre_width (f : Flow (growingColumns ν lam) R s)
     · exact horizontal_step_le hν hρ hl
     · exact hw _ hb
 
-/-- Oversized blocks give zero in the Pieri sum. -/
+/-- If some row of κ is longer than the number of columns of λ that meet λ/ν, then
+the Pieri sum of κ is zero. -/
 theorem pieriSum_width (k R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ growingColumns ν lam) :
     pieriSum ν lam k R s κ = 0 := by
   classical
@@ -278,8 +331,9 @@ theorem pieriSum_width (k R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ growin
   by_contra hn
   exact hw (fibre_width _ _ _ _ hν (right_ne_zero_of_mul hn)).2
 
-/-- Oversized blocks also give zero in the edge sum because their block
-coefficient vanishes independently of the edge flows. -/
+/-- If some row of κ is longer than the number of columns of λ that meet λ/ν, then
+the cleared numerator of κ is zero, since the block weight of that row is zero
+for every flow. -/
 theorem wordSum_width (R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ growingColumns ν lam) :
     wordSum ν lam R s κ = 0 := by
   push Not at hw
@@ -295,15 +349,16 @@ theorem wordSum_width (R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ growingCo
     exact ite_eq_right (not_le.mpr hg)
   · rfl
 
-/-- Difference operators of degree greater than the alphabet size have
-no subsets of the required cardinality. -/
-theorem pathSum_width (X : Fin n → QQt) (F : (Fin n → ℕ) → QQt)
+/-- If some entry of the list w is larger than n, then the shift sum for w is zero:
+a difference operator of degree d > n sums over the d-element subsets of n
+columns, and there are none. -/
+theorem shiftSum_width (X : Fin n → QQt) (F : (Fin n → ℕ) → QQt)
     (w : List ℕ) (a : Fin n → ℕ) (hw : ¬ ∀ d ∈ w, d ≤ n) :
-    pathSum X F w a = 0 := by
+    shiftSum X F w a = 0 := by
   induction w generalizing a with
   | nil => simp at hw
   | cons d w ih =>
-    rw [pathSum]
+    rw [shiftSum]
     refine sum_eq_zero fun I hI => ?_
     have hd : d ≤ n := by
       rw [← (mem_powersetCard.mp hI).2]
@@ -313,18 +368,25 @@ theorem pathSum_width (X : Fin n → QQt) (F : (Fin n → ℕ) → QQt)
       exact hw (by simpa using And.intro hd h)
     rw [ih _ ht, mul_zero]
 
-/-- Both checks are automatic whenever any block exceeds the alphabet. -/
+/-- If some row of κ is longer than the number of columns of λ that meet λ/ν, then
+the cleared word identity and the strip shift identity both hold for κ, since
+all the terms in them are zero. -/
 theorem comparisons_width (k R s : ℕ) (hw : ¬ ∀ d ∈ κ.rowLens, d ≤ growingColumns ν lam) :
     ClearedWordIdentity ν lam R s κ ∧ StripShiftIdentity ν lam k R s κ := by
   unfold ClearedWordIdentity StripShiftIdentity
   rw [pieriSum_width k R s hw, wordSum_width R s hw,
-    pathSum_width _ _ _ _ hw, pathSum_width _ _ _ _ hw, mul_zero]
+    shiftSum_width _ _ _ _ hw, shiftSum_width _ _ _ _ hw, mul_zero]
   exact ⟨rfl, rfl⟩
 
 end Width
 
-/-- Finite word comparisons restricted to blocks that fit the alphabet.
-`fittingWordComparisons_iff` reduces this to clearing nonempty words. -/
+/-- The word comparisons for words whose rows have length at most n. Assume μ is
+nonempty, |μ| + |ν| = |λ|, ν ⊆ λ and there is no excess overlap at level μ′₂.
+Then for every word κ with |κ| ≤ |μ| − ℓ(μ), at most μ′₂ rows, nonzero input
+weight and every row of length at most n, the strip shift identity holds, and the
+cleared word identity holds if κ is nonempty. `MacdonaldFlow.fittingClearedWords`
+and `MacdonaldFlow.fittingWordComparisons_iff` prove this for every P and every
+triple. -/
 def FittingWordComparisons (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : Prop :=
   0 < μ.length → μ.size + ν.size = lam.size → ν ≤ lam → ¬ ExcessOverlap ν lam (μ.colLen 1) →
     ∀ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ ≠ 0 →
@@ -332,12 +394,15 @@ def FittingWordComparisons (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungD
       (κ ≠ ⊥ → ClearedWordIdentity ν lam (μ.size - μ.length) (μ.colLen 1) κ) ∧
       StripShiftIdentity ν lam μ.size (μ.size - μ.length) (μ.colLen 1) κ
 
-/-- Reduce the pairing formula to words of nonzero coefficient whose
-blocks fit the source alphabet. The empty clearing product and
-oversized blocks are handled directly. The strip and clearing
-identities used in this reduction are proved in `MacdonaldFlowStripShift`
-and `MacdonaldFlowKernelClearing` respectively. Their combination is
-`MacdonaldFlow.macPair_eq_flowPairing`. -/
+/-- If P is a Macdonald family and `MacdonaldFlow.FittingWordComparisons` holds
+for the triple, then G_T equals the flow pairing (`MacdonaldFlow.flowPairing`).
+The empty word and
+the words with a row longer than n are covered by
+`MacdonaldFlow.clearedWordIdentity_empty` and `MacdonaldFlow.comparisons_width`.
+The strip shift and cleared word identities are proved in
+`MacdonaldFlowStripShift` and `MacdonaldFlowKernelClearing`, and
+`MacdonaldFlow.macPair_eq_flowPairing` states the formula without the
+hypothesis. -/
 theorem macPair_eq_flowPairing_of_fittingWords {P : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) {μ ν lam : YoungDiagram}
     (hc : FittingWordComparisons P μ ν lam) :

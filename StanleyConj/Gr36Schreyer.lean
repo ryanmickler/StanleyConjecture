@@ -4,13 +4,47 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Data.Prod.Lex
 
 /-!
-# A certificate for exactness of successive polynomial matrices
+# A leading-term test for exactness of polynomial matrices
 
-A column has a specified nonzero leading term. For each pair of columns with
-the same leading position, we require some relation whose leading term divides
-the pair's Schreyer term. This allows using a single relation for several
-pairs. No assumption on the image ideal or on dimensions of graded pieces is
-needed for this step.
+This module gives conditions on leading terms that make a sequence of matrices over a polynomial
+ring K[x] = K[x_s : s ∈ σ], for any field K, exact. These are the leading-term arguments of
+Schreyer's construction of syzygies, proved here without external input. They are the general
+part of the resolution in `notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §2.
+
+**Objects and notation.**
+* A *module term* (i, x^e) (`Gr36.Schreyer.Term`) is a basis index i of a free module with a
+  monomial exponent e. It *divides* (j, x^f) (`Divides`) when i = j and e ≤ f in every variable.
+* A *term order* (`TermOrder`) is an injective key from module terms into a linear order Γ that is
+  preserved under multiplication of both terms by the same monomial. The reduction theorems also
+  require Γ to be well founded.
+* For columns g_i (i ∈ I) in K[x]^J, write g also for the K[x]-linear map K[x]^I → K[x]^J
+  (`matrix g`) sending the basis vector e_i to g_i.
+* A vector has *leading term* t (`Leads`) when its coefficient at t is nonzero and every term with
+  nonzero coefficient has key at most that of t. Write l_i for the leading term of g_i. Vectors
+  of coefficients are written v, to distinguish them from the variables x.
+* The *Schreyer order* (`induced`) on terms of K[x]^I compares (i, x^e) by the key of x^e · l_i,
+  and then by the index i, the later index being larger.
+* For i < j with l_i and l_j in the same position, the *pair lead* is (j, lcm(l_i, l_j)/l_j).
+  Terms m_k *cover the pairs* (`Covers`) when every pair lead is divisible by some m_k.
+
+**Main results.**
+* `Gr36.Schreyer.mem_of_lead_divisors`: for submodules N ≤ M, if the leading term of every
+  nonzero element of M is divisible by the leading term of some element of N, then M ≤ N.
+* `Gr36.Schreyer.earlier_of_relation`: if Σ_i v_i g_i = 0 and v has leading term (j, x^e) in the
+  Schreyer order, then some i < j has l_i in the position of l_j and lcm(l_i, l_j)/l_j divides x^e.
+* `Gr36.Schreyer.exact_of_covers`: if the columns f_k are relations among the g_i with leading terms
+  m_k in the Schreyer order, and the m_k cover the pairs, then the image of f is the kernel of g.
+* `Gr36.Schreyer.injective_of_positions`: if the leading terms of the columns lie in distinct
+  positions, g is injective.
+* `Gr36.Schreyer.Tower.Certificate.exact`: a sequence of matrices (`Tower`) that passes these tests
+  up to length N is exact at every positive term.
+
+The tests do not assume that the columns g_i form a Gröbner basis of their image, nor anything
+about dimensions of graded pieces. One term m_k may cover several pairs.
+
+**Sources.** `plucker_resolution.md`, §2, and
+`notes/inprogress/macdonald_flow_polytope/plucker_resolution_record.md`, §1 "Presentation and the
+Schreyer criterion".
 -/
 
 noncomputable section
@@ -22,34 +56,39 @@ namespace Schreyer
 
 variable {σ I J L Γ : Type} {K : Type} [Field K]
 
-/-- A module monomial consists of its basis index and its exponent. -/
+/-- A module term: a basis index in I together with the exponent vector of a monomial in the
+variables σ. -/
 abbrev Term (σ I : Type) := I × (σ →₀ ℕ)
 
-/-- Multiplication of a module monomial by a scalar monomial. -/
+/-- The product of the monomial x^e with the module term t: the same basis index, with e added
+to the exponent. -/
 def shift (e : σ →₀ ℕ) (t : Term σ I) : Term σ I := (t.1, e + t.2)
 
-/-- Divisibility requires equality of the basis indices. -/
+/-- The module term s divides t: both have the same basis index, and the exponent of s is at most
+that of t in every variable. -/
 def Divides (s t : Term σ I) : Prop := s.1 = t.1 ∧ s.2 ≤ t.2
 
-/-- A key for comparing module terms, compatible with multiplication.
-In the reduction theorem the key type also has well-founded strict order. -/
+/-- A term order on module terms with basis I: an injective key into a linear order Γ such that
+key s ≤ key t implies key (x^e · s) ≤ key (x^e · t) for every monomial x^e. The reduction
+theorems also require the strict order on Γ to be well founded. -/
 structure TermOrder (σ I Γ : Type) [LinearOrder Γ] where
   key : Term σ I → Γ
   inj : Function.Injective key
   mono : ∀ (e : σ →₀ ℕ) {s t : Term σ I}, key s ≤ key t → key (shift e s) ≤ key (shift e t)
 
-/-- Polynomial matrix with the given columns, acting on column vectors. -/
+/-- The polynomial matrix with columns g_i: the K[x]-linear map K[x]^I → K[x]^J sending a
+coefficient vector v to Σ_i v_i · g_i. -/
 def matrix [Fintype I] (g : I → J → MvPolynomial σ K) :
     (I → MvPolynomial σ K) →ₗ[MvPolynomial σ K] (J → MvPolynomial σ K) :=
   ∑ i, (LinearMap.proj i).smulRight (g i)
 
-/-- The polynomial matrix acts by linear combination of its columns. -/
+/-- The j-th entry of g(v) is Σ_i v_i · (g_i)_j. -/
 theorem matrix_apply [Fintype I] (g : I → J → MvPolynomial σ K)
     (x : I → MvPolynomial σ K) (j : J) :
     matrix g x j = ∑ i, x i * g i j := by
   simp [matrix, LinearMap.sum_apply, sum_apply]
 
-/-- Each column lies in the image of its polynomial matrix. -/
+/-- Each column g_i lies in the image of g. -/
 theorem column_mem [Fintype I] (g : I → J → MvPolynomial σ K) (i : I) :
     g i ∈ LinearMap.range (matrix g) := by
   classical
@@ -59,12 +98,13 @@ theorem column_mem [Fintype I] (g : I → J → MvPolynomial σ K) (i : I) :
 
 variable [LinearOrder Γ]
 
-/-- A nonzero coefficient at the largest key in a polynomial vector. -/
+/-- The vector v has leading term t for the order o: the coefficient of v at t is nonzero, and
+every term at which v has a nonzero coefficient has key at most the key of t. -/
 def Leads (o : TermOrder σ I Γ) (x : I → MvPolynomial σ K) (t : Term σ I) : Prop :=
   coeff t.2 (x t.1) ≠ 0 ∧
     ∀ s : Term σ I, coeff s.2 (x s.1) ≠ 0 → o.key s ≤ o.key t
 
-/-- A nonzero vector of finite rank has a leading term. -/
+/-- Every nonzero vector of a free module of finite rank has a leading term. -/
 theorem exists_lead [Fintype I] (o : TermOrder σ I Γ)
     {x : I → MvPolynomial σ K} (hx : x ≠ 0) : ∃ t, Leads o x t := by
   classical
@@ -82,7 +122,7 @@ theorem exists_lead [Fintype I] (o : TermOrder σ I Γ)
   obtain ⟨t, ht, hmax⟩ := S.exists_max_image o.key hn
   exact ⟨t, (hm t).mp ht, fun s hs => hmax s ((hm s).mpr hs)⟩
 
-/-- Multiplication by a monomial translates the leading term. -/
+/-- If v has leading term t and c ≠ 0, then c · x^e · v has leading term x^e · t. -/
 theorem Leads.shifted {o : TermOrder σ I Γ} {x : I → MvPolynomial σ K} {t : Term σ I}
     (hx : Leads o x t) (e : σ →₀ ℕ) {c : K} (hc : c ≠ 0) :
     Leads o (monomial e c • x) (shift e t) := by
@@ -98,8 +138,10 @@ theorem Leads.shifted {o : TermOrder σ I Γ} {x : I → MvPolynomial σ K} {t :
       simpa only [shift, add_tsub_cancel_of_le h] using hle
     next => contradiction
 
-/-- Reduction in a submodule by a vector with a dividing lead. This proves
-generation even when only a proper subset of the candidate reducers is used. -/
+/-- Let N ≤ M be submodules of K[x]^I and let the key order be well founded. If, for every
+element of M with leading term t, some element of N has a leading term dividing t, then M ≤ N.
+The proof cancels t by a monomial multiple of that element of N and proceeds by induction on
+the key. Only the elements of N named by the hypothesis are used. -/
 theorem mem_of_lead_divisors [Fintype I] [WellFoundedLT Γ] (o : TermOrder σ I Γ)
     (M N : Submodule (MvPolynomial σ K) (I → MvPolynomial σ K)) (hn : N ≤ M)
     (hdiv : ∀ x ∈ M, ∀ t, Leads o x t →
@@ -147,8 +189,10 @@ theorem mem_of_lead_divisors [Fintype I] [WellFoundedLT Γ] (o : TermOrder σ I 
         exact hu.1 ((o.inj h).symm ▸ hcancel)
     simpa only [sub_add_cancel] using N.add_mem hsub hz
 
-/-- The induced key first compares the product with the column lead and then
-the column index. A tie in the product is resolved in favor of the later index. -/
+/-- The Schreyer order on terms of K[x]^I determined by a term order o on K[x]^J and terms l_i:
+the key of (i, x^e) is the key of x^e · l_i, followed by the index i, compared
+lexicographically. When the products agree, the later index is larger. It is again a term
+order. -/
 def induced [LinearOrder I] (o : TermOrder σ J Γ) (l : I → Term σ J) :
     TermOrder σ I (Γ ×ₗ I) where
   key t := toLex (o.key (shift t.2 (l t.1)), t.1)
@@ -177,8 +221,10 @@ def induced [LinearOrder I] (o : TermOrder σ J Γ) (l : I → Term σ J) :
 
 variable [LinearOrder I]
 
-/-- A nonzero summand contributing to the maximal product term must have
-the same product lead. This uses compatibility of the target order with shifts. -/
+/-- Let each g_i have leading term l_i, let v have leading term (j, x^e) in the Schreyer order, and
+let v have a nonzero coefficient at (i, x^f). If that term of v, multiplied by the column g_i,
+has a nonzero coefficient at x^e · l_j, then x^f · l_i = x^e · l_j and i ≤ j. This uses that o
+is preserved under multiplication by monomials. -/
 private theorem equal_product {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
     {l : I → Term σ J} (hg : ∀ i, Leads o (g i) (l i))
     {x : I → MvPolynomial σ K} {t : Term σ I} (ht : Leads (induced o l) x t)
@@ -195,9 +241,10 @@ private theorem equal_product {o : TermOrder σ J Γ} {g : I → J → MvPolynom
 
 variable [Fintype I]
 
-/-- If the leading term of a relation is on column j, an earlier column
-has the same leading position and contributes to the same product term.
-The lcm divided by the lead of j therefore divides the coefficient on j. -/
+/-- Let each g_i have leading term l_i, let Σ_i v_i · g_i = 0, and let v have leading term
+(j, x^e) in the Schreyer order. Then some i < j has l_i in the position of l_j, and
+lcm(l_i, l_j)/l_j divides x^e. The coefficient of x^e · l_j in Σ_i v_i · g_i must cancel, and
+only terms with an earlier index can contribute to it. -/
 theorem earlier_of_relation {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
     {l : I → Term σ J} (hg : ∀ i, Leads o (g i) (l i))
     {x : I → MvPolynomial σ K} (hx : matrix g x = 0) {t : Term σ I}
@@ -230,15 +277,17 @@ theorem earlier_of_relation {o : TermOrder σ J Γ} {g : I → J → MvPolynomia
     apply tsub_le_iff_right.mpr
     exact sup_le (le_add_self.trans_eq hq) le_add_self
 
-/-- For every pair in the same position, a proposed next lead divides the
-lcm quotient on the later column. The same witness can serve multiple pairs. -/
+/-- The terms m_k cover the pairs for the leading terms l: for all i < j with l_i and l_j in the
+same position, some m_k divides the pair lead (j, lcm(l_i, l_j)/l_j). One m_k may serve
+several pairs. -/
 def Covers (l : I → Term σ J) (m : L → Term σ I) : Prop :=
   ∀ i j, i < j → (l i).1 = (l j).1 →
     ∃ k, Divides (m k) (j, ((l i).2 ⊔ (l j).2) - (l j).2)
 
-/-- One Schreyer step. The supplied columns need only be relations, have
-the specified leads and cover the pairs. These checks imply exactness on
-arbitrary polynomial vectors, including nonhomogeneous ones. -/
+/-- One step of the exactness test. Let the columns g_i have leading terms l_i, and let the
+columns f_k be relations among them, Σ_i (f_k)_i · g_i = 0, with leading terms m_k in the
+Schreyer order. If the m_k cover the pairs for l, then the image of f is the kernel of g. The
+statement concerns all polynomial vectors, homogeneous or not. -/
 theorem exact_of_covers [WellFoundedLT Γ] [Fintype L]
     {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
     {l : I → Term σ J} {f : L → I → MvPolynomial σ K} {m : L → Term σ I}
@@ -266,7 +315,9 @@ theorem exact_of_covers [WellFoundedLT Γ] [Fintype L]
   obtain ⟨k, hk, hk'⟩ := hcov i t.1 hi he
   exact ⟨f k, column_mem f k, m k, hf k, hk, hk'.trans hd⟩
 
-/-- The last matrix is injective if distinct columns lead in distinct positions. -/
+/-- If the leading terms l_i of the columns lie in pairwise distinct positions, then g is
+injective, since by `earlier_of_relation` a nonzero relation would need two of them in the
+same position. -/
 theorem injective_of_positions {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
     {l : I → Term σ J} (hg : ∀ i, Leads o (g i) (l i))
     (hpos : Function.Injective fun i => (l i).1) : Function.Injective (matrix g) := by
@@ -284,8 +335,9 @@ end Schreyer
 
 namespace Schreyer
 
-/-- Bundling the comparison type allows the key to gain one index at
-each step in an arbitrarily long sequence of polynomial matrices. -/
+/-- A term order on module terms with basis I, together with its key type Γ, a linear order on Γ
+and the condition that this order is well founded. Because the key type is part of the data,
+each module of a sequence of matrices of any length can have its own key type. -/
 structure Order (σ I : Type) where
   Γ : Type
   linear : LinearOrder Γ
@@ -296,7 +348,8 @@ attribute [instance] Order.linear Order.wf
 
 variable {σ I J : Type}
 
-/-- Extend the target order by the column leads and the new index. -/
+/-- The Schreyer order on the source of a matrix, determined by an order on the target and the
+leading terms l of the columns. Its key type is Γ × I with the lexicographic order. -/
 def Order.next [LinearOrder I] [Fintype I] (o : Order σ J) (l : I → Term σ J) :
     Order σ I where
   Γ := o.Γ ×ₗ I
@@ -306,8 +359,9 @@ def Order.next [LinearOrder I] [Fintype I] (o : Order σ J) (l : I → Term σ J
 
 variable {K : Type} [Field K]
 
-/-- Proposed differentials from term n+1 to term n, with zero ranks allowed.
-The first order is on the degree-zero free module. -/
+/-- A sequence of polynomial matrices proposed as a free resolution: `rank n` is the rank of the
+free module F_n, `base` is a well-founded term order on F_0, `col n` lists the columns of the
+matrix F_{n+1} → F_n, and `lead n` their proposed leading terms. Ranks may be zero. -/
 structure Tower (σ K : Type) [Field K] where
   rank : ℕ → ℕ
   base : Order σ (Fin (rank 0))
@@ -318,16 +372,21 @@ namespace Tower
 
 variable (A : Tower σ K)
 
-/-- Polynomial-linear differential from homological degree n+1 to n. -/
+/-- The K[x]-linear differential d_n : F_{n+1} → F_n whose columns are the listed columns of
+F_{n+1} → F_n (`col n`). -/
 def d (n : ℕ) := matrix (A.col n)
 
-/-- The recursive Schreyer order at each level, starting with the base order. -/
+/-- The term order on F_n: the base order for n = 0, and on F_{n+1} the Schreyer order
+determined by the order on F_n and the leading terms `lead n`. -/
 def order : (n : ℕ) → Order σ (Fin (A.rank n))
   | 0 => A.base
   | n + 1 => (order n).next (A.lead n)
 
-/-- Local tests up to length N. At the top, distinct leading positions
-replace the pair coverage condition. No exactness is assumed. -/
+/-- The tests that make a tower exact up to length N. All ranks above N vanish (`bounded`). For
+n < N each column of d_n has its stated leading term in the order on F_n (`leads`). For
+n + 1 < N the columns of d_{n+1} are relations among those of d_n (`relations`), and their
+leading terms cover the pairs for the leading terms of d_n (`covers`). The leading terms of
+d_{N−1} lie in distinct positions (`terminal`). No exactness is assumed. -/
 structure Certificate (N : ℕ) : Prop where
   bounded : ∀ i, N < i → A.rank i = 0
   leads : ∀ n, n < N → ∀ i, Leads (A.order n).ord (A.col n i) (A.lead n i)
@@ -335,8 +394,10 @@ structure Certificate (N : ℕ) : Prop where
   covers : ∀ n, n + 1 < N → Covers (A.lead n) (A.lead (n+1))
   terminal : ∀ n, n + 1 = N → Function.Injective fun i => (A.lead n i).1
 
-/-- A finite certified tower is exact in every positive homological degree.
-This includes injectivity of the last differential and all zero terms above it. -/
+/-- A tower that passes the tests up to length N is exact at every positive term: the image of
+d_{n+1} is the kernel of d_n for every n. Below the top this is `exact_of_covers`. For
+n + 1 = N the differential d_n is injective by `injective_of_positions`, and above N the
+modules are zero. -/
 theorem Certificate.exact {A : Tower σ K} {N : ℕ} (h : A.Certificate N) (n : ℕ) :
     LinearMap.range (A.d (n+1)) = LinearMap.ker (A.d n) := by
   by_cases hn : n + 1 < N

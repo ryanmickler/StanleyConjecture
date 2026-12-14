@@ -3,20 +3,22 @@ import StanleyConj.MacDualPieri
 /-!
 # The horizontal Pieri formula from the vertical Pieri formula
 
-Proves `macHorizontalPieri_of_vertical`, that Macdonald's vertical Pieri formula
-`macdonald1995_vi_eq_6_24_iv_vertical_pieri` implies the horizontal Pieri formula
-`macdonald1995_vi_eq_6_24_i_horizontal_pieri`, as in the proof of VI (6.24), pp. 340–341 (of (i)
-from (iv)).
+This module proves that Macdonald's vertical Pieri formula VI (6.24)(iv)
+(`macdonald1995_vi_eq_6_24_iv_vertical_pieri`) implies the horizontal Pieri formula VI (6.24)(i)
+(`macdonald1995_vi_eq_6_24_i_horizontal_pieri`). This is `macHorizontalPieri_of_vertical`. The
+argument is the proof of (i) from (iv) in VI (6.24), pp. 340–341.
 
 **Sources.** I. G. Macdonald, *Symmetric functions and Hall polynomials*, 2nd ed. (1995), Chapter
 VI: (6.13), p. 336, (6.22), (6.23), (6.24), pp. 340–341.
 
-Notation: `σ` and `ϖ` are as in `MacDualPieri.lean` (`dualAut`, `varpi`). In the lemmas on
-`macBox`, `σ` is a partition. For a cell `s` and a
-partition `λ`, `b_λ(s) = b(a_λ(s), l_λ(s))` with `b(a, l) = (1 - q^a t^{l+1}) / (1 - q^{a+1} t^l)`
-if `s ∈ λ`, and `b_λ(s) = 1` otherwise (`macBox`, `MWPairFormProof.lean`). `b_λ = c_λ / c'_λ` is
-`bNorm`. `ψ'_{λ/μ}` (`vPieriCoeff`) and `φ_{λ/μ}` (`hPieriCoeff`) are the coefficients of the
-vertical and horizontal Pieri formulas, Macdonald VI (6.13) and VI (6.24)(i).
+Notation: `σ` is the ring automorphism of `ℚ(q,t)` with `σ(q) = t⁻¹` and `σ(t) = q⁻¹` (`dualAut`),
+and `ϖ` is the `σ`-semilinear duality of `MacDualPieri.lean` (`varpi`). In the lemmas on
+`macBox`, `σ` is a partition. For natural numbers `a` and `l`,
+`b(a, l) := (1 - q^a t^{l+1}) / (1 - q^{a+1} t^l)` (`MacDual.bN`). For a cell `s` and a
+partition `λ`, `b_λ(s) := b(a_λ(s), l_λ(s))` if `s ∈ λ`, and `b_λ(s) := 1` otherwise (`macBox`,
+`MWPairFormProof.lean`). `b_λ := c_λ / c'_λ` (`bNorm`). `ψ'_{λ/μ}` (`vPieriCoeff`) and
+`φ_{λ/μ}` (`hPieriCoeff`) are the coefficients of the vertical and horizontal Pieri formulas,
+Macdonald VI (6.13) and VI (6.24)(i).
 
 Apply `ϖ` to the vertical Pieri formula at `(μ', r)` (`MacDual.mul_gFun_of_vertical`):
 `P_μ g_r = Σ_κ σ(ψ'_{κ'/μ'}) (b_κ / b_μ) P_κ`, over the `κ` with `κ/μ` a horizontal `r`-strip.
@@ -90,8 +92,8 @@ theorem dualAut_one_sub (x y : ℕ) :
   field_simp
   ring
 
-/-- `σ` of the factor of Macdonald VI (6.13) for `μ_i - μ_j = l + 1`, `λ_i - λ_j = l`,
-`j - i = e + 1`. -/
+/-- The image under `σ` of the factor of Macdonald VI (6.13) for `μ_i - μ_j = l + 1`,
+`λ_i - λ_j = l` and `j - i = e + 1` is `b(e, l) / b(e + 1, l)`. -/
 theorem dualAut_factor (l e : ℕ) :
     dualAut (((1 - macQ ^ (l + 1) * macT ^ e) * (1 - macQ ^ l * macT ^ (e + 1 + 1))) /
       ((1 - macQ ^ (l + 1) * macT ^ (e + 1)) * (1 - macQ ^ l * macT ^ (e + 1)))) =
@@ -185,10 +187,16 @@ theorem mem_filter_not_col (hle : μ ≤ κ) (p : ℕ × ℕ) :
     rw [mem_iff_lt_colLen] at hxμ
     omega
 
-/-- In a column unchanged by a horizontal strip, the product of old
-box factors divided by new ones is the product of the arm increments
-from the growing columns to its right. This is the column calculation
-in the proof of Macdonald VI (6.23) with (6.22). -/
+/-- Let `μ ⊆ κ` with `κ/μ` a horizontal strip, and let column `i` have the same height in μ and κ.
+Then the product, over the columns `j > i` of κ that grow by one, of
+`b(j - i - 1, μ'_i - μ'_j - 1)/b(j - i, μ'_i - μ'_j - 1)` equals `∏_{r < μ'_i} b_μ(r, i)/b_κ(r, i)`.
+Here `μ'_j` is the height of column `j` of μ, and `b(a, l)` is as in the module notation
+(`MacDual.bN`). The new cell of column
+`j` is in row `r := μ'_j`, and the factor of `j` is the ratio of `b(a, l)` at `a = j - i - 1` and at
+`a = j - i`, where `l = μ'_i - r - 1` is the leg of the cell `(r, i)`. The new cells of row `r` are
+in the columns `μ_r, …, κ_r - 1`, so their factors telescope to `b_μ(r, i)/b_κ(r, i)`. This is the
+calculation for a column that does not meet `κ/μ` in the proof of `MacDual.dualAut_vPieriCoeff`,
+Macdonald VI (6.23) with (6.22). -/
 theorem hstrip_unchanged_column (hle : μ ≤ κ)
     (hstrip : ∀ i, κ.rowLen (i + 1) ≤ μ.rowLen i) {i : ℕ} (hci : κ.colLen i = μ.colLen i) :
     (∏ j ∈ (Finset.range (κ.rowLen 0)).filter
@@ -392,7 +400,9 @@ the cells of $\kappa$ in the columns of $C$, which is $\varphi_{\kappa/\mu}$ of 
 (`dualAut_vPieriCoeff_mul`).
 -/
 /-- **The horizontal Pieri formula from the vertical one** (Macdonald VI (6.24), proof of (i)
-from (iv)): `macdonald1995_vi_eq_6_24_iv_vertical_pieri` implies `macdonald1995_vi_eq_6_24_i_horizontal_pieri`. -/
+from (iv)): the vertical Pieri formula VI (6.24)(iv)
+(`macdonald1995_vi_eq_6_24_iv_vertical_pieri`) implies the horizontal Pieri formula VI (6.24)(i)
+(`macdonald1995_vi_eq_6_24_i_horizontal_pieri`). -/
 theorem macHorizontalPieri_of_vertical (hV : macdonald1995_vi_eq_6_24_iv_vertical_pieri) : macdonald1995_vi_eq_6_24_i_horizontal_pieri := by
   classical
   have mem_partitionsOf := @PairForm.mem_partitionsOf

@@ -1,13 +1,55 @@
 import StanleyConj.MacdonaldFlowVerticalState
 
 /-!
-# Admissible paths of the difference operator
+# Shift steps and horizontal strips
 
-A horizontal step reverses a shift of the fixed column alphabet.
-If the proposed heights violate weak decrease, two consecutive
-physical columns force a zero cross factor in the operator.
-This is the boundary case of the comparison in
-`e8b6749:notes/bdd_shifts.md`, §2.
+A path of the difference operators starts at the zero shift vector, which represents λ, and each
+step adds one to the coordinates of a set I of growing columns. This module matches such steps
+with horizontal strips. If the shift vector a represents ρ and the next vector represents σ, then
+ρ/σ is the horizontal strip that adds one cell to each column c_i with i ∈ I, and the shift
+coefficient is φ_{ρ/σ} · D_c(ρ)/D_c(σ) (`MacdonaldFlow.Strip.State.shift`). Conversely, if the
+shifted vector represents σ and the shift coefficient is nonzero, then a represents a diagram ρ
+and ρ/σ is such a horizontal strip (`MacdonaldFlow.Strip.State.before`). The coefficient is zero
+when a selected column has an unselected left neighbour and the heights given by a increase by one
+from the neighbour to it (`MacdonaldFlow.Strip.shift_zero`).
+
+## Main results
+
+* `MacdonaldFlow.Strip.State.shift`: at a state, the shift coefficient of a horizontal step is
+  φ_{ρ/σ} · D_c(ρ)/D_c(σ).
+* `MacdonaldFlow.Strip.shift_zero`: the shift coefficient is zero if a selected column has an
+  unselected left neighbour and the heights given by a increase from the neighbour to it.
+* `MacdonaldFlow.Strip.State.before`: if the vector after a step represents σ and the shift
+  coefficient is nonzero, the vector before the step represents a diagram ρ and the step from σ to ρ
+  is horizontal.
+* `MacdonaldFlow.Strip.State.after`: if a represents ρ and ρ/σ is a horizontal strip with
+  ν ⊆ σ, the strip comes from a step with a unique set of letters
+  (`MacdonaldFlow.Strip.State.letters`).
+
+## Notation
+
+Columns are numbered from zero and ρ′_j is the height of column j of ρ. The growing columns
+c_0 < ⋯ < c_{n−1} of λ/ν have heights L_i in λ and source nodes X_i := t^{L_i} q^{−c_i}
+(`MacdonaldFlow.Xnode`). A shift vector a represents ρ if ν ⊆ ρ ⊆ λ and a_i + ρ′(c_i) = L_i
+(`MacdonaldFlow.Strip.State`). A horizontal step from σ to ρ with letters I adds one cell to each
+column c_i with i ∈ I and changes no other column (`MacdonaldFlow.Strip.Step`). The vector after
+the step is a + 1_I, which adds one to the entries of a in I (`MacdonaldFlow.advance`). With
+u := t⁻¹, β := q/t and y_j := u^{a_j} X_j, the shift coefficient at a for I
+(`MacdonaldFlow.shiftCoeff`) is
+
+  β^{binom(|I|, 2)} ∏_{j ∈ I} ∏_{l ∉ I} (y_l − β y_j)/(y_l − y_j).
+
+φ_{ρ/σ} is the horizontal Pieri coefficient (`SymFun.hPieriCoeff`) and D_c is the boundary factor
+of `StanleyConj.MacdonaldFlowStripBoundary` (`MacdonaldFlow.Strip.boundary`). The diagrams ρ such
+that ρ/σ is a horizontal strip of size d form the set `SymFun.hStrips σ d`.
+
+## Sources
+
+The comparison of the operator with the horizontal Pieri rule, including the vanishing at the first
+violation, is in the note `bdd_shifts.md`, §2, on the unpushed branch `codex/bdd-circular-lattice`
+(commit `e8b6749`). The proof is outlined in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section "The strip shift and the
+cone".
 -/
 
 noncomputable section
@@ -22,23 +64,27 @@ open Classical
 
 variable {a : Fin (growingColumns ν lam) → ℕ} {I : Finset (Fin (growingColumns ν lam))}
 
-/-- At any prescribed height the shifted physical node depends only
-on the new height and the column index. -/
+/-- If a_i + p = L_i, then u^{a_i} X_i = t^p / q^{c_i}, the node of column c_i at height
+p. -/
 theorem shifted_node (i : Fin (growingColumns ν lam)) {p : ℕ}
     (he : a i + p = lam.colLen (column ν lam i)) :
     u ^ a i * Xnode ν lam i = macT ^ p / macQ ^ column ν lam i := by
   rw [u, Xnode, ← he, pow_add, inv_pow]
   field_simp [macT_ne_zero, macQ_ne_zero]
 
-/-- A horizontal step in a valid state gives the corresponding
-weighted shift coefficient. -/
+/-- If a represents ρ and σ to ρ is a horizontal step with letters I for the growing columns,
+then the shift coefficient at a is φ_{ρ/σ} · D_c(ρ)/D_c(σ). This is
+`MacdonaldFlow.Strip.Step.shiftCoeff_eq`, since the shifted nodes are the nodes of ρ by
+`MacdonaldFlow.Strip.shifted_node`. -/
 theorem State.shift (ha : State ν lam a ρ) (hs : Step (column ν lam) σ ρ I) :
     shiftCoeff (Xnode ν lam) a I =
       hPieriCoeff σ ρ * (boundary (column ν lam) ρ / boundary (column ν lam) σ) :=
   hs.shiftCoeff_eq fun i => shifted_node i (ha.eq i)
 
-/-- The cross factor vanishes if the right column is selected, the
-left is unselected and their proposed heights increase by one. -/
+/-- Let l ∉ I and r ∈ I with c_r = c_l + 1. Suppose that the heights given by a are d in
+column c_l and d + 1 in column c_r, that is a_l + d = L_l and a_r + d + 1 = L_r. Then the
+shift coefficient at a for I is zero, because the shifted values satisfy y_l = β y_r, so the
+factor y_l − β y_r of the pair (r, l) vanishes. -/
 theorem shift_zero {l r : Fin (growingColumns ν lam)} {d : ℕ}
     (hl : l ∉ I) (hr : r ∈ I) (hadj : column ν lam r = column ν lam l + 1)
     (he : a l + d = lam.colLen (column ν lam l))
@@ -52,8 +98,11 @@ theorem shift_zero {l r : Fin (growingColumns ν lam)} {d : ℕ}
   dsimp only
   rw [heq, sub_self, zero_div]
 
-/-- Adding the selected cells to the state after a nonzero shift
-constructs the preceding state. -/
+/-- Suppose a + 1_I represents σ and the shift coefficient at a for I is nonzero. Then a
+represents a diagram ρ, obtained from σ by adding one cell to each column c_i with i ∈ I, and σ to
+ρ is a horizontal step with letters I. The heights given by a are weakly
+decreasing, since an increase at adjacent columns would make the coefficient zero by
+`MacdonaldFlow.Strip.shift_zero`, so they are the heights of a diagram. -/
 theorem State.before (ha : State ν lam (advance a I) σ)
     (hn : shiftCoeff (Xnode ν lam) a I ≠ 0) :
     ∃ ρ, State ν lam a ρ ∧ Step (column ν lam) σ ρ I := by
@@ -105,7 +154,7 @@ theorem State.before (ha : State ν lam (advance a I) σ)
   exact ⟨ρ, ⟨ha.lower.trans hσ, hρ, fun i => by rw [ht]; exact hf i⟩,
     hσ, (covers_column ν lam).mono ha.lower hρ, fun i => by rw [ht]; exact he i⟩
 
-/-- The size of a step is the number of selected letters. -/
+/-- A horizontal step from σ to ρ with letters S has |ρ| = |σ| + |S|. -/
 theorem Step.size {c : Fin n ↪o ℕ} {S : Finset (Fin n)}
     (hs : Step c σ ρ S) : σ.size + S.card = ρ.size := by
   have he (i : Fin n) : ρ.colLen (c i) - σ.colLen (c i) = if i ∈ S then 1 else 0 := by
@@ -114,14 +163,17 @@ theorem Step.size {c : Fin n ↪o ℕ} {S : Finset (Fin n)}
   simp only [he, ← sum_filter, sum_const, smul_eq_mul, mul_one] at ht
   simpa [add_comm] using ht
 
-/-- A recorded step with d letters belongs to the horizontal Pieri sum. -/
+/-- If σ to ρ is a horizontal step with letters S, then ρ/σ is a horizontal strip of size |S|
+(`SymFun.hStrips`). -/
 theorem Step.mem {c : Fin n ↪o ℕ} {S : Finset (Fin n)}
     (hs : Step c σ ρ S) : ρ ∈ hStrips σ S.card := by
   rw [hStrips, mem_filter, PairForm.mem_partitionsOf]
   exact ⟨hs.size.symm, hs.le, hstrip_of_colLen_le_succ hs.col_le⟩
 
-/-- Removing a horizontal strip within the input interval records
-a subset of letters and gives a valid shifted state. -/
+/-- Let a represent ρ, let ν ⊆ σ and let ρ/σ be a horizontal strip of size d. Then there is
+a set I of d letters such that a + 1_I represents σ and σ to ρ is a horizontal step with letters
+I. The set I consists of the growing columns that are taller in ρ
+than in σ. -/
 theorem State.after {d : ℕ} (ha : State ν lam a ρ) (hν : ν ≤ σ) (hs : ρ ∈ hStrips σ d) :
     ∃ I ∈ (univ : Finset (Fin (growingColumns ν lam))).powersetCard d,
       State ν lam (advance a I) σ ∧ Step (column ν lam) σ ρ I := by
@@ -142,8 +194,7 @@ theorem State.after {d : ℕ} (ha : State ν lam a ρ) (hν : ν ≤ σ) (hs : �
   unfold advance
   omega
 
-/-- For fixed initial and final shift vectors a step has at most one
-choice of letters. -/
+/-- If a + 1_I and a + 1_J both represent σ, then I = J. -/
 theorem State.letters {J : Finset (Fin (growingColumns ν lam))}
     (hi : State ν lam (advance a I) σ) (hj : State ν lam (advance a J) σ) : I = J := by
   ext i

@@ -1,19 +1,65 @@
 import StanleyConj.MacdonaldFlowPieri
 
 /-!
-# Fixed flags in the skew module and the Pieri terms of a flow word
+# Torus-fixed flags of the skew module and chains of Pieri strips
 
-The basis of the skew module is indexed by cells in French notation.
-Multiplication by x moves right and multiplication by y moves up.
-A coordinate submodule is closed under all monomial multiples in the
-skew diagram. Its complement in the outer shape is a Young diagram.
+This module proves two combinatorial statements about the skew module of a pair
+ν ⊆ λ of Young diagrams. First, the torus-fixed flags of submodules satisfying
+the flag conditions of a word correspond bijectively to the Pieri chains: the
+chains from ν to λ that consist of a vertical strip followed by horizontal strips.
+These are the chains of the Pieri expansion in `StanleyConj.MacdonaldFlowPieri`,
+and `MacdonaldFlow.horizontalFibre` sums over their horizontal part. Second, the
+pairs (c, c′) of cells of λ/ν such that the cell above c is in λ/ν and c′ is one
+step up and one step right from c are as many as the two-by-two squares in λ/ν.
 
-We prove the combinatorial equivalence of these flags and the strips
-used by `MacdonaldFlow.horizontalFibre`, read from the output back to
-the input. We also identify the frame entries of weight qu with
-two-by-two squares. The scheme and complex comparisons are written
-arguments in `notes/inprogress/flow-geometry/correspondence.md`,
-§§2–5, 13 December 2026.
+## Notation
+
+* Cells are pairs (i, j) of a row i and a column j, both numbered from zero, in
+  French notation: rows are counted upwards and columns to the right.
+* The skew module W := I_ν/I_λ is the quotient of monomial ideals of the plane.
+  It has a basis indexed by the cells of λ/ν. Multiplication by x moves a cell
+  one step right and multiplication by y moves it one step up. The result is
+  zero if the new cell is not in λ/ν.
+* A coordinate submodule (`MacdonaldFlow.SkewFlag.Coordinate`) is a set H of
+  cells of λ/ν such that every cell of λ/ν weakly above and to the right of a
+  cell of H is in H (`MacdonaldFlow.SkewFlag.Stable`). These are the cell sets
+  of the submodules of W spanned by cells.
+* A stage (`MacdonaldFlow.SkewFlag.Stage`) is a Young diagram ρ with
+  ν ⊆ ρ ⊆ λ. Its coordinate submodule is λ/ρ (`MacdonaldFlow.SkewFlag.removed`).
+* For a list d = (d_0, …, d_{l−1}) and a number a, a Pieri chain
+  (`MacdonaldFlow.SkewFlag.PieriChain`) is a sequence λ = ρ_0 ⊇ ρ_1 ⊇ ⋯ ⊇ ρ_l of
+  stages such that ρ_i/ρ_{i+1} is a horizontal strip of size d_i and ρ_l/ν is a
+  vertical strip of size a. A fixed flag (`MacdonaldFlow.SkewFlag.FixedFlag`) is
+  a sequence ∅ = H_0 ⊆ H_1 ⊆ ⋯ ⊆ H_l of coordinate submodules such that
+  |H_{i+1}| = |H_i| + d_i, y maps H_{i+1} into H_i
+  (`MacdonaldFlow.SkewFlag.Lowers`), and x acts as zero on W/H_l, which has
+  dimension a (`MacdonaldFlow.SkewFlag.Terminal`).
+
+## Main results
+
+* `MacdonaldFlow.SkewFlag.stageEquiv`: if ν ⊆ λ, then ρ ↦ λ/ρ is a bijection from
+  stages to coordinate submodules.
+* `MacdonaldFlow.SkewFlag.lowers_iff` and `MacdonaldFlow.SkewFlag.terminal_iff`:
+  the lowering condition for λ/ρ ⊆ λ/σ with increment d holds if and only if
+  ρ/σ is a horizontal strip of size d, and x acts as zero on W/(λ/ρ), of
+  dimension a, if and only if ρ/ν is a vertical strip of size a.
+* `MacdonaldFlow.SkewFlag.pieriEquivFixedFlag`: if ν ⊆ λ, then ρ_i ↦ λ/ρ_i is a
+  bijection from Pieri chains to fixed flags, for every d and a.
+* `MacdonaldFlow.SkewFlag.card_betaEntries`: the number of pairs (c, c′) of cells
+  of λ/ν such that the cell above c is in λ/ν and c′ is one step up and one step
+  right from c equals the number of two-by-two squares in λ/ν.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/skew_module_flags.md`, §1 (the skew
+module), §2, Theorem 1, equation (1) (the flag conditions), §3, Theorem 2 (the
+bijection with chains) and §5, "Exactly one generator per square". The note
+gives written proofs that the scheme of flags (1) is the critical scheme of the
+lattice model, and that the pairs counted by
+`MacdonaldFlow.SkewFlag.card_betaEntries` are the frame entries of weight
+β = q/t, which give the generators of weight one in the twisted dual frame.
+Lean proves only the bijection of finite data and the count, and makes
+no statement about the scheme structure.
 -/
 
 open Finset YoungDiagram SymFun UnionCorr.Windowing
@@ -24,20 +70,22 @@ namespace SkewFlag
 
 variable {ν lam : YoungDiagram}
 
-/-- A subset of skew basis cells closed under all monomial multiples
-that are still in the skew diagram. -/
+/-- A set H of cells of λ/ν is stable if every cell of λ/ν weakly above and to the
+right of a cell of H is in H, that is, H is closed under multiplication by x and
+y within λ/ν. -/
 def Stable (ν lam : YoungDiagram) (H : Finset (ℕ × ℕ)) : Prop :=
   H ⊆ skew ν lam ∧ ∀ a ∈ H, ∀ b ∈ skew ν lam, a ≤ b → b ∈ H
 
-/-- The coordinate submodules of the skew module. -/
+/-- The coordinate submodules of the skew module W = I_ν/I_λ: the stable sets of
+cells of λ/ν. -/
 abbrev Coordinate (ν lam : YoungDiagram) :=
   {H : Finset (ℕ × ℕ) // Stable ν lam H}
 
-/-- A physical diagram between the input and output. -/
+/-- A stage: a Young diagram ρ with ν ⊆ ρ ⊆ λ. -/
 abbrev Stage (ν lam : YoungDiagram) :=
   {ρ : YoungDiagram // ν ≤ ρ ∧ ρ ≤ lam}
 
-/-- Removing an intermediate diagram gives a coordinate submodule. -/
+/-- The coordinate submodule λ/ρ of a stage ρ. -/
 def removed (ρ : Stage ν lam) : Coordinate ν lam :=
   ⟨skew ρ.val lam, by
     constructor
@@ -48,8 +96,8 @@ def removed (ρ : Stage ν lam) : Coordinate ν lam :=
       exact mem_skew.mpr ⟨(mem_skew.mp hb).1, fun h =>
         (mem_skew.mp ha).2 (ρ.val.isLowerSet hab h)⟩⟩
 
-/-- Complementation in the output takes a coordinate submodule back
-to an intermediate Young diagram. -/
+/-- For ν ⊆ λ, the stage obtained from a coordinate submodule H by deleting the
+cells of H from λ. -/
 def remaining (h : ν ≤ lam) (H : Coordinate ν lam) : Stage ν lam :=
   ⟨⟨lam.cells \ H.val, by
     intro b a hab hb
@@ -60,7 +108,8 @@ def remaining (h : ν ≤ lam) (H : Coordinate ν lam) : Stage ν lam :=
    fun _ ha => mem_sdiff.mpr ⟨h ha, fun hh => (mem_skew.mp (H.property.1 hh)).2 ha⟩,
    fun _ ha => (mem_sdiff.mp ha).1⟩
 
-/-- Coordinate submodules correspond bijectively to intermediate diagrams. -/
+/-- If ν ⊆ λ, then ρ ↦ λ/ρ is a bijection from stages to coordinate submodules,
+with inverse H ↦ λ minus H. -/
 def stageEquiv (h : ν ≤ lam) : Stage ν lam ≃ Coordinate ν lam where
   toFun := removed
   invFun := remaining h
@@ -83,25 +132,25 @@ def stageEquiv (h : ν ≤ lam) : Stage ν lam ≃ Coordinate ν lam where
     exact ⟨fun ⟨hl,hn⟩ => by_contra fun hp => hn ⟨hl,hp⟩,
       fun hp => ⟨(mem_skew.mp (H.property.1 hp)).1, fun k => k.2 hp⟩⟩
 
-/-- One horizontal removal increases the submodule by d dimensions
-and y maps the larger submodule into the smaller one. -/
+/-- The lowering condition for coordinate submodules H and K with increment d:
+H ⊆ K, |K| = |H| + d, and multiplication by y maps K into H. -/
 def Lowers (H K : Coordinate ν lam) (d : ℕ) : Prop :=
   H.val ⊆ K.val ∧ K.val.card = H.val.card + d ∧
   ∀ i j, (i,j) ∈ K.val → (i+1,j) ∈ lam → (i+1,j) ∈ H.val
 
-/-- In the final quotient of dimension a, multiplication by x is zero. -/
+/-- The terminal condition for a coordinate submodule H and a number a: the
+quotient W/H has dimension a, and multiplication by x maps W into H. -/
 def Terminal (H : Coordinate ν lam) (a : ℕ) : Prop :=
   H.val.card + a = (skew ν lam).card ∧
   ∀ i j, (i,j) ∈ skew ν lam → (i,j+1) ∈ lam → (i,j+1) ∈ H.val
 
-/-- The dimensions of the removed part and its complement add to the
-size of the output. -/
+/-- For every stage ρ, |λ/ρ| + |ρ| = |λ|. -/
 theorem removed_card (ρ : Stage ν lam) :
     (removed ρ).val.card + ρ.val.size = lam.size := by
   exact card_sdiff_add_card_eq_card (cells_subset_iff.mpr ρ.property.2)
 
-/-- The lowering condition on a pair of coordinate submodules is
-exactly horizontal Pieri in reverse order, including the strip size. -/
+/-- For stages ρ and σ, the lowering condition for λ/ρ and λ/σ with increment d
+holds if and only if ρ/σ is a horizontal strip of size d. -/
 theorem lowers_iff (ρ σ : Stage ν lam) (d : ℕ) :
     Lowers (removed ρ) (removed σ) d ↔ ρ.val ∈ hStrips σ.val d := by
   classical
@@ -131,8 +180,8 @@ theorem lowers_iff (ρ σ : Stage ν lam) (d : ℕ) :
       exact mem_skew.mpr ⟨hl, fun hp => (mem_skew.mp hij).2
         (mem_iff_lt_rowLen.mpr ((mem_iff_lt_rowLen.mp hp).trans_le (hstrip i)))⟩
 
-/-- The last quotient is killed by x exactly when its cells form the
-initial vertical Pieri strip, with its dimension equal to the strip size. -/
+/-- For a stage ρ, the terminal condition for λ/ρ and a holds if and only if ρ/ν is
+a vertical strip of size a. -/
 theorem terminal_iff (ρ : Stage ν lam) (a : ℕ) :
     Terminal (removed ρ) a ↔ ρ.val ∈ vStrips ν a := by
   classical
@@ -159,33 +208,35 @@ theorem terminal_iff (ρ : Stage ν lam) (a : ℕ) :
 
 variable {l : ℕ}
 
-/-- Intermediate diagrams read from the output down to the partition
-after the vertical step. The vertical strip has size a. -/
+/-- The Pieri chains for d = (d_0, …, d_{l−1}) and a: sequences of stages
+λ = ρ_0, ρ_1, …, ρ_l such that ρ_i/ρ_{i+1} is a horizontal strip of size d_i and
+ρ_l/ν is a vertical strip of size a. The chain is read from λ down to ν. -/
 def PieriChain (ν lam : YoungDiagram) (d : Fin l → ℕ) (a : ℕ) :=
   {ρ : Fin (l+1) → Stage ν lam //
     (ρ 0).val = lam ∧
     (∀ i : Fin l, (ρ i.castSucc).val ∈ hStrips (ρ i.succ).val (d i)) ∧
     (ρ (Fin.last l)).val ∈ vStrips ν a}
 
-/-- The coordinate flags start with zero, increase by d at successive
-steps lowered by y and leave a quotient of dimension a killed by x. -/
+/-- The fixed flags for d and a: sequences of coordinate submodules
+∅ = H_0, H_1, …, H_l such that H_i and H_{i+1} satisfy the lowering condition with
+increment d_i and H_l satisfies the terminal condition for a. -/
 def FixedFlag (ν lam : YoungDiagram) (d : Fin l → ℕ) (a : ℕ) :=
   {H : Fin (l+1) → Coordinate ν lam //
     (H 0).val = ∅ ∧
     (∀ i : Fin l, Lowers (H i.castSucc) (H i.succ) (d i)) ∧
     Terminal (H (Fin.last l)) a}
 
-/-- The initial zero submodule corresponds to the output diagram. -/
+/-- For a stage ρ, λ/ρ is empty if and only if ρ = λ. -/
 theorem removed_empty_iff (ρ : Stage ν lam) :
     (removed ρ).val = ∅ ↔ ρ.val = lam := by
   change lam.cells \ ρ.val.cells = ∅ ↔ _
   rw [sdiff_eq_empty_iff_subset, cells_subset_iff]
   exact ⟨fun h => le_antisymm ρ.property.2 h, fun h => h.ge⟩
 
-/-- Complementation in the output at every stage identifies the Pieri
-chains with the fixed flags. This includes the full word (a = 0) and
-the empty horizontal word. It is an equivalence of finite combinatorial
-data, without any assertion of reducedness of the flag scheme. -/
+/-- If ν ⊆ λ, then ρ_i ↦ λ/ρ_i is a bijection from the Pieri chains for d and a to
+the fixed flags for d and a. This holds for all d and a, including a = 0 and the
+empty list d. It is a bijection of finite sets and says nothing about the scheme
+structure of the flag scheme. -/
 def pieriEquivFixedFlag (h : ν ≤ lam) (d : Fin l → ℕ) (a : ℕ) :
     PieriChain ν lam d a ≃ FixedFlag ν lam d a := by
   unfold PieriChain FixedFlag
@@ -196,22 +247,27 @@ def pieriEquivFixedFlag (h : ν ≤ lam) (d : Fin l → ℕ) (a : ℕ) :
     Terminal (removed (ρ (Fin.last l))) a
   simp only [removed_empty_iff, lowers_iff, terminal_iff]
 
-/-- A square is recorded by its bottom left cell in French notation. -/
+/-- The two-by-two squares in λ/ν, each recorded by its bottom left cell (i, j): the
+cells (i, j) of λ/ν such that (i + 1, j), (i, j + 1) and (i + 1, j + 1) are also
+in λ/ν. -/
 def squares (ν lam : YoungDiagram) : Finset (ℕ × ℕ) :=
   (skew ν lam).filter fun a => (a.1+1,a.2) ∈ skew ν lam ∧
     (a.1,a.2+1) ∈ skew ν lam ∧ (a.1+1,a.2+1) ∈ skew ν lam
 
-/-- The frame coordinates send a cell with a cell above it to any
-cell. The monomial weight of such an entry in the dual skew basis is
-the weight of the target cell divided by that of the source cell.
-The weight is qu exactly for displacement (1,1). -/
+/-- The pairs (c, c′) of cells of λ/ν such that the cell above c is in λ/ν and c′ is
+one step up and one step right from c. In the frame of
+`notes/inprogress/macdonald_flow_polytope/skew_module_flags.md`, §5, these are
+the entries of weight β = q/t, since an entry from c to c′ has the weight of c′
+divided by that of c. -/
 def betaEntries (ν lam : YoungDiagram) : Finset ((ℕ × ℕ) × (ℕ × ℕ)) :=
   ((skew ν lam) ×ˢ (skew ν lam)).filter fun p =>
     (p.1.1+1,p.1.2) ∈ skew ν lam ∧ p.2 = (p.1.1+1,p.1.2+1)
 
-/-- There is exactly one trivial exterior weight in the twisted dual
-frame per square. The fourth corner belongs by the two lower set
-conditions defining a skew shape. -/
+/-- The number of pairs in `MacdonaldFlow.SkewFlag.betaEntries` equals the number
+of two-by-two squares in λ/ν. The map (c, c′) ↦ c is a bijection: the cell to the
+right of c is in λ/ν because λ and ν are Young diagrams. In the
+note `skew_module_flags.md`, §5, this count is the number of generators of
+weight one in the twisted dual frame. -/
 theorem card_betaEntries (ν lam : YoungDiagram) :
     (betaEntries ν lam).card = (squares ν lam).card := by
   apply card_bij (fun p _ => p.1)

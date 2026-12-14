@@ -4,15 +4,52 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Rational evaluation of integral open cones
+# Evaluating integral open cones at a character
 
-The open cones in *The kernel on each open face of a route triangulation*,
-`6a0db2d:notes/bdd_route_faces.md`, §1, use positive integer amounts.
-Here the ambient lattice is any additive group. A finite difference in
-a primitive ray removes its geometric series. Iterating over the available
-rays gives a single linear functional evaluating all the cones at once.
-This justifies summing disjoint open chambers over an arbitrary field
-without convergence assumptions.
+This module proves that a finite linear identity between indicator functions of integral open
+cones gives the same identity between their rational functions, at every multiplicative
+character that avoids the poles, `MacdonaldFlow.Wall.OpenCone.eval_identity`. No convergence is
+needed. The wall restrictions of the lattice sum in `MacdonaldCrossingWall`,
+`MacdonaldJointWall`, `MacdonaldDiagonalWall` and `MacdonaldRouteWall` are proved by comparing
+open cones and then applying this result.
+
+**Objects.** Fix a finite set E of ray labels, an additive commutative group M (the lattice)
+and a field K. An additive map D : (E → ℕ) → M sends a vector of nonnegative integer amounts
+to a lattice point. Write δ_e for the unit vector at e ∈ E. For a label e, an amount vector a,
+a set S ⊆ E and a point m ∈ M:
+
+* ρ_e := D(δ_e) is the ray of e (`MacdonaldFlow.Wall.OpenCone.ray D e`);
+* supp a := {e : a_e ≠ 0} is the support of a (`MacdonaldFlow.Wall.OpenCone.live a`);
+* m lies in the open cone C°_S of S (`MacdonaldFlow.Wall.OpenCone.Member D S m`) if m = D a for
+  some a with supp a = S, so that m has a positive integer coordinate on each ray of S;
+* 𝟙_S : M → K is the indicator function of C°_S (`MacdonaldFlow.Wall.OpenCone.cell D S`);
+* S is independent (`MacdonaldFlow.Wall.OpenCone.Independent D S`) if D is injective on the
+  amount vectors supported in S, so each point of C°_S has unique integer coordinates;
+* τ_m is the translation f ↦ (x ↦ f(x − m)) of functions M → K
+  (`MacdonaldFlow.Wall.OpenCone.shift m`).
+
+A character is a map χ : M → K with χ(a + b) = χ(a) χ(b). Formally, the sum of χ over the open
+cone of an independent set S is ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)).
+
+**Main results.**
+
+* `MacdonaldFlow.Wall.OpenCone.exists_evaluator`: for a multiplicative χ and a set T ⊆ E with
+  χ(ρ_e) ≠ 1 for e ∈ T, there is a K-linear functional L on the functions M → K with
+  L(τ_m 𝟙_S) = χ(m) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)) for every independent S ⊆ T and every m ∈ M.
+* `MacdonaldFlow.Wall.OpenCone.eval_identity`: if χ(0) = 1, χ is multiplicative, χ(ρ_e) ≠ 1 for
+  every e, and ∑_{S ∈ A} f(S) 𝟙_S = ∑_{S ∈ B} g(S) 𝟙_S pointwise for finite families A and B of
+  independent sets, then the same weighted sums of the products ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e))
+  are equal.
+
+**Proof.** For e ∈ S and S independent, 𝟙_S − τ_{ρ_e} 𝟙_S = τ_{ρ_e} 𝟙_{S ∖ {e}} (`cell_sub`).
+Starting from a functional that evaluates point masses at χ (`point_eval`), induction over the
+labels constructs L.
+
+**Sources.** The open faces with positive integer amounts are those of §1 of the note *The
+kernel on each open face of a route triangulation*, `bdd_route_faces.md`, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `6a0db2d`). On this branch the subsection "One integral
+triangulation" of §3, "Wall restrictions", in
+`notes/inprogress/macdonald_flow_polytope/construction_record.md` records the Lean result.
 -/
 
 noncomputable section
@@ -21,19 +58,19 @@ open Finset
 
 namespace MacdonaldFlow.Wall
 
-namespace Cone
+namespace OpenCone
 
 variable {E M K : Type} [DecidableEq E] [Fintype E] [AddCommGroup M] [Field K]
 
-/-- Rays used with positive amounts. -/
+/-- The support supp a of an amount vector a : E → ℕ, the set of labels with a nonzero amount. -/
 def live (a : E → ℕ) := univ.filter fun e => a e ≠ 0
 
 omit [DecidableEq E] in
-/-- A ray is used precisely when its amount is nonzero. -/
+/-- A label lies in the support of a exactly when its amount is nonzero. -/
 @[simp] theorem mem_live {a : E → ℕ} {e : E} : e ∈ live a ↔ a e ≠ 0 := by
   simp [live]
 
-/-- Adding one unit along e inserts e in the support. -/
+/-- Adding one unit of amount at e adds e to the support. -/
 theorem live_add (a : E → ℕ) (e : E) :
     live (a + Pi.single e 1) = insert e (live a) := by
   ext i
@@ -42,24 +79,27 @@ theorem live_add (a : E → ℕ) (e : E) :
     simp
   · simp [h, Pi.single_eq_of_ne]
 
-/-- The image of one unit of flow. -/
+/-- The ray ρ_e := D(δ_e) of the label e, the image under D of the unit vector δ_e at e. -/
 def ray (D : (E → ℕ) →+ M) (e : E) : M := D (Pi.single e 1)
 
-/-- Uniqueness of integral coordinates for the generators in S. -/
+/-- The rays of S are independent for D if D is injective on the amount vectors supported in S.
+Then every point of the cone of S has unique integer coordinates. -/
 def Independent (D : (E → ℕ) →+ M) (S : Finset E) : Prop :=
   ∀ a b, live a ⊆ S → live b ⊆ S → D a = D b → a = b
 
-/-- Membership in the open cone with positive integral coordinates. -/
+/-- The point m lies in the open cone of S: m = D a for an amount vector a whose support is exactly
+S, so every ray of S has a positive integer amount and no other ray is used. -/
 def Member (D : (E → ℕ) →+ M) (S : Finset E) (m : M) : Prop :=
   ∃ a, live a = S ∧ D a = m
 
 open Classical in
-/-- Indicator of this open cone, with values in the coefficient field. -/
+/-- The indicator function M → K of the open cone of S, equal to 1 at its points and 0
+elsewhere. -/
 def cell (D : (E → ℕ) →+ M) (S : Finset E) : M → K :=
   fun m => if Member D S m then 1 else 0
 
 omit [DecidableEq E] in
-/-- The empty open face consists of the origin. -/
+/-- The open cone of the empty set is the origin. -/
 theorem member_empty (D : (E → ℕ) →+ M) (m : M) :
     Member D ∅ m ↔ m = 0 := by
   constructor
@@ -73,8 +113,9 @@ theorem member_empty (D : (E → ℕ) →+ M) (m : M) :
   · rintro rfl
     exact ⟨0, by simp [live], map_zero _⟩
 
-/-- Subtracting one unit of a used ray either leaves the support unchanged
-or removes just that ray. -/
+/-- Let e ∈ S. A point m lies in the open cone of S if and only if m − ρ_e lies in the open cone
+of S or in the open cone of S ∖ {e}. The two cases correspond to an amount at e greater than
+one or equal to one. -/
 theorem member_step (D : (E → ℕ) →+ M) {S : Finset E} {e : E} (he : e ∈ S) (m : M) :
     Member D S m ↔ Member D S (m - ray D e) ∨ Member D (S.erase e) (m - ray D e) := by
   have step (a : E → ℕ) : D (a + Pi.single e 1) = m ↔ D a = m - ray D e := by
@@ -98,21 +139,23 @@ theorem member_step (D : (E → ℕ) →+ M) {S : Finset E} {e : E} (he : e ∈ 
     · exact ⟨a + Pi.single e 1, by rw [live_add, ha, insert_eq_of_mem he], (step a).mpr hm⟩
     · exact ⟨a + Pi.single e 1, by rw [live_add, ha, insert_erase he], (step a).mpr hm⟩
 
-/-- Translation of lattice functions by a lattice element. -/
+/-- The K-linear translation of functions M → K by m, sending f to x ↦ f (x − m). -/
 def shift (m : M) : (M → K) →ₗ[K] (M → K) where
   toFun f := fun t => f (t - m)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- Translation along successive vectors adds the vectors. -/
+/-- Translation by n followed by translation by m is translation by m + n. -/
 theorem shift_add (m n : M) (f : M → K) :
     shift m (shift n f) = shift (m+n) f := by
   funext t
   change f (t - m - n) = f (t - (m+n))
   rw [sub_add_eq_sub_sub]
 
-/-- The finite difference identity for open cones with unique lattice
-coordinates. It removes exactly one geometric denominator. -/
+/-- Let e ∈ S and let the rays of S be independent. Then 𝟙_S − τ_{ρ_e} 𝟙_S = τ_{ρ_e} 𝟙_{S ∖ {e}},
+where 𝟙_S is the indicator of the open cone of S and τ_m is translation by m. Independence makes
+the two cases of `member_step` exclusive. After evaluation at a character χ this relates the
+values at S and at S ∖ {e} by the factor χ(ρ_e)/(1 − χ(ρ_e)). -/
 theorem cell_sub (D : (E → ℕ) →+ M) {S : Finset E} {e : E} (he : e ∈ S)
     (hi : Independent D S) :
     cell D S - shift (ray D e) (cell D S) =
@@ -133,8 +176,9 @@ theorem cell_sub (D : (E → ℕ) →+ M) {S : Finset E} {e : E} (he : e ∈ S)
   · simp [ha]
 
 omit [DecidableEq E] in
-/-- Extend evaluation of finite point masses to a linear functional.
-Its values on infinite supports are irrelevant at this stage. -/
+/-- For any function χ : M → K there is a K-linear functional L on the functions M → K that sends
+the point mass at each m to χ(m). It extends evaluation on finitely supported functions, and
+its values on other functions are not specified. -/
 theorem point_eval (D : (E → ℕ) →+ M) (χ : M → K) :
     ∃ L : (M → K) →ₗ[K] K, ∀ m, L (shift m (cell D ∅)) = χ m := by
   classical
@@ -149,8 +193,11 @@ theorem point_eval (D : (E → ℕ) →+ M) (χ : M → K) :
   rw [hv, LinearMap.comp_apply, ← LinearMap.comp_apply g f, hg, LinearMap.id_apply,
     Finsupp.linearCombination_single, one_smul]
 
-/-- For a finite set of rays a single linear functional evaluates the
-geometric series on every independent subset and every translate. -/
+/-- Let χ be multiplicative and let T ⊆ E be a set of labels with χ(ρ_e) ≠ 1 for e ∈ T. Then
+there is a K-linear functional L on the functions M → K such that for every independent S ⊆ T
+and every m ∈ M, L(τ_m 𝟙_S) = χ(m) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)). The proof is induction on T,
+starting from `point_eval`. At each new label e the functional is replaced by
+(1 − χ(ρ_e))⁻¹ (L − L ∘ τ_{ρ_e}), and `cell_sub` evaluates it. -/
 theorem exists_evaluator (D : (E → ℕ) →+ M) (χ : M → K)
     (hmul : ∀ a b, χ (a+b) = χ a * χ b)
     (T : Finset E) (hne : ∀ e ∈ T, χ (ray D e) ≠ 1) :
@@ -190,8 +237,14 @@ theorem exists_evaluator (D : (E → ℕ) →+ M) (χ : M → K)
       rw [hL S hs hi, hL S hs hi, hmul]
       field_simp
 
-/-- A finite weighted identity of integral open cells implies the same
-identity for their rational functions, at every character away from the poles. -/
+/-- Evaluation of an identity of open cones. Let χ be a character with χ(0) = 1 and
+χ(ρ_e) ≠ 1 for every label e. Let A and B be finite families of independent sets with weights
+f and g, and assume ∑_{S ∈ A} f(S) 𝟙_S(m) = ∑_{S ∈ B} g(S) 𝟙_S(m) for every m ∈ M. Then
+
+  ∑_{S ∈ A} f(S) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)) = ∑_{S ∈ B} g(S) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)).
+
+The proof applies the functional of `exists_evaluator` to both sides. No convergence is
+used. -/
 theorem eval_identity (D : (E → ℕ) →+ M) (χ : M → K) (hzero : χ 0 = 1)
     (hmul : ∀ a b, χ (a+b) = χ a * χ b)
     (hne : ∀ e, χ (ray D e) ≠ 1)
@@ -217,6 +270,6 @@ theorem eval_identity (D : (E → ℕ) →+ M) (χ : M → K) (hzero : χ 0 = 1)
   · exact sum_congr rfl fun S hS => by rw [ev S (hA S hS)]
   · exact sum_congr rfl fun S hS => by rw [ev S (hB S hS)]
 
-end Cone
+end OpenCone
 
 end MacdonaldFlow.Wall

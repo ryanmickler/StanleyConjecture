@@ -1,12 +1,56 @@
 import StanleyConj.MacdonaldFlowKernelBox
 
 /-!
-# Coefficient extraction on the incoming edges
+# Coefficient extraction as a finite sum over edge assignments
 
-A fixed vector of demands bounds each incoming edge. We can therefore
-multiply the ordinary generating functions independently at each target
-and recover the coefficient as an actual finite sum of edge weights.
-Parallel edges have separate coordinates throughout.
+The modules `MacdonaldFlowKernel*` prove
+`MacdonaldFlow.clearedWordIdentity` in four steps, numbered as in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 2 eliminates the intermediate vertices one
+at a time at fixed demands. This module shows that a coefficient of a
+product of power series, one series per target, is a finite sum over
+bounded assignments to the incoming edges of the products of the edge
+coefficients.
+
+## Notation
+
+Work in ℚ(q,t) (`QQt`) and its power series ring in one variable T.
+Let V be a finite set of targets, P a family of power series P_v, one
+for each v ∈ V, and d : V → ℕ a demand vector. The coefficient of P at
+d is
+
+    [T^d] P := ∏_{v ∈ V} [T^(d_v)] P_v   (`extract`),
+
+and [T^•] P denotes the function d ↦ [T^d] P. For a function g on
+demand vectors and k : V → ℕ, the debit 𝔡_k g of g by k is the function
+
+    (𝔡_k g)(d) := g(d − k) if k ≤ d coordinatewise, else 0   (`debit`).
+
+Thus (𝔡_k [T^•] P)(d) = [T^(d − k)] P if k ≤ d. For edges E with targets
+e⁺ (the argument `t`), a series Q_e for each edge and a set A of edges, the
+family 𝔯_A P obtained from P by adding the edges of A is
+
+    (𝔯_A P)_j := (∏_{e ∈ A, e⁺ = j} Q_e) P_j   (`receive`).
+
+For the family Q_A := (Q_e)_{e ∈ A} and an assignment a : E → ℕ, the
+coefficient [T^a] Q_A := ∏_{e ∈ A} [T^(a(e))] Q_e (`weight`) is the
+weight of a. The sets {0, …, m}^A of bounded assignments (`box`) and
+the incoming totals in(a) (`incoming`) are those of
+`MacdonaldFlowKernelBox`. Parallel edges have separate coordinates.
+
+## Main results
+
+* `MacdonaldFlow.Kernel.extract_receive`: if d_v ≤ m for all v, then
+  [T^d] (𝔯_A P) equals
+  ∑_{a ∈ {0, …, m}^A} [T^a] Q_A · (𝔡_{in(a)} [T^•] P)(d).
+
+## Sources
+
+This is the finite form of coefficient extraction in the constant-term
+calculation of the note `bdd_kernel_flows.md`, §2, on the unpushed
+branch `codex/bdd-circular-lattice` (commit `fd31fdf`). The Lean outline
+is step 2 of `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`,
+section “From edges to shifts”.
 -/
 
 noncomputable section
@@ -19,17 +63,21 @@ open PowerSeries Classical
 
 variable {V E : Type*} [Fintype V] [DecidableEq V]
 
-/-- Evaluate the independent target series at the prescribed degrees. -/
+/-- The coefficient [T^d] P := ∏_{v ∈ V} [T^(d_v)] P_v of the family P at
+the demand vector d, the product of the coefficients of the target
+series P_v in the prescribed degrees d_v. -/
 def extract (P : V → PowerSeries QQt) (d : V → ℕ) : QQt :=
   ∏ v, coeff (d v) (P v)
 
-/-- The part of a coefficient left to supply after assigning k units
-at the targets. A demand violation gives zero. -/
+/-- The debit (𝔡_k g)(d): the value g(d − k) if k ≤ d in every coordinate,
+and 0 otherwise. It is
+the coefficient still to be supplied after k units have been assigned
+at the targets. An assignment exceeding a demand gives 0. -/
 def debit (k : V → ℕ) (g : (V → ℕ) → QQt) (d : V → ℕ) : QQt :=
   if k ≤ d then g (d-k) else 0
 
 omit [Fintype V] [DecidableEq V] in
-/-- Successive debits can be combined before evaluating. -/
+/-- Debits compose: 𝔡_k 𝔡_l g = 𝔡_{k+l} g. -/
 theorem debit_add (k l : V → ℕ) (g : (V → ℕ) → QQt) (d : V → ℕ) :
     debit k (debit l g) d = debit (k+l) g d := by
   by_cases h : k ≤ d
@@ -40,8 +88,13 @@ theorem debit_add (k l : V → ℕ) (g : (V → ℕ) → QQt) (d : V → ℕ) :
   · have hn : ¬ k+l ≤ d := fun ht => h (le_trans (self_le_add_right k l) ht)
     simp only [debit, h, hn, ite_false]
 
-/-- Multiplying the series at one target by Q convolves its coefficient
-with the debits for the new edge. -/
+/-- Multiplying the series at one target v by a series Q convolves the
+coefficient with the debits of one new edge. Let P′ be the family P
+with P_v replaced by Q P_v. If d_v ≤ m, then
+
+    [T^d] P′ = ∑_{k=0}^{m} [T^k] Q · (𝔡_{k 1_v} [T^•] P)(d),
+
+where k 1_v is the vector equal to k at v and 0 elsewhere. -/
 theorem extract_mul (P : V → PowerSeries QQt) (v : V) (Q : PowerSeries QQt)
     {m : ℕ} {d : V → ℕ} (hm : d v ≤ m) :
     extract (fun j => (if v = j then Q else 1) * P j) d =
@@ -73,17 +126,21 @@ theorem extract_mul (P : V → PowerSeries QQt) (v : V) (Q : PowerSeries QQt)
 
 variable [DecidableEq E] [Fintype E]
 
-/-- The independent target series with all new edge factors included. -/
+/-- The series (𝔯_A P)_j := (∏_{e ∈ A, e⁺ = j} Q_e) P_j at the target j.
+It multiplies P_j by the series of every edge of A with target j. -/
 def receive (t : E → V) (Q : E → PowerSeries QQt) (A : Finset E)
     (P : V → PowerSeries QQt) (j : V) :=
   (∏ e ∈ A with t e = j, Q e) * P j
 
-/-- The product of the individual coefficients in an assignment. -/
+/-- The product [T^a] Q_A := ∏_{e ∈ A} [T^(a(e))] Q_e of the
+coefficients of the edge series at the values of the assignment a. -/
 def weight (Q : E → PowerSeries QQt) (A : Finset E) (a : E → ℕ) :=
   ∏ e ∈ A, coeff (a e) (Q e)
 
 omit [Fintype V] [DecidableEq V] in
-/-- The weight on disjoint supports multiplies. -/
+/-- For disjoint A and B, a ∈ {0, …, m}^A and b ∈ {0, …, m}^B, the weight
+on A ∪ B at a + b is the product of the weights on A and B:
+[T^(a+b)] Q_{A ∪ B} = [T^a] Q_A · [T^b] Q_B. -/
 theorem weight_add (Q : E → PowerSeries QQt) {A B : Finset E} (hd : Disjoint A B)
     {m : ℕ} {a b : E → ℕ} (ha : a ∈ box A m) (hb : b ∈ box B m) :
     weight Q (A ∪ B) (a+b) = weight Q A a * weight Q B b := by
@@ -92,9 +149,13 @@ theorem weight_add (Q : E → PowerSeries QQt) {A B : Finset E} (hd : Disjoint A
   · exact prod_congr rfl fun e he => by simp [(mem_box.mp hb).2 e (disjoint_left.mp hd he)]
   · exact prod_congr rfl fun e he => by simp [(mem_box.mp ha).2 e (disjoint_left.mp hd.symm he)]
 
-/-- An ordinary product of incoming series computes the sum over all
-bounded assignments of the new edges. A bound on individual target
-demands suffices. -/
+/-- Coefficient extraction as a finite sum over edge assignments. If every
+demand satisfies d_v ≤ m, then
+
+    [T^d] (𝔯_A P) = ∑_{a ∈ {0, …, m}^A} [T^a] Q_A · (𝔡_{in(a)} [T^•] P)(d).
+
+The bound on the demands bounds the value on each incoming edge, so the
+product of series gives a finite sum of edge weights. -/
 theorem extract_receive (t : E → V) (Q : E → PowerSeries QQt) (A : Finset E)
     (P : V → PowerSeries QQt) {m : ℕ} {d : V → ℕ} (hm : ∀ v, d v ≤ m) :
     extract (receive t Q A P) d =

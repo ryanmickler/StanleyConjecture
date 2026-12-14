@@ -3,15 +3,42 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# Graded Betti numbers for the Plücker cone of Gr(3,6)
+# Graded Betti numbers of the Plücker cone from rank bounds at the origin
 
-Gruson, Sam and Weyman, *Moduli of Abelian varieties, Vinberg θ-groups, and
-free resolutions*, [arXiv:1203.2575v2, §6.3, pp. 30–31](https://arxiv.org/pdf/1203.2575v2#page=30),
-list the minimal resolution and the characteristic-zero Betti table immediately
-before Remark 6.11. This file proves the numerical deduction from the sizes of a
-Schreyer resolution and **lower bounds** on its ranks at the origin. Since the
-target has no consecutive terms with the same shift, no upper bounds need to be
-certified. The polynomial exactness and the rank witnesses are separate inputs.
+This module proves a numerical deduction. A family of complexes of vector spaces with the sizes
+of the raw resolution and with enough independent columns in each differential has exactly the
+characteristic-zero Betti table of Gruson, Sam and Weyman as homology. It concerns a resolution
+after tensoring with the residue field at the origin, as in
+`notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §4 (the deduction about
+dimensions). Exactness over the polynomial ring and the rank witnesses are separate inputs.
+
+**Source.** Gruson, Sam and Weyman, *Moduli of Abelian varieties, Vinberg θ-groups, and free
+resolutions*, [arXiv:1203.2575v2, §6.3, pp. 30–31](https://arxiv.org/pdf/1203.2575v2#page=30),
+list the minimal resolution of the cone over Gr(3,6) in characteristic zero and give its graded
+Betti table on p. 31, immediately before Remark 6.11. That passage contains no proof.
+
+**Notation.** Let R be the polynomial ring in the twenty Plücker variables, and write the terms
+of a graded free resolution as F_i = ⊕_j R(−j)^{s_ij}. After tensoring with ℂ = R/𝔪, where 𝔪 is
+the maximal ideal of the origin, the part of internal degree j is a complex of vector spaces
+with ℂ^{s_ij} in homological degree i (`Gr36.Betti.Reduction`). Write rank d_ij for the rank of
+its differential d_ij out of homological degree i and h_ij for the dimension of its homology.
+Then s_ij = h_ij + rank d_ij + rank d_{i+1,j} (`Gr36.Betti.Reduction.size_eq`).
+* b_ij denotes the source's Betti table (`Gr36.Betti.grusonSamWeyman2013_sec_6_3_betti`).
+* The sizes s_ij of the raw resolution computed by `checks/check_gr36_schreyer.py`
+  (`plucker_resolution.md`, §3) form the table `Gr36.Betti.schreyerSize`.
+* r_ij denotes the ranks that these two tables require (`Gr36.Betti.pivotCount`).
+
+**Main results.**
+* `Gr36.Betti.Reduction.betti_eq_of_separated`: if s_ij = b_ij + r_ij + r_{i+1,j}, if b_ij and
+  b_{i+1,j} are never both nonzero, and if each r_ij is a lower bound for rank d_ij, then
+  h_ij = b_ij for all i and j.
+* `Gr36.Betti.schreyerSize_spec`: the three tables satisfy the first two conditions.
+* `Gr36.Betti.grusonSamWeyman2013_sec_6_3_betti_of_pivots`: a family of complexes with the sizes
+  s_ij of the raw resolution and witnessed rank bounds r_ij has the source's Betti table as
+  homology.
+
+No upper bounds on ranks are needed, since no internal degree occurs in two consecutive
+homological degrees of the table.
 -/
 
 noncomputable section
@@ -20,9 +47,11 @@ open Module LinearMap
 
 namespace Gr36.Betti
 
-/-- A complex of graded vector spaces over ℂ. For a graded free resolution,
-tensor with the residue field at the origin, then use the internal degree j.
-The degree-zero differential is the zero endomorphism. -/
+/-- A family of complexes of finite-dimensional complex vector spaces, one for each internal
+degree j. In homological degree i the space is ℂ^{s_ij} (`size i j`), and d_{ij} maps it to
+ℂ^{s_{i−1,j}}. The map d_{0j} is the zero endomorphism of ℂ^{s_0j} (`first`), and
+d_{ij} ∘ d_{i+1,j} = 0 (`consecutive`). The intended example is a graded free resolution tensored
+with the residue field at the origin and split by internal degree. -/
 structure Reduction where
   size : ℕ → ℕ → ℕ
   d : ∀ i j, (Fin (size i j) → ℂ) →ₗ[ℂ] (Fin (size (i-1) j) → ℂ)
@@ -31,17 +60,18 @@ structure Reduction where
 
 namespace Reduction
 
-/-- Dimension of the image in the strand of internal degree j. -/
+/-- The rank of the differential d_{ij} out of homological degree i, in internal degree j. -/
 def imageDim (C : Reduction) (i j : ℕ) : ℕ :=
   finrank ℂ (range (C.d i j))
 
-/-- Homology dimension of the strand. On reduction of a graded free resolution
-this is the graded Betti number in homological degree i and internal degree j. -/
+/-- The dimension h_ij of the homology ker d_{ij} / im d_{i+1,j}. For a graded free resolution
+tensored with the residue field it is the graded Betti number in homological degree i and
+internal degree j. -/
 def betti (C : Reduction) (i j : ℕ) : ℕ :=
   finrank ℂ ((ker (C.d i j)) ⧸
     (range (C.d (i+1) j)).comap (ker (C.d i j)).subtype)
 
-/-- A strand splits numerically into homology and its two adjacent images. -/
+/-- Rank–nullity in each degree: s_ij = h_ij + rank d_ij + rank d_{i+1,j}. -/
 theorem size_eq (C : Reduction) (i j : ℕ) :
     C.size i j = C.betti i j + C.imageDim i j + C.imageDim (i+1) j := by
   have h := ((range (C.d (i+1) j)).comap
@@ -52,14 +82,13 @@ theorem size_eq (C : Reduction) (i j : ℕ) :
   unfold betti imageDim
   omega
 
-/-- A lower bound can be witnessed by a list of vectors whose images are
-linearly independent. Equivalently the composite with their column map is
-injective. Only the nonzero bounds require witnesses. -/
+/-- Witnesses of the rank bounds r: for each (i, j) with r_ij > 0, a linear map
+v : ℂ^{r_ij} → ℂ^{s_ij} with d_{ij} ∘ v injective. -/
 def HasPivots (C : Reduction) (r : ℕ → ℕ → ℕ) : Prop :=
   ∀ i j, 0 < r i j → ∃ v : (Fin (r i j) → ℂ) →ₗ[ℂ] (Fin (C.size i j) → ℂ),
     Function.Injective ((C.d i j).comp v)
 
-/-- The chosen independent images lie in the range of the differential. -/
+/-- A witnessed bound is a lower bound for the rank: r_ij ≤ rank d_{ij}. -/
 theorem HasPivots.le {C : Reduction} {r : ℕ → ℕ → ℕ} (h : C.HasPivots r) (i j : ℕ) :
     r i j ≤ C.imageDim i j := by
   by_cases hp : 0 < r i j
@@ -69,9 +98,10 @@ theorem HasPivots.le {C : Reduction} {r : ℕ → ℕ → ℕ} (h : C.HasPivots 
     exact hle
   · exact (Nat.eq_zero_of_not_pos hp).le.trans (Nat.zero_le _)
 
-/-- If the target has no adjacent terms of the same shift, an extra pivot
-would have to cancel a generator where no generator remains. This proves
-the exact image ranks from one-sided bounds, in every internal degree. -/
+/-- Let s_ij = b_ij + r_ij + r_{i+1,j} for all i and j, let b_ij = 0 or b_{i+1,j} = 0 for all i
+and j, and let r_ij ≤ rank d_{ij}. Then rank d_{ij} = r_ij for all i and j. Where b_kj = 0,
+rank–nullity in degree k forces both adjacent ranks to equal their bounds, and every rank is
+adjacent to such a degree k. -/
 theorem imageDim_eq_of_separated (C : Reduction) (b r : ℕ → ℕ → ℕ)
     (hs : ∀ i j, C.size i j = b i j + r i j + r (i+1) j)
     (hsep : ∀ i j, b i j = 0 ∨ b (i+1) j = 0)
@@ -93,8 +123,8 @@ theorem imageDim_eq_of_separated (C : Reduction) (b r : ℕ → ℕ → ℕ)
     · exact (hzero i h).2
     · exact (hzero (i+1) h).1
 
-/-- A complex with the given sizes and enough pivots attains the entire
-separated table. This implication also works one torus weight at a time. -/
+/-- Under the hypotheses of `imageDim_eq_of_separated`, h_ij = b_ij for all i and j. The
+statement is applied both to the whole family and to each torus weight (`Gr36Characters`). -/
 theorem betti_eq_of_separated (C : Reduction) (b r : ℕ → ℕ → ℕ)
     (hs : ∀ i j, C.size i j = b i j + r i j + r (i+1) j)
     (hsep : ∀ i j, b i j = 0 ∨ b (i+1) j = 0)
@@ -106,8 +136,10 @@ theorem betti_eq_of_separated (C : Reduction) (b r : ℕ → ℕ → ℕ)
 
 end Reduction
 
-/-- Gruson, Sam and Weyman, arXiv:1203.2575v2, §6.3, p. 31, the table before
-Remark 6.11. Its column i and row j−i contribute a summand S(−j) in Fᵢ. -/
+/-- The graded Betti numbers b_ij of the minimal resolution of the cone over Gr(3,6) in
+characteristic zero, from Gruson, Sam and Weyman, arXiv:1203.2575v2, §6.3, p. 31, the table
+before Remark 6.11. An entry d in row k and column i of that table is the summand R(−i−k)^d of
+F_i, recorded here at homological degree i and internal degree j = i + k. -/
 def grusonSamWeyman2013_sec_6_3_betti : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 1, 2 => 35
@@ -124,8 +156,10 @@ def grusonSamWeyman2013_sec_6_3_betti : ℕ → ℕ → ℕ
   | 10, 14 => 1
   | _, _ => 0
 
-/-- Free generators by homological and internal degree before the constant
-entries in `tools/check_gr36_schreyer.py` are cancelled. -/
+/-- The number of basis vectors of the raw resolution in homological degree i and internal degree
+j before unit entries are cancelled, as computed by `checks/check_gr36_schreyer.py`
+(`plucker_resolution.md`, §3). The total is 7,770. Lean does not derive these numbers from
+polynomial matrices. -/
 def schreyerSize : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 1, 2 => 35
@@ -163,8 +197,9 @@ def schreyerSize : ℕ → ℕ → ℕ
   | 10, 14 => 1
   | _, _ => 0
 
-/-- Required independent columns of dᵢ in degree j after reduction at the
-origin. Every entry is a lower bound before applying the separation argument. -/
+/-- The number r_ij of independent columns of d_i in internal degree j required at the origin, so
+that s_ij = b_ij + r_ij + r_{i+1,j}. The twenty nonzero entries sum to 2,133, the number of
+cancelled pairs in `plucker_resolution.md`, §3. -/
 def pivotCount : ℕ → ℕ → ℕ
   | 3, 4 => 80
   | 4, 5 => 305
@@ -190,8 +225,9 @@ def pivotCount : ℕ → ℕ → ℕ
 
 local notation "gsw" => grusonSamWeyman2013_sec_6_3_betti
 
-/-- The numerical profile has the required separation and accounts for
-every generator, including the shifts absent from the published table. -/
+/-- For all i and j, s_ij = b_ij + r_ij + r_{i+1,j} for the three tables s, b and r above, and
+b_ij = 0 or b_{i+1,j} = 0. The identity also covers internal degrees
+that do not occur in the source's table. -/
 theorem schreyerSize_spec (i j : ℕ) :
     schreyerSize i j = gsw i j + pivotCount i j + pivotCount (i+1) j ∧
     (gsw i j = 0 ∨ gsw (i+1) j = 0) := by
@@ -206,10 +242,10 @@ theorem schreyerSize_spec (i j : ℕ) :
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (Nat.le_of_not_lt hi)
     exact ⟨rfl, Or.inl rfl⟩
 
-/-- Numerical part of Gruson, Sam and Weyman, arXiv:1203.2575v2, §6.3,
-pp. 30–31, conditional on the indicated sizes and independent images in
-a reduced complex. The polynomial resolution, its reduction and the rank
-witnesses must be supplied to apply this to the affine Plücker cone. -/
+/-- The numerical part of Gruson, Sam and Weyman, arXiv:1203.2575v2, §6.3, p. 31: a family of
+complexes with the sizes s_ij of the raw resolution and witnessed rank bounds r_ij has homology
+dimensions equal to the source's Betti table. Applying this to the cone requires the
+polynomial resolution, its reduction at the origin and the rank witnesses. -/
 theorem grusonSamWeyman2013_sec_6_3_betti_of_pivots
     (C : Reduction) (hs : C.size = schreyerSize) (hp : C.HasPivots pivotCount) :
     C.betti = grusonSamWeyman2013_sec_6_3_betti := by

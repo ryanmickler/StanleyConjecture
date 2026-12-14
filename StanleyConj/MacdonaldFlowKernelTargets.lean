@@ -1,12 +1,49 @@
 import StanleyConj.MacdonaldFlowKernelEdges
 
 /-!
-# Outgoing factors at the current position
+# The outgoing factors of one intermediate position
 
-Compute the targets of a row of the graph in
-`fd31fdf:notes/bdd_kernel_flows.md`, §§1–2. The type A and B edges
-are separate at the level of assignments. Their series give the
-quotient (5) exactly when they join distinct blocks.
+The modules `MacdonaldFlowKernel*` prove
+`MacdonaldFlow.clearedWordIdentity` in four steps, numbered as in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 2 eliminates the intermediate positions of
+the forward graph one at a time. This module computes, for one
+position a and a node value y, the factor that the outgoing edges of a
+contribute at each target after the substitution T ↦ yT. It also gives
+the target series before any position is eliminated.
+
+## Notation
+
+Work in ℚ(q,t) with z := t/q, u := t⁻¹ and Ω_z(v) := (1 − z v)/(1 − v).
+Use the forward graph, its edge series Q_e (`edgeSeries`) and its
+targets, the set ℰ_a of outgoing edges of a position a (`row`) and the
+set ℰ_{<k} of edges leaving a source or one of the first k positions
+(`initial`), all of `MacdonaldFlowKernelEdges`. For a family P of
+target series and a set A of edges, 𝔯_A P (`receive`) is the family of
+`MacdonaldFlowKernelReceive` obtained by multiplying the series at each
+target by the series of the edges of A ending there.
+
+## Main results
+
+* `MacdonaldFlow.Kernel.receive_sink`: the outgoing edge of a to sink i
+  contributes the factor Ω_z(yT) to 𝔯_{ℰ_a} P.
+* `MacdonaldFlow.Kernel.receive_intermediate`: the two outgoing edges of
+  a to a later position b contribute Ω_{z⁻¹}(z y T), times Ω_z(u y T)
+  when a and b lie in different blocks. These are the factors (5) of the
+  source note.
+* `MacdonaldFlow.Kernel.initial_intermediate` and
+  `MacdonaldFlow.Kernel.initial_sink`: before any position is
+  eliminated, the family 𝔯_{ℰ_{<0}} 1 has the source product
+  ∏ⱼ Ω_z(xⱼ T) at every position and ∏ⱼ ∏_{p<s} (1 − u^p xⱼ T) at every
+  sink.
+
+## Sources
+
+The factors are those of (5) in the subsection “Composing the blocks”
+of §2 of the note `bdd_kernel_flows.md`, and the edge table is in §1 of
+the same note, on the unpushed branch `codex/bdd-circular-lattice`
+(commit `fd31fdf`). The graph is described in
+`notes/inprogress/macdonald_flow_polytope/three_computations.md`, §2.
 -/
 
 noncomputable section
@@ -19,34 +56,35 @@ open PowerSeries Classical
 
 variable {n R s : ℕ} {κ : YoungDiagram} {a b : Fin R}
 
-/-- Simultaneous substitution of the letter y multiplies the old
-argument of Ω by y. -/
+/-- The substitution T ↦ yT sends Ω_z(xT) to Ω_z(xyT). -/
 theorem omega_rescale (z x y : QQt) :
     rescale y (omegaSeries z x) = omegaSeries z (x*y) := by
   ext k
   rw [coeff_rescale, omega_coeff, omega_coeff, mul_pow]
   ring
 
-/-- Exactly one edge goes from a given intermediate vertex to each sink. -/
+/-- Exactly one outgoing edge of the position a ends at the sink i. -/
 theorem sink_row (a : Fin R) (i : Fin n) :
     ((row a : Finset (Forward n R s)).filter fun e => target e = .inr i) = {(.inr (.inl (a,i)))} := by
   ext e
   simp only [row, mem_filter, mem_univ, true_and]
   rcases e with e | ⟨j,k⟩ | e | e <;> simp [origin,target]
 
-/-- The sink receives the ordinary boundary series at the chosen letter. -/
+/-- After the substitution T ↦ yT in the series of the outgoing edges of a,
+the series at the sink i becomes Ω_z(yT) P_i. -/
 theorem receive_sink (κ : YoungDiagram) (x : Fin n → QQt) (a : Fin R) (y : QQt)
     (P : Target n R → PowerSeries QQt) (i : Fin n) :
     receive target (fun e : Forward n R s => rescale y (edgeSeries κ x e)) (row a) P (.inr i) =
       omegaSeries z y * P (.inr i) := by
   rw [receive, sink_row, prod_singleton, edgeSeries, omega_rescale, one_mul]
 
-/-- The two edges of a strictly increasing pair of intermediate vertices. -/
+/-- The internal edge from position a to a later position b with type label
+k. The label false is type A and the label true is type B. -/
 def link (h : a < b) (k : Bool) : Forward n R s :=
   .inr (.inr (.inl (⟨(a,b),h⟩,k)))
 
-/-- The forward labels between two increasing positions are exactly
-their type A and type B edges. -/
+/-- For a < b, the outgoing edges of a that end at b are exactly the type A
+edge and the type B edge from a to b. -/
 theorem intermediate_row (h : a < b) :
     ((row a : Finset (Forward n R s)).filter fun e => target e = .inl b) =
       {link h false, link h true} := by
@@ -58,7 +96,11 @@ theorem intermediate_row (h : a < b) :
   · cases k <;> simp [origin,target,link, Subtype.mk.injEq]
   · simp [origin,target,link]
 
-/-- The extra Ω factor occurs exactly for an edge across two blocks. -/
+/-- For a < b, after the substitution T ↦ yT in the series of the outgoing
+edges of a, the series at the position b becomes
+
+    Ω_{z⁻¹}(z y T) · P_b               if a and b lie in the same block of κ,
+    Ω_{z⁻¹}(z y T) Ω_z(u y T) · P_b    otherwise. -/
 theorem receive_intermediate (κ : YoungDiagram) (x : Fin n → QQt) (h : a < b) (y : QQt)
     (P : Target n R → PowerSeries QQt) :
     receive target (fun e : Forward n R s => rescale y (edgeSeries κ x e)) (row a) P (.inl b) =
@@ -69,7 +111,8 @@ theorem receive_intermediate (κ : YoungDiagram) (x : Fin n → QQt) (h : a < b)
   rw [receive, intermediate_row h, prod_insert he, prod_singleton]
   by_cases hh : sameBlock κ a.val b.val <;> simp [link,edgeSeries,omega_rescale,hh]
 
-/-- Applying a row never changes a constant coefficient at a target. -/
+/-- Multiplying by the substituted series of the outgoing edges of a leaves
+the constant coefficient of the series at every target unchanged. -/
 theorem receive_constant (κ : YoungDiagram) (x : Fin n → QQt) (a : Fin R) (y : QQt)
     (P : Target n R → PowerSeries QQt) (j : Target n R) :
     coeff 0 (receive target (fun e : Forward n R s => rescale y (edgeSeries κ x e)) (row a) P j) =
@@ -79,7 +122,9 @@ theorem receive_constant (κ : YoungDiagram) (x : Fin n → QQt) (a : Fin R) (y 
   intro e _
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescale, edgeSeries_zero, pow_zero, one_mul]
 
-/-- Every intermediate vertex starts with one source edge per letter. -/
+/-- Before any position is eliminated, the series at each position is the
+source product ∏ⱼ Ω_z(xⱼ T) over the full alphabet. It is the product of
+the series of the boundary edges from all sources. -/
 theorem initial_intermediate (κ : YoungDiagram) (x : Fin n → QQt) (a : Fin R) :
     receive target (edgeSeries (s := s) κ x) (initial 0) (fun _ => 1) (.inl a) =
       source z x univ := by
@@ -92,8 +137,9 @@ theorem initial_intermediate (κ : YoungDiagram) (x : Fin n → QQt) (a : Fin R)
   · rfl
   · exact fun i _ j _ h => congrArg Prod.fst (Sum.inl.inj h)
 
-/-- Before any position is processed the series at a sink is the
-full product of direct clearing factors. -/
+/-- Before any position is eliminated, the series at the sink i is the
+product ∏ⱼ ∏_{p<s} (1 − u^p xⱼ T) of the series of the direct edges
+ending at i. -/
 theorem initial_sink (κ : YoungDiagram) (x : Fin n → QQt) (i : Fin n) :
     receive target (edgeSeries (s := s) (R := R) κ x) (initial 0) (fun _ => 1) (.inr i) =
       ∏ j, ∏ a : Fin s, binomSeries (u ^ a.val * x j) := by

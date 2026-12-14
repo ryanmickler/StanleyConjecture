@@ -1,12 +1,57 @@
 import StanleyConj.MacdonaldFlowKernelState
 
 /-!
-# Block boundaries and active counts
+# Blocks of a word and their active positions
 
-The positions of a word form consecutive blocks, one per row of κ.
-All outgoing edges in a row of the graph share the same source.
-Consequently adding that row increases the active count of precisely
-its own block by one if the total assigned to it is positive.
+The modules `MacdonaldFlowKernel*` prove
+`MacdonaldFlow.clearedWordIdentity` in four steps, numbered as in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 2 eliminates the intermediate positions of
+the forward graph one at a time, block by block. This module records
+the block boundaries of a word and the number of active positions in
+each block. Adding an assignment on the outgoing edges of a position
+increases the active count of its own block by one exactly when its
+total is positive, and leaves the other blocks unchanged.
+
+## Notation
+
+A word is a partition κ with rows of lengths κ₀ ≥ κ₁ ≥ ⋯ ≥ κ_{ℓ−1},
+counted from zero at the bottom row in French notation. Write
+κ_{<i} := (κ₀, …, κ_{i−1}) for the list of the first i row lengths
+(`word`) and |κ_{<i}| := κ₀ + ⋯ + κ_{i−1} for their sum (`start`).
+Block i of κ consists of the positions j with |κ_{<i}| ≤ j < |κ_{<i+1}|
+(`MacdonaldFlow.block`). A position is active under an edge assignment
+a if its outgoing total is positive. Write h_r(a) for the number of
+active positions of block r (`used` is the set of these positions) and
+L_{n,d,h} for the block weight (`MacdonaldFlow.blockWeight`). The
+weight of the first i blocks is
+
+    L_{κ_{<i}}(a) := ∏_{r<i} L_{n, κ_r, h_r(a)}   (`completed`),
+
+and the partial weight
+
+    Λ_{κ,i,w}(a) := L_{κ_{<i}}(a) · w(h_i(a))   (`partialWeight`)
+
+adds a weight function w of the active count of the current block.
+
+## Main results
+
+* `MacdonaldFlow.Kernel.sameBlock_iff`: for a position j of block i and
+  a later position k, the two lie in the same block exactly when
+  k < |κ_{<i+1}|. So the type B edge from j is forbidden exactly up
+  to the end of the block of j.
+* `MacdonaldFlow.Kernel.completed_add` and
+  `MacdonaldFlow.Kernel.used_add`: adding the outgoing edges of a
+  position of block i leaves the weights of the earlier blocks unchanged
+  and increases h_i by one exactly when their total is positive.
+
+## Sources
+
+The blocks of a word and the block weight are in the note
+`bdd_kernel_flows.md`, §1, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `fd31fdf`). The Lean outline is
+step 2 of `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`,
+section “From edges to shifts”.
 -/
 
 noncomputable section
@@ -19,38 +64,42 @@ open Classical YoungDiagram
 
 variable {n R s : ℕ} {κ : YoungDiagram} {i j r k : ℕ}
 
-/-- First position of row i of the word. -/
+/-- The first position |κ_{<i}| := κ₀ + ⋯ + κ_{i−1} of block i, where
+κ_r is the length of row r of κ, counted from zero at the bottom row. -/
 def start (κ : YoungDiagram) (i : ℕ) := ∑ j ∈ range i, κ.rowLen j
 
-/-- The word of completed blocks. -/
+/-- The list κ_{<i} := (κ₀, …, κ_{i−1}) of the lengths of the first i rows of κ, that
+is, the degrees of the first i blocks. -/
 def word (κ : YoungDiagram) (i : ℕ) := (List.range i).map κ.rowLen
 
-/-- The end of a block is the start of the next one. -/
+/-- |κ_{<i+1}| = |κ_{<i}| + κ_i. The end of a block is the start of
+the next one. -/
 theorem start_succ (κ : YoungDiagram) (i : ℕ) :
     start κ (i+1) = start κ i + κ.rowLen i := sum_range_succ _ _
 
-/-- The endpoints of successive blocks are weakly increasing. -/
+/-- The first positions |κ_{<i}| of the blocks are weakly increasing in i. -/
 theorem start_mono (κ : YoungDiagram) : Monotone (start κ) :=
   monotone_nat_of_le_succ fun i => by rw [start_succ]; omega
 
-/-- The last endpoint is the number of vertices used by the word. -/
+/-- |κ_{<ℓ(κ)}| = |κ|. The blocks of κ use exactly the first |κ|
+positions. -/
 theorem start_length (κ : YoungDiagram) : start κ κ.length = κ.size :=
   (size_eq_sum_rowLen κ).symm
 
-/-- The last completed word is the full list of row lengths. -/
+/-- κ_{<ℓ(κ)} is the full list of row lengths of κ (`κ.rowLens`). -/
 theorem word_length (κ : YoungDiagram) : word κ κ.length = κ.rowLens := rfl
 
-/-- The next row appends one letter. -/
+/-- κ_{<i+1} is κ_{<i} followed by κ_i. -/
 theorem word_succ (κ : YoungDiagram) (i : ℕ) :
     word κ (i+1) = word κ i ++ [κ.rowLen i] := by
   simp [word,List.range_succ]
 
-/-- Membership in a block amounts to lying between consecutive starts. -/
+/-- Position j lies in block i exactly when |κ_{<i}| ≤ j < |κ_{<i+1}|. -/
 theorem mem_block : j ∈ block κ i ↔ start κ i ≤ j ∧ j < start κ (i+1) := by
   rw [start_succ]
   exact mem_Ico
 
-/-- Each used position lies in just one block. -/
+/-- A position lies in at most one block. -/
 theorem unique_block (ha : j ∈ block κ i) (hb : j ∈ block κ r) : i = r := by
   rw [mem_block] at ha hb
   rcases lt_trichotomy i r with h|h|h
@@ -60,8 +109,9 @@ theorem unique_block (ha : j ∈ block κ i) (hb : j ∈ block κ r) : i = r := 
   · have := start_mono κ (show r+1 ≤ i from h)
     omega
 
-/-- The type B factor is absent exactly up to the end of the
-current block. -/
+/-- Let i < ℓ(κ), let j be a position of block i and let k > j. Then j and k
+lie in the same block exactly when k < |κ_{<i+1}|. Thus the type B
+edge from j is forbidden exactly up to the end of the block of j. -/
 theorem sameBlock_iff (hi : i < κ.length) (ha : j ∈ block κ i) (hk : j < k) :
     sameBlock κ j k ↔ k < start κ (i+1) := by
   constructor
@@ -70,27 +120,34 @@ theorem sameBlock_iff (hi : i < κ.length) (ha : j ∈ block κ i) (hk : j < k) 
     exact (mem_block.mp hb).2
   · exact fun h => ⟨i,mem_range.mpr hi,ha,mem_block.mpr ⟨(mem_block.mp ha).1.trans hk.le,h⟩⟩
 
-/-- Active positions of a block for natural assignments. -/
+/-- The set of positions of block i that are active under the assignment a,
+that is, that have positive outgoing total. -/
 def used (κ : YoungDiagram) (i : ℕ) (a : Forward n R s → ℕ) :=
   univ.filter fun j : Fin R => j.val ∈ block κ i ∧ 0 < outgoing origin a (.inl j)
 
-/-- Product of weights of all completed blocks. -/
+/-- The product L_{κ_{<i}}(a) := ∏_{r<i} L_{n, κ_r, h_r(a)} of the block
+weights of the first i blocks. Here h_r(a) is the number of active
+positions of block r under a and L_{n,d,h} is the block weight. -/
 def completed (κ : YoungDiagram) (i : ℕ) (a : Forward n R s → ℕ) :=
   ∏ r ∈ range i, blockWeight n (κ.rowLen r) (used κ r a).card
 
-/-- Multiply the completed product by a variable weight on the
-number of positions already used in the current block. -/
+/-- The partial weight Λ_{κ,i,w}(a) := L_{κ_{<i}}(a) · w(h_i(a)), the
+product of the block weights of the first i blocks and w(h_i(a)), where
+h_i(a) is the number of active positions of block i under a. -/
 def partialWeight (κ : YoungDiagram) (i : ℕ) (w : ℕ → QQt) (a : Forward n R s → ℕ) :=
   completed κ i a * w (used κ i a).card
 
 variable {a b : Forward n R s → ℕ} {m : ℕ} {l : Fin R}
 
-/-- A position at or after the current cut has zero outflow. -/
+/-- If a is supported on the edges processed after the first k positions,
+then every position l ≥ k has outgoing total 0. -/
 theorem outgoing_initial (ha : a ∈ box (initial k) m) (hl : k ≤ l.val) :
     outgoing origin a (.inl l) = 0 :=
   outgoing_zero ha fun _ he hh => (not_lt.mpr hl) ((mem_filter.mp he).2 l hh)
 
-/-- No position has yet been used when the current block starts. -/
+/-- No position of block i is active when the block starts. If a is
+supported on the edges processed after the first |κ_{<i}| positions,
+the set of active positions of block i is empty. -/
 theorem used_start (ha : a ∈ box (initial (start κ i)) m) :
     used κ i a = ∅ := by
   ext l
@@ -98,14 +155,16 @@ theorem used_start (ha : a ∈ box (initial (start κ i)) m) :
   rintro ⟨hl,ht⟩
   exact ht.ne' (outgoing_initial ha (mem_block.mp hl).1)
 
-/-- A new row changes only the outflow at its own position. -/
+/-- Adding an assignment b on the outgoing edges of position l changes only
+the outgoing total at l, which increases by ∑_e b(e). -/
 theorem outgoing_add_row (hb : b ∈ box (row l) m) (a : Forward n R s → ℕ) (j : Fin R) :
     outgoing origin (a+b) (.inl j) =
       outgoing origin a (.inl j) + if j = l then ∑ e, b e else 0 := by
   rw [outgoing_add, outgoing_row hb (fun e he => (mem_filter.mp he).2)]
   simp [Pi.single_apply]
 
-/-- All earlier block factors are unchanged by adding a row in block i. -/
+/-- If position l lies in block i, adding an assignment on the outgoing
+edges of l leaves the weights of the first i blocks unchanged. -/
 theorem completed_add (hl : l.val ∈ block κ i) (hb : b ∈ box (row l) m)
     (a : Forward n R s → ℕ) : completed κ i (a+b) = completed κ i a := by
   unfold completed
@@ -118,7 +177,10 @@ theorem completed_add (hl : l.val ∈ block κ i) (hb : b ∈ box (row l) m)
     · simp [used,hj]
   rw [he]
 
-/-- A new assignment of positive throughput counts exactly once. -/
+/-- Let position l lie in block i, let a be supported on the edges processed
+after the first l positions and let b be an assignment on the outgoing
+edges of l. Then h_i(a + b) = h_i(a) + 1 if ∑_e b(e) > 0, and
+h_i(a + b) = h_i(a) otherwise. -/
 theorem used_add (hl : l.val ∈ block κ i) (ha : a ∈ box (initial l.val) m)
     (hb : b ∈ box (row l) m) :
     (used κ i (a+b)).card =

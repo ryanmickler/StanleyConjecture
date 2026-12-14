@@ -2,16 +2,53 @@ import StanleyConj.MacdonaldRouteSeries
 import StanleyConj.MacdonaldDiagonalWall
 
 /-!
-# Projecting a triangulation of the forward flow cone along one route
+# Projecting a triangulation of the forward flow cone along a route
 
-*Wall factorization on a single route triangulation*,
-`b0e09dd:notes/bdd_route_walls.md`, §3, Theorem 3, last paragraph of
-the proof. We use the integral form of a unimodular triangulation.
-The pivot route is labelled by `none`. Each other route uses at most
-one unit on the first pivot edge and has an edge outside the pivot.
-Thus a lift whose first amount exceeds the entire off-route flow must
-use the pivot in any decomposition. This gives an integral proof of
-coverage without a limiting argument.
+This module proves that the star of a route in an integral triangulation of the forward flow
+cone is a tiling of the projected cone of that route,
+`MacdonaldFlow.Wall.Route.Presentation.star_tiling`. The data needed for this are recorded in
+`MacdonaldFlow.Wall.Route.Presentation`.
+
+**Objects.** Use the forward graph `MacdonaldFlow.Forward n R 0`, its integer flows and a route
+P with its projected cone, least lift b_f, translates f_ℓ and unit flow 1_P
+(`MacdonaldRouteFibre`, `MacdonaldRouteSeries`). The map π_P (`MacdonaldFlow.Wall.Route.forget P`)
+sets the amounts on the route edges to zero. Let E be a finite set of labels of other paths and
+let D : (Option E → ℕ) → Flow n R 0 be an additive map, sending amounts of paths to flows, with
+the label `none` for the route P. A route presentation (`MacdonaldFlow.Wall.Route.Presentation
+P D`) consists of four conditions:
+
+* the ray of `none` is the unit flow 1_P;
+* the image of D is exactly the set of nonnegative conserved integer flows;
+* every other path uses the first edge of P at most once;
+* every other path uses some edge outside P.
+
+For an amount vector a on E and ℓ ∈ ℕ, write (a, ℓ) for the amount vector on Option E with
+pivot amount ℓ (`MacdonaldFlow.Wall.Route.insertAmount a ℓ`). The projected map D_P
+(`MacdonaldFlow.Wall.Route.project P D`) sends a to π_P(D(a, 0)).
+
+**Main results.**
+
+* `MacdonaldFlow.Wall.Route.Presentation.project_range`: under a route presentation, the image
+  of D_P is the projected cone of P.
+* `MacdonaldFlow.Wall.Route.Presentation.generated`: every generated flow D b is a translate in
+  the fibre over its projection π_P(D b).
+* `MacdonaldFlow.Wall.Route.Presentation.star_tiling`: for a route presentation and a tiling A
+  of D (`MacdonaldFlow.Wall.OpenCone.Tiling`), the star of `none` in A is a tiling of D_P.
+
+**Proof of coverage.** Without the pivot, the amount on the first route edge is at most the
+total amount off the route (`bound_without`), because every other path adds at most one to the
+former and at least one to the latter. A lift whose first amount exceeds the total off-route
+amount therefore uses the pivot in every representation. This replaces the limit argument of
+the source.
+
+**Scope.** The existence of a route presentation and of an integral triangulation for a given
+graph are hypotheses. They are not constructed in Lean.
+
+**Sources.** The last paragraph of the proof of Theorem 3 in §3 of the note *Wall factorization
+on a single route triangulation*, `bdd_route_walls.md`, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `b0e09dd`). On this branch the subsection "The signed star
+on the forward graph" of §3, "Wall restrictions", in
+`notes/inprogress/macdonald_flow_polytope/construction_record.md` records the Lean results.
 -/
 
 noncomputable section
@@ -22,17 +59,19 @@ namespace MacdonaldFlow.Wall
 
 namespace Route
 
-open Classical Cone
+open Classical OpenCone
 
 variable {n R d : ℕ} (P : Route n R d) {E : Type} [Fintype E] [DecidableEq E]
 
-/-- Set every edge on P to zero, keeping all other amounts. -/
+/-- The additive map π_P on integer flows that sets every route edge to zero and keeps the other
+amounts. -/
 def forget : Flow n R 0 →+ Flow n R 0 where
   toFun f e := if e ∈ Set.range P.edge then 0 else f e
   map_zero' := by ext; simp
   map_add' := by intros; ext; simp; split <;> simp
 
-/-- Deleting the path after restoration leaves every off-path amount unchanged. -/
+/-- Forgetting the route after restoring amounts b gives the same flow as forgetting the route in
+f. -/
 theorem forget_restore (f : Flow n R 0) (b : Fin (d+1) → ℤ) :
     P.forget (P.restore f b) = P.forget f := by
   ext e
@@ -41,7 +80,7 @@ theorem forget_restore (f : Flow n R 0) (b : Fin (d+1) → ℤ) :
   · rfl
   · next he => exact P.restore_off _ _ _ he
 
-/-- Restoring the forgotten amounts gives the original flow. -/
+/-- Restoring to π_P(g) the amounts of g on the route edges gives g back. -/
 theorem restore_forget (g : Flow n R 0) :
     P.restore (P.forget g) (g ∘ P.edge) = g := by
   ext e
@@ -52,25 +91,29 @@ theorem restore_forget (g : Flow n R 0) :
   · rw [P.restore_off _ _ _ he]
     simp only [forget, AddMonoidHom.coe_mk, ZeroHom.coe_mk, ite_eq_right he]
 
-/-- A route presentation of the forward flow monoid. The range hypothesis
-requires an integral path decomposition. The last two fields concern
-single paths, independently of the choice of triangulation. -/
+/-- A route presentation of the monoid of conserved nonnegative integer flows by paths. The
+additive map D sends path amounts to flows, and the label `none` is the route P. The ray of
+`none` is the unit flow of P. The image of D is exactly the set of nonnegative conserved
+integer flows. Every other path uses the first edge of P at most once and uses some edge
+outside P. The last two conditions concern single paths and do not depend on a
+triangulation. -/
 structure Presentation (D : (Option E → ℕ) →+ Flow n R 0) : Prop where
-  /-- The designated label gives the specified path. -/
+  /-- The ray of the label `none` is the unit flow of the route. -/
   pivot : ray D none = P.unitFlow
-  /-- The rays generate exactly the integral forward flows. -/
+  /-- The image of D is exactly the set of nonnegative conserved integer flows. -/
   image : ∀ g, g ∈ Set.range D ↔ (∀ e, 0 ≤ g e) ∧ Conserved (fun e => (g e : ℝ))
-  /-- Each other path uses the first path edge at most once. -/
+  /-- Every other path has amount at most one on the first route edge. -/
   bound : ∀ e, ray D (some e) (P.edge 0) ≤ 1
-  /-- There is an edge of that path which is outside the pivot. -/
+  /-- Every other path has a positive amount on some edge outside the route. -/
   outside : ∀ e, ∃ i, i ∉ Set.range P.edge ∧ 0 < ray D (some e) i
 
-/-- Insert the pivot amount t before the other path multiplicities. -/
+/-- The amount vector (a, ℓ) on Option E with pivot amount ℓ and amounts a on the other labels. -/
 def insertAmount (a : E → ℕ) (t : ℕ) : Option E → ℕ
   | none => t
   | some e => a e
 
-/-- The projected generating map on all remaining labels. -/
+/-- The projected map D_P on amounts of the other paths: a is sent to π_P(D(a, 0)), where (a, 0)
+has pivot amount zero. -/
 def project (D : (Option E → ℕ) →+ Flow n R 0) : (E → ℕ) →+ Flow n R 0 where
   toFun a := P.forget (D (insertAmount a 0))
   map_zero' := by
@@ -88,7 +131,9 @@ variable (H : P.Presentation D)
 include H
 
 omit [Fintype E] in
-/-- Projecting the generated flow depends only on the other amounts. -/
+/-- Under a route presentation, the projection of the flow generated by b depends only on the
+amounts of b on the other paths: π_P(D b) = D_P(b|_E), where b|_E is the restriction of b to E.
+The pivot ray lies on the route and is forgotten. -/
 theorem project_eq (b : Option E → ℕ) :
     P.project D (fun i => b (some i)) = P.forget (D b) := by
   let a := fun i => b (some i)
@@ -103,7 +148,9 @@ theorem project_eq (b : Option E → ℕ) :
   rw [hz, smul_zero, add_zero]
 
 omit [Fintype E] in
-/-- Each generated vector is a translate in the fibre of its projection. -/
+/-- Under a route presentation, for every amount vector b the projection f := π_P(D b) lies in
+the projected cone of P, and D b = f_ℓ is the ℓ-th translate in the fibre over f for some
+ℓ ≥ 0. -/
 theorem generated (b : Option E → ℕ) :
     let f := P.forget (D b)
     P.Projected f ∧ ∃ t : ℕ, D b = P.translate f t := by
@@ -125,8 +172,8 @@ theorem generated (b : Option E → ℕ) :
   rw [Int.toNat_of_nonneg ht, ← funext he, P.restore_forget]
 
 omit [Fintype E] in
-/-- Every nonnegative vector balanced at the unvisited positions occurs
-in the projected monoid. -/
+/-- Under a route presentation, a flow lies in the image of the projected map if and only if it
+lies in the projected cone of P. -/
 theorem project_range (f : Flow n R 0) : f ∈ Set.range (P.project D) ↔ P.Projected f := by
   constructor
   · rintro ⟨a,rfl⟩
@@ -143,8 +190,9 @@ theorem project_range (f : Flow n R 0) : f ∈ Set.range (P.project D) ↔ P.Pro
       simp [forget,hf.2.1]
     · simp only [forget, AddMonoidHom.coe_mk, ZeroHom.coe_mk, ite_eq_right he]
 
-/-- Without the pivot, the first path amount is bounded by the total
-off-path amount. Each other path adds at least one to the latter. -/
+/-- Under a route presentation, if b has pivot amount zero, the amount of D b on the first route
+edge is at most the total of π_P(D b) over all edges. Each other path contributes at
+most one to the former and at least one to the latter. -/
 theorem bound_without (b : Option E → ℕ) (hb : b none = 0) :
     D b (P.edge 0) ≤ ∑ i, P.forget (D b) i := by
   have hn (e : E) : ray D (some e) (P.edge 0) ≤ ∑ i, P.forget (ray D (some e)) i := by
@@ -169,7 +217,8 @@ theorem bound_without (b : Option E → ℕ) (hb : b none = 0) :
     exact mul_le_mul_of_nonneg_left (hn e) (by positivity)
 
 omit [Fintype E] in
-/-- Increasing the pivot coordinate translates a lift by the same amount. -/
+/-- Under a route presentation, if D(a, 0) = f_ℓ is the ℓ-th translate over f, then
+D(a, k) = f_{ℓ+k} for every k ≥ 0. -/
 theorem insert_translate (a : E → ℕ) (f : Flow n R 0) (s : ℕ)
     (he : D (insertAmount a 0) = P.translate f s) (t : ℕ) :
     D (insertAmount a t) = P.translate f (s+t) := by
@@ -182,11 +231,13 @@ theorem insert_translate (a : E → ℕ) (f : Flow n R 0) (s : ℕ)
     rw [h, map_add, ih, ← Nat.add_assoc, P.translate_succ]
     exact congrArg (_ + ·) H.pivot
 
-/-- The star of a single integral triangulation tiles exactly the route
-projection. Coverage uses a high lift. Uniqueness follows by adding pivot
-amounts to two lifts until the full flows coincide. -/
+/-- The star of a route tiles the projected cone. Under a route presentation, if A is a tiling of D,
+then the star of `none` in A is a tiling of the projected map. For coverage, take the
+translate whose first route amount exceeds the total off-route amount. Its representative in
+A has a positive pivot amount by `bound_without`. For uniqueness, add pivot amounts to two
+representatives until they generate the same flow, and apply the uniqueness of A. -/
 theorem star_tiling {A : Finset (Finset (Option E))} (hA : Tiling D A) :
-    Tiling (P.project D) (Cone.star A) where
+    Tiling (P.project D) (OpenCone.star A) where
   down := by
     intro S T hST hT
     exact mem_star.mpr (hA.down (insert_subset_insert none (image_mono some hST)) (mem_star.mp hT))
@@ -222,7 +273,7 @@ theorem star_tiling {A : Finset (Finset (Option E))} (hA : Tiling D A) :
     change D (insertAmount a 0) = P.translate (P.project D a) s at hs
     change D (insertAmount b 0) = P.translate (P.project D b) t at ht
     rw [he] at hs
-    have hm (c : E → ℕ) (hc : live c ∈ Cone.star A) (k : ℕ) :
+    have hm (c : E → ℕ) (hc : live c ∈ OpenCone.star A) (k : ℕ) :
         live (insertAmount c (k+1)) ∈ A := by
       rw [live_pivot (show insertAmount c (k+1) none ≠ 0 from Nat.succ_ne_zero k)]
       exact mem_star.mp hc

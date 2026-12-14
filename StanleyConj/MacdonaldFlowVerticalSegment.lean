@@ -1,13 +1,53 @@
 import StanleyConj.MacdonaldFlowVerticalRows
 
 /-!
-# The physical residual strip factors
+# The residual strip product as a vertical Pieri coefficient
 
-We compare the residual strip of `f8eca6e:notes/bdd_triple_kernel.md`,
-§5, with Macdonald VI (6.23) in its cell form. Reflecting each interval
-of shifts gives the rows in its physical column. For each pair, one
-orientation supplies the old box factors, and the other completes the
-quotient of the two boundary interactions.
+This module evaluates the residual strip product of `StanleyConj.MacdonaldFlowEndpoint` row by row.
+At a lattice box (i, j) the strip box factor for shift p is the product of the factors
+ℓ_{c_i}(c_j, r) over the rows V_j ≤ r < L_j − p of column c_j
+(`MacdonaldFlow.Strip.physical_segment`). For a diagram ρ with ρ/ν a vertical strip, the product
+of these segments over all ordered pairs of columns in c is ψ′_{ρ/ν} · D_c(ρ)/D_c(ν)
+(`MacdonaldFlow.Strip.Covers.segment_product`). In each unordered pair one orientation gives the row
+factors of `StanleyConj.MacdonaldFlowVerticalRows` and the other completes the ratio of the pair
+factors π_ρ/π_ν. For adjacent columns i and i + 1, a segment of column i + 1 observed at i
+is zero if it reaches the row ν′_i (`MacdonaldFlow.Strip.physical_zero`).
+
+## Main results
+
+* `MacdonaldFlow.Strip.physical_segment`: the strip box factor at a lattice box is a product of the
+  factors ℓ over rows of a column of the diagram.
+* `MacdonaldFlow.Strip.segment_pair`: for columns i < j, the two orientations of the pair give
+  R(i, j) R(j, i) · π_ρ(i, j)/π_ν(i, j).
+* `MacdonaldFlow.Strip.Covers.segment_product`: for a vertical strip ρ/ν, the product of all
+  segments is ψ′_{ρ/ν} · D_c(ρ)/D_c(ν).
+* `MacdonaldFlow.Strip.physical_zero`: a segment product of adjacent columns is zero if it reaches
+  the row ν′_i of the left column.
+
+## Notation
+
+Columns and rows are numbered from zero, and ν′_j is the height of column j of ν. Write
+u := t⁻¹ and β := q/t. For an observing column i, a column j and a row r, put
+
+m_i(j, r) := q^{i−j} t^{r+1−ν′_i} and ℓ_i(j, r) := (1 − β m_i(j, r))/(1 − m_i(j, r))
+
+(`MacdonaldFlow.Strip.monomial`, `MacdonaldFlow.Strip.linear`). The segment of column j observed
+at i is S_i(j) := ∏_{ν′_j ≤ r < ρ′_j} ℓ_i(j, r) (`MacdonaldFlow.Strip.segment`). b(a, l), R,
+π, D_c and ψ′_{ρ/ν} are as in `StanleyConj.MacdonaldFlowStripBoundary` and
+`StanleyConj.MacdonaldFlowVerticalRows`. For the growing columns c_0 < ⋯ < c_{n−1} of λ/ν,
+V_j, L_j and h_j := L_j − V_j are the heights of column c_j in ν and λ and their difference.
+The source and sink nodes are X_j := t^{L_j}/q^{c_j} and Z_i := q^{c_i+1}/t^{V_i+1}
+(`MacdonaldFlow.Xnode`, `MacdonaldFlow.Znode`). For a height h, a shift p ≤ h and a value v, the
+strip box factor is ∏_{p ≤ m < h} (1 − u^m v)/(1 − u^m v/β) (`MacdonaldFlow.stripBox`).
+
+## Sources
+
+The residual strip and its cancellation are in the note `bdd_triple_kernel.md`, §5, on the unpushed
+branch `codex/bdd-circular-lattice` (commit `f8eca6e`). The vertical Pieri coefficient is Macdonald,
+*Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), VI (6.13), p. 336, with the cell form VI
+(6.23), p. 340. The proof is outlined in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section "The strip shift and the
+cone".
 -/
 
 noncomputable section
@@ -18,20 +58,21 @@ namespace MacdonaldFlow.Strip
 
 variable {n : ℕ} {ν lam σ ρ : YoungDiagram}
 
-/-- The normalized monomial for row r in physical column j and observer i. -/
+/-- The monomial m_i(j, r) := q^{i−j} t^{r+1−ν′_i} of row r in column j, observed at column
+i, with integer exponents. -/
 def monomial (ν : YoungDiagram) (i j r : ℕ) : QQt :=
   macQ ^ ((i:ℤ) - j) * macT ^ ((r:ℤ) + 1 - ν.colLen i)
 
-/-- Residual contribution of row r in column j to the factor observed at i. -/
+/-- The factor ℓ_i(j, r) := (1 − β m_i(j, r))/(1 − m_i(j, r)) of row r in column j, observed
+at column i. -/
 def linear (ν : YoungDiagram) (i j r : ℕ) : QQt := cross (monomial ν i j r) 1
 
-/-- The contribution of the segment in column j to the factor observed
-at i. The empty interval is allowed. -/
+/-- The segment S_i(j) := ∏_{ν′_j ≤ r < ρ′_j} ℓ_i(j, r) of the new rows of column j from ν to ρ,
+observed at column i. The product is empty if column j does not grow. -/
 def segment (ν ρ : YoungDiagram) (i j : ℕ) : QQt :=
   ∏ r ∈ Ico (ν.colLen j) (ρ.colLen j), linear ν i j r
 
-/-- A factor on or below the diagonal is an inverse b factor when the
-row lies at or above the old top of the observing column. -/
+/-- If j ≤ i and ν′_i ≤ r, then ℓ_i(j, r) = b(i − j, r − ν′_i)⁻¹. -/
 theorem linear_ge {i j r : ℕ} (hij : j ≤ i) (hr : ν.colLen i ≤ r) :
     linear ν i j r = (bN (i-j) (r - ν.colLen i))⁻¹ := by
   rw [linear, monomial, show (i:ℤ) - j = ((i-j:ℕ):ℤ) by omega,
@@ -39,8 +80,9 @@ theorem linear_ge {i j r : ℕ} (hij : j ≤ i) (hr : ν.colLen i ≤ r) :
     zpow_natCast, zpow_natCast]
   simpa only [mul_one] using cross_left (i-j) (r - ν.colLen i) (one_ne_zero : (1:QQt) ≠ 0)
 
-/-- A factor above the diagonal is β times an old box factor if the
-row lies below the old top of the observing column. -/
+/-- If i < j and r < ν′_i, then ℓ_i(j, r) = β b(j − i − 1, ν′_i − r − 1). The factor
+b(j − i − 1, ν′_i − r − 1) is the box factor in ν of the cell (r, i) when row r of ν ends in
+column j − 1. -/
 theorem linear_lt {i j r : ℕ} (hij : i < j) (hr : r < ν.colLen i) :
     linear ν i j r = beta * bN (j-i-1) (ν.colLen i - r - 1) := by
   let z := macQ ^ (j-i-1+1) * macT ^ (ν.colLen i - r - 1)
@@ -53,27 +95,29 @@ theorem linear_lt {i j r : ℕ} (hij : i < j) (hr : r < ν.colLen i) :
   change _ = cross z⁻¹ (z * z⁻¹)
   rw [mul_inv_cancel₀ hz]
 
-/-- Reflect the rows of a segment and translate by the ending height.
-The product runs through exactly the indicated interval of leg lengths. -/
+/-- For a ≤ b ≤ d, ∏_{a ≤ r < b} f(d − r − 1) = ∏_{d−b ≤ l < d−a} f(l). The substitution
+l := d − r − 1 reverses the interval. -/
 theorem reflect_interval (f : ℕ → QQt) {a b d : ℕ} (hab : a ≤ b) (hbd : b ≤ d) :
     (∏ r ∈ Ico a b, f (d-r-1)) = ∏ l ∈ Ico (d-b) (d-a), f l := by
   refine prod_bij' (fun r _ => d-r-1) (fun l _ => d-l-1)
     ?_ ?_ ?_ ?_ (fun _ _ => rfl) <;> intro r hr <;> simp only [mem_Ico] at * <;> omega
 
-/-- An interval of b factors is a quotient of initial intervals. -/
+/-- For natural numbers e and m ≤ m′, ∏_{m ≤ r < m′} b(e, r) = ℓ(e, m′)/ℓ(e, m), where
+ℓ(e, d) := ∏_{r<d} b(e, r). -/
 theorem levels_div (u : ℕ) {a b : ℕ} (hab : a ≤ b) :
     (∏ r ∈ Ico a b, bN u r) = levels u b / levels u a := by
   have hn := levels_ne u a
   apply (eq_div_iff hn).mpr
   rw [mul_comm, levels, levels, prod_range_mul_prod_Ico _ hab]
 
-/-- Translate an interval of rows to one of leg lengths, starting from d. -/
+/-- For d ≤ a, ∏_{a ≤ r < b} f(r − d) = ∏_{a−d ≤ l < b−d} f(l). -/
 theorem translate_interval (f : ℕ → QQt) {a b d : ℕ} (hda : d ≤ a) :
     (∏ r ∈ Ico a b, f (r-d)) = ∏ l ∈ Ico (a-d) (b-d), f l := by
   refine prod_bij' (fun r _ => r-d) (fun l _ => l+d)
     ?_ ?_ ?_ ?_ (fun _ _ => rfl) <;> intro r hr <;> simp only [mem_Ico] at * <;> omega
 
-/-- On the diagonal the two row orders give the same product. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip. Then S_j(j) = R(j, j): both are ∏ b(0, l)⁻¹ over
+the same interval of legs l, taken in opposite orders. -/
 theorem segment_diag (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) (j : ℕ) :
     segment ν ρ j j = rowFactor ν ρ j j := by
   have hl := colLen_mono h j
@@ -83,9 +127,14 @@ theorem segment_diag (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 
   rw [segment, prod_congr rfl he, rowFactor_diag hv, reflect_interval (fun l => (bN 0 l)⁻¹) hl le_rfl,
     translate_interval (fun l => (bN 0 l)⁻¹) le_rfl, Nat.sub_self, Nat.sub_self]
 
-/-- The two orientations of a pair give the row factors and one
-quotient of boundary interactions. The intermediate leg interval
-ending at the new left height minus the old right height cancels. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let i < j. Then
+S_i(j) S_j(i) = R(i, j) R(j, i) · π_ρ(i, j)/π_ν(i, j). Every row of S_i(j) is below ν′_i
+(`MacdonaldFlow.Strip.vertical_bound`), so `MacdonaldFlow.Strip.linear_lt` writes S_i(j) as
+β^{ρ′_j − ν′_j} times the box factors of ν in R(i, j). `MacdonaldFlow.Strip.linear_ge` writes
+S_j(i) as a product of factors b(j − i, l)⁻¹. The remaining products of b(j − i, l) over
+intervals of legs combine to π_ρ(i, j)/π_ν(i, j). The factor R(j, i) equals one
+(`MacdonaldFlow.Strip.rowFactor_right`) and appears so that the identity matches
+`MacdonaldFlow.Strip.Covers.vertical_square`. -/
 theorem segment_pair (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
     {i j : ℕ} (hij : i < j) :
     segment ν ρ i j * segment ν ρ j i =
@@ -105,8 +154,11 @@ theorem segment_pair (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 
     pair, pair, pow_sub₀ _ beta_ne h2]
   field_simp [beta_ne, levels_ne]
 
-/-- When the terminal shape is a vertical strip, the full array of
-segments is its Pieri coefficient times the boundary ratio. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let c cover the step from ν to ρ. Then
+∏_i ∏_j S_{c_i}(c_j) = ψ′_{ρ/ν} · D_c(ρ)/D_c(ν). The proof combines
+`MacdonaldFlow.Strip.Covers.vertical_square`, `MacdonaldFlow.Strip.segment_diag` and
+`MacdonaldFlow.Strip.segment_pair`. In the strip-shift identity this evaluates the residual strip
+product at the end of a path. -/
 theorem Covers.segment_product {c : Fin n ↪o ℕ} (hc : Covers c ν ρ) (h : ν ≤ ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     (∏ i, ∏ j, segment ν ρ (c i) (c j)) =
@@ -125,8 +177,9 @@ theorem Covers.segment_product {c : Fin n ↪o ℕ} (hc : Covers c ν ρ) (h : �
   simp only [div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
-/-- The factor in a lattice box, reflected from the shift level to
-the physical row. Here p is below the available column height. -/
+/-- For growing columns i, j and a level p < h_j,
+(1 − u^p Z_i X_j)/(1 − u^p Z_i X_j / β) = ℓ_{c_i}(c_j, L_j − p − 1). The level p corresponds to
+the row L_j − p − 1 of column c_j. -/
 theorem physical_linear (i j : Fin (growingColumns ν lam)) {p : ℕ}
     (hp : p < height ν lam j) :
     (1 - u ^ p * (Znode ν lam i * Xnode ν lam j)) /
@@ -141,8 +194,10 @@ theorem physical_linear (i j : Fin (growingColumns ν lam)) {p : ℕ}
     omega
   rw [linear, cross, he, mul_div_cancel₀ _ beta_ne]
 
-/-- The shifts beginning at a and ending just below the available
-height enumerate the residual physical rows in reverse order. -/
+/-- Let p + d = L_j and V_j ≤ d. Then the strip box factor for height h_j, shift p and node
+product Z_i X_j is ∏_{V_j ≤ r < d} ℓ_{c_i}(c_j, r). The levels p, …, h_j − 1 correspond to the
+rows d − 1, …, V_j in reverse order. If the column has height d in ρ, this is the segment
+S_{c_i}(c_j) from ν to ρ. -/
 theorem physical_segment (i j : Fin (growingColumns ν lam)) {p d : ℕ}
     (hp : p + d = lam.colLen (column ν lam j)) (hd : ν.colLen (column ν lam j) ≤ d) :
     stripBox (height ν lam j) p (Znode ν lam i * Xnode ν lam j) =
@@ -155,8 +210,9 @@ theorem physical_segment (i j : Fin (growingColumns ν lam)) {p d : ℕ}
   unfold height
   rw [Nat.sub_sub_self hg.le, ← hp, Nat.add_sub_cancel_left]
 
-/-- If two adjacent columns overlap then a numerator in the left
-observer and right segment vanishes in the first forbidden row. -/
+/-- If ν′_i < d, then ∏_{ν′_{i+1} ≤ r < d} ℓ_i(i + 1, r) = 0. The row r = ν′_i lies in the
+interval and has β m_i(i + 1, r) = 1, so the numerator of its factor is zero. Thus the strip
+product vanishes when column i + 1 has height greater than ν′_i. -/
 theorem physical_zero (i : ℕ) (d : ℕ) (hd : ν.colLen i < d) :
     (∏ r ∈ Ico (ν.colLen (i+1)) d, linear ν i (i+1) r) = 0 := by
   refine prod_eq_zero (mem_Ico.mpr ⟨ν.colLen_anti i (i+1) (by omega),hd⟩) ?_

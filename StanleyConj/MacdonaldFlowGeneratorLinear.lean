@@ -2,13 +2,38 @@ import StanleyConj.MacdonaldFlowGeneratorBorder
 import StanleyConj.WGAIdeal
 
 /-!
-# Linear equations on the annihilator graph
+# Linear equations for tangent vectors of the window chart
 
-In the direction with fixed annihilator and fixed y matrix,
-the variation a of x commutes with the skew y matrix B. The
-second-column equation then gives a B^s = 0. These are the
-linear equations used in §3 of
-`879bab1:notes/macdonald_flow_tangent_cone.md`.
+The window chart has as coordinates (`UnionCorr.Window.ACoord ν μ lam`)
+the entries of two matrices X and Y on the skew module
+W := I_ν/I_λ, centred at the matrices of multiplication by x and by y, and
+the coordinates of Haiman's chart of the Hilbert scheme at I_μ. Let x be a
+tangent vector at its origin, that is, a vector at which the linear part
+of every element of the ideal of the window chart
+(`UnionCorr.Window.Aideal ν μ lam`) vanishes. Write a and b for its
+components in the entries of X and of Y
+(`MacdonaldFlow.Cone.Generators.variation`), and B for the matrix of
+multiplication by y on W in the basis of the cells of λ/ν. Assume that
+b = 0. This module proves:
+
+* aB = Ba, by differentiating XY = YX
+  (`MacdonaldFlow.Cone.Generators.variation_commutes`);
+* if moreover the components of x in the chart of μ vanish and μ is
+  nonempty, then aB^s = 0 with s := μ′₂, by differentiating the equation
+  of x y^s (`second_equation`)
+  (`MacdonaldFlow.Cone.Generators.variation_cutoff`).
+
+It also proves that the components of x in the chart of μ form a tangent
+vector of Haiman's chart of μ (`chart_tangent`). These are the linear
+equations of item 3 of the section "Constructing the presentation" of
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`; they are used
+in `detect` to show that the selected entries of a determine a.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 3;
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §2.
 -/
 
 noncomputable section
@@ -25,7 +50,9 @@ open WGA Window
 variable {σ ι : Type} [Fintype σ] [Fintype ι] [DecidableEq ι]
 
 omit [Fintype σ] [DecidableEq ι] in
-/-- Product rule for the linear part of a matrix product at zero. -/
+/-- The product rule for the linear part at the origin, in the direction x, of
+a product of two matrices of polynomials: the linear part of MN is
+M(0) · lin(N) + lin(M) · N(0). -/
 theorem linear_product (x : σ → ℂ) (M N : Matrix ι ι (MvPolynomial σ ℂ)) :
     (M*N).map (lin1 x) =
       M.map constantCoeff * N.map (lin1 x) + M.map (lin1 x) * N.map constantCoeff := by
@@ -33,7 +60,8 @@ theorem linear_product (x : σ → ℂ) (M N : Matrix ι ι (MvPolynomial σ ℂ
   simp only [Matrix.map_apply,Matrix.mul_apply,lin1_sum,lin1_mul,sum_add_distrib,Matrix.add_apply]
 
 omit [Fintype σ] in
-/-- Every power of a matrix with zero variation has zero variation. -/
+/-- If the linear part of a matrix of polynomials in the direction x is zero,
+so is the linear part of each of its powers. -/
 theorem linear_power_zero (x : σ → ℂ) {M : Matrix ι ι (MvPolynomial σ ℂ)}
     (hm : M.map (lin1 x) = 0) (k : ℕ) : (M^k).map (lin1 x) = 0 := by
   induction k with
@@ -47,24 +75,29 @@ theorem linear_power_zero (x : σ → ℂ) {M : Matrix ι ι (MvPolynomial σ �
 
 variable {ν μ lam : YoungDiagram} {x : ACoord ν μ lam → ℂ}
 
-/-- Matrix part of a direction on the framed chart. -/
+/-- The component of a vector x of the window chart in the entries of the
+matrix X (for d = x) or Y (for d = y), as a matrix on the cells of λ/ν. -/
 def variation (x : ACoord ν μ lam → ℂ) (d : Dir) : Matrix (Skew ν lam) (Skew ν lam) ℂ :=
   fun i j => x (.inl (d,i,j))
 
-/-- At zero the matrix is the monomial shift. -/
+/-- The constant term of the generic matrix X (or Y) (`generic`) is the matrix
+of multiplication by x (or y) on W in the basis of the cells of λ/ν. -/
 theorem constant_generic (ν μ lam : YoungDiagram) (d : Dir) :
     (generic ν μ lam d).map constantCoeff = skewMat ν lam d := by
   ext i j
   simp [generic]
 
-/-- The linear part of the universal matrix is its variation. -/
+/-- The linear part of the generic matrix X (or Y) in the direction x is the
+component of x in the entries of X (or Y) (`variation`). -/
 theorem linear_generic (x : ACoord ν μ lam → ℂ) (d : Dir) :
     (generic ν μ lam d).map (lin1 x) = variation x d := by
   ext i j
   simp [generic,lin1_add,lin1_C,lin1_X,variation]
 
-/-- A direction tangent to the graph induces a tangent vector of
-the annihilator chart. -/
+/-- If the linear part of every element of the ideal of the window chart
+vanishes at x, then the components of x in the chart of μ lie in the
+tangent space of Haiman's chart of μ at the origin
+(`UnionCorr.WGA.tanSpace`). -/
 theorem chart_tangent (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0) :
     x ∘ Sum.inr ∈ tanSpace μ := by
   apply (tangentLinearParts μ _).mpr
@@ -75,11 +108,10 @@ theorem chart_tangent (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0) :
     exact eval_chartIdeal hz.2.2.1 f hf
   simpa only [lin1,← rename_homogeneousComponent,eval_rename] using h _ he
 
-/-- Write B for multiplication by y in the monomial skew module. If a
-direction on the graph kills the linear parts of the equations and
-the y matrix is fixed to first order, its x variation a satisfies
-aB = Ba. Differentiate the two matrix products in the commutation
-equation. Thus a is a map of vertical chains. -/
+/-- Let B be the matrix of multiplication by y on W. If the linear part of every
+element of the ideal of the window chart vanishes at x and the y-component
+of x is zero, then the x-component a of x satisfies aB = Ba. The proof
+differentiates the entries of XY − YX, which lie in that ideal. -/
 theorem variation_commutes (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0)
     (hy : variation x .y = 0) :
     variation x .x * skewMat ν lam .y = skewMat ν lam .y * variation x .x := by
@@ -97,12 +129,14 @@ theorem variation_commutes (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0)
   simpa only [A,B,linear_product,constant_generic,linear_generic,hy,
     Matrix.mul_zero,Matrix.zero_mul,zero_add,add_zero] using he
 
-/-- For nonempty μ set s = μ′₂. In a tangent direction with zero variation
-of the y matrix and of the annihilator chart, the x variation a satisfies
-a B^s = 0, where B is the monomial y matrix. In `second_equation` the
-remainder coefficients vanish at the monomial point and their variations
-vanish by hypothesis. Hence no remainder terms enter the derivative.
-When s = 0 the conclusion is a = 0. -/
+/-- Let μ be nonempty and s := μ′₂. If the linear part of every element of the
+ideal of the window chart vanishes at x, and the y-component of x and its
+components in the chart of μ are zero, then the x-component a of x
+satisfies aB^s = 0, where B is the matrix of multiplication by y on W. The
+proof differentiates the equation of x y^s (`second_equation`): the
+coefficients of the remainder are chart coordinates of μ, which vanish at
+the origin and on which x has zero component, so the remainder does not
+contribute. For s = 0 the conclusion is a = 0. -/
 theorem variation_cutoff (h0 : (0,0) ∈ μ.cells)
     (h : ∀ f ∈ Aideal ν μ lam, lin1 x f = 0) (hy : variation x .y = 0)
     (hz : x ∘ Sum.inr = 0) :

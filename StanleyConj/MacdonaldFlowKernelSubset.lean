@@ -2,13 +2,60 @@ import StanleyConj.MacdonaldFlowKernelInversion
 import StanleyConj.MacdonaldFlowShiftPair
 
 /-!
-# The sum over a block of selected letters
+# The subset sum of one block and the elementary shift
 
-In `fd31fdf:notes/bdd_kernel_flows.md`, §2, (4), the remaining
-constant terms after inversion count ordered selections. Removing
-the first member of a fixed subset gives a sum of residues over
-that subset. It is exactly the last factor of φ. This proves the
-unordered evaluation without assuming a shuffle formula.
+The modules `MacdonaldFlowKernel*` prove
+`MacdonaldFlow.clearedWordIdentity` in four steps, numbered as in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”. Step 1 shows that one block of intermediate
+vertices acts on the source letters as one elementary shift. This
+module completes the inversion formula (4) of the source note and
+identifies its value with the coefficient of the elementary shift.
+
+## Notation
+
+Work in ℚ(q,t) (`QQt`) with z := t/q, u := t⁻¹, β := q/t = z⁻¹ and
+η := 1 − z. Let x be an alphabet, S a finite set of available letters,
+ρ_S(i) the residue of `MacdonaldFlowKernelSource`, P_k(S) the transform
+of k positions of `positions` and I_{n,d} the inversion combination of
+`invertBlock`. For I ⊆ S put
+
+    Π_S(I) := ∏_{i ∈ I} ∏_{j ∈ S ∖ I} (xᵢ − z xⱼ)/(xᵢ − xⱼ)   (`crossProduct`).
+
+For distinct nonzero letters this is the product ∏ Ω_z(xⱼ/xᵢ) in the
+subset sum T_h of the source note, with Ω_z(v) := (1 − z v)/(1 − v).
+For an alphabet X of n letters, a shift vector a and the letters
+yⱼ := u^(aⱼ) Xⱼ, write Π(I) for Π_S(I) with S = {0, …, n−1} and the
+letters y in place of x. The elementary shift coefficient
+(`MacdonaldFlow.shiftCoeff`) of a subset I of {0, …, n−1} is
+
+    σ_X(a, I) := β^C(|I|,2) ∏_{j ∈ I} ∏_{l ∉ I} (y_l − β yⱼ)/(y_l − yⱼ),
+
+with C(m,2) := m(m − 1)/2. It is the coefficient of the shift of the
+letters in I in the Macdonald difference operator of degree |I|. Put
+E(n,d) := n d − C(d+1,2).
+
+## Main results
+
+* `MacdonaldFlow.Kernel.subset_inversion`: for pairwise distinct
+  nonzero letters and d ≤ |S|,
+  I_{|S|,d}(k ↦ P_k(S)) = ∑_{I ⊆ S, |I| = d} Π_S(I) f(S ∖ I).
+  This is the inversion formula (4).
+* `MacdonaldFlow.Kernel.crossProduct_shift`:
+  z^(−E(n,|I|)) Π(I) = σ_X(a, I) on the letters u^(aⱼ) Xⱼ.
+* `MacdonaldFlow.Kernel.elementary_shift`: the inverted transform of one
+  block, scaled by z^(−E(n,d)), is the elementary shift of degree d.
+
+## Sources
+
+The inversion formula (4), the subset sum T_h and the scalar
+z^(−E(n,d)) relating it to the difference operator are in the note
+`bdd_kernel_flows.md`, §2, and its subsection “Composing the blocks”,
+on the unpushed branch `codex/bdd-circular-lattice` (commit `fd31fdf`).
+The proof of `subset_inversion` removes one selected letter at a time
+and does not use a shuffle formula. The Lean outline is step 1 of
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+“From edges to shifts”.
 -/
 
 noncomputable section
@@ -19,12 +66,17 @@ namespace MacdonaldFlow.Kernel
 
 variable {ι : Type*} [DecidableEq ι] {x : ι → QQt} {S I : Finset ι}
 
-/-- The unnormalized factor in the subset transform on alphabet S. -/
+/-- The product Π_S(I) := ∏_{i ∈ I} ∏_{j ∈ S ∖ I} (xᵢ − z xⱼ)/(xᵢ − xⱼ) over
+selected letters i ∈ I and unselected letters j ∈ S ∖ I. For distinct
+nonzero letters it is the product ∏ Ω_z(xⱼ/xᵢ) in the subset sum T_h of
+the source note. On the full alphabet it is a power of z times the
+elementary shift coefficient (`crossProduct_shift`). -/
 def crossProduct (x : ι → QQt) (S I : Finset ι) : QQt :=
   ∏ i ∈ I, ∏ j ∈ S \ I, (x i - z * x j) / (x i - x j)
 
-/-- After choosing i, its factors against the remaining selected
-letters are precisely the residue on I. -/
+/-- For I ⊆ S and i ∈ I, ρ_S(i) Π_{S∖{i}}(I ∖ {i}) = ρ_I(i) Π_S(I). The
+factors of xᵢ against the other selected letters form the residue of i
+in I. -/
 theorem cross_erase (x : ι → QQt) (hs : I ⊆ S) {i : ι} (hi : i ∈ I) :
     residue z x S i * crossProduct x (S.erase i) (I.erase i) =
       residue z x I i * crossProduct x S I := by
@@ -43,8 +95,9 @@ theorem cross_erase (x : ι → QQt) (hs : I ⊆ S) {i : ι} (hi : i ∈ I) :
   unfold crossProduct residue
   rw [hd, ← he, prod_union hj, mul_assoc, ← mul_prod_erase I (fun l => ∏ j ∈ S \ I, (x l - z*x j) / (x l - x j)) hi]
 
-/-- Sum over one distinguished letter and the remaining d letters
-by first choosing their union and then the distinguished member. -/
+/-- Double counting: the sum over i ∈ S and d-element subsets I of
+S ∖ {i} of f(i, I) equals the sum over (d+1)-element subsets J of S and
+i ∈ J of f(i, J ∖ {i}). -/
 theorem sum_marked (S : Finset ι) (d : ℕ) (f : ι → Finset ι → QQt) :
     (∑ i ∈ S, ∑ I ∈ (S.erase i).powersetCard d, f i I) =
       ∑ J ∈ S.powersetCard (d+1), ∑ i ∈ J, f i (J.erase i) := by
@@ -72,9 +125,16 @@ theorem sum_marked (S : Finset ι) (d : ℕ) (f : ι → Finset ι → QQt) :
       simp only [mem_filter]
       exact ⟨fun h => h.2.symm, fun h => ⟨(mem_powersetCard.mp h.2).1 h.1,h.symm⟩⟩
 
-/-- Inversion (4) of the flow note. The terminal function can depend
-arbitrarily on the remaining alphabet. The only hypotheses on node
-values are that they are nonzero and pairwise distinct. -/
+/-- Inversion formula (4) of the source note. For an injective alphabet of
+nonzero letters, a function f on finite sets of letters and d ≤ |S|,
+
+    I_{|S|,d}(k ↦ P_k(S)) = ∑_{I ⊆ S, |I| = d} Π_S(I) f(S ∖ I).
+
+The terminal function may depend arbitrarily on the remaining alphabet.
+The proof is by induction on d. It uses `invert_positions`, regroups by
+the selected set J with `sum_marked` and `cross_erase`, and applies
+`residue_sum`: η ∑_{i ∈ J} ρ_J(i) = 1 − z^|J| cancels the factor
+1 − z^(d+1). -/
 theorem subset_inversion (hx : Function.Injective x) (hn : ∀ i, x i ≠ 0)
     (f : Finset ι → QQt) {d : ℕ} (hd : d ≤ S.card) :
     invertBlock S.card d (fun k => positions x f k S) =
@@ -104,8 +164,10 @@ theorem subset_inversion (hx : Function.Injective x) (hn : ∀ i, x i ≠ 0)
     unfold eta
     ring
 
-/-- The exponent in (1) counts internal pairs and pairs crossing to
-the complement. -/
+/-- For d ≤ n, n d − C(d+1,2) = C(d,2) + d(n − d). The exponent
+E(n,d) := n d − C(d+1,2) of the block formula (1) counts the unordered
+pairs of selected letters and the pairs of a selected and an unselected
+letter. -/
 theorem blockExponent {n d : ℕ} (h : d ≤ n) :
     n*d - (d+1).choose 2 = d.choose 2 + d*(n-d) := by
   have hh : d*d = d + 2 * d.choose 2 := by
@@ -121,8 +183,14 @@ theorem blockExponent {n d : ℕ} (h : d ≤ n) :
   change n*d - (d + d.choose 2) = d.choose 2 + (n*d - d*d)
   omega
 
-/-- The cross product of a selected subset, after applying the scalar
-in (1), is the coefficient of the elementary shift. -/
+/-- For the letters yⱼ := u^(aⱼ) Xⱼ on the full index set {0, …, n−1} and a
+subset I,
+
+    z^(−E(n,|I|)) Π(I) = σ_X(a, I)
+      = β^C(|I|,2) ∏_{j ∈ I} ∏_{l ∉ I} (y_l − β yⱼ)/(y_l − yⱼ).
+
+The proof uses (y_l − β yⱼ)/(y_l − yⱼ) = β (yⱼ − z y_l)/(yⱼ − y_l) and
+`blockExponent`. -/
 theorem crossProduct_shift {n : ℕ} (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) :
     (z ^ (n * I.card - (I.card + 1).choose 2))⁻¹ *
       crossProduct (fun i => u ^ a i * X i) univ I = shiftCoeff X a I := by
@@ -142,8 +210,14 @@ theorem crossProduct_shift {n : ℕ} (X : Fin n → QQt) (a : Fin n → ℕ) (I 
   simp only [hg, prod_mul_distrib, prod_const, hc, ← pow_mul]
   rw [Nat.mul_comm I.card (n-I.card), mul_assoc]
 
-/-- The scaled inverse transform of one block is exactly one elementary
-shift, for any function of the selected subset. -/
+/-- One block acts as one elementary shift. Let the letters
+yⱼ := u^(aⱼ) Xⱼ be pairwise distinct and nonzero and let d ≤ n. Take the
+transform P_k on the full alphabet {0, …, n−1} with terminal function
+S ↦ f(Sᶜ), so that f is evaluated at the set of selected letters. Then
+
+    z^(−E(n,d)) I_{n,d}(k ↦ P_k({0, …, n−1})) = ∑_{|I| = d} σ_X(a, I) f(I).
+
+This follows from `subset_inversion` and `crossProduct_shift`. -/
 theorem elementary_shift {n d : ℕ} (X : Fin n → QQt) (a : Fin n → ℕ)
     (hx : Function.Injective (fun i => u ^ a i * X i)) (hn : ∀ i, u ^ a i * X i ≠ 0)
     (hd : d ≤ n) (f : Finset (Fin n) → QQt) :

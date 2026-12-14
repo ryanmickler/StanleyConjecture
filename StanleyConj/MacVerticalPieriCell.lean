@@ -4,24 +4,47 @@ import StanleyConj.MacHPieri
 /-!
 # The two forms of the Macdonald vertical Pieri coefficient
 
-For a vertical strip `λ/μ`, the Pieri coefficient `ψ'_{λ/μ}` of `P_μ e_r = Σ_λ ψ'_{λ/μ} P_λ` is
-given by Macdonald VI (6.13) as a product over the pairs of rows `i < j` with `λ_i = μ_i` and
-`λ_j = μ_j + 1` (`SymFun.vPieriCoeff`). Macdonald VI (6.23) gives it as the product of
-`b_λ(s) / b_μ(s)` over the cells `s` of `C_{λ/μ} − R_{λ/μ}` (`colNotRow μ λ`), where
-`C_{λ/μ}` and `R_{λ/μ}` are the unions of the columns and of the rows that meet `λ − μ`, and
-`b_σ(s) = macBox σ s` is VI (6.20). `Hook21Mac.macdonald1995_vi_eq_6_23_psi_prime_cell_form`
-says that the two agree. The result applies to all vertical strips and keeps its
-original namespace. The cell form is used for the double Pieri rule for `ν = (2, 1^k)`
-(`Hook21MacPieri.lean`, `Hook21MacFamily.lean`).
+For a vertical strip `λ/μ`, the Pieri coefficient `ψ'_{λ/μ}` in `P_μ e_r = ∑_λ ψ'_{λ/μ} P_λ` has two
+forms in Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), Chapter VI. Equation
+(6.13), p. 336, gives it as a product over the pairs of rows `i < j` with `λ_i = μ_i` and
+`λ_j = μ_j + 1` (`SymFun.vPieriCoeff`). Equation (6.23), p. 340, gives it as the product of
+`b_λ(s)/b_μ(s)` over the cells `s` of `C_{λ/μ} - R_{λ/μ}` (`UnionCorr.Hook21Mac.psiBox`). This
+module proves that the two forms agree for every vertical strip.
 
-The proof is the proof of `SymFun.jackVPieriCoeff613_eq` (`Jack613.lean`) with the Jack hooks
-replaced by the Macdonald hooks `1 − q^{a+1} t^l` and `1 − q^a t^{l+1}`: the pairs `(i, j)` with
-`j` in one column segment of `λ/μ` in column `c` correspond to the cell `(i, c)` of
-`C_{λ/μ} − R_{λ/μ}`, and the product of their factors telescopes to `b_λ(i, c) / b_μ(i, c)`.
+The cell form is used for the double Pieri rule of the hook family `ν = (2, 1^k)` (`Hook21MacPieri`,
+`Hook21MacFamily`) and for the vertical strip of the strip-shift identity
+(`MacdonaldFlow.Strip.Covers.vertical_coefficient`). The declarations are in the namespace
+`UnionCorr.Hook21Mac`, which the hook-family modules use, and the hook-family modules import this
+module through `Hook21MacBox`.
 
-**Sources.**
-* I. G. Macdonald, *Symmetric functions and Hall polynomials*, 2nd ed. (1995), Chapter VI:
-  (6.13) on p. 336, (6.20) and (6.23) on p. 340.
+## Main results
+
+* `UnionCorr.Hook21Mac.macdonald1995_vi_eq_6_23_psi_prime_cell_form`: for `μ ⊆ λ` with `λ/μ` a
+  vertical strip, the product over pairs of rows of VI (6.13) (`SymFun.vPieriCoeff`) equals the
+  product over cells of VI (6.23) (`UnionCorr.Hook21Mac.psiBox`).
+
+## Notation
+
+Rows and columns are numbered from zero, and `λ_i` is the length of row `i` of λ. For a cell `s` of
+σ with arm `a` and leg `l`, `b_σ(s) := (1 - q^a t^{l+1})/(1 - q^{a+1} t^l)`, the lower hook divided
+by the upper hook, and `b_σ(s) := 1` if `s` is not in σ (`SymFun.macBox`). The upper and lower
+hooks of arm `a` and leg `l` are `h^U(a, l) := 1 - q^{a+1} t^l` and `h^L(a, l) := 1 - q^a t^{l+1}`
+(`UnionCorr.Hook21Mac.BoxAux.hU`, `UnionCorr.Hook21Mac.BoxAux.hL`). `C_{λ/μ}` and `R_{λ/μ}`
+are the sets of cells of λ in the columns and in the rows that meet `λ/μ`, and `C_{λ/μ} - R_{λ/μ}`
+is `SymFun.colNotRow μ λ`.
+
+## Proof
+
+The proof follows the proof of the Jack case `SymFun.jackVPieriCoeff613_eq` (`Jack613`), with the
+Jack hooks replaced by the Macdonald hooks `1 - q^{a+1} t^l` and `1 - q^a t^{l+1}`. The pairs
+`(i, j)` of (6.13) with `μ_j = c`, so that the new cell of row `j` is in column `c`, correspond to
+the cell `(i, c)` of `C_{λ/μ} - R_{λ/μ}`, and the product of their factors telescopes to
+`b_λ(i, c)/b_μ(i, c)` (`UnionCorr.Hook21Mac.BoxAux.prod_pf`).
+
+## Sources
+
+Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), Chapter VI, (6.13) on p. 336,
+and (6.20) and (6.23) on p. 340.
 -/
 
 open YoungDiagram SymFun
@@ -57,7 +80,9 @@ theorem hU_ne_zero (a l : ℕ) : hU a l ≠ 0 :=
 theorem hL_ne_zero (a l : ℕ) : hL a l ≠ 0 :=
   one_sub_macQ_pow_mul_macT_pow_ne_zero (Or.inr (Nat.succ_ne_zero l))
 
-/-- The factor of `vPieriCoeff` at the rows `i < j`. -/
+/-- The factor of `ψ'_{λ/μ}` in the form VI (6.13) (`SymFun.vPieriCoeff`) at the rows `i < j`:
+`(1 - q^{μ_i-μ_j} t^{j-i-1})(1 - q^{λ_i-λ_j} t^{j-i+1})` divided by
+`(1 - q^{μ_i-μ_j} t^{j-i})(1 - q^{λ_i-λ_j} t^{j-i})`. -/
 def fac (μ lam : YoungDiagram) (i j : ℕ) : QQt :=
   ((1 - macQ ^ (μ.rowLen i - μ.rowLen j) * macT ^ (j - i - 1)) *
       (1 - macQ ^ (lam.rowLen i - lam.rowLen j) * macT ^ (j - i + 1))) /
@@ -68,7 +93,8 @@ def fac (μ lam : YoungDiagram) (i j : ℕ) : QQt :=
 def pg (μ lam : YoungDiagram) (i j : ℕ) : QQt :=
   if i < j ∧ (lam.rowLen i = μ.rowLen i ∧ lam.rowLen j = μ.rowLen j + 1) then fac μ lam i j else 1
 
-/-- `pg μ λ i j` placed in the column `c = μ_j`. -/
+/-- The factor at the pair `(i, j)` when `μ_j = c`, so that the new cell of row `j` is in column
+`c`, and `1` otherwise. -/
 def pf (μ lam : YoungDiagram) (i c j : ℕ) : QQt :=
   if μ.rowLen j = c then pg μ lam i j else 1
 
@@ -84,7 +110,7 @@ theorem prod_Ico_div_succ (g : ℕ → QQt) (hg : ∀ i, g i ≠ 0) {a b : ℕ} 
     rw [Finset.prod_Ico_succ_top hn, ih, div_mul_div_comm, mul_comm (g a),
       mul_div_mul_left _ _ (hg n)]
 
-/-- For `p ≤ q`, the product of the telescoping factors `tf a e` over `p ≤ e < q` is
+/-- For `p ≤ q`, the product of the telescoping factors of arm `a` over `p ≤ e < q` is
 `h^U(a, p) / h^U(a, q) · h^L(a, q) / h^L(a, p)`. -/
 theorem prod_Ico_tf (a p q : ℕ) (hpq : p ≤ q) :
     ∏ e ∈ Finset.Ico p q, tf a e = hU a p / hU a q * (hL a q / hL a p) := by
@@ -95,7 +121,8 @@ theorem prod_Ico_tf (a p q : ℕ) (hpq : p ≤ q) :
   simp only [inv_div_inv] at h
   exact h
 
-/-- At a pair `(i, j)` with `μ_i = a + c + 1` and `μ_j = c`, the factor is `tf a (j - i - 1)`. -/
+/-- At a pair `(i, j)` of VI (6.13) with `μ_i = a + c + 1` and `μ_j = c`, the factor is the
+telescoping factor of arm `a` at `e = j - i - 1`. -/
 theorem fac_eq {μ lam : YoungDiagram} {i j c a : ℕ} (hij : i < j) (ha : μ.rowLen i = a + c + 1)
     (hii : lam.rowLen i = μ.rowLen i) (hμj : μ.rowLen j = c)
     (hlj : lam.rowLen j = μ.rowLen j + 1) :
@@ -109,11 +136,10 @@ theorem fac_eq {μ lam : YoungDiagram} {i j c a : ℕ} (hij : i < j) (ha : μ.ro
   unfold fac tf hU hL
   rw [h1, h2, h3, h4, h5, div_mul_div_comm]
 
-/-- If column j lies in row i of σ, the box factor is the lower hook
-divided by the upper hook, with arm `σ.rowLen i − j − 1` and leg
-`σ.colLen j − i − 1`. This is Macdonald, *Symmetric Functions and Hall
-Polynomials*, 2nd ed. (1995), VI (6.20), p. 340, in zero-based cell
-coordinates. The row bound supplies membership for `MacDual.macBox_eq`. -/
+/-- If `j < σ_i`, so that the cell `(i, j)` is in σ, then `b_σ(i, j)` is the lower hook divided by
+the upper hook at arm `σ_i - j - 1` and leg `σ'_j - i - 1`. This is Macdonald, *Symmetric Functions
+and Hall Polynomials*, 2nd ed. (1995), VI (6.20), p. 340, in zero-based coordinates, with `σ'_j` the
+height of column `j`. -/
 theorem macBox_of_lt (σ : YoungDiagram) {i j : ℕ} (h : j < σ.rowLen i) :
     macBox σ (i, j) =
       hL (σ.rowLen i - j - 1) (σ.colLen j - i - 1) /
@@ -207,10 +233,11 @@ theorem prod_pf {μ lam : YoungDiagram} (hle : μ ≤ lam) (hv : ∀ i, lam.rowL
 end BoxAux
 
 open BoxAux in
-/-- **Macdonald VI (6.13) = VI (6.23)** (p. 340): for `λ/μ` a vertical strip, the product over the
-pairs of rows of VI (6.13), `vPieriCoeff μ λ`, equals the product over the cells of
-`C_{λ/μ} − R_{λ/μ}` of VI (6.23), `psiBox μ λ`. This is the identity printed in VI (6.23).
-It is proved by telescoping the factors of the pairs of rows that meet one column segment. -/
+/-- **Macdonald VI (6.13) = VI (6.23)** (p. 340): for `μ ⊆ λ` with `λ/μ` a vertical strip, the
+product over the pairs of rows of VI (6.13) (`SymFun.vPieriCoeff`) equals the product over the
+cells of `C_{λ/μ} − R_{λ/μ}` of VI (6.23) (`UnionCorr.Hook21Mac.psiBox`). This is the identity
+printed in VI (6.23). It is proved by telescoping the factors of the pairs of rows that meet one
+column segment. -/
 theorem macdonald1995_vi_eq_6_23_psi_prime_cell_form {μ lam : YoungDiagram} (hle : μ ≤ lam)
     (hv : ∀ i, lam.rowLen i ≤ μ.rowLen i + 1) :
     vPieriCoeff μ lam = psiBox μ lam := by

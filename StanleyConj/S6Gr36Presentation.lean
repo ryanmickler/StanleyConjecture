@@ -2,12 +2,41 @@ import StanleyConj.S6Gr36Quadrics
 import StanleyConj.Gr36Schreyer
 
 /-!
-# The polynomial-linear presentation of the affine Plücker cone
+# The presentation of the Plücker cone by 35 quadrics
 
-A bad pair can be straightened without changing the class modulo the image
-of the first differential. The additive cost from `Gr36Quadrics` strictly
-decreases on every replacement. Independence of standard products then gives
-exactness at the rank-one free term in every degree.
+This module proves that the 35 quadrics of `S6Gr36Quadrics` generate the ideal of the affine cone
+over Gr(3,6), that they are a minimal set of generators, and that they are homogeneous for the
+ordinary degree and for the six label counts. This is exactness of the resolution at its term of
+rank one, the first step in `notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §2.
+R, S, the cone ideal and standard monomials are as in `S6Gr36Standard`; p_k, [abc] and the cost
+are as in `S6Gr36Quadrics`.
+
+**Notation.**
+* The first differential d_1 : R³⁵ → R (`Gr36.first`) is the R-linear map sending the k-th basis
+  vector to the quadric q_k.
+* A polynomial *straightens* (`Gr36.Straightens`) when it is congruent, modulo the image of d_1,
+  to a polynomial all of whose monomials are standard.
+* R/I (`Gr36.Cone`) is the coordinate ring of the cone, where I is the cone ideal.
+* The *content* of a monomial is the vector in ℤ⁶ whose a-th entry counts its factors p_J,
+  with multiplicity, with a ∈ J. For p_J it is the indicator vector e_J of J
+  (`UnionCorr.S6.plWt J`), and for p_i p_j it is given by `Gr36.pairWt`.
+
+**Main results.**
+* `Gr36.straighten`: every polynomial straightens. Replacing an incomparable pair by the right
+  side of its rule strictly lowers the cost of every resulting monomial.
+* `Gr36.range_first`: the image of d_1 is the cone ideal I, an equality of ideals of R.
+* `Gr36.first_minimal`: in every relation Σ_k x_k · q_k = 0, each x_k has zero constant term.
+  Hence the 35 quadrics are a minimal generating set.
+* `Gr36.quad_weight` and `Gr36.quad_homogeneous`: q_k is homogeneous of degree two, and its
+  content is that of the incomparable pair of rule k.
+* `Gr36.first_exact`: R³⁵ → R → R/I → 0 is exact at R.
+* `Gr36.Starts`: the condition that a tower of polynomial matrices (`Gr36.Schreyer.Tower`) begins
+  with this row of quadrics up to reindexing. `Gr36.Starts.onto` and `Gr36.Starts.exact_zero`
+  give exactness of such a tower at R/I and at R.
+
+**Sources.** `plucker_resolution.md`, §2, first paragraph, and
+`notes/inprogress/macdonald_flow_polytope/plucker_resolution_record.md`, §1 "Presentation and the
+Schreyer criterion". The proofs use no external input.
 -/
 
 noncomputable section
@@ -16,51 +45,52 @@ open MvPolynomial UnionCorr.S6
 
 namespace Gr36
 
-/-- The first differential sends the 35 basis vectors to the monic quadrics. -/
+/-- The first differential d_1 : R³⁵ → R, sending the k-th basis vector to the quadric q_k. -/
 def first : (Fin 35 → R) →ₗ[R] R := ∑ k, (LinearMap.proj k).smulRight (quad k)
 
-/-- The first differential is the row of Plücker equations. -/
+/-- The first differential sends x to Σ_k x_k · q_k. -/
 theorem first_apply (x : Fin 35 → R) : first x = ∑ k, x k * quad k := by
   simp [first, LinearMap.sum_apply]
 
-/-- Each defining relation lies in the image of the first differential. -/
+/-- Each quadric lies in the image of the first differential. -/
 theorem quad_mem (k : Fin 35) : quad k ∈ LinearMap.range first := by
   refine ⟨Pi.single k 1, ?_⟩
   simp [first_apply, Pi.single_apply]
 
-/-- A pair product has the expected exponent. -/
+/-- The product p_i p_j is the monomial with coefficient 1 and exponent that of p_i p_j
+(`Gr36.pairExp (i, j)`). -/
 theorem product_eq (p : Pair) : product p = monomial (pairExp p) 1 := by
   simp only [product, pairExp, X, monomial_mul_monomial, one_mul]
 
-/-- The two columns appearing in a pair exponent. -/
+/-- The variables occurring in p_i p_j are exactly p_i and p_j. -/
 theorem mem_pairExp (p : Pair) (i : Col) :
-    i ∈ (pairExp p).support ↔ i = col p.1 ∨ i = col p.2 := by
+    i ∈ (pairExp p).support ↔ i = lexCoord p.1 ∨ i = lexCoord p.2 := by
   simp only [pairExp, Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply]
   split_ifs <;> simp_all [eq_comm]
 
-/-- Both variables in an ordered bad pair can be removed simultaneously. -/
+/-- If i < j and both p_i and p_j occur in a monomial, then p_i p_j divides it. -/
 theorem pair_le {d : Exp} {i j : Fin 20} (hlt : i < j)
-    (hi : col i ∈ d.support) (hj : col j ∈ d.support) : pairExp (i, j) ≤ d := by
-  have hne := col_injective.ne hlt.ne
-  have hi' : 1 ≤ d (col i) := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hi)
-  have hj' : 1 ≤ d (col j) := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hj)
+    (hi : lexCoord i ∈ d.support) (hj : lexCoord j ∈ d.support) : pairExp (i, j) ≤ d := by
+  have hne := lexCoord_injective.ne hlt.ne
+  have hi' : 1 ≤ d (lexCoord i) := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hi)
+  have hj' : 1 ≤ d (lexCoord j) := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hj)
   intro k
-  by_cases h : k = col i
+  by_cases h : k = lexCoord i
   · subst k
     simpa [pairExp, hne, Ne.symm hne] using hi'
-  by_cases h' : k = col j
+  by_cases h' : k = lexCoord j
   · subst k
     simpa [pairExp, hne, Ne.symm hne] using hj'
   simp [pairExp, Finsupp.single_eq_of_ne h, Finsupp.single_eq_of_ne h']
 
-/-- Every nonstandard monomial is divisible by a leading pair. -/
+/-- Every monomial that is not standard is divisible by the incomparable pair of some rule. -/
 theorem exists_bad_pair {d : Exp} (h : ¬ Standard d) :
     ∃ k, pairExp (lhs k) ≤ d := by
   unfold Standard at h
   push Not at h
   obtain ⟨a, ha, b, hb, h1, h2⟩ := h
-  obtain ⟨i, rfl⟩ := col_surjective a
-  obtain ⟨j, rfl⟩ := col_surjective b
+  obtain ⟨i, rfl⟩ := lexCoord_surjective a
+  obtain ⟨j, rfl⟩ := lexCoord_surjective b
   rcases lt_trichotomy i j with hlt | he | hgt
   · obtain ⟨k, hk⟩ := (lhs_complete i j hlt).resolve_left h1
     exact ⟨k, hk.symm ▸ pair_le hlt ha hb⟩
@@ -68,11 +98,12 @@ theorem exists_bad_pair {d : Exp} (h : ¬ Standard d) :
   · obtain ⟨k, hk⟩ := (lhs_complete j i hgt).resolve_left h2
     exact ⟨k, hk.symm ▸ pair_le hgt hb ha⟩
 
-/-- A polynomial has a standard representative modulo the image of `first`. -/
+/-- The polynomial p straightens: there is a polynomial r, all of whose monomials are standard,
+with p − r in the image of d_1. -/
 def Straightens (p : R) : Prop :=
   ∃ r : R, (∀ d ∈ r.support, Standard d) ∧ p - r ∈ LinearMap.range first
 
-/-- Standard representatives add. -/
+/-- If p and q straighten, then so does p + q. -/
 theorem Straightens.add {p q : R} (hp : Straightens p) (hq : Straightens q) :
     Straightens (p + q) := by
   obtain ⟨r, hr, hpr⟩ := hp
@@ -83,7 +114,8 @@ theorem Straightens.add {p q : R} (hp : Straightens p) (hq : Straightens q) :
   · rw [add_sub_add_comm]
     exact (LinearMap.range first).add_mem hpr hqs
 
-/-- Straightening a signed list reduces to straightening its terms separately. -/
+/-- Let p^e be the monomial of R with exponent e. If b · p^e · p_i p_j straightens for every pair
+(i, j) of the list and every b ∈ ℂ, then c · p^e times the signed sum of the list straightens. -/
 private theorem straightens_expansion (e : Exp) (c : ℂ) (l : List (Bool × Pair))
     (h : ∀ a ∈ l, ∀ b : ℂ, Straightens (monomial (e + pairExp a.2) b)) :
     Straightens (monomial e c * expansion l) := by
@@ -101,8 +133,9 @@ private theorem straightens_expansion (e : Exp) (c : ℂ) (l : List (Bool × Pai
         map_neg] using hp (-c)
     · simpa only [ite_true, product_eq, monomial_mul_monomial, mul_one] using hp c
 
-/-- Removing a leading pair and replacing it by its expansion strictly
-decreases the cost of every resulting monomial, regardless of its degree. -/
+/-- Every monomial c · p^d of R straightens. If d is not standard, divide by an incomparable pair
+and replace it by the right side of its rule. Every resulting monomial has strictly smaller cost
+(`Gr36.rhs_good`), and the proof is by induction on the cost, in every degree. -/
 theorem straighten_monomial (d : Exp) (c : ℂ) : Straightens (monomial d c) := by
   by_cases hd : Standard d
   · refine ⟨monomial d c, ?_, by simp⟩
@@ -129,14 +162,16 @@ decreasing_by
   rw [hw, ← he, hw]
   exact Nat.add_lt_add_left (rhs_good k a ha).2 _
 
-/-- Straightening terminates on every polynomial. -/
+/-- Every polynomial of R straightens. -/
 theorem straighten (p : R) : Straightens p := by
   induction p using MvPolynomial.induction_on' with
   | monomial => exact straighten_monomial _ _
   | add _ _ hp hq => exact hp.add hq
 
-/-- The image of the first polynomial matrix is the kernel of the generic
-minor map. This is an ideal equality over ℂ, before passing to any radical. -/
+/-- The image of the first differential is the cone ideal: the 35 quadrics generate the kernel of
+φ. This is an equality of ideals of R, with no radical taken. The quadrics lie in the
+kernel by `Gr36.pull_quad`. Conversely, a polynomial in the kernel straightens to a standard
+polynomial in the kernel, which is zero by `Gr36.standard_independent`. -/
 theorem range_first : LinearMap.range first = coneIdeal := by
   ext p
   have hin : LinearMap.range first ≤ coneIdeal := by
@@ -149,14 +184,14 @@ theorem range_first : LinearMap.range first = coneIdeal := by
     simpa using coneIdeal.sub_mem hp (hin hpr)
   rwa [standard_independent hr hzero, sub_zero] at hpr
 
-/-- Different ordered pairs in the table have different exponents. -/
+/-- Different rules have different incomparable monomials p_i p_j. -/
 theorem lhs_exp_injective : Function.Injective (fun k => pairExp (lhs k)) := by
   intro i j h
   change pairExp (lhs i) = pairExp (lhs j) at h
   have hmem (a : Fin 20) : (a = (lhs i).1 ∨ a = (lhs i).2) ↔
       (a = (lhs j).1 ∨ a = (lhs j).2) := by
-    simpa only [mem_pairExp, col_injective.eq_iff] using
-      (show col a ∈ (pairExp (lhs i)).support ↔ col a ∈ (pairExp (lhs j)).support by rw [h])
+    simpa only [mem_pairExp, lexCoord_injective.eq_iff] using
+      (show lexCoord a ∈ (pairExp (lhs i)).support ↔ lexCoord a ∈ (pairExp (lhs j)).support by rw [h])
   have h₁ := (hmem _).mp (Or.inl rfl)
   have h₂ := (hmem _).mp (Or.inr rfl)
   have hi := (lhs_bad i).1
@@ -164,20 +199,22 @@ theorem lhs_exp_injective : Function.Injective (fun k => pairExp (lhs k)) := by
   apply lhs_injective
   exact Prod.ext (by omega) (by omega)
 
-/-- A leading pair cannot have the exponent of a standard product. -/
+/-- The incomparable monomial of a rule differs from every monomial p_a p_b whose triple a is
+componentwise at most its triple b. -/
 private theorem lhs_ne_standard (i : Fin 35) (p : Pair)
-    (h : plT (col p.1) ≤ plT (col p.2)) : pairExp (lhs i) ≠ pairExp p := by
+    (h : plT (lexCoord p.1) ≤ plT (lexCoord p.2)) : pairExp (lhs i) ≠ pairExp p := by
   intro heq
   have hmem (a : Col) (ha : a ∈ (pairExp (lhs i)).support) :=
     (mem_pairExp p a).mp (heq ▸ ha)
   have h₁ := hmem _ ((mem_pairExp (lhs i) _).mpr (Or.inl rfl))
   have h₂ := hmem _ ((mem_pairExp (lhs i) _).mpr (Or.inr rfl))
-  have hbad : ¬ plT (col (lhs i).1) ≤ plT (col (lhs i).2) := (lhs_bad i).2.1
-  have hbad' : ¬ plT (col (lhs i).2) ≤ plT (col (lhs i).1) := (lhs_bad i).2.2
+  have hbad : ¬ plT (lexCoord (lhs i).1) ≤ plT (lexCoord (lhs i).2) := (lhs_bad i).2.1
+  have hbad' : ¬ plT (lexCoord (lhs i).2) ≤ plT (lexCoord (lhs i).1) := (lhs_bad i).2.2
   rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂ <;> rw [h₁, h₂] at hbad hbad' <;>
     first | exact hbad le_rfl | exact hbad h | exact hbad' h
 
-/-- In degree two, only the constant term of a multiplier can contribute. -/
+/-- The coefficient of the degree-two monomial of the pair P in x · p_Q, where p_Q is the monomial
+of the pair Q, is the constant term of x if the two monomials are equal, and zero otherwise. -/
 private theorem coeff_product (p q : Pair) (x : R) :
     coeff (pairExp p) (x * product q) =
       if pairExp p = pairExp q then constantCoeff x else 0 := by
@@ -196,11 +233,12 @@ private theorem coeff_product (p q : Pair) (x : R) :
   next h =>
     rw [ite_eq_right (fun he => h (le_of_eq he.symm))]
 
-/-- The coefficient of a bad pair in a multiple of a straightening rule
-detects exactly the corresponding generator and its constant multiplier. -/
+/-- The coefficient of the incomparable monomial of rule i in x · q_j is the constant
+term of x if i = j, and zero otherwise. The right sides of the rules contain only comparable
+monomials. -/
 theorem coeff_quad (i j : Fin 35) (x : R) :
     coeff (pairExp (lhs i)) (x * quad j) = if i = j then constantCoeff x else 0 := by
-  have hzero (l : List (Bool × Pair)) (hl : ∀ a ∈ l, plT (col a.2.1) ≤ plT (col a.2.2)) :
+  have hzero (l : List (Bool × Pair)) (hl : ∀ a ∈ l, plT (lexCoord a.2.1) ≤ plT (lexCoord a.2.2)) :
       coeff (pairExp (lhs i)) (x * expansion l) = 0 := by
     induction l with
     | nil => simp [expansion]
@@ -213,28 +251,32 @@ theorem coeff_quad (i j : Fin 35) (x : R) :
     coeff_product]
   simp only [lhs_exp_injective.eq_iff]
 
-/-- Every polynomial relation on the 35 quadrics has all coefficients in
-the homogeneous maximal ideal. In particular these generators are minimal. -/
+/-- If Σ_k x_k · q_k = 0, then each x_i has zero constant term, that is, lies in the
+homogeneous maximal ideal. The proof takes the coefficient of the incomparable monomial of
+rule i. Consequently no quadric lies in the ideal generated by the other 34, and the 35
+quadrics are a minimal generating set of the cone ideal. -/
 theorem first_minimal {x : Fin 35 → R} (hx : first x = 0) (i : Fin 35) :
     constantCoeff (x i) = 0 := by
   have h := congrArg (coeff (pairExp (lhs i))) hx
   simpa [first_apply, coeff_sum, coeff_quad] using h
 
-/-- The content of a two-column product in the six label weights. -/
-def pairWt (p : Pair) : Fin 6 →₀ ℤ := plWt (col p.1) + plWt (col p.2)
+/-- The content of p_i p_j: the sum in ℤ⁶ of the indicator vectors e_J (`UnionCorr.S6.plWt`) of
+its two triples. -/
+def pairWt (p : Pair) : Fin 6 →₀ ℤ := plWt (lexCoord p.1) + plWt (lexCoord p.2)
 
-/-- The contribution of a single label to a column weight. -/
+/-- The a-th entry of the content of a coordinate is 1 if its triple contains a, and 0
+otherwise. -/
 private theorem plWt_apply (i : Col) (r : Fin 6) :
     plWt i r = if r ∈ plSet i then 1 else 0 := by
   simp [plWt, Finsupp.finsetSum_apply, Finsupp.single_apply]
 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 3000000 in
-/-- Each replacement preserves all six label multiplicities. -/
+/-- Each pair on the right of rule k has the same content as the incomparable pair of rule k. -/
 theorem rhs_weight (k : Fin 35) (a : Bool × Pair) (ha : a ∈ rhs k) :
     pairWt a.2 = pairWt (lhs k) := by
   let counts (p : Pair) (r : Fin 6) : ℤ :=
-    (if r ∈ plSet (col p.1) then 1 else 0) + (if r ∈ plSet (col p.2) then 1 else 0)
+    (if r ∈ plSet (lexCoord p.1) then 1 else 0) + (if r ∈ plSet (lexCoord p.2) then 1 else 0)
   have h : ∀ i, ∀ b ∈ rhs i, ∀ r, counts b.2 r = counts (lhs i) r := by
     unfold counts
     decide
@@ -242,8 +284,9 @@ theorem rhs_weight (k : Fin 35) (a : Bool × Pair) (ha : a ∈ rhs k) :
   simp only [pairWt, Finsupp.add_apply, plWt_apply]
   exact h k a ha r
 
-/-- The first differential is homogeneous in the six Plücker label weights,
-with a generator at the content of each leading pair. -/
+/-- Each quadric q_k is homogeneous for the grading in which p_J has weight e_J, and its weight
+is the content of the incomparable pair of rule k. Hence the first differential preserves the
+six label counts when the k-th basis vector of R³⁵ has this content. -/
 theorem quad_weight (k : Fin 35) : IsWeightedHomogeneous plWt (quad k) (pairWt (lhs k)) := by
   have hp (p : Pair) : IsWeightedHomogeneous plWt (product p) (pairWt p) :=
     (isWeightedHomogeneous_X ℂ plWt _).mul (isWeightedHomogeneous_X ℂ plWt _)
@@ -262,7 +305,7 @@ theorem quad_weight (k : Fin 35) : IsWeightedHomogeneous plWt (quad k) (pairWt (
       · exact hp p
   exact (hp _).sub (ht _ (rhs_weight k))
 
-/-- Every column has ordinary polynomial degree two. -/
+/-- Each quadric is homogeneous of ordinary degree two. -/
 theorem quad_homogeneous (k : Fin 35) : IsHomogeneous (quad k) 2 := by
   have hp (p : Pair) : IsHomogeneous (product p) 2 :=
     (isHomogeneous_X ℂ _).mul (isHomogeneous_X ℂ _)
@@ -278,22 +321,24 @@ theorem quad_homogeneous (k : Fin 35) : IsHomogeneous (quad k) 2 := by
       · exact hp p
   exact (hp _).sub (ht _)
 
-/-- All entries of the first matrix vanish at the origin. -/
+/-- Each quadric has constant term zero. -/
 theorem constantCoeff_quad (k : Fin 35) : constantCoeff (quad k) = 0 := by
   rw [constantCoeff_eq]
   by_contra h
   have he := quad_homogeneous k h
   simp at he
 
-/-- The coordinate ring of the affine cone. -/
+/-- The coordinate ring R/I of the affine cone over Gr(3,6), where I is the cone ideal. -/
 abbrev Cone := R ⧸ coneIdeal
 
-/-- The row of quadrics followed by the canonical quotient map is exact. -/
+/-- The image of the first differential is the kernel of the quotient map R → R/I, so that
+R³⁵ → R → R/I → 0 is exact at R. -/
 theorem first_exact : LinearMap.range first = LinearMap.ker coneIdeal.mkQ := by
   rw [Submodule.ker_mkQ, range_first]
 
-/-- A tower starts with the Plücker presentation if its rank-one term has
-basis z and its first matrix is the row of quadrics up to indexing. -/
+/-- The tower A of polynomial matrices over R starts with the Plücker presentation: its term F_0
+has rank one, with unique basis index z, and a bijection (`index`) from the 35 rules to the
+basis of F_1 sends rule i to a column of the first matrix whose entry is q_i. -/
 structure Starts (A : Schreyer.Tower Col ℂ) where
   z : Fin (A.rank 0)
   unique : ∀ j, j = z
@@ -304,24 +349,26 @@ namespace Starts
 
 variable {A : Schreyer.Tower Col ℂ} (s : Starts A)
 
-/-- The augmentation is the actual quotient in the unique coordinate. -/
+/-- The augmentation F_0 → R/I: take the entry at the basis index z and pass to the quotient
+by the cone ideal. -/
 def aug : (Fin (A.rank 0) → R) →ₗ[R] Cone :=
   coneIdeal.mkQ.comp (LinearMap.proj s.z)
 
-/-- The augmentation reaches every class in the Plücker ring. -/
+/-- The augmentation is surjective. -/
 theorem onto : Function.Surjective s.aug := by
   intro x
   obtain ⟨p, hp⟩ := coneIdeal.mkQ_surjective x
   exact ⟨fun _ => p, hp⟩
 
-/-- Reindexing the first row gives the map `first`. -/
+/-- After reindexing by the bijection from the rules, the first matrix of the tower acts as
+d_1. -/
 theorem row_apply (v : Fin (A.rank 1) → R) :
     A.d 0 v s.z = first (v ∘ s.index) := by
   rw [Schreyer.Tower.d, Schreyer.matrix_apply, ← Equiv.sum_comp s.index, first_apply]
   simp only [s.row, Function.comp_apply]
 
-/-- The straightening theorem supplies the initial exactness condition
-independently of any later Schreyer certificates. -/
+/-- The image of the first matrix of the tower is the kernel of the augmentation. This follows
+from `Gr36.first_exact` and does not depend on the higher matrices of the tower. -/
 theorem exact_zero : LinearMap.range (A.d 0) = LinearMap.ker s.aug := by
   ext x
   rw [LinearMap.mem_ker, aug, LinearMap.comp_apply, LinearMap.proj_apply,

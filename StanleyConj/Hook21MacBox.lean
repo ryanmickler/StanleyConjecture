@@ -1,9 +1,11 @@
 import StanleyConj.MacVerticalPieriCell
 
 /-!
-# Vertical Pieri in the hook family
+# The vertical Pieri coefficient for the hook family
 
-The general proof of Macdonald VI (6.23) is in `MacVerticalPieriCell`.
-This import keeps the original module path and declaration names available
-to the hook-family calculation.
+This module imports `StanleyConj.MacVerticalPieriCell`, which proves the cell form of the vertical
+Pieri coefficient, Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), VI (6.23),
+p. 340, for every vertical strip
+(`UnionCorr.Hook21Mac.macdonald1995_vi_eq_6_23_psi_prime_cell_form`). The modules of the hook family
+`ν = (2, 1^k)` import the result through this module. It has no declarations of its own.
 -/

@@ -3,23 +3,66 @@ import StanleyConj.WindowRows
 import StanleyConj.WindowDDefs
 
 /-!
-# The signed first-column expansion for the flow kernel
+# The first-column expansion of the integral Macdonald polynomial
 
-We implement the recursion of *The first column as a polynomial parameter*,
-`8ee4644:notes/bdd_first_column.md`, §§1–2, (1)–(3), at the actual height
-of the diagram. We solve vertical Pieri for the monic P before multiplying
-by its integral factor. This incorporates the hook ratios in (3) without
-introducing a separate height variable.
+This module writes (−1)^{|μ|} J_μ as a finite linear combination of products of
+one elementary symmetric function with a product of at most μ′₂ functions g_m.
+This is the first step of the computation of the integral Macdonald pairing
+G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}: the flow graph has one block of intermediate vertices
+for each factor g_m, and the coefficients of this expansion are the input
+weights of the flow sums (`MacdonaldFlow.inputCoeff`). The expansion depends
+only on μ and the Macdonald family P.
 
-In the original parameters the small factors are products of g functions.
-Under Macdonald duality they correspond to the elementary words of
-`f8eca6e:notes/bdd_triple_kernel.md`, §1, (2). The inputs below only use
-the first diagram. They do not depend on either endpoint diagram.
+## Notation
 
-The library supplies Macdonald, *Symmetric Functions and Hall Polynomials*,
-2nd ed. (1995), I (2.3), p. 20, VI (2.8), p. 311, and VI (6.24)(iv),
-pp. 340–341, through `eq_sum_eCoeff`, `MacDual.varpi_eFun`,
-`MacDual.varpi_macP` and `macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds`.
+* P is a family of Macdonald polynomials P_ρ(q, t) over ℚ(q, t)
+  (`SymFun.IsMacdonaldP macQ macT P`), J_μ := c_μ P_μ is the integral form, and
+  c_μ is the product of the lower hooks 1 − q^a t^{l+1} over the cells of μ, with
+  arm a and leg l.
+* ℓ(μ) = μ′₁ is the number of rows of μ, and μ′₂ is the length of its second
+  column (`μ.colLen 1`, since Lean numbers columns from zero).
+* τ (`MacdonaldFlow.remainder μ`) is the Young diagram obtained from μ by
+  deleting its first column. Then |τ| = |μ| − ℓ(μ) and τ has μ′₂ rows.
+* e_m is the elementary symmetric function and g_m = g_m(q, t) is the function
+  of Macdonald VI (2.8). For a partition κ with rows κ_1, κ_2, …, put
+  g_κ := g_{κ_1} g_{κ_2} ⋯ (`MacdonaldFlow.horizontal`).
+* The set of words W_{R,s} (`MacdonaldFlow.words R s`) consists of the
+  partitions κ with |κ| ≤ R and ℓ(κ) ≤ s.
+
+## Main results
+
+* `MacdonaldFlow.horizontal_expansion`: if |τ| ≤ R and ℓ(τ) ≤ s, then
+  P_τ = ∑_{κ ∈ W_{R,s}} a_{τ,κ} g_κ, with a_{τ,κ} given by
+  `MacdonaldFlow.horizontalCoeff`. The proof applies the duality ϖ
+  (`MacCongruence.varpi`) to the expansion of P_{τ′} in products of elementary
+  symmetric functions.
+* `MacdonaldFlow.first_expansion`: if μ is nonempty, then
+  P_μ = ∑_{κ ∈ W_{R,s}} f_{μ,κ} e_{|μ|−|κ|} g_κ whenever R ≥ |μ| − ℓ(μ) and
+  s ≥ μ′₂. The coefficients f_{μ,κ} (`MacdonaldFlow.firstCoeff`), computed with
+  any recursion bound a > |μ| − ℓ(μ), are defined by solving the vertical Pieri
+  formula for P_τ e_{ℓ(μ)}. In that product P_μ has
+  coefficient 1 (`MacdonaldFlow.restore_coeff`), and every other diagram that
+  occurs has the same size as μ, more rows and second column at most μ′₂
+  (`MacdonaldFlow.otherPieriTerms_bounds`).
+* `MacdonaldFlow.input_expansion`: if μ is nonempty, then
+  (−1)^{|μ|} J_μ = ∑_{κ ∈ W_{R,s}} w_{μ,κ} e_{|μ|−|κ|} g_κ with R = |μ| − ℓ(μ),
+  s = μ′₂ and w_{μ,κ} = (−1)^{|μ|} c_μ f_{μ,κ} (`MacdonaldFlow.inputCoeff`).
+
+## Sources
+
+The recursion is that of the note `bdd_first_column.md`, §1, Theorem, (1), and
+§2, (3), on the unpushed branch `codex/bdd-circular-lattice` (commit
+`8ee4644`). There the expansion is stated with a height parameter z replacing
+t^{m−s}, where m is the height of the first column. Lean uses the actual
+height and expands the small factors in products of the g_m. The note
+`bdd_triple_kernel.md`, §1, (2), on the same branch (commit `f8eca6e`) uses the
+dual expansion of (−1)^{|μ|} J_{μ′}(t, q). The note
+`notes/inprogress/macdonald_flow_polytope/three_computations.md`, §2,
+describes the expansion on this branch. The library inputs are Macdonald,
+*Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), I (2.3), p. 20,
+VI (2.8), p. 311, and VI (6.24)(iv), pp. 340–341, through
+`SymFun.eq_sum_eCoeff`, `MacDual.varpi_eFun`, `MacDual.varpi_macP` and
+`macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds`.
 -/
 
 noncomputable section
@@ -28,16 +71,17 @@ open Finset YoungDiagram SymFun MacCongruence UnionCorr.Windowing
 
 namespace MacdonaldFlow
 
-/-- Removing the first column shifts all later columns to the left. -/
+/-- The Young diagram τ obtained from μ by deleting its first column. Column j of
+τ is column j + 1 of μ. -/
 def remainder (μ : YoungDiagram) : YoungDiagram :=
   (UnionCorr.Window.removeRow μ.transpose 0).transpose
 
-/-- Column j of the remainder is column j+1 of the original diagram. -/
+/-- Column j of τ has the length of column j + 1 of μ. -/
 theorem colLen_remainder (μ : YoungDiagram) (j : ℕ) :
     (remainder μ).colLen j = μ.colLen (j + 1) := by
   simp [remainder, UnionCorr.Window.RowsAux.rowLen_removeRow]
 
-/-- Each nonempty row loses exactly one cell. -/
+/-- Row i of τ has length one less than row i of μ, truncated at zero. -/
 theorem rowLen_remainder (μ : YoungDiagram) (i : ℕ) :
     (remainder μ).rowLen i = μ.rowLen i - 1 := by
   apply rowLen_eq_of_iff
@@ -45,7 +89,8 @@ theorem rowLen_remainder (μ : YoungDiagram) (i : ℕ) :
   rw [mem_iff_lt_colLen, colLen_remainder, ← mem_iff_lt_colLen, mem_iff_lt_rowLen]
   omega
 
-/-- The size of the remainder is the number of intermediate vertices. -/
+/-- |τ| + ℓ(μ) = |μ|. Thus |τ| = |μ| − ℓ(μ) is the number R of intermediate
+vertices of the flow graph. -/
 theorem size_remainder (μ : YoungDiagram) :
     (remainder μ).size + μ.length = μ.size := by
   have hl : (remainder μ).length ≤ μ.length := by
@@ -61,7 +106,8 @@ theorem size_remainder (μ : YoungDiagram) :
   rw [rowLen_remainder]
   omega
 
-/-- The leading vertical strip restores the deleted first column. -/
+/-- μ/τ is a vertical strip of size ℓ(μ), so P_μ occurs in the vertical Pieri
+expansion of P_τ e_{ℓ(μ)}. -/
 theorem mem_restore (μ : YoungDiagram) : μ ∈ vStrips (remainder μ) μ.length := by
   classical
   rw [vStrips, mem_filter, PairForm.mem_partitionsOf]
@@ -70,8 +116,9 @@ theorem mem_restore (μ : YoungDiagram) : μ ∈ vStrips (remainder μ) μ.lengt
   rw [mem_iff_lt_rowLen, rowLen_remainder] at h
   exact mem_iff_lt_rowLen.mpr (by omega)
 
-/-- All rows growing in the leading strip precede the unchanged rows.
-The indexing sets in the Pieri product are therefore empty. -/
+/-- The vertical Pieri coefficient of P_μ in P_τ e_{ℓ(μ)} is 1. Every row of τ
+that grows lies below every row that does not, so the product defining the
+coefficient is empty. -/
 theorem restore_coeff (μ : YoungDiagram) : vPieriCoeff (remainder μ) μ = 1 := by
   unfold vPieriCoeff
   refine prod_eq_one fun j hj => ?_
@@ -84,15 +131,17 @@ theorem restore_coeff (μ : YoungDiagram) : vPieriCoeff (remainder μ) μ = 1 :=
   omega
 
 open Classical in
-/-- The other vertical-strip outputs in the triangular recursion. -/
-def skipped (μ : YoungDiagram) := (vStrips (remainder μ) μ.length).erase μ
+/-- The Young diagrams ρ ≠ μ such that ρ/τ is a vertical strip of size ℓ(μ):
+the other terms of the vertical Pieri expansion of P_τ e_{ℓ(μ)}. -/
+def otherPieriTerms (μ : YoungDiagram) := (vStrips (remainder μ) μ.length).erase μ
 
-/-- A nonleading output has the same size, a strictly longer first column,
-and a second column no longer than the original one. -/
-theorem skipped_bounds {μ ρ : YoungDiagram} (h : ρ ∈ skipped μ) :
+/-- Every term ρ ≠ μ of the vertical Pieri expansion of P_τ e_{ℓ(μ)}
+(`MacdonaldFlow.otherPieriTerms μ`) has |ρ| = |μ|, more rows than μ, and second
+column no longer than that of μ. -/
+theorem otherPieriTerms_bounds {μ ρ : YoungDiagram} (h : ρ ∈ otherPieriTerms μ) :
     ρ.size = μ.size ∧ μ.length < ρ.length ∧ ρ.colLen 1 ≤ μ.colLen 1 := by
   classical
-  unfold skipped at h
+  unfold otherPieriTerms at h
   obtain ⟨hne, hm⟩ := mem_erase.mp h
   rw [vStrips, mem_filter, PairForm.mem_partitionsOf, size_remainder] at hm
   have hb (i : ℕ) := hm.2.2 i
@@ -115,24 +164,23 @@ theorem skipped_bounds {μ ρ : YoungDiagram} (h : ρ ∈ skipped μ) :
     omega
 
 open Classical in
-/-- The partitions κ with at most s rows and at most R cells. Read
-`κ.rowLens` as the ordered list of horizontal degrees. Each row uses one
-block and its length is the number of intermediate positions in that
-block. The unused positions allow all words to share one graph. -/
+/-- The set W_{R,s} of partitions κ with |κ| ≤ R and at most s rows. A row of
+length m stands for a factor g_m and corresponds to a block of m intermediate
+vertices of the flow graph. Since |κ| ≤ R, all words use the same graph. -/
 def words (R s : ℕ) : Finset YoungDiagram :=
   ((range (R + 1)).biUnion partitionsOf).filter fun κ => κ.length ≤ s
 
-/-- The two bounds defining the set of words. -/
+/-- κ ∈ W_{R,s} if and only if |κ| ≤ R and κ has at most s rows. -/
 theorem mem_words {R s : ℕ} {κ : YoungDiagram} :
     κ ∈ words R s ↔ κ.size ≤ R ∧ κ.length ≤ s := by
   classical
   simp [words, PairForm.mem_partitionsOf]
 
-/-- The product of horizontal Pieri generators indexed by a list of parts. -/
+/-- The product g_{w_1} g_{w_2} ⋯ of the functions g_m(q, t) of Macdonald VI (2.8)
+over a list w of parts. -/
 def horizontal (w : List ℕ) : SymFun QQt := (w.map (gFun macQ macT)).prod
 
-/-- Macdonald duality sends an elementary product to a horizontal word
-times the scalar determined by its total degree. -/
+/-- The duality ϖ sends e_{w_1} e_{w_2} ⋯ to (−t)^{−(w_1 + w_2 + ⋯)} g_{w_1} g_{w_2} ⋯. -/
 private theorem varpi_list (w : List ℕ) :
     varpi ((w.map eFun).prod : SymFun QQt) =
       ((-macT) ^ w.sum)⁻¹ • horizontal w := by
@@ -144,15 +192,16 @@ private theorem varpi_list (w : List ℕ) :
       List.sum_cons, pow_add, mul_inv]
     simp [horizontal]
 
-/-- Expansion coefficient of P in horizontal products, computed by duality
-from the elementary coefficients of the conjugate shape. -/
+/-- The coefficient a_{τ,κ} of g_κ in P_τ. If |κ| = |τ|, it is σ(d)/b_τ, where d is
+the coefficient of e_κ in P_{τ′}, σ is the automorphism of ℚ(q, t) with
+q ↦ t⁻¹ and t ↦ q⁻¹ (`MacCongruence.dualAut`), and b_τ = c_τ/c′_τ
+(`MacDual.bNorm`). Otherwise it is zero. -/
 def horizontalCoeff (P : YoungDiagram → SymFun QQt) (τ κ : YoungDiagram) : QQt :=
   if κ.size = τ.size then dualAut (eCoeff P τ.transpose κ) / MacDual.bNorm τ else 0
 
 variable {P : YoungDiagram → SymFun QQt}
 
-/-- Nonzero horizontal coefficients have the required degree and at most
-as many factors as there are rows of the input. -/
+/-- If a_{τ,κ} ≠ 0, then |κ| = |τ| and κ has at most as many rows as τ. -/
 theorem horizontalCoeff_support (hP : IsMacdonaldP macQ macT P) {τ κ : YoungDiagram}
     (h : horizontalCoeff P τ κ ≠ 0) : κ.size = τ.size ∧ κ.length ≤ τ.length := by
   by_cases he : κ.size = τ.size
@@ -164,9 +213,9 @@ theorem horizontalCoeff_support (hP : IsMacdonaldP macQ macT P) {τ κ : YoungDi
     simpa only [sum_range_one, rowLen_transpose, YoungDiagram.length] using hd.2 1
   · exact (h (by simp [horizontalCoeff, he])).elim
 
-/-- Expansion of a monic P as a sum of horizontal words in any sufficiently
-large rectangle of word indices. This uses only elementary triangularity and
-duality, with both scalar powers of −t cancelling. -/
+/-- If |τ| ≤ R and τ has at most s rows, then P_τ = ∑_{κ ∈ W_{R,s}} a_{τ,κ} g_κ.
+The proof applies the duality ϖ to the expansion of P_{τ′} in products of
+elementary symmetric functions and uses that this expansion is triangular. -/
 theorem horizontal_expansion (hP : IsMacdonaldP macQ macT P) (τ : YoungDiagram)
     {R s : ℕ} (hR : τ.size ≤ R) (hs : τ.length ≤ s) :
     P τ = ∑ κ ∈ words R s, horizontalCoeff P τ κ • horizontal κ.rowLens := by
@@ -206,26 +255,26 @@ theorem horizontal_expansion (hP : IsMacdonaldP macQ macT P) (τ : YoungDiagram)
     rw [hz, zero_smul]
   · exact fun _ _ _ => rfl
 
-/-- Coefficient of the mixed word indexed by κ when solving vertical Pieri
-for the monic function P indexed by μ. The natural number is a recursion
-bound. Each skipped output has fewer cells outside the first column,
-so any bound strictly greater than `μ.size − μ.length` suffices in
-`first_expansion`. The initial term expands the diagram left after
-deleting the first column. -/
+/-- The coefficient f_{μ,κ} of e_{|μ|−|κ|} g_κ in P_μ, defined by recursion with a
+natural number bound a. For a = 0 it is zero. Otherwise it is a_{τ,κ} minus
+the sum, over the terms ρ ≠ μ of the vertical Pieri expansion of P_τ e_{ℓ(μ)}
+(`MacdonaldFlow.otherPieriTerms μ`), of the vertical Pieri coefficient of P_ρ
+times the coefficient for ρ with bound a − 1. Each such
+ρ has fewer cells outside its first column than μ, so any bound
+a > |μ| − ℓ(μ) gives the expansion of `MacdonaldFlow.first_expansion`. -/
 def firstCoeff (P : YoungDiagram → SymFun QQt) : ℕ → YoungDiagram → YoungDiagram → QQt
   | 0, _, _ => 0
   | a + 1, μ, κ => horizontalCoeff P (remainder μ) κ -
-      ∑ ρ ∈ skipped μ, vPieriCoeff (remainder μ) ρ * firstCoeff P a ρ κ
+      ∑ ρ ∈ otherPieriTerms μ, vPieriCoeff (remainder μ) ρ * firstCoeff P a ρ κ
 
-/-- For a first input of size k and a word κ of size at most k, use the
-vertical generator e of degree k − |κ| and one horizontal g generator
-for each row of κ. The vertical strip is applied first in `pieriWeight`.
-The row lengths also prescribe the blocks of the difference word. -/
+/-- The product e_{k−|κ|} g_κ, with one factor g_m for each row of κ, of length m.
+In the Pieri weight (`MacdonaldFlow.pieriWeight`) the factor e_{k−|κ|} is
+applied first. The rows of κ also give the blocks of intermediate vertices. -/
 def mixedWord (k : ℕ) (κ : YoungDiagram) : SymFun QQt :=
   eFun (k - κ.size) * horizontal κ.rowLens
 
-/-- Multiplying the remainder by the first column produces the horizontal
-word contribution to the triangular recursion. -/
+/-- If |μ| − ℓ(μ) ≤ R and μ′₂ ≤ s, then
+P_τ e_{ℓ(μ)} = ∑_{κ ∈ W_{R,s}} a_{τ,κ} e_{|μ|−|κ|} g_κ. -/
 private theorem leading_expansion (hP : IsMacdonaldP macQ macT P) (μ : YoungDiagram)
     {R s : ℕ} (hR : μ.size - μ.length ≤ R) (hs : μ.colLen 1 ≤ s) :
     P (remainder μ) * eFun μ.length =
@@ -241,8 +290,11 @@ private theorem leading_expansion (hP : IsMacdonaldP macQ macT P) (μ : YoungDia
   have hk := (horizontalCoeff_support hP hz).1
   rw [smul_mul_assoc, mixedWord, show μ.size - κ.size = μ.length by omega, mul_comm]
 
-/-- The first-column expansion of P at the actual height. The auxiliary
-bound a strictly exceeds the size outside the first column. -/
+/-- The first-column expansion of the monic polynomial. If μ is nonempty,
+a > |μ| − ℓ(μ), R ≥ |μ| − ℓ(μ) and s ≥ μ′₂, then
+P_μ = ∑_{κ ∈ W_{R,s}} f_{μ,κ} e_{|μ|−|κ|} g_κ, where f_{μ,κ} is computed with
+bound a. The proof is by induction on a, using the vertical Pieri formula for
+P_τ e_{ℓ(μ)}. -/
 theorem first_expansion (hP : IsMacdonaldP macQ macT P) (a : ℕ) (μ : YoungDiagram)
     {R s : ℕ} (hm : 0 < μ.length) (ha : μ.size - μ.length < a)
     (hR : μ.size - μ.length ≤ R) (hs : μ.colLen 1 ≤ s) :
@@ -253,36 +305,37 @@ theorem first_expansion (hP : IsMacdonaldP macQ macT P) (a : ℕ) (μ : YoungDia
   | succ a ih =>
     have hv := macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds P hP (remainder μ) μ.length hm
     rw [← sum_erase_add _ _ (mem_restore μ), restore_coeff, one_smul] at hv
-    have hsub : ∑ ρ ∈ skipped μ, vPieriCoeff (remainder μ) ρ • P ρ =
-        ∑ κ ∈ words R s, (∑ ρ ∈ skipped μ, vPieriCoeff (remainder μ) ρ * firstCoeff P a ρ κ) •
+    have hsub : ∑ ρ ∈ otherPieriTerms μ, vPieriCoeff (remainder μ) ρ • P ρ =
+        ∑ κ ∈ words R s, (∑ ρ ∈ otherPieriTerms μ, vPieriCoeff (remainder μ) ρ * firstCoeff P a ρ κ) •
           mixedWord μ.size κ := by
       simp only [sum_smul]
       rw [sum_comm (s := words R s)]
       refine sum_congr rfl fun ρ hρ => ?_
-      obtain ⟨he, hl, hc⟩ := skipped_bounds hρ
+      obtain ⟨he, hl, hc⟩ := otherPieriTerms_bounds hρ
       have hle := ρ.length_le_size
       rw [ih ρ (by omega) (by omega) (by omega) (hc.trans hs), he, smul_sum]
       simp only [smul_smul]
-    unfold skipped at hsub
+    unfold otherPieriTerms at hsub
     rw [leading_expansion hP μ hR hs, hsub] at hv
     simp only [firstCoeff, sub_smul, sum_sub_distrib]
-    unfold skipped
+    unfold otherPieriTerms
     rw [hv, add_sub_cancel_left]
 
-/-- The coefficient of `mixedWord μ.size κ` in the expansion of
-`(−1)^|μ| J_μ`. Multiplying `firstCoeff` by the lower hook product
-`macC` converts the monic P to the integral form J. The sign accounts
-for the reversed hook convention in the endpoint calculation. Only the
-first input enters these coefficients. -/
+/-- The input weight w_{μ,κ} := (−1)^{|μ|} c_μ f_{μ,κ}, the coefficient of
+e_{|μ|−|κ|} g_κ in (−1)^{|μ|} J_μ. Here c_μ is the product of the lower hooks
+of μ (`SymFun.macC`), which converts P_μ to J_μ, and f_{μ,κ} is computed with
+bound |μ| − ℓ(μ) + 1. The sign matches the reversed hooks of the endpoint
+factor. -/
 def inputCoeff (P : YoungDiagram → SymFun QQt) (μ κ : YoungDiagram) : QQt :=
   (-1) ^ μ.size * macC macQ macT μ * firstCoeff P (μ.size - μ.length + 1) μ κ
 
-/-- For a nonempty μ, expand its signed integral Macdonald function as a
-sum over `words (μ.size − μ.length) (μ.colLen 1)`. Vertical Pieri gives
-a triangular recursion with leading coefficient one, and Macdonald
-duality supplies the horizontal words. The two bounds ensure each
-summand fits the same flow graph. This is the first-column expansion of
-`8ee4644:notes/bdd_first_column.md`, §§1–2, at the actual height of μ. -/
+/-- The first-column expansion. If P is a Macdonald family and μ is nonempty,
+then (−1)^{|μ|} J_μ = ∑_{κ ∈ W_{R,s}} w_{μ,κ} e_{|μ|−|κ|} g_κ with R = |μ| − ℓ(μ)
+and s = μ′₂. The bounds on κ make every term use the flow graph with R
+intermediate vertices and s levels. This is the expansion (1) of the note
+`bdd_first_column.md`, §1, on the unpushed branch `codex/bdd-circular-lattice`
+(commit `8ee4644`), at the actual height of the first column and with the
+small factors expanded in products of the g_m. -/
 theorem input_expansion (hP : IsMacdonaldP macQ macT P) {μ : YoungDiagram} (hm : 0 < μ.length) :
     ((-1 : QQt) ^ μ.size) • macJ macQ macT P μ =
       ∑ κ ∈ words (μ.size - μ.length) (μ.colLen 1), inputCoeff P μ κ • mixedWord μ.size κ := by

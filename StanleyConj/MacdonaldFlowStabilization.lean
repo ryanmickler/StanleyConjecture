@@ -1,13 +1,47 @@
 import StanleyConj.MacdonaldFlowResolution
 
 /-!
-# Adding a contractible pair to a graded free resolution
+# Adding contractible pairs to a graded free resolution
 
-For the flow resolution conjecture we need to keep track of individual basis
-labels, including on nonminimal resolutions. A new generator in degree d
-and a copy of the same refined weight in degree d+1 form a two-term complex
-with identity differential. This file implements the direct sum, including
-the polynomial maps inducing the differentials on every weight space.
+This module adds a direct summand 0 → A(−a) → A(−a) → 0, with identity
+differential, in homological degrees d + 1 and d, to a finite graded free
+resolution of ℂ[z_σ]/I, where A = ℂ[z_σ] and a is a weight. The result is again
+a resolution of ℂ[z_σ]/I (`MacdonaldFlow.FreeTerms.Pair.resolution`). Repeating
+this with labelled generators gives a resolution in which the generators with
+any label other than one chosen label c form any prescribed finite multisets of
+homological degrees and weights
+(`MacdonaldFlow.FreeTerms.prescribe_profiles`). This is the step of the reduction
+of the flow resolution conjecture (`MacdonaldFlow.Cone.FlowResolutionConjecture`,
+an open statement) that realizes prescribed generator lists in a single exact
+complex. The resolutions obtained are not minimal.
+
+## Notation
+
+* Free terms F, resolutions and weights are as in `MacdonaldFlowResolution`.
+* For free terms F, a homological degree d and a weight a, the *enlarged free
+  terms* (`MacdonaldFlow.FreeTerms.Pair.terms F d a`) are the free terms of F with
+  one more generator of shift a in degree d and one more in degree d + 1.
+* For a labelling L of the generators by a set B and b in B, the profile
+  (`MacdonaldFlow.FreeTerms.profile L b`) is the multiset of pairs (homological
+  degree, shift) of the generators with label b.
+
+## Main results
+
+* `MacdonaldFlow.FreeTerms.Pair.resolution`: the direct sum of a resolution with
+  the identity complex A(−a) → A(−a) in degrees d + 1 and d is a resolution of
+  the same quotient. The augmentation is zero on the new summand.
+* `MacdonaldFlow.FreeTerms.Pair.profile_label`: if the new generator in degree d
+  has label b and the new generator in degree d + 1 has label c, then the profile
+  at every label z ≠ c increases by (d, a) if z = b and is otherwise unchanged.
+* `MacdonaldFlow.FreeTerms.prescribe_profiles`: for every resolution, every
+  finite set B, every c in B and every family M of finite multisets indexed by B,
+  there are a resolution of the same quotient and a labelling of its generators
+  whose profile at each z ≠ c is M(z).
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §3, "Realizing the
+lists by a single exact complex", paragraph "Adding identity pairs".
 -/
 
 noncomputable section
@@ -20,15 +54,19 @@ variable {σ : Type} {w : σ → Weight} {I : Ideal (MvPolynomial σ ℂ)}
 
 namespace Pair
 
-/-- Original basis, then the lower and upper copies in degrees d and d+1. -/
+/-- The generators of the enlarged free term in degree i: the original generators,
+the new generator if i = d, and the new generator if i = d + 1. -/
 abbrev Index (F : FreeTerms) (d i : ℕ) :=
   Fin (F.rank i) ⊕ PLift (d = i) ⊕ PLift (d+1 = i)
 
-/-- Assign the same refined shift to both new generators. -/
+/-- The shifts of the enlarged free term: the original shifts, and the weight a for
+both new generators. -/
 def shift (F : FreeTerms) (d : ℕ) (a : Weight) (i : ℕ) : Index F d i → Weight :=
   Sum.elim (F.shift i) (fun _ => a)
 
-/-- The enlarged free modules in the numerical indexing of `FreeTerms`. -/
+/-- The enlarged free terms: one more generator of shift a in degree d and one more
+in degree d + 1, with the generators in each degree renumbered. The bound is the
+larger of the old bound and d + 2. -/
 abbrev terms (F : FreeTerms) (d : ℕ) (a : Weight) : FreeTerms where
   bound := max F.bound (d + 2)
   rank i := Fintype.card (Index F d i)
@@ -46,11 +84,15 @@ abbrev terms (F : FreeTerms) (d : ℕ) (a : Weight) : FreeTerms where
 
 variable (F : FreeTerms) (d : ℕ) (a : Weight)
 
-/-- The three components of a vector before reindexing the basis. -/
+/-- A vector of the enlarged free term in degree i, in three components: the
+original component, the component of the new generator in degree d (present only
+if i = d), and that of the new generator in degree d + 1 (present only if
+i = d + 1). -/
 abbrev Block (X Y : Type) (d i : ℕ) :=
   X × (PLift (d = i) → Y) × (PLift (d+1 = i) → Y)
 
-/-- The identification with the direct sum in each refined weight. -/
+/-- The linear isomorphism, in each weight γ, from the three-component vectors to
+the weight γ part of the enlarged free term in degree i. -/
 def join (w : σ → Weight) (i : ℕ) (γ : Weight) :
     Block (F.piece w i γ) (gradedPiece w (γ-a)) d i ≃ₗ[ℂ] (terms F d a).piece w i γ := by
   let c : Index F d i → Weight := shift F d a i
@@ -67,7 +109,8 @@ def join (w : σ → Weight) (i : ℕ) (γ : Weight) :
       map_smul' := fun r x => by funext j; rcases j with _ | _ | _ <;> rfl }
   exact e.trans (LinearEquiv.piCongrLeft' ℂ P (Fintype.equivFin _))
 
-/-- Reindex polynomial vectors by the same permutation as the graded pieces. -/
+/-- The same isomorphism for tuples of elements of a commutative ring S, before
+restricting to a weight. -/
 def raw (S : Type) [CommRing S] (i : ℕ) :
     Block (Fin (F.rank i) → S) S d i ≃ₗ[S] (Fin (Fintype.card (Index F d i)) → S) := by
   let e : Block (Fin (F.rank i) → S) S d i ≃ₗ[S] (Index F d i → S) :=
@@ -79,7 +122,9 @@ def raw (S : Type) [CommRing S] (i : ℕ) :
       map_smul' := fun r x => by funext j; rcases j with _ | _ | _ <;> rfl }
   exact e.trans (LinearEquiv.piCongrLeft' S (fun _ => S) (Fintype.equivFin _))
 
-/-- Forgetting the grading commutes with the direct sum identification. -/
+/-- Taking underlying tuples of polynomials commutes with the two
+isomorphisms `MacdonaldFlow.FreeTerms.Pair.join` and
+`MacdonaldFlow.FreeTerms.Pair.raw`. -/
 theorem coordinates_join (w : σ → Weight) (i : ℕ) (γ : Weight)
     (x : Block (F.piece w i γ) (gradedPiece w (γ-a)) d i) :
     coordinates w (join F d a w i γ x) = raw F d (MvPolynomial σ ℂ) i
@@ -100,16 +145,19 @@ section Maps
 variable {S X X' Y : Type} [CommRing S] [AddCommGroup X] [Module S X]
   [AddCommGroup X'] [Module S X'] [AddCommGroup Y] [Module S Y]
 
-/-- The differential acts as the old one on the original summand and takes
-the upper copy identically to the lower one. -/
+/-- The enlarged differential from degree i + 1 to degree i in three components:
+the old differential f on the original component, the identity from the new
+component in degree d + 1 to the new component in degree d, and zero
+otherwise. -/
 def step (d i : ℕ) (f : X' →ₗ[S] X) :
     Block X' Y d (i+1) →ₗ[S] Block X Y d i where
   toFun x := (f x.1, fun h => x.2.2 ⟨congrArg Nat.succ h.down⟩, 0)
   map_add' x y := by simp; rfl
   map_smul' r x := by simp; rfl
 
-/-- In the image of a differential, the lower copy is arbitrary and
-the upper copy is zero. -/
+/-- A vector lies in the image of the enlarged differential if and only if its
+original component lies in the image of f and its component in degree d + 1 is
+zero. The component in degree d is arbitrary. -/
 theorem mem_step (d i : ℕ) (f : X' →ₗ[S] X) (x : Block X Y d i) :
     x ∈ LinearMap.range (step d i f) ↔ x.1 ∈ LinearMap.range f ∧ x.2.2 = 0 := by
   constructor
@@ -119,8 +167,9 @@ theorem mem_step (d i : ℕ) (f : X' →ₗ[S] X) (x : Block X Y d i) :
     refine ⟨(y, 0, fun h => x.2.1 ⟨Nat.succ.inj h.down⟩), ?_⟩
     exact Prod.ext hy (Prod.ext rfl hz.symm)
 
-/-- In the kernel of a differential, the lower copy is free and the upper
-copy vanishes, in addition to the original kernel condition. -/
+/-- A vector lies in the kernel of the enlarged differential if and only if f
+vanishes on its original component and its component in degree d + 1 is
+zero. -/
 theorem step_eq_zero (d i : ℕ) (f : X' →ₗ[S] X) (x : Block X' Y d (i+1)) :
     step d i f x = 0 ↔ f x.1 = 0 ∧ x.2.2 = 0 := by
   constructor
@@ -134,19 +183,24 @@ end Maps
 
 variable {F} (D : Resolution w I F)
 
-/-- The block differential transported to the enlarged free terms. -/
+/-- The differential of the enlarged resolution in weight γ: the enlarged
+differential `MacdonaldFlow.FreeTerms.Pair.step` transported by the isomorphisms
+`MacdonaldFlow.FreeTerms.Pair.join`. -/
 def diff (i : ℕ) (γ : Weight) :
     (terms F d a).piece w (i+1) γ →ₗ[ℂ] (terms F d a).piece w i γ :=
   (join F d a w i γ).toLinearMap ∘ₗ step d i (D.d i γ) ∘ₗ
     (join F d a w (i+1) γ).symm.toLinearMap
 
-/-- In block coordinates the new differential has one identity block. -/
+/-- In three-component coordinates the new differential is
+`MacdonaldFlow.FreeTerms.Pair.step` applied to the old differential. -/
 theorem diff_join (i : ℕ) (γ : Weight)
     (x : Block (F.piece w (i+1) γ) (gradedPiece w (γ-a)) d (i+1)) :
     diff d a D i γ (join F d a w (i+1) γ x) = join F d a w i γ (step d i (D.d i γ) x) := by
   simp [diff]
 
-/-- The image of the transported differential in block coordinates. -/
+/-- A vector lies in the image of the new differential if and only if its original
+component lies in the image of the old differential and its component in degree
+d + 1 is zero. -/
 theorem mem_diff (i : ℕ) (γ : Weight)
     (x : Block (F.piece w i γ) (gradedPiece w (γ-a)) d i) :
     join F d a w i γ x ∈ LinearMap.range (diff d a D i γ) ↔
@@ -160,8 +214,9 @@ theorem mem_diff (i : ℕ) (γ : Weight)
   · rintro ⟨z, rfl⟩
     exact ⟨_, diff_join d a D i γ z⟩
 
-/-- Direct sum with the shifted two-term identity complex. The augmentation
-is zero on the new summand, including when the lower copy lies in degree zero. -/
+/-- The direct sum of a resolution of ℂ[z_σ]/I with the identity complex
+A(−a) → A(−a) in degrees d + 1 and d is a resolution of ℂ[z_σ]/I. The
+augmentation is zero on the new summand, also when d = 0. -/
 def resolution : Resolution w I (terms F d a) where
   aug γ := D.aug γ ∘ₗ LinearMap.fst ℂ _ _ ∘ₗ (join F d a w 0 γ).symm.toLinearMap
   d := diff d a D
@@ -202,12 +257,14 @@ end Pair
 
 variable {B : Type} [DecidableEq B] {F : FreeTerms}
 
-/-- The multiset over a label records degrees and refined shifts, with no
-alternating signs or cancellation. -/
+/-- The profile of a label b: the multiset of pairs (homological degree, shift)
+of the generators with label b. It has no signs, and nothing cancels. -/
 def profile (L : F.Generator → B) (b : B) : Multiset (ℕ × Weight) :=
   (F.generators.filter fun g => L g = b).val.map fun g => (g.1, F.shift g.1 g.2)
 
-/-- Counting labelled generators term by term, allowing trailing zero ranks. -/
+/-- For every N at least the bound of F, the profile of b is the sum over degrees
+i < N and generators j in degree i with label b of the singleton
+{(i, shift of j)}. -/
 theorem profile_eq_sum (L : F.Generator → B) (b : B) {N : ℕ} (h : F.bound ≤ N) :
     profile L b = ∑ i ∈ range N, ∑ j : Fin (F.rank i),
       if L ⟨i,j⟩ = b then ({(i, F.shift i j)} : Multiset (ℕ × Weight)) else 0 := by
@@ -224,16 +281,17 @@ theorem profile_eq_sum (L : F.Generator → B) (b : B) {N : ℕ} (h : F.bound �
     infer_instance
   rw [Fintype.sum_empty]
 
-/-- Place the lower generator at b and the upper copy at the distinguished
-label c. The old generators keep their labels. -/
+/-- The labelling of the enlarged free terms: the old generators keep their labels
+from L, the new generator in degree d has label b and the new generator in
+degree d + 1 has label c. -/
 def Pair.label (L : F.Generator → B) (b c : B) (d : ℕ) (a : Weight) :
     (Pair.terms F d a).Generator → B := fun g =>
   Sum.elim (fun j => L ⟨g.1,j⟩) (Sum.elim (fun _ => b) (fun _ => c))
     ((Fintype.equivFin (Pair.Index F d g.1)).symm g.2)
 
-/-- Away from the distinguished label there is only the contribution of
-the lower generator. This is an equality of multisets, before taking Euler
-characters. -/
+/-- For every label z ≠ c, the profile of z for the enlarged labelling is the
+profile of z for L plus {(d, a)} if b = z. This is an equality of multisets, not
+of alternating sums. -/
 theorem Pair.profile_label (L : F.Generator → B) (b c : B) (d : ℕ) (a : Weight)
     {z : B} (hz : z ≠ c) :
     profile (Pair.label L b c d a) z = profile L z +
@@ -260,7 +318,10 @@ theorem Pair.profile_label (L : F.Generator → B) (b c : B) (d : ℕ) (a : Weig
     simp [h]
     rfl
 
-/-- Add a prescribed list at b, with all compensating copies placed at c. -/
+/-- For a resolution with a labelling L, labels b and c, and a finite multiset M
+of pairs (degree, weight), there are a resolution of the same quotient and a
+labelling whose profile at each z ≠ c is the profile for L plus M if z = b. In
+the proof, the added generators in the degrees one higher have label c. -/
 private theorem add_profile (D : Resolution w I F) (L : F.Generator → B) (b c : B)
     (M : Multiset (ℕ × Weight)) :
     ∃ (G : FreeTerms) (L' : G.Generator → B), Nonempty (Resolution w I G) ∧
@@ -276,9 +337,13 @@ private theorem add_profile (D : Resolution w I F) (L : F.Generator → B) (b c 
     · simp only [he, ↓reduceIte, Prod.mk.eta, add_comm M, Multiset.singleton_add]
     · simp [he]
 
-/-- Starting with any finite graded free resolution, prescribe the generator
-multisets over every label except c. All old generators and the upper copy
-of every contractible pair are assigned to c. -/
+/-- Let D be a finite graded free resolution of ℂ[z_σ]/I, B a finite set of labels,
+c in B and M a family of finite multisets of pairs (degree, weight) indexed by B.
+Then there are free terms G, a resolution of ℂ[z_σ]/I with free terms G and a
+labelling of the generators of G whose profile at every z ≠ c is M(z). The
+statement says nothing about the generators with label c. In the proof, these
+are all generators of D and the generators in the degrees one higher of the
+added pairs. -/
 theorem prescribe_profiles [Fintype B] (D : Resolution w I F)
     (c : B) (M : B → Multiset (ℕ × Weight)) :
     ∃ (G : FreeTerms) (L : G.Generator → B), Nonempty (Resolution w I G) ∧

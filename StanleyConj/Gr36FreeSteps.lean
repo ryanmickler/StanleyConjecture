@@ -1,12 +1,36 @@
 import StanleyConj.Gr36Lift
 
 /-!
-# Finite multigraded free resolutions from pairs
+# Graded free resolutions of bounded length from lists of pair leads
 
-At each step one can prescribe any covering list of pair leads. The lifts
-are constructed by homogeneous division. Taking all pairs gives a finite
-resolution without a certificate. The number of columns over any one
-leading position strictly decreases, which supplies the termination bound.
+This module repeats the lifting of `Gr36Lift` to construct graded free resolutions of submodules
+of a free module over K[x], with a bound on their length. It is the general part of the length
+bound in `notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §2 (the paragraph on
+the slot table, from "From that step on, all pairs are used"). The notation is that of
+`Gr36Schreyer` and `Gr36Lift`.
+
+**Notation.**
+* The submodule M of the free module with basis shifts b has a *graded free resolution by n
+  finite free modules* (`Gr36.Schreyer.FreeSteps w n b M`) when M is the image of a homogeneous
+  matrix from a finite free module G_1, the kernel of that matrix is the image of a homogeneous
+  matrix from G_2, and so on, and the kernel of the n-th matrix is zero. Ranks may be zero, so n
+  is an upper bound for the length.
+* A *pair list* (`PairList`) for leading terms l is a family of pair leads of l that covers all
+  pairs. Redundant pair leads may be left out.
+* The leading terms l are *bounded by n* (`Bounded l n`) when at most n of the l_i lie in any one
+  position.
+
+**Main results.**
+* `Gr36.Schreyer.IsGroebnerBasis.lift_list`: for every pair list m, there are homogeneous relations f_k
+  with leading terms m_k such that the image of f is the kernel of g, and the m_k form a Gröbner
+  basis of the image of f for the Schreyer order.
+* `Gr36.Schreyer.Bounded.next`: if at most n + 1 leading terms lie in each position, then the
+  pair leads of all pairs have at most n in each position.
+* `Gr36.Schreyer.IsGroebnerBasis.freeSteps`: homogeneous columns whose leading terms form a Gröbner basis,
+  with at most n in each position, give a graded free resolution of the image by n finite free
+  modules. Nothing is claimed about minimality.
+
+**Sources.** `plucker_resolution.md`, §2. The proofs use no external input.
 -/
 
 noncomputable section
@@ -16,10 +40,11 @@ namespace Gr36.Schreyer
 
 variable {σ I J L Γ K W : Type} [Field K] [AddCommMonoid W]
 
-/-- A resolution of a submodule by n finite free polynomial modules with
-specified target shifts. The image of each homogeneous matrix must be
-exactly the preceding kernel. At the last stage the kernel must be zero.
-Zero ranks are allowed. -/
+/-- The submodule M of the free module with shifts b has a graded free resolution by n finite
+free modules. For n = 0 this means M = 0. For n + 1 it means that there are a finite index type
+I, columns g_i and shifts a_i such that each g_i is homogeneous of weight a_i, the image of g is
+M, and the kernel of g satisfies the condition for n with the shifts a. Zero ranks are
+allowed. -/
 def FreeSteps (w : σ → W) : ℕ → {J : Type} → (J → W) →
     Submodule (MvPolynomial σ K) (J → MvPolynomial σ K) → Prop
   | 0, _, _, M => M = ⊥
@@ -31,21 +56,23 @@ variable [LinearOrder Γ] [WellFoundedLT Γ] [Fintype I] [LinearOrder I] [Fintyp
   {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
   {w : σ → W} {b : J → W} {l : I → Term σ J}
 
-/-- A list of next leads is allowed to omit redundant multiples. Each
-listed term comes from a pair and every pair has a divisor on the list. -/
+/-- The terms m_k form a pair list for l: they cover the pairs for l (`Covers`), and each m_k is
+the pair lead of some i < j with l_i and l_j in the same position. -/
 def PairList (l : I → Term σ J) (m : L → Term σ I) : Prop :=
   Covers l m ∧ ∀ k, ∃ i j, i < j ∧ (l i).1 = (l j).1 ∧ m k = pairLead l i j
 
-/-- Any prescribed covering list of pairs lifts to a homogeneous Gröbner
-basis of the actual polynomial kernel. -/
-theorem IsBasis.lift_list [Fintype L] (hb : IsBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
+/-- Lifting a pair list. Let the columns g_i be homogeneous with leading terms l_i forming a
+Gröbner basis, and let m be a pair list for l. Then there are columns f_k such that the image of
+f is the kernel of g, each f_k has leading term m_k in the Schreyer order and is homogeneous of
+the weight of m_k, and the m_k form a Gröbner basis of the image of f. -/
+theorem IsGroebnerBasis.lift_list [Fintype L] (hb : IsGroebnerBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
     (hw : ∀ i, Pure w b (shifts w b l i) (g i))
     {m : L → Term σ I} (hm : PairList l m) :
     ∃ f : L → I → MvPolynomial σ K,
       LinearMap.range (matrix f) = LinearMap.ker (matrix g) ∧
       (∀ k, Leads (induced o l) (f k) (m k)) ∧
       (∀ k, Pure w (shifts w b l) (shifts w (shifts w b l) m k) (f k)) ∧
-      IsBasis (induced o l) f m := by
+      IsGroebnerBasis (induced o l) f m := by
   have h (k : L) : ∃ v, matrix g v = 0 ∧ Leads (induced o l) v (m k) ∧
       Pure w (shifts w b l) (shifts w (shifts w b l) m k) v := by
     obtain ⟨i,j,hij,he,hk⟩ := hm.2 k
@@ -62,28 +89,31 @@ theorem IsBasis.lift_list [Fintype L] (hb : IsBasis o g l) (hg : ∀ i, Leads o 
   obtain ⟨k, hk, hk'⟩ := hm.1 i t.1 hi hpos
   exact ⟨k, hk, hk'.trans hd⟩
 
-/-- All pairs ordered by index with coincident leading positions. -/
+/-- The pairs (i, j) with i < j whose leading terms l_i and l_j lie in the same position. -/
 abbrev Pairs (l : I → Term σ J) :=
   {p : I × I // p.1 < p.2 ∧ (l p.1).1 = (l p.2).1}
 
-/-- The corresponding list of lcm quotients. -/
+/-- The family of pair leads (j, lcm(l_i, l_j)/l_j), indexed by the pairs (i, j) of
+`Pairs l`. -/
 def allLeads (l : I → Term σ J) (p : Pairs l) := pairLead l p.val.1 p.val.2
 
 omit [Fintype I] [Fintype J] in
-/-- Taking all pairs satisfies both conditions on the list. -/
+/-- The pair leads of all pairs form a pair list. -/
 theorem allLeads_pairList (l : I → Term σ J) : PairList l (allLeads l) :=
   ⟨fun i j hij he => ⟨⟨(i,j),hij,he⟩,rfl,le_rfl⟩,
     fun p => ⟨p.val.1,p.val.2,p.property.1,p.property.2,rfl⟩⟩
 
-/-- The maximum allowed number of leads in each position. -/
+/-- At most n of the leading terms l_i lie in any one position j. -/
 def Bounded [DecidableEq J] (l : I → Term σ J) (n : ℕ) : Prop :=
   ∀ j : J, (univ.filter fun i => (l i).1 = j).card ≤ n
 
 variable [DecidableEq J]
 
 omit [Fintype J] in
-/-- Over the later column j, each next lead specifies a distinct earlier
-column. This leaves out j in its own group of leads. -/
+/-- If at most n + 1 leading terms of l lie in each position, then at most n pair leads of all
+pairs lie over each index j. The pairs (i, j) over j have distinct earlier indices i, which lie
+among the at most n + 1 indices whose leading terms share the position of l_j and differ
+from j. -/
 theorem Bounded.next {n : ℕ} (hb : Bounded l (n+1)) :
     Bounded (allLeads l) n := by
   intro j
@@ -103,9 +133,11 @@ theorem Bounded.next {n : ℕ} (hb : Bounded l (n+1)) :
   · rw [card_erase_of_mem hj]
     exact Nat.sub_le_iff_le_add.mpr (hb _)
 
-/-- Construct a finite free resolution. The bound is a bound on the
-number of steps, without any minimality claim. -/
-theorem IsBasis.freeSteps {n : ℕ} (hb : IsBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
+/-- Let the columns g_i be homogeneous with leading terms forming a Gröbner basis, at most n in
+each position. Then the image of g has a graded free resolution by n finite free modules, the
+first of which is the source of g. Each step lifts all pairs by
+`IsGroebnerBasis.lift_list`, and `Bounded.next` lowers the bound by one. No minimality is claimed. -/
+theorem IsGroebnerBasis.freeSteps {n : ℕ} (hb : IsGroebnerBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
     (hw : ∀ i, Pure w b (shifts w b l i) (g i)) (hn : Bounded l n) :
     FreeSteps w n b (LinearMap.range (matrix g)) := by
   induction n generalizing I J Γ with

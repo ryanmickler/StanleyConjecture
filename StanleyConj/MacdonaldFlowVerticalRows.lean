@@ -1,13 +1,51 @@
 import StanleyConj.MacdonaldFlowHorizontalStep
 
 /-!
-# Vertical Pieri on the fixed alphabet
+# The vertical Pieri coefficient on a fixed list of columns
 
-We use Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.
-(1995), VI (6.23), p. 340. Dividing by the change in the hook product
-leaves just the rows meeting the vertical strip. Indexing each such
-row by its new cell expresses the result as a product on the square
-array of column labels, including columns that have stopped growing.
+Let ν ⊆ ρ with ρ/ν a vertical strip, and let c be an increasing list of columns that contains
+every column of ρ/ν. This module writes the vertical Pieri coefficient ψ′_{ρ/ν}, divided by the
+change H_c(ρ)/H_c(ν) of the box factors in the columns of c, as a product over ordered pairs of
+positions in c (`MacdonaldFlow.Strip.Covers.vertical_square`). The factor of a pair (i, j) is
+the product, over the rows of the new cells in column c_j, of the change of the box factor of the
+cell in column c_i. It is one if c_i is to the right of c_j (`MacdonaldFlow.Strip.rowFactor_right`),
+and it is given by arms and legs otherwise (`MacdonaldFlow.Strip.rowFactor_diag`,
+`MacdonaldFlow.Strip.rowFactor_left`).
+`StanleyConj.MacdonaldFlowVerticalSegment` compares these factors with the residual strip product.
+
+## Main results
+
+* `MacdonaldFlow.Strip.Covers.vertical_coefficient`: ψ′_{ρ/ν} is the product of b_ρ(x)/b_ν(x)
+  over the cells x of ρ in the columns of c and in rows that do not meet ρ/ν.
+* `MacdonaldFlow.Strip.Covers.vertical_rows`: ψ′_{ρ/ν} · H_c(ν)/H_c(ρ) is the product of
+  b_ν(x)/b_ρ(x) over the cells x of ρ in the columns of c and in rows that meet ρ/ν.
+* `MacdonaldFlow.Strip.Covers.vertical_square`: the same quotient is ∏_{i,j} R(c_i, c_j), with the
+  row factor R (`MacdonaldFlow.Strip.rowFactor`).
+
+## Notation
+
+Columns and rows are numbered from zero (French notation), ρ_r is the length of row r and ρ′_j
+the height of column j of ρ. ρ/ν is a vertical strip if ρ_r ≤ ν_r + 1 for every row r. The
+new cells of column j are in the rows ν′_j ≤ r < ρ′_j.
+
+* b(a, l) := (1 − q^a t^{l+1})/(1 − q^{a+1} t^l) (`MacDual.bN`), and b_ρ(x) := b(a, l) for a
+  cell x of ρ with arm a and leg l, and b_ρ(x) := 1 if x is not in ρ (`SymFun.macBox`).
+* ψ′_{ρ/ν} is the coefficient of P_ρ in P_ν e_{|ρ|−|ν|} (Macdonald, *Symmetric Functions and Hall
+  Polynomials*, 2nd ed. (1995), VI (6.13), p. 336, and (6.24)(iv); `SymFun.vPieriCoeff`). Its cell
+  form VI (6.23), p. 340, is `UnionCorr.Hook21Mac.macdonald1995_vi_eq_6_23_psi_prime_cell_form`.
+* H_c(ρ) is the product of b_ρ(x) over the cells x of ρ in the columns of c
+  (`MacdonaldFlow.Strip.hooks`), and c covers the step from ν to ρ if every column of ρ/ν is in
+  c (`MacdonaldFlow.Strip.Covers`).
+* The row factor is R(i, j) := ∏_{ν′_j ≤ r < ρ′_j} b_ν(r, i)/b_ρ(r, i)
+  (`MacdonaldFlow.Strip.rowFactor`).
+
+## Sources
+
+Macdonald, VI (6.13), p. 336, and VI (6.23), p. 340. The note `bdd_shifts.md`, §4, on the unpushed
+branch `codex/bdd-circular-lattice` (commit `e8b6749`), treats the shift formula when λ/ν is a
+vertical strip. The proof is outlined in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section "The strip shift and the
+cone".
 -/
 
 noncomputable section
@@ -20,8 +58,9 @@ variable {n : ℕ} {ν lam σ ρ : YoungDiagram}
 
 variable {c : Fin n ↪o ℕ}
 
-/-- Multiply over the skew cells by increasing column index in a
-covering alphabet. Empty column intervals have product one. -/
+/-- If c covers the step from ν to ρ, a product over the cells of ρ/ν equals the product over
+the positions j of c and the rows ν′(c_j) ≤ r < ρ′(c_j) of the cell (r, c_j). A column of
+c that does not grow contributes an empty product. -/
 theorem Covers.prod_skew (hc : Covers c ν ρ) (f : ℕ × ℕ → QQt) :
     (∏ a ∈ skew ν ρ, f a) = ∏ j, ∏ r ∈ Ico (ν.colLen (c j)) (ρ.colLen (c j)), f (r,c j) := by
   rw [prod_finset_product_right _ (univ.image c) (fun j => Ico (ν.colLen j) (ρ.colLen j)) ?_,
@@ -30,8 +69,11 @@ theorem Covers.prod_skew (hc : Covers c ν ρ) (f : ℕ × ℕ → QQt) :
   simp only [mem_skew_col, mem_image, mem_univ, true_and, mem_Ico]
   exact ⟨fun h => ⟨hc j (h.1.trans_lt h.2), h⟩, And.right⟩
 
-/-- The ratio of the box factors on rows missed by the strip gives
-the vertical Pieri coefficient. Extra unchanged columns contribute one. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let c cover the step from ν to ρ. Then ψ′_{ρ/ν}
+is the product of b_ρ(x)/b_ν(x) over the cells x of ρ in the columns of c and in rows that do
+not meet ρ/ν. This is the cell form of Macdonald VI (6.23). A cell in a column of c that does
+not grow and in a row that does not meet ρ/ν has the same arm and leg in ν and ρ, so it
+contributes one. -/
 theorem Covers.vertical_coefficient (hc : Covers c ν ρ) (h : ν ≤ ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     vPieriCoeff ν ρ =
@@ -55,7 +97,9 @@ theorem Covers.vertical_coefficient (hc : Covers c ν ρ) (h : ν ≤ ρ)
     rw [macBox_eq hm, macBox_eq (h hm)]
     simp only [arm, leg, e, e', div_self (bN_ne_zero _ _)]
 
-/-- The complementary factors come from the rows that meet the strip. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let c cover the step from ν to ρ. Then
+ψ′_{ρ/ν} · H_c(ν)/H_c(ρ) is the product of b_ν(x)/b_ρ(x) over the cells x of ρ in the columns
+of c and in rows that meet ρ/ν. -/
 theorem Covers.vertical_rows (hc : Covers c ν ρ) (h : ν ≤ ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     vPieriCoeff ν ρ * (hooks c ν / hooks c ρ) =
@@ -71,8 +115,10 @@ theorem Covers.vertical_rows (hc : Covers c ν ρ) (h : ν ≤ ρ)
     mul_assoc, inv_mul_cancel₀ hn, mul_one, ← prod_inv_distrib]
   simp only [inv_div]
 
-/-- In a vertical strip a changed row has a unique skew cell. A fixed
-column beyond that cell has both box factors equal to one. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let i be a column. The product of
+b_ν(r, i)/b_ρ(r, i) over the rows r < ρ′_i that meet ρ/ν equals the product over the cells x
+of ρ/ν of b_ν(r_x, i)/b_ρ(r_x, i), where r_x is the row of x. A row that meets the strip has
+exactly one new cell, and a row r ≥ ρ′_i gives the factor one. -/
 theorem vertical_row_product (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) (i : ℕ) :
     (∏ r ∈ range (ρ.colLen i) with ν.rowLen r < ρ.rowLen r,
       macBox ν (r,i) / macBox ρ (r,i)) =
@@ -92,12 +138,15 @@ theorem vertical_row_product (h : ν ≤ ρ) (hv : ∀ r, ρ.rowLen r ≤ ν.row
     have hm : (a.1,i) ∉ ρ := fun he => hn (mem_filter.mpr ⟨ha,mem_iff_lt_colLen.mp he⟩)
     rw [macBox_of_not_mem hm, macBox_of_not_mem (fun he => hm (h he)), div_one]
 
-/-- Row factor on column i for the new cells in column j. -/
+/-- The row factor R(i, j) := ∏_{ν′_j ≤ r < ρ′_j} b_ν(r, i)/b_ρ(r, i): the change of the box
+factor in column i over the rows of the new cells of column j. -/
 def rowFactor (ν ρ : YoungDiagram) (i j : ℕ) : QQt :=
   ∏ r ∈ Ico (ν.colLen j) (ρ.colLen j), macBox ν (r,i) / macBox ρ (r,i)
 
-/-- The vertical coefficient divided by the hook change is indexed by
-all ordered pairs of letters, including equal letters. -/
+/-- Let ν ⊆ ρ with ρ/ν a vertical strip, and let c cover the step from ν to ρ. Then
+ψ′_{ρ/ν} · H_c(ν)/H_c(ρ) = ∏_i ∏_j R(c_i, c_j), a product over all ordered pairs of positions in
+c, including i = j. Each row that meets the strip is indexed by its new cell, which lies in a
+column of c. -/
 theorem Covers.vertical_square (hc : Covers c ν ρ) (h : ν ≤ ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     vPieriCoeff ν ρ * (hooks c ν / hooks c ρ) =
@@ -111,7 +160,8 @@ theorem Covers.vertical_square (hc : Covers c ν ρ) (h : ν ≤ ρ)
   rintro ⟨r,j⟩
   simp only [mem_filter, mem_cells, mem_iff_lt_colLen, mem_range, and_assoc, and_left_comm]
 
-/-- Only columns up to the newly added cell can contribute on its row. -/
+/-- Let ρ/ν be a vertical strip and i < j. Then R(j, i) = 1. In a row of a new cell of column
+i, that cell is the last cell of the row in ρ, so the cell in column j is in neither diagram. -/
 theorem rowFactor_right (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
     {i j : ℕ} (hij : i < j) : rowFactor ν ρ j i = 1 := by
   refine prod_eq_one fun r hr => ?_
@@ -121,8 +171,8 @@ theorem rowFactor_right (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
   have h2 : (r,j) ∉ ρ := fun h => by have := mem_iff_lt_rowLen.mp h; omega
   rw [macBox_of_not_mem h1, macBox_of_not_mem h2, div_one]
 
-/-- The height of a column in the vertical extension is bounded by
-the old height of every column strictly to its left. -/
+/-- Let ρ/ν be a vertical strip and i < j. Then ρ′_j ≤ ν′_i: every cell of ρ in column j has
+a cell of ν to its left in column i. -/
 theorem vertical_bound (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
     {i j : ℕ} (hij : i < j) : ρ.colLen j ≤ ν.colLen i := by
   by_contra! he
@@ -132,7 +182,8 @@ theorem vertical_bound (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
   have hl : (ν.colLen i,i) ∈ ν := mem_iff_lt_rowLen.mpr (by omega)
   exact lt_irrefl _ (mem_iff_lt_colLen.mp hl)
 
-/-- At a new cell, only the new diagram contributes a box factor. -/
+/-- Let ρ/ν be a vertical strip. Then R(j, j) = ∏_{ν′_j ≤ r < ρ′_j} b(0, ρ′_j − r − 1)⁻¹. The
+new cell (r, j) is not in ν, and in ρ it has arm zero and leg ρ′_j − r − 1. -/
 theorem rowFactor_diag (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) (j : ℕ) :
     rowFactor ν ρ j j =
       ∏ r ∈ Ico (ν.colLen j) (ρ.colLen j), (bN 0 (ρ.colLen j - r - 1))⁻¹ := by
@@ -143,8 +194,10 @@ theorem rowFactor_diag (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) (j : ℕ) :
   rw [macBox_of_not_mem (mem_skew.mp hm).2, macBox_eq (mem_skew.mp hm).1, one_div]
   simp only [arm, leg, show ρ.rowLen r - j - 1 = 0 by omega]
 
-/-- The two arms differ by one to the left of the added cell.
-The leg of the new box factor uses the final column height. -/
+/-- Let ρ/ν be a vertical strip and i < j. Then
+R(i, j) = ∏_{ν′_j ≤ r < ρ′_j} b(j − i − 1, ν′_i − r − 1)/b(j − i, ρ′_i − r − 1). In the row r of
+a new cell of column j, the cell (r, i) has arm j − i − 1 and leg ν′_i − r − 1 in ν, and arm
+j − i and leg ρ′_i − r − 1 in ρ. -/
 theorem rowFactor_left (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1)
     {i j : ℕ} (hij : i < j) :
     rowFactor ν ρ i j =

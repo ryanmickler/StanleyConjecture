@@ -1,15 +1,51 @@
 import Mathlib
 
 /-!
-# Capacitated return tables
+# Return tables with a common capacity
 
-The cut inequalities in *Checking the projected polytope and computing
-Macdonald pairings*, `notes/bdd_flow_examples.md` at `99aefe1`, §1,
-Proposition 1, are sufficient for the existence of a real return table.
-Here we prove the table criterion directly by minimizing the sum of squared
-margin errors. At a minimum, the rows with a deficit and columns with a
-surplus determine a saturated cut, contradicting the cut inequality unless
-all margins are correct. The argument also works for rectangular tables.
+This module proves the cut criterion for a real table with prescribed row and column sums
+and entries bounded by a common capacity, `MacdonaldFlow.Table.exists_iff`. In the
+construction of the flow polytope of a triple this criterion replaces the return edges by
+inequalities on the forward coordinates. `MacdonaldFlow.mem_polytope_iff_cuts` in
+`MacdonaldFlowCuts` applies it.
+
+**Objects.** Fix finite index sets I of rows and J of columns and a real number s, the
+common capacity. A table is a function f : I × J → ℝ. Its row sums are
+rowᵢ(f) := ∑_j f(i, j) (`MacdonaldFlow.Table.row f i`) and its column sums are
+col_j(f) := ∑_i f(i, j) (`MacdonaldFlow.Table.col f j`). The set 𝒯_s
+(`MacdonaldFlow.Table.tables I J s`) consists of the tables with every entry in the interval
+[0, s]. For prescribed row sums r : I → ℝ and column sums c : J → ℝ, the cut inequality for a
+set A of rows and a set B of columns is
+
+  ∑_{i ∈ A} rᵢ − ∑_{j ∈ B} cⱼ ≤ s · |A| · (|J| − |B|).
+
+The proposition `MacdonaldFlow.Table.Cuts s r c` says that these inequalities hold for all A
+and B.
+
+In the flow polytope of a triple, I and J are the n sinks and the n sources, r and c are
+the sink and source margins of a forward flow, and a table in 𝒯_s is a **return table**. It
+sends the flow back from the sinks to the sources along n² return edges of capacity s and so
+completes the forward flow to a circulation.
+
+**Main result.** `MacdonaldFlow.Table.exists_iff`: if s ≥ 0, a table in 𝒯_s with row sums r
+and column sums c exists if and only if r and c have the same total and the cut inequalities
+hold. The two index sets may have different sizes.
+
+**Proof.** Necessity is `MacdonaldFlow.Table.cuts_of_mem`. For sufficiency take a table in
+the compact set 𝒯_s that minimizes the sum of the squared differences between its margins and
+r and c. Let A be the set of rows whose sum is below its target and B
+the set of columns whose sum is above its target. At the minimum every entry in A × Bᶜ
+equals s and every entry in Aᶜ × B is zero, so the margins of the table attain equality
+in the cut bound for (A, B). The cut inequality for r and c then shows that A and B are
+empty, and equal totals give equality of all margins. The proof does not use the
+max-flow min-cut theorem.
+
+**Sources.** The cut inequalities are Proposition 1 of the note *Checking the projected
+polytope and computing Macdonald pairings*, `bdd_flow_examples.md`, §1, on the unpushed
+branch `codex/bdd-circular-lattice` (commit `99aefe1`). That note proves sufficiency by
+max-flow min-cut. On this branch the return table is defined in
+`notes/inprogress/macdonald_flow_polytope/flow_polytopes_and_positivity.md`, §1,
+"The three sets of data".
 -/
 
 noncomputable section
@@ -20,18 +56,23 @@ namespace MacdonaldFlow.Table
 
 variable {I J : Type} [Fintype I] [Fintype J]
 
-/-- The return flow sent by a row. -/
+/-- The row sum rowᵢ(f) := ∑_j f(i, j) of a table f. In a return table this is the flow returned
+from sink i. -/
 def row (f : I × J → ℝ) (i : I) := ∑ j, f (i, j)
 
-/-- The return flow received by a column. -/
+/-- The column sum col_j(f) := ∑_i f(i, j) of a table f. In a return table this is the flow
+returned to source j. -/
 def col (f : I × J → ℝ) (j : J) := ∑ i, f (i, j)
 
-/-- A table with entries between zero and the common capacity s. -/
+/-- The set 𝒯_s of tables I × J → ℝ with every entry in the interval [0, s]. -/
 def tables (I J : Type) (s : ℝ) : Set (I × J → ℝ) :=
   Set.Icc 0 (fun _ => s)
 
-/-- The cut inequalities for a table with prescribed row sums r and column
-sums c. The cut sends flow from A into the complement of B. -/
+/-- The cut inequalities for prescribed row sums r and column sums c with capacity s:
+for every set A of rows and every set B of columns,
+∑_{i ∈ A} rᵢ − ∑_{j ∈ B} cⱼ ≤ s · |A| · (|J| − |B|). The right side is the total capacity
+of the rectangle A × Bᶜ, through which the rows in A must send everything that the columns
+in B do not receive. -/
 def Cuts (s : ℝ) (r : I → ℝ) (c : J → ℝ) : Prop :=
   ∀ (A : Finset I) (B : Finset J),
     ∑ i ∈ A, r i - ∑ j ∈ B, c j ≤ s * A.card * (Fintype.card J - (B.card : ℝ))
@@ -39,7 +80,9 @@ def Cuts (s : ℝ) (r : I → ℝ) (c : J → ℝ) : Prop :=
 variable [DecidableEq I] [DecidableEq J]
 variable {s : ℝ} {f : I × J → ℝ}
 
-/-- Subtracting margin sums cancels the rectangle A × B. -/
+/-- For any table f and sets A of rows and B of columns, the sum of the row sums over A
+minus the sum of the column sums over B equals the total of f on A × Bᶜ minus its total on
+Aᶜ × B. The entries in A × B cancel. -/
 private lemma cut_identity (f : I × J → ℝ) (A : Finset I) (B : Finset J) :
     ∑ i ∈ A, row f i - ∑ j ∈ B, col f j =
       ∑ i ∈ A, ∑ j ∈ Bᶜ, f (i, j) - ∑ i ∈ Aᶜ, ∑ j ∈ B, f (i, j) := by
@@ -55,24 +98,27 @@ private lemma cut_identity (f : I × J → ℝ) (A : Finset I) (B : Finset J) :
   ring
 
 omit [Fintype I] [DecidableEq I] in
-/-- The full capacity of the rectangle from A to the complement of B. -/
+/-- The constant s summed over the rectangle A × Bᶜ equals s · |A| · (|J| − |B|). -/
 private lemma rectangle (s : ℝ) (A : Finset I) (B : Finset J) :
     ∑ _i ∈ A, ∑ _j ∈ Bᶜ, s = s * A.card * (Fintype.card J - (B.card : ℝ)) := by
   simp only [sum_const, nsmul_eq_mul, card_compl, Nat.cast_sub (card_le_univ B)]
   ring
 
-/-- Every bounded nonnegative table satisfies the cut inequalities. -/
+/-- Necessity of the cut inequalities: the row and column sums of a table with entries in
+[0, s] satisfy the cut inequalities with capacity s. -/
 theorem cuts_of_mem (hf : f ∈ tables I J s) : Cuts s (row f) (col f) := by
   intro A B
   rw [cut_identity, ← rectangle]
   exact (sub_le_self _ (sum_nonneg fun i _ => sum_nonneg fun j _ => hf.1 (i, j))).trans
     (sum_le_sum fun i _ => sum_le_sum fun j _ => hf.2 (i, j))
 
-/-- The total squared error between the actual and requested margins. -/
+/-- The total squared error of a table f against prescribed row sums r and column sums c:
+∑_i (rᵢ − rowᵢ(f))² + ∑_j (cⱼ − col_j(f))². -/
 private def error (r : I → ℝ) (c : J → ℝ) (f : I × J → ℝ) : ℝ :=
   ∑ i, (r i - row f i)^2 + ∑ j, (c j - col f j)^2
 
-/-- Changing one coordinate in a sum of squares changes just its summand. -/
+/-- Subtracting t from the i-th coordinate of a vector v changes the sum of squares by
+t² − 2 t vᵢ. -/
 private lemma change_square (v : I → ℝ) (i : I) (t : ℝ) :
     ∑ k, (v k - if k = i then t else 0)^2 = ∑ k, (v k)^2 + t^2 - 2 * t * v i := by
   have h (k : I) : (v k - if k = i then t else 0)^2 =
@@ -86,8 +132,9 @@ private lemma change_square (v : I → ℝ) (i : I) (t : ℝ) :
 
 variable {r : I → ℝ} {c : J → ℝ}
 
-/-- At a minimum, a permitted increment t at (i,j) cannot decrease the error.
-The resulting inequality controls the sign of the sum of the two deficits. -/
+/-- Let f minimize the squared error over 𝒯_s. If adding t to the entry at (i, j) keeps it in
+[0, s], then t · (t − d) ≥ 0, where d is the sum of the row deficit rᵢ − rowᵢ(f) and the
+column deficit cⱼ − col_j(f). -/
 private lemma perturb_entry (hf : f ∈ tables I J s)
     (hmin : ∀ g ∈ tables I J s, error r c f ≤ error r c g)
     (i : I) (j : J) (t : ℝ) (ht : f (i, j) + t ∈ Set.Icc 0 s) :
@@ -107,8 +154,9 @@ private lemma perturb_entry (hf : f ∈ tables I J s)
   rw [change_square (fun k => r k - row f k) i t, change_square (fun k => c k - col f k) j t] at h
   linarith
 
-/-- At a minimum, a positive combined deficit forces saturation and a negative
-one forces a zero entry. A sufficiently small change would otherwise help. -/
+/-- Let f minimize the squared error over 𝒯_s, and let d be the sum of the row deficit at i and
+the column deficit at j. If d > 0 then f(i, j) = s, and if d < 0 then f(i, j) = 0. Otherwise a
+small change of the entry would decrease the error. -/
 private lemma entry_at_min (hf : f ∈ tables I J s)
     (hmin : ∀ g ∈ tables I J s, error r c f ≤ error r c g) (i : I) (j : J) :
     let d := r i - row f i + (c j - col f j)
@@ -136,10 +184,12 @@ private lemma entry_at_min (hf : f ∈ tables I J s)
     exact (h t ⟨by linarith, by linarith⟩).not_gt
       (mul_neg_of_neg_of_pos ht (by linarith))
 
-/-- At the minimum take A to consist of rows below target and B of columns
-above target. Saturation forces equality in the cut bound for the actual
-margins. The requested cut bound therefore excludes every strict deficit
-in A and every strict surplus in B. -/
+/-- Let f minimize the squared error over 𝒯_s and assume that r and c satisfy the cut
+inequalities. Then rᵢ ≤ rowᵢ(f) for every row i and col_j(f) ≤ cⱼ for every column j. Take A to
+be the set of rows i with rowᵢ(f) < rᵢ and B the set of columns j with col_j(f) > cⱼ. By
+`entry_at_min` the entries of f are equal to s on A × Bᶜ and to 0 on Aᶜ × B, so the margins of
+f attain equality in the cut bound for (A, B). The cut inequality for r and c then shows that
+A and B are empty. -/
 private lemma margins_at_min (hf : f ∈ tables I J s)
     (hmin : ∀ g ∈ tables I J s, error r c f ≤ error r c g) (hc : Cuts s r c) :
     r ≤ row f ∧ col f ≤ c := by
@@ -176,8 +226,10 @@ private lemma margins_at_min (hf : f ∈ tables I J s)
     have hle := sum_le_sum fun i hi => (ha i hi).le
     linarith
 
-/-- For a nonnegative common capacity, equal totals and all cut inequalities
-are necessary and sufficient for a real table with the prescribed margins. -/
+/-- The cut criterion for return tables. Let s ≥ 0, and let r : I → ℝ and c : J → ℝ be
+prescribed row and column sums. A table with entries in [0, s], row sums r and column sums
+c exists if and only if ∑_i rᵢ = ∑_j cⱼ and the cut inequalities hold. The proof minimizes
+the squared margin error over the compact set of tables. -/
 theorem exists_iff (hs : 0 ≤ s) (r : I → ℝ) (c : J → ℝ) :
     (∃ f ∈ tables I J s, row f = r ∧ col f = c) ↔
       (∑ i, r i) = (∑ j, c j) ∧ Cuts s r c := by

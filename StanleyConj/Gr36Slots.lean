@@ -4,23 +4,52 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Pi
 
 /-!
-# Finite choices for a length-ten resolution of the Plücker cone
+# The slot table for a length-ten resolution of the Plücker cone
 
-The slots give the earlier indices used at the second differential. At
-the third we use all pairs of slots over a fixed generator except the
-last pair. The two checks below are over the twenty variable labels.
-All finite computations here are checked by the Lean kernel.
+This module contains the finite data and the two finite checks behind the bound of ten on the
+length of the resolution of the Plücker cone in `S6Gr36ConeResolution`. It is the slot table of
+`notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §2. It uses only the numbers
+0, …, 19 of the triples from `S6Gr36Quadrics`, not polynomials.
+
+**Data.**
+* The reordering ι (`Gr36.LengthTen.idx`) of the 35 straightening rules: position j of the
+  reordered list holds rule ι(j).
+* E(j) = (a, b) (`Gr36.LengthTen.edge j`) is the incomparable pair of triple numbers of the rule
+  at position j, so that the leading monomial of the reordered column j is p_a p_b.
+  `Gr36.LengthTen.edge_eq` in `S6Gr36ConeResolution` proves that E(j) is the incomparable pair of
+  rule ι(j) (`Gr36.lhs`).
+* Row j of the slot table (`Gr36.LengthTen.prev j`) has ten slots numbered 0, …, 9, with entries
+  P(j, k). A slot k with P(j, k) < j selects the earlier column P(j, k), and the value j marks an
+  unused slot. The selected pairs of columns give the leading terms of the second matrix of the
+  resolution.
+* The containment check C(a; i, j, k) (`Gr36.LengthTen.inside a i j k`) tests whether both
+  triples of E(a) occur among the triples of E(i), E(j) and E(k). Since the leading monomials are
+  products of two distinct variables, this says that the leading monomial of column a divides the
+  least common multiple of those of columns i, j and k.
+
+**Main results.** Both are finite checks evaluated by the Lean kernel.
+* `Gr36.LengthTen.first_pass`: for all positions i < j, some used slot of row j selects a column
+  whose leading monomial divides the least common multiple of those of i and j.
+* `Gr36.LengthTen.second_pass`: in each row j with slot 9 used, slot 7 is used, and the leading
+  monomial of its column divides the least common multiple of those of the columns in slots 8
+  and 9 and of column j.
+
+`Gr36LeadingTerms` turns these checks into the leading terms of the second and third matrices.
+
+**Sources.** `plucker_resolution.md`, §2.
 -/
 
-namespace Gr36.Short
+namespace Gr36.LengthTen
 
-/-- A permutation of the rows of the straightening table, chosen to limit
-the number of lcm quotients needed over each position. -/
+/-- The order ι of the 35 straightening rules used for the length bound: position j holds rule
+ι(j). It is a bijection (`Gr36.LengthTen.onto`). With this order, ten slots for each column
+suffice for `Gr36.LengthTen.first_pass`. -/
 def idx : Fin 35 → Fin 35 :=
   ![10, 16, 22, 32, 0, 33, 4, 17, 28, 15, 29, 34, 1, 9, 11, 5, 31,
     20, 30, 23, 27, 26, 8, 2, 3, 25, 24, 6, 18, 7, 14, 21, 19, 13, 12]
 
-/-- Leading pairs in the permuted order. -/
+/-- The incomparable pair E(j) of triple numbers of the rule at position j of the reordered list.
+`Gr36.LengthTen.edge_eq` proves that E(j) is the incomparable pair of rule ι(j). -/
 def edge : Fin 35 → Fin 20 × Fin 20 := ![
   (6, 7), (7, 11), (8, 16), (14, 16), (2, 4), (15, 16),
   (3, 7), (7, 12), (9, 16), (7, 10), (9, 17), (15, 17),
@@ -29,8 +58,8 @@ def edge : Fin 35 → Fin 20 × Fin 20 := ![
   (3, 5), (9, 12), (9, 11), (3, 11), (8, 10), (3, 13),
   (6, 16), (8, 13), (8, 11), (6, 13), (6, 11)]
 
-/-- In row j each entry strictly below j is a selected earlier divisor.
-The value j marks an unused slot. -/
+/-- The slot table: row j lists ten slots for column j, with entries P(j, k). An entry
+P(j, k) < j selects the earlier column P(j, k), and the entry j marks an unused slot. -/
 def prev : Fin 35 → Fin 10 → Fin 35 := ![
   ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   ![0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -68,25 +97,29 @@ def prev : Fin 35 → Fin 10 → Fin 35 := ![
   ![29, 0, 31, 21, 14, 18, 30, 4, 11, 33],
   ![27, 0, 32, 26, 14, 33, 30, 4, 11, 34]]
 
-/-- Membership of a variable in a leading pair. -/
+/-- The triple numbered v is one of the two triples of E(i). -/
 def hits (i : Fin 35) (v : Fin 20) : Bool := (edge i).1 == v || (edge i).2 == v
 
-/-- The pair a divides the least common multiple of the other three. -/
+/-- The check C(a; i, j, k): both triples of E(a) occur among the triples of E(i), E(j) and
+E(k). -/
 def inside (a i j k : Fin 35) : Bool :=
   let good := fun v => hits i v || hits j v || hits k v
   good (edge a).1 && good (edge a).2
 
-/-- Each generator occurs in the proposed order. -/
+/-- Every rule occurs in the reordered list: ι is surjective. -/
 theorem onto : Function.Surjective idx := by decide
 
 set_option maxHeartbeats 4000000 in
-/-- Every pair has a selected earlier divisor of its product. -/
+/-- For all positions i < j, some slot k of row j is used, P(j, k) < j, and both triples of
+E(P(j, k)) occur among those of E(i) and E(j). So a selected earlier column has a leading
+monomial dividing the least common multiple of those of columns i and j. -/
 theorem first_pass : ∀ j i, i < j → ∃ k,
     prev j k < j ∧ inside (prev j k) i j j = true := by decide +kernel
 
-/-- When all ten slots are used the pair of slots 8 and 9 is redundant.
-Slot 7 divides its product after taking the lcm quotients. -/
+/-- In every row j whose slot 9 is used, slot 7 is used, and both triples of E(P(j, 7)) occur
+among those of E(P(j, 8)), E(P(j, 9)) and E(j). This makes the pair of
+slots 8 and 9 of row j unnecessary for the third matrix (`Gr36.LengthTen.InsideLe.third_list`). -/
 theorem second_pass : ∀ j, prev j 9 < j → prev j 7 < j ∧
     inside (prev j 7) (prev j 8) (prev j 9) j = true := by decide
 
-end Gr36.Short
+end Gr36.LengthTen

@@ -2,15 +2,65 @@ import StanleyConj.MacdonaldStarProjection
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# A diagonal restriction with a residual cone
+# The restriction to a diagonal wall with a residual cone
 
-*Wall factorization on a single route triangulation*,
-`b0e09dd:notes/bdd_route_walls.md`, §1, equation (2).
-At a diagonal pivot the quotient consists of the diagonal window
-coordinates and the remaining margins subject to one inequality.
-A finite difference in each free coordinate extracts its window
-factor. The residual sum is the restriction to faces avoiding the
-free coordinates. The proof allows any constraint on the other margins.
+This module extracts the window factors at a diagonal pivot of the three-block board, where
+the projected cone is not an orthant, `MacdonaldFlow.Wall.Diagonal.diagonal_wall`. The free
+window coordinates give the usual factors, and the remaining sum is left as a sum over the
+faces of a coordinate section.
+
+**The diagonal pivot.** On the three-block board of `MacdonaldJointWall` (rows A, B, columns
+C, D, blocks AC, BC and BD), take the pivot A_i C_j in the block AC. In projected coordinates
+the window coordinates of AC are free. The margins r_B on B and c_D on D are subject to one
+inequality, ‖c_D‖₁ ≤ ‖r_B‖₁. Equation (2) of the source evaluates the restriction as
+η W^{AC} Γ(C_j B, D/C_j). Here W^{AC} is the product of Ω(v) := (1 − z v)/(1 − v), with
+z := 1 − η, over the values v of the window boxes of the pivot in AC; C_j B and D/C_j are the
+lists (C_j B_k)_k and (D_h/C_j)_h; and Γ(x, y) is the sum of η^{#supp r + #supp c} x^r y^c over
+the nonnegative integral vectors r, c with ‖r‖₁ ≥ ‖c‖₁.
+
+**Lean form.** The notation of `MacdonaldOpenCones` is used for rays ρ_e, supports supp a,
+indicators 𝟙_S and translations τ_m. Let I be a finite set of coordinates, D : (E → ℕ) → ℤ^I an
+additive map and δ_i the unit vector of ℤ^I at i. The support supp m of a margin m ∈ ℤ^I is
+the set of coordinates where m is positive (`MacdonaldFlow.Wall.Diagonal.support`). A map ∂
+from E to sets of coordinates is an incidence map for D (`MacdonaldFlow.Wall.Diagonal.Incidence`)
+if supp(D a) = ⋃_{e ∈ supp a} ∂e for every a. Write ∂S := ⋃_{e ∈ S} ∂e. If every ray is
+nonnegative, ∂e := supp ρ_e is an incidence map. For a set J of coordinates, the support
+weight w_J(T) of a set T of coordinates (`MacdonaldFlow.Wall.Diagonal.weight η J T`) is η^{|T|}
+if T is disjoint from J and 0 otherwise. For a family A of faces and a character χ, the
+restricted sum (`MacdonaldFlow.Wall.Diagonal.restricted`) is
+
+  Σ_J := ∑_{S ∈ A} w_J(∂S) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)).
+
+For A the star of a tiling of the lifted map, η Σ_∅ is the star sum with one factor η for each
+positive coordinate. For a larger J only the faces with ∂S disjoint from J contribute, which
+are the faces whose projected points vanish on J. A coordinate i is free
+(`MacdonaldFlow.Wall.Diagonal.Free`) if m_i ≥ 0 on the range of D and m − δ_i lies in the range
+exactly when m does and m_i > 0.
+
+**Main results.**
+
+* `MacdonaldFlow.Wall.Diagonal.split_free`: for a tiling A of D with incidence map ∂, a
+  character χ with χ(0) = 1 and χ(ρ_e) ≠ 1, and a set J of free coordinates with χ(δ_i) ≠ 1,
+  Σ_∅ = ∏_{i ∈ J} (1 + η χ(δ_i)/(1 − χ(δ_i))) · Σ_J.
+* `MacdonaldFlow.Wall.Diagonal.range_of_pairs`: if the unit vectors δ_i with i ∉ L and the sums
+  δ_i + δ_j with i ∈ L and j ∈ R lie in the range of D, with L and R disjoint, then every
+  nonnegative m with ∑_{i ∈ L} m_i ≤ ∑_{j ∈ R} m_j lies in the range.
+* `MacdonaldFlow.Wall.Diagonal.diagonal_wall`: under these generator hypotheses, if every ray
+  is nonnegative and satisfies ∑_{i ∈ L} (ρ_e)_i ≤ ∑_{j ∈ R} (ρ_e)_j, J, L, R are pairwise
+  disjoint and χ(δ_i) ≠ 1 for i ∈ J, then for the star of a tiling of the lifted map and
+  ∂e := supp ρ_e,
+  η Σ_∅ = η ∏_{i ∈ J} (1 + η χ(δ_i)/(1 − χ(δ_i))) Σ_J.
+
+**Scope.** The factor Σ_J corresponds to Γ in (2), written as a sum over faces of the section.
+The finite partial-fraction formula for Γ in the source is a written proof and is not proved
+in Lean. As in `MacdonaldCrossingWall`, the identification of the star sum with the
+restriction to the wall is the written Lemma `lem:Rbstar` of the manuscript.
+
+**Sources.** Equation (2) of Theorem 1 in §1 of the note *Wall factorization on a single route
+triangulation*, `bdd_route_walls.md`, on the unpushed branch `codex/bdd-circular-lattice`
+(commit `b0e09dd`). On this branch the subsection "One integral triangulation" of §3, "Wall
+restrictions", in `notes/inprogress/macdonald_flow_polytope/construction_record.md` records the
+Lean results and states that the evaluation of Γ is not proved in Lean.
 -/
 
 noncomputable section
@@ -21,29 +71,33 @@ namespace MacdonaldFlow.Wall
 
 namespace Diagonal
 
-open Cone
+open OpenCone
 open Classical
 
 variable {E I K : Type} [Fintype E] [DecidableEq E] [Fintype I] [DecidableEq I] [Field K]
 
-/-- The positive entries of a margin. -/
+/-- The support supp m of an integral margin m : I → ℤ, the set of coordinates where m is
+positive. -/
 def support (m : I → ℤ) := univ.filter fun i => 0 < m i
 
-/-- The support weight on the face where coordinates in J are set to zero. -/
+/-- The support weight w_J(S) on the coordinate section J: η^{|S|} if the set S of coordinates
+is disjoint from J, and 0 otherwise. -/
 def weight (η : K) (J S : Finset I) : K :=
   if Disjoint J S then η ^ S.card else 0
 
-/-- Extend the weighted count by zero away from the projected monoid. -/
+/-- The weighted indicator of the range of D on the section J: at a point m of the range it is
+w_J(supp m), and it is 0 off the range. -/
 def indicator (D : (E → ℕ) →+ (I → ℤ)) (η : K) (J : Finset I) (m : I → ℤ) : K :=
   if m ∈ Set.range D then weight η J (support m) else 0
 
-/-- Incidence depends only on the positive rays. -/
+/-- The map ∂ (`ends`) from labels to sets of coordinates is an incidence map for D: for every
+amount vector a, supp(D a) is the union of the sets ∂e over the labels e ∈ supp a. -/
 def Incidence (D : (E → ℕ) →+ (I → ℤ)) (ends : E → Finset I) : Prop :=
   ∀ a, support (D a) = (live a).biUnion ends
 
 omit [DecidableEq E] in
-/-- The restricted margin function is the finite weighted sum of
-open chambers. No summation over individual tables occurs. -/
+/-- For a tiling A of D with incidence map ∂, the weighted indicator on the section J equals
+∑_{S ∈ A} w_J(∂S) 𝟙_S, where 𝟙_S is the indicator of the open cone of S. -/
 theorem indicator_eq {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset E)}
     {ends : E → Finset I} (hA : Tiling D A) (hi : Incidence D ends)
     (η : K) (J : Finset I) :
@@ -60,15 +114,16 @@ theorem indicator_eq {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset E)}
       exact hm ⟨a,he⟩
     simp [indicator, hm, cell, hz]
 
-/-- A coordinate is free when subtracting its unit vector only tests
-its own nonnegativity. The other restrictions are unaffected. -/
+/-- The coordinate i is free for D: every point of the range has m_i ≥ 0, and m − δ_i lies in the
+range exactly when m lies in the range and m_i > 0. Subtracting the unit vector δ_i then tests
+only the nonnegativity of coordinate i. -/
 def Free (D : (E → ℕ) →+ (I → ℤ)) (i : I) : Prop :=
   (∀ m ∈ Set.range D, 0 ≤ m i) ∧
     ∀ m, m - Pi.single i 1 ∈ Set.range D ↔ m ∈ Set.range D ∧ 0 < m i
 
 omit [Fintype I] in
-/-- Adding a new positive coordinate multiplies the support weight
-by η, provided that the coordinate has not been set to zero. -/
+/-- If i lies neither in J nor in S, adding i to S multiplies the support weight on the section J
+by η. -/
 theorem weight_insert {i : I} {J S : Finset I} (hi : i ∉ J) (hs : i ∉ S) (η : K) :
     weight η J (insert i S) = η * weight η J S := by
   have eq : Disjoint J (insert i S) ↔ Disjoint J S := by
@@ -78,8 +133,10 @@ theorem weight_insert {i : I} {J S : Finset I} (hi : i ∉ J) (hs : i ∉ S) (η
   split <;> simp
 
 omit [Fintype E] [DecidableEq E] in
-/-- The difference in one free coordinate has two possible nonzero
-slices, at zero and at one. -/
+/-- Let i be a free coordinate not in J. The weighted indicator on J minus its translate by δ_i
+equals the weighted indicator on J ∪ {i} plus (η − 1) times the translate by δ_i of the
+weighted indicator on J ∪ {i}. The difference is supported on the slices m_i = 0 and
+m_i = 1. -/
 theorem difference {D : (E → ℕ) →+ (I → ℤ)} {J : Finset I} {i : I}
     (hi : i ∉ J) (hf : Free D i) (η : K) :
     indicator D η J - shift (Pi.single i 1) (indicator D η J) =
@@ -116,15 +173,21 @@ theorem difference {D : (E → ℕ) →+ (I → ℤ)} {J : Finset I} {i : I}
     simp [indicator, hm, hno]
 
 
-/-- Sum of open cells on which all coordinates in J vanish. -/
+/-- The restricted sum on the coordinate section J:
+Σ_J := ∑_{S ∈ A} w_J(∂S) ∏_{e ∈ S} χ(ρ_e)/(1 − χ(ρ_e)). For J = ∅ and A the star of a tiling of
+the lifted map, η Σ_∅ is the star sum with a factor η for each positive coordinate. For other J
+only the faces with ∂S disjoint from J contribute. -/
 def restricted (D : (E → ℕ) →+ (I → ℤ)) (ends : E → Finset I)
     (A : Finset (Finset E)) (χ : (I → ℤ) → K) (η : K) (J : Finset I) : K :=
   ∑ S ∈ A, weight η J (S.biUnion ends) *
     ∏ e ∈ S, χ (ray D e) / (1 - χ (ray D e))
 
-/-- Extract all the free window factors, leaving the open faces on the
-coordinate section J. At a diagonal wall this section is the cone of
-the remaining margins with the single inequality of §1. -/
+/-- Extraction of the free window factors. Let A be a tiling of D with incidence map ∂, let χ be
+a character with χ(0) = 1 and χ(ρ_e) ≠ 1 for every label e, and let J be a set of free
+coordinates with χ(δ_i) ≠ 1 for i ∈ J. Then Σ_∅ = ∏_{i ∈ J} (1 + η χ(δ_i)/(1 − χ(δ_i))) · Σ_J.
+The proof applies the evaluator of `MacdonaldFlow.Wall.OpenCone.exists_evaluator` to
+`difference`, one free coordinate at a time. At a diagonal wall the points of the range that
+vanish on J form the cone of the remaining margins with the inequality of (2). -/
 theorem split_free {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset E)} {ends : E → Finset I}
     (hA : Tiling D A) (hi : Incidence D ends) (χ : (I → ℤ) → K)
     (h0 : χ 0 = 1) (hmul : ∀ a b, χ (a+b) = χ a * χ b)
@@ -162,8 +225,9 @@ theorem split_free {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset E)} {e
     ring
 
 omit [Fintype E] [DecidableEq E] [Fintype I] in
-/-- Any coordinate omitted from a constraint on nonnegative margins is
-free. The equality of ranges is a hypothesis on the projected graph. -/
+/-- Suppose the range of D consists of the nonnegative m satisfying a condition G, and G is
+unchanged by subtracting the unit vector δ_i. Then the coordinate i is free. The description of
+the range is a hypothesis. -/
 theorem free_of_constraint {D : (E → ℕ) →+ (I → ℤ)} (G : (I → ℤ) → Prop)
     (hr : ∀ m, m ∈ Set.range D ↔ (∀ k, 0 ≤ m k) ∧ G m)
     {i : I} (hg : ∀ m, G (m - Pi.single i 1) ↔ G m) : Free D i := by
@@ -185,9 +249,11 @@ theorem free_of_constraint {D : (E → ℕ) →+ (I → ℤ)} (G : (I → ℤ) �
     · simpa [h] using ha k
 
 omit [DecidableEq E] [Fintype E] in
-/-- Realize every allowed integral margin from singleton rays outside
-L and pairs joining L to R. In a diagonal projection the pairs are the
-boxes of the opposite complete block. -/
+/-- Let L and R be disjoint sets of coordinates. Suppose δ_i lies in the range of D for every
+i ∉ L and δ_i + δ_j lies in the range for every i ∈ L and j ∈ R. Then every nonnegative m with
+∑_{i ∈ L} m_i ≤ ∑_{j ∈ R} m_j lies in the range of D. The proof subtracts a pair while some
+coordinate in L is positive and a singleton otherwise. At a diagonal pivot the pairs are the
+boxes of the opposite diagonal block. -/
 theorem range_of_pairs (D : (E → ℕ) →+ (I → ℤ)) (L R : Finset I)
     (hdis : Disjoint L R)
     (hs : ∀ i ∉ L, (Pi.single i 1 : I → ℤ) ∈ Set.range D)
@@ -257,8 +323,7 @@ theorem range_of_pairs (D : (E → ℕ) →+ (I → ℤ)) (L R : Finset I)
         exact zero
 
 omit [Fintype I] [DecidableEq I] in
-/-- Expand the projected vector into the sum of the projected rays
-with their integral multiplicities. -/
+/-- D a = ∑_e a_e ρ_e, the sum over the labels e of the amount a_e times the ray ρ_e. -/
 theorem expand (D : (E → ℕ) →+ (I → ℤ)) (a : E → ℕ) :
     D a = ∑ e, a e • ray D e := by
   have he : ∑ e, a e • (Pi.single e 1 : E → ℕ) = a := by
@@ -268,8 +333,8 @@ theorem expand (D : (E → ℕ) →+ (I → ℤ)) (a : E → ℕ) :
   rw [map_sum]
   exact sum_congr rfl fun e _ => map_nsmul D _ _
 
-/-- With nonnegative projected rays the support is the union of their
-positive coordinates, independently of the positive multiplicities. -/
+/-- If every ray of D is nonnegative, the supports of the rays form an incidence map for D: the
+support of D a is the union of the supports of the rays in the support of a. -/
 theorem incidence_of_nonneg (D : (E → ℕ) →+ (I → ℤ)) (hn : ∀ e i, 0 ≤ ray D e i) :
     Incidence D (fun e => support (ray D e)) := by
   intro a
@@ -294,8 +359,8 @@ theorem incidence_of_nonneg (D : (E → ℕ) →+ (I → ℤ)) (hn : ∀ e i, 0 
     exact sum_pos' (fun e _ => hh e) ⟨e, mem_univ _, mul_pos (by exact_mod_cast Nat.pos_of_ne_zero he) hpos⟩
 
 omit [Fintype I] [DecidableEq I] in
-/-- A linear inequality satisfied by all rays holds at all nonnegative
-integral combinations of those rays. -/
+/-- If every ray of D satisfies ∑_{i ∈ L} (ρ_e)_i ≤ ∑_{j ∈ R} (ρ_e)_j, then so does every point
+D a. -/
 theorem inequality (D : (E → ℕ) →+ (I → ℤ)) (L R : Finset I)
     (hle : ∀ e, (∑ i ∈ L, ray D e i) ≤ ∑ i ∈ R, ray D e i) (a : E → ℕ) :
     (∑ i ∈ L, D a i) ≤ ∑ i ∈ R, D a i := by
@@ -308,10 +373,16 @@ theorem inequality (D : (E → ℕ) →+ (I → ℤ)) (L R : Finset I)
   rw [← mul_sum, ← mul_sum]
   exact mul_le_mul_of_nonneg_left (hle e) (Int.natCast_nonneg _)
 
-/-- The diagonal wall (2) in projected coordinates. The coordinates in
-J are the free diagonal window. The two lists L and R give the inequality
-between the remaining margin totals. The last factor is Γ expressed
-using the faces on the corresponding section. -/
+/-- The diagonal wall (2) in projected coordinates. Let A be a tiling of the lifted map of D with
+an additive correction (`liftMap D off`), let χ be a character with χ(0) = 1 and χ(ρ_e) ≠ 1,
+and let J, L and R be pairwise disjoint sets of coordinates. Assume that every ray is
+nonnegative and satisfies ∑_{i ∈ L} (ρ_e)_i ≤ ∑_{j ∈ R} (ρ_e)_j, that δ_i lies in the range of
+D for i ∉ L and δ_i + δ_j for i ∈ L and j ∈ R, and that χ(δ_i) ≠ 1 for i ∈ J. Let Σ_J be the
+restricted sum over the star of A with ∂e := supp ρ_e. Then
+η Σ_∅ = η ∏_{i ∈ J} (1 + η χ(δ_i)/(1 − χ(δ_i))) Σ_J. The hypotheses make the range of D the
+cone of nonnegative m with ∑_{i ∈ L} m_i ≤ ∑_{j ∈ R} m_j, so the coordinates in J are free and
+`split_free` applies. The last factor is Γ of (2) written as a sum over faces. Its evaluation
+is not part of this statement. -/
 theorem diagonal_wall {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset (Option E))}
     {off : (E → ℕ) →+ ℕ} (hA : Tiling (liftMap D off) A)
     (χ : (I → ℤ) → K) (h0 : χ 0 = 1) (hmul : ∀ a b, χ (a+b) = χ a * χ b)
@@ -323,9 +394,9 @@ theorem diagonal_wall {D : (E → ℕ) →+ (I → ℤ)} {A : Finset (Finset (Op
     (hp : ∀ i ∈ L, ∀ j ∈ R, (Pi.single i 1 + Pi.single j 1 : I → ℤ) ∈ Set.range D)
     (hv : ∀ i ∈ J, χ (Pi.single i 1) ≠ 1) :
     let ends := fun e => support (ray D e)
-    η * restricted D ends (Cone.star A) χ η ∅ =
+    η * restricted D ends (OpenCone.star A) χ η ∅ =
       η * (∏ i ∈ J, (1 + η * χ (Pi.single i 1) / (1 - χ (Pi.single i 1)))) *
-      restricted D ends (Cone.star A) χ η J := by
+      restricted D ends (OpenCone.star A) χ η J := by
   have hi := incidence_of_nonneg D hn
   have hr (m : I → ℤ) :
       m ∈ Set.range D ↔ (∀ k, 0 ≤ m k) ∧ (∑ i ∈ L, m i) ≤ ∑ i ∈ R, m i := by

@@ -2,13 +2,54 @@ import StanleyConj.MacdonaldFlowReduction
 import StanleyConj.MacdonaldFlowClearing
 
 /-!
-# Removing the direct mask from a flow fibre
+# Separating the direct mask from a fibre sum
 
-The direct choices act by exterior shifts, even if the remaining routing
-on its own does not admit a bounded return table. We use the image of all
-feasible flows under erasing the direct mask. The cuts test only the total
-margins, so every routing at the specified through margins can be restored
-with any one feasible mask there.
+This module proves that the sum of the weights of the flows in a fibre of the
+flow polytope is the product of a routing sum, which depends only on the through
+margins of the fibre, and a signed monomial of the direct mask
+(`MacdonaldFlow.Cone.fibreSum_eq_routingSum`). This is the first step of the
+reduction of the flow resolution conjecture
+(`MacdonaldFlow.Cone.FlowResolutionConjecture`, an open statement): it shows
+that one list of generators for each pair of through margins can serve all
+fibres with those through margins.
+
+## Notation
+
+* For an integer forward vector f and a function m on direct labels, f[m]
+  (`MacdonaldFlow.Cone.put m f`) is f with its values on the direct edges
+  replaced by m. The routing of an integer point f of the flow polytope is f[0],
+  the vector f with its direct edges set to zero. The routings with margins m
+  (`MacdonaldFlow.Cone.routings`) are counted once each.
+* The fibre of f, consisting of its direct mask and its margins, the through
+  margins and the exterior shift (`MacdonaldFlow.Cone.maskShift`) of a fibre are
+  as in `MacdonaldFlowCone` and `MacdonaldFlowSaturation`.
+* For a pair (i, γ) of a homological degree and a weight,
+  `MacdonaldFlow.Cone.character` is (−1)^i q^a u^b, where (a, b) are the plane
+  exponents of γ and u = t⁻¹.
+* The routing sum at margins m (`MacdonaldFlow.Cone.routingSum`) is the sum of the
+  physical summands (edge and block weight times Z^r X^c) over the routings with
+  margins m.
+
+## Main results
+
+* `MacdonaldFlow.Cone.put_mem`: if f and g are integer points of the flow
+  polytope with the same through margins, then f with the direct mask of g is
+  again an integer point. The cut inequalities involve only the total margins.
+* `MacdonaldFlow.Cone.sum_routings`: removing the direct mask is a bijection from
+  the integer points in a fibre b to the routings at the through margins of b.
+  A routing need not have a return table of its own.
+* `MacdonaldFlow.Cone.physicalSummand_split`: the physical summand of an integer
+  point f is the physical summand of its routing times the character of the
+  exterior shift of the fibre of f. An occupied direct edge from source j to sink
+  i at level p contributes −u^p Z_i X_j.
+* `MacdonaldFlow.Cone.fibreSum_eq_routingSum`: for every fibre b of the triple,
+  the fibre sum of b is the routing sum at the through margins of b times the
+  character of the exterior shift of b.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §2, "Separating the
+masks".
 -/
 
 noncomputable section
@@ -19,23 +60,28 @@ namespace MacdonaldFlow.Cone
 
 variable {n R s : ℕ}
 
-/-- Replace the direct coordinates by a mask in source, sink, level order. -/
+/-- The vector f[m]: f with its values on the direct edges replaced by m, indexed
+by direct labels (source, sink, level). The other values are unchanged. -/
 def put (m : Label n s → ℤ) (f : Flow n R s) : Flow n R s
   | .inr (.inr (.inr e)) => m e
   | e => f e
 
-/-- Only the last mask matters. -/
+/-- Replacing the direct values twice gives the second replacement:
+f[m'][m] = f[m]. -/
 @[simp] theorem put_put (m m' : Label n s → ℤ) (f : Flow n R s) :
     put m (put m' f) = put m f := by
   funext e
   rcases e with _ | _ | _ | _ <;> rfl
 
-/-- Restoring the original mask recovers every coordinate. -/
+/-- Replacing the direct values of f by its own direct mask gives f. -/
 @[simp] theorem put_self (f : Flow n R s) : put (fibre f).1 f = f := by
   funext e
   rcases e with _ | _ | _ | _ <;> rfl
 
-/-- The margins split into the boundary arrays and the direct entries. -/
+/-- The margins of f[m]: the sink margin at i is the total of f on the edges
+from intermediate vertices to i plus the total of m over the labels with sink i,
+and the source margin at j is the total of f on the edges from j to intermediate
+vertices plus the total of m over the labels with source j. -/
 theorem margins_put (m : Label n s → ℤ) (f : Flow n R s) :
     margins (put m f) =
       (fun i => (∑ k : Fin R, f (.inr (.inl (k,i)))) + ∑ j, ∑ a, m (j,i,a),
@@ -44,7 +90,7 @@ theorem margins_put (m : Label n s → ℤ) (f : Flow n R s) :
     simp only [margins, sum_filter, Forward, Fintype.sum_sum_type, Fintype.sum_prod_type] <;>
     simp [graph, put]
 
-/-- The through margins of a masked flow are those of its routing alone. -/
+/-- The through margins of the fibre of f[m] are the margins of f[0]. -/
 theorem through_put (m : Label n s → ℤ) (f : Flow n R s) :
     through (fibre (put m f)) = margins (put 0 f) := by
   have h : (fibre (put m f)).1 = m := rfl
@@ -54,11 +100,12 @@ theorem through_put (m : Label n s → ℤ) (f : Flow n R s) :
   rw [margins_put, margins_put]
   simp
 
-/-- Erasing the original mask computes the through margins. -/
+/-- The margins of f[0] are the through margins of the fibre of f. -/
 theorem margins_erase (f : Flow n R s) : margins (put 0 f) = through (fibre f) := by
   simpa using (through_put (fibre f).1 f).symm
 
-/-- The mask does not affect the equations at any intermediate vertex. -/
+/-- If f is conserved at the intermediate vertices, then so is f[m] for every m,
+since no direct edge meets an intermediate vertex. -/
 theorem conserved_put {f : Flow n R s} (hf : Conserved (intVec f))
     (m : Label n s → ℤ) : Conserved (intVec (put m f)) := by
   intro k
@@ -67,8 +114,10 @@ theorem conserved_put {f : Flow n R s} (hf : Conserved (intVec f))
     at hf ⊢
   simpa [graph, intVec, put] using hf
 
-/-- Feasibility is preserved when replacing a mask by any mask known to occur
-with the same through margins. This uses the cut criterion for total margins. -/
+/-- If f and g are integer points of the flow polytope whose fibres have the same
+through margins, then f with the direct mask of g is an integer point of the flow
+polytope. Its margins are those of g, and `MacdonaldFlow.mem_flows_iff_cuts`
+tests membership by the margins and the forward conditions. -/
 theorem put_mem {f g : Flow n R s} (hf : f ∈ flows n R s) (hg : g ∈ flows n R s)
     (he : through (fibre f) = through (fibre g)) :
     put (fibre g).1 f ∈ flows n R s := by
@@ -92,13 +141,16 @@ theorem put_mem {f g : Flow n R s} (hf : f ∈ flows n R s) (hg : g ∈ flows n 
     rw [hs, ht, hm, ← hs, ← ht]
     exact hc
 
-/-- The list of routings at a fixed through margin, with no multiplicity
-for the masks or return tables witnessing feasibility. -/
+/-- The routings with margins m: the vectors f[0], for f an integer point of the
+flow polytope, whose margins are m. Each routing is counted once, whatever
+the number of points f and return tables that give it. -/
 def routings (n R s : ℕ) (m : Margins n) :=
   ((flows n R s).image (put 0)).filter fun f => margins f = m
 
-/-- At any feasible fibre, deleting the direct mask gives precisely the
-routing list at its through margins. The summand may remember the mask. -/
+/-- For a fibre b of the integer points of the flow polytope and any function v,
+the sum of v over the integer points with fibre b equals the sum of v(g[m_b])
+over the routings g at the through margins of b, where m_b is the direct mask
+of b. -/
 theorem sum_routings {b : Fibre n s}
     (hb : b ∈ (flows n R s).image fibre) (v : Flow n R s → QQt) :
     ∑ f ∈ flows n R s with fibre f = b, v f =
@@ -122,7 +174,8 @@ theorem sum_routings {b : Fibre n s}
   · intro f hf
     rw [put_put, ← (mem_filter.mp hf).2, put_self]
 
-/-- The clearing choices do not enter the block weights. -/
+/-- Removing the direct mask does not change the throughput of any intermediate
+vertex, so it does not change the block weights. -/
 theorem throughput_erase (f : Flow n R s) (k : Fin R) :
     throughput (put 0 f) k = throughput f k := by
   refine sum_congr rfl ?_
@@ -134,11 +187,15 @@ theorem throughput_erase (f : Flow n R s) (k : Fin R) :
   · rfl
   · cases h
 
-/-- The mask factor in the edge weights, without the node monomials. -/
+/-- The mask scalar of f: the product of −u^p over the direct edges at level p on
+which f has value 1.
+This is the factor of the direct edges in the edge weight, without the node
+monomials. -/
 def maskScalar (f : Flow n R s) : QQt :=
   ∏ e : Label n s, if directBits f e then -(u ^ e.2.2.val) else 1
 
-/-- Direct entries of feasible integral flows are binary. -/
+/-- At an integer point of the flow polytope, the value on each direct edge is 1
+if it is in the set `MacdonaldFlow.directBits f` and 0 otherwise. -/
 theorem bit_eq {f : Flow n R s} (hf : f ∈ flows n R s) (e : Label n s) :
     (if directBits f e then (1 : ℤ) else 0) = (fibre f).1 e := by
   have h := ((mem_flows_iff_cuts _).mp hf).1
@@ -152,8 +209,9 @@ theorem bit_eq {f : Flow n R s} (hf : f ∈ flows n R s) (e : Label n s) :
   simp only [directBits, decide_eq_true_eq]
   split <;> omega
 
-/-- Erasing the direct edges splits off their signs and level powers,
-independently of the elementary word. -/
+/-- At an integer point f of the flow polytope, the edge and block weight of every
+word κ at f is its weight at the routing f[0] times the mask scalar of f
+(`MacdonaldFlow.Cone.maskScalar f`). -/
 theorem wordWeight_split {f : Flow n R s} (hf : f ∈ flows n R s) (κ : YoungDiagram) :
     wordWeight κ f = wordWeight κ (put 0 f) * maskScalar f := by
   have hp : (∏ e, edgeWeight κ e (f e)) =
@@ -174,19 +232,21 @@ theorem wordWeight_split {f : Flow n R s} (hf : f ∈ flows n R s) (κ : YoungDi
   simp only [wordWeight, activeCount, throughput_erase, hp]
   split <;> ring
 
-/-- Physical weights of occupied direct slots are the signed torus characters
-of the corresponding exterior generators. -/
+/-- The character (−1)^i q^a u^b of a pair (i, γ) of a homological degree and a
+weight, where (a, b) are the plane exponents of γ and u = t⁻¹. -/
 def character (p : ℕ × Weight) : QQt :=
   (-1)^p.1 * macQ ^ p.2 .e1 * macT⁻¹ ^ p.2 .e2
 
-/-- Characters convert addition of refined shifts to multiplication. -/
+/-- The character of a sum of two pairs is the product of their characters. -/
 theorem character_add (p q : ℕ × Weight) :
     character (p+q) = character p * character q := by
   simp only [character, Prod.fst_add, Prod.snd_add, Finsupp.add_apply, pow_add,
     zpow_add₀ macQ_ne_zero, zpow_add₀ (inv_ne_zero macT_ne_zero)]
   ring
 
-/-- Character of a single direct generator, using the physical column numbers. -/
+/-- For a direct label (j, i, p), the character of the pair (1, weight of the
+slot with ordinary degree one) is −u^p Z_i X_j, with the physical nodes Z_i and
+X_j. -/
 theorem character_slot (ν lam : YoungDiagram) (e : Label (growingColumns ν lam) s) :
     character (1, addDeg (directWeight ν lam e)) =
       -(u ^ e.2.2.val) * (Znode ν lam e.2.1 * Xnode ν lam e.1) := by
@@ -198,11 +258,13 @@ theorem character_slot (ν lam : YoungDiagram) (e : Label (growingColumns ν lam
   field_simp
   ring
 
-/-- The direct contribution includes the node monomials and the level signs. -/
+/-- At an integer point f of the flow polytope, the character of the exterior
+shift of the fibre of f is the mask scalar of f times the node monomial Z^r X^c
+of the margins of the direct part of f. -/
 theorem character_mask {ν lam : YoungDiagram} {f : Flow (growingColumns ν lam) R s}
     (hf : f ∈ flows (growingColumns ν lam) R s) :
     character (maskShift ν lam (fibre f)) =
-      maskScalar f * kernel (Xnode ν lam) (Znode ν lam)
+      maskScalar f * marginMonomial (Xnode ν lam) (Znode ν lam)
         (margins (directFlow (directBits f) : Flow _ R _)) := by
   let M := univ.filter fun e => (fibre f).1 e ≠ 0
   have hm (S : Finset (Label (growingColumns ν lam) s)) :
@@ -214,7 +276,7 @@ theorem character_mask {ν lam : YoungDiagram} {f : Flow (growingColumns ν lam)
       rw [card_insert_of_notMem he, sum_insert he, prod_insert he, Nat.add_comm,
         ← character_slot, ← ih, ← character_add]
       rfl
-  rw [maskShift, hm M, direct_kernel, maskScalar, ← prod_mul_distrib]
+  rw [maskShift, hm M, direct_marginMonomial, maskScalar, ← prod_mul_distrib]
   unfold M
   rw [prod_filter]
   refine prod_congr rfl fun e _ => ?_
@@ -223,11 +285,12 @@ theorem character_mask {ν lam : YoungDiagram} {f : Flow (growingColumns ν lam)
 
 variable {μ ν lam : YoungDiagram}
 
-/-- The two factors of a flow monomial split because its margins are sums
-of nonnegative routing and direct margins. -/
-theorem kernel_split {f : Flow n R s} (hf : f ∈ flows n R s) (X Z : Fin n → QQt) :
-    kernel X Z (margins f) = kernel X Z (margins (put 0 f)) *
-      kernel X Z (margins (directFlow (directBits f) : Flow n R s)) := by
+/-- At an integer point f of the flow polytope, the monomial Z^r X^c of the margins
+of f is the product of the monomials of the margins of the routing f[0] and of
+the direct part of f. Both margins are nonnegative and add to the margins of f. -/
+theorem marginMonomial_split {f : Flow n R s} (hf : f ∈ flows n R s) (X Z : Fin n → QQt) :
+    marginMonomial X Z (margins f) = marginMonomial X Z (margins (put 0 f)) *
+      marginMonomial X Z (margins (directFlow (directBits f) : Flow n R s)) := by
   let g : Flow n R s := directFlow (directBits f)
   have hd : ∀ e, f e = put 0 f e + g e := by
     rintro (e | e | e | e)
@@ -251,35 +314,37 @@ theorem kernel_split {f : Flow n R s} (hf : f ∈ flows n R s) (X Z : Fin n → 
       x ^ (∑ e ∈ S, put 0 f e).toNat * x ^ (∑ e ∈ S, g e).toNat := by
     rw [sum_congr rfl (fun e (_ : e ∈ S) => hd e), sum_add_distrib,
       Int.toNat_add (sum_nonneg fun e _ => hz e) (sum_nonneg fun e _ => hn e), pow_add]
-  simp only [kernel, margins, he, prod_mul_distrib, g]
+  simp only [marginMonomial, margins, he, prod_mul_distrib, g]
   ring
 
-/-- The signed physical summand factors pointwise. The remaining routing is
-evaluated without any restriction on its own return table. -/
+/-- At an integer point f of the flow polytope, the physical summand of f equals
+the physical summand of its routing f[0] times the character of the exterior
+shift of the fibre of f. The routing f[0] need not be an integer point of the flow
+polytope. -/
 theorem physicalSummand_split (P : YoungDiagram → SymFun QQt)
     {f : TripleForward μ ν lam → ℤ}
     (hf : f ∈ flows (growingColumns ν lam) (μ.size - μ.length) (μ.colLen 1)) :
     physicalSummand P μ ν lam f =
       physicalSummand P μ ν lam (put 0 f) * character (maskShift ν lam (fibre f)) := by
   unfold physicalSummand signedWeight
-  rw [character_mask hf, kernel_split hf]
+  rw [character_mask hf, marginMonomial_split hf]
   simp_rw [wordWeight_split hf, ← mul_assoc, ← sum_mul]
   ring
 
-/-- The physical kernel coefficient with fixed through margins, before
-multiplication by any direct factors. -/
+/-- The routing sum at margins m: the sum of the physical summands of the routings
+with margins m. It contains no direct edge factors. -/
 def routingSum (P : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram)
     (m : Margins (growingColumns ν lam)) : QQt :=
   ∑ g ∈ routings (growingColumns ν lam) (μ.size - μ.length) (μ.colLen 1) m,
     physicalSummand P μ ν lam g
 
-/-- For a feasible fibre b, set the direct entries to zero and subtract
-their source and sink totals from the margins. This gives a bijection
-with the routings at `through b`. The routing need not have a feasible
-return table of its own. Restoring the fixed mask multiplies each
-summand by the same signed character `character (maskShift ν lam b)`.
-Thus all feasible masks with these through margins share one routing
-sum, as in §2 of `aad9254:notes/macdonald_flow_stabilization.md`. -/
+/-- For every fibre b of the triple, the fibre sum of b equals the routing sum at
+the through margins of b times the character of the exterior shift of b.
+Removing the direct mask is a bijection from the flows in b to the routings at
+the through margins of b (`MacdonaldFlow.Cone.sum_routings`), and restoring the
+mask multiplies each summand by the same character. Thus all fibres with the
+same through margins have the same routing sum. This is the identity of
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §2. -/
 theorem fibreSum_eq_routingSum (P : YoungDiagram → SymFun QQt)
     {b : Fibre (growingColumns ν lam) (μ.colLen 1)} (hb : b ∈ fibres μ ν lam) :
     fibreSum P μ ν lam b =

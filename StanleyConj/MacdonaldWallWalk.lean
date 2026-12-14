@@ -1,15 +1,47 @@
 import StanleyConj.MacdonaldWallFactors
 
 /-!
-# The two-column walk in the wall restriction
+# The change of the walk potential at one operator step
 
-For *Wall factorization on a single route triangulation*,
-`b0e09dd:notes/bdd_route_walls.md`, §4, (13), retain the unnormalized
-interaction from `MacdonaldFlow.shiftCoeff`. When the walk crosses a marked
-level, its interaction supplies the ratio of the two linear factors there.
-A crossing in the opposite direction returns that ratio to the residual
-weight. Truncating to the marked interval gives the cleared version of the
-walk without dividing by a required factor.
+This module is the second of three steps in the proof of
+`MacdonaldFlow.Wall.numerator_factorization`. It uses the walls, marked levels, walks, forced
+factors F_h, other factors O_h and potential Θ of `MacdonaldWallFactors`, at a pivot box (i, j)
+and level p.
+
+**One operator step.** A step of degree d selects a set I of d source columns. With the
+shifted nodes y_l := u^{a_l} X_l of a shift vector a, its coefficient is the shift coefficient
+(`MacdonaldFlow.shiftCoeff X a I`)
+
+  c_I(a) := β^{C(|I|, 2)} ∏_{l ∈ I} ∏_{r ∉ I} ι(y_l, y_r),
+
+where ι(x, y) := (y − βx)/(y − x) (`MacdonaldFlow.Wall.interaction x y`) is the interaction of a
+selected node x with an omitted node y. The step then replaces a by the shift vector a + 1_I,
+which adds one at each column of I (`MacdonaldFlow.advance a I`).
+
+**Main result.** `MacdonaldFlow.Wall.step_transfer`: if u^p Zᵢ Xⱼ equals 1 (upper wall) or β
+(lower wall), then for every shift vector a and every step I,
+
+  Θ(a) c_I(a) = c'_I(a) Θ(a + 1_I).
+
+The residual step coefficient c'_I(a) (`MacdonaldFlow.Wall.residualStep`) is the deleted shift
+coefficient, the shift coefficient on the board with column j deleted and with the original
+power of β, times one residual pair factor ρ_l(a, I) (`MacdonaldFlow.Wall.pairRest`) for each
+column l ≠ j. The factor ρ_l(a, I) is β on the upper wall and 1 on the lower wall if the step
+moves the walk of l across a new marked level. Otherwise it is the interaction of j and l in
+this step times the quotients F_h/O_h of the marked levels h that the walk crosses back. No
+forced factor is ever divided by.
+
+**The identity at a crossing.** `MacdonaldFlow.Wall.forward_at_wall`: if p + a_l = h + aⱼ,
+then the interaction of the shifted pivot node u^{aⱼ} Xⱼ and the shifted node u^{a_l} X_l,
+taken in the order given by the wall, equals β times the quotient F_h/O_h at the site (i, l, h)
+on the upper wall, and that quotient itself on the lower wall. The interaction therefore
+supplies the factor that the potential gains in that step.
+
+**Sources.** The proof of Theorem 5, equation (13), in §4 of the note *Wall factorization on
+a single route triangulation*, `bdd_route_walls.md`, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `b0e09dd`). The note uses the normalized walk factors
+a_l(r) and b_l(r). Here the unnormalized interaction of the shift coefficient is kept and
+only the marked levels are tracked.
 -/
 
 noncomputable section
@@ -20,29 +52,36 @@ namespace MacdonaldFlow.Wall
 
 open Side
 
-/-- The interaction between a selected node x and an omitted node y. -/
+/-- The interaction ι(x, y) := (y − βx)/(y − x) of a selected node x with an omitted node y in a
+shift coefficient. -/
 def interaction (x y : QQt) := (y - beta * x) / (y - x)
 
-/-- Removing a common nonzero scale preserves the interaction, including
-at coincident nodes under the field convention for division by zero. -/
+/-- Scaling both nodes by the same nonzero c leaves the interaction unchanged. This includes
+coincident nodes, where both sides are 0 by the convention x/0 = 0. -/
 theorem interaction_scale {c : QQt} (hc : c ≠ 0) (x y : QQt) :
     interaction (c * x) (c * y) = interaction x y := by
   unfold interaction
   rw [mul_left_comm beta, ← mul_sub, ← mul_sub, mul_div_mul_left _ _ hc]
 
-/-- On the upper wall the shift coefficient contributes β as well as
-the ratio. On the lower wall it contributes the ratio alone. -/
+/-- The multiplier ε, the scalar by which the interaction at a crossing differs from the quotient
+F_h/O_h of the forced factor by the other factor: ε := β on the upper wall and ε := 1 on the
+lower wall. -/
 def multiplier : Side → QQt
   | upper => beta
   | lower => 1
 
-/-- Interaction in the direction of an increasing number of marked levels. -/
+/-- The oriented interaction ι_±(x, y) of the pivot node x and another node y in the step that
+moves the walk across a new marked level. On the upper wall the pivot is selected and y
+omitted, giving ι_±(x, y) := ι(x, y). On the lower wall y is selected and the pivot omitted,
+giving ι_±(x, y) := ι(y, x). -/
 def forward (side : Side) (x y : QQt) :=
   match side with
   | upper => interaction x y
   | lower => interaction y x
 
-/-- Compute the ratio at the marked level after rescaling the pivot. -/
+/-- With the pivot node at its wall value and the other node at u^h v, the oriented
+interaction ι_± equals ε F_h(v)/O_h(v), the multiplier times the quotient of the forced factor by
+the other factor at level h and node product v. -/
 theorem forward_target (side : Side) (h : ℕ) (v : QQt) :
     forward side (target side) (u ^ h * v) = multiplier side * ratio side h v := by
   have hb : beta ≠ 0 := div_ne_zero macQ_ne_zero macT_ne_zero
@@ -56,8 +95,10 @@ theorem forward_target (side : Side) (h : ℕ) (v : QQt) :
     simp only [forward, target, interaction, multiplier, ratio, forced, other, one_mul]
     rw [← mul_div_mul_left (1 - u ^ h * v) (1 - u ^ h * v / beta) hb, he, mul_sub, mul_one]
 
-/-- At a crossing, rescale the shifted pivot to its wall value.
-The equality p + a = h + k says the two shifted nodes meet level h. -/
+/-- Suppose u^p Z x equals the wall value and p + a = h + k. Then the oriented interaction
+satisfies ι_±(u^k x, u^a y) = ε F_h(Z y)/O_h(Z y), with the multiplier ε, the forced factor F_h
+and the other factor O_h. The equality p + a = h + k says that the two shifted nodes meet
+level h. -/
 theorem forward_at_wall {side : Side} {p h k a : ℕ} {x y Z : QQt}
     (hw : u ^ p * (Z * x) = target side) (he : p + a = h + k) :
     forward side (u ^ k * x) (u ^ a * y) = multiplier side * ratio side h (Z * y) := by
@@ -82,24 +123,29 @@ theorem forward_at_wall {side : Side} {p h k a : ℕ} {x y Z : QQt}
 
 variable {n : ℕ}
 
-/-- Pair contribution to one operator step. There is an interaction
-precisely when one of the two columns is selected. -/
+/-- The pair factor ι_{jl}(a, I), the factor of the shift coefficient for the step I that involves
+the pivot column j and another column l, at shift vector a. It is ι(y_j, y_l) if j is selected
+and l is not, ι(y_l, y_j) if l is selected and j is not, and 1 otherwise, where
+y_r := u^{a_r} X_r. -/
 def pair (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) (j l : Fin n) : QQt :=
   let x := u ^ a j * X j
   let y := u ^ a l * X l
   if j ∈ I then (if l ∈ I then 1 else interaction x y)
   else (if l ∈ I then interaction y x else 1)
 
-/-- A new marked level is crossed during this step. -/
+/-- The step from counts (k, b) to (k', b') of the pivot and of column l crosses the marked
+level h for the first time: h is marked, not crossed before the step and crossed after it. -/
 def gains (side : Side) (p h k b k' b' : ℕ) : Prop :=
   marked side p h ∧ ¬ crossed side p h k b ∧ crossed side p h k' b'
 
+/-- Whether a step crosses a new marked level is decidable. -/
 instance (side : Side) (p h k b k' b' : ℕ) : Decidable (gains side p h k b k' b') := by
   unfold gains
   infer_instance
 
-/-- If the walk gains a level, only the appropriate column moved and the
-shifted counts determine the level uniquely. -/
+/-- If the step I makes the walk of l cross the marked level h, then p + a_l = h + aⱼ before
+the step. On the upper wall j is selected and l is not. On the lower wall l is selected and j
+is not. -/
 theorem gain_eq {side : Side} {p h : ℕ} {a : Fin n → ℕ} {I : Finset (Fin n)} {j l : Fin n}
     (hg : gains side p h (a j) (a l) (advance a I j) (advance a I l)) :
     p + a l = h + a j ∧
@@ -111,12 +157,16 @@ theorem gain_eq {side : Side} {p h : ℕ} {a : Fin n → ℕ} {I : Finset (Fin n
     simp only [advance, crossed, hj, hl, ite_true, ite_false] at hbefore hafter <;>
     simp [hj, hl] <;> omega
 
-/-- Value returned to the residual product on a backwards crossing. -/
+/-- The factor at level h returned to the residual coefficient by a step from counts (k, b)
+to (k', b'): 1 if h is crossed after the step, and the credit before the step otherwise. It
+equals the quotient F_h/O_h exactly when the step crosses back over a marked level. -/
 def returned (side : Side) (p h k b k' b' : ℕ) (v : QQt) : QQt :=
   if crossed side p h k' b' then 1 else credit side p h k b v
 
-/-- The residual pair factor removes the new ratio or returns the old
-one when stepping back. No division by a forced wall factor occurs. -/
+/-- The residual pair factor ρ_l(a, I) of the step I for the pivot j and a column l ≠ j. If the
+step crosses a new marked level h < s, it is β on the upper wall and 1 on the lower wall.
+Otherwise it is the pair factor ι_{jl}(a, I) times the returned factors (`returned`) at the
+levels h < s. No forced factor is divided by. -/
 def pairRest (side : Side) (s p : ℕ) (X : Fin n → QQt) (Z : QQt)
     (a : Fin n → ℕ) (I : Finset (Fin n)) (j l : Fin n) : QQt :=
   if ∃ h ∈ range s, gains side p h (a j) (a l) (advance a I j) (advance a I l)
@@ -124,7 +174,8 @@ def pairRest (side : Side) (s p : ℕ) (X : Fin n → QQt) (Z : QQt)
   else pair X a I j l * ∏ h ∈ range s,
     returned side p h (a j) (a l) (advance a I j) (advance a I l) (Z * X l)
 
-/-- Moving forward changes just the level where the two counts meet. -/
+/-- If the step I crosses the marked level h < s, the balance after the step is the balance
+before it times the quotient F_h(v)/O_h(v) at level h. No other level changes. -/
 theorem balance_gain {side : Side} {s p h : ℕ} {a : Fin n → ℕ} {I : Finset (Fin n)}
     {j l : Fin n} (v : QQt) (hs : h ∈ range s)
     (hg : gains side p h (a j) (a l) (advance a I j) (advance a I l)) :
@@ -150,8 +201,9 @@ theorem balance_gain {side : Side} {s p h : ℕ} {a : Fin n → ℕ} {I : Finset
       omega
   simp only [credit, hiff]
 
-/-- Multiplying the pair coefficient by the old balance and extracting
-the new one leaves the explicit residual coefficient of this step. -/
+/-- One step for one pair. If u^p Z Xⱼ equals the wall value, then for every shift vector a,
+step I and column l, the balance of l before the step times the pair factor ι_{jl}(a, I)
+equals the residual pair factor ρ_l(a, I) times the balance after the step. -/
 theorem pair_transfer {side : Side} {X : Fin n → QQt} {Z : QQt} {p : ℕ} {j : Fin n}
     (hw : u ^ p * (Z * X j) = target side) (s : ℕ) (a : Fin n → ℕ)
     (I : Finset (Fin n)) (l : Fin n) :
@@ -181,13 +233,16 @@ theorem pair_transfer {side : Side} {X : Fin n → QQt} {Z : QQt} {p : ℕ} {j :
       · simp [returned, credit, hm]
     · simp [returned, credit, hb]
 
-/-- Part of a shift coefficient from the deleted board. Retain the
-original β power so the step has the normalization of `shiftCoeff`. -/
+/-- The deleted shift coefficient, the shift coefficient of the step I on the board with the
+pivot column j deleted: β^{C(|I|, 2)} times the interactions of the selected columns other than j
+with the omitted columns other than j. The power of β is that of the full step, so that
+`split_step` holds without a correction. -/
 def deletedStep (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) (j : Fin n) :=
   beta ^ I.card.choose 2 *
     ∏ l ∈ I.erase j, ∏ r ∈ (Iᶜ : Finset (Fin n)).erase j, interaction (u ^ a l * X l) (u ^ a r * X r)
 
-/-- Isolate exactly the interactions involving the pivot. -/
+/-- The shift coefficient c_I(a) is the deleted shift coefficient times the product of the pair
+factors ι_{jl}(a, I) over the columns l ≠ j. -/
 theorem split_step (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) (j : Fin n) :
     shiftCoeff X a I = deletedStep X a I j * ∏ l ∈ univ.erase j, pair X a I j l := by
   let g := fun l r => interaction (u ^ a l * X l) (u ^ a r * X r)
@@ -223,16 +278,18 @@ theorem split_step (X : Fin n → QQt) (a : Fin n → ℕ) (I : Finset (Fin n)) 
     rw [hpair, erase_eq_of_notMem hj, ← prod_mul_distrib]
     exact prod_congr rfl fun l _ => (prod_erase_mul Iᶜ (g l) (mem_compl.mpr hj)).symm
 
-/-- The factor of one residual shift. Remove the pivot column j from
-the elementary shift, then multiply by the remaining interaction
-`pairRest` of j with every other column. Whether I contains j
-determines the pivot increment. The walk for column l is determined
-by the difference of its shift count and the pivot count. -/
+/-- The residual step coefficient c'_I(a) of the step I at a wall with pivot column j: the deleted
+shift coefficient times the product of the residual pair factors ρ_l(a, I) over the columns
+l ≠ j. Whether I contains j decides whether the pivot count increases. For each l the factor
+depends on the walk of l, the difference of the counts of l and j. -/
 def residualStep (side : Side) (s p : ℕ) (X : Fin n → QQt) (Z : QQt)
     (a : Fin n → ℕ) (I : Finset (Fin n)) (j : Fin n) :=
   deletedStep X a I j * ∏ l ∈ univ.erase j, pairRest side s p X Z a I j l
 
-/-- The one-step change of potential for all columns simultaneously. -/
+/-- The change of the potential at one step. If u^p Z Xⱼ equals the wall value, then for every
+shift vector a and step I, Θ(a) c_I(a) = c'_I(a) Θ(a + 1_I), where Θ is the potential, c_I the
+shift coefficient, c'_I the residual step coefficient and a + 1_I the shift vector after the
+step. This is the induction step of `MacdonaldFlow.Wall.shiftSum_transfer`. -/
 theorem step_transfer {side : Side} {X : Fin n → QQt} {Z : QQt} {p : ℕ} {j : Fin n}
     (hw : u ^ p * (Z * X j) = target side) (s : ℕ) (a : Fin n → ℕ)
     (I : Finset (Fin n)) :

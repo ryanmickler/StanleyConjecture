@@ -2,12 +2,29 @@ import StanleyConj.MacdonaldFlowGeneratorSpace
 import StanleyConj.WGAStage2
 
 /-!
-# The tangent-space test for multiplicities
+# Bounding the degree-one multiplicities by tangent vectors
 
-A linear functional on the degree-one piece of a tangent cone
-gives a tangent vector supported on the corresponding weight.
-For an upper bound it suffices to inject these vectors into
-a finite-dimensional space of parameters.
+Let I be an ideal of ℂ[x_i : i ∈ σ] that is homogeneous for the plane
+weights w, and consider the tangent cone ring ℂ[x]/in(I), where in(I) is the
+ideal of lowest forms. This module proves
+`MacdonaldFlow.Cone.Generators.weightMultiplicity_le_of_detect`: if a linear map L on
+ℂ^σ is injective on the tangent vectors of weight d, that is, on the
+vectors supported on the coordinates of weight d that annihilate the
+linear part of every element of I, then the degree-one multiplicity of d
+in ℂ[x]/in(I) is at most the dimension of the target of L.
+
+The proof sends a linear functional on the span of the coordinate classes
+of weight d to the vector of its values on these classes
+(`MacdonaldFlow.Cone.Generators.direction`). This vector is a tangent
+vector of weight d (`direction_tangent`) and determines the functional
+(`direction_injective`). It is item 1 of the section "Constructing the
+presentation" of `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`.
+`graph_bound` applies it to the window chart.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 1.
 -/
 
 noncomputable section
@@ -25,8 +42,9 @@ variable {σ : Type} [Fintype σ] {I : Ideal (MvPolynomial σ ℂ)} {w : σ → 
     {d : Weight}
 
 omit [Fintype σ] in
-/-- The linear part of every equation belongs to the tangent-cone
-ideal. If an equation has a nonzero constant term the cone is empty. -/
+/-- For every f in I, the homogeneous component of degree one of f lies in the
+ideal of lowest forms of I. If f has nonzero constant term, the ideal of
+lowest forms is the whole ring. -/
 theorem first_mem {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
     homogeneousComponent 1 f ∈ tangentConeIdeal I := by
   by_cases h : constantCoeff f = 0
@@ -43,26 +61,28 @@ theorem first_mem {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
   rw [Ideal.eq_top_of_isUnit_mem _ hu isUnit_one]
   trivial
 
-/-- Turn a functional on the degree-one span of weight d into a coordinate
-vector by evaluating it on the coordinate classes of that weight and
-using zero elsewhere. The coordinate classes span the space by definition,
-so `direction_injective` recovers the functional from its values. -/
+/-- The linear map from the dual of the span of the coordinate classes of
+weight d to ℂ^σ that sends a functional l to the vector with entry
+l(class of x_i) at each coordinate i of weight d and entry 0 at the other
+coordinates. -/
 def direction (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)) (d : Weight) :
-    Module.Dual ℂ (piece w I d) →ₗ[ℂ] (σ → ℂ) :=
+    Module.Dual ℂ (weightSpan w I d) →ₗ[ℂ] (σ → ℂ) :=
   LinearMap.pi fun i => if hi : w i = d then
-    (Module.Dual.eval ℂ (piece w I d)) ⟨coord I i, by rw [← hi]; exact coord_mem w I i⟩
+    (Module.Dual.eval ℂ (weightSpan w I d)) ⟨coord I i, by rw [← hi]; exact coord_mem w I i⟩
   else 0
 
 omit [Fintype σ] in
-/-- The vector has zero entries away from d. -/
-theorem direction_mem (l : Module.Dual ℂ (piece w I d)) :
+/-- The vector assigned to a functional l (`direction`) is supported on the
+coordinates of weight d. -/
+theorem direction_mem (l : Module.Dual ℂ (weightSpan w I d)) :
     direction w I d l ∈ wtPiece w d := by
   intro i hi
   simp [direction,hi]
 
 omit [Fintype σ] in
-/-- The vector determines the functional, since the coordinate
-classes span the entire piece. -/
+/-- The map from functionals to vectors (`direction`) is injective, since the
+coordinate classes of weight d span the space on which the functionals are
+defined. -/
 theorem direction_injective (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)) (d : Weight) :
     Function.Injective (direction w I d) := by
   apply (LinearMap.ker_eq_bot.mp _)
@@ -80,15 +100,15 @@ theorem direction_injective (w : σ → Weight) (I : Ideal (MvPolynomial σ ℂ)
     exact (map_add l ⟨x,h1⟩ ⟨y,h2⟩).trans (by rw [hx,hy,add_zero])
   | smul a x h1 hx => exact (map_smul l a ⟨x,h1⟩).trans (by rw [hx,smul_zero])
 
-/-- For a plane-homogeneous ideal I, a functional on the weight-d span in
-the cone ring yields a direction annihilating the linear part of every
-equation of I. Take the weight-d part of the equation first, then use
-`first_mem` in the lowest-form ideal. This compares the quotient
-generators with the tangent equations of the original scheme. -/
+/-- Let I be homogeneous for the plane weights w. For every functional l on the
+span of the coordinate classes of weight d in ℂ[x]/in(I) and every f in I,
+the linear part of f vanishes at the vector of values of l on the
+coordinate classes (`direction`). The proof applies `first_mem` to the
+weight-d component of f, which lies in I. -/
 theorem direction_tangent (hI : IsHomogeneousIdeal w I)
-    (l : Module.Dual ℂ (piece w (tangentConeIdeal I) d)) {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
+    (l : Module.Dual ℂ (weightSpan w (tangentConeIdeal I) d)) {f : MvPolynomial σ ℂ} (hf : f ∈ I) :
     lin1 (direction w (tangentConeIdeal I) d l) f = 0 := by
-  let M := piece w (tangentConeIdeal I) d
+  let M := weightSpan w (tangentConeIdeal I) d
   obtain ⟨π,hπ⟩ := LinearMap.exists_leftInverse_of_injective M.subtype
     (LinearMap.ker_eq_bot.mpr M.subtype_injective)
   let L := l.comp (π.comp (Ideal.Quotient.mkₐ ℂ (tangentConeIdeal I)).toLinearMap)
@@ -112,16 +132,18 @@ theorem direction_tangent (hI : IsHomogeneousIdeal w I)
   · simp [hi,hh i hi]
   · simp [hi,direction]
 
-/-- Suppose a linear map L detects all tangent directions supported in
-weight d, meaning that a direction killed by L and every linearized
-equation is zero. Then the degree-one multiplicity of d in the cone
-ring is at most the dimension of the target of L. Compose L with
-`direction` on the dual of the degree-one span. Injectivity gives
-the inequality without requiring a parametrization of the tangent space. -/
-theorem number_le_of_detect {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E]
+/-- Let I be homogeneous for the plane weights w and let L : ℂ^σ → E be a linear
+map to a finite-dimensional space. Assume that every vector x supported on
+the coordinates of weight d, at which the linear part of every element of I
+vanishes and with L x = 0, is zero. Then the degree-one multiplicity of d
+in ℂ[x]/in(I) is at most dim E. The proof shows that L, applied to the
+vector of values of a functional on the coordinate classes of weight d
+(`direction`), is injective on the dual of their span. No description of
+the tangent space is needed. -/
+theorem weightMultiplicity_le_of_detect {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E]
     (hI : IsHomogeneousIdeal w I) (d : Weight) (L : (σ → ℂ) →ₗ[ℂ] E)
     (h : ∀ x ∈ wtPiece w d, (∀ f ∈ I, lin1 x f = 0) → L x = 0 → x = 0) :
-    number w (tangentConeIdeal I) d ≤ Module.finrank ℂ E := by
+    weightMultiplicity w (tangentConeIdeal I) d ≤ Module.finrank ℂ E := by
   have hi : Function.Injective (L.comp (direction w (tangentConeIdeal I) d)) := by
     apply LinearMap.ker_eq_bot.mp
     rw [LinearMap.ker_eq_bot']
@@ -129,6 +151,6 @@ theorem number_le_of_detect {E : Type} [AddCommGroup E] [Module ℂ E] [Module.F
     apply direction_injective w (tangentConeIdeal I) d
     rw [map_zero]
     exact h _ (direction_mem l) (fun _ hf => direction_tangent hI l hf) hl
-  simpa only [Subspace.dual_finrank_eq,number] using LinearMap.finrank_le_finrank_of_injective hi
+  simpa only [Subspace.dual_finrank_eq,weightMultiplicity] using LinearMap.finrank_le_finrank_of_injective hi
 
 end MacdonaldFlow.Cone.Generators

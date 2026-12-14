@@ -2,13 +2,31 @@ import StanleyConj.MacdonaldFlowGeneratorLinear
 import StanleyConj.MacdonaldFlowPairing
 
 /-!
-# Direct slots detect truncated chain maps
+# A map commuting with y and killed by y^s is determined by few entries
 
-A y-linear map killed by y^s is determined by its values on
-the initial cell of each chain. Only the final s entries in a target
-chain can occur there. We use the corresponding direct slots in
-§2, (5), of `879bab1:notes/macdonald_flow_tangent_cone.md`.
-No rank or smoothness assumption on the commuting pair is used.
+Let B be the matrix of multiplication by y on the skew module
+W := I_ν/I_λ in the basis of the cells of λ/ν. In this basis B moves each
+cell up by one row within its column, and sends the top cell of each
+column of λ/ν to zero; the cells of λ/ν in one column form a *chain*.
+This module proves `MacdonaldFlow.Cone.Generators.chain_zero`: a matrix M
+with MB = BM and MB^s = 0 is zero if its entries M(a, b) vanish for every
+cell b at the bottom of its chain and every cell a among the top s cells
+of its chain. Such entries correspond to the direct slots with s levels of
+(5) in `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §2
+(`MacdonaldFlowGeneratorGraph`). No hypothesis on the commuting pair is
+used beyond these two equations.
+
+## Notation
+
+Diagrams are in French notation and Lean cells are pairs (row, column),
+counted from zero. The entry M(a, b) is the coefficient of the cell a in
+the image of the cell b.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §2, (5);
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 3.
 -/
 
 noncomputable section
@@ -24,17 +42,18 @@ open WGA Window YoungDiagram
 
 variable {ν μ lam : YoungDiagram} {s : ℕ}
 
-/-- The skew interval in each growing column starts at the initial
-height and ends just below the final height. -/
+/-- A cell (r, c) of λ/ν satisfies V_c ≤ r < L_c, where V_c and L_c are the
+lengths of column c in ν and in λ. -/
 theorem bounds (a : Skew ν lam) :
     ν.colLen a.val.2 ≤ a.val.1 ∧ a.val.1 < lam.colLen a.val.2 := by
   have ha := mem_sdiff.mp a.property
   exact ⟨le_of_not_gt fun h => ha.2 (mem_iff_lt_colLen.mpr h),mem_iff_lt_colLen.mp ha.1⟩
 
-/-- Write B for the upward shift in each column of λ ∖ ν. If B^s M = 0,
-an entry of M whose target has at least s cells above it must vanish.
-Induction on s reads that entry in the row reached by shifting upwards.
-Only the last s cells of a target chain can have nonzero coefficients. -/
+/-- Let B be the matrix of multiplication by y on W. If B^s M = 0, then M(a, b) = 0
+for every cell b and every cell a of λ/ν with at least s cells of λ/ν above
+it in its column, that is, with the row of a plus s less than the length
+of that column in λ. So only the top s cells of a chain can have nonzero
+coefficients in the image of M. The proof is an induction on s. -/
 theorem cutoff_entry (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     (h : skewMat ν lam .y ^ s * M = 0) (a b : Skew ν lam)
     (ha : a.val.1 + s < lam.colLen a.val.2) : M a b = 0 := by
@@ -55,12 +74,14 @@ theorem cutoff_entry (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     rw [Onto.skewMat_eq,Onto.shift_mul .y _ c a rfl b] at he
     exact he
 
-/-- Let M commute with the vertical shift B and satisfy M B^s = 0.
-Its values on the first cell of each source chain determine M.
-Commutation gives B^s M = 0, so `cutoff_entry` restricts those values
-to the last s cells of the target chains. If these selected entries
-vanish, induction up each source column proves M = 0. This is the
-injectivity needed for the direct-slot bound, including s = 0. -/
+/-- Let M satisfy MB = BM and MB^s = 0. If M(a, b) = 0 whenever b is the bottom
+cell of its chain (the row of b is the length in ν of its column) and a is
+among the top s cells of its chain (the length in λ of its column is at
+most the row of a plus s), then M = 0. Commutation gives
+B^s M = 0, so `cutoff_entry` shows that the image of a bottom cell is a
+combination of top cells, hence zero; MB = BM then gives zero on the other
+cells of each chain, by induction up the column. The statement includes
+s = 0. -/
 theorem chain_zero (M : Matrix (Skew ν lam) (Skew ν lam) ℂ)
     (hc : M * skewMat ν lam .y = skewMat ν lam .y * M)
     (ht : M * skewMat ν lam .y ^ s = 0)

@@ -1,15 +1,54 @@
 import StanleyConj.MacdonaldPairingWalls
 
 /-!
-# Recognizing the two walls on physical diagrams
+# The two walls at the physical nodes of a triple
 
-We specialize *Wall factorization on a single route triangulation*,
-`b0e09dd:notes/bdd_route_walls.md`, §4, (14), at the column nodes of
-*A lattice sum for every integral Macdonald pairing*,
-`f8eca6e:notes/bdd_triple_kernel.md`, §2, (3).
-The two independent parameter exponents identify the possible pivots.
-A common lattice row or column cannot contain a physical upper wall
-and a physical lower wall in the order required for paired vanishing.
+This module determines which lattice boxes and levels lie on a wall when the nodes are the
+physical nodes of a triple, and proves that the window product is then nonzero. It applies
+the general wall factorization of `MacdonaldFlowWalls` to the cleared numerator of a triple.
+
+**Physical nodes.** Fix partitions ν and λ. The growing columns of λ/ν are the columns in
+which λ has more cells than ν. Index them 0, …, n − 1 in increasing order, and let bⱼ be the
+zero-based physical column of the j-th one (`MacdonaldFlow.column`). Write Lⱼ for the length of
+column bⱼ of λ, Vⱼ for the length of column bⱼ of ν, and hⱼ := Lⱼ − Vⱼ for its height
+(`MacdonaldFlow.height`). The physical nodes are
+
+  Xⱼ := t^{Lⱼ} / q^{bⱼ},  Zᵢ := q^{bᵢ+1} / t^{Vᵢ+1}
+
+(`MacdonaldFlow.Xnode` and `MacdonaldFlow.Znode`), so that u^p Zᵢ Xⱼ = q^{bᵢ+1−bⱼ} t^{Lⱼ−Vᵢ−1−p}
+with u := t⁻¹ and β := q/t. The upper wall of level p at the box (i, j) is u^p Zᵢ Xⱼ = 1 and
+the lower wall is u^p Zᵢ Xⱼ = β. At the physical nodes each is a condition on the diagrams,
+since a monomial q^a t^b equals 1 in ℚ(q, t) only when a = b = 0. The capacity s is the length
+μ'₂ of the second column of the first input μ.
+
+**Main results.**
+
+* `MacdonaldFlow.Wall.physical_upper_iff`: the box (i, j) lies on the upper wall of level p
+  exactly when bⱼ = bᵢ + 1 and Lⱼ = Vᵢ + p + 1. For ν ⊆ λ this says that the skew columns bᵢ
+  and bᵢ + 1 of λ/ν share exactly p + 1 rows.
+* `MacdonaldFlow.Wall.physical_lower_iff`: the box (i, j) lies on the lower wall of level p
+  exactly when i = j and p = hⱼ.
+* `MacdonaldFlow.Wall.excessOverlap_iff_upper`: the excess overlap condition
+  `MacdonaldFlow.ExcessOverlap ν λ s`, which is ν'_b + s < λ'_{b+1} for some b and for ν ⊆ λ
+  says that two adjacent columns of λ/ν share more than s rows, holds exactly when some box
+  lies on an upper wall of a level p ≥ s. Such factors belong to the endpoint correction and
+  not to the window of a level p < s.
+* `MacdonaldFlow.Wall.physical_window_ne`: on either wall at the physical nodes the window
+  product is nonzero. A zero factor would place a box of the double star on the opposite wall
+  at a level that the heights exclude. In particular the configuration of
+  `MacdonaldFlow.Wall.paired_vanishing` does not occur at the physical nodes.
+* `MacdonaldFlow.Wall.physical_residual`: dividing the operator numerator by the window product
+  at the physical nodes gives the residual, for every coefficient function.
+
+The endpoint factor Eₛ and the residual are not asserted to be nonzero. All results are
+proved in Lean without hypotheses on ν and λ beyond those stated.
+
+**Sources.** The specialization of (14) in §4 of the note *Wall factorization on a single
+route triangulation*, `bdd_route_walls.md`, at the column nodes of (3) in §2 of the note
+*A lattice sum for every integral Macdonald pairing*, `bdd_triple_kernel.md`. Both notes are on
+the unpushed branch `codex/bdd-circular-lattice` (commits `b0e09dd` and `f8eca6e`). On this
+branch the subsection "The finite operator and the physical nodes" of §3, "Wall restrictions",
+in `notes/inprogress/macdonald_flow_polytope/construction_record.md` records these results.
 -/
 
 noncomputable section
@@ -20,12 +59,12 @@ namespace MacdonaldFlow.Wall
 
 variable {ν lam : YoungDiagram} {i j : Fin (growingColumns ν lam)} {p : ℕ}
 
-/-- At the physical nodes the upper wall u^p Zᵢ Xⱼ = 1 occurs precisely
-when source j is one physical column to the right of sink i and the
-output height there exceeds the initial height at i by p+1.
-For ν ⊆ λ this says that the skew columns overlap in p+1 rows.
-The column indices are physical positions, even if the list of
-growing columns has gaps. -/
+/-- At the physical nodes the box (i, j) lies on the upper wall u^p Zᵢ Xⱼ = 1 if and only if the
+physical column of j is one to the right of that of i and Lⱼ = Vᵢ + p + 1, where Lⱼ is the
+length of column bⱼ of λ and Vᵢ the length of column bᵢ of ν. For ν ⊆ λ this says that
+the skew columns bᵢ and bᵢ + 1 share exactly p + 1 rows. The condition uses physical column
+positions, which can differ from the ranks i and j when there are columns between growing
+columns. -/
 theorem physical_upper_iff :
     u ^ p * (Znode ν lam i * Xnode ν lam j) = 1 ↔
       column ν lam j = column ν lam i + 1 ∧
@@ -44,11 +83,10 @@ theorem physical_upper_iff :
       show (lam.colLen (column ν lam j) : ℤ) - ν.colLen (column ν lam i) - p - 1 = 0 by omega]
     simp
 
-/-- The lower wall u^p Zᵢ Xⱼ = β at the physical nodes requires i = j
-and p equal to the number of new cells in that column. Equality of
-the q exponents forces the diagonal, and equality of the t exponents
-then fixes the level. It lies inside the finite window only if the
-column grows by fewer than s cells. -/
+/-- At the physical nodes the box (i, j) lies on the lower wall u^p Zᵢ Xⱼ = β if and only if i = j
+and p is the height hⱼ of growing column j. Equality of the exponents of q forces i = j, and
+equality of the exponents of t then fixes the level. The wall has a level below the capacity s
+only if hⱼ < s. -/
 theorem physical_lower_iff :
     u ^ p * (Znode ν lam i * Xnode ν lam j) = beta ↔
       i = j ∧ p = height ν lam j := by
@@ -71,9 +109,11 @@ theorem physical_lower_iff :
     rw [show (lam.colLen (column ν lam i) : ℤ) - ν.colLen (column ν lam i) -
       ↑(lam.colLen (column ν lam i) - ν.colLen (column ν lam i)) = 0 by omega, zpow_zero]
 
-/-- The excess-overlap obstruction is precisely an upper wall at or
-beyond the capacity. Such a factor occurs in the endpoint correction
-instead of the finite operator window. -/
+/-- Excess overlap at capacity s, the condition ν'_b + s < λ'_{b+1} for some column b, holds if
+and only if some box (i, j) of growing columns lies on the upper wall of some level p ≥ s at the
+physical nodes. These levels lie outside the window of any level p < s. Their
+factors occur in the endpoint correction, which makes Eₛ vanish by
+`MacdonaldFlow.endpointFactor_eq_zero_iff`. -/
 theorem excessOverlap_iff_upper {s : ℕ} :
     ExcessOverlap ν lam s ↔ ∃ (i j : Fin (growingColumns ν lam)) (p : ℕ),
       s ≤ p ∧ u ^ p * (Znode ν lam i * Xnode ν lam j) = 1 := by
@@ -92,7 +132,8 @@ theorem excessOverlap_iff_upper {s : ℕ} :
     rw [← hq, ht]
     omega
 
-/-- At an upper wall the level lies strictly below both physical heights. -/
+/-- If the box (i, j) lies on the upper wall of level p at the physical nodes, then p is less than
+both heights hᵢ and hⱼ. -/
 theorem upper_lt_heights (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = 1) :
     p < height ν lam i ∧ p < height ν lam j := by
   obtain ⟨hq,ht⟩ := physical_upper_iff.mp hw
@@ -102,12 +143,14 @@ theorem upper_lt_heights (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = 1) :
   unfold height
   omega
 
-/-- At a physical pivot on either wall every forced factor in
-`windowProduct` is nonzero. A zero would require the opposite
-wall in the same row or column in an order excluded by the height
-bounds. The endpoint factor and residual sum can each vanish
-independently of this test. This proves the division step in
-`clearedNumerator_div_windowProduct`. -/
+/-- If the box (i, j) lies on the upper or the lower wall of level p at the physical nodes, then
+for every capacity s the window product is nonzero. On the upper wall a vanishing factor
+would put a box of the double star on a lower wall of level h ≤ p, and
+`MacdonaldFlow.Wall.physical_lower_iff` with `upper_lt_heights` excludes this. On the lower
+wall a vanishing factor would put a box of the double star on an upper wall of level
+h ≥ p = hⱼ, which `upper_lt_heights` excludes. The endpoint factor and the residual can vanish
+independently. This gives the division in
+`MacdonaldFlow.Wall.clearedNumerator_div_windowProduct`. -/
 theorem physical_window_ne {side : Side}
     (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = target side) (s : ℕ) :
     windowProduct side s p (Xnode ν lam) (Znode ν lam) i j ≠ 0 := by
@@ -138,8 +181,10 @@ theorem physical_window_ne {side : Side}
       rcases he with rfl | rfl <;> omega
   · exact one_ne_zero
 
-/-- Division by the known window recovers the residual operator sum at
-the physical nodes without a genericity hypothesis or a limit. -/
+/-- Let p < s and let the box (i, j) lie on the upper or the lower wall of level p at the physical
+nodes. For every R and every coefficient function c, the operator numerator divided by the
+window product equals the residual. The division is exact by `physical_window_ne` and needs
+no genericity hypothesis or limit. -/
 theorem physical_residual {side : Side} {s : ℕ} (hp : p < s)
     (hw : u ^ p * (Znode ν lam i * Xnode ν lam j) = target side)
     (R : ℕ) (c : YoungDiagram → QQt) :

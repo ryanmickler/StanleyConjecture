@@ -2,15 +2,62 @@ import StanleyConj.MacdonaldFlowStabilization
 import StanleyConj.MacdonaldFlowSaturation
 
 /-!
-# Reduction of the flow resolution conjecture by stabilization
+# Reduction of the flow resolution property to two conditions
 
-The formulation in `b5711f0:notes/macdonald_flow_resolution.md`, §9,
-permits nonminimal resolutions and imposes no locality condition on the
-differential. Thus every prescribed generator away from a single saturated
-fibre can be paired with its copy in the next degree on that fibre.
-The equality of total characters fixes the missing Euler contribution.
-This separates the ordinary resolution problem from a question about
-the integral coefficients of the flows.
+The flow resolution property of a triple T = (μ, ν; λ)
+(`MacdonaldFlow.Cone.HasFlowResolution`) asks for a finite graded free resolution
+of the coordinate ring of the tangent cone of the union correspondence in a
+graded presentation, with generators labelled by the fibres of the flow
+polytope, such that the labelling satisfies the exterior condition and the
+labelled generators of each fibre have the alternating character prescribed by
+the flows in it. The flow resolution conjecture
+(`MacdonaldFlow.Cone.FlowResolutionConjecture`) asserts this property for every
+triple with nonempty inputs and Schur support. It is open.
+
+This module proves that, for each triple, the flow resolution property holds if
+and only if two conditions hold (`MacdonaldFlow.Cone.hasFlowResolution_iff`):
+
+* `MacdonaldFlow.Cone.ResolvedAmbient`: some presentation satisfies the identity
+  𝒩_s(T) = m_μ · K_{𝒱_s}(TC_T) for every Macdonald family and has a finite graded
+  free resolution, without labels;
+* `MacdonaldFlow.Cone.FibreExpansion`: there is one multiset of homological
+  degrees and weights for each pair of through margins such that, for every
+  Macdonald family, every fibre sum is m_μ times the alternating character of
+  that multiset shifted by the exterior shift of the direct mask of the fibre.
+  This condition involves no maps of modules.
+
+## Notation
+
+* 𝒩_s(T) is the cleared numerator, m_μ := q^{a(μ)} t^{|μ|(|μ|+1)/2}
+  (`MacdonaldFlow.coneMonomial`), and K_{𝒱_s}(TC_T) is the K-polynomial of the
+  tangent cone in a presentation, as in `MacdonaldFlowThreeEqualities`.
+* The fibres, fibre sums (`MacdonaldFlow.Cone.fibreSum`), through margins and
+  exterior shifts (`MacdonaldFlow.Cone.maskShift`) are defined in
+  `MacdonaldFlowCone`.
+* For a multiset M of pairs (i, γ) of a homological degree and a weight, its
+  alternating character (`MacdonaldFlow.Cone.alternatingCharacter`) is the sum of
+  (−1)^i q^a u^b over M, where (a, b) are the plane exponents of γ and u = t⁻¹.
+
+## Main results
+
+* `MacdonaldFlow.Cone.realizesWeights_of_except`: given a resolution in a
+  presentation satisfying the ambient identity and a labelling, if the fibre
+  identities hold at all fibres except one, they hold at that fibre too.
+* `MacdonaldFlow.Cone.hasFlowResolution_of_expansion`: the two conditions imply
+  the flow resolution property. The proof adds contractible pairs
+  (`MacdonaldFlow.FreeTerms.prescribe_profiles`), labels all remaining generators
+  by the fibre of `MacdonaldFlow.Cone.exists_saturated`, and applies
+  `MacdonaldFlow.Cone.realizesWeights_of_except`. The resolution obtained is not
+  minimal.
+* `MacdonaldFlow.Cone.hasFlowResolution_iff` and
+  `MacdonaldFlow.Cone.flowResolutionConjecture_iff`: the equivalence for one
+  triple, and for all triples with nonempty inputs and Schur support.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/stabilization.md`, §§2–3, and
+`notes/inprogress/macdonald_flow_polytope/one_vertex_resolution.md`, §9, "The
+flow resolution conjecture".
 -/
 
 noncomputable section
@@ -21,58 +68,69 @@ namespace MacdonaldFlow.Cone
 
 variable {μ ν lam : YoungDiagram} {F : FreeTerms}
 
-/-- Evaluate a multiset of homological degrees and refined weights at the
-physical torus. Forget ordinary degree only after taking the shifts. -/
-def euler (M : Multiset (ℕ × Weight)) : QQt :=
+/-- The alternating character of a multiset M of pairs (i, γ) of a homological
+degree and a weight: the sum of (−1)^i q^a u^b over M, where (a, b) are the plane
+exponents of γ and u = t⁻¹. The ordinary degree of γ is ignored. -/
+def alternatingCharacter (M : Multiset (ℕ × Weight)) : QQt :=
   (M.map fun p => (-1 : QQt) ^ p.1 * macQ ^ p.2 .e1 * macT⁻¹ ^ p.2 .e2).sum
 
-/-- The coefficient condition separated from resolution theory. One signed
-list per pair of through margins gives all feasible fibre sums by the
-exterior shift. There are no maps of modules in this condition. -/
+/-- The fibre expansion condition for a triple: there is a multiset of pairs
+(homological degree, weight) for each pair of through margins such that, for
+every Macdonald family P and every fibre b, the fibre sum of b equals m_μ times
+the alternating character of the multiset at the through margins of b, with
+every pair shifted by the exterior shift of b. The condition involves no maps
+of modules. -/
 def FibreExpansion (μ ν lam : YoungDiagram) : Prop :=
   ∃ base : Margins (growingColumns ν lam) → Multiset (ℕ × Weight),
     ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT P →
       ∀ b ∈ fibres μ ν lam, fibreSum P μ ν lam b = coneMonomial μ *
-        euler ((base (through b)).map fun p => p + maskShift ν lam b)
+        alternatingCharacter ((base (through b)).map fun p => p + maskShift ν lam b)
 
-/-- One presentation of the cone must both satisfy the ambient identity
-for every Macdonald family and admit a finite graded free resolution
-of its coordinate ring. The generators need no flow labels at this stage.
-On Schur support with nonempty inputs, `ambientSpaceTheorem_holds`
-supplies a presentation with the identity. The existence of the
-resolution in that presentation is a separate requirement. -/
+/-- The resolved ambient condition for a triple: there is a presentation A such
+that the identity 𝒩_s(T) = m_μ · K_{𝒱_s}(TC_T) holds for every Macdonald family
+and the quotient ring of A has a finite graded free resolution. No labels are
+required. On Schur support with nonempty inputs,
+`MacdonaldFlow.Cone.ambientSpaceTheorem_holds` gives a presentation with the
+identity. The existence of the resolution is a separate condition
+(`MacdonaldFlow.Cone.GradedResolutionTheorem`, an explicit hypothesis). -/
 def ResolvedAmbient (μ ν lam : YoungDiagram) : Prop :=
   ∃ (A : Presentation μ ν lam) (F : FreeTerms),
     Nonempty (FreeTerms.Resolution (addDeg ∘ A.weight) A.ideal F) ∧
     ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT P → AmbientIdentity A P
 
-/-- Collecting the generators by their feasible label recovers the Euler
-sum on the corresponding fibre. -/
+/-- The alternating character of the generators with label b equals the
+alternating character of the profile of b. -/
 theorem fibreEuler_eq (L : Labelling μ ν lam F) (b : ↥(fibres μ ν lam)) :
-    fibreEuler L b.val = euler (FreeTerms.profile L b) := by
-  unfold fibreEuler euler FreeTerms.profile
+    fibreEuler L b.val = alternatingCharacter (FreeTerms.profile L b) := by
+  unfold fibreEuler alternatingCharacter FreeTerms.profile
   simp only [← Subtype.ext_iff, Multiset.map_map, sum_eq_multiset_sum]
   rfl
 
-/-- A labelled resolution supplies the coefficient condition without any
-use of its differential. -/
+/-- The flow resolution property implies the fibre expansion condition. The proof
+uses the labels and the exterior condition, not the differential. -/
 theorem HasFlowResolution.fibreExpansion (h : HasFlowResolution μ ν lam) :
     FibreExpansion μ ν lam := by
   obtain ⟨A, G, L, _, ⟨base, he⟩, hr⟩ := h
   refine ⟨base, fun P hP b hb => ?_⟩
   rw [hr P hP b hb, ← he b hb]
-  unfold fibreEuler euler
+  unfold fibreEuler alternatingCharacter
   simp only [Multiset.map_map, sum_eq_multiset_sum]
   rfl
 
-/-- Forgetting all labels gives the geometric inputs by the Euler theorem. -/
+/-- The flow resolution property implies the resolved ambient condition. The
+labelled resolution, without its labels, is the resolution, and the fibre
+identities sum to the ambient identity. -/
 theorem HasFlowResolution.resolvedAmbient (h : HasFlowResolution μ ν lam) :
     ResolvedAmbient μ ν lam := by
   obtain ⟨A, G, L, ⟨D⟩, _, hr⟩ := h
   exact ⟨A, G, ⟨D⟩, fun P hP => ambientIdentity_of_resolution D (hr P hP)⟩
 
-/-- The total K-polynomial fixes the last fibre if all other fibre
-identities have been verified for the same resolution. -/
+/-- Let A be a presentation satisfying the ambient identity for P, D a resolution
+of its quotient ring and L a labelling of the generators of D. If the fibre
+identity holds at every fibre except one fibre c, then it holds at c, so L
+realizes the weights for P. The proof subtracts the other fibre identities from
+the ambient identity, which `MacdonaldFlow.FreeTerms.Resolution.kEval_eq_sum`
+expresses as a sum over all generators. -/
 theorem realizesWeights_of_except {A : Presentation μ ν lam}
     {P : YoungDiagram → SymFun QQt} (h : AmbientIdentity A P)
     (D : FreeTerms.Resolution (addDeg ∘ A.weight) A.ideal F)
@@ -99,15 +157,15 @@ theorem realizesWeights_of_except {A : Presentation μ ν lam}
     exact add_left_cancel ht
   · exact he b hb hbc
 
-/-- Given a resolved presentation and a signed list for each pair of
-through margins, construct a labelled resolution by adding two-term
-identity complexes. Prescribe the shifted lists away from one saturated
-fibre. Its direct mask is empty and no other fibre has its through
-margins, so the remaining generators may all receive this label.
-
-The ambient identity gives the total Euler sum. Subtracting the verified
-fibre sums proves the last identity by `realizesWeights_of_except`.
-The construction permits contractible summands and imposes no minimality. -/
+/-- The resolved ambient condition and the fibre expansion condition imply the
+flow resolution property. Starting with the resolution of the first condition,
+add contractible pairs so that the generators at every fibre other than the
+fibre c of `MacdonaldFlow.Cone.exists_saturated` form the shifted multisets of
+the second condition (`MacdonaldFlow.FreeTerms.prescribe_profiles`). All other
+generators receive the label c. Since c has empty direct mask and is the only
+fibre with its through margins, the exterior condition holds.
+`MacdonaldFlow.Cone.realizesWeights_of_except` gives the fibre identity at c.
+The resolution obtained has contractible summands and is not minimal. -/
 theorem hasFlowResolution_of_expansion (ha : ResolvedAmbient μ ν lam)
     (hw : FibreExpansion μ ν lam) : HasFlowResolution μ ν lam := by
   classical
@@ -136,20 +194,20 @@ theorem hasFlowResolution_of_expansion (ha : ResolvedAmbient μ ν lam)
     have hne : (⟨b,hb⟩ : ↥(fibres μ ν lam)) ≠ c := fun h => hbc (congrArg Subtype.val h)
     rw [hbase P hP b hb, show fibreEuler L b = _ from fibreEuler_eq L ⟨b,hb⟩, hp _ hne]
 
-/-- The stated flow resolution property is equivalent to the ordinary
-geometric inputs and the independent numerical condition on through margins.
-No positivity, limit dimensions or additional assumptions on the shape enter
-this equivalence. -/
+/-- For every triple, the flow resolution property holds if and only if the
+resolved ambient condition and the fibre expansion condition hold. There is no
+hypothesis on the triple. -/
 theorem hasFlowResolution_iff (μ ν lam : YoungDiagram) :
     HasFlowResolution μ ν lam ↔ ResolvedAmbient μ ν lam ∧ FibreExpansion μ ν lam :=
   ⟨fun h => ⟨h.resolvedAmbient, h.fibreExpansion⟩, fun h =>
     hasFlowResolution_of_expansion h.1 h.2⟩
 
-/-- The all-triples version of stabilization, with exactly the same support
-and nonemptiness conditions as the conjecture. -/
+/-- The flow resolution conjecture holds if and only if the resolved ambient
+condition and the fibre expansion condition hold for every triple with nonempty
+inputs and Schur support. -/
 theorem flowResolutionConjecture_iff :
     FlowResolutionConjecture ↔ ∀ μ ν lam : YoungDiagram, 0 < μ.size → 0 < ν.size →
-      Supported μ ν lam → ResolvedAmbient μ ν lam ∧ FibreExpansion μ ν lam := by
+      SchurSupported μ ν lam → ResolvedAmbient μ ν lam ∧ FibreExpansion μ ν lam := by
   simp only [FlowResolutionConjecture, hasFlowResolution_iff]
 
 end MacdonaldFlow.Cone

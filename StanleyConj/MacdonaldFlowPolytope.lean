@@ -2,27 +2,80 @@ import StanleyConj.IntegralCirculation
 import StanleyConj.WindowDDefs
 
 /-!
-# The projected flow polytope for a Macdonald triple
+# The flow polytope of a triple
 
-**Sources.** *A bounded polytope for the Macdonald pairing and its precedents*,
-`notes/bdd_flow_precedents.md` at `18994f9`, §1, and *Checking the projected
-polytope and computing Macdonald pairings*, `notes/bdd_flow_examples.md` at
-`99aefe1`, §1, specify the universal graph in row notation.
+This module defines the flow polytope 𝒫_{n,R,s} and the finite set of its
+integer points, and proves that 𝒫_{n,R,s} is a compact integral polytope. It is
+the first step of the flow computation of the integral Macdonald pairing
+G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}. The weights summed over the integer points are
+defined in `MacdonaldFlowPieri` and `MacdonaldFlowWeights`.
 
-For the triple (μ, ν, λ), n counts the columns of λ/ν, R counts cells of μ
-outside its first column and s is the length of its second column. The
-pairing formula assumes μ nonempty, ν contained in λ and |λ| = |μ| + |ν|.
-The graph and integrality results make sense for every n, R, s, including
-zero. All forward labels are retained, even when a word has zero weight on
-some flows. Only the return edges are forgotten.
+## The graph
 
-`mem_latticePoints_iff` explains why the return table certifies feasibility
-without contributing a multiplicity. `MacdonaldFlowCuts` eliminates that
-table by inequalities. On the same projected lattice points, `MacdonaldFlowPieri`
-records Pieri chains and `MacdonaldFlowWeights` assigns the edge and block
-weights. The latter sum gives the cleared numerator. See
-`MacdonaldFlow.macPair_eq_flowPairing` for the pairing with the endpoint
-factor and the conventions at empty or incompatible inputs.
+Fix natural numbers n, R and s. The graph has n sources, R intermediate
+vertices numbered 0, …, R − 1, and n sinks (`MacdonaldFlow.Vertex`). Its forward
+edges (`MacdonaldFlow.Forward`) are
+
+* an edge from each source to each intermediate vertex;
+* an edge from each intermediate vertex to each sink;
+* two parallel edges, distinguished by a Boolean label, from intermediate vertex
+  k to intermediate vertex l for each k < l (`MacdonaldFlow.Internal`);
+* for each source j, sink i and level a with 0 ≤ a < s, a direct edge from j to
+  i (`MacdonaldFlow.direct`).
+
+The return edges (`MacdonaldFlow.Return`) go from each sink i to each source j.
+A real circulation on all edges is feasible (`MacdonaldFlow.Feasible`) if it is
+balanced at every vertex and nonnegative, each direct edge has value at most 1
+and each return edge has value at most s.
+
+## Main definitions and results
+
+* `MacdonaldFlow.polytope n R s` is 𝒫_{n,R,s}, the projection of the set of
+  feasible circulations to the forward edges. A forward vector lies in it if and
+  only if some real return table completes it to a feasible circulation
+  (`MacdonaldFlow.mem_polytope_iff`).
+* `MacdonaldFlow.isCompact_polytope` and `MacdonaldFlow.isIntegralPolytope`:
+  𝒫_{n,R,s} is compact and is the convex hull of finitely many integer vectors.
+  `MacdonaldFlow.zero_mem` shows that it contains the zero vector, and
+  `MacdonaldFlow.polytope_zero_capacity` that it is {0} when s = 0.
+* `MacdonaldFlow.mem_latticePoints_iff`: an integer forward vector lies in
+  𝒫_{n,R,s} if and only if some integer return table completes it to a feasible
+  circulation.
+* `MacdonaldFlow.flows n R s` is the finite set of integer points of
+  𝒫_{n,R,s}, and `MacdonaldFlow.latticeSum` sums a weight over it. Each integer
+  forward vector is counted once, whatever the number of return tables that
+  complete it.
+* For a triple T = (μ, ν; λ) of Young diagrams (written `μ ν lam` in Lean),
+  n is the number of columns of λ that meet λ/ν
+  (`MacdonaldFlow.growingColumns`), R := |μ| − μ′₁ is the number of cells of μ
+  outside its first column and s := μ′₂ is the length of the second column of
+  μ. In Lean R is `μ.size - μ.length` and s is `μ.colLen 1`, since columns are
+  numbered from zero. `MacdonaldFlow.triplePolytope μ ν lam` is 𝒫_{n,R,s}, and
+  `MacdonaldFlow.triplePolytope_integral` shows that it is a nonempty integral
+  polytope for every triple.
+
+The construction makes sense for all n, R and s, including zero, and for every
+triple. The formula G_T = E_s · 𝒩_s(T), with the endpoint factor E_s and the
+cleared numerator 𝒩_s(T) of `MacdonaldFlowWeights`, writes G_T as a sum over
+𝒫_{n,R,s} when μ is nonempty, ν ⊆ λ and |λ| = |μ| + |ν|
+(`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`).
+`MacdonaldFlow.macPair_eq_flowPairing` extends it to every triple.
+`MacdonaldFlowCuts` describes 𝒫_{n,R,s} by inequalities on the forward edges.
+
+## Sources
+
+The graph, the projection and the count of integer points once each are from
+the note `bdd_flow_precedents.md`, §1, Proposition, on the unpushed branch
+`codex/bdd-circular-lattice` (commit `18994f9`). The description of 𝒫_{n,R,s}
+without return edges is in the note `bdd_flow_examples.md`, §1, Proposition 1,
+on the same branch (commit `99aefe1`). The note
+`notes/inprogress/macdonald_flow_polytope/three_computations.md`, §2,
+describes the graph on this branch. The note `bdd_flow_precedents.md` cites
+Fulkerson, *A network-flow feasibility theorem and combinatorial applications*,
+Canad. J. Math. 11 (1959), end of §3 and §4, Theorem 3, pp. 445–446, for
+integral feasibility of bipartite networks with integral bounds. Lean proves the
+integrality used here (`Network.isIntegralPolytope_projection` and
+`Network.mem_latticePoints_projection_iff`).
 -/
 
 noncomputable section
@@ -31,32 +84,36 @@ open Finset EnumerativeCombinatorics UnionCorr.Windowing
 
 namespace MacdonaldFlow
 
-/-- The labelled sources, intermediate vertices in order, and labelled sinks. -/
+/-- The vertices of the flow graph: n sources, R intermediate vertices
+numbered 0, …, R − 1, and n sinks, in that order of summands. -/
 abbrev Vertex (n R : ℕ) := Fin n ⊕ Fin R ⊕ Fin n
 
-/-- The two parallel edges between any pair of intermediate positions in
-strictly increasing order. The Boolean label distinguishes the two types. -/
+/-- The internal edges: for each pair k < l of intermediate vertices, two
+parallel edges from k to l, distinguished by a Boolean label. -/
 abbrev Internal (R : ℕ) := {p : Fin R × Fin R // p.1 < p.2} × Bool
 
-/-- Forward edges from sources to intermediate positions, from there to sinks,
-between positions, and directly from source to sink. Direct edges have s labels. -/
+/-- The forward edges: from each source to each intermediate vertex, from each
+intermediate vertex to each sink, the internal edges, and for each source j,
+sink i and level a < s a direct edge from j to i. -/
 abbrev Forward (n R s : ℕ) :=
   (Fin n × Fin R) ⊕ (Fin R × Fin n) ⊕ Internal R ⊕ (Fin n × Fin n × Fin s)
 
-/-- Return entries (i,j) are indexed by sink i and source j, in that order. -/
+/-- The return edges, one from each sink i to each source j, indexed by the pair
+(i, j) in that order. -/
 abbrev Return (n : ℕ) := Fin n × Fin n
 
-/-- The full circulation graph includes one return edge per sink-source pair. -/
+/-- All edges of the circulation graph: the forward edges and the return
+edges. -/
 abbrev Edge (n R s : ℕ) := Forward n R s ⊕ Return n
 
 variable {n R s : ℕ}
 
-/-- The direct edge with source j, sink i and clearing label a. -/
+/-- The direct edge from source j to sink i at level a. -/
 def direct (j i : Fin n) (a : Fin s) : Forward n R s :=
   .inr (.inr (.inr (j, i, a)))
 
-/-- Endpoints of the universal graph. A return edge goes from a sink to a
-source, in the opposite direction to the corresponding direct edges. -/
+/-- The initial and terminal vertex of each edge of the circulation graph. A
+return edge goes from a sink to a source, opposite to the direct edges. -/
 def graph (n R s : ℕ) : Network (Edge n R s) (Vertex n R) where
   src
     | .inl (.inl (j, _)) => .inl j
@@ -71,22 +128,24 @@ def graph (n R s : ℕ) : Network (Edge n R s) (Vertex n R) where
     | .inl (.inr (.inr (.inr (_, i, _)))) => .inr (.inr i)
     | .inr (_, j) => .inl j
 
-/-- A real circulation is feasible if all edge values are nonnegative,
-each direct level has capacity one and each sink-to-source return edge
-has capacity s. Conservation includes the source and sink vertices.
-The intermediate edges need no extra bound here. The layer cuts in
-`forward_le` bound each of them by the total return capacity n²s. -/
+/-- A real function on the edges is a feasible circulation if it is balanced at
+every vertex, including the sources and sinks, is nonnegative, has value at
+most 1 on each direct edge and has value at most s on each return edge. No
+other edge has an upper bound in this definition. `MacdonaldFlow.forward_le`
+shows that every forward edge then has value at most n²s. -/
 def Feasible (f : Edge n R s → ℝ) : Prop :=
   (graph n R s).Balanced f ∧ (∀ e, 0 ≤ f e) ∧
     (∀ j i a, f (.inl (direct j i a)) ≤ 1) ∧ (∀ r, f (.inr r) ≤ s)
 
-/-- Order the forward graph by levels 0, 1 through R, and R+1. -/
+/-- The level of a vertex: 0 for a source, k + 1 for intermediate vertex k, and
+R + 1 for a sink. -/
 def level : Vertex n R → ℕ
   | .inl _ => 0
   | .inr (.inl k) => k.val + 1
   | .inr (.inr _) => R + 1
 
-/-- Every forward edge strictly increases the level. -/
+/-- Every forward edge goes from a vertex of lower level to a vertex of higher
+level. -/
 theorem level_lt (e : Forward n R s) :
     level ((graph n R s).src (.inl e)) < level ((graph n R s).dst (.inl e)) := by
   rcases e with ⟨j, k⟩ | ⟨k, i⟩ | ⟨p, b⟩ | ⟨j, i, a⟩
@@ -95,9 +154,9 @@ theorem level_lt (e : Forward n R s) :
   · exact Nat.succ_lt_succ p.property
   · exact Nat.zero_lt_succ _
 
-/-- A cut immediately after the initial vertex of e counts e positively.
-Every other forward edge contributes nonnegatively and all returns cross
-backwards. Hence each forward flow is at most the total return flow. -/
+/-- In a feasible circulation the value on each forward edge e is at most the
+sum of the values on the return edges. The proof applies conservation to the
+set of vertices of level at most that of the initial vertex of e. -/
 theorem le_return_sum {f : Edge n R s → ℝ} (hf : Feasible f) (e : Forward n R s) :
     f (.inl e) ≤ ∑ r, f (.inr r) := by
   let G := graph n R s
@@ -132,8 +191,8 @@ theorem le_return_sum {f : Edge n R s → ℝ} (hf : Feasible f) (e : Forward n 
     (single_le_sum (f := fun a => f (.inl a) * d a)
       (fun a _ => mul_nonneg (hf.2.1 _) (hd a)) (mem_univ e))
 
-/-- The n² return edges, each of capacity s, give a redundant finite bound
-on every forward edge, including edges between intermediate vertices. -/
+/-- In a feasible circulation the value on each forward edge is at most n²s,
+since there are n² return edges, each of value at most s. -/
 theorem forward_le {f : Edge n R s → ℝ} (hf : Feasible f) (e : Forward n R s) :
     f (.inl e) ≤ (n : ℝ)^2 * s := by
   refine (le_return_sum hf e).trans ?_
@@ -141,13 +200,17 @@ theorem forward_le {f : Edge n R s → ℝ} (hf : Feasible f) (e : Forward n R s
     _ ≤ ∑ _r : Return n, (s : ℝ) := sum_le_sum fun r _ => hf.2.2.2 r
     _ = _ := by simp [Return, sq]
 
-/-- Capacities for the finite circulation box. All lower bounds are zero. -/
+/-- The upper bounds of the box of circulations: 1 on direct edges, n²s on the
+other forward edges and s on return edges. The lower bounds are zero. -/
 def capacity : Edge n R s → ℤ
   | .inl (.inr (.inr (.inr _))) => 1
   | .inl _ => (n : ℤ)^2 * s
   | .inr _ => s
 
-/-- The finite box imposes precisely the original circulation conditions. -/
+/-- A real function on the edges lies in the box of balanced functions with
+lower bounds 0 and upper bounds `MacdonaldFlow.capacity` if and only if it is a
+feasible circulation. The bound n²s on the forward edges that are not direct
+follows from feasibility by `MacdonaldFlow.forward_le`. -/
 theorem mem_box_iff (f : Edge n R s → ℝ) :
     f ∈ (graph n R s).box 0 capacity ↔ Feasible f := by
   constructor
@@ -170,16 +233,15 @@ theorem mem_box_iff (f : Edge n R s → ℝ) :
       · simpa [intVec, capacity, direct] using hf.2.2.1 j i a
     · simpa [intVec, capacity] using hf.2.2.2 r
 
-/-- The projected flow polytope 𝒫(n,R,s) retains all forward edge values
-and forgets the return table. There are n sources, n sinks, R ordered
-intermediate positions and s binary direct levels per source-sink pair.
-The box in the definition bounds every edge. `mem_box_iff` proves that
-the added upper bounds on the intermediate edges impose no new constraints. -/
+/-- The flow polytope 𝒫_{n,R,s}: the image of the set of feasible circulations
+under the projection that forgets the values on the return edges. The definition
+uses the box with upper bounds `MacdonaldFlow.capacity`, which has the same
+elements as the set of feasible circulations by `MacdonaldFlow.mem_box_iff`. -/
 def polytope (n R s : ℕ) : Set (Forward n R s → ℝ) :=
   (graph n R s).projection 0 capacity
 
-/-- A forward flow belongs to 𝒫 precisely when a real return table completes
-it to a feasible circulation in the original graph. -/
+/-- A real forward vector x lies in 𝒫_{n,R,s} if and only if there is a real
+return table r such that x and r together form a feasible circulation. -/
 theorem mem_polytope_iff (x : Forward n R s → ℝ) :
     x ∈ polytope n R s ↔ ∃ r : Return n → ℝ, Feasible (Sum.elim x r) := by
   constructor
@@ -193,15 +255,14 @@ theorem mem_polytope_iff (x : Forward n R s → ℝ) :
   · rintro ⟨r, hr⟩
     exact ⟨Sum.elim x r, (mem_box_iff _).mpr hr, rfl⟩
 
-/-- The zero circulation shows that 𝒫 is nonempty even when there are no
-intermediate positions or no direct edges. -/
+/-- The zero vector lies in 𝒫_{n,R,s} for all n, R and s. -/
 theorem zero_mem (n R s : ℕ) : 0 ∈ polytope n R s := by
   have h : Feasible (0 : Edge n R s → ℝ) := by
     refine ⟨fun p => ?_, fun e => le_rfl, fun _ _ _ => zero_le_one, fun _ => Nat.cast_nonneg _⟩
     simp
   exact ⟨0, (mem_box_iff _).mpr h, rfl⟩
 
-/-- If the return capacity vanishes, all forward coordinates vanish too. -/
+/-- If s = 0, then 𝒫_{n,R,0} = {0}. -/
 theorem polytope_zero_capacity (n R : ℕ) : polytope n R 0 = {0} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
   refine ⟨zero_mem n R 0, ?_⟩
@@ -211,20 +272,20 @@ theorem polytope_zero_capacity (n R : ℕ) : polytope n R 0 = {0} := by
   apply le_antisymm _ (hr.2.1 (.inl e))
   simpa using forward_le hr e
 
-/-- The projected Macdonald graph gives a compact polytope. -/
+/-- 𝒫_{n,R,s} is compact. -/
 theorem isCompact_polytope (n R s : ℕ) : IsCompact (polytope n R s) :=
   ((graph n R s).isCompact_box 0 capacity).image Network.project.continuous_of_finiteDimensional
 
-/-- The projected Macdonald polytope is the convex hull of finitely many
-integer forward flows for every choice of the three graph parameters. -/
+/-- For all n, R and s, 𝒫_{n,R,s} is the convex hull of finitely many integer
+vectors (`EnumerativeCombinatorics.IsIntegralPolytope`). -/
 theorem isIntegralPolytope (n R s : ℕ) : IsIntegralPolytope (polytope n R s) :=
   (graph n R s).isIntegralPolytope_projection 0 capacity
 
-/-- A forward integer vector belongs to 𝒫(n,R,s) exactly when a return
-table with integer entries between 0 and s completes it to a circulation.
-An integer projection can have several completions. Fixing the forward
-coordinates and applying `Network.mem_latticePoints_projection_iff`
-proves existence of at least one. `flows` counts the projection once. -/
+/-- An integer forward vector z lies in 𝒫_{n,R,s} if and only if there is an
+integer return table r such that z and r together form a feasible circulation.
+Feasibility forces the entries of r to lie between 0 and s. A vector z can have
+several such tables. The proof applies
+`Network.mem_latticePoints_projection_iff`. -/
 theorem mem_latticePoints_iff (z : Forward n R s → ℤ) :
     z ∈ latticePoints (polytope n R s) ↔
       ∃ r : Return n → ℤ, Feasible (intVec (Sum.elim z r)) := by
@@ -240,46 +301,52 @@ theorem mem_latticePoints_iff (z : Forward n R s → ℤ) :
   · rintro ⟨r, hr⟩
     exact ⟨Sum.elim z r, (mem_box_iff _).mpr hr, rfl⟩
 
-/-- The finite index set for the weighted sum contains forward vectors only.
-Different return tables completing the same vector give a single index. -/
+/-- The finite set of integer points of 𝒫_{n,R,s}. Its elements are integer
+forward vectors, so two return tables that complete the same forward vector give
+one element. -/
 def flows (n R s : ℕ) : Finset (Forward n R s → ℤ) :=
   ((graph n R s).finite_latticePoints_projection 0 capacity).toFinset
 
-/-- Membership in the finite index set agrees with the Axiom Math lattice
-points of the projected polytope. -/
+/-- An integer forward vector belongs to the finite set of integer points
+(`MacdonaldFlow.flows n R s`) if and only if it belongs to the set of integer
+points of 𝒫_{n,R,s} (`EnumerativeCombinatorics.latticePoints`). -/
 @[simp] theorem mem_flows (z : Forward n R s → ℤ) :
     z ∈ flows n R s ↔ z ∈ latticePoints (polytope n R s) :=
   Set.Finite.mem_toFinset _
 
-/-- Sum the given weight over integral forward vectors in 𝒫(n,R,s).
-Two vectors with the same boundary margins are distinct summands
-if they differ on any forward edge. Two return tables completing one
-vector give a single summand. Use `MacdonaldFlow.sum_by_margins` to
-regroup a sum that includes the boundary monomial. -/
+/-- The sum of a weight over the integer points of 𝒫_{n,R,s}. Two integer
+forward vectors that differ on some forward edge are separate summands, even
+when they have the same margins at the sources and sinks. Each forward vector
+is counted once, whatever the number of return tables that complete it.
+`MacdonaldFlow.sum_by_margins` regroups such a sum by the margins. -/
 def latticeSum {M : Type*} [AddCommMonoid M] (weight : (Forward n R s → ℤ) → M) : M :=
   ∑ z ∈ flows n R s, weight z
 
-/-- The number of columns that meet λ/ν. These index both lists of endpoints. -/
+/-- The number n of columns of λ that meet the skew diagram λ/ν. These columns
+index both the sources and the sinks of the flow graph of a triple. -/
 def growingColumns (ν lam : YoungDiagram) := (colsOf (skew ν lam)).card
 
-/-- The forward coordinates of the triple (μ, ν, λ) in row notation. The
-library numbers columns from zero, so μ.colLen 1 is the second column length. -/
+/-- The forward edges of the flow graph of the triple (μ, ν; λ), with n the
+number of columns of λ that meet λ/ν (`MacdonaldFlow.growingColumns`),
+R = |μ| − μ′₁ and s = μ′₂. Columns are
+numbered from zero, so s is `μ.colLen 1`. -/
 abbrev TripleForward (μ ν lam : YoungDiagram) :=
   Forward (growingColumns ν lam) (μ.size - μ.length) (μ.colLen 1)
 
-/-- The flow polytope for (μ,ν;λ) uses n columns meeting λ ∖ ν, the
-R = |μ| − ℓ(μ) cells outside the first column as intermediate positions,
-and s = μ′₂ direct levels. In Lean the second column is `μ.colLen 1`.
-Only these three integers enter the graph. The physical column numbers
-and heights reappear in `MacdonaldFlow.Xnode` and `MacdonaldFlow.Znode`. -/
+/-- The flow polytope 𝒫_{n,R,s} of the triple (μ, ν; λ), where n is the number of
+columns of λ that meet λ/ν, R = |μ| − μ′₁ is the number of cells of μ outside
+its first column and s = μ′₂ (`μ.colLen 1`) is the length of its second column.
+Only these three numbers enter the polytope. The positions and heights of the
+columns of λ/ν enter the weights through the physical nodes X_j and Z_i
+(`MacdonaldFlow.Xnode`, `MacdonaldFlow.Znode`). -/
 def triplePolytope (μ ν lam : YoungDiagram) : Set (TripleForward μ ν lam → ℝ) :=
   polytope (growingColumns ν lam) (μ.size - μ.length) (μ.colLen 1)
 
-/-- For every triple of Young diagrams, the projected flow polytope is
-nonempty and is the convex hull of a finite set of lattice points
-in the sense of EnumerativeCombinatorics §4.6.2. The zero circulation
-gives a point even if s or n vanishes. No size, containment or
-Littlewood–Richardson support assumption enters the construction. -/
+/-- For every triple of Young diagrams, the flow polytope of the triple is
+nonempty and is the convex hull of finitely many integer vectors
+(`EnumerativeCombinatorics.IsIntegralPolytope`). It contains the zero vector.
+The statement has no hypothesis on sizes, containment or the
+Littlewood–Richardson coefficient. -/
 theorem triplePolytope_integral (μ ν lam : YoungDiagram) :
     (triplePolytope μ ν lam).Nonempty ∧ IsIntegralPolytope (triplePolytope μ ν lam) :=
   ⟨⟨0, zero_mem _ _ _⟩, isIntegralPolytope _ _ _⟩

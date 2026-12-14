@@ -1,13 +1,46 @@
 import StanleyConj.MacdonaldFlowGeneratorMultiplicity
 
 /-!
-# The homogeneous presentation of the union cone
+# A graded presentation of the union tangent cone in the ambient space 𝒱_s
 
-The equality of characters in (6) of
-`879bab1:notes/macdonald_flow_tangent_cone.md` determines the
-size and weights of the ambient space. Choose an ordering of its
-coordinates, then use the degree-one bound to construct a homogeneous
-ideal and an equivariant isomorphism on the quotient rings.
+This module constructs a graded presentation
+(`MacdonaldFlow.Cone.Presentation`) of the scheme-theoretic union tangent
+cone TC_T of a triple T = (μ, ν; λ) in the ambient space 𝒱_s of (6) in
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §3, with
+s := μ′₂. There are two main results.
+
+* `MacdonaldFlow.Cone.nonempty_presentation_of_onUnion`: if μ and ν are
+  nonempty, ν ⊆ λ, |μ| + |ν| = |λ| and the monomial point lies on the
+  union correspondence, a presentation exists. As recorded in
+  `notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+  "Constructing the presentation", this proof uses no admissions.
+* `MacdonaldFlow.Cone.nonempty_presentation`: if μ and ν are nonempty and
+  the triple has Schur support, a presentation exists. Membership of the
+  monomial point in the union comes from `on_union`, which uses Claim K, so
+  this result depends on the two cited theorems of Haiman,
+  `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
+  `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
+
+The coordinate weights of 𝒱_s enumerate the multiset difference
+(V_T + D_s + βD) − qD − M (`ambientWeights`). By `ambient_bound` this
+multiset satisfies the character equation and has, in every plane weight,
+at least as many elements as the degree-one multiplicity of the cone;
+`presentation_of_bound` then gives the homogeneous ideal and the
+isomorphism. The construction uses the ideal
+of lowest forms without passing to its radical, and uses no Macdonald
+polynomial and no hypothesis on a resolution.
+
+## Notation
+
+N := |λ|, k := |μ|, n is the number of growing columns of λ/ν, and
+dim 𝒱_s = 2N + k + n²s (`MacdonaldFlow.Cone.ambientDim`). V_T, D_s, M, qD
+and βD are the multisets of weights of `MacdonaldFlowCone`.
+
+## Sources
+
+`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §3, (6);
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section
+"Constructing the presentation", item 5.
 -/
 
 noncomputable section
@@ -23,15 +56,17 @@ open Windowing
 
 variable {μ ν lam : YoungDiagram}
 
-/-- Each cell contributes two tangent directions. -/
+/-- The tangent weights of the Hilbert scheme at I_μ form a multiset with
+2|μ| elements, two for each cell. -/
 theorem tangent_card (μ : YoungDiagram) : (tangentWts μ).card = 2 * μ.size := by
   simp [tangentWts, YoungDiagram.size, two_mul]
 
-/-- Given the exact ambient weight equation and matching sizes, the
-prescribed multiset has cardinality 2|λ| + |μ| + n²s, where n counts
-the growing columns and s is the second column length of μ. The two
-twists of End(W) have equal cardinality. Each diagram cell contributes
-two tangent weights and the mixed list has |λ| + |ν| entries. -/
+/-- Let 𝒲 := (V_T + D_s + βD) − qD − M, with truncated subtraction
+(`ambientWeights`). If 𝒲 + M + qD = V_T + D_s + βD and |μ| + |ν| = |λ|, then
+𝒲 has 2|λ| + |μ| + n²s elements (`ambientDim`), where n is the number of
+growing columns and s = μ′₂. The proof counts elements:
+qD and βD have the same number, V_T has 2(|μ| + |ν| + |λ|), M has |λ| + |ν|
+and D_s has n²s. -/
 theorem ambient_card (h : ambientWeights μ ν lam + mixedWeights ν lam +
     endWeights ν lam (wt2 1 0) = vtWts μ ν lam + directWeights ν lam (μ.colLen 1) +
       endWeights ν lam (wt2 1 1)) (hs : μ.size + ν.size = lam.size) :
@@ -44,8 +79,8 @@ theorem ambient_card (h : ambientWeights μ ν lam + mixedWeights ν lam +
   unfold YoungDiagram.size at *
   omega
 
-/-- Before adjoining ordinary degree, the ambient weights lie in
-the plane torus. -/
+/-- Every element of the multiset difference (V_T + D_s + βD) − qD − M
+(`ambientWeights`) is a plane weight, with ordinary degree component zero. -/
 theorem ambient_plane {d : Weight} (hd : d ∈ ambientWeights μ ν lam) : d .deg = 0 := by
   unfold ambientWeights at hd
   have h := Multiset.subset_of_le (Multiset.sub_le_self _ _)
@@ -60,7 +95,8 @@ theorem ambient_plane {d : Weight} (hd : d ∈ ambientWeights μ ν lam) : d .de
   · obtain ⟨p,_,rfl⟩ := Multiset.mem_map.mp hb
     simp [cellWt, wt2_deg]
 
-/-- Index an arbitrary weight multiset by its cardinality. -/
+/-- A multiset D of weights with n elements is the multiset of values of some
+function from {0, …, n − 1} to weights. -/
 theorem enumerate (D : Multiset Weight) {n : ℕ} (h : D.card = n) :
     ∃ v : Fin n → Weight, univ.val.map v = D := by
   have hl : D.toList.length = n := by simpa using h
@@ -68,7 +104,7 @@ theorem enumerate (D : Multiset Weight) {n : ℕ} (h : D.card = n) :
   refine ⟨D.toList.get, ?_⟩
   rw [Fin.univ_val_map, List.ofFn_get, Multiset.coe_toList]
 
-/-- A nonempty input contains the origin of the cell diagram. -/
+/-- A nonempty diagram contains the cell (0, 0). -/
 theorem origin_mem {ρ : YoungDiagram} (h : 0 < ρ.size) : (0,0) ∈ ρ.cells := by
   obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < ρ.cells.card from h)
   exact ρ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) ha
@@ -81,17 +117,18 @@ open Generators
 
 variable {μ ν lam : YoungDiagram}
 
-/-- Construct a graded presentation of the scheme-theoretic union tangent
-cone for two nonempty diagrams, ν ⊆ λ and |μ| + |ν| = |λ|, assuming
-the monomial point is on the union. This is the embedding step of
-`879bab1:notes/macdonald_flow_tangent_cone.md`, §3, (6).
+/-- Let μ and ν be nonempty, ν ⊆ λ and |μ| + |ν| = |λ|, and assume the monomial
+point lies on the union correspondence. Then the scheme-theoretic union
+tangent cone has a graded presentation in 𝒱_s
+(`notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §3, (6)).
 
-`Generators.ambient_bound` supplies both exact subtraction of the
-prescribed weights and a dimension bound in every plane weight.
-Enumerate the multiset and choose a basis of each degree-one span.
-Sending surplus coordinates to zero presents the original quotient
-with its refined grading. This form uses no Schur specialization,
-comparison with the pairing or hypothesis on a resolution. -/
+`Generators.ambient_bound` shows that the multiset difference
+(V_T + D_s + βD) − qD − M (`ambientWeights`) satisfies the character
+equation and bounds the degree-one multiplicities. The
+coordinates are an enumeration of this multiset (`enumerate`), and
+`presentation_of_bound` gives the ideal and the isomorphism. The proof uses
+no specialization at the Schur point, no comparison with the Macdonald
+pairing and no hypothesis on a resolution. -/
 theorem nonempty_presentation_of_onUnion (hm : 0 < μ.size) (hn : 0 < ν.size)
     (hle : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion μ ν lam) :
     Nonempty (Presentation μ ν lam) := by
@@ -110,14 +147,16 @@ theorem nonempty_presentation_of_onUnion (hm : 0 < μ.size) (hn : 0 < ν.size)
       exact hb d)
   exact ⟨⟨v, hp, hw, J, hJ, e, hf, hg⟩⟩
 
-/-- On Schur support with both inputs nonempty, the scheme-theoretic cone
-has a presentation in 𝒱ₛ. Support gives containment and matching sizes.
-`Generators.on_union` deduces point membership from Claim K, so the
-remaining construction is `nonempty_presentation_of_onUnion`.
-The LR coefficient may be greater than one. No Macdonald family
-is part of the data of the presentation. -/
+/-- If μ and ν are nonempty and the triple has Schur support, the
+scheme-theoretic union tangent cone has a graded presentation in 𝒱_s.
+Schur support gives ν ⊆ λ and |μ| + |ν| = |λ|, and `Generators.on_union`
+places the monomial point on the union using Claim K; the rest is
+`nonempty_presentation_of_onUnion`. The Littlewood–Richardson coefficient
+may be greater than one. The presentation does not depend on a choice of
+Macdonald polynomials. Through Claim K this result depends on the two
+cited theorems of Haiman named in the module docstring. -/
 theorem nonempty_presentation (hm : 0 < μ.size) (hn : 0 < ν.size)
-    (h : Supported μ ν lam) : Nonempty (Presentation μ ν lam) :=
+    (h : SchurSupported μ ν lam) : Nonempty (Presentation μ ν lam) :=
   nonempty_presentation_of_onUnion hm hn h.diagrams_le.2 h.size (on_union h)
 
 end MacdonaldFlow.Cone

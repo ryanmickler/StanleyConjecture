@@ -1,11 +1,49 @@
 import StanleyConj.MacdonaldFlowVerticalSegment
 
 /-!
-# Physical shift vectors and intermediate diagrams
+# Shift vectors and the diagrams they represent
 
-A shift a reads each column height downwards from the output diagram.
-At a nonzero terminal weight the remaining heights always give a
-vertical strip. This includes shifts that have exhausted some columns.
+A shift vector a assigns to each growing column c_i of λ/ν a number a_i of cells removed
+from the top of that column of λ. If the resulting heights are those of a diagram ρ with
+ν ⊆ ρ ⊆ λ, the vector represents ρ (`MacdonaldFlow.Strip.State`). This module proves that a shift
+vector with nonzero residual strip product represents a diagram ρ for which ρ/ν is a vertical
+strip (`MacdonaldFlow.Strip.exists_vertical_state`). For such a state the residual strip product is
+ψ′_{ρ/ν} · D_c(ρ)/D_c(ν) (`MacdonaldFlow.Strip.State.stripProduct`). Together these evaluate the
+terminal factor of every path in the strip-shift identity: it is zero unless the path ends at a
+diagram ρ with ρ/ν a vertical strip, and then it is the vertical Pieri coefficient times a
+boundary ratio.
+
+## Main results
+
+* `MacdonaldFlow.Strip.State.stripProduct`: if a represents ρ and ρ/ν is a vertical strip, then
+  the residual strip product at a is ψ′_{ρ/ν} · D_c(ρ)/D_c(ν).
+* `MacdonaldFlow.Strip.exists_vertical_state`: for ν ⊆ λ, if the residual strip product at a is
+  nonzero, then a represents a diagram ρ with ρ/ν a vertical strip.
+* `MacdonaldFlow.Strip.State.unique`: a shift vector represents at most one diagram.
+
+## Notation
+
+Columns and rows are numbered from zero, and ρ′_j and ρ_r are the height of column j and the
+length of row r of ρ. ρ/ν is a vertical strip if ρ_r ≤ ν_r + 1 for every row r. The growing
+columns c_0 < ⋯ < c_{n−1} of λ/ν are the columns that are taller in λ than in ν
+(`MacdonaldFlow.column`). V_i and L_i are the heights of column c_i in ν and λ, and
+h_i := L_i − V_i. Write u := t⁻¹ and β := q/t, and let X_j and Z_i be the source and sink nodes
+(`MacdonaldFlow.Xnode`, `MacdonaldFlow.Znode`). If a_j ≤ h_j for every j, the residual strip
+product at a is
+
+  ∏_i ∏_j ∏_{a_j ≤ p < h_j} (1 − u^p Z_i X_j)/(1 − u^p Z_i X_j/β),
+
+and otherwise it is zero (`MacdonaldFlow.stripProduct`). ψ′_{ρ/ν} is the vertical Pieri
+coefficient (`SymFun.vPieriCoeff`), and D_c is the boundary factor (`MacdonaldFlow.Strip.boundary`)
+with c the growing columns of λ/ν.
+
+## Sources
+
+The residual strip and the vanishing at an overshoot or a violation of the strip condition are in
+the note `bdd_triple_kernel.md`, §5, on the unpushed branch `codex/bdd-circular-lattice` (commit
+`f8eca6e`). The proof is outlined in
+`notes/inprogress/macdonald_flow_polytope/lean_formalization.md`, section "The strip shift and the
+cone".
 -/
 
 noncomputable section
@@ -16,13 +54,13 @@ namespace MacdonaldFlow.Strip
 
 variable {n : ℕ} {ν lam σ ρ : YoungDiagram}
 
-/-- Column inequalities imply containment. -/
+/-- If every column of σ is at most as tall as the same column of ρ, then σ ⊆ ρ. -/
 theorem le_of_columns (h : ∀ j, σ.colLen j ≤ ρ.colLen j) : σ ≤ ρ := by
   rintro ⟨r,j⟩ hr
   exact mem_iff_lt_colLen.mpr ((mem_iff_lt_colLen.mp hr).trans_le (h j))
 
-/-- Construct the diagram in a given interval whose column heights
-are the specified weakly decreasing sequence. -/
+/-- Let p be a weakly decreasing sequence with ν′_j ≤ p_j ≤ λ′_j for every column j. Then
+there is a diagram ρ with ν ⊆ ρ ⊆ λ whose column heights are ρ′_j = p_j. -/
 theorem exists_diagram (p : ℕ → ℕ) (h1 : ∀ j, ν.colLen j ≤ p j)
     (h2 : ∀ j, p j ≤ lam.colLen j) (h3 : ∀ j, p (j+1) ≤ p j) :
     ∃ ρ : YoungDiagram, ν ≤ ρ ∧ ρ ≤ lam ∧ ∀ j, ρ.colLen j = p j := by
@@ -44,8 +82,8 @@ theorem exists_diagram (p : ℕ → ℕ) (h1 : ∀ j, ν.colLen j ≤ p j)
   exact ⟨ρ, le_of_columns fun j => (h1 j).trans (ht j).ge,
     le_of_columns fun j => (ht j).le.trans (h2 j), ht⟩
 
-/-- The number of cells in a covered interval is the sum of its
-column increments on the fixed alphabet. -/
+/-- Let σ ⊆ ρ and let c cover the step from σ to ρ. Then
+|ρ| = |σ| + ∑_i (ρ′(c_i) − σ′(c_i)). -/
 theorem Covers.size {c : Fin n ↪o ℕ} (hc : Covers c σ ρ) (h : σ ≤ ρ) :
     (∑ i, (ρ.colLen (c i) - σ.colLen (c i))) + σ.size = ρ.size := by
   have hp : (∑ _a ∈ skew σ ρ, 1 : ℕ) =
@@ -59,23 +97,21 @@ theorem Covers.size {c : Fin n ↪o ℕ} (hc : Covers c σ ρ) (h : σ ≤ ρ) :
   simp only [sum_const, Nat.card_Ico, smul_eq_mul, mul_one, skew, card_sdiff_of_subset hs] at hp
   rw [← hp, YoungDiagram.size, YoungDiagram.size, Nat.sub_add_cancel (card_le_card hs)]
 
-/-- A vector a represents a diagram ρ between ν and λ if aᵢ cells have
-been removed from the top of column i of the growing alphabet of λ.
-Columns outside that fixed list agree by containment. Thus the zero
-vector represents λ, and incrementing a coordinate reads one step
-backwards from the output. A general vector need not represent a diagram. -/
+/-- The shift vector a represents the diagram ρ if ν ⊆ ρ ⊆ λ and a_i + ρ′(c_i) = L_i for every
+growing column c_i of λ/ν. The zero vector represents λ. Adding one to a coordinate removes a
+cell from the top of that column. A general shift vector does not represent a diagram. -/
 structure State (ν lam : YoungDiagram) (a : Fin (growingColumns ν lam) → ℕ)
     (ρ : YoungDiagram) : Prop where
-  /-- The starting diagram lies in the current one. -/
+  /-- ν is contained in ρ. -/
   lower : ν ≤ ρ
-  /-- The current diagram lies in the output. -/
+  /-- ρ is contained in λ. -/
   upper : ρ ≤ lam
-  /-- A coordinate is the number of removed cells in this column. -/
+  /-- The coordinate a_i is the number of cells of column c_i of λ that are not in ρ. -/
   eq : ∀ i, a i + ρ.colLen (column ν lam i) = lam.colLen (column ν lam i)
 
 variable {a : Fin (growingColumns ν lam) → ℕ}
 
-/-- A state has the expected total size. -/
+/-- If a represents ρ, then ∑_i a_i + |ρ| = |λ|. -/
 theorem State.size (ha : State ν lam a ρ) : (∑ i, a i) + ρ.size = lam.size := by
   have hc := ((covers_column ν lam).mono ha.lower (le_refl lam)).size ha.upper
   have he (i : Fin (growingColumns ν lam)) :
@@ -84,7 +120,8 @@ theorem State.size (ha : State ν lam a ρ) : (∑ i, a i) + ρ.size = lam.size 
     omega
   simpa only [he] using hc
 
-/-- The state of a shift, if it exists, is unique. -/
+/-- A shift vector represents at most one diagram. The heights of the growing columns are fixed by
+a, and every other column of a diagram between ν and λ has the same height in ν and λ. -/
 theorem State.unique (hs : State ν lam a σ) (hr : State ν lam a ρ) : σ = ρ := by
   have he (j : ℕ) : σ.colLen j = ρ.colLen j := by
     by_cases hg : ν.colLen j < lam.colLen j
@@ -97,12 +134,11 @@ theorem State.unique (hs : State ν lam a σ) (hr : State ν lam a ρ) : σ = ρ
     omega
   exact le_antisymm (le_of_columns fun j => (he j).le) (le_of_columns fun j => (he j).ge)
 
-/-- When a represents ρ and ρ ∖ ν is a vertical strip, the terminal
-product is its vertical Pieri coefficient times D_c(ρ)/D_c(ν).
-Reflect the levels in each source column to identify them with the
-remaining cells of the strip. The fixed list c of columns is that of
-λ ∖ ν throughout, including columns already reduced to their initial
-heights. -/
+/-- If a represents ρ and ρ/ν is a vertical strip, then the residual strip product at a is
+ψ′_{ρ/ν} · D_c(ρ)/D_c(ν), with c the growing columns of λ/ν. Each strip box factor is the
+segment of the new rows of a column from ν to ρ (`MacdonaldFlow.Strip.physical_segment`), and
+`MacdonaldFlow.Strip.Covers.segment_product` evaluates the product of all segments. The list c may
+contain columns of λ/ν that have no cell in ρ/ν. -/
 theorem State.stripProduct (ha : State ν lam a ρ)
     (hv : ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1) :
     MacdonaldFlow.stripProduct ν lam a =
@@ -117,12 +153,13 @@ theorem State.stripProduct (ha : State ν lam a ρ)
   exact prod_congr rfl fun i _ => prod_congr rfl fun j _ =>
     physical_segment i j (ha.eq j) (colLen_mono ha.lower _)
 
-/-- For ν ⊆ λ, a nonzero terminal strip product forces the shifted
-heights to define a diagram ρ between the endpoints with ρ ∖ ν
-a vertical strip. A shift beyond the available height gives zero
-by definition. A violation at adjacent columns makes a numerator
-factor vanish. This implication excludes invalid endpoints when
-the terminal product is expanded into Pieri coefficients. -/
+/-- Let ν ⊆ λ. If the residual strip product at a is nonzero, then a represents a diagram ρ
+and ρ/ν is a vertical strip. If some a_i exceeds the height h_i of column c_i in λ/ν, the
+strip product is zero by definition. Otherwise put p_{c_i} := L_i − a_i for the growing columns
+and p_j := ν′_j for the other columns. If p_{j+1} > ν′_j for some column j, then a factor of the
+strip product is zero by `MacdonaldFlow.Strip.physical_zero`. Hence p_{j+1} ≤ ν′_j ≤ p_j for every
+j, so p is the sequence of column heights of a diagram ρ, and ρ/ν is a vertical strip. In the
+expansion of the strip-shift identity this excludes the endpoints that are not valid diagrams. -/
 theorem exists_vertical_state (h : ν ≤ lam) (hn : stripProduct ν lam a ≠ 0) :
     ∃ ρ, State ν lam a ρ ∧ ∀ r, ρ.rowLen r ≤ ν.rowLen r + 1 := by
   have hb : ∀ i, a i ≤ height ν lam i := by

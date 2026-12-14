@@ -2,12 +2,36 @@ import StanleyConj.Gr36Schreyer
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 /-!
-# Homogeneous Schreyer lifting over a polynomial ring
+# Lifting pairs of leading terms to homogeneous relations
 
-Starting with a homogeneous Gröbner basis, we construct an actual polynomial
-relation for each pair of columns with the same leading position. We only
-use divisibility of leading terms and the elementary order arguments in
-`Gr36Schreyer`. The weight group can record all the torus indices at once.
+Let the homogeneous columns g_i of a polynomial matrix have leading terms l_i that form a
+Gröbner basis of its image. For each pair of columns whose leading terms lie in the same
+position, this module constructs a homogeneous relation among the columns whose leading term in
+the Schreyer order is the pair lead. This is the lifting step of
+`notes/inprogress/macdonald_flow_polytope/plucker_resolution.md`, §2 (the paragraph on columns
+i < j with leads in the same position). It uses only divisibility of leading terms and the order
+arguments of `Gr36Schreyer`, whose notation it uses.
+
+**Notation.**
+* Gradings take values in an additive commutative monoid W. Each variable s has weight w(s),
+  each basis vector j of the target has shift b(j), and w(e) := Σ_s e_s · w(s) for an exponent e.
+  A vector y is homogeneous of weight a (`Gr36.Schreyer.Pure`) when every term (j, x^e) at which
+  it has a nonzero coefficient satisfies w(e) + b(j) = a. W may record several gradings at once,
+  such as the ordinary degree and the six label counts.
+* The i-th basis vector of the source gets the weight w(e) + b(j) of the leading term
+  l_i = (j, x^e) of its column (`Gr36.Schreyer.shifts`).
+* The columns form a *Gröbner basis* of their image (`Gr36.Schreyer.IsGroebnerBasis`) when the leading
+  term of every nonzero element of the image is divisible by some l_i.
+
+**Main results.**
+* `Gr36.Schreyer.IsGroebnerBasis.divide`: an element of the image that is homogeneous and has all its
+  terms below a key bound B can be written as Σ_i v_i · g_i with v homogeneous and every product
+  x^e · l_i, for (i, x^e) a term of v, below B.
+* `Gr36.Schreyer.IsGroebnerBasis.lift_pair`: for i < j with l_i and l_j in the same position, there is a
+  homogeneous relation Σ_k v_k · g_k = 0 whose leading term in the Schreyer order is the pair
+  lead (j, lcm(l_i, l_j)/l_j).
+
+**Sources.** `plucker_resolution.md`, §2. The proofs use no external input.
 -/
 
 noncomputable section
@@ -20,32 +44,36 @@ variable {σ I J Γ K W : Type} [Field K] [AddCommMonoid W]
   [LinearOrder Γ] {o : TermOrder σ J Γ} {g : I → J → MvPolynomial σ K}
   {l : I → Term σ J}
 
-/-- Predicate on every nonzero coefficient of a polynomial column. -/
+/-- The property P holds at every term (j, x^e) at which the vector y has a nonzero
+coefficient. -/
 def OnTerms (P : Term σ J → Prop) (x : J → MvPolynomial σ K) : Prop :=
   ∀ t : Term σ J, coeff t.2 (x t.1) ≠ 0 → P t
 
-/-- A homogeneous column of weight a, with variables of weights w and
-basis vectors in the target of shifts b. -/
+/-- The vector y is homogeneous of weight a: every term (j, x^e) at which it has a nonzero
+coefficient satisfies w(e) + b(j) = a, where w gives the weights of the variables and b the
+shifts of the basis. -/
 def Pure (w : σ → W) (b : J → W) (a : W) (x : J → MvPolynomial σ K) : Prop :=
   OnTerms (fun t => Finsupp.weight w t.2 + b t.1 = a) x
 
-/-- Homogeneity for the shifts determined by the column leads. -/
+/-- The shifts of the source basis determined by the leading terms: the i-th basis vector gets
+the weight w(e) + b(j) of l_i = (j, x^e). -/
 def shifts (w : σ → W) (b : J → W) (l : I → Term σ J) : I → W :=
   fun i => Finsupp.weight w (l i).2 + b (l i).1
 
-/-- Each term in a difference occurs in one of the two columns. -/
+/-- A term at which x − y has a nonzero coefficient is a term at which x or y has one. -/
 theorem term_sub {x y : J → MvPolynomial σ K} {t : Term σ J}
     (h : coeff t.2 ((x - y) t.1) ≠ 0) :
     coeff t.2 (x t.1) ≠ 0 ∨ coeff t.2 (y t.1) ≠ 0 := by
   by_contra! hc
   exact h (by simp [hc.1, hc.2])
 
-/-- A difference of two columns of the same weight has that weight. -/
+/-- The difference of two homogeneous vectors of weight a is homogeneous of weight a. -/
 theorem Pure.sub {w : σ → W} {b : J → W} {a : W} {x y : J → MvPolynomial σ K}
     (hx : Pure w b a x) (hy : Pure w b a y) : Pure w b a (x-y) :=
   fun t ht => (term_sub (t := t) ht).elim (hx t) (hy t)
 
-/-- Multiplying a column by a monomial translates its weight. -/
+/-- Multiplying a homogeneous vector of weight a by the monomial c · x^e gives a homogeneous
+vector of weight w(e) + a. -/
 theorem Pure.monomial {w : σ → W} {b : J → W} {a : W}
     {x : J → MvPolynomial σ K} (hx : Pure w b a x) (e : σ →₀ ℕ) (c : K) :
     Pure w b (Finsupp.weight w e + a) (monomial e c • x) := by
@@ -64,11 +92,13 @@ section Single
 
 variable [DecidableEq I]
 
-/-- A coefficient vector with one monomial in one position. -/
+/-- For t = (i, x^e), the vector c · x^e · e_i, with entry c · x^e at the index i and zero
+elsewhere. -/
 def basisTerm (t : Term σ I) (c : K) : I → MvPolynomial σ K :=
   Pi.single t.1 (monomial t.2 c)
 
-/-- All nonzero terms of a single basis monomial have its index and exponent. -/
+/-- For t = (i, x^e), the only term at which c · x^e · e_i can have a nonzero coefficient
+is t. -/
 theorem basisTerm_only {t s : Term σ I} {c : K}
     (h : coeff s.2 (basisTerm t c s.1) ≠ 0) : s = t := by
   rcases s with ⟨i,d⟩
@@ -80,7 +110,7 @@ theorem basisTerm_only {t s : Term σ I} {c : K}
     exact Prod.ext rfl (mem_singleton.mp (support_monomial_subset (mem_support_iff.mpr h)))
   · exact (h (by simp [Pi.single_eq_of_ne hij])).elim
 
-/-- The coefficient at the specified term is exactly the given scalar. -/
+/-- For t = (i, x^e), the coefficient of c · x^e · e_i at t is c. -/
 theorem basisTerm_coeff (t : Term σ I) (c : K) :
     coeff t.2 (basisTerm t c t.1) = c := by
   classical
@@ -88,7 +118,7 @@ theorem basisTerm_coeff (t : Term σ I) (c : K) :
 
 variable [Fintype I]
 
-/-- The image of a basis term is the corresponding monomial multiple. -/
+/-- The matrix g maps c · x^e · e_i to c · x^e · g_i. -/
 theorem matrix_basisTerm (g : I → J → MvPolynomial σ K) (t : Term σ I) (c : K) :
     matrix g (basisTerm t c) = monomial t.2 c • g t.1 := by
   funext j
@@ -98,17 +128,21 @@ end Single
 
 variable [Fintype I]
 
-/-- Every leading term of the image is divisible by a column lead. -/
-def IsBasis (o : TermOrder σ J Γ) (g : I → J → MvPolynomial σ K)
+/-- The terms l_i form a Gröbner basis of the image of g for the order o: the leading term of
+every nonzero element of the image is divisible by some l_i. -/
+def IsGroebnerBasis (o : TermOrder σ J Γ) (g : I → J → MvPolynomial σ K)
     (l : I → Term σ J) : Prop :=
   ∀ x ∈ LinearMap.range (matrix g), ∀ t, Leads o x t → ∃ i, Divides (l i) t
 
 variable [Fintype J] [WellFoundedLT Γ] {w : σ → W} {b : J → W}
 
-/-- Division of a homogeneous vector in the image. The representation uses
-only products strictly below the given bound, so its subtraction cannot
-disturb the leading term of an S-pair. -/
-theorem IsBasis.divide (hb : IsBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
+/-- Division by a Gröbner basis below a bound. Let the columns g_i be homogeneous with the shifts
+of their leading terms l_i, and let the l_i form a Gröbner basis. Let y lie in the image, be
+homogeneous of weight a, and have all its terms of key below B. Then y = Σ_i v_i · g_i for a
+vector v that is homogeneous of weight a for the shifts of the l_i, such that x^e · l_i has key
+below B for every term (i, x^e) of v. The bound lets `lift_pair` subtract Σ_i v_i · g_i without
+changing the leading term at the lcm. -/
+theorem IsGroebnerBasis.divide (hb : IsGroebnerBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
     (hw : ∀ i, Pure w b (shifts w b l i) (g i)) (a : W) (B : Γ)
     (x : J → MvPolynomial σ K) (hx : x ∈ LinearMap.range (matrix g))
     (hp : Pure w b a x) (hlt : OnTerms (fun t => o.key t < B) x) :
@@ -177,13 +211,13 @@ theorem IsBasis.divide (hb : IsBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
 
 variable [LinearOrder I]
 
-/-- The Schreyer lead associated to a pair of column indices, with the
-later index second. -/
+/-- The pair lead (j, lcm(l_i, l_j)/l_j) of columns i and j, placed on the index j. -/
 def pairLead (l : I → Term σ J) (i j : I) : Term σ I :=
   (j, ((l i).2 ⊔ (l j).2) - (l j).2)
 
 omit [Fintype J] [WellFoundedLT Γ] in
-/-- Subtracting terms strictly below a lead preserves that lead. -/
+/-- Subtracting a vector whose terms all have key strictly below t does not change the leading
+term t. -/
 theorem Leads.sub_lower {x y : J → MvPolynomial σ K} {t : Term σ J}
     (hx : Leads o x t) (hy : OnTerms (fun s => o.key s < o.key t) y) :
     Leads o (x - y) t := by
@@ -191,10 +225,14 @@ theorem Leads.sub_lower {x y : J → MvPolynomial σ K} {t : Term σ J}
   exact ⟨by simpa [h0] using hx.1,
     fun s h => (term_sub (t := s) h).elim (hx.2 s) (fun hy' => (hy s hy').le)⟩
 
-/-- A same-position pair lifts to a homogeneous relation. Both products
-have the same weight at the lcm. Their difference can be divided using
-only smaller products, so the later column determines the Schreyer lead. -/
-theorem IsBasis.lift_pair (hb : IsBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
+/-- Lifting a pair. Let the columns g_i be homogeneous with leading terms l_i forming a Gröbner
+basis, and let i < j with l_i and l_j in the same position. Then there is a relation
+Σ_k v_k · g_k = 0 whose leading term in the Schreyer order is the pair lead
+(j, lcm(l_i, l_j)/l_j) and which is homogeneous of the weight of that term. With
+m = lcm(l_i, l_j), the vector (m/l_j) · e_j − c · (m/l_i) · e_i, for the scalar c that cancels
+the coefficients at m, maps to an element with all terms below m. Dividing that element by
+`IsGroebnerBasis.divide` and subtracting gives the relation. -/
+theorem IsGroebnerBasis.lift_pair (hb : IsGroebnerBasis o g l) (hg : ∀ i, Leads o (g i) (l i))
     (hw : ∀ i, Pure w b (shifts w b l i) (g i))
     (i j : I) (hij : i < j) (hp : (l i).1 = (l j).1) :
     ∃ v, matrix g v = 0 ∧ Leads (induced o l) v (pairLead l i j) ∧

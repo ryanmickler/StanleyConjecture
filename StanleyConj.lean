@@ -227,7 +227,7 @@ import StanleyConj.MacdonaldFlowClearing
 import StanleyConj.MacdonaldFlowCone
 import StanleyConj.MacdonaldFlowDiagramCriterion
 import StanleyConj.MacdonaldFlowFlags
-import StanleyConj.MacdonaldFlowTriangle
+import StanleyConj.MacdonaldFlowThreeEqualities
 import StanleyConj.MacdonaldFlowEndpointTransfer
 import StanleyConj.MacdonaldFlowEndpointIdentity
 import StanleyConj.MacdonaldFlowShiftCone
