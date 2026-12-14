@@ -4,7 +4,7 @@ import StanleyConj.GeoPLemmas
 /-!
 # Sharpness of the orbit rank bound for full-dimensional torus orbits
 
-The last assertion of `notes/gsg_positivity.md`, §1 (12 December 2026, commit
+The last assertion of `notes/geometric_symmetries/orbit_rank.md`, §1 (12 December 2026, commit
 `3dbab7d`), follows by bounding the rank of a point of a coordinate slice by
 the dimension of its orbit closure. The latter bound uses the kernel of the
 coaction at the point, so the slice itself need not be irreducible.

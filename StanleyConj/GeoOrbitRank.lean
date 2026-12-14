@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 # Dimensions of coordinate slices from torus ranks
 
-We prove the sufficient rank inequality of `notes/gsg_positivity.md`, §1 (12 December
+We prove the sufficient rank inequality of `notes/geometric_symmetries/orbit_rank.md`, §1 (12 December
 2026, commit `3dbab7d`). We use the character-span definition of orbit rank there.
 The slice ideal can be reducible or nonreduced. Only the ambient ideal must be prime.
 

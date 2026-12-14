@@ -1,7 +1,7 @@
 """Catalogue the stabilizers and Weyl groups of the quadratic union models.
 
 Run sage -python -B tools/gsg_catalogue.py from the repository root.
-See notes/geometric_symmetry_catalogue.md for scope and justification.
+See notes/geometric_symmetries/quadratic_models.md for scope and justification.
 """
 
 import argparse

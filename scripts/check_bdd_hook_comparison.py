@@ -1,4 +1,4 @@
-"""Check both examples in notes/bdd_hook_comparison.md over the integers.
+"""Check both examples in notes/hook_family/examples.md over the integers.
 
 Run sage -python -B scripts/check_bdd_hook_comparison.py.
 Sage computes the integral Macdonald pairings in the power-sum basis.

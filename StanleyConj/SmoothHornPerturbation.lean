@@ -4,7 +4,7 @@ import StanleyConj.MonomialBasis
 /-!
 # Opposite perturbations in the Horn cone
 
-This is the first step of §2, Lemma 3 of `notes/smoothness_horn_resolvent.md`
+This is the first step of §2, Lemma 3 of `notes/stanley_8_5/smoothness_and_8_5.md`
 (11 December 2026). If every tight Horn inequality has zero relative translation weight,
 one sufficiently large common stretch allows both opposite perturbations.
 The bound here is uniform over the ranks and subsets in the Horn criterion.

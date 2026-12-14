@@ -9,7 +9,7 @@ Import this module for the five results below. For a specific triple with
 the dimension `2 * lam.size`. Use `statementS_holds` for the universally
 quantified statement with an existential dimension.
 
-The proof of §4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+The proof of §4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026)
 uses Statement `F_K` at two points. First, `Horn.onUnion_of_one` places the
 monomial triple on the reduced union correspondence. Next, once isotropy
 gives smoothness, `StanleySmoothFinal` uses the product comparison to obtain

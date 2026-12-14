@@ -172,7 +172,7 @@ passed.
 ## Integration with the documentation branches
 
 The integration at `93a1bf2` includes #29 and the README layout from #30.
-The [smoothness guide](../smoothness_horn_resolvent.md) uses the same
+The [smoothness guide](../stanley_8_5/smoothness_and_8_5.md) uses the same
 reference to the published inputs as #16. The [API builder](../../scripts/build_docs.py)
 routes the eight direct EnumerativeCombinatorics imports to their Lean
 sources at the revision in `lake-manifest.json`. It checks that each

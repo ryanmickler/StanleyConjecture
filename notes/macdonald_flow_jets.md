@@ -566,7 +566,7 @@ pairing as in (3) of that note.
 
 ### Why the Euler identity determines the normal weights here
 
-By the lemma in §5 and [the smoothness theorem](smoothness_horn_resolvent.md),
+By the lemma in §5 and [the smoothness theorem](stanley_8_5/smoothness_and_8_5.md),
 §4, at `696deac`, the original cone is a linear Lagrangian
 subspace of the ambient product of Hilbert tangent spaces
 $V_{T}$. The Lean smoothness statement is

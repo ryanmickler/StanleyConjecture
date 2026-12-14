@@ -7,7 +7,7 @@ import StanleyConj.SmoothUnionGraph
 # Moving a punctual union point to the chart origin
 
 For the single-support case of §3, Lemma 5 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026), translation of the
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026), translation of the
 ordinate preserves every monomial chart. The matrix changing the
 monomial basis depends only on the diagram and the displacement.
 Thus the induced chart map is affine and simultaneous conjugation

@@ -4,7 +4,7 @@ import StanleyConj.HoneycombLeaf
 # A tangent vector for each kept column
 
 We give a direct chart proof of the signed matrix calculation of
-`notes/stanley_honeycomb_formula.md` (6d4d077). A column of the unsigned
+`notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077). A column of the unsigned
 matrix is a single jump in multiplication by x, followed by a change of
 monomial basis. The commutators drop out of the trace pairing.
 -/

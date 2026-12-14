@@ -4,7 +4,7 @@ import StanleyConj.SmoothHornInterpolation
 # Lifting row relations on the monomial chart
 
 This implements the normal-form lifts and the infinitesimal input translations
-of §1, Lemma 2 of `notes/smoothness_horn_resolvent.md` (11 December 2026). The output
+of §1, Lemma 2 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). The output
 stays at its monomial ideal. All formulas include the padded rows.
 -/
 

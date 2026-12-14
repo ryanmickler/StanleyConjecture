@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddPivot
 # Identifying the lattice sum of the hook path
 
 We prove the rational identity of §3, (2) and (4), in our
-`notes/bdd_hook_fan.md`, commit `2407701`, whenever the array in (4)
+`notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, whenever the array in (4)
 has a rational sum in the finite-difference sense. In §§4–6 a partition
 into half-open cones supplies this existence and the sign counts.
 

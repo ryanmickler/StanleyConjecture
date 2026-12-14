@@ -22,7 +22,7 @@ The separate blueprint-fragment cleanup is in
 - Illustrated the hook cases, the six hooks for 8.5, the pivot, the Petersen
   sum, the 13-box window and the rectangular union. The README shows two
   examples after Status. The results catalog links all six to the guide.
-- Expanded Examples 2.5 and 2.6 in [the geometry note](../fk_to_claim_k.md)
+- Expanded Examples 2.5 and 2.6 in [the geometry note](../grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k)
   with the linear equations and the additive and multiplicative weights.
   This pass changes no Lean file or proof status.
 

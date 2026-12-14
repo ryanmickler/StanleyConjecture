@@ -3,7 +3,7 @@ import StanleyConj.HoneycombTangent
 /-!
 # The binary honeycomb recursion
 
-We use the boundary form of the rule of `notes/stanley_honeycomb_formula.md`
+We use the boundary form of the rule of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (commit 6d4d077). The input is a finite tree of horizontal splits and
 transpositions. Its evaluator uses only row lengths and linear algebra.
 All nodes use a common padding bound, including the transposed nodes.

@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripRankOne
 /-!
 # Lifting the two rulings to the graph action
 
-The linear action of §2 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+The linear action of §2 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 uses the graph conventions of `Zeta.Group.actY`. We lift the two possible
 actions on A to invertible matrices on all the coordinates.
 -/

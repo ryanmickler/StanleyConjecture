@@ -42,8 +42,9 @@ the statement changes.
 State the mathematical claim in the language of the project. Mention any
 hypothesis that affects how the result can be used. For a key proof step,
 explain briefly how it advances the argument. For example, in the work on
-`F_K`, say whether an ideal equality holds over an arbitrary affine base,
-on a free chart, or only after passing to the radical.
+the K-theoretic Grojnowski union theorem (`F_K`), say whether an ideal equality holds over
+an arbitrary affine base, on a free chart, or only after passing to the
+radical.
 
 When a result uses the literature, check the result and hypotheses in the
 cited version. Give the authors, title, edition or version, and exact theorem,
@@ -61,8 +62,8 @@ outside the current effort. State the input faithfully and prove any local
 translation or consequence separately when possible. Results of Ryan's papers
 and our notes are proof targets. Until proved, use explicit hypotheses for
 them. An admission of our own result requires Ryan's explicit decision, as
-recorded for Statement `F_K`. Keep definitions free of admissions, and avoid
-`admit` and user-declared axioms.
+recorded for the K-theoretic Grojnowski union theorem (Statement `F_K`). Keep definitions
+free of admissions, and avoid `admit` and user-declared axioms.
 
 Preserve the docstring markers recognized by `scripts/sorry_report.py`.
 
@@ -135,7 +136,8 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   Use green for L (RGB 153, 211, 80) and blue for U (RGB 80, 153, 211).
   Draw the two inputs above the bar and the output below it. Distinguish the
   recorded letters from the product letters, which exchange L and U on the
-  output. See [the figure source](notes/figures/honeycomb/figures.tex).
+  output. See
+  [the figure source](notes/stanley_8_5/canonical_diagram/figures/figures.tex).
 
 ## Math in Markdown and chat
 
@@ -173,6 +175,12 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
 - Use supported commands such as `\mathrm{tr}` for named operators and
   `\lVert` and `\rVert` for norms. GitHub rejects `\operatorname`.
   See [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions).
+- Write letters in special alphabets as Unicode characters inside the
+  math, for example `$𝔏$`, `$ℂ^2$`, `$𝒪$`, `$𝖳$` and `$𝐱$`. GitHub
+  renders math as MathML, and Chrome and other Chromium-based browsers
+  ignore the fonts that `\mathfrak`, `\mathbb`, `\mathcal`, `\mathsf`
+  and `\mathbf` request, so `$\mathfrak L$` shows as a plain L. These
+  browsers also omit the frame of `\boxed` and the brace of `\underbrace`.
 - After pushing changes to Markdown equations, run
   `python3 scripts/check_markdown_math.py` on the pushed revision. Open each
   changed page in GitHub’s **Preview** and compare the affected expressions
@@ -219,7 +227,8 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   dispatch. A new PR run cancels the previous run for that PR. The **Audit**
   job runs `scripts/audit.sh` for axioms, local paths, and the `sorry` inventory,
   then runs `tools/check_layers.sh` to enforce the general and family import
-  boundaries.
+  boundaries. On a PR it also runs `scripts/check_notes_updated.sh`, which
+  warns when the PR changes no file under `notes/`.
 - **Build and check** builds `StanleyConj` with the pinned toolchain and audits
   axioms against the allowlist in the workflow. It runs
   `scripts/sorry_report.py --strict`,
@@ -239,6 +248,38 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   **Squash and merge** by default. Use a squash commit message that summarizes
   the full PR. The separate **Docs** workflow builds API documentation on
   `main` or manual dispatch. The Docs workflow is independent of the merge check.
+
+### Notes and the guide
+
+Each PR decides whether the notes under `notes/` and `HIGHLIGHTS.md` need a
+change. Update the notes in the same PR when it does any of the following.
+
+- It proves a result or changes a proof. Update the main note of the result
+  in its area's folder: the statement, the proof outline, the Lean
+  declarations and the admitted inputs. `notes/README.md` lists the folders
+  and their notes. Add a note, or a folder for a new area, when there is
+  none, and list it in `notes/README.md`.
+- It advances unfinished work. Update the effort's `progress.md` under
+  `notes/inprogress/` with what changed, the verification commands and their
+  outcomes, and the next step.
+- It renames, moves or removes a declaration or a file that a note names.
+
+A PR that does none of these, such as a fix to CI, can leave the notes
+unchanged. The **Audit** job warns when a PR changes no file under `notes/`.
+
+Update `HIGHLIGHTS.md` in the same PR when the PR does any of the following.
+
+- It proves, restates or retracts a result that the guide describes, or
+  proves a result that belongs there.
+- It changes the status of such a result, its admitted inputs or its
+  explicit hypotheses.
+- It renames, moves or removes a declaration, file or heading that the
+  guide links.
+
+Update `README.md` only when a main result or its admitted inputs change.
+Update `scripts/docs_index.html` when it names a changed declaration; the
+**Docs** build fails on a missing name. In the PR description, list the notes
+and guide sections that changed, or say why neither needs a change.
 
 ### Pull request descriptions
 
@@ -269,14 +310,19 @@ Link prerequisite PRs and identify the parts that need particular review.
 
 ## Progress and handoffs
 
-- Keep one note per effort under `notes/progress/` on its topic branch. Record
-  the goal, branch, files owned, completed work, blockers, and next step. Update
-  and commit the note when a dependency is ready, a statement changes, or work
+- Keep the notes of each unfinished effort in its own folder
+  `notes/inprogress/<effort>/` on its topic branch. The folder's `progress.md`
+  records the goal, branch, files owned, completed work, blockers, and next
+  step. Research notes of the effort go in the same folder. Update and commit
+  `progress.md` when a dependency is ready, a statement changes, or work
   reaches a blocker or handoff.
+- When an effort finishes, move its proved results into the notes of their
+  result area, listed in `notes/README.md`, and remove the effort's folder.
+  Git history and the merged PR keep its record.
 - For each result offered to another effort, give the fully qualified Lean
   declaration, import module, exact code commit, verification command and
   outcome, and remaining `sorry` dependencies. Cite the relevant manuscript
   section or published result when applicable.
 - Read the relevant notes when starting or resuming work and before taking a
   dependency. In linked worktrees of the same clone, read a committed note from
-  another branch with `git show <branch>:notes/progress/<topic>.md`.
+  another branch with `git show <branch>:notes/inprogress/<effort>/progress.md`.

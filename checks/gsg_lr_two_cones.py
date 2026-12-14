@@ -1,7 +1,7 @@
 """Prove the quadratic descriptions of the 29 selected LR-two tangent cones.
 
 Run sage -python -B checks/gsg_lr_two_cones.py. The proof using the
-certificates below is in notes/geometric_symmetry_catalogue.md.
+certificates below is in notes/geometric_symmetries/quadratic_models.md.
 """
 
 from collections import Counter

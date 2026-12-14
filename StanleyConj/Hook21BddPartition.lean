@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddConeTotal
 /-!
 # The expansion of the physical path series
 
-We prove the half-open summation of §6 of our `notes/bdd_hook_fan.md`,
+We prove the half-open summation of §6 of our `notes/hook_family/hook_family_nonnegativity.md`,
 commit `2407701`, with the sign count of §5 as a separate input.
 Each full minimizing support contributes its representative monomials
 divided by the product of its geometric binomials. The comparison of
@@ -87,7 +87,7 @@ theorem negative_iff (hn : (KTT.stripCols μ lam).card = m+1) (k : ℕ) (i : Ind
 
 /-- For a path with `m+2` active columns, each full minimizing support has
 `m+1` negative labels among its `2(m+1)` labels. The parameter here is one
-less than the `m` in §5 of `notes/bdd_hook_fan.md` at `48dbb74`, since
+less than the `m` in §5 of `notes/hook_family/hook_family_nonnegativity.md` at `48dbb74`, since
 `Full m` uses `Index (m+1)`. These are denominator labels, distinct from
 the complementary linear factors counted in the Jack multidegree. -/
 def SignCounts (m : ℕ) : Prop :=

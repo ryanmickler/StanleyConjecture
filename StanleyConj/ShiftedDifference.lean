@@ -8,7 +8,7 @@ On the interpolation nodes, withdrawing the box at (t,j) subtracts
 a fixed constant from each power sum. The constant for p₁ is one.
 Thus a first difference lowers degree, with highest component the
 ordinary partial derivative with respect to p₁. This is §3 of
-`notes/shifted_strong_stanley.md` (12 December 2026), proved by
+`notes/shifted_jack/shifted_strong_stanley.md` (12 December 2026), proved by
 induction on products of power sums.
 -/
 

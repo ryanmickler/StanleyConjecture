@@ -710,7 +710,7 @@ minimal ranks of $R_{G}$ are
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Rank in (7) | 1 | 70 | 280 | 602 | 1,470 | 2,160 | 1,470 | 602 | 280 | 70 | 2 |
 
-For $n\ge4$ the [hook scheme ideal](../../strip_gsg.md), §4 at
+For $n\ge4$ the [hook scheme ideal](../../geometric_symmetries/hook_matrix_cone.md), §4 at
 `28375a8`, gives an additional direct link with the boards.
 Its equations in our signs are $VA=0$, $AB=BA=UV I_n$
 and the two-by-two minors of A. Setting $B,U,V$ to zero

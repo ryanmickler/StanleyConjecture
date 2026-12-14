@@ -2,7 +2,7 @@
 
 **12 December 2026 · `codex/bdd-first-order` · based on `7d4544d`**
 
-The [comparison guide](../bdd_hook_comparison.md#what-the-jack-term-determines)
+The [comparison guide](../hook_family/examples.md#what-the-jack-term-determines)
 now shows why Stanley 8.3 for a matching triple gives the signs
 of the constant and linear terms in $\gamma$ after normalization.
 Inversion fixes the linear term from the Jack coefficients and the
@@ -35,7 +35,7 @@ snapshot. `scripts/audit.sh`, `tools/check_layers.sh` and
 `python3 scripts/sorry_report.py --strict` passed.
 
 `#print axioms` and `#sorry_deps` confirmed the table and the
-existing [proof status](../bdd_hook_comparison.md#proof-status-and-reading-order).
+existing [proof status](../hook_family/examples.md#proof-status-and-reading-order).
 The higher-multiplicity BDD theorem uses no admissions. The full
 hook proof uses [five external inputs](bdd_hook21.md#proof-dependencies-and-checks).
 The independent Jack theorem uses [five external results and three

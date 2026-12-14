@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddPieri
 /-!
 # The row factors remaining after the full-strip Pieri coefficient cancels
 
-This is the first step of equation (5) of our `notes/bdd_hook.md`, §4,
+This is the first step of equation (5) of our `notes/hook_family/double_pieri.md`, §4,
 commit `95456f6`. We compute the same ratios by row pairs directly from
 I. G. Macdonald, [*Symmetric Functions and Hall Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=347),
 2nd ed. (1995), VI (6.13), p. 336. Only pairs involving the last row and

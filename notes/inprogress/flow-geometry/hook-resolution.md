@@ -60,7 +60,7 @@ degree one for every variable.
 | Weight | $M_{ij}$ | $\beta/M_{ij}$ | $\beta/v$ | v |
 
 In particular the weight of $\delta:=\det B$ is $\beta v$.
-Use the signs of [the strip cone calculation](../../strip_gsg.md#1-the-support-and-a-nonzero-square-zero-class).
+Use the signs of [the strip cone calculation](../../geometric_symmetries/hook_matrix_cone.md#1-the-support-and-a-nonzero-square-zero-class).
 The matrix variety $Y_n$ is the reduced closure of
 
 $$ b\ne0,\qquad bA=\mathrm{adj}(B),\qquad a=-\det(B)/b^2. $$
@@ -194,7 +194,7 @@ are needed for any retained generator.
 
 ## 4. Vertical strips in four or more columns
 
-In this range the [scheme ideal theorem](../../strip_gsg.md#4-the-quadrics-generate-the-scheme-ideal)
+In this range the [scheme ideal theorem](../../geometric_symmetries/hook_matrix_cone.md#4-the-quadrics-generate-the-scheme-ideal)
 identifies the matrix tangent cone ring with
 
 ~~~math
@@ -230,7 +230,7 @@ $f(a,B)=0$. This proves the claimed annihilator. In Q, multiplying
 $AB=0$ by the adjugate gives $A\delta=0$. Setting $A=0$ shows
 there are no further relations on $\delta$ over $\mathbb C[a,B]$.
 Finally $Q/(\delta)=L[a]$. These are the filtration quotients of
-[the strip cone proof](../../strip_gsg.md#5-the-four-filtration-quotients)
+[the strip cone proof](../../geometric_symmetries/hook_matrix_cone.md#5-the-four-filtration-quotients)
 with its two b layers combined.
 
 **Construction.** Use $\mathcal K$ for a Koszul complex. Extend F
@@ -421,7 +421,7 @@ We can obtain the Koszul generators by evaluating the **flow
 differential**. Use (3) as a resolution of the auxiliary quadratic
 ring in §4 for any $n\ge2$. The proof of (2) works in all these
 sizes for that ring, as does the rank-one incidence lemma of
-[the strip proof](../../strip_gsg.md#4-the-quadrics-generate-the-scheme-ideal).
+[the strip proof](../../geometric_symmetries/hook_matrix_cone.md#4-the-quadrics-generate-the-scheme-ideal).
 On the open set where the pivot of A is invertible, b vanishes,
 $\delta=0$ follows from $AB=0$, and the auxiliary ring is the
 smooth rank-one conormal times the free a coordinate. Its normal

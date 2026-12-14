@@ -2,7 +2,7 @@
 
 Run sage -python -B checks/gsg_strip_groups.py. The proof that these
 quadrics define the full tangent cones for every n >= 4 is in
-notes/strip_gsg.md. This regression checks the groups for 4 <= n <= 7.
+notes/geometric_symmetries/hook_matrix_cone.md. This regression checks the groups for 4 <= n <= 7.
 """
 
 from itertools import combinations, product

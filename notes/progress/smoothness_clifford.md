@@ -6,8 +6,8 @@ The readability pass on `codex/smoothness-readability` is at
 `89ffad5db73634e0801f995bf6b3df2a66524966`. The goal was to make the induction and its dependencies
 easier to follow while preserving the five final statements and their proofs' inputs.
 
-The [guide](../smoothness_horn_resolvent.md#reading-the-lean-proof) includes a checked
-Lean example. The [induction](../smoothness_horn_resolvent.md#4-smoothness-and-stanleys-product)
+The [guide](../stanley_8_5/smoothness_and_8_5.md#reading-the-lean-proof) includes a checked
+Lean example. The [induction](../stanley_8_5/smoothness_and_8_5.md#4-smoothness-and-stanleys-product)
 explains why passing from a monomial point to a split point of the same output size
 requires no recursive call.
 
@@ -40,7 +40,7 @@ available earlier, from `StanleyConj.SmoothTangentCriterion` and
 ## Remaining admissions
 
 Each final declaration uses these five published inputs. The first two
-come from the [F_K proof](fk.md). No unpublished result is admitted.
+come from the [F_K proof](../grojnowski_union/k_theoretic_union_theorem.md#published-inputs). No unpublished result is admitted.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.

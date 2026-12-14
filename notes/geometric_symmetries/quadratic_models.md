@@ -1,11 +1,11 @@
 # Geometric symmetry groups for 159 partition triples
 
-The [catalogue](../checks/geometric_symmetry_catalogue.csv) gives one row
+The [catalogue](../../checks/geometric_symmetry_catalogue.csv) gives one row
 per triple. We determined the linear stabilizer dimensions, connected
 reductive types, component groups and Weyl actions for **159 quadratic
 models** over ℂ. We identified the **full tangent cones for 39 triples**. Seven use the
-[uniform vertical-strip theorem](strip_gsg.md).
-The [group identifications](geometric_symmetry_groups.md) give the
+[uniform vertical-strip theorem](hook_matrix_cone.md).
+The [group identifications](symmetry_groups.md) give the
 central quotients, unipotent group laws and component actions for all
 18 rows. Verified linear changes of coordinates identify each model
 with its representative.
@@ -33,7 +33,7 @@ dimension of its unipotent radical. The type is that of the derived group
 of the connected reductive quotient. Its central torus has dimension
 r minus the sum of the type indices, counting repetitions. The column π
 gives the component group of G. The CSV columns `levi`, `lower_central` and `stabilizer`
-give the structure from the [group table](geometric_symmetry_groups.md).
+give the structure from the [group table](symmetry_groups.md).
 There `Ga` denotes the additive group and `U[n/q]` uses the unipotent
 matrix group of the indicated row.
 
@@ -68,7 +68,9 @@ Type D₆ has Weyl group the even signed permutations of six indices.
   S₇ acts on two copies of the 21 unordered pairs, with the same permutation
   of the indices on both. For V = ℂ⁷ the full group is
 
-  $$ G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
+  ```math
+  G=(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times ℂ^*)/\{(\pm I,1)\}\right).
+  ```
 
   The additive group consists of shears by contraction with a four-form.
   The [proof, §§3–6](alternating_tangent_cone.md) gives the equations,
@@ -93,14 +95,14 @@ Type D₆ has Weyl group the even signed permutations of six indices.
 
 The conventions are those of `hidden_structure_2/positivity_notes.md`,
 §58.1 and Lemma 58.2, working note of 9 December 2026. The
-[progress note](progress/geometric_group_search.md) gives the source
+[progress note](../progress/geometric_group_search.md) gives the source
 digest and the chart references. All assertions here about the new
 calculations are computer-assisted mathematical arguments. No Lean proof
 is claimed.
 
 ### The 29 selected triples of LR coefficient two
 
-[The LR-two check](../checks/gsg_lr_two_cones.py) proves that the quadratic
+[The LR-two check](../../checks/gsg_lr_two_cones.py) proves that the quadratic
 ideal gives the full cone in each of these cases. The 27 cases of type A₅
 have degree 42 and dimension 10 after removing the vertex. The two cases
 of type D₆, `22 321 4321` and `321 321 4422`, have degree 286 and dimension
@@ -154,7 +156,7 @@ quadrics have zero common vertex on the quotient, identifies the vertex.
 
 ### The signed hexagon
 
-[The hexagon check](../checks/gsg_hexagon_cubics.py) tests both inputs
+[The hexagon check](../../checks/gsg_hexagon_cubics.py) tests both inputs
 321 and outputs 5421, 43221 and 53211. The first two are transposes,
 so only the latter two rows appear in the catalogue. For each output the
 119 quadrics generate a nonreduced ideal I of dimension 20 and degree
@@ -176,7 +178,7 @@ the full tangent-cone ideal or decide whether f vanishes on it.
 
 ### A model of excessive dimension
 
-At `311 4321 54321`, the [orbit check](../checks/gsg_dimension_gap.py)
+At `311 4321 54321`, the [orbit check](../../checks/gsg_dimension_gap.py)
 uses the same grid construction as §1 of the alternating proof. Its
 evaluation determinant is −73,952,551,895,040,000. The actual cone has
 dimension 30. The model has four free vertex coordinates. The monomials
@@ -191,8 +193,8 @@ symmetries preserve the actual cone.
 
 ## Recovering the groups
 
-[The catalogue program](../tools/gsg_catalogue.py) applies the
-[quadratic stabilizer calculation](../tools/gsg.py) independently to
+[The catalogue program](../../tools/gsg_catalogue.py) applies the
+[quadratic stabilizer calculation](../../tools/gsg.py) independently to
 every selected triple. The Lie algebra consists of matrices whose
 induced derivations preserve the quadratic row space. We use the trace
 form on this algebra to distinguish reductive roots from other Lie
@@ -221,7 +223,7 @@ Cartan integers and root counts, and realize their reflections on the
 distinct rows of M. These generate the connected Weyl group.
 
 For 154 triples the torus weights are distinct. The monomial normalizer
-test is described in the [progress note](progress/geometric_group_search.md).
+test is described in the [progress note](../progress/geometric_group_search.md).
 The five other triples occur at 48/142, 50/38 and 54/76. For those,
 color each distinct weight by its multiplicity and norm. Color each
 pair by its inner product, the Lie multiplicities of the two differences
@@ -235,7 +237,7 @@ Weyl group, start with the one-dimensional blocks. When a substitution
 U on one block is known up to scale, every projected coefficient matrix
 B between another block and this block must obey
 
-$$ X^{\mathsf T} B U\in\text{the target projected subspace}. $$
+$$ X^{𝖳} B U\in\text{the target projected subspace}. $$
 
 This gives linear conditions on the unknown block X. Repeating the
 calculation determines all blocks up to scalar in each of the ten tests.

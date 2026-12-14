@@ -4,7 +4,7 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 /-!
 # The two general linear factors and the pivot torus
 
-In §§2–3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026), a
+In §§2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026), a
 pair (g,h) acts by gAh⁻¹ and hBg⁻¹. We compensate the determinant
 terms of the graph action by the two pivot scalars. The kernel of the
 resulting action consists of pairs of equal scalar matrices.

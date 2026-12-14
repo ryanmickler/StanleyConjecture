@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddCoordinates
 /-!
 # The ordered vertices of the hook path
 
-Our `notes/bdd_hook_fan.md`, §3, commit `2407701`, lists the vertices
+Our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `2407701`, lists the vertices
 from left to right. We list them in reverse order, consistent with
 `Path.vertices`, and retain the original node indices. This file proves
 that each vertex occurs once and computes the product of edge factors.

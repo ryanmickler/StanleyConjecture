@@ -66,14 +66,15 @@ def install_guides(site: Path, declarations: dict, source: str) -> None:
     credits = stock.partition("</h1>")[2]
     index.write_text(f'{before}<main class="guides">{guides}{credits}</main>{after}', encoding="utf-8")
 
-    # Publish the self-contained explorer. Its three sibling notes stay on GitHub.
-    explorer = Path("notes/stanley_honeycomb_explorer.html")
+    # Publish the self-contained explorer under its original name. Its sibling notes stay on
+    # GitHub.
+    explorer = Path("notes/stanley_8_5/canonical_diagram/explorer.html")
     html = re.sub(
         r'href="([^"/]+\.md)"',
-        lambda m: f'href="{repo_url("notes/" + m[1])}"',
+        lambda m: f'href="{repo_url(f"{explorer.parent.as_posix()}/{m[1]}")}"',
         explorer.read_text(encoding="utf-8"),
     )
-    (site / explorer.name).write_text(html, encoding="utf-8")
+    (site / "stanley_honeycomb_explorer.html").write_text(html, encoding="utf-8")
 
 
 def install_import_redirects(api: Path, external: set[str]) -> None:

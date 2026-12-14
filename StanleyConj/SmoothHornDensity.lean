@@ -6,7 +6,7 @@ import StanleyConj.UnionDimLowerBound
 # Density of separated configurations in the disjoint union graph
 
 The only geometric input of the Horn resolvent proof in §1 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026) is proved here. The chart
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026) is proved here. The chart
 component computed in `UnionChartComponent` is the full reduced chart.
 Consequently the irreducible graph in `UnionDimLowerBound` is the full
 disjoint graph. Nonzero power-trace determinants in both coordinates cut

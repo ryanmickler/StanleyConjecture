@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddOptimal
 /-!
 # Rational combinations of the projected hook labels
 
-In §4 of our `notes/bdd_hook_fan.md`, commit `2407701`, the projected
+In §4 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, the projected
 columns span all demands by nonnegative combinations. Clearing the
 denominators of the coefficients transfers both integer cost bounds to
 rational representations of an integer demand.

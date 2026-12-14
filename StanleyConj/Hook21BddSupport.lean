@@ -4,7 +4,7 @@ import Mathlib.RingTheory.LaurentSeries
 /-!
 # Uniqueness for the full-path coefficient identity
 
-Equation (6) in our `notes/bdd_hook_fan.md`, §3, commit `888bde9`, is
+Equation (6) in our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `888bde9`, is
 an equality after geometric expansion. We use a formal variable `β`
 and consider Laurent series over the rationals as coefficients.
 At degree `a`, every demand is at most `a` and `a` is nonnegative.

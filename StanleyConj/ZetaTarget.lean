@@ -21,7 +21,7 @@ degeneration its top-dimensional components contribute products of linear
 weights with positive multiplicities. Intersections of lower dimension
 do not contribute to that degree. The full Macdonald pairing can detect
 those intersections. `Hook21BddTarget` uses a disjoint partition of lattice
-points to compute all degrees. See `notes/bdd_hook_comparison.md`.
+points to compute all degrees. See `notes/hook_family/examples.md`.
 
 Both theorems discharge the intermediate geometric hypotheses. They are
 `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w` and

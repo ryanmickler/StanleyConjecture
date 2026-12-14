@@ -3,7 +3,7 @@ import StanleyConj.HoneycombProduct
 /-!
 # Reading the Stanley diagram from boundary cuts alone
 
-The binary rule in `notes/stanley_honeycomb_formula.md` (6d4d077, §The formula)
+The binary rule in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md` (6d4d077, §The formula)
 has input shapes at the leaves, componentwise sums and transpositions.
 No child Schur coefficients occur in `Cuts`, `Cuts.space` or `Cuts.diagram`.
 For correctness, a lower bound propagates from the leaves to the root.

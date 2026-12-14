@@ -8,7 +8,7 @@ import StanleyConj.SmoothHornFixedDecomposition
 /-!
 # Induction on the number of output boxes
 
-The induction in §§3–4 of `notes/smoothness_horn_resolvent.md` (11 December 2026)
+The induction in §§3–4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026)
 has two conclusions at each point fixed by scaling the abscissa. Its chart
 has positive Schur coefficient, and if this coefficient is one then its
 full tangent space is isotropic.

@@ -847,7 +847,7 @@ so setting q to zero in individual routes is unjustified.
   Cohen–Macaulayness and rational singularities for the indicated
   circular complex and its orbit closures. Check the ranks and
   orbit closure before using it. The full union cone can include
-  nilpotents, as in [the strip calculation](../../strip_gsg.md).
+  nilpotents, as in [the strip calculation](../../geometric_symmetries/hook_matrix_cone.md).
 * Kinser, Knutson and Rajchgot,
   [*Three combinatorial formulas for type A quiver polynomials
   and K-polynomials*, v3, Theorem 4.27, PDF p. 23](https://arxiv.org/pdf/1503.05880v3#page=23),

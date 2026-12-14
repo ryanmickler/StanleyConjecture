@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 We use the grouped spectrum and the eigenspaces of abscissa scaling to
 split off one ordinate as in §3, Lemma 5 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026).
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026).
 -/
 
 noncomputable section

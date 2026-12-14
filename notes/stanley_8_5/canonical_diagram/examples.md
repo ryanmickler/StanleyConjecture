@@ -5,7 +5,7 @@ should get lower hooks? Fix one arm and leg. A **new independent column**
 gives a lower hook. A dependent column, including a zero column, gives
 an upper hook. The work is to build the matrix whose columns we test.
 
-![Three scans of the class (1,1). The products read LLU, LUU and ULU.](figures/honeycomb/mixed.svg)
+![Three scans of the class (1,1). The products read LLU, LUU and ULU.](figures/mixed.svg)
 
 In French notation the longest row is at the bottom. Only the boxes
 of type $(1,1)$ are labelled here. Reading $\mu,\nu,\lambda$ in order
@@ -15,7 +15,7 @@ hooks. In the last triple the first box already has zero image.
 Thus even when there is one lower hook, the prescribed scan can put it
 in different places.
 
-**[Open the interactive examples](stanley_honeycomb_explorer.html)** in
+**[Open the interactive examples](explorer.html)** in
 a local browser. On GitHub, download the HTML file and open it. It works
 offline. Select a box, read off its row equation and watch the rank as
 you scan the three shapes. Switch to **Diagram** to reverse the output
@@ -31,8 +31,8 @@ letters. All the calculations also appear below.
 | [5. A dependent first box](#5-a-dependent-first-box) | Why the first lower hook can occur on the second input |
 | [Verification](#verification) | Exact checks and the scope of the Lean theorem |
 
-For the general argument see [why the rule works](stanley_honeycomb_proof.md).
-The [formula note](stanley_honeycomb_formula.md) includes the shortcuts
+For the general argument see [why the rule works](proof_guide.md).
+The [formula note](canonical_diagram.md) includes the shortcuts
 using primitive roots. These examples use just binary cuts.
 
 ## The rule on one page
@@ -61,7 +61,7 @@ The **physical diagram** $D_{T}$ records the product letters on the inputs
 and their opposites on the output. We draw the two inputs above a bar
 and the output below it. To evaluate the norm-cleared product, exchange
 L and U below the bar and multiply one factor for every box. See
-[HookState and StanleyDiagram.value](../StanleyConj/StanleyDiagram.lean).
+[HookState and StanleyDiagram.value](../../../StanleyConj/StanleyDiagram.lean).
 In the product there are $|\lambda|$ lower and $|\lambda|$ upper hooks.
 In the physical diagram, the two inputs together have as many lower
 letters as the output. That is weight zero.
@@ -83,7 +83,7 @@ each output size to equal the sum of its two input sizes. Try to build
 each child recursively. A failed branch means trying another distribution.
 Also try the same operation on the three transposes. Each split decreases
 the output size, and one never needs two consecutive transposes. The
-[existence theorem](stanley_honeycomb_proof.md#1-why-the-recursion-has-an-input)
+[existence theorem](proof_guide.md#1-why-the-recursion-has-an-input)
 guarantees success at multiplicity one. This finite search can be slow.
 A supplied hive often makes a successful split easy to see.
 
@@ -96,9 +96,9 @@ These are distinct even when the shapes coincide. Fix $(a,\ell)$ and set
 $$ b_i=d_i-d_{i+\ell},\qquad c_i=d_i-d_{i+\ell+1}. $$
 
 1. Keep the coordinate if $b_i\le a$. These coordinates span $E$.
-2. A kept row supplies a box to the scan precisely if $a<c_i$. Its
+2. A kept row supplies a box to the scan precisely if $a < c_i$. Its
    column is $j=d_i-a-1$. Indeed the conditions say exactly that
-   $d_{i+\ell+1}\le j<d_{i+\ell}$.
+   $d_{i+\ell+1}\le j < d_{i+\ell}$.
 3. Keep the other eligible coordinates when computing relations. They
    can enter the equations even though no box in them is scanned.
 
@@ -111,25 +111,30 @@ At intermediate nodes a zero width on one child still has its coordinate.
 
 ### Calculate the relation space
 
-Compute $H_{T}(a,\ell)\subseteq E_{T}(a,\ell)$ over $\mathbb Q$. Omitted
+Compute $H_{T}(a,\ell)\subseteq E_{T}(a,\ell)$ over $ℚ$. Omitted
 coordinates are zero. A free coordinate can take any value.
 
-- **Leaf.** At $(0,0)$ impose $x_0+z_0=0$ for $A$, or $y_0+z_0=0$
-  for $B$. Use $H=E$ for other classes and for the empty triple.
-- **Horizontal sum.** For $T=V+W$, try every distribution of the arm
-  between the two children. Take intersections in the common padded
-  coordinates, then span their union.
+**Leaf.** At $(0,0)$ impose $x_0+z_0=0$ for $A$, or $y_0+z_0=0$
+for $B$. Use $H=E$ for other classes and for the empty triple.
 
-  $$ H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr). $$
+**Horizontal sum.** For $T=V+W$, try every distribution of the arm
+between the two children. Take intersections in the common padded
+coordinates, then span their union.
 
-- **Transpose.** For $T=V^t$ compute $H_{V}(\ell,a)$. Make a matrix $M$
-  whose rows are kept rows of $T$ and whose columns are kept rows of
-  $V$, hence columns of $T$. Place $+1$ on an input box with arm at
-  least $a$ and leg at least $\ell$, and $-1$ on such an output box.
-  All other entries, including those between different sides, are zero.
-  Require one equation per basis vector $v$ of the child space.
+```math
+H_{T}(a,\ell)=\sum_{b=0}^a \bigl(H_{V}(b,\ell)\cap H_{W}(a-b,\ell)\bigr).
+```
 
-  $$ H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{\mathsf T}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}. $$
+**Transpose.** For $T=V^t$ compute $H_{V}(\ell,a)$. Make a matrix $M$
+whose rows are kept rows of $T$ and whose columns are kept rows of
+$V$, hence columns of $T$. Place $+1$ on an input box with arm at
+least $a$ and leg at least $\ell$, and $-1$ on such an output box.
+All other entries, including those between different sides, are zero.
+Require one equation per basis vector $v$ of the child space.
+
+```math
+H_{T}(a,\ell)=\{u\in E_{T}(a,\ell):u^{𝖳}Mv=0\text{ for every }v\in H_{V}(\ell,a)\}.
+```
 
 ### Scan columns of the equations
 
@@ -139,13 +144,13 @@ vector is the corresponding **column of $F$**. For each exact box visit
 its column, going through $\mu,\nu,\lambda$ in that order and upwards
 within each shape. Write L if the rank increases and U otherwise.
 
-The exact boxes span $E/H$ by the [row difference argument](../StanleyConj/HoneycombBasis.lean).
+The exact boxes span $E/H$ by the [row difference argument](../../../StanleyConj/HoneycombBasis.lean).
 For $N$ boxes in the class the result is therefore
 
-$$ n_L=\operatorname{rank}F=\dim E-\dim H,\qquad n_U=N-n_L. $$
+$$ n_L=\mathrm{rank}F=\dim E-\dim H,\qquad n_U=N-n_L. $$
 
 Changing the basis of equations multiplies $F$ on the left by an invertible
-matrix. All the rank decisions stay the same. The [independence theorem](../StanleyConj/HoneycombProduct.lean)
+matrix. All the rank decisions stay the same. The [independence theorem](../../../StanleyConj/HoneycombProduct.lean)
 also covers changing the entire tree or the padding.
 
 ## 1. One row
@@ -154,7 +159,9 @@ Take $R=A+B=((1),(1);(2))$. The skew shape is one box, filled with 1.
 Write $x=x_0$, $y=y_0$ and $z=z_0$. The corner class has three boxes.
 At arm zero there is only one intersection to take.
 
-$$ H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\operatorname{span}\{(1,1,-1)\}. $$
+```math
+H_{R}(0,0)=\ker(x+z)\cap\ker(y+z)=\mathrm{span}\{(1,1,-1)\}.
+```
 
 | Box | Column in the two equations | Rank after adding it | Hook |
 | --- | --- | --- | --- |
@@ -172,7 +179,7 @@ Macdonald. The two upper hooks give the rest.
 
 $$ g_{(1),(1);(2)}=2\alpha^2,\qquad G_{R}(q,t)=(1-t)^2(1-q)(1-q^2). $$
 
-![One row and one column with product letters and recorded output letters.](figures/honeycomb/small.svg)
+![One row and one column with product letters and recorded output letters.](figures/small.svg)
 
 ## 2. One column
 
@@ -201,7 +208,7 @@ keep track of which pairing a uniqueness statement concerns.
 There is freedom even for a fixed triple. Exchange the two corner
 letters on the inputs of $C$. The product still contains the same two
 factors and the output is unchanged. The scan chooses the first input
-because it is visited first. [The count criterion](../StanleyConj/HoneycombCuts.lean)
+because it is visited first. [The count criterion](../../../StanleyConj/HoneycombCuts.lean)
 allows every permutation within an effective hook class.
 
 ## 3. Two equal rows
@@ -222,7 +229,7 @@ partial sums of each new count row to the preceding hive row, repeating
 the last entry of that preceding row once. For example, the second step
 adds $(1,2,3)$ to $(2,3,3)$.
 
-![The unique filling gives a six-vertex hive. Vertexwise addition of P, Q and C gives this hive.](figures/honeycomb/hives.svg)
+![The unique filling gives a six-vertex hive. Vertexwise addition of P, Q and C gives this hive.](figures/hives.svg)
 
 The three smaller hives give the following boundaries. The three edge
 lists in this convention are the successive differences down the left
@@ -243,7 +250,7 @@ one output column with each input column to obtain $P$ and $Q$.
 Adding corresponding widths verifies $T=S+C$. These additions and
 transpositions alone certify the cut tree. No further LR test is needed.
 
-![The binary tree T is S plus C. Its three column subtrees are transposes of sums of one-box leaves.](figures/honeycomb/tree.svg)
+![The binary tree T is S plus C. Its three column subtrees are transposes of sums of one-box leaves.](figures/tree.svg)
 
 ### Draw the dual honeycomb
 
@@ -257,7 +264,7 @@ p. 34](https://arxiv.org/pdf/math/9807160v4#page=34), with the apex
 set to zero. We read the output in the opposite direction to the right
 boundary differences, hence the minus sign on its parts.
 
-![The four hive triangles give two distinct vertices connected by one segment. Two output rays coincide.](figures/honeycomb/honeycomb.svg)
+![The four hive triangles give two distinct vertices connected by one segment. Two output rays coincide.](figures/honeycomb.svg)
 
 The top triangle gives $p=(2-0,3-2,0-3)=(2,1,-3)$. The middle and
 lower right triangles give the same point. The lower left triangle
@@ -300,14 +307,16 @@ space. At arm zero the transpose rule gives
 
 For the first line, $H_{A+A}(1,0)$ is the sum of two copies of
 $\ker(x_0+z_0)$. Its nonzero incidence block in the transpose is
-$\operatorname{diag}(1,-1)$. A vector with entries $(1,-1)$ on
+$\mathrm{diag}(1,-1)$. A vector with entries $(1,-1)$ on
 $x_0,z_0$ gives the new equation $x_0+z_0=0$. The width test omits
 $x_1,z_1$ and the empty input gives free $y$ coordinates. Exchanging
 inputs gives the second line. Section 2 gave the third.
 
 At $S$ the intersection for arm zero and the sum for arm one are
 
-$$ H_{S}(0,1)=\operatorname{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}. $$
+```math
+H_{S}(0,1)=\mathrm{span}\{(1,0,1,0,-1,0)\},\qquad H_{S}(1,1)=\{z_1=0\}.
+```
 
 Indeed at arm one the two terms are the first two spaces in the table.
 Each has dimension three and their intersection has dimension one.
@@ -351,7 +360,7 @@ Letters in every table are in scan order, before reversing the output.
 | $(2,0)$ | 6 | 6 | U | $3\alpha$ |
 | $(2,1)$ | 5 | 5 | U | $3\alpha+1$ |
 
-![The hook class in each of the twelve boxes, then the effective labels, then the recorded diagram.](figures/honeycomb/diagram.svg)
+![The hook class in each of the twelve boxes, then the effective labels, then the recorded diagram.](figures/diagram.svg)
 
 There are six effective lower hooks. In the physical diagram the two
 inputs have three and two lower letters, respectively, and the output
@@ -363,7 +372,7 @@ $$ G_{T}(q,t)=(1-t)^3(1-q)^2(1-t^2)(1-q^2)(1-qt^2)^2(1-q^2t)(1-q^3)(1-q^3t). $$
 
 At $\alpha=1$ the first expression is $1296=3\cdot3\cdot144$, the
 product of the three ordinary hook products. At $(q,t)=(2,3)$ the
-second gives $98\,269\,248$.
+second gives $`98\,269\,248`$.
 
 ## 4. Three equal rows
 
@@ -377,7 +386,7 @@ nonzero entries in the incidence matrix. In the child, the columns
 that can contribute are $x_0,y_0,z_0$. Projecting the mixed relation
 space of Example 3 onto them gives the line spanned by $(1,1,-1)$.
 
-![The signed matrix maps the child vector (1,1,−1) to four ones. The resulting single equation involves both output rows.](figures/honeycomb/matrix.svg)
+![The signed matrix maps the child vector (1,1,−1) to four ones. The resulting single equation involves both output rows.](figures/matrix.svg)
 
 The new equation is $x_0+y_0+z_0+z_1=0$. Row $z_0$ contributes
 to the pairing because its left box has arm 1 and leg 2. It does
@@ -490,7 +499,7 @@ the output only. Keep every letter in its original box.
 
 ## Verification
 
-The [LaTeX source](figures/honeycomb/figures.tex) uses the French
+The [LaTeX source](figures/figures.tex) uses the French
 tableaux, hook colours and fraction layout of Mickler's
 `hidden_structure_2/wall_factorization.tex` (vertical Pieri example,
 lines 764–791) and the Latin Modern fonts of `gkm/c3.tex`, both at
@@ -513,7 +522,7 @@ from the unique filling uses the tableau option.
 echo '[[0,0,1],[0,1,2]]' | python3 -B scripts/stanley_honeycomb_pair.py 1 1 --tableau
 ```
 
-The [example checker](../scripts/check_stanley_honeycomb_examples.py)
+The [example checker](../../../scripts/check_stanley_honeycomb_examples.py)
 enumerates the possible fillings of the specified shape and content
 in each example. It evaluates the displayed binary cuts with a common
 square bound, compares the entire relation space with the implementation
@@ -542,8 +551,8 @@ the examples by hand.
 | 5 | 8640 | 23326972416 |
 
 The general identities are the content of
-[`honeycomb_formula`](../StanleyConj/HoneycombProduct.lean) and
-[`Cuts.common`](../StanleyConj/HoneycombCuts.lean), with the
-[five published inputs](progress/arm_leg_counts.md#transitive-admissions)
+[`honeycomb_formula`](../../../StanleyConj/HoneycombProduct.lean) and
+[`Cuts.common`](../../../StanleyConj/HoneycombCuts.lean), with the
+[five published inputs](../../progress/arm_leg_counts.md#transitive-admissions)
 used by smoothness. The code that extracts cuts from a tableau or hive
 is separate from the Lean proof about every valid tree of cuts.

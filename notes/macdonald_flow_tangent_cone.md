@@ -26,7 +26,7 @@ Write $V_{T}$ for the tangent space of the ambient product of Hilbert
 schemes at the monomial triple. Use the scheme-theoretic tangent
 cone $\mathrm{TC}_{T}$ of the union correspondence in this space.
 All K-polynomials below use the substitution convention of
-[Claim K](fk_to_claim_k.md). A coordinate set equal to zero with
+[Claim K](grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k). A coordinate set equal to zero with
 weight w contributes $1-w$. The chart version of Claim K in
 [UnionCorr.unionMacAll](../StanleyConj/UnionFKTheorem.lean) includes
 the ambient chart factor on the left. Passing to $V_{T}$ gives

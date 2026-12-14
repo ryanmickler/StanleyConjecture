@@ -5,15 +5,15 @@ in `scripts/docs_index.html` up to date with #20, #26, #27 and #29.
 The guide starts at `284fafc`. Its revised text is in
 `0c8969723c1e8c0a641df61a875b01c1cddacd54`. No Lean code changed.
 
-- The [comparison](../bdd_hook_comparison.md#what-the-jack-term-determines)
+- The [comparison](../hook_family/examples.md#what-the-jack-term-determines)
   derives the linear coefficient from inversion. The argument is written.
   Its inputs are `SymFun.macPair_map_inversion`, `SymFun.macPair_integral`
   and `SymFun.bddPair_polynomial_with_jack_specialization`.
-- The [hook proof](../bdd_hook_comparison.md#how-the-macdonald-proof-controls-the-higher-coefficients)
+- The [hook proof](../hook_family/examples.md#how-the-macdonald-proof-controls-the-higher-coefficients)
   uses the Schur count, separates the physical hooks and expands the
   window as a sum over half-open cones. The higher-multiplicity proof has
   no admissions. The other cases use the ordinary 8.5 inputs.
-- The [shifted proof](../shifted_strong_stanley.md) follows the two
+- The [shifted proof](../shifted_jack/shifted_strong_stanley.md) follows the two
   Laurent integrality arguments. It explains why a single ordinary
   diagram must realize the denominator hooks simultaneously and how
   to restore the corner. The [checked snapshot](../../scripts/highlights.expected)

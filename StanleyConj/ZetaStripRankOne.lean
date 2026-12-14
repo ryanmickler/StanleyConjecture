@@ -3,7 +3,7 @@ import StanleyConj.ZetaStripInvariant
 /-!
 # The two rulings of the rank-one matrix cone
 
-This is the linear preserver argument in §3 of `notes/strip_gsg.md`
+This is the linear preserver argument in §3 of `notes/geometric_symmetries/hook_matrix_cone.md`
 (f9ffd46e, 12 December 2026). We use the image of the matrix units.
 The inverse implication for the minors excludes a row and a column
 having the same ruling. No classification theorem is assumed.

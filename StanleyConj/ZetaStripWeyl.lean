@@ -5,7 +5,7 @@ import StanleyConj.ZetaStripQuadrics
 # The geometric Weyl group of the matrix cone for n ≥ 4
 
 This proves the upper inclusion left open in `ZetaGeometricWeyl` and the
-Weyl group assertion of §3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+Weyl group assertion of §3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 in the diagonal normalizer convention of `GenGeometricWeyl`. The argument
 uses the scheme product equations instead of a classification of components.
 The permuted supports of permutation matrices determine the two rulings

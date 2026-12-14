@@ -112,7 +112,7 @@ scope update in `notes/macdonald_flow_resolution.md`.
 For vertical strips in four or more columns use (2)–(4) of
 the new proof. The determinant layer and the pivot ideal supply
 two Koszul complexes and their extension maps. This uses the
-scheme ideal in [the strip calculation](../../strip_gsg.md), §4.
+scheme ideal in [the strip calculation](../../geometric_symmetries/hook_matrix_cone.md), §4.
 The three-column lift works at arbitrary heights. At two columns
 the circular determinant becomes a linear pivot equation. With one
 horizontal adjacency the rank-one evaluation of the flow complex

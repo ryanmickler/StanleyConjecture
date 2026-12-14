@@ -482,7 +482,7 @@ The edge sum, its comparison with the pairing, the construction
 from a point of the union, the change of ambient space and the
 endpoint identity have no transitive admissions. The geometric
 comparison and the proof of point membership from Schur support
-use [Claim K](../../fk_to_claim_k.md). Their only transitive
+use [Claim K](../../grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k). Their only transitive
 admissions are two cited inputs from Haiman,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` and
 `UnionCorr.haiman2001_theorem_2_monomial_fibre`. The

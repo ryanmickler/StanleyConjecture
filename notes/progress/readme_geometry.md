@@ -1,7 +1,7 @@
 # The geometric approach in the README
 
 On `codex/readme-geometry` from `f6b453e`, this effort owns `README.md`
-and this note. The [new section](../../README.md#the-geometric-approach)
+and this note. The [new section](../../HIGHLIGHTS.md#the-geometry-the-union-correspondence)
 at `8eb593abf60a8790b86f1fa614911e67f1715835` explains how the symmetry
 in [Mickler, *Hidden Structure*, Lemma 5.12](https://arxiv.org/pdf/2605.10608v1#page=33)
 led to the search for a geometric action. The general construction uses

@@ -5,7 +5,7 @@ import StanleyConj.HoneycombColumn
 
 For multiplicity one we can test membership in a tangent weight either
 on the row relations or against the entire transposed tangent space.
-This is the orthogonality step of `notes/stanley_honeycomb_formula.md`
+This is the orthogonality step of `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (6d4d077, §The signed matrix).
 -/
 

@@ -6,7 +6,7 @@ import StanleyConj.UnionTCFiltration
 
 We use the coordinates of `UnionCorr.Yset`. The two signs of the graph parameter
 give a polynomial version of the dual number test in §1 of
-`notes/strip_gsg.md` (f9ffd46e, 12 December 2026). After extracting the ordinary
+`notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026). After extracting the ordinary
 degree, subtracting the two substitutions cancels every term independent
 of the high weight variables. This detects the product of the pivots.
 -/

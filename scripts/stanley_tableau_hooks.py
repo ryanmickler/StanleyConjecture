@@ -5,7 +5,7 @@ inner-shape cell, followed by the letters of the skew filling in row order.
 The caller supplies the multiplicity-one hypothesis. Output states are the
 ones in the product, i.e. after flipping the recorded output labels.
 
-See notes/stanley_tableau_splits.md for the proof of the split and pivot rules.
+See notes/stanley_8_5/canonical_diagram/tableau_splits.md for the proof of the split and pivot rules.
 """
 
 from bisect import bisect_left, bisect_right

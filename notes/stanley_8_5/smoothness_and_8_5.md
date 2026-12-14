@@ -7,9 +7,9 @@ Its tangent cone is a linear space of dimension $`2\,|\lambda|`$.
 This gives both conclusions of [Stanley (1989), Conjecture 8.5, equation (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36).
 The norm-cleared Jack pairing has one hook per box of the three diagrams,
 with $|\lambda|$ upper and $|\lambda|$ lower hooks. A single diagram of weight
-zero gives the Jack and Macdonald pairings. The [five Lean proofs](../StanleyConj/SmoothHornFinal.lean)
-use the [published inputs listed in Highlights](../HIGHLIGHTS.md#stanleys-conjecture-85).
-Three enter through Statement $F_{K}$ ([proof](../StanleyConj/UnionFKTheorem.lean)).
+zero gives the Jack and Macdonald pairings. The [five Lean proofs](../../StanleyConj/SmoothHornFinal.lean)
+use the [published inputs listed in Highlights](../../HIGHLIGHTS.md#stanleys-conjecture-85).
+Three enter through Statement $F_{K}$ ([proof](../../StanleyConj/UnionFKTheorem.lean)).
 
 ## Reading the Lean proof
 
@@ -35,28 +35,28 @@ tangent vectors themselves need not be fixed.
 
 | Question | Where to look in Lean |
 | --- | --- |
-| Why does the monomial point belong to the union? | [`onUnion_of_one`](../StanleyConj/SmoothHornDetection.lean#L134) applies the consequence of $F_{K}$. |
-| Why does isotropy suffice? | [`smoothAtDim_iff_tanAt_isotropic`](../StanleyConj/SmoothTangentCriterion.lean#L204) compares the tangent dimension with the local dimension. |
-| What does a tight Horn inequality detect? | [`relativeX_not_tangent`](../StanleyConj/SmoothHornTangent.lean#L122) tests the infinitesimal translations in §1. |
-| Why is there a detecting inequality for nonempty inputs? | [`obstruction_or_transpose`](../StanleyConj/SmoothHornDetection.lean#L159) uses the [flag argument](#flag-proof-of-lemma-3-used-in-lean) in §2. |
-| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../StanleyConj/SmoothHornSeparation.lean#L84) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
-| How does the proof reduce the output size? | [`fixed_decomposition`](../StanleyConj/SmoothHornFixedDecomposition.lean#L105) gives either [translation to the origin](../StanleyConj/SmoothHornMove.lean#L442) or [two smaller factors](../StanleyConj/SmoothHornEtale.lean#L156). |
-| Why do both factors have multiplicity one? | [`of_split`](../StanleyConj/SmoothHornInduction.lean#L86) uses positivity, the row-union inequality and integrality. |
+| Why does the monomial point belong to the union? | [`onUnion_of_one`](../../StanleyConj/SmoothHornDetection.lean#L134) applies the consequence of $F_{K}$. |
+| Why does isotropy suffice? | [`smoothAtDim_iff_tanAt_isotropic`](../../StanleyConj/SmoothTangentCriterion.lean#L204) compares the tangent dimension with the local dimension. |
+| What does a tight Horn inequality detect? | [`relativeX_not_tangent`](../../StanleyConj/SmoothHornTangent.lean#L122) tests the infinitesimal translations in §1. |
+| Why is there a detecting inequality for nonempty inputs? | [`obstruction_or_transpose`](../../StanleyConj/SmoothHornDetection.lean#L159) uses the [flag argument](#flag-proof-of-lemma-3-used-in-lean) in §2. |
+| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../../StanleyConj/SmoothHornSeparation.lean#L84) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
+| How does the proof reduce the output size? | [`fixed_decomposition`](../../StanleyConj/SmoothHornFixedDecomposition.lean#L105) gives either [translation to the origin](../../StanleyConj/SmoothHornMove.lean#L442) or [two smaller factors](../../StanleyConj/SmoothHornEtale.lean#L156). |
+| Why do both factors have multiplicity one? | [`of_split`](../../StanleyConj/SmoothHornInduction.lean#L86) uses positivity, the row-union inequality and integrality. |
 
 *Proof of 11 December 2026, revised 12 December 2026.*
 
 ## Conventions and inputs
 
-Work over $\mathbb C$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $`2\,d`$. Thus $X$ has dimension $`2\,N`$ and the graph on distinct reduced points is dense.
+Work over $ℂ$. Write $H_d$ for the Hilbert scheme of $d$ points of the plane, with $H_0$ a point. For partitions $T=(\mu,\nu;\lambda)$ put $a=|\mu|$, $b=|\nu|$, $N=a+b=|\lambda|$ and $c(T)=c^\lambda_{\mu\nu}$. Let $X$ be the reduced closure in $H_a\times H_b\times H_{N}$ of the graph of union on disjoint supports. On a monomial chart, [`unionIdeal`](../../StanleyConj/UnionChart.lean#L188) is the vanishing ideal of that graph. By Fogarty's theorem, as stated in [Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8), $H_d$ is smooth and irreducible of dimension $`2\,d`$. Thus $X$ has dimension $`2\,N`$ and the graph on distinct reduced points is dense.
 
 Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y^{i-1}$ for all $i$, and these monomials generate it. Denote the monomial triple by $p_{T}$. The K-theoretic product identity $F_{K}$ has the following consequence for membership.
 
 $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 
-This is [`onUnion_of_lrCoeff`](../StanleyConj/StanleySmoothS.lean#L146).
+This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L146).
 Off the union the Macdonald pairing vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
-[`positive_of_onUnion`](../StanleyConj/SmoothHornSupport.lean#L125)
+[`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)
 using the Horn criterion.
 
 For a $k$-subset $`I=\{i_1 < \cdots < i_k\}`$ of $`\{1,\ldots,n\}`$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
@@ -67,7 +67,7 @@ We use [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert c
 
 ## 1. A polynomial identity giving all Horn equations
 
-**Scope in Lean.** The [polynomial tests](../StanleyConj/SmoothHornTests.lean)
+**Scope in Lean.** The [polynomial tests](../../StanleyConj/SmoothHornTests.lean)
 specialize the output to the monomial point. They treat the translations
 of the two inputs over the dual numbers needed for the tangent equation.
 Lemmas 1 and 2 below give the more general written argument for homogeneous
@@ -81,7 +81,7 @@ B(t,z)=\frac{\det(f_i(t,z_j))_{i,j=1}^k\,\det(g_i(t,z_j))_{i,j=1}^k}{\prod_{i < 
 
 Each determinant is divisible by the Vandermonde, so $B$ still contains one Vandermonde factor. Division is performed before evaluation. Consider the Laurent expansion at infinity
 
-$$ \mathcal R(t)= B(t,y_1,\ldots,y_k)\prod_{j=1}^k(t-x_j)^{-1}\quad\text{in } R^{\otimes k}((t^{-1})). $$
+$$ ℛ(t)= B(t,y_1,\ldots,y_k)\prod_{j=1}^k(t-x_j)^{-1}\quad\text{in } R^{\otimes k}((t^{-1})). $$
 
 **Lemma 1.** On $X$ this series is a polynomial in $t$. All its negative coefficients vanish as sections, including after base change to dual numbers.
 
@@ -97,7 +97,7 @@ $$ \prod_{r\in K}p_{\lambda,r}(t)\ \mid\ \prod_{i\in I}p_{\mu,i}(t)\prod_{j\in J
 
 $$ \frac{\det(z_j^{i_s-1})_{s,j}\det(z_j^{j_s-1})_{s,j}}{\prod_{i < j}(z_j-z_i)}=\sum_L c^{\pi(L)}_{\pi(I),\pi(J)}\det(z_j^{l_s-1})_{s,j}. $$
 
-Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $\mathcal R(t)$ the coefficient of the tensor of standard monomials
+Here $`J=\{j_1 < \cdots < j_k\}`$, and $L$ ranges over increasing positive $k$-tuples with no upper bound. This is the Schur bialternant formula followed by the Schur product rule in $k$ variables. Write $`K=\{r_1 < \cdots < r_k\}`$. Extract from $ℛ(t)$ the coefficient of the tensor of standard monomials
 
 $$ \bigotimes_{s=1}^k x^{\lambda_{r_s}-1}y^{r_s-1}. $$
 
@@ -141,7 +141,7 @@ start with these four positive triples.
 
 We test when a system of linear equations has only the zero solution. The link with the Schur coefficient comes from the nonvanishing and diagonal evaluations in [Belkale, *Geometric proof of a conjecture of Fulton*, v1, Definition 2.4, (2.2), (3.1)–(3.2) and §3.5, pp. 3–6](https://arxiv.org/pdf/math/0511664v1#page=6).
 
-For a triple in a rectangle of height $r$ and width $w$, take three ordered bases of $\mathbb C^r$ and three of the dual of $\mathbb C^w$. Write the vectors as rows of matrices $A_s,B_s$, where $s$ indexes the three sides. Test a matrix $M$ of size $r\times w$ by setting the entries of $A_s M B_s^t$ equal to zero on each input diagram and outside the output diagram. Call the pair of lists transverse if the equations force $M=0$.
+For a triple in a rectangle of height $r$ and width $w$, take three ordered bases of $ℂ^r$ and three of the dual of $ℂ^w$. Write the vectors as rows of matrices $A_s,B_s$, where $s$ indexes the three sides. Test a matrix $M$ of size $r\times w$ by setting the entries of $A_s M B_s^t$ equal to zero on each input diagram and outside the output diagram. Call the pair of lists transverse if the equations force $M=0$.
 
 In Belkale's notation take $n=r+w$. The weights are the two inputs and the rotated complement of the output. The first $k$ covectors cut out a subspace of dimension $w-k$. Thus for a part of size $k$ the image of the corresponding basis vector must lie in the common kernel of these first $k$ covectors. The earlier basis vectors already satisfy that condition since the parts decrease. On the output side reverse both orders. This gives exactly the tests above. The size equality makes the product a class of top degree. Its intersection number is $c(T)$ by [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (21)–(23), pp. 16–17 and Proposition 3, p. 22](https://arxiv.org/pdf/math/9908012v3#page=17).
 
@@ -154,17 +154,17 @@ evaluations give a transverse pair whenever $c(T)>0$.
 Suppose $c(T)=1$ and both $(A,B)$ and $(A',B')$ are transverse.
 The sections indexed by $B$ and $B'$ are nonzero, hence proportional.
 The second is therefore nonzero at $A$ too. This is the
-[recombination step](../StanleyConj/SmoothHornSections.lean) that gives
+[recombination step](../../StanleyConj/SmoothHornSections.lean) that gives
 transversality of $(A,B')$.
 
 **Why the blocks can share a basis.** Two positive triples in the same
-rectangle admit a [common second list](../StanleyConj/SmoothHornFlagOpen.lean)
+rectangle admit a [common second list](../../StanleyConj/SmoothHornFlagOpen.lean)
 $B$. For each triple choose a transverse pair and fix its first list $A$.
 At that pair the coefficient matrix has a left inverse. Keep this inverse
 fixed and multiply it by the coefficient matrix as $B$ varies. The determinant
 of the resulting square matrix, times the three basis determinants, is a
 polynomial in $B$ that is nonzero at the chosen pair. The product of the
-two polynomials takes a nonzero value over $\mathbb C$.
+two polynomials takes a nonzero value over $ℂ$.
 
 **Two splittings of one rectangle.** Let $D(p,q)$ replace each box by
 a rectangle of height $p$ and width $q$. Set $r=\ell(\lambda)$ and
@@ -194,18 +194,18 @@ $$ \big(D(m+b,h-b)\mu,\ D(m-a,h+a)\nu,\ D(m,h)\lambda\big). $$
 The output contributes one equation for each position outside its
 diagram. Subtracting these equations from the number of unknowns
 leaves its area. Each input contributes one more equation per box.
-Thus the [excess of unknowns over equations](../StanleyConj/SmoothHornCount.lean)
+Thus the [excess of unknowns over equations](../../StanleyConj/SmoothHornCount.lean)
 is
 
 $$ mh(a+b)-(m+b)(h-b)a-(m-a)(h+a)b=ab(a+b)>0. $$
 
 The system admits a nonzero solution, contradicting transversality. ∎
 
-The Lean declarations are `UnionCorr.StanleySmooth.Horn.detecting_or_transpose` and `UnionCorr.StanleySmooth.Horn.obstruction_or_transpose` in [SmoothHornDetection.lean](../StanleyConj/SmoothHornDetection.lean).
+The Lean declarations are `UnionCorr.StanleySmooth.Horn.detecting_or_transpose` and `UnionCorr.StanleySmooth.Horn.obstruction_or_transpose` in [SmoothHornDetection.lean](../../StanleyConj/SmoothHornDetection.lean).
 
 ### Alternative eigenbasis proof of Lemma 3
 
-This written proof uses the same perturbations and an invariant function on three eigenbases. For partitions $\alpha,\beta,\gamma$ of length at most $d$, use the irreducible polynomial representations $V_\rho$ of $G=GL_d(\mathbb C)$ with highest weights $\rho$. The space of invariant linear forms on
+This written proof uses the same perturbations and an invariant function on three eigenbases. For partitions $\alpha,\beta,\gamma$ of length at most $d$, use the irreducible polynomial representations $V_\rho$ of $G=GL_d(ℂ)$ with highest weights $\rho$. The space of invariant linear forms on
 
 $$ V_\alpha\otimes V_\beta\otimes V_\gamma^\vee $$
 
@@ -290,7 +290,7 @@ $\det(A)$ makes $Z$ zero. In both cases the first component $H$ is tangent
 along the disjoint graph. Differentiation along $H$ therefore preserves
 its vanishing ideal.
 
-**The derivative at the monomial point.** In border coordinates both multiplication matrices change under translation. If an excluded monomial has abscissa exponent $j$, its first correction at speed $v$ is $jv$ times the predecessor in the same row, provided that predecessor is standard. The correction is zero otherwise. The change of monomial basis contributes a commutator to each matrix. [The trace pairing](../StanleyConj/SmoothHornTranslation.lean) cancels these commutators. With the translation vector in the first argument, the [polynomial field](../StanleyConj/SmoothHornField.lean) therefore satisfies
+**The derivative at the monomial point.** In border coordinates both multiplication matrices change under translation. If an excluded monomial has abscissa exponent $j$, its first correction at speed $v$ is $jv$ times the predecessor in the same row, provided that predecessor is standard. The correction is zero otherwise. The change of monomial basis contributes a commutator to each matrix. [The trace pairing](../../StanleyConj/SmoothHornTranslation.lean) cancels these commutators. With the translation vector in the first argument, the [polynomial field](../../StanleyConj/SmoothHornField.lean) therefore satisfies
 
 ```math
 d(b\,s_\mu-a\,s_\nu)_0(H(0))=\omega(D,H(0))=\det(A(0))^2\,df_0(D)\ne0.
@@ -302,7 +302,7 @@ d(b\,s_\mu-a\,s_\nu)_0(H(0))=\omega(D,H(0))=\det(A(0))^2\,df_0(D)\ne0.
 p\longmapsto R\,H(R^{-1}p)-c_iH(p).
 ```
 
-The new field is still tangent. On the fixed locus its entry at index $j$ is the previous entry times $c_j-c_i$. This kills the entry at index $i$ and preserves previous zeros. Since the trace is invariant, its derivative at zero is multiplied by $1-c_i\ne0$. The [resulting field](../StanleyConj/SmoothHornScale.lean) preserves the ideal of the fixed coordinate subspace.
+The new field is still tangent. On the fixed locus its entry at index $j$ is the previous entry times $c_j-c_i$. This kills the entry at index $i$ and preserves previous zeros. Since the trace is invariant, its derivative at zero is multiplied by $1-c_i\ne0$. The [resulting field](../../StanleyConj/SmoothHornScale.lean) preserves the ideal of the fixed coordinate subspace.
 
 **Keeping the pairing nonzero.** For a nonisotropic pair $v,w$, impose the equations of the union and fixed subspace on $p$ and the union tangent equations on $v,w$. The lifted field is
 
@@ -310,16 +310,16 @@ $$ (H(p),dH_p(v),dH_p(w)). $$
 
 Differentiation by this field preserves the ideal of the equations by the product rule. It also preserves the radical. Indeed if $g^{n+1}$ lies in a stable ideal and $\delta$ is its derivation, then $g^n\delta g$ lies there as well. For $n>0$ this puts $(g\delta g)^n$ in the ideal. Induction on the exponent shows that $\delta(g\delta g)$ vanishes on the zero set. There it equals $(\delta g)^2$. The case $n=0$ is immediate by stability.
 
-The product of the relative trace with $\omega(v,w)$ has nonzero derivative at the initial triple. It cannot vanish at all complex zeros of the incidence equations, by the Nullstellensatz and radical stability. This gives [the separated point](../StanleyConj/SmoothHornSeparation.lean).
+The product of the relative trace with $\omega(v,w)$ has nonzero derivative at the initial triple. It cannot vanish at all complex zeros of the incidence equations, by the Nullstellensatz and radical stability. This gives [the separated point](../../StanleyConj/SmoothHornSeparation.lean).
 
 ### Binary splitting in Lean
 
 A point fixed by scaling $x$ has support on the $y$-axis. Otherwise its
 finite support would contain an infinite scaling orbit. The
-[fixed-point decomposition](../StanleyConj/SmoothHornFixedDecomposition.lean)
+[fixed-point decomposition](../../StanleyConj/SmoothHornFixedDecomposition.lean)
 therefore groups the support cycles by ordinate. Under doubling, the eigenspace with eigenvalue $2^j$ has dimension equal to the height of column $j$. For a single ordinate the translated ideal is monomial by nilpotence in each eigenspace. For several ordinates, split off one of them by the Chinese remainder theorem. Each column height adds under this split, and the output lengths of the two groups are positive.
 
-The [étale comparison](../StanleyConj/SmoothHornEtale.lean) lifts a tangent
+The [étale comparison](../../StanleyConj/SmoothHornEtale.lean) lifts a tangent
 vector over the dual numbers through each of the three disjoint-union
 charts. The pullback of the reduced union remains reduced. The determinant
 identifying the output basis with the two input bases is a non-zero-divisor
@@ -329,7 +329,7 @@ Restrict to the open set where each output block is disjoint from both
 inputs of the other block. There the equations for the two smaller unions
 hold wherever the determinant is invertible. We can cancel the determinant
 in the coordinate ring **before** specializing to the dual numbers.
-This [order of operations](../StanleyConj/SmoothHornEtaleJet.lean#L62)
+This [order of operations](../../StanleyConj/SmoothHornEtaleJet.lean#L62)
 matters because the determinant may vanish at the point of interest.
 
 Each of the three disjoint graphs adds its two local trace pairings.
@@ -362,20 +362,20 @@ For the germ, choose pairwise disjoint small analytic neighborhoods of the suppo
 **Theorem.** At every triple of Schur multiplicity one, $X$ is smooth
 at $p_{T}$ and its tangent cone is a linear space of dimension $`2\,N`$.
 
-**Proof.** Statement $F_{K}$ [implies](../StanleyConj/SmoothHornDetection.lean#L134) that
+**Proof.** Statement $F_{K}$ [implies](../../StanleyConj/SmoothHornDetection.lean#L134) that
 $p_{T}\in X$. It suffices to prove that the product trace form vanishes on
 its Zariski tangent space. Indeed, an isotropic subspace of the product
 Hilbert tangent space has dimension at most $`2\,N`$. The local dimension
 is at least $`2\,N`$, so the local ring is regular. The associated graded
 ring is the symmetric algebra of the cotangent space, with generators
 given by the classes of linear chart coordinates. This gives exactly
-the [linear tangent cone in (S)](../StanleyConj/StanleySmoothDefs.lean#L48).
+the [linear tangent cone in (S)](../../StanleyConj/StanleySmoothDefs.lean#L48).
 
 **Induction hypothesis.** For each positive output size, consider every
 size-matched chart and every point of $X$ in it fixed by scaling $x$.
 Prove two assertions together. The chart coefficient is positive.
 If it equals one, the full tangent space at that point is isotropic.
-The [formal induction](../StanleyConj/SmoothHornInduction.lean#L146)
+The [formal induction](../../StanleyConj/SmoothHornInduction.lean#L146)
 uses the following order.
 
 1. **Split points.** Suppose there are at least two support ordinates.
@@ -385,19 +385,19 @@ uses the following order.
    original triple is their row union. By
    [Gutschwager, *Generalised Stretched Littlewood-Richardson Coefficients*, v3, Lemma 3.1, p. 4](https://arxiv.org/pdf/0904.4778v3#page=4),
    each coefficient is bounded above by $c(T)$. To see this, transpose
-   the triples and [add a fixed pattern](../StanleyConj/SchurLittlewoodRichardson.lean#L139)
+   the triples and [add a fixed pattern](../../StanleyConj/SchurLittlewoodRichardson.lean#L139)
    of the second to every pattern of the first. This map is injective.
-   [Conjugation invariance](../StanleyConj/SchurLittlewoodRichardson.lean#L55)
+   [Conjugation invariance](../../StanleyConj/SchurLittlewoodRichardson.lean#L55)
    gives the bound for the original triples. This proves positivity
    for the original chart. When $c(T)=1$, both smaller coefficients are
    positive integers at most one. Both are therefore one, so induction
-   gives isotropy on both factors. The [étale comparison](../StanleyConj/SmoothHornEtale.lean#L156)
+   gives isotropy on both factors. The [étale comparison](../../StanleyConj/SmoothHornEtale.lean#L156)
    adds their tangent pairings.
 
 2. **The monomial point at multiplicity one.** With an empty input the
    graph is a diagonal, including when $N=0$. Otherwise choose the
    orientation given by Lemma 3. Swapping coordinates transposes all three
-   diagrams and [negates the trace form](../StanleyConj/SmoothHornSwap.lean),
+   diagrams and [negates the trace form](../../StanleyConj/SmoothHornSwap.lean),
    so it preserves isotropy. By §1 the relative translation lies outside
    the union tangent space. If a pair of tangent vectors had nonzero
    pairing, [algebraic separation](#algebraic-separation-in-lean) would
@@ -406,19 +406,19 @@ uses the following order.
 
 3. **Single support.** Translation takes the point to the monomial point
    of the same chart. Membership there gives positivity by §1. When the
-   coefficient is one, step 2 and [translation invariance](../StanleyConj/SmoothHornMove.lean#L442)
+   coefficient is one, step 2 and [translation invariance](../../StanleyConj/SmoothHornMove.lean#L442)
    give isotropy at the original point.
 
 Only step 1 invokes the induction hypothesis. In particular, passing
 from the monomial point to a split point of the same size in step 2
 does not require another induction. This proves (S). ∎
 
-**From (S) to 8.5.** The [smooth-point comparison](../StanleyConj/StanleySmoothFinal.lean#L55)
+**From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L55)
 uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald pairing.
-The [Jack limit](../StanleyConj/MacStanleyC1.lean#L257) then gives
-[both clauses of Conjecture 8.5](../StanleyConj/Conjectures.lean#L84).
-In the [diagram convention](../StanleyConj/StanleyDiagram.lean#L74), evaluating
+The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L257) then gives
+[both clauses of Conjecture 8.5](../../StanleyConj/Conjectures.lean#L84).
+In the [diagram convention](../../StanleyConj/StanleyDiagram.lean#L74), evaluating
 the product flips the output states. Weight zero therefore gives $N$ lower
 hooks. There are $`2\,N`$ boxes in the three diagrams, so the other $N$
-hooks are upper. [`SmoothHornFinal`](../StanleyConj/SmoothHornFinal.lean)
+hooks are upper. [`SmoothHornFinal`](../../StanleyConj/SmoothHornFinal.lean)
 also gives the common diagram and Mickler's equivalent formulation.

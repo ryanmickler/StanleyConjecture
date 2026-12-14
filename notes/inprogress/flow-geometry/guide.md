@@ -500,7 +500,7 @@ words.
   identifications are written proofs.
 - **Geometry.** [The ambient theorem](../../../StanleyConj/MacdonaldFlowAmbient.lean)
   proves all three identities in one presentation for every supported
-  triple with nonempty inputs. It uses [Claim K](../../fk_to_claim_k.md).
+  triple with nonempty inputs. It uses [Claim K](../../grojnowski_union/k_theoretic_union_theorem.md#from-the-theorem-to-claim-k).
   The underlying Lean theorem
   `UnionCorr.unionMacAll` depends on two cited Haiman inputs,
   `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`

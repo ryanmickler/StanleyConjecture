@@ -94,7 +94,7 @@ increasing order, and define
 ### The quadrics
 
 The one-root tangent cone has the following list Q of 83 quadrics.
-See [the strip ideal, §§1 and 4](../../strip_gsg.md) at `28375a8`
+See [the strip ideal, §§1 and 4](../../geometric_symmetries/hook_matrix_cone.md) at `28375a8`
 with pivots $a=-U$ and $b=V$ and the transpose convention above.
 
 ~~~math

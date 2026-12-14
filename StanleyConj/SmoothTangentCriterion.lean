@@ -200,7 +200,7 @@ is equivalent to isotropy of the Zariski tangent space. The forward
 direction uses the Lagrangian property at smooth points. In the reverse
 direction, isotropy bounds the dimension by half the ambient dimension,
 and `unionDimLowerBound` gives equality. This is the criterion used in
-§4 of `notes/smoothness_horn_resolvent.md` (11 December 2026). -/
+§4 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). -/
 theorem smoothAtDim_iff_tanAt_isotropic {μ ν lam : YoungDiagram}
     (hs : lam.size = μ.size + ν.size) (hon : OnUnion μ ν lam) :
     SmoothAtDim (μ, ν, lam) (2 * lam.size) ↔ Horn.IsotropicAt μ ν lam 0 := by

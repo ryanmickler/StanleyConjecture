@@ -3,16 +3,18 @@
 **Computer-assisted result, 12 December 2026.** Over the complex numbers take
 $T=(\mu,\nu;\lambda)$ with
 
-$$ \mu=(3,2,2),\qquad \nu\in\{(4,2,2),(3,3,2),(3,3,1,1)\},\qquad \lambda=(5,4,3,2,1). $$
+```math
+\mu=(3,2,2),\qquad \nu\in\{(4,2,2),(3,3,2),(3,3,1,1)\},\qquad \lambda=(5,4,3,2,1).
+```
 
 For each T the tangent cone of the union correspondence at the monomial
-triple is linearly isomorphic, as a scheme, to $\mathbb A^9\times K$.
-For $V=\mathbb C^7$, write A for an alternating bivector on V and B for an
+triple is linearly isomorphic, as a scheme, to $𝔸^9\times K$.
+For $V=ℂ^7$, write A for an alternating bivector on V and B for an
 alternating two-form on V. In the 42 coordinates of the two matrices, K has ideal
 
-$$ I=\big(\operatorname{Pf}_4(A),\ AB,\ \operatorname{Pf}_6(B)\big). $$
+$$ I=\big(\mathrm{Pf}_4(A),\ AB,\ \mathrm{Pf}_6(B)\big). $$
 
-Here $\operatorname{Pf}_k$ denotes all principal Pfaffians of order k,
+Here $\mathrm{Pf}_k$ denotes all principal Pfaffians of order k,
 and a matrix in the list denotes all its entries. The 35 Pfaffians of A
 and the 49 entries of $AB$ give the 84 quadrics. The seven cubic Pfaffians
 of B are essential. Omitting them admits the extra component $A=0$ with
@@ -24,7 +26,7 @@ permutation of the seven indices. Swapping μ and ν or transposing all
 three diagrams gives the corresponding statements by exchanging the
 input factors or the two coordinates of the plane.
 
-The proof below uses exact computations over $\mathbb Q$. It requires no
+The proof below uses exact computations over $ℚ$. It requires no
 formula for the Jack or Macdonald coefficient. It is a mathematical proof
 with a SageMath calculation and has not been formalized in Lean.
 
@@ -37,7 +39,7 @@ of points*, merged note of 9 December 2026 in
 p. 3. The local arguments below use the disjoint graph directly. We use the definitions of
 the vertex, GSG and GWG in `hidden_structure_2/positivity_notes.md`,
 §58.1 and Lemma 58.2, terminology of 9 December. The construction of the
-quadratic model is documented in the [survey](progress/geometric_group_search.md).
+quadratic model is documented in the [survey](../progress/geometric_group_search.md).
 The cubic calculation and identification of the entire ideal are additional
 steps.
 
@@ -47,10 +49,10 @@ From the repository root, with SageMath 10.9, run
 sage -python -B checks/gsg_alternating_cone.py
 ```
 
-[The check](../checks/gsg_alternating_cone.py) runs all three triples.
-It invokes [the alternating change of basis](../checks/gsg_alternating.py),
-[the border calculation](../tools/gsg_jets.py) and
-[the stabilizer calculation](../tools/gsg.py). The code verifies the finite
+[The check](../../checks/gsg_alternating_cone.py) runs all three triples.
+It invokes [the alternating change of basis](../../checks/gsg_alternating.py),
+[the border calculation](../../tools/gsg_jets.py) and
+[the stabilizer calculation](../../tools/gsg.py). The code verifies the finite
 matrix computations and the Gröbner basis assertions.
 
 ## 1. The monomial triples and the local form
@@ -66,7 +68,7 @@ For each box take the point $(t X_{h+i},t Y_{h+j})$, with $h=0$ for μ
 and $h=4$ for ν. At nonzero t the 15 points are distinct. On either lower
 set the Newton products
 
-$$ \prod_{a<i}(x-t X_{h+a})\prod_{b<j}(y-t Y_{h+b}) $$
+$$ \prod_{a < i}(x-t X_{h+a})\prod_{b < j}(y-t Y_{h+b}) $$
 
 for border monomials vanish at all the points of that set. They give the
 monomial ideal in the limit, since their leading monomials leave exactly
@@ -92,7 +94,7 @@ The common kernel of the linear parts of the three sets of commutators has
 dimension 60. The product of the three loci of distinct points has
 dimension 60 and the grid specializes into the chart. Hence the ambient
 product is smooth at the triple. The alternating form $\omega$ is the sum
-of $\operatorname{tr}(dX\wedge dY)$ on the two inputs minus that form on
+of $\mathrm{tr}(dX\wedge dY)$ on the two inputs minus that form on
 the output. Its rank on this tangent space is 60. On the distinct-point
 locus simultaneous diagonalization gives the sum of the point forms
 $dx_i\wedge dy_i$ in each factor. Indeed the off-diagonal parts from
@@ -189,7 +191,7 @@ on S contains I.
 Write $a=A_{01}$, with indices starting at zero. The calculation in
 `prime_check` uses weighted degree reverse lexicographic order on the
 upper entries of A followed by those of B, in lexicographic order on
-pairs in each block. An entry with indices $i<j$ has weight
+pairs in each block. An entry with indices $i < j$ has weight
 $100+(j-i)(7-j+i)$, except that a has weight 1. The exact Gröbner
 basis computation over the rationals gives 396 leading monomials. Sage
 also verifies the Gröbner basis criterion on that list. None of the
@@ -200,7 +202,7 @@ calculation applies after extension of scalars to the complex numbers.
 
 On the open set where a is invertible, the Pfaffians on $0,1,i,j$ give
 
-$$ A_{ij}=(A_{0i} A_{1j}-A_{0j} A_{1i})/a,\qquad 2\le i<j\le6. $$
+$$ A_{ij}=(A_{0i} A_{1j}-A_{0j} A_{1i})/a,\qquad 2\le i < j\le6. $$
 
 These entries give a decomposable bivector, so all the order-four Pfaffians
 vanish. The first two columns of A span a direct summand U of rank two.
@@ -249,19 +251,21 @@ It is a maximal torus since its centralizer in the full linear group is
 diagonal. Every element of its normalizer permutes the coordinate lines.
 The code bounds these permutations by the graph of monomial supports of
 the intrinsic direct-sum blocks of the quadratic row space, as explained
-in the [survey](progress/geometric_group_search.md). The bound is 5,040.
+in the [survey](../progress/geometric_group_search.md). The bound is 5,040.
 Permuting the seven indices simultaneously on both matrices, with the
 sign from reordering each pair, realizes this order. This gives the
 geometric Weyl group $S_7$.
 
 Solving the infinitesimal preservation equations for the 84 quadrics
-gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in\mathbb C^*$,
+gives Lie dimension 85. The maps for $g\in GL(V)$ and $d\in ℂ^*$,
 
-$$ (A,B)\longmapsto (gAg^{\mathsf T},\ d\,g^{-\mathsf T}Bg^{-1}), $$
+```math
+(A,B)\longmapsto (gAg^{𝖳},\ d\,g^{-𝖳}Bg^{-1}),
+```
 
 give a connected subgroup of dimension 50, with kernel
-$\{(I,1),(-I,1)\}$. They normalize the shears
-$B\mapsto B+\iota_A\tau$ for $\tau\in\bigwedge^4 V^*$.
+$`\{(I,1),(-I,1)\}`$. They normalize the shears
+$`B\mapsto B+\iota_A\tau`$ for $`\tau\in\bigwedge^4 V^*`$.
 For decomposable A the added form annihilates its image, so the shears
 preserve K by primality. They form a 35-dimensional additive group
 intersecting the first subgroup trivially. Together these groups exhaust
@@ -271,7 +275,9 @@ component. All seven-index permutations have representatives in the
 connected subgroup, and the diagonal stabilizer is connected. Hence the
 full GSG is
 
-$$ (\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times\mathbb C^*)/\{(\pm I,1)\}\right). $$
+```math
+(\bigwedge^4 V^*,+)\rtimes\left((GL(V)\times ℂ^*)/\{(\pm I,1)\}\right).
+```
 
 ## 6. The three plane actions
 

@@ -3,7 +3,7 @@ import StanleyConj.HoneycombRows
 /-!
 # Row differences and the spanning property
 
-This proves the final spanning argument in `notes/stanley_honeycomb_formula.md`
+This proves the final spanning argument in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (6d4d077) directly from the recursion. In each shape the unit row of a
 kept row without an exact hook agrees with the following unit modulo H.
 At a split the two children can use the same difference by distributing

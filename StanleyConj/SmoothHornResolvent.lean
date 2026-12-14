@@ -5,7 +5,7 @@ import Mathlib.Algebra.Polynomial.Roots
 # Polynomial cancellation in the Horn resolvent
 
 This is the ordered-point calculation in §1, Lemma 1 of
-`notes/smoothness_horn_resolvent.md` (11 December 2026). The variable of the inner
+`notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026). The variable of the inner
 polynomial ring is the spectral parameter. The outer variable is the ordinate.
 Rows of the evaluation matrix index slots, and columns index input relations
 in decreasing order, to match the bialternant in `StanleyConj.SchurFacts`.

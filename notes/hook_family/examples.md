@@ -10,7 +10,7 @@ data alone no longer suffice in general.
 
 Both results hold in this library when one input is $\nu=(2,1^k)$,
 for every $k\ge 0$. Combining the Macdonald expansion at higher multiplicity
-with Jack double Pieri gives a [proof of Stanley 8.3 without admissions](../StanleyConj/Hook21Combined.lean). The [case table](#one-case-split-two-proofs)
+with Jack double Pieri gives a [proof of Stanley 8.3 without admissions](../../StanleyConj/Hook21Combined.lean). The [case table](#one-case-split-two-proofs)
 compares the arguments by skew shape.
 
 ## Normalize before specializing
@@ -21,7 +21,7 @@ for the integral form indexed by the partition $\rho$ in the
 indicated scalar product. Define the Macdonald pairing and the
 normalized forms by
 
-$$ G_{T}(q,t):=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad \mathfrak J_\rho:=\frac{J_\rho}{(1-t)^{|\rho|}}. $$
+$$ G_{T}(q,t):=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad 𝔍_\rho:=\frac{J_\rho}{(1-t)^{|\rho|}}. $$
 
 [Ben Dali and D’Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, arXiv:2404.03904v2, (35)–(36) and Conjecture 3,
@@ -30,10 +30,10 @@ $q=1+\alpha\gamma$ and $t=1+\gamma$. The three partitions have
 $2\cdot N$ boxes altogether. Thus the total divisor is
 $(1-t)^{2\cdot N}=\gamma^{2\cdot N}$. Write
 
-$$ B_{T}(\alpha,\gamma):=\left.\langle\mathfrak J_\mu\mathfrak J_\nu,\mathfrak J_\lambda\rangle_{q,t}\right|_{q=1+\alpha\gamma,\ t=1+\gamma}=\frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^{2\cdot N}}. $$
+$$ B_{T}(\alpha,\gamma):=\left.\langle 𝔍_\mu 𝔍_\nu,𝔍_\lambda\rangle_{q,t}\right|_{q=1+\alpha\gamma,\ t=1+\gamma}=\frac{G_{T}(1+\alpha\gamma,1+\gamma)}{\gamma^{2\cdot N}}. $$
 
-For **every triple**, [`SymFun.bddPair_polynomial_with_jack_specialization`](../StanleyConj/BddPairPolynomial.lean#L166)
-proves that $B_{T}$ is a polynomial over $\mathbb Q$ and that
+For **every triple**, [`SymFun.bddPair_polynomial_with_jack_specialization`](../../StanleyConj/BddPairPolynomial.lean#L166)
+proves that $B_{T}$ is a polynomial over $ℚ$ and that
 
 $$ B_{T}(\alpha,0)=g_{\mu\nu;\lambda}(\alpha):=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
@@ -49,20 +49,20 @@ concerns the pairing before dividing by this squared norm.
 
 | Claim | Polynomial required | Lean witness |
 | --- | --- | --- |
-| [Ben Dali–D’Adderio (BDD), Conjecture 3](../StanleyConj/Hook21BddTarget.lean#L77) | $B_{T}\in\mathbb N[\alpha,\gamma]$ | [`SymFun.BddNonneg`](../StanleyConj/BddNonneg.lean) uses `MvPolynomial (Fin 2) ℕ` |
-| [Stanley, Conjecture 8.3](../StanleyConj/Hook21Combined.lean) | $g_{\mu\nu;\lambda}\in\mathbb N[\alpha]$ | [`SymFun.NatPoly`](../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
+| [Ben Dali–D’Adderio (BDD), Conjecture 3](../../StanleyConj/Hook21BddTarget.lean#L77) | $B_{T}\in ℕ[\alpha,\gamma]$ | [`SymFun.BddNonneg`](../../StanleyConj/BddNonneg.lean) uses `MvPolynomial (Fin 2) ℕ` |
+| [Stanley, Conjecture 8.3](../../StanleyConj/Hook21Combined.lean) | $g_{\mu\nu;\lambda}\in ℕ[\alpha]$ | [`SymFun.NatPoly`](../../StanleyConj/NatPoly.lean) uses `Polynomial ℕ` |
 
 Lean works in the rational function field with
 $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$. The two changes of variables
 are inverse. In particular, the polynomial representing the normalized
 pairing is unique. In matching degree
-[`SymFun.jack_nonneg_of_bdd`](../StanleyConj/BddJackSpecialization.lean)
+[`SymFun.jack_nonneg_of_bdd`](../../StanleyConj/BddJackSpecialization.lean)
 proves the implication from BDD to Stanley 8.3 by taking the constant term.
 The independent Jack proof has [different assumptions](#proof-status-and-reading-order).
 
 ## Six hooks and four coefficients
 
-Each [normalized Macdonald hook](../StanleyConj/BddNonneg.lean)
+Each [normalized Macdonald hook](../../StanleyConj/BddNonneg.lean)
 has the form $D_{a,b}:=(1-q^a t^b)/(1-t)$. For a box of arm $A$
 and leg $\ell$, the upper hook uses $(a,b)=(A+1,\ell)$ and the
 lower hook uses $(a,b)=(A,\ell+1)$. Expanding two geometric sums gives
@@ -73,11 +73,11 @@ Every summand has nonnegative coefficients after substitution. For
 example, $D_{1,1}=\alpha+1+\alpha\gamma$. The Jack hook is $\alpha+1$.
 
 Take $\mu=(1)$, $\nu=(2)$ and $\lambda=(2,1)$. The
-[six-hook diagram](../HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
+[six-hook diagram](../../HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
 uses the output states after multiplication by the norm. Its factors
 are shown in French notation, with the longest row at the bottom.
 
-![The six Macdonald factors and their normalized Jack limits](../docs/six-hooks.svg)
+![The six Macdonald factors and their normalized Jack limits](../../docs/six-hooks.svg)
 
 Multiplying the six factors, then dividing by $\gamma^6$, gives
 
@@ -122,11 +122,11 @@ gives the factor for each integral form under inversion.
 [VI (2.3), p. 309](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=320)
 gives the factor $(t/q)^N$ for the scalar product in degree $N$.
 Combining these gives the identity in
-[`SymFun.macPair_map_inversion`](../StanleyConj/WeightZero.lean#L86),
+[`SymFun.macPair_map_inversion`](../../StanleyConj/WeightZero.lean#L86),
 
 $$ G_{T}(q,t)=q^At^B G_{T}(q^{-1},t^{-1}). $$
 
-Since [`SymFun.macPair_integral`](../StanleyConj/MacPairIntegral.lean#L256)
+Since [`SymFun.macPair_integral`](../../StanleyConj/MacPairIntegral.lean#L256)
 gives an integer polynomial, the identity bounds the two degrees
 by $A,B$. Put $C_{ij}:=[X^iY^j]G_{T}(1+X,1+Y)$. Substitution sends
 $X^iY^j$ to $\alpha^i\gamma^{i+j}$ before division, so $C_{ij}=0$
@@ -160,7 +160,7 @@ establishes the signs for the actual pairing.
 
 To check both examples in the power-sum basis, run
 `sage -python -B scripts/check_bdd_hook_comparison.py`.
-The [script](../scripts/check_bdd_hook_comparison.py) also checks the
+The [script](../../scripts/check_bdd_hook_comparison.py) also checks the
 six factors and all four rows of the coefficient table.
 
 ## One case split, two proofs
@@ -170,22 +170,22 @@ coefficient. A vertical strip adds at most one box in each row.
 Call a column *active* if it contains an added box. On a vertical
 strip of $k+2$ boxes in $n$ active columns, the Schur double Pieri
 rule gives $n$ choices for the last box and subtracts one column term.
-Hence $c=n-1$. [`Hook21.one_lt_lrCoeff_hook21_iff`](../StanleyConj/Hook21Schur.lean)
+Hence $c=n-1$. [`Hook21.one_lt_lrCoeff_hook21_iff`](../../StanleyConj/Hook21Schur.lean)
 proves that $c>1$ occurs exactly on such strips with $n\ge 3$.
 Lean calls this condition `LShaped`.
 
-| Shape of $\lambda/\mu$ | $c$ | [Macdonald proof](../StanleyConj/Hook21BddTarget.lean) | [Independent Jack proof](../StanleyConj/Hook21Target.lean) |
+| Shape of $\lambda/\mu$ | $c$ | [Macdonald proof](../../StanleyConj/Hook21BddTarget.lean) | [Independent Jack proof](../../StanleyConj/Hook21Target.lean) |
 | --- | --- | --- | --- |
 | Vertical strip in one column | 0 | Vanishing | Pieri cancellation |
-| Vertical strip in two columns | 1 | One Stanley diagram | [Cancel Pieri denominators against hooks](../StanleyConj/Hook21TwoCol.lean) |
+| Vertical strip in two columns | 1 | One Stanley diagram | [Cancel Pieri denominators against hooks](../../StanleyConj/Hook21TwoCol.lean) |
 | Vertical strip in at least three columns | $n-1$ | Disjoint lattice sums | Signed multidegree |
-| One horizontal domino and a box in each of $k$ other rows | 1 | One Stanley diagram | [Switch hook states](../StanleyConj/Hook21Domino.lean) |
-| All other cases | 0 | Vanishing | [No Pieri term](../StanleyConj/Hook21Zero.lean) |
+| One horizontal domino and a box in each of $k$ other rows | 1 | One Stanley diagram | [Switch hook states](../../StanleyConj/Hook21Domino.lean) |
+| All other cases | 0 | Vanishing | [No Pieri term](../../StanleyConj/Hook21Zero.lean) |
 
 In the first four rows, $\mu\subseteq\lambda$ and the skew shape has $k+2$ boxes.
-The [five diagrams](../HIGHLIGHTS.md#five-skew-shapes) illustrate
+The [five diagrams](../../HIGHLIGHTS.md#five-skew-shapes) illustrate
 the rows with $\mu=\nu=(2,1)$. At $c\le 1$, the
-[Macdonald argument](../StanleyConj/BddSmallMultiplicity.lean)
+[Macdonald argument](../../StanleyConj/BddSmallMultiplicity.lean)
 applies to arbitrary inputs. At $c>1$ both proofs use the hook shape.
 
 For $c>1$, the path on the left followed by the dotted arrow proves
@@ -208,16 +208,16 @@ flowchart TD
 
 ## Why the multidegree is enough for Jack
 
-At $c>1$, the [Jack link](../StanleyConj/ZetaTarget.lean) factors the
+At $c>1$, the [Jack link](../../StanleyConj/ZetaTarget.lean) factors the
 pairing into exterior hooks, observer hooks and the window contribution.
 
-$$ g_{\mu\nu;\lambda}=F_{T}^{J}\cdot \mathcal O^{J}\cdot P_{C},\qquad C:=n-1. $$
+$$ g_{\mu\nu;\lambda}=F_{T}^{J}\cdot 𝒪^{J}\cdot P_{C},\qquad C:=n-1. $$
 
 The first two factors are products of linear hooks. The third,
-[`PCat`](../StanleyConj/ZetaLink.lean), evaluates the signed multidegree
+[`PCat`](../../StanleyConj/ZetaLink.lean), evaluates the signed multidegree
 of the window at the strip weights. For a homogeneous prime ideal with
 a positive grading and a chamber separating the two signs,
-[`Geo.degeneration_nonneg`](../StanleyConj/GeoDegeneration.lean)
+[`Geo.degeneration_nonneg`](../../StanleyConj/GeoDegeneration.lean)
 uses bounds $d_+,d_-$ on the dimensions of the positive and
 negative coordinate sections. The whole variety has dimension
 $d_++d_-$. In a monomial degeneration, each top-dimensional
@@ -225,7 +225,7 @@ component must therefore have exactly $d_+$ free positive coordinates
 and $d_-$ free negative coordinates. The multidegree adds their contributions
 with positive integer multiplicities.
 
-For this window [`Geo.classP_nonneg`](../StanleyConj/GeoTheorem1.lean)
+For this window [`Geo.classP_nonneg`](../../StanleyConj/GeoTheorem1.lean)
 gives $\binom{n+1}{2}-1$ factors from positive coordinates and
 $\binom{n}{2}+2$ from negative coordinates in each product.
 After the sign correction all $n^2+1$ factors give nonnegative linear
@@ -240,7 +240,7 @@ four-space with all four coordinates of weight $t$. They meet at the
 origin. The exact sequence for their union subtracts the Hilbert series
 of the origin once. Multiplying by the common denominator gives
 
-$$ \mathcal K(L\cup M)=(1-t)^4\left(\frac{2}{(1-t)^2}-1\right)=2(1-t)^2-(1-t)^4. $$
+$$ 𝒦(L\cup M)=(1-t)^4\left(\frac{2}{(1-t)^2}-1\right)=2(1-t)^2-(1-t)^4. $$
 
 After division by $(1-t)^2$ and substitution $t=1+\gamma$ the result
 is $2-\gamma^2$. The two components give the correct constant term 2.
@@ -250,34 +250,34 @@ The example lies outside the hook family.
 
 ## How the Macdonald proof controls the higher coefficients
 
-**1. Separate the physical hooks.** The [double Pieri calculation](bdd_hook.md)
+**1. Separate the physical hooks.** The [double Pieri calculation](double_pieri.md)
 gives an exact identity in $q,t$ on the same vertical strips.
 
-$$ G_{T}=\underbrace{F_{T}^{\mathrm{Mac}}\cdot \mathcal O^{\mathrm{Mac}}}_{\text{outside product}}\ \underbrace{U_{\mathrm{res}}\cdot G^{\mathrm{act}}_{*,n-1}}_{P^{\mathrm{Mac}}},\qquad U_{\mathrm{res}}:=-(t/q)^{-(n-1)}. $$
+$$ G_{T}=\underbrace{F_{T}^{\mathrm{Mac}}\cdot 𝒪^{\mathrm{Mac}}}_{\text{outside product}}\ \underbrace{U_{\mathrm{res}}\cdot G^{\mathrm{act}}_{*,n-1}}_{P^{\mathrm{Mac}}},\qquad U_{\mathrm{res}}:=-(t/q)^{-(n-1)}. $$
 
 Here $F_{T}^{\mathrm{Mac}}$ is the exterior factor and
-$\mathcal O^{\mathrm{Mac}}$ is the observer factor. Together they contain
-$2\cdot N-n^2-1$ physical hooks. [`macPair_hook21_eq_window`](../StanleyConj/Hook21BddResidue.lean)
+$𝒪^{\mathrm{Mac}}$ is the observer factor. Together they contain
+$2\cdot N-n^2-1$ physical hooks. [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean)
 uses their combined value `outsideProduct`. This avoids a separate
 reassignment of physical boxes in `MacLink`. The residual unit $U_{\mathrm{res}}$
 and the active factor $G^{\mathrm{act}}_{*,n-1}$ stay together as `PMacF`.
 The proof establishes positivity for their normalized product.
 
 **2. Count every lattice point once.** Put $m=n-1$. The
-[labels of the path series](bdd_hook_fan.md#2-the-rational-function-to-expand)
-form an index set $\mathcal L$ of size $n^2+1+2\cdot m$. After physical
+[labels of the path series](hook_family_nonnegativity.md#2-the-rational-function-to-expand)
+form an index set $ℒ$ of size $n^2+1+2\cdot m$. After physical
 substitution, each label $z$ has a monomial $h_z=q^{a_z}t^{b_z}$
 with nonnegative exponents. Its character $\chi_z$ is $h_z$ for a
 positive label and $h_z^{-1}$ for a negative label. In Lean's
-ordinary hook convention [`PMacF_eq_pathSeries`](../StanleyConj/Hook21BddLabels.lean)
+ordinary hook convention [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean)
 gives
 
-$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in\mathcal L}(1-h_z)\right)H. $$
+$$ P^{\mathrm{Mac}}=(-1)^m\left(\prod_{z\in ℒ}(1-h_z)\right)H. $$
 
-The [path calculation](bdd_hook_fan.md#3-an-identity-on-a-path)
+The [path calculation](hook_family_nonnegativity.md#3-an-identity-on-a-path)
 identifies $H$ with a sum over lattice points. The two exponents
 in a lattice point's weight are linear on each cone of a subdivision. The
-[partition](../StanleyConj/Hook21BddPartition.lean) uses a generic
+[partition](../../StanleyConj/Hook21BddPartition.lean) uses a generic
 displacement to assign a point on a shared face to exactly one cone.
 Write $F$ for the labels of the rays of a full-dimensional cone.
 Summing along its rays gives terms of the form
@@ -289,7 +289,7 @@ parallelepiped. There may be several representatives per cone. This
 partition avoids any subtraction for overlaps.
 
 **3. Check signs and exponents separately.** Each full support has
-$2\cdot m$ labels. The [balance lemma](../StanleyConj/Hook21BddBalance.lean)
+$2\cdot m$ labels. The [balance lemma](../../StanleyConj/Hook21BddBalance.lean)
 gives $m$ of each sign. For each reversed label the identity
 
 $$ 1-h_z=-h_z(1-h_z^{-1}) $$
@@ -303,14 +303,14 @@ The corrected exponent vector is
 
 $$ (A',B')=\sum_{z\in F_+}u_z(a_z,b_z)+\sum_{z\in F_-}(1-u_z)(a_z,b_z). $$
 
-The bounds give nonnegativity. [The integral lift](../StanleyConj/Hook21BddMonomial.lean)
+The bounds give nonnegativity. [The integral lift](../../StanleyConj/Hook21BddMonomial.lean)
 gives integrality even when the coordinates $u_z$ are fractional.
-[`cone_term`](../StanleyConj/Hook21BddFan.lean) therefore reduces each
+[`cone_term`](../../StanleyConj/Hook21BddFan.lean) therefore reduces each
 normalized window summand to
 
 $$ q^{A'}t^{B'}\prod_{z\notin F}D_{a_z,b_z}. $$
 
-All factors belong to $\mathbb N[\alpha,\gamma]$. The $n^2+1$
+All factors belong to $ℕ[\alpha,\gamma]$. The $n^2+1$
 binomials outside the support and the $2\cdot N-n^2-1$ physical hooks
 account for exactly $2\cdot N$ factors of $1-t$ in the normalization.
 At $\gamma=0$ the monomial becomes 1 and every binomial becomes a
@@ -321,7 +321,7 @@ components or require a Stanley diagram for every summand.
 ### The first higher multiplicity
 
 Take $\mu=\nu=(2,1)$ and $\lambda=(3,2,1)$, the third of the
-[five skew shapes](../HIGHLIGHTS.md#five-skew-shapes). Here
+[five skew shapes](../../HIGHLIGHTS.md#five-skew-shapes). Here
 $N=6$, $n=3$ and $c=m=2$.
 
 * The Macdonald calculation starts with 14 labels. Each support
@@ -344,19 +344,19 @@ proof and the independent Jack proof by Schur multiplicity $c$.
 
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
-| $c\le 1$ | [Five cited results](progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
-| $c>1$ | [No admissions](../StanleyConj/Hook21BddTarget.lean#L60) | [Five external results and three admissions with local arguments](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
+| $c\le 1$ | [Five cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
+| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Five external results and three admissions with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
 
-The [second Jack proof](../StanleyConj/Hook21Combined.lean) combines the
+The [second Jack proof](../../StanleyConj/Hook21Combined.lean) combines the
 two entries with no admissions. It uses the direct Jack calculation when
 $c\le 1$ and specializes the Macdonald expansion when $c>1$. Lean checks
 this theorem and the independent geometric proof separately.
 
-For the full Macdonald proof, read [the Pieri calculation](bdd_hook.md)
-and then the [path and balance proof map](bdd_hook_fan.md#lean-proof-map).
+For the full Macdonald proof, read [the Pieri calculation](double_pieri.md)
+and then the [path and balance proof map](hook_family_nonnegativity.md#lean-proof-map).
 The Pieri guide uses $k$ for the hook **size**. Its $k$ is $k+2$ in
 this guide and in Lean. For the independent Jack proof, start with
-[the five cases](../StanleyConj/Hook21Target.lean), then follow the
-[window link](../StanleyConj/ZetaTarget.lean). The
-[dependency snapshot](../scripts/highlights.expected) records the
+[the five cases](../../StanleyConj/Hook21Target.lean), then follow the
+[window link](../../StanleyConj/ZetaTarget.lean). The
+[dependency snapshot](../../scripts/highlights.expected) records the
 assumptions checked by Lean.

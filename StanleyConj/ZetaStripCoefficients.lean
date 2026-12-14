@@ -4,7 +4,7 @@ import Mathlib.Data.Sym.Card
 /-!
 # Independent coordinates on the strip shears
 
-Sections 2–3 of `notes/strip_gsg.md` (f9ffd46e, 12 December 2026)
+Sections 2–3 of `notes/geometric_symmetries/hook_matrix_cone.md` (f9ffd46e, 12 December 2026)
 give one free coefficient per 2 × 2 minor, in addition to a linear
 functional on A and a constant matrix. We use increasing row and column
 pairs to index those coefficients.

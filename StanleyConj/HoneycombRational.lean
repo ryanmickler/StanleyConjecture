@@ -3,7 +3,7 @@ import StanleyConj.HoneycombDiagram
 /-!
 # Rationality of the greedy diagram
 
-We compare the calculation in `notes/stanley_honeycomb_formula.md`
+We compare the calculation in `notes/stanley_8_5/canonical_diagram/canonical_diagram.md`
 (6d4d077) over ℚ with its interpretation over ℂ. Rational linear
 functionals applied entrywise give descent for each of the two
 recursions and for membership in the span of all earlier box rows.
