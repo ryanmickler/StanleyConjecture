@@ -139,6 +139,79 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   from the Petersen graph on the ten boxes. Exact computation in the 912 chambers reached
   from six representatives. No written proof, not in Lean.
 
+## Macdonald flow polytopes and the geometry of the union
+
+[`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress on the branch `codex/macdonald-flow-polytope`.
+For a triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ can be
+computed in three ways: with Macdonald difference operators, as a signed sum over the
+lattice points of a flow polytope, and as the K-polynomial of the tangent cone of the
+union correspondence. The identity between the operators and the polytope has a Lean
+proof without admissions. The other two identities have Lean proofs that use Claim K,
+whose only admissions are Theorems 1 and 2 of Haiman. For nonempty inputs with
+positive ordinary Littlewood–Richardson coefficient, [stabilization](inprogress/macdonald_flow_polytope/stabilization.md)
+gives a written proof of existence of a resolution labelled by flow fibres
+when identity pairs are allowed. An identity pair is a direct summand
+consisting of two free generators of equal shift in adjacent homological
+degrees, with the identity as differential. Constructing the differentials
+directly from operations on flows remains open in general. The
+[progress record](inprogress/macdonald_flow_polytope/progress.md) gives the status, the checks and the next step.
+
+- [Three ways to compute a Macdonald pairing](inprogress/macdonald_flow_polytope/three_computations.md): the three
+  computations, the identities between them, and the triple
+  $((2,1),(2,1);(3,2,1))$ followed through each. Start here.
+- [The Lean proof of the three identities](inprogress/macdonald_flow_polytope/lean_formalization.md): the steps of the
+  Lean proof, from the edge and block weights of the polytope to the wall restrictions
+  and the presentation of the cone, with the declarations. Lean proof.
+- [The ambient theorem](inprogress/macdonald_flow_polytope/ambient_theorem.md): for nonempty inputs and positive
+  Littlewood–Richardson coefficient, graded coordinates on the same cone in which the
+  signed lattice sum is its K-polynomial up to a monomial. Written proof and Lean proof.
+- [Lattice flags](inprogress/macdonald_flow_polytope/lattice_flags.md): complexes on pairs of matrices over
+  $ℂ[y]/(y^s)$ whose Euler characteristics give the signed lattice sums up to a
+  monomial, and the geometry of the two wall products. Written proofs.
+- [Flags of the skew module](inprogress/macdonald_flow_polytope/skew_module_flags.md): torus-fixed flags of the skew
+  module, chains of Pieri strips and the shift coefficients. Written proofs and exact
+  checks. The bijection between fixed flags and Pieri chains and the square count have
+  Lean proofs.
+- [Flow polytopes and positivity](inprogress/macdonald_flow_polytope/flow_polytopes_and_positivity.md): a comparison
+  of the signed sum with the literature on flow polytopes, chessboard complexes, Segre
+  syzygies and Lorentzian polynomials, with exact tests of sign and log-concavity.
+- [The one-vertex resolution](inprogress/macdonald_flow_polytope/one_vertex_resolution.md): free resolutions indexed
+  by the lattice points of the flow polytope with one intermediate vertex, their lift
+  for the triple $((2,1),(2,1);(3,2,1))$, and the statement of the flow resolution
+  conjecture. Written proofs and exact checks.
+- [Stabilization](inprogress/macdonald_flow_polytope/stabilization.md): the reduction of the flow resolution conjecture
+  to two conditions on a triple. The reduction has a Lean proof. The two conditions
+  have written arguments.
+- [The full hook polytope and Mickler's lattice sum](inprogress/macdonald_flow_polytope/hook_triangulation.md):
+  for first input $(2,1^k)$, with k the number of ones, the signed sum
+  on the bounded polytope as a sum over the open faces of any
+  triangulation of Mickler's cone, his wall factorization and the pivot
+  completion. Lean proofs. The identification with the K-polynomial of
+  the cone uses Claim K.
+- [Cancelling repeated lattice edges in the hook resolution](inprogress/macdonald_flow_polytope/hook_chain_cancellation.md):
+  for a triangulation with a maximizing cost, the open-face cancellation
+  as simultaneous cancellations in the hook resolution, with the
+  corrected differential. Written proof, Lean proofs of the matrix
+  statements and exact checks for $n=2,3$.
+- [The hook resolution](inprogress/macdonald_flow_polytope/hook_resolution.md): a flow resolution for every supported
+  triple with first input $(2,1^{k-2})$, of size k. For nonempty second input, §7 proves
+  Cohen–Macaulayness and gives the minimal length $n^2+k$ in the flow ambient
+  space for $n$ growing columns. Cancellation can remove labels. Written proof
+  and exact checks of the character identities.
+- [The chessboard resolution](inprogress/macdonald_flow_polytope/chessboard_resolution.md): the ideal and a free
+  resolution of the tangent cone for first input $(2,2,1^{k-4})$ and a vertical strip in
+  three columns that each gain at least two cells. Written proofs, a finite certificate
+  and exact checks.
+- [Four tall columns](inprogress/macdonald_flow_polytope/four_tall_columns.md): the same first input with four such
+  columns. The ideal is computed through degree three: 184 minimal quadrics and 52
+  minimal cubics. Exact computation.
+- [The Plücker resolution](inprogress/macdonald_flow_polytope/plucker_resolution.md): a free resolution of length at
+  most ten of the cone over $\mathrm{Gr}(3,6)$, with a Lean proof, and the minimal
+  resolution, by an exact computation.
+- Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
+  modules and checks while the polytope formula was built) and the
+  [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).
+
 ## Work in progress and records
 
 - `inprogress/` holds one folder per unfinished effort, with a `progress.md` as
