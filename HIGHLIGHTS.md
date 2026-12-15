@@ -1163,8 +1163,9 @@ and one level of direct edges. The flows through the vertex form Mickler's cone,
 [the hook flow polytope](#the-hook-flow-polytope) studies this case through the
 triangulations of the cone.
 
-The first five results below have no admissions. The next two use Claim K and through it two
-cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
+The first five results below have no admissions. For the formula for every triple, CI checks
+this through [`scripts/Highlights.lean`](scripts/Highlights.lean). The next two use Claim K
+and through it two cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
 the two explicit hypotheses above. The
 [Lean note](notes/inprogress/macdonald_flow_polytope/lean_formalization.md) gives the steps of
 the proofs.

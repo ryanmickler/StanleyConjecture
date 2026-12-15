@@ -232,7 +232,9 @@ def highlights : List String :=
     "macPair_pivot",
     "wallConeK_pivot_of_edge",
     "macPair_cyclotomic_wall_of_restrictions",
-    "no_macExpansion_of_three_exponents" ]
+    "no_macExpansion_of_three_exponents",
+    -- The flow polytope of a triple
+    "MacdonaldFlow.macPair_eq_flowPairing" ]
 
 def inProject (env : Environment) (modules : Array Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with

@@ -785,3 +785,7 @@ UnionCorr.FrameSums.no_macExpansion_of_three_exponents
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+MacdonaldFlow.macPair_eq_flowPairing
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none

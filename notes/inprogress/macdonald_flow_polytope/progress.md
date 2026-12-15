@@ -1563,7 +1563,11 @@ resolution conjecture. Section 2 of
 [three computations](three_computations.md#2-where-the-polytope-comes-from)
 has a new paragraph, *Precedents*, which summarizes the comparison with
 earlier formulas in `bdd_flow_precedents.md` (commit `18994f9`). No Lean
-changed. On commit `a88b28d`, which has the same guide section,
+in the library changed. `scripts/Highlights.lean` now also lists
+`MacdonaldFlow.macPair_eq_flowPairing`. Its output gains four lines,
+which show the axioms `propext`, `Classical.choice` and `Quot.sound` and
+no `sorry` below, and `scripts/highlights.expected` was regenerated from
+`lake env lean scripts/Highlights.lean`. On commit `a88b28d`, which has the same guide section,
 `python3 scripts/check_markdown_math.py` exits 0 after checking 8804
 expressions in 46 files. In GitHub's **Preview** the four changed pages
 render all their formulas (935, 188, 95 and 25) with no rendering
