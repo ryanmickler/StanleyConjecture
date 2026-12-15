@@ -92,8 +92,8 @@ The work was done on the local branch `codex/macdonald-flow-polytope`
 and continued on `docs/macdonald-flow-polytope`. That branch was merged
 with `main` at `72e6502` and pushed on 14 December 2026. Ryan merged it
 into `main` as PR #41, squash commit `6e4a6f2`, on 14 December 2026.
-The guide section on the flow polytope of a triple is on the branch
-`docs/flow-polytope-of-a-triple`, based on `6e4a6f2`. Further work
+Ryan merged the guide section on the flow polytope of a triple as
+PR #42, squash commit `f2b656f`, on 14 December 2026. Further work
 starts from `main`. This stage started on 13 December 2026 at
 `fea6c790ab59fcc316ab5c3de0e27ec218065a8b`. The earlier stage on the
 same branch is recorded in the [construction record](construction_record.md).
@@ -1549,8 +1549,8 @@ triangulations. The remaining Jack item is the Jack limit of
 ## The flow polytope in the guide on 14 December 2026
 
 At Ryan's request the guide presents the flow polytope of a triple as a
-result in its own right. This change was made after PR #41 merged, on
-the branch `docs/flow-polytope-of-a-triple`. `HIGHLIGHTS.md` has a new section,
+result in its own right. This change was made after PR #41 merged
+and was merged as PR #42. `HIGHLIGHTS.md` has a new section,
 *The flow polytope of a triple*, after *Stanley's conjectures*, with a
 contents entry. It defines $𝒫_{n,R,s}$, states the cut description and
 the formula $`G_T=E_s\,𝒩_s(T)`$ for every triple, explains how the
@@ -1563,15 +1563,19 @@ resolution conjecture. Section 2 of
 [three computations](three_computations.md#2-where-the-polytope-comes-from)
 has a new paragraph, *Precedents*, which summarizes the comparison with
 earlier formulas in `bdd_flow_precedents.md` (commit `18994f9`). No Lean
-in the library changed. `scripts/Highlights.lean` now also lists
-`MacdonaldFlow.macPair_eq_flowPairing`. Its output gains four lines,
-which show the axioms `propext`, `Classical.choice` and `Quot.sound` and
-no `sorry` below, and `scripts/highlights.expected` was regenerated from
-`lake env lean scripts/Highlights.lean`. On commit `a88b28d`, which has the same guide section,
+changed. On commit `a88b28d`, which has the same guide section,
 `python3 scripts/check_markdown_math.py` exits 0 after checking 8804
 expressions in 46 files. In GitHub's **Preview** the four changed pages
 render all their formulas (935, 188, 95 and 25) with no rendering
 errors.
+
+A later PR, from the branch `highlights-flow-pairing`, adds
+`MacdonaldFlow.macPair_eq_flowPairing` to `scripts/Highlights.lean`, so
+CI checks that the formula for every triple has no admissions. The
+output gains four lines, which show the axioms `propext`,
+`Classical.choice` and `Quot.sound` and no `sorry` below.
+`scripts/highlights.expected` was regenerated from
+`lake env lean scripts/Highlights.lean`. No Lean in the library changed.
 
 Before this change, `python3 scripts/check_markdown_math.py 9ae6b52`
 reported 44 expressions in 14 files that GitHub rendered differently:
