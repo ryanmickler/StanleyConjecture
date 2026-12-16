@@ -87,9 +87,11 @@ All declarations below are in `UnionCorr.Isospectral`.
   module expresses every fibre functional as a linear combination of
   specializations of functionals on the chart.
 - [`UnionGorensteinHaiman`](../../StanleyConj/UnionGorensteinHaiman.lean)
-  uses flatness and finiteness over the Noetherian reduced chart to
-  obtain projectivity. The perfect chart pairing then specializes to a
-  perfect pairing at any field-valued point. `orderedFibre_pairing`
+  applies `orderedSpectrumFibre_finite` (proved in Lean) and
+  `orderedSpectrumFibre_flat` (from the existing Haiman flatness input)
+  over the Noetherian reduced chart. The ordered algebra is therefore
+  finite projective. The perfect chart pairing specializes to a perfect
+  pairing at any field-valued point. `orderedFibre_pairing`
   proves self-adjointness for multiplication and the sign formula for
   any labelling. `hasOrderedFibrePairings_of_haiman` takes the tensor
   product of the input pairings and transports it through the ordered
@@ -156,10 +158,18 @@ published inputs from Haiman,
   reduced chart, using the monomial basis to trivialize the determinant
   line. See Haiman, Proposition 3.7.2, (38)–(39), p. 17, Proposition
   3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1,
-  p. 19. Theorem 1 and Proposition 3.7.3 give the hypothesis of
-  Proposition 3.7.4. We checked these passages in the v2 PDF on
-  16 December 2026. The fibre ideal is specialized from the reduced
-  total cover. Taking a radical after specialization could change it.
+  p. 19. We checked these passages in the v2 PDF on 16 December 2026.
+
+Haiman proves the sheaf isomorphism globally. Theorem 1 and Proposition
+3.7.3 give the n! conjecture for every partition of n. In the first
+paragraph of the proof of Proposition 3.7.4, the torus-invariant open
+set U where (39) has rank n! contains every monomial ideal. Each torus
+orbit closure contains a monomial ideal, so $U=H_n$. In the paragraph
+after (45), the constant full rank gives an isomorphism of sheaves
+on the whole Hilbert scheme. Lean uses its restriction to one chart
+and proves the passage to field fibres. The fibre ideal is specialized
+from the reduced total cover. Taking a radical after specialization
+could change it.
 
 `#print axioms` and `#sorry_deps` from `tools/SorryDeps.lean` ran via
 `lake env lean --stdin` with the new modules imported. The generic
