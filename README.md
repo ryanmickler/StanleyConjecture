@@ -103,6 +103,11 @@ Ryan Mickler thanks Alex Moll for introducing him to Stanley's conjectures and P
 Alexandersson for helpful collaboration and conversations over the years. He also thanks
 Arun Ram for helpful conversations over the years.
 
+The library builds on two public Lean libraries of Axiom Math:
+[Stacks](https://github.com/AxiomMath/Stacks), a formalization of the Stacks Project, and
+[EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics). We thank
+Axiom Math for making them available.
+
 ## AI use
 
 The ideas behind this project go back to 2021. "We" in this repository means Ryan Mickler.
