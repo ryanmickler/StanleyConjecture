@@ -7,14 +7,15 @@ In 1989 Stanley made two conjectures about the Littlewood–Richardson coefficie
 symmetric functions, numbered 8.3 and 8.5 in his paper. Ben Dali and D'Adderio later
 proposed a Macdonald form of Conjecture 8.3. This repository formalizes in Lean 4 our work
 on these conjectures. The [guide](HIGHLIGHTS.md) explains the proofs and how the geometry
-behind them was found, and describes the other results proved along the way, among them
-the analogue of Conjecture 8.5 for shifted Jack functions conjectured by Alexandersson and
-Mickler.
+behind them was found. It also describes the other results proved along the way, among
+them the analogue of Conjecture 8.5 for shifted Jack functions conjectured by Alexandersson
+and Mickler.
 
 ## What Lean proves
 
 Let $J_\lambda$ be the integral Jack symmetric function with parameter $\alpha$. For
-partitions $\mu$, $\nu$ and $\lambda$ with $|\mu|+|\nu|=|\lambda|$, the integral pairing is
+partitions $\mu$, $\nu$ and $\lambda$ with $|\mu|+|\nu|=|\lambda|$, the integral pairing for
+the Jack scalar product $\langle\cdot,\cdot\rangle_\alpha$ is
 
 $$ g_{\mu\nu;\lambda}:=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
@@ -51,14 +52,15 @@ constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from
 Knutson–Tao honeycombs, which the guide calls the
 [honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the lower
 hook of each box. Lean proves that the product of the chosen hooks equals
-$g_{\mu\nu;\lambda}$. The same choice of Macdonald hooks $1-q^{a+1}t^{\ell}$ and
-$1-q^{a}t^{\ell+1}$ gives the Macdonald pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
+$g_{\mu\nu;\lambda}$. The same hook choices, with the Macdonald upper hook
+$1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald pairing
+$\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture 8.5,
 which asserts only that such a product exists.
 
 The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
-and of Knutson, Tao and Woodward. They are stated in Lean and admitted, that is, assumed
-without a Lean proof by `sorry`. The guide
+and of Knutson, Tao and Woodward. They are stated in Lean and admitted with `sorry`, that is,
+assumed without a Lean proof. The guide
 [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart
 from these admissions the proofs use only Lean's standard axioms. The library declares no
 axioms of its own.
@@ -98,7 +100,8 @@ how changes are made.
 ## Acknowledgments
 
 Ryan Mickler thanks Alex Moll for introducing him to Stanley's conjectures and Per
-Alexandersson for helpful collaboration and conversations over the years.
+Alexandersson for helpful collaboration and conversations over the years. He also thanks
+Arun Ram for helpful conversations over the years.
 
 ## AI use
 
@@ -106,13 +109,14 @@ The ideas behind this project go back to 2021. "We" in this repository means Rya
 The project has made increasing use of AI since late 2025, and most of the progress since
 August 2026 has come through guided use of AI. Anthropic's Claude Opus (4.6 through 5.5)
 and OpenAI's GPT models (GPT-5 through GPT-6.3) have been used for mathematical discussion,
-writing, and automated formalization in Lean.
+writing, and automated formalization in Lean. GPT Astra 6.3 has been used extensively since
+December 2026.
 
 * GPT Astra 6.2 and Claude Opus 5.5 found the proof of
   [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). It says that the union correspondence is
   smooth at the torus-fixed point of each triple with $c^\lambda_{\mu\nu}=1$, and the proof
   of Conjecture 8.5 rests on it.
-* AI found the proof in our notes of
+* AI found the proof, given in our notes, of
   [the K-theoretic form of Grojnowski's union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem) (Statement F_K),
   which expresses the Macdonald pairing through a tangent cone. The result is Grojnowski's.
 * The explicit product for Conjecture 8.5
