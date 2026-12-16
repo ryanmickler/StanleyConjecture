@@ -1528,6 +1528,25 @@ both evaluations of the manuscript are now formalized for
 triangulations. The remaining Jack item is the Jack limit of
 `macPair_eq_faces`.
 
+### Equivariant Macdonald LR coefficient for every triple
+
+**16 December 2026.** The [equivariant coefficient note](../../geometric_symmetries/equivariant_macdonald.md)
+records the Lean definition, normalization and proof dependencies.
+On `codex/macdonald-flow-polytope` the new modules are
+`GenGeometricWeylK`, `UnionMacEquivariantCone` and `UnionMacEquivariant`.
+They give the comparison in the actual tangent space, geometric
+Weyl invariance with repeated weights, and physical specialization
+for all triples. The latter uses exactly Haiman's Theorems 1 and 2
+through `UnionCorr.unionMacAll`. With Claim K explicit it has no
+admissions. The Weyl and ambient results have none.
+
+`lake build`, kernel replay of the three modules, `tools/check_layers.sh`
+and `python3 scripts/sorry_report.py --strict` on the saved build log
+passed. `#print axioms` and `#sorry_deps` checked the dependency split.
+The representation used in Lean is the finite torus character.
+A comparison with Tor as representations of the full group and the
+marked Schubert construction are still open in Lean.
+
 ## Blockers and pending checks
 
 - The four-column calculation is paused at Ryan's request

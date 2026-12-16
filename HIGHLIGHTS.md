@@ -1930,6 +1930,18 @@ the separate question of generators for the ideal.
 
 ### Weyl invariance in K-theory
 
+For every triple the [equivariant Macdonald LR coefficient](notes/geometric_symmetries/equivariant_macdonald.md)
+is the torus character of the union tangent cone in the tangent space,
+multiplied by the signed monomial of Claim K at matching sizes and zero
+otherwise. [`UnionCorr.equivariantMacPair_weyl`](StanleyConj/UnionMacEquivariant.lean)
+proves coefficientwise invariance for a diagonal subgroup with a compatible
+character lattice. Repeated weights are allowed. When the coordinate
+characters generate that lattice, [the normalizer determines the action](StanleyConj/GenGeometricWeylK.lean).
+The [comparison with chart coordinates](StanleyConj/UnionMacEquivariantCone.lean)
+and Weyl invariance have no admissions. Physical specialization recovers
+the integral pairing for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
+This uses the two cited Haiman inputs through Claim K.
+
 [`GenGeometricWeyl.lean`](StanleyConj/GenGeometricWeyl.lean) proves that a monomial symmetry
 with a compatible automorphism of the weight lattice fixes the `K`-polynomial coefficient by
 coefficient under reindexing. Consequently the evaluated `K`-polynomial is invariant under

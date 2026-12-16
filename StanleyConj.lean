@@ -177,6 +177,7 @@ import StanleyConj.ZetaWeylInvariance
 import StanleyConj.S6WeylInvariance
 import StanleyConj.Case2Invariance
 import StanleyConj.GenGeometricWeyl
+import StanleyConj.GenGeometricWeylK
 import StanleyConj.ZetaGeometricWeyl
 import StanleyConj.ZetaStripWeyl
 import StanleyConj.ZetaStripGSG
@@ -262,6 +263,8 @@ import StanleyConj.UnionFKJetTorus
 import StanleyConj.UnionFKTheorem
 import StanleyConj.UnionGorensteinRing
 import StanleyConj.UnionMacWeyl
+import StanleyConj.UnionMacEquivariantCone
+import StanleyConj.UnionMacEquivariant
 import StanleyConj.UnionMacWalls
 import StanleyConj.WindowMac
 import StanleyConj.ZetaGroup
