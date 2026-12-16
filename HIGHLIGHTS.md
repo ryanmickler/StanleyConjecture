@@ -432,6 +432,32 @@ Both transitive admissions are results of Haiman.
 2. [Haiman, §3.9, equations (53), (55)–(56) and Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22)
    gives the Frobenius character of the monomial fibre. [Lean statement](StanleyConj/UnionFKHaimanCited.lean).
 
+#### The union correspondence is Gorenstein
+
+**Proved, up to cited results.** For two positive input sizes summing to the output
+size N, [`UnionCorr.Isospectral.union_isGorensteinRing`](StanleyConj/UnionGorensteinRing.lean)
+proves that the quotient by `unionIdeal` is Gorenstein on every product of Hilbert
+charts. The conclusion uses `Dualizing.IsGorensteinRing` from Axiom Math Stacks.
+It holds at every prime of the union, including singular points.
+The theorem says nothing about the tangent cone.
+
+At each such prime, the [ordered resolution](notes/grojnowski_union/gorenstein.md)
+computes the last Betti number as the dimension of the kernel of the last
+differential after reduction to the residue field. The multiplication
+pairings identify this kernel with the dual of the zeroth homology of the
+reduced complex, which is the residue field, so the last Betti number is
+one. The proof uses
+flatness and the perfect multiplication pairing on one ordered chart from
+[Haiman, arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19),
+Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18,
+proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19.
+Lean proves that the determinant pairing specializes to every field fibre
+and that the two input signs multiply to the restriction of the output sign. The
+Cohen–Macaulay and dimension calculations place the dualizing module in degree
+$2N$ of the derived dual over the ambient chart. The
+[general criterion](StanleyConj/UnionTypeOne.lean)
+`UnionCorr.TypeOne.gorenstein_of_last_betti_one` has no admissions.
+
 ### Commutative algebra of the charts
 
 The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ uses the window germ theorem of our
@@ -2280,9 +2306,10 @@ result with a translation of ours; they are marked below.
 | Conjecture 8.3 for $\nu=(2,1^k)$ | none |
 | Conjecture 8.5, the diagram $D_{T}$, and Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
 | The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1; Lassalle, [arXiv:math/0703487v2](https://arxiv.org/abs/math/0703487v2), §3 |
+| Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Knutson and Miller, [arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3), Theorems D and 1.7.1. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
 
-Of the 17 declarations, 14 are external results and three include arguments from our notes.
+Of the 18 declarations, 15 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.
