@@ -8,11 +8,9 @@ For two nonempty inputs of matching total size, the proof uses the
 ordered resolution at every prime of the triple chart containing the
 image of the union ideal. Haiman's single-cover pairing supplies the
 perfect multiplication pairings on the residue algebras.
-The local calculation follows three notes in `ryanmickler/StanleyConjecture`:
-`notes/bdd_artin.md`, §2 at `52e4bc7`, and two working copies under
-`notes/inprogress/`, `macdonald_flow_polytope/union_canonical.md`, §3
-(16 December 2026, base `72beb16`), and `prove-tangent-cone-cm/one_axis.md`,
-§1 (15 December 2026, base `9c04f38`). The result concerns the union itself.
+The local calculation follows three unpublished working notes of the
+project, listed in `notes/grojnowski_union/gorenstein.md`. The result
+concerns the union itself.
 -/
 
 open CategoryTheory MvPolynomial IsLocalRing
@@ -29,8 +27,9 @@ The ambient ring is regular local, the quotient is Cohen–Macaulay of
 codimension `d`, it has a finite projective resolution of length at most
 `d`, and the last Betti number is one. We express Tor as left-derived
 extension of scalars to the residue field, as in `unionLeftDerivedBaseChangeIso`.
-This formulation follows the local argument of `one_axis.md`, §1
-(15 December 2026). For positive codimension, the passage to the Stacks
+This formulation follows the local criterion of the unpublished working
+note *Projecting one coordinate of weight two*, §1 (15 December 2026).
+For positive codimension, the passage to the Stacks
 definition at all primes is proved in `isGorensteinRing_of_local_criterion`
 in `StanleyConj.UnionGorensteinRing`. -/
 def GorensteinQuotientInCodimension {S : Type} [CommRing S] [IsLocalRing S]

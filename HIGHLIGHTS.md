@@ -439,12 +439,14 @@ size N, [`UnionCorr.Isospectral.union_isGorensteinRing`](StanleyConj/UnionGorens
 proves that the quotient by `unionIdeal` is Gorenstein on every product of Hilbert
 charts. The conclusion uses `Dualizing.IsGorensteinRing` from Axiom Math Stacks.
 It holds at every prime of the union, including singular points.
-Gorensteinness of the tangent cone would be a further assertion.
+The theorem says nothing about the tangent cone.
 
 At each such prime, the [ordered resolution](notes/grojnowski_union/gorenstein.md)
 computes the last Betti number as the dimension of the kernel of the last
-differential after reduction to the residue field. This dimension equals
-the zeroth Betti number, which is one. The proof uses
+differential after reduction to the residue field. The multiplication
+pairings identify this kernel with the dual of the zeroth homology of the
+reduced complex, which is the residue field, so the last Betti number is
+one. The proof uses
 flatness and the perfect multiplication pairing on one ordered chart from
 [Haiman, arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19),
 Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18,

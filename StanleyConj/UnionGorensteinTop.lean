@@ -3,9 +3,9 @@ import StanleyConj.UnionGorensteinPairing
 /-!
 # The top cycles of the actual block-invariant ordered complex
 
-We only need the two ends of the duality of `ryanmickler/StanleyConjecture`,
-`notes/bdd_artin.md`, §2,
-Proposition 2 (52e4bc7). At the top, contraction produces every coordinate
+We only need the two ends of the duality in the unpublished working note
+*Finite intersections and duality for the Macdonald pairing*, §2,
+Proposition 2 (13 December 2026), listed in `notes/grojnowski_union/gorenstein.md`. At the top, contraction produces every coordinate
 difference as a boundary. We compute before taking invariants and then use
 the Reynolds retraction, including its compatibility with the differential.
 -/

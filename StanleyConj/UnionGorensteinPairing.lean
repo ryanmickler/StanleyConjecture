@@ -5,9 +5,10 @@ import Mathlib.LinearAlgebra.Contraction
 /-!
 # Duality for the coefficient of the ordered Koszul complex
 
-We use the endpoint argument of *Finite intersections and duality for the
-Macdonald pairing*, §2, Proposition 2 (`ryanmickler/StanleyConjecture`,
-`notes/bdd_artin.md`, 52e4bc7).
+We use the argument at the two ends of the ordered complex from the
+unpublished working note *Finite intersections and duality for the
+Macdonald pairing*, §2, Proposition 2 (13 December 2026), listed in
+`notes/grojnowski_union/gorenstein.md`.
 After choosing bases of the two value lines, their characters on the
 block group must agree. We work on the residue fibre throughout.
 -/

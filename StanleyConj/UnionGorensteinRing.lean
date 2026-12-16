@@ -13,10 +13,10 @@ conclusion uses the dualizing-complex definition in Axiom Math Stacks.
 The two external inputs are Haiman's flatness and perfect pairing for
 the isospectral cover. See `UnionProcesiFreeOpen` and `UnionGorensteinHaiman`.
 
-This follows §3 of `notes/inprogress/macdonald_flow_polytope/union_canonical.md`
-in `ryanmickler/StanleyConjecture` (working copy of 16 December 2026 on
-`codex/macdonald-flow-polytope`, base `72beb16`).
-The equivariant line of the pairing is forgotten in this proof.
+The argument follows §3 of the unpublished working note *The canonical
+bundle of the union correspondence* (16 December 2026). See
+`notes/grojnowski_union/gorenstein.md` for the outline and the sources. The
+equivariant line of the pairing is forgotten in this proof.
 -/
 
 namespace UnionCorr.Isospectral

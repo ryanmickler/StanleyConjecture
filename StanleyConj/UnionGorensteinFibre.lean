@@ -5,11 +5,8 @@ import StanleyConj.UnionGorensteinTop
 
 The only pairing input is on the two finite-dimensional ordered algebras.
 It is not a statement about invariants, the differential or the union ring.
-The proof forgets torus weights in two working notes under
-`ryanmickler/StanleyConjecture`, `notes/inprogress/`:
-`macdonald_flow_polytope/union_canonical.md`, §3 (16 December 2026, base
-`72beb16`), and `prove-tangent-cone-cm/one_axis.md`, §1 (15 December 2026,
-base `9c04f38`).
+The proof forgets the torus weights used in two unpublished working
+notes of the project, listed in `notes/grojnowski_union/gorenstein.md`.
 -/
 
 open CategoryTheory MvPolynomial

@@ -37,11 +37,17 @@ multiplication followed by alternation, with values in the top exterior
 power of the tautological bundle. Haiman proves it is an isomorphism.
 The `n!` hypothesis of Proposition 3.7.4 follows from Theorem 1 and
 Proposition 3.7.3. We state (45) on the reduced Hilbert chart in its
-monomial basis. The basis trivializes the determinant line and indexes
-the labels. In these coordinates the exterior product is the determinant
-in `orderedAlternatingCoefficient_prod`. The ordered algebra uses the
-reduced Hilbert–Chow fibre product (`comap_chartChowFibreIdeal_radical`).
-The quotient map on the base restricts to the reduced chart.
+monomial basis. The monomial-basis chart represents the Hilbert functor
+on its basis open by `chartFamilyEquiv`. The ordered algebra is the
+coordinate ring over the chart of the reduced Hilbert–Chow fibre product
+of Definition 3.2.4 (p. 9), as in `comap_chartChowFibreIdeal_radical`,
+so it is Haiman's `P` on the chart. The basis trivializes the
+determinant line and indexes the labels. Haiman's (20)–(21), p. 11,
+identify the alternation operator with the exterior product. In these
+coordinates the map (38) is therefore the determinant coefficient
+`orderedAlternatingCoefficient`, with no further scalar; see
+`orderedAlternatingCoefficient_prod`. The quotient map on the base
+restricts to the reduced chart.
 
 **Check.** On 16 December 2026 we checked the map (38), its kernel in
 (39), Proposition 3.7.3, the rank argument and the module identity

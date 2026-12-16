@@ -40,22 +40,21 @@ number one. The last equality is
 $$ \dim_k \mathrm{Tor}^{R}_{2N}(R/J,k)=1 $$
 
 These are the conditions in
-`UnionCorr.Isospectral.GorensteinQuotientInCodimension`. We use the
-perfect quotient criterion from §1 of `one_axis.md`. The last step
-below deduces the Stacks definition from this criterion.
+`UnionCorr.Isospectral.GorensteinQuotientInCodimension`. The last step
+below proves that a quotient satisfying them is Gorenstein in the sense
+of the Stacks definition.
 
-The proof uses three notes in `ryanmickler/StanleyConjecture`. The
-two working copies were uncommitted when checked, so the identifiers
-below distinguish the base commits from the exact file contents.
+The argument comes from three working notes of the project. They are
+unpublished and are not in this repository. The proof below and the
+Lean proof do not depend on them.
 
-- `notes/inprogress/prove-tangent-cone-cm/one_axis.md`, §1, 15 December
-  2026, `devin/prove-tangent-cone-cm` at `9c04f38`, Git blob
-  `09bde9eea0f5707ec7559501de34163d8bc6f1d5`.
-- `notes/inprogress/macdonald_flow_polytope/union_canonical.md`, §3,
-  16 December 2026, `codex/macdonald-flow-polytope` at `72beb16`, Git blob
-  `88b5e281d6f8a1f8fa3d68373e3b796447973472`.
-- `notes/bdd_artin.md`, §2, Proposition 2, commit `52e4bc7` on
-  `codex/stanley-83`.
+- *Projecting one coordinate of weight two*, §1, 15 December 2026, for
+  the local criterion.
+- *The canonical bundle of the union correspondence*, §3, 16 December
+  2026, for the argument at every prime of the union.
+- *Finite intersections and duality for the Macdonald pairing*, §2,
+  Proposition 2, 13 December 2026, for the duality between the two ends
+  of the ordered complex.
 
 ## Proof
 
@@ -69,8 +68,8 @@ All declarations below are in `UnionCorr.Isospectral`.
   `quotient_cm_of_resolution` combines the resulting dimension bound with
   a regular sequence from local acyclicity. Depth is computed over R/J.
 - `UnionGorensteinPairing`, `UnionGorensteinTop` and `UnionGorensteinFibre`
-  implement the endpoint calculation in `notes/bdd_artin.md`, §2,
-  Proposition 2, and `union_canonical.md`, §3. Evaluation on a coordinate basis
+  implement the calculation at the two ends of the ordered complex from
+  the working notes above. Evaluation on a coordinate basis
   identifies top forms with their coefficients. The determinant sign
   is trivial because each label occurs twice. Contraction and averaging
   identify the top cycles with invariant functionals killing the
