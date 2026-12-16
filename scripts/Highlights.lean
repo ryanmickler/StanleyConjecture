@@ -175,6 +175,8 @@ def highlights : List String :=
     "union_correspondence_k_product_eq_macdonald_j_product_holds",
     "unionMac",
     "offUnionVanish",
+    "UnionCorr.TypeOne.gorenstein_of_last_betti_one",
+    "UnionCorr.Isospectral.union_isGorensteinRing",
     "tangentCone_lagrangian",
     "unionDimLowerBound",
     -- Geometric symmetry groups, characters, and the three models

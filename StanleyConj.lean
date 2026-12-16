@@ -260,6 +260,7 @@ import StanleyConj.SchurPieri
 import StanleyConj.MacStanleyC1
 import StanleyConj.UnionFKJetTorus
 import StanleyConj.UnionFKTheorem
+import StanleyConj.UnionGorensteinRing
 import StanleyConj.UnionMacWeyl
 import StanleyConj.UnionMacWalls
 import StanleyConj.WindowMac

@@ -25,6 +25,10 @@ Lean files call its K-theoretic form Statement F_K. See the
   a K-polynomial of the tangent cone of the union correspondence) with two worked examples,
   the steps of the Lean proof and the checks. Lean proof, with two admitted results, Theorems 1 and 2 of
   Haiman.
+- [The union correspondence is Gorenstein](grojnowski_union/gorenstein.md)
+  proves the Stacks predicate for two positive input sizes on every chart.
+  The last Betti number is one at every prime of the union.
+  Lean proof using Haiman's flatness and perfect pairing.
 - [Affine calculations](grojnowski_union/affine_calculations.md): the lemmas on Haiman's
   charts of the Hilbert schemes used in the proof (commutative algebra, resolutions, torus
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
