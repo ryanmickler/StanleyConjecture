@@ -121,6 +121,16 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 [`geometric_symmetries/`](geometric_symmetries/). See the
 [guide's section](../HIGHLIGHTS.md#geometric-symmetries).
 
+- [The equivariant Macdonald coefficient](geometric_symmetries/equivariant_macdonald.md)
+  gives the full stabilizer class as an alternating sum of Koszul Tor groups,
+  restriction to the torus, geometric Weyl invariance with repeated
+  weights and physical specialization for every triple in Lean. It
+  states the core formula, which writes the Macdonald coefficient
+  through the equivariant coefficient of one core triple, derives it
+  for ν = (2, 1ᵏ) and states equivariant nonnegativity at the core as
+  a conjecture. Lean proves the Macdonald form of `jackLink` and that
+  the (2, 1ᵏ) case of the conjecture gives hook-form nonnegativity at
+  every L-shaped triple.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.

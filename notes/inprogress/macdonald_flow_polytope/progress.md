@@ -1528,6 +1528,46 @@ both evaluations of the manuscript are now formalized for
 triangulations. The remaining Jack item is the Jack limit of
 `macPair_eq_faces`.
 
+### Equivariant Macdonald coefficient for every triple
+
+**16 December 2026.** The [equivariant coefficient note](../../geometric_symmetries/equivariant_macdonald.md)
+records the Lean definition, the signed monomial and proof dependencies.
+On `codex/macdonald-flow-polytope` the new modules are
+`GenGeometricWeylK`, `UnionMacEquivariantCone` and `UnionMacEquivariant`.
+They give the comparison in the actual tangent space, geometric
+Weyl invariance with repeated weights, and physical specialization
+for all triples. The latter uses exactly Haiman's Theorems 1 and 2
+through `UnionCorr.unionMacAll`. With Claim K explicit it has no
+admissions. The Weyl and ambient results have none.
+
+`lake build`, kernel replay of the three modules, `tools/check_layers.sh`
+and `python3 scripts/sorry_report.py --strict` on the saved build log
+passed. `#print axioms` and `#sorry_deps` checked the dependency split.
+
+### The full stabilizer class and restriction
+
+**16 December 2026.** On `codex/macdonald-flow-polytope` the fifteen
+`UnionMacTor` modules prove the [representation ring interpretation](../../geometric_symmetries/equivariant_macdonald.md#2-the-class-before-choosing-a-torus).
+In `UnionCorr.ConeTor`, the finite-dimensional algebraic representations
+`torRepresentation` give the class `torEuler`. Theorems
+`restrict_geometricKCharacter` and `restrict_macdonaldClass` identify
+the integral restriction and the restriction multiplied by the signed
+monomial for all triples. The proof
+uses an explicit equivariant free resolution of the residue field.
+It works for every compatible diagonal subgroup, without a maximality
+hypothesis or Claim K.
+
+`lake build` passed all 10,486 jobs. Kernel replay with
+`scripts/Replay.lean` passed for each of the fifteen new modules.
+`tools/check_layers.sh` found no offending imports and
+`python3 scripts/sorry_report.py --strict` on the build log found
+no unclassified declarations. Checks with `#print axioms` and
+`#sorry_deps` found no admissions in any of the 23 checked declarations,
+including the resolution, algebraicity and restriction theorems.
+The open marked Schubert construction would require actual graded
+spaces realizing the refined coefficients. The result here gives
+an alternating class.
+
 ## Blockers and pending checks
 
 - The four-column calculation is paused at Ryan's request
