@@ -8,7 +8,9 @@ Lean computes these Tor groups by an explicit Koszul resolution
 (§2). The geometric Weyl group fixes the character coefficient by
 coefficient. Repeated coordinate characters are allowed.
 The name *equivariant Macdonald coefficient* for the Laurent
-polynomial $G_T(q,t,\zeta)$ of §1 is ours.
+polynomial $G_T(q,t,\zeta)$ of §1 is ours. §6 states the core
+formula, which writes $G_T(q,t)$ through the equivariant coefficient
+of one core triple, and derives it for $\nu=(2,1^k)$.
 
 ## 1. The class and the signed monomial
 
@@ -314,7 +316,343 @@ the scalar product vanishes by homogeneity. Finally,
 `evalEquivariantMacPair_weyl_physical` gives the same value
 on the entire Weyl orbit of the physical substitution.
 
-## 6. Verification and dependencies
+## 6. The core formula
+
+For a triple T in a windowed family, the *core formula* is
+
+```math
+G_T(q,t)=F^{\mathrm{win}}_T\,G_{\mathrm{core}(T)}(q,t,\zeta_T).
+```
+
+Here core(T) is one triple for the whole family, and
+$G_{\mathrm{core}(T)}(q,t,\zeta)$ is its equivariant Macdonald
+coefficient for a torus of its tangent cone. The specialization of that
+torus given by the window of T is $\zeta_T$, and the window factor
+$F^{\mathrm{win}}_T$ is a product of Macdonald hooks times a signed
+monomial. The formula separates the window of T from a single
+equivariant coefficient for the whole family.
+`UnionCorr.WGA.windowGermTCw` identifies the tangent cone of every
+triple with the tangent cone of its window variety, times an affine
+space. A nonnegativity statement for every triple of the family then
+follows from one equivariant nonnegativity statement for its core
+(§6.4).
+
+The formula, the name *core* and this reduction are ours (Ryan,
+17 December 2026). For ν = (2, 1ᵏ) the formula follows from results
+proved in Lean together with Claim K (§6.1 to §6.3). That deduction is
+ours and not formalized. In this family the Jack limit of the core
+formula is the product formula `UnionCorr.Zeta.jackLink` of the first
+proof: exterior factor times observer factor times $`P_C(\zeta_T)`$. The
+core formula combines the observer factor and $P_C$ into the
+equivariant coefficient of the core, one for each C. For other
+windowed families neither the core nor the reduction to it has been
+defined or proved.
+
+### 6.1 The family ν = (2, 1ᵏ) and its cores
+
+Let T = (μ, ν; λ) be an L-shaped triple (`UnionCorr.Zeta.LShaped`):
+$\nu=(2,1^k)$ and λ/μ is a vertical strip of k + 2 boxes that
+meets n ≥ 3 columns. Put C := n − 1 and $\delta_C:=(C,C-1,\dots,1)$.
+The core of T is the triple
+
+```math
+\mathrm{core}(T):=\bigl(\delta_C,\ (2,1^{C-1});\ \delta_{C+1}\bigr).
+```
+
+Each of the C + 1 columns of $`\delta_{C+1}/\delta_C`$ contains one
+box, so core(T) is L-shaped with the same n. For C = 2 the core is
+T⋆ = ((2,1), (2,1); (3,2,1)), which is its own core.
+
+The specialization $\zeta_T$ is given by the zeta characters
+`UnionCorr.Zeta.zetaHom` of T. Number the strip columns
+$`c_0 < \dots < c_{n-1}`$, and let $f_a$ and $\ell_a$ be the first and
+last rows of the boxes of λ/μ in column $c_a$. Then
+$`\mathrm{row}_a\mapsto(c_a+1,f_a)`$, $`\mathrm{col}_b\mapsto(-c_b,-\ell_b)`$
+and $\beta\mapsto(1,1)$, and a plane weight (x, y) is evaluated as
+$q^xt^{-y}$.
+
+At a core, every box of μ and of λ is a core box of `coreMu` or
+`coreLam`, and `nuExt` is empty. So the Macdonald exterior factor
+`extProdMac` of a core is 1. Indeed `coreMu` has C(C+1)/2 boxes and
+`coreLam` has (C+1)(C+2)/2 boxes, the sizes of $\delta_C$ and
+$\delta_{C+1}$. At a core $v_0=1$ and k = C − 1, so no row r of ν
+satisfies the condition that defines `nuExt`. This was checked by hand
+from the definitions in [ZetaLink.lean](../../StanleyConj/ZetaLink.lean).
+
+### 6.2 The chain, proved for every C
+
+Three isomorphisms of tangent cone rings are proved in Lean. Each is
+equivariant for the plane weights refined by total degree.
+
+1. `UnionCorr.WGA.windowGermTCw`. The tangent cone $TC_T$ of the
+   union correspondence at $I_T$ is isomorphic to the tangent cone of
+   the window variety $\mathcal A_{k+2}$ at the point $a_T$, times an
+   affine space.
+2. `UnionCorr.KTT.hookModel`. The tangent cone of $\mathcal A_{k+2}$
+   at $a_T$ is isomorphic to the tangent cone of
+   $Y_{k+2}\times\mathbb C^{k+1}$ at a point $y_T$. The entries of
+   $y_T$ are those of the matrices of x and y on the boxes of λ/μ.
+3. `UnionCorr.Zeta.schurTCw`. The tangent cone of $Y_{k+2}$ at $y_T$
+   is isomorphic to $Y_n$ times an affine space of dimension
+   $\varrho^2+2\varrho n$, where $\varrho=k+2-n$. The plane torus acts
+   on $Y_n$ through the strip characters `UnionCorr.KTT.stripHom`.
+
+Here $`Y_n\subset\mathbb V'_n\oplus\mathbb C`$ is the closure of the
+set of points with $b_p\neq0$, $A=\mathrm{adj}(B)/b_p$ and
+$`a_p=-\det(B)/b_p^2`$ (`UnionCorr.Yideal`). Its weights
+`UnionCorr.wY` are those of the diagonal torus of
+$`GL_n\times GL_n\times\mathbb C^\times`$, whose image in the symmetry
+group of $Y_n$ is a torus of rank 2n. By `UnionCorr.YnClassEq`, which
+follows from `UnionCorr.detColon`, $Y_n$ and $\mathcal P_n$ have the
+same K-polynomial.
+
+The isomorphisms give equal Hilbert functions, so they give
+identities of K-polynomials as well as of multidegrees.
+[Hook21MacKChain.lean](../../StanleyConj/Hook21MacKChain.lean)
+proves the following at every L-shaped triple, at u = q and v = 1/t.
+`UnionCorr.Zeta.kClassStrip` states
+
+```math
+\mathcal K(TC_T)=\mathcal K(V^{\mathrm{ch}}_T)\;\mathcal K(\mathcal P_n)\big|_{\mathrm{stripHom}}\prod_{w\in\mathrm{extWeights}}\bigl(1-q^{w_1}t^{-w_2}\bigr),
+```
+
+where $V^{\mathrm{ch}}_T$ is the tangent space of the union
+correspondence at $I_T$ in the coordinates of its chart (`V_T` in the
+docstring of `kClassStrip`, not the $V_T$ of §1). By
+`UnionCorr.Zeta.macExtSign` the product over `extWeights` is
+$`\pm q^it^j F_T O_T`$. Here $F_T$ is the Macdonald exterior factor
+`extProdMac` and $O_T$ is the observer factor `obsMac` of T. By
+`UnionCorr.Zeta.kEvalP_zeta_eq_dict`, $\mathcal K(\mathcal P_n)$ has
+the same value at the strip characters, the zeta characters and the
+dictionary of `MacLink`. Combined with Claim K (`UnionCorr.unionMacAll`),
+these give, for every L-shaped triple, a sign and integers i, j with
+
+```math
+G_T(q,t)=\pm\,q^{i}t^{j}\,F_T\,O_T\,\mathcal K(\mathcal P_n)(\zeta_T).
+```
+
+This deduction is ours. It is `UnionCorr.Zeta.kMacLink` in
+[Hook21MacKLink.lean](../../StanleyConj/Hook21MacKLink.lean), which
+uses `UnionCorr.Zeta.kEvalP_strip_eq_zeta` to pass from the strip
+characters to the zeta characters and
+`UnionCorr.StanleySmooth.MacAux.kEval_kTS_ne_zero` to cancel
+$`\mathcal K(V^{\mathrm{ch}}_T)`$. It uses $\mathcal K(\mathcal P_n)$
+directly, so it does not need `Geo.MacKIdentificationP n`.
+
+In the Jack form the chain gives `UnionCorr.Zeta.jackLink`. At every
+L-shaped triple the coefficient
+$`g_{\mu\nu;\lambda}=\langle J_\mu J_\nu,J_\lambda\rangle`$ is the
+product of the Jack exterior factor `extProdJ`, the Jack observer
+factor `obsJ` and the signed multidegree `PCat` of $\mathcal P_n$ at
+the strip characters. This is the expression used in the first proof.
+
+### 6.3 The core formula for ν = (2, 1ᵏ)
+
+At a core, x and y map each box of $`\delta_{C+1}/\delta_C`$ to a box
+outside $\delta_{C+1}$, so both matrices are zero. The point $y_T$ is
+the origin, $\varrho=0$, and the chain identifies the tangent cone of
+the core with $Y_n$ times an affine space. Through this isomorphism
+the torus of $Y_n$ acts on the tangent cone of the core. The
+equivariant parameters ζ of $G_{\mathrm{core}(T)}(q,t,\zeta)$ are the
+characters of this torus times the plane torus. Lean has no
+`ConeGrading` for it yet.
+
+**The equivariant observer factor.** The observer factor of T is
+$`O_T=(1-q)(1-t)\prod_{r=1}^{C-2}h^L_\nu(b_r)`$. By the definitions of
+`obsMac` and `UnionCorr.Zeta.nuBRow`, $b_r$ is the box of the first
+column of ν with leg $v_0-1+r$, where $v_0$ is the number of boxes of
+λ/μ in column $c_0$. So $`h^L_\nu(b_r)=1-t^{v_0+r}`$, and $O_T$
+depends on T when C ≥ 3. Let $`\varepsilon_1,\varepsilon_2`$ be the
+characters of the plane torus, so that $e^{\varepsilon_1}=q$ and
+$e^{-\varepsilon_2}=t$. Since $`\zeta_T(t_{00})=(1,1-v_0)`$, the
+character
+
+```math
+\chi_r:=t_{00}-\varepsilon_1-(r+1)\,\varepsilon_2
+```
+
+has $`\zeta_T(\chi_r)=(0,-(v_0+r))`$ for every L-shaped T. Here
+$`t_{00}=\mathrm{row}_0+\mathrm{col}_0`$ (`Geo.tt`). Inside the space
+$V_T$ of §1, the tangent space of the union correspondence at the core
+is cut out of the product of the three Hilbert scheme tangent spaces
+by C further linear equations. Their plane weights are (1, 0), (0, 1)
+and (0, r + 1) for r = 1, …, C − 2. This was computed for C = 2 and
+C = 3 (item 7 of §6.5). In coordinates of $V_T$ in which these
+equations are coordinates, scaling them preserves the ideal of the
+cone. So the torus S of §1 can act on them by any characters with the
+correct plane restriction. Give them the characters $\varepsilon_1$,
+$\varepsilon_2$ and $-\chi_r$, whose values at the core are these
+plane weights. Their Euler product is
+
+```math
+O(\zeta):=(1-e^{\varepsilon_1})(1-e^{\varepsilon_2})\prod_{r=1}^{C-2}\bigl(1-e^{-\chi_r}\bigr).
+```
+
+At every L-shaped T, $O(\zeta_T)$ is
+$`(1-q)(1-t^{-1})\prod_{r=1}^{C-2}(1-t^{-(v_0+r)})`$, which is $O_T$
+up to a signed monomial. The tangent cone of the core inside its
+tangent space is isomorphic to $Y_n$ times an affine space, and
+$`\mathcal K(Y_n)=\mathcal K(\mathcal P_n)`$. With this choice of
+characters, Claim K for the core gives
+
+```math
+G_{\mathrm{core}(T)}(q,t,\zeta)=\pm\,q^{i_0}t^{j_0}\,O(\zeta)\,\mathcal K(\mathcal P_n)(\zeta),
+```
+
+where $`\pm q^{i_0}t^{j_0}`$ is a signed monomial. The exterior factor
+does not appear, because it is 1 at a core. Dividing the formula of §6.2 by this one at $\zeta=\zeta_T$ gives the
+core formula with
+
+```math
+F^{\mathrm{win}}_T=\pm\,q^{i-i_0}t^{j-j_0}\,F_T .
+```
+
+By `UnionCorr.Zeta.macExtSign`, $F_T$ is the product of the
+Macdonald hooks of the exterior boxes of T. In the Jack limit the
+K-polynomial becomes the multidegree, which is $\pm P_C$ by
+`Geo.classP_eq_eps_PC`. The Jack coefficient of the core is then
+the Jack limit of $O(\zeta)$ times $P_C(\zeta)$, up to sign, and the
+core formula becomes `jackLink`. That the C linear equations of the
+core have these plane weights has been checked only for C = 2 and
+C = 3. The choice of their characters is not determined by the cone.
+
+### 6.4 Equivariant nonnegativity
+
+**Conjecture** (ours, 17 December 2026). For the core of each windowed
+family, divide $G_{\mathrm{core}}(q,t,\zeta)$ by a signed monomial, by
+the Euler product $O(\zeta)$ of the linear equations of its tangent
+space and by a monomial $e^{E_0}$. The quotient is a combination with
+coefficients in ℕ of terms $`e^E\prod_{m\in S}(e^{h_m}-1)`$. Each E
+is a character whose value at every specialization $\zeta_T$ of the
+family is a plane weight (x, y) with $q^xt^{-y}=q^at^b$ and a, b ≥ 0.
+Each $h_m$ is a character whose value at every $\zeta_T$ is a plane
+weight with $q^xt^{-y}=q^at^b$, a, b ≥ 0 and a + b ≥ 1. Then
+$`1-e^{h_m}(\zeta_T)`$ has the form $1-q^{a'+1}t^{l}$ or $1-q^{a'}t^{l+1}$
+of an upper or lower Macdonald hook. No Lean statement of the
+conjecture exists for a general windowed family.
+
+For ν = (2, 1ᵏ) and n = C + 1, the monomial is
+$`e^{E_0}=e^{-(E_W+h'_L)}`$, with $E_W$ the weight `Geo.EW n` and $h'_L$
+the weight `Geo.hookLp n`. The corresponding statement is
+`Geo.KWindowNonneg n`. It writes
+
+```math
+(-1)^{n^2+1}\varepsilon\,e^{E_W+h'_L}\,\mathcal K(\mathcal P_n)
+```
+
+as a combination with coefficients in ℕ of terms
+$`e^E\prod_{m\in S}(e^{h_m}-1)`$. There E is a nonnegative gap form,
+the $h_m$ are the weights `hookOf m` of the coordinates in S, and S
+has fixed numbers of positive and negative coordinates. Lean proves
+that these terms have the required properties after a shift of the
+characters. Let `UnionCorr.Zeta.gapHom` be the zeta characters with
+$`\zeta_T(\mathrm{col}_0)`$ added to each $\mathrm{row}_a$ and
+subtracted from each $\mathrm{col}_b$. These characters agree with
+$\zeta_T$ on every weight with as many row as column letters, so on
+$\mathcal K(\mathcal P_n)$ (`UnionCorr.Zeta.kEvalP_gapHom`) and on
+every hook (`UnionCorr.Zeta.gapHom_hookOf`). At them a nonnegative gap
+form has the property required of E
+(`UnionCorr.Zeta.gapHom_nonneg_of_isGapNonneg`). Each `hookOf m` has
+the property required of $h_m$ at $\zeta_T$
+(`UnionCorr.Zeta.isHookWt_zetaHom_hookOf`).
+`Geo.KWindowNonneg n` is proved for n = 2
+(`Geo.kWindowNonneg_two`) and open for n ≥ 3. Its Jack limit has the form of `Geo.PCNonneg n`, which
+`Geo.PC_nonneg` proves for n ≥ 2. Together with `jackLink`, that is
+the proof of Conjecture 8.3 for the family
+(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`).
+
+`UnionCorr.Zeta.macPair_hook21_hookNonneg_of_kWindowNonneg` proves
+the following. Assume `Geo.KWindowNonneg n`. Then at every L-shaped T
+with n strip columns, $`G_T/(F_T\,O_T)`$ is a signed monomial times a
+sum, with repetitions, of products
+$`q^at^b\prod_m(q^{a_m}t^{b_m}-1)`$ with all exponents in ℕ and no
+$(a_m, b_m) = (0, 0)$ (`UnionCorr.Zeta.HookNonneg`). The proof
+evaluates the identity of `Geo.KWindowNonneg n` at the characters
+`gapHom` (`Geo.kWindowNonneg_specialize`, in
+[GeoKWindowSpecialize.lean](../../StanleyConj/GeoKWindowSpecialize.lean))
+and combines the result with `kMacLink`. Nonnegativity of the core
+coefficient at its own physical point alone would not give this,
+because the expansion has to hold at every $\zeta_T$.
+
+For ν = (2, 1ᵏ), Macdonald nonnegativity at every L-shaped triple is
+already proved in Lean by an algebraic route.
+`UnionCorr.Zeta.bddNonneg_hook21_of_lShaped` states it in the form of
+Ben Dali and D'Adderio's Conjecture 3, and `scripts/highlights.expected`
+records no admissions below it. Its proof writes the coefficient as
+the exterior and observer factors times the window at $\zeta_T$
+(`UnionCorr.Hook21Mac.macPair_hook21_eq_window`, from the Pieri residue
+identity `UnionCorr.Hook21Mac.PieriResidue_holds`). It then expands the
+window at each L-shaped triple separately
+(`UnionCorr.Zeta.HookFan.WindowExpansion_holds`). `Geo.KWindowNonneg n`
+would give these expansions, for all triples with n strip columns, as
+specializations of one equivariant expansion
+(`macPair_hook21_hookNonneg_of_kWindowNonneg`). Whether the
+expansions of `HookFan` arise in this way has not been checked.
+
+### 6.5 The check at C = 2
+
+The script [check_core_formula_c2.py](../../checks/check_core_formula_c2.py)
+runs with `sage -python -B checks/check_core_formula_c2.py` in about
+two minutes (Sage 10.9, 17 December 2026). Its output is in
+[check_core_formula_c2.log](../../checks/check_core_formula_c2.log).
+All computations are exact.
+
+1. The quadratic model of the tangent cone of T⋆ from
+   `tools/gsg_search.py` has 20 coordinates after removing a vertex
+   of dimension 2, and 35 quadrics with a squarefree quadratic
+   initial ideal. It has dimension 10 and a torus of rank 6. Its
+   K-polynomial for that torus has 1432 terms.
+2. Multiply this K-polynomial by the Claim K monomial $q^2t^{10}$ and
+   by $(1-q)(1-t^{-1})$ for the two linear equations of the tangent
+   space, whose plane weights are (1, 0) and (0, 1). The value at the
+   physical characters is $`\langle J_{21}J_{21},J_{321}\rangle_{q,t}`$.
+3. The five generators of the Weyl group $`S_6\times C_2`$, of order
+   1440, preserve the K-polynomial.
+4. The map φ with $`\mathrm{row}_i\mapsto e_{456}-e_{3+i}`$,
+   $`\mathrm{col}_j\mapsto e_j`$ and $\beta\mapsto e_{123456}$ sends the
+   weights `wY` of $Y_3$ to the 20 Plücker weights $e_I$ of Gr(3,6),
+   with $`a_p\mapsto e_{456}`$. At a point with $b_p\neq0$, put
+   $M:=B/b_p$. The equations of $Y_3$ say that $b_p$, the entries of
+   B, the entries of A and $-a_p$ are $b_p$ times the Plücker
+   coordinates of the row space of $(I_3\mid M)$ with zero, one, two
+   and three indices in {4, 5, 6}, up to sign. So $Y_3$ is the cone
+   over Gr(3,6), and $`\mathcal P_3=Y_3\cap\{a_p=0\}`$ is the cone over
+   the Schubert divisor $`\{p_{456}=0\}`$. Correspondingly,
+   $\mathcal K(\mathcal P_3)$ computed from `Geo.Pideal 3` equals the
+   K-polynomial of item 1 under φ and each of the 1440 lattice
+   isomorphisms that match the weights.
+5. `Geo.MacKIdentificationP 3` holds as an identity of rational
+   functions. For 8 of the lattice isomorphisms, the physical
+   characters composed with φ are the zeta characters of T⋆.
+6. The script computes $`G_T/G_{T_\star}(q,t,\zeta_T)`$, with $G_T$
+   from Sage's Macdonald J polynomials, for T⋆ and three other
+   L-shaped triples with n = 3 (table below).
+7. At the cores for C = 2 and C = 3, the linear equations of item 2
+   (item 9 of the log) have plane weights (1, 0), (0, 1) and (1, 0), (0, 1), (0, 2).
+
+With items 4 and 5, as functions of the characters ζ of the torus of
+$Y_3$,
+
+```math
+G_{T_\star}(q,t,\zeta)=q^2t^9\,e^{-(E_W+h'_L)}(\zeta)\,(1-q)(1-t)\,P^{\mathrm{Mac}}(\zeta).
+```
+
+The monomial $`q^2t^9e^{-(E_W+h'_L)}`$ equals 1 at the zeta characters
+of T⋆.
+
+| T | $`G_T/G_{T_\star}(q,t,\zeta_T)`$ |
+| --- | --- |
+| ((2,1), (2,1); (3,2,1)) | 1 |
+| ((3,1), (2,1); (4,2,1)) | q²(1 − t)(1 − q²) |
+| ((2,1,1), (2,1); (3,2,1,1)) | t²(1 − q)(1 − t²) |
+| ((2,1), (2,1,1); (3,2,1,1)) | t²(1 − q)(1 − t²) |
+
+The monomials q², t² and t² are the values of
+$`e^{E_W+h'_L}(\zeta_T)/(q^2t^9)`$, computed by hand from the zeta
+characters. By §6.3 the remaining factors should be `extProdMac` of
+T. `extProdMac` was not evaluated separately.
+
+## 7. Verification and dependencies
 
 On 16 December 2026 `lake build` passed. Kernel replay with
 `scripts/Replay.lean` passed on the original three modules and all fifteen
@@ -333,3 +671,31 @@ the following [published inputs](../grojnowski_union/k_theoretic_union_theorem.m
   is the ordered-chart flatness input from Haiman's Theorem 1.
 * `UnionCorr.haiman2001_theorem_2_monomial_fibre` is the monomial
   fiber character input from Haiman's Theorem 2.
+
+For §6, checks with `#sorry_deps` on 17 December 2026 found these
+admissions. `UnionCorr.Zeta.kClassStrip` depends on
+`UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`
+only. `UnionCorr.Zeta.macExtSign`,
+`UnionCorr.Zeta.kEvalP_zeta_eq_dict` and `Geo.kWindowNonneg_two`
+depend on none. `UnionCorr.unionMacAll` depends on the two Haiman
+inputs above. `UnionCorr.Zeta.jackLink` depends on the
+nested-pairs input, the two Knutson–Miller multidegree inputs, and the
+Nakajima and Costello–Grojnowski inputs of `unionJack`.
+`Geo.PC_nonneg` depends on the two Knutson–Miller inputs. The
+deduction of §6.2 and §6.3 from these results therefore rests on the
+nested-pairs input and the two Haiman inputs.
+
+On 17 December 2026, checks with `#print axioms` and `#sorry_deps`
+gave the following for the modules
+[GeoKWindowSpecialize.lean](../../StanleyConj/GeoKWindowSpecialize.lean)
+and [Hook21MacKLink.lean](../../StanleyConj/Hook21MacKLink.lean).
+`Geo.kWindowNonneg_specialize` and
+`UnionCorr.Zeta.kEvalP_hookNonneg_of_kWindowNonneg` depend on no
+admission. `UnionCorr.Zeta.kMacLink` and
+`UnionCorr.Zeta.macPair_hook21_hookNonneg_of_kWindowNonneg` depend
+on the nested-pairs input and the two Haiman inputs. The same day
+`lake build` passed with both modules in the umbrella, both modules
+passed kernel replay with `scripts/Replay.lean`,
+`tools/check_layers.sh` reported no forbidden imports, the strict
+admission report was unchanged, and the output of
+`scripts/Highlights.lean` agreed with `scripts/highlights.expected`.

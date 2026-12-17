@@ -85,6 +85,7 @@ import StanleyConj.GeoKWallsLattice
 import StanleyConj.GeoKWallsPivot
 import StanleyConj.GeoKWallsReverse
 import StanleyConj.GeoMoments
+import StanleyConj.GeoKWindowSpecialize
 import StanleyConj.GeoClassWalls
 import StanleyConj.GeoClassWallsReverse
 import StanleyConj.GeoIdentification
@@ -369,6 +370,7 @@ import StanleyConj.Hook21BddBalance
 import StanleyConj.Hook21BddTarget
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
+import StanleyConj.Hook21MacKLink
 import StanleyConj.Hook21Pieri
 import StanleyConj.Hook21Zero
 import StanleyConj.Hook21TwoCol

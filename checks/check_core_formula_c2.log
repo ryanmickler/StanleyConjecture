@@ -1,0 +1,18 @@
+1. model: 20 coordinates, 35 quadrics, vertex 2 , torus rank 6 , Weyl group order 1440
+   dimension 10 ; K_model has 1432 terms
+2. physical specialization equals G_T*: True
+3. K_model invariant under the 5 Weyl group generators: True
+4. lattice isomorphisms matching the 20 weights with the Pluecker weights: 1440
+5. Pideal 3: dimension 9 , prime True ; K(P) has 1432 terms
+   phi maps the 19 weights onto the Pluecker weights other than e_456: True
+   psi with psi_*(K_model) = phi_*(K(P)): 1440 of 1440
+6. MacKIdentificationP 3 (eps = -1): True
+7. psi with physical o psi^-1 o phi = zeta characters of T* on t_ij and beta: 8
+8. F_T = G_T / G_T*(q, t, zeta_T):
+   ((2, 1), (2, 1), (3, 2, 1)) strip columns [0, 1, 2] : 1
+   ((3, 1), (2, 1), (4, 2, 1)) strip columns [0, 1, 3] : (t - 1) * (q - 1) * (q + 1) * q^2
+   ((2, 1, 1), (2, 1), (3, 2, 1, 1)) strip columns [0, 1, 2] : (t - 1) * (t + 1) * (q - 1) * t^2
+   ((2, 1), (2, 1, 1), (3, 2, 1, 1)) strip columns [0, 1, 2] : (t - 1) * (t + 1) * (q - 1) * t^2
+9. plane weights of the extra linear equations at the cores:
+   ((2, 1), (2, 1), (3, 2, 1)) : [(0, 1), (1, 0)]
+   ((3, 2, 1), (2, 1, 1), (4, 3, 2, 1)) : [(0, 1), (0, 2), (1, 0)]
