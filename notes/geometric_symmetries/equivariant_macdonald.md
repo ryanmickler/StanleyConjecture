@@ -340,7 +340,8 @@ follows from one equivariant nonnegativity statement for its core
 The formula, the name *core* and this reduction are ours (Ryan,
 17 December 2026). For ν = (2, 1ᵏ) the formula follows from results
 proved in Lean together with Claim K (§6.1 to §6.3). That deduction is
-ours and not formalized. In this family the Jack limit of the core
+ours. Lean proves its first step, `UnionCorr.Zeta.kMacLink` (§6.2), but
+does not define the equivariant coefficient of the core (§6.3). In this family the Jack limit of the core
 formula is the product formula `UnionCorr.Zeta.jackLink` of the first
 proof: exterior factor times observer factor times $`P_C(\zeta_T)`$. The
 core formula combines the observer factor and $P_C$ into the

@@ -758,6 +758,14 @@ UnionCorr.ConeTor.restrict_macdonaldClass
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.Zeta.kMacLink
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.Zeta.macPair_hook21_hookNonneg_of_kWindowNonneg
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.normalizedMacPair_eq_chamber
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
