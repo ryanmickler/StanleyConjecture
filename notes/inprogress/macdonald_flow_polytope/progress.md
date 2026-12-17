@@ -1543,9 +1543,29 @@ admissions. The Weyl and ambient results have none.
 `lake build`, kernel replay of the three modules, `tools/check_layers.sh`
 and `python3 scripts/sorry_report.py --strict` on the saved build log
 passed. `#print axioms` and `#sorry_deps` checked the dependency split.
-The representation used in Lean is the finite torus character.
-A comparison with Tor as representations of the full group and the
-marked Schubert construction are still open in Lean.
+
+### The full stabilizer class and restriction
+
+**16 December 2026.** On `codex/macdonald-flow-polytope` the fifteen
+`UnionMacTor` modules prove the [representation ring interpretation](../../geometric_symmetries/equivariant_macdonald.md#2-the-class-before-choosing-a-torus).
+In `UnionCorr.ConeTor`, the finite-dimensional algebraic representations
+`torRepresentation` give the class `torEuler`. Theorems
+`restrict_geometricKCharacter` and `restrict_macdonaldClass` identify
+the integral and normalized restrictions for all triples. The proof
+uses an explicit equivariant free resolution of the residue field.
+It works for every compatible diagonal subgroup, without a maximality
+hypothesis or Claim K.
+
+`lake build` passed all 10,486 jobs. Kernel replay with
+`scripts/Replay.lean` passed for each of the fifteen new modules.
+`tools/check_layers.sh` found no offending imports and
+`python3 scripts/sorry_report.py --strict` on the build log found
+no unclassified declarations. Checks with `#print axioms` and
+`#sorry_deps` found no admissions in any of the 23 checked declarations,
+including the resolution, algebraicity and restriction theorems.
+The open marked Schubert construction would require actual graded
+spaces realizing the refined coefficients. The result here gives
+an alternating class.
 
 ## Blockers and pending checks
 

@@ -122,8 +122,9 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 [guide's section](../HIGHLIGHTS.md#geometric-symmetries).
 
 - [The equivariant Macdonald LR coefficient](geometric_symmetries/equivariant_macdonald.md)
-  gives the tangent-space character, geometric Weyl invariance with
-  repeated weights and physical specialization for every triple in Lean.
+  gives the full stabilizer class as an alternating sum of Tor groups,
+  restriction to the torus, geometric Weyl invariance with repeated
+  weights and physical specialization for every triple in Lean.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.

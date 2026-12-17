@@ -1933,7 +1933,15 @@ the separate question of generators for the ideal.
 For every triple the [equivariant Macdonald LR coefficient](notes/geometric_symmetries/equivariant_macdonald.md)
 is the torus character of the union tangent cone in the tangent space,
 multiplied by the signed monomial of Claim K at matching sizes and zero
-otherwise. [`UnionCorr.equivariantMacPair_weyl`](StanleyConj/UnionMacEquivariant.lean)
+otherwise. Before choosing a torus, `UnionCorr.ConeTor.torEuler` is the
+alternating sum of the finite-dimensional algebraic Tor representations
+of the full stabilizer. Its [restriction to any compatible diagonal subgroup](StanleyConj/UnionMacTorRestriction.lean)
+is the geometric K-character. Theorem `UnionCorr.ConeTor.restrict_macdonaldClass`
+gives the normalized equivariant coefficient after scalar extension.
+The [free resolution](StanleyConj/UnionMacTorResolution.lean) and restriction
+theorems have no admissions and use no reductivity hypothesis.
+
+[`UnionCorr.equivariantMacPair_weyl`](StanleyConj/UnionMacEquivariant.lean)
 proves coefficientwise invariance for a diagonal subgroup with a compatible
 character lattice. Repeated weights are allowed. When the coordinate
 characters generate that lattice, [the normalizer determines the action](StanleyConj/GenGeometricWeylK.lean).
