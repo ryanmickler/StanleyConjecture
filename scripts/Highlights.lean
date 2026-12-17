@@ -224,6 +224,9 @@ def highlights : List String :=
     "petersenWall_table_difference",
     -- K-theoretic lifts
     "specialize_kPoly_invariant",
+    "UnionCorr.equivariantMacPair_weyl",
+    "UnionCorr.evalEquivariantMacPair_physical",
+    "UnionCorr.ConeTor.restrict_macdonaldClass",
     "normalizedMacPair_eq_chamber",
     "kPoly_smul",
     "macSchurNormalization",

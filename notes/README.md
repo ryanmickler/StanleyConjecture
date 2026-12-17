@@ -121,8 +121,8 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 [`geometric_symmetries/`](geometric_symmetries/). See the
 [guide's section](../HIGHLIGHTS.md#geometric-symmetries).
 
-- [The equivariant Macdonald LR coefficient](geometric_symmetries/equivariant_macdonald.md)
-  gives the full stabilizer class as an alternating sum of Tor groups,
+- [The equivariant Macdonald coefficient](geometric_symmetries/equivariant_macdonald.md)
+  gives the full stabilizer class as an alternating sum of Koszul Tor groups,
   restriction to the torus, geometric Weyl invariance with repeated
   weights and physical specialization for every triple in Lean.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the

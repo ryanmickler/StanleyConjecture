@@ -3,12 +3,13 @@ import StanleyConj.UnionMacEquivariantCone
 import StanleyConj.WeightZero
 
 /-!
-# Equivariant Macdonald Littlewood–Richardson coefficients
+# Equivariant Macdonald coefficients
 
 For an arbitrary triple, `equivariantMacPair` is the torus character of the
 union tangent cone in the tangent space of the product, multiplied by the signed
 monomial of Claim K. We store the coefficients of the Laurent polynomial in ζ.
 The two Macdonald parameters are independent of ζ until restriction.
+The name *equivariant Macdonald coefficient* is ours.
 
 * `equivariantMacPair_weyl` gives coefficientwise invariance under the geometric
   Weyl group. Equal coordinate weights are allowed.
@@ -16,8 +17,9 @@ The two Macdonald parameters are independent of ζ until restriction.
   assuming Claim K, and `evalEquivariantMacPair_physical` uses its library proof.
 
 The character convention is that of Knutson and Miller, *Gröbner geometry of
-Schubert polynomials*, Ann. of Math. 161 (2005), Definition 1.2.2 and the
-paragraph following it, p. 1257, https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p04.pdf#page=13.
+Schubert polynomials*, arXiv:math/0110058v3, https://arxiv.org/abs/math/0110058v3,
+Definition 1.2.2 and the paragraph following it, published in Ann. of Math. 161
+(2005). The definition was checked in the arXiv v3 source on 17 December 2026.
 We use the Hilbert numerator `Geo.kPoly` with a positive grading. The restriction
 to the physical torus forgets total degree only after computing that numerator.
 The equivariant extension and the theorems here are our deductions.
@@ -70,9 +72,9 @@ corresponding Hilbert numerator coefficient. -/
 theorem geometricKCharacter_apply (γ : L →₀ ℤ) :
     geometricKCharacter D γ = kPoly D.weight A.coneIdeal γ := rfl
 
-/-- The equivariant Macdonald LR pairing as a finite Laurent polynomial in ζ.
+/-- The equivariant Macdonald coefficient `G_T(q,t,ζ)` as a finite Laurent polynomial in ζ.
 At matching sizes multiply each coefficient of the ambient cone character by
-`(-1)^|λ| q^(n(μ')+n(ν')) t^(n(λ)+|λ|)`. At other sizes the pairing is zero.
+`(-1)^|λ| q^(n(μ')+n(ν')) t^(n(λ)+|λ|)`. At other sizes it is zero.
 The plane parameters in the unit stay fixed under the Weyl action. -/
 def equivariantMacPair : (L →₀ ℤ) →₀ QQt :=
   if lam.size = μ.size + ν.size then
@@ -90,8 +92,8 @@ theorem equivariantMacPair_eq_zero_of_size_ne (hs : lam.size ≠ μ.size + ν.si
     equivariantMacPair D = 0 := by
   rw [equivariantMacPair, ite_eq_right hs]
 
-/-- Off the correspondence the cone is empty. Its entire equivariant pairing
-vanishes, even before restricting to the physical torus. -/
+/-- Off the correspondence the cone is empty, so the equivariant Macdonald
+coefficient is zero, even before restricting to the physical torus. -/
 theorem equivariantMacPair_eq_zero_of_not_onUnion (h : ¬ OnUnion μ ν lam) :
     equivariantMacPair D = 0 := by
   by_cases hs : lam.size = μ.size + ν.size
@@ -121,7 +123,7 @@ theorem geometricKCharacter_weyl (w : geometricWeylGroup S) (γ : L →₀ ℤ) 
     geometricKCharacter D ((E.action w).toAdd γ) = geometricKCharacter D γ :=
   E.kPoly_invariant w γ
 
-/-- **Geometric Weyl invariance.** The equivariant Macdonald LR coefficient
+/-- **Geometric Weyl invariance.** The equivariant Macdonald coefficient
 of every triple is fixed coefficientwise under Weyl reindexing. No Claim K,
 support condition, coordinate separation or frame hypothesis is needed. -/
 theorem equivariantMacPair_weyl (w : geometricWeylGroup S) (γ : L →₀ ℤ) :
@@ -132,7 +134,7 @@ theorem equivariantMacPair_weyl (w : geometricWeylGroup S) (γ : L →₀ ℤ) :
     rfl
 
 /-- The Weyl action on specializations is precomposition by the inverse
-lattice action. It leaves the evaluated equivariant pairing unchanged. -/
+lattice action. It leaves the evaluated equivariant coefficient unchanged. -/
 theorem evalEquivariantMacPair_weyl (w : geometricWeylGroup S)
     (ζ : (L →₀ ℤ) →+ (TBasis →₀ ℤ)) :
     evalEquivariantMacPair D ((specializationAction E.action).smul w ζ) =
@@ -206,7 +208,7 @@ theorem evalEquivariantMacPair_physical_eq_corrRestrK :
   · simp [evalEquivariantMacPair, equivariantMacPair_eq_zero_of_size_ne D hs, corrRestrK, hs]
 
 /-- **Physical specialization under Claim K.** Restriction to the plane torus
-recovers the integral Macdonald pairing for any Macdonald family, including
+recovers the Macdonald coefficient for any Macdonald family, including
 triples of unequal sizes and points off the correspondence. -/
 theorem evalEquivariantMacPair_physical_of_unionMacAll (hK : UnionMacAll)
     {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P) :
@@ -226,7 +228,7 @@ theorem evalEquivariantMacPair_physical {P : YoungDiagram → SymFun QQt}
   evalEquivariantMacPair_physical_of_unionMacAll D unionMacAll hP
 
 /-- Every point of the geometric Weyl orbit of the physical specialization
-evaluates to the same integral Macdonald pairing. -/
+evaluates to the same Macdonald coefficient. -/
 theorem evalEquivariantMacPair_weyl_physical
     {S : Subgroup (MonSymm.linSymm A.coneIdeal)} (E : MonSymm.WeylGrading S D.weight)
     (w : MonSymm.geometricWeylGroup S) {P : YoungDiagram → SymFun QQt}

@@ -1528,10 +1528,10 @@ both evaluations of the manuscript are now formalized for
 triangulations. The remaining Jack item is the Jack limit of
 `macPair_eq_faces`.
 
-### Equivariant Macdonald LR coefficient for every triple
+### Equivariant Macdonald coefficient for every triple
 
 **16 December 2026.** The [equivariant coefficient note](../../geometric_symmetries/equivariant_macdonald.md)
-records the Lean definition, normalization and proof dependencies.
+records the Lean definition, the signed monomial and proof dependencies.
 On `codex/macdonald-flow-polytope` the new modules are
 `GenGeometricWeylK`, `UnionMacEquivariantCone` and `UnionMacEquivariant`.
 They give the comparison in the actual tangent space, geometric
@@ -1551,7 +1551,8 @@ passed. `#print axioms` and `#sorry_deps` checked the dependency split.
 In `UnionCorr.ConeTor`, the finite-dimensional algebraic representations
 `torRepresentation` give the class `torEuler`. Theorems
 `restrict_geometricKCharacter` and `restrict_macdonaldClass` identify
-the integral and normalized restrictions for all triples. The proof
+the integral restriction and the restriction multiplied by the signed
+monomial for all triples. The proof
 uses an explicit equivariant free resolution of the residue field.
 It works for every compatible diagonal subgroup, without a maximality
 hypothesis or Claim K.

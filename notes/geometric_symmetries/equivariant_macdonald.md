@@ -1,13 +1,16 @@
-# The equivariant Macdonald Littlewood–Richardson coefficient
+# The equivariant Macdonald coefficient
 
-**Lean, 16 December 2026.** For every triple the integral
-Macdonald pairing is a specialization of the alternating sum
+**Lean, 16 December 2026.** For every triple the Macdonald
+coefficient $G_T(q,t)$ is a specialization of the alternating sum
 of the algebraic Tor representations of the full geometric
-symmetry group, with the normalization below. The geometric Weyl
-group fixes the character coefficient by coefficient.
-Repeated coordinate characters are allowed.
+symmetry group, multiplied by the signed monomial of Claim K.
+Lean computes these Tor groups by an explicit Koszul resolution
+(§2). The geometric Weyl group fixes the character coefficient by
+coefficient. Repeated coordinate characters are allowed.
+The name *equivariant Macdonald coefficient* for the Laurent
+polynomial $G_T(q,t,\zeta)$ of §1 is ours.
 
-## 1. The class and its normalization
+## 1. The class and the signed monomial
 
 Let $T=(\mu,\nu;\lambda)$ and $N=|\lambda|$. Write $V_T$ for the
 tangent space of the product of Hilbert schemes at the monomial
@@ -38,9 +41,11 @@ For the coordinate weights $w_i$ this is
  \sum_\gamma \dim ℂ[X_T]_\gamma\,\zeta^\gamma .
 ```
 
-See Knutson and Miller,
-[*Gröbner geometry of Schubert polynomials*, Ann. of Math. 161 (2005),
-Definition 1.2.2 and the following paragraph, p. 1257](https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p04.pdf#page=13).
+See Knutson and Miller, *Gröbner geometry of Schubert polynomials*,
+[arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3),
+Definition 1.2.2 and the paragraph following it, published in
+Ann. of Math. 161 (2005). The definition and the Hilbert numerator
+were checked in the arXiv v3 source on 17 December 2026.
 The implementation uses `Geo.kPoly`. Ordinary degree makes
 the grading positive, and `Geo.kPoly_support_finite` proves
 the numerator is finite. Section 2 derives the same numerator
@@ -190,7 +195,8 @@ of `Geo.kPoly` in `tor_mult_eq_kPoly`.
 
 For the actual tangent cone, `restrict_geometricKCharacter` gives the
 integral statement. The signed monomial depends on the external
-parameters q and t. The normalized `macdonaldClass` is therefore in
+parameters q and t. The class `macdonaldClass`, which multiplies
+`torEuler` by this monomial, is therefore in
 $\mathbb Q(q,t)\otimes_{\mathbb Z}R(G)$. With the size convention
 of §1, `restrict_macdonaldClass` proves
 
@@ -200,7 +206,7 @@ of §1, `restrict_macdonaldClass` proves
 ```
 
 This includes every compatible diagonal maximal torus. Neither the
-restriction proof nor the normalization requires finding such a torus,
+restriction proof nor the signed monomial requires finding such a torus,
 classifying G, or assuming Claim K.
 
 ## 3. From the chart to the tangent space
@@ -263,7 +269,7 @@ the ideal. This distinction allows weight multiplicities.
 
 Theorem `WeylGrading.kPoly_invariant` proves invariance of the
 integral numerator. In `UnionCorr` the corresponding results
-for the pairing are `equivariantMacPair_weyl` and
+for the equivariant Macdonald coefficient are `equivariantMacPair_weyl` and
 `equivariantMacPair_weyl_of_generators`. They imply
 
 $$ G_T(q,t,w\zeta)=G_T(q,t,\zeta). $$

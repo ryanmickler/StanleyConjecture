@@ -9,7 +9,7 @@ import StanleyConj.UnionMacEquivariant
 The stabilizer acts on each finite-dimensional Tor group. Restricting the
 alternating sum of their classes to a diagonal subgroup yields the geometric
 K-character. Extending coefficients and inserting the signed monomial of
-Claim K yields the equivariant Macdonald pairing.
+Claim K yields the equivariant Macdonald coefficient.
 
 We use the free-resolution definition in the Stacks Project, §10.75,
 [Tag 00LY](https://stacks.math.columbia.edu/tag/00LY), opening paragraph.
@@ -18,6 +18,8 @@ Lemma 15.29.6, [Tag 0621](https://stacks.math.columbia.edu/tag/0621) and
 [Tag 0663](https://stacks.math.columbia.edu/tag/0663), checked 16 December 2026.
 The volume form indexing, equivariant resolution and restriction argument
 are proved here. We resolve the residue field and specialize to the quotient.
+Here Tor is the homology of this explicit Koszul complex. Lean does not compare
+it with Mathlib's derived-functor Tor.
 -/
 
 set_option backward.isDefEq.respectTransparency false
@@ -36,7 +38,8 @@ variable {σ L : Type} [Fintype σ] [DecidableEq σ] {I : Ideal (MvPolynomial σ
 The free terms are given by `free_cochain`, with exactness in `free_exact`
 and `top_exact` and augmentation to the field via `topResidue`.
 Specialization to P/I is the quotient in `ker_reduce` and `reduce_surjective`,
-with differential compatibility `reduce_d`. -/
+with differential compatibility `reduce_d`. This homology is the definition
+of Tor used here; it is not compared with Mathlib's derived-functor Tor. -/
 abbrev Tor (I : Ideal (MvPolynomial σ ℂ)) (i : Fin (Fintype.card σ + 1)) :=
   Homology I (Fintype.card σ - i.val)
 
@@ -153,12 +156,13 @@ theorem restrict_geometricKCharacter :
       ∑ᶠ γ, geometricKCharacter C γ • weightLine E γ :=
   restrict_torEuler E C.positive
 
-/-- The size convention and normalization for the representation class. -/
+/-- The signed monomial of Claim K at matching sizes, and zero otherwise. -/
 def normalizingFactor (μ ν lam : YoungDiagram) : QQt :=
   if lam.size = μ.size + ν.size then macClaimKFactor μ ν lam else 0
 
-/-- The normalized class in the representation ring of the geometric
-symmetry group with the two independent Macdonald parameters adjoined. -/
+/-- The class `torEuler` multiplied by the signed monomial of Claim K, in the
+representation ring of the geometric symmetry group with the two independent
+Macdonald parameters adjoined. -/
 def macdonaldClass (A : TangentCoordinates μ ν lam) :
     QQt ⊗[ℤ] RepRing (coordinateAlgebra A.coneIdeal) :=
   normalizingFactor μ ν lam ⊗ₜ[ℤ] torEuler A.coneIdeal
@@ -198,8 +202,8 @@ theorem extend_sum {R Λ : Type} [CommRing R] {M N : Type*}
 def restrictQt (S : Subgroup (linSymm I)) :=
   extend QQt (restrict (regular_inclusion S)).toAddMonoidHom
 
-/-- Restriction of the normalized full stabilizer class is the equivariant
-Macdonald LR coefficient, expressed in the weight lines of the chosen torus.
+/-- Restriction of `macdonaldClass` is the equivariant Macdonald coefficient,
+expressed in the weight lines of the chosen torus.
 This holds for every triple, including unequal sizes and empty cones. -/
 theorem restrict_macdonaldClass :
     restrictQt T (macdonaldClass A) =

@@ -746,6 +746,18 @@ UnionCorr.MonSymm.specialize_kPoly_invariant
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+UnionCorr.equivariantMacPair_weyl
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.evalEquivariantMacPair_physical
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.ConeTor.restrict_macdonaldClass
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 UnionCorr.normalizedMacPair_eq_chamber
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

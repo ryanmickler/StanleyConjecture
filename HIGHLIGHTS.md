@@ -1930,14 +1930,18 @@ the separate question of generators for the ideal.
 
 ### Weyl invariance in K-theory
 
-For every triple the [equivariant Macdonald LR coefficient](notes/geometric_symmetries/equivariant_macdonald.md)
-is the torus character of the union tangent cone in the tangent space,
-multiplied by the signed monomial of Claim K at matching sizes and zero
-otherwise. Before choosing a torus, `UnionCorr.ConeTor.torEuler` is the
-alternating sum of the finite-dimensional algebraic Tor representations
-of the full stabilizer. Its [restriction to any compatible diagonal subgroup](StanleyConj/UnionMacTorRestriction.lean)
+For every triple the [equivariant Macdonald coefficient](notes/geometric_symmetries/equivariant_macdonald.md)
+$`G_T(q,t,\zeta)`$, a name of ours, is the torus character of the union
+tangent cone in the tangent space, multiplied by the signed monomial of
+Claim K at matching sizes and zero otherwise. Before choosing a torus,
+`UnionCorr.ConeTor.torEuler` is the alternating sum of the
+finite-dimensional algebraic Tor representations of the full stabilizer.
+Lean computes these Tor groups by an explicit Koszul resolution of the
+residue field and does not compare them with Mathlib's Tor. The
+[restriction of `torEuler` to any compatible diagonal subgroup](StanleyConj/UnionMacTorRestriction.lean)
 is the geometric K-character. Theorem `UnionCorr.ConeTor.restrict_macdonaldClass`
-gives the normalized equivariant coefficient after scalar extension.
+multiplies by the signed monomial, extends scalars and gives the
+equivariant Macdonald coefficient.
 The [free resolution](StanleyConj/UnionMacTorResolution.lean) and restriction
 theorems have no admissions and use no reductivity hypothesis.
 
@@ -1947,7 +1951,7 @@ character lattice. Repeated weights are allowed. When the coordinate
 characters generate that lattice, [the normalizer determines the action](StanleyConj/GenGeometricWeylK.lean).
 The [comparison with chart coordinates](StanleyConj/UnionMacEquivariantCone.lean)
 and Weyl invariance have no admissions. Physical specialization recovers
-the integral pairing for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
+the Macdonald coefficient $`G_T(q,t)`$ for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
 This uses the two cited Haiman inputs through Claim K.
 
 [`GenGeometricWeyl.lean`](StanleyConj/GenGeometricWeyl.lean) proves that a monomial symmetry
