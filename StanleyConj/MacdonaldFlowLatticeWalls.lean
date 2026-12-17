@@ -2,11 +2,11 @@ import StanleyConj.MacdonaldFlowLatticeFormula
 import StanleyConj.MacdonaldPhysicalWalls
 
 /-!
-# Wall factorization of the signed lattice sum and of the Macdonald pairing
+# Wall factorization of the signed lattice sum and of the Macdonald coefficient
 
 This module transfers the wall factorization of the operator numerator
 (`MacdonaldFlow.Wall.numerator_factorization`) to the signed lattice sum over the flow
-polytope, to the cleared numerator 𝒩ₛ(T) of a triple, to the integral Macdonald pairing and
+polytope, to the cleared numerator 𝒩ₛ(T) of a triple, to the Macdonald coefficient and
 to the cone class of Claim K.
 
 **Notation.** Work in QQt = ℚ(q, t) with u := t⁻¹ and β := q/t. The flow polytope 𝒫_{n,R,s}
@@ -28,8 +28,8 @@ For a triple T = (μ, ν; λ), take s := μ'₂, the length of the second column
 R := |μ| − ℓ(μ). With the physical nodes of `MacdonaldPhysicalWalls` and the input
 coefficients c_μ (`MacdonaldFlow.inputCoeff P μ`), the signed lattice sum is the cleared
 numerator 𝒩ₛ(T) (`MacdonaldFlow.clearedNumerator P μ ν λ`). The endpoint factor is Eₛ
-(`MacdonaldFlow.endpointFactor ν λ s`), and G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the integral
-Macdonald pairing. Walls, the double star, the window product W and the residual N'(c) are
+(`MacdonaldFlow.endpointFactor ν λ s`), and G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the
+Macdonald coefficient. Walls, the double star, the window product W and the residual N'(c) are
 those of `MacdonaldFlowWalls`.
 
 The triple has Schur support (`MacdonaldFlow.SchurSupported`) if the Littlewood–Richardson
@@ -135,7 +135,7 @@ theorem clearedNumerator_div_windowProduct (P : YoungDiagram → SymFun QQt)
           (Xnode ν lam) (Znode ν lam) i j := by
   rw [clearedNumerator_factorization P hp hw,mul_div_cancel_left₀ _ (physical_window_ne hw _)]
 
-/-- Wall factorization of the integral Macdonald pairing. Let P be a Macdonald family, let μ be
+/-- Wall factorization of the Macdonald coefficient. Let P be a Macdonald family, let μ be
 nonempty, let ν ⊆ λ with |μ| + |ν| = |λ|, let p < s = μ'₂, and let the box (i, j) lie on the
 upper or the lower wall of level p at the physical nodes. Then G_T = Eₛ · W · N'(c_μ), the
 endpoint factor times the window product times the residual. The proof rewrites

@@ -35,7 +35,7 @@ $c^\lambda_{\mu\nu}>1$ for which Conjecture 8.3 has been proved.
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19))
 is a Macdonald form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$
 by $(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that
-the Macdonald pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
+the Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
 polynomials is a polynomial in $\alpha$ and $\gamma$ with nonnegative integer coefficients.
 Its constant term in $\gamma$ is $g_{\mu\nu;\lambda}$. Lean proves the conjecture when
 $\nu=(2,1^k)$, assuming five published theorems
@@ -53,7 +53,7 @@ Knutson–Tao honeycombs, which the guide calls the
 [honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the lower
 hook of each box. Lean proves that the product of the chosen hooks equals
 $g_{\mu\nu;\lambda}$. The same hook choices, with the Macdonald upper hook
-$1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald pairing
+$1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald coefficient
 $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture 8.5,
 which asserts only that such a product exists.
@@ -123,7 +123,7 @@ December 2026.
   of Conjecture 8.5 rests on it.
 * AI found the proof, given in our notes, of
   [the K-theoretic form of Grojnowski's union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem) (Statement F_K),
-  which expresses the Macdonald pairing through a tangent cone. The result is Grojnowski's.
+  which expresses the Macdonald coefficient through a tangent cone. The result is Grojnowski's.
 * The explicit product for Conjecture 8.5
   ([the canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram)) was found
   together with AI, after we suggested Knutson–Tao honeycombs.

@@ -6,7 +6,7 @@ import StanleyConj.WindowDDefs
 
 This module defines the flow polytope 𝒫_{n,R,s} and the finite set of its
 integer points, and proves that 𝒫_{n,R,s} is a compact integral polytope. It is
-the first step of the flow computation of the integral Macdonald pairing
+the first step of the flow computation of the Macdonald coefficient
 G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}. The weights summed over the integer points are
 defined in `MacdonaldFlowPieri` and `MacdonaldFlowWeights`.
 

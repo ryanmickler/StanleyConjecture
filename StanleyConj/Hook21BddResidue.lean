@@ -272,7 +272,7 @@ theorem PieriResidue_holds : PieriResidue :=
   fun _ _ _ _ h hL => sum_chainRatio h hL.1
 
 omit hs in
-/-- Factor the integral Macdonald pairing on a vertical strip in `n ≥ 3` columns.
+/-- Factor the Macdonald coefficient on a vertical strip in `n ≥ 3` columns.
 The physical hooks in `outsideProduct` give the combined exterior and observer
 product, using the first row of each component. The window `PMacF` includes
 both the residual unit `-(t/q)^{-(n-1)}` and the active factor. They must be

@@ -20,7 +20,7 @@ This is the form of Mickler, arXiv:2401.01582 v3, Theorem 1.11 ("Maximal Filling
 Stanley's formulation a cell of `λ` in state `U` takes the lower hook.
 
 `macdonald_maximal_filling_diagram_formula` is the same statement with Macdonald hooks and the
-Macdonald pairing. It is stated here, not proved.
+Macdonald coefficient. It is stated here, not proved.
 
 **Sources.**
 * R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*, Adv. Math. 77 (1989),

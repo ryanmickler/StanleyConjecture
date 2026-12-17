@@ -3,7 +3,7 @@
 Suppose $T=(\mu,\nu;\lambda)$ has Schur coefficient one. The
 [worked examples](examples.md) label boxes using a
 matrix of rational equations. Why should the rank of this matrix know
-anything about a Jack or Macdonald pairing?
+anything about a Jack pairing or a Macdonald coefficient?
 
 The link is a space of **linear relations among row coefficients**.
 Smoothness identifies how many coefficients are independent. The

@@ -7,7 +7,7 @@ Its tangent cone is a linear space of dimension $`2\,|\lambda|`$.
 This gives both conclusions of [Stanley (1989), Conjecture 8.5, equation (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36).
 The norm-cleared Jack pairing has one hook per box of the three diagrams,
 with $|\lambda|$ upper and $|\lambda|$ lower hooks. A single diagram of weight
-zero gives the Jack and Macdonald pairings. The [five Lean proofs](../../StanleyConj/SmoothHornFinal.lean)
+zero gives the Jack pairing and the Macdonald coefficient. The [five Lean proofs](../../StanleyConj/SmoothHornFinal.lean)
 use the [published inputs listed in Highlights](../../HIGHLIGHTS.md#stanleys-conjecture-85).
 Three enter through Statement $F_{K}$ ([proof](../../StanleyConj/UnionFKTheorem.lean)).
 
@@ -54,7 +54,7 @@ Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y
 $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 
 This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L146).
-Off the union the Macdonald pairing vanishes, whereas at $q=t=0$ it
+Off the union the Macdonald coefficient vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)
 using the Horn criterion.
@@ -414,7 +414,7 @@ from the monomial point to a split point of the same size in step 2
 does not require another induction. This proves (S). ∎
 
 **From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L55)
-uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald pairing.
+uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald coefficient.
 The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L257) then gives
 [both clauses of Conjecture 8.5](../../StanleyConj/Conjectures.lean#L84).
 In the [diagram convention](../../StanleyConj/StanleyDiagram.lean#L74), evaluating

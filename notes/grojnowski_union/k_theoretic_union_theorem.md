@@ -190,7 +190,7 @@ Chapters 8–9, and Qin's book (AMS Surveys 228), of which only a review was rea
 
 ## From the theorem to Claim K
 
-Write $`G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}`$ for the Macdonald pairing.
+Write $`G_{T}:=\langle J_\mu\,J_\nu,J_\lambda\rangle_{q,t}`$ for the Macdonald coefficient.
 **Claim K** is the formula for $G_{T}$ at a point of the correspondence,
 
 ```math
@@ -371,7 +371,7 @@ legs zero, so the [norm formula](../../StanleyConj/Macdonald.lean#L69) gives
 j_{(3)}=(1-q^3)(1-q^2t)\,(1-q^2)(1-qt)\,(1-q)(1-t).
 ```
 
-Multiplying by the coefficient cancels $1-q^2t$ and gives exactly the predicted pairing.
+Multiplying by the coefficient cancels $1-q^2t$ and gives exactly the predicted Macdonald coefficient.
 Both the minus sign and the inversion of $t$ matter.
 
 The product of the six additive weights is $6\epsilon_1^3\epsilon_2^2(\epsilon_2-\epsilon_1)$.
@@ -479,7 +479,7 @@ flowchart TD
     J --> K["Union numerator divided by ambient numerator"]
     T --> H["Permutation average and Hall pairing"]
     F["Haiman's monomial fibre formula"] --> H
-    H --> M["Normalized Macdonald pairing"]
+    H --> M["Normalized Macdonald coefficient"]
     K --> C["Geometric coefficient equals top-degree shifted coefficient"]
     M --> C
     U["Empty input gives the unit"] --> C
@@ -511,7 +511,7 @@ flowchart TD
    blocks gives the fibre Frobenius series. Duality evaluates the inputs at $(q^{-1},t)$
    and the output at $(q,t^{-1})$. The
    [Hall calculation](../../StanleyConj/UnionFKHallComparison.lean) supplies the
-   normalization relating that trace to the Macdonald pairing.
+   normalization relating that trace to the Macdonald coefficient.
 4. **Compare at one triple.**
    [`coefK_eq_shiftedLR_of_tor_restriction`](../../StanleyConj/UnionFKDerivedRestriction.lean)
    turns the trace identity into the coefficient equality. If either input is empty,
@@ -556,7 +556,7 @@ gives a smooth principal neighborhood of each regular closed point
 | Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](../../StanleyConj/UnionFKTheorem.lean#L46) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
 | Claim K at every matching triple | [`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
 | Claim K at triples on the correspondence | [`UnionCorr.unionMac`](../../StanleyConj/UnionFKTheorem.lean#L67) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
-| Vanishing of the pairing off the correspondence | [`UnionCorr.offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean#L96) | `StanleyConj.UnionFKOffUnion` | Haiman, Theorems 1 and 2 |
+| Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean#L96) | `StanleyConj.UnionFKOffUnion` | Haiman, Theorems 1 and 2 |
 | Tor character equals the normalized cone restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](../../StanleyConj/UnionFKJetComparison.lean) | `StanleyConj.UnionFKJetComparison` | Haiman, Theorem 1 |
 | The theorem is equivalent to Claim K at every triple | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_at_every_triple_holds`](../../StanleyConj/UnionFKProofs.lean#L433) | `StanleyConj.UnionFKProofs` | none |
 

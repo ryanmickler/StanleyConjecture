@@ -2,7 +2,7 @@ import StanleyConj.MacdonaldFlowStripShift
 import StanleyConj.MacdonaldFlowEndpointIdentity
 
 /-!
-# The shift numerator, the pairing and the tangent cone
+# The shift numerator, the Macdonald coefficient and the tangent cone
 
 The shift numerator N^{shift}_s(T) of a triple T = (μ, ν; λ) is the sum, over the words κ of the
 first-column expansion of μ, of the input coefficient of κ times the shift sum of the cleared product

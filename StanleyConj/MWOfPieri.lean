@@ -6,7 +6,7 @@ import StanleyConj.MacNormFormula
 /-!
 # `matveev_wei_2301_06500v1_thm_1_4_pair_form` and `matveev_wei_2301_06500v1_thm_1_4_psi_monomial_coeff` from the two Pieri formulas
 
-Derives two statements about the Macdonald pairing from Macdonald's two Pieri formulas:
+Derives two statements about the Macdonald coefficient from Macdonald's two Pieri formulas:
 
 * `mwPairForm_of_pieri`: `matveev_wei_2301_06500v1_thm_1_4_pair_form` from Macdonald's vertical and
   horizontal Pieri formulas VI (6.24)(iv), (i). VI (4.9), VI (4.15) for `r = 1` and the norm

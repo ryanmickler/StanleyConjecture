@@ -2,7 +2,7 @@ import StanleyConj.MacPairPolynomial
 import StanleyConj.PieriInduction
 
 /-!
-# Integer coefficients of the integral Macdonald pairing
+# Integrality of the Macdonald coefficient
 
 I. G. Macdonald, [*Symmetric Functions and Hall
 Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf), 2nd ed. (1995), VI

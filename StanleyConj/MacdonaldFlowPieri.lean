@@ -1,9 +1,9 @@
 import StanleyConj.MacdonaldFlowWeights
 
 /-!
-# The Pieri evaluation of the integral Macdonald pairing on the flow polytope
+# The Pieri evaluation of the Macdonald coefficient on the flow polytope
 
-This module writes the integral Macdonald pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} of
+This module writes the Macdonald coefficient G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} of
 every triple T = (μ, ν; λ) as a sum of weights over the integer points of the
 flow polytope (`MacdonaldFlow.macPair_eq_pieri_latticeSum`). The weights are
 sums over chains of Young diagrams from ν to λ given by the Pieri formulas.

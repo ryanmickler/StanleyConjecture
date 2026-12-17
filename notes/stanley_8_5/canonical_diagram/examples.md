@@ -201,7 +201,7 @@ $z_0=0$, and that box contributes L. The recorded output is L above U.
 
 $$ g_{(1),(1);(1,1)}=2\alpha^2,\qquad G_{C}(q,t)=(1-q)^2(1-t)(1-t^2). $$
 
-The two examples have **equal Jack pairings**. Their Macdonald pairings
+The two examples have **equal Jack pairings**. Their Macdonald coefficients
 already differ at $(q,t)=(2,3)$, giving 12 and 16. This is one reason to
 keep track of which pairing a uniqueness statement concerns.
 

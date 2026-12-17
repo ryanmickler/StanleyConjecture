@@ -5,7 +5,7 @@ import StanleyConj.MacdonaldFlowPieri
 # Reduction of the edge and block formula to two identities for each word
 
 This module defines the edge and block formula `MacdonaldFlow.flowPairing` for
-the integral Macdonald pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple
+the Macdonald coefficient G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple
 T = (μ, ν; λ). It reduces the equality of G_T with this formula to two
 identities for each word κ of the first-column expansion of `MacdonaldFlowInput`.
 It also proves that both sides are zero at excess overlap. The two identities are
@@ -212,7 +212,7 @@ theorem word_comparison {k R s : ℕ} {κ : YoungDiagram} (hk : κ.length ≤ s)
     path_cancellation ν lam s κ hk]
 
 open Classical in
-/-- The edge and block formula for the integral Macdonald pairing. For empty μ it
+/-- The edge and block formula for the Macdonald coefficient. For empty μ it
 is j_λ = ⟨J_λ, J_λ⟩ if ν = λ and 0 otherwise. For nonempty μ it is
 E_s · 𝒩_s(T), the endpoint factor times the cleared numerator
 (`MacdonaldFlow.endpointSum`), if |μ| + |ν| = |λ| and ν ⊆ λ, and 0 otherwise.

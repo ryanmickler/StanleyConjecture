@@ -1,7 +1,7 @@
 import StanleyConj.Hook21MacFamily
 
 /-!
-# The integral pairing on a vertical hook strip
+# The Macdonald coefficient on a vertical hook strip
 
 This is §2, equation (3), of our `notes/hook_family/double_pieri.md` at `95456f6`,
 with `k+2` in place of the note's hook size and ordinary hooks `1-q^a t^b`.
@@ -154,7 +154,7 @@ theorem gPM_of_vertical (hs : KTT.IsVerticalStrip μ lam) (hsize : lam.size = μ
   rw [gPM, if_pos hv, sum_rho hn hs hsize
     (fun ρ => vPieriCoeff μ ρ * vPieriCoeff ρ lam)]
 
-/-- Equation (3) for the integral pairing at any vertical `(k+2)`-strip.
+/-- Equation (3) for the Macdonald coefficient at any vertical `(k+2)`-strip.
 The entire subtraction is confined to the bracket. The prefactor consists
 of ordinary physical hooks, including the switches from `stripProduct`. -/
 theorem macPair_vertical {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)

@@ -1001,7 +1001,7 @@ inclusion proves `diagrams_le_of_onUnion` and the vanishing of `corrRestrK`
 if either input fails to fit in the output.
 
 [`UnionFKNested.lean`](../../StanleyConj/UnionFKNested.lean) proves the corresponding vanishing for the Macdonald
-pairing independently. Taking the leading homogeneous part of the shifted
+coefficient independently. Taking the leading homogeneous part of the shifted
 product recovers the integral Macdonald product. By extra vanishing, the
 shifted coefficient is zero when an input lies outside the output. Orthogonality
 then gives zero for the required pairing. Therefore

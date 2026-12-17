@@ -6,10 +6,10 @@
   <a href="lean:SymFun.macC">product of the lower hooks of its boxes</a> gives the
   <a href="lean:SymFun.macJ">integral form</a> J<sub>ρ</sub>(q, t).
   For a triple of partitions T = (μ, ν; λ) we study the
-  <a href="lean:SymFun.macPair">integral Macdonald pairing</a></p>
+  <a href="lean:SymFun.macPair">Macdonald coefficient</a></p>
 <p class="guide-formula">G<sub>T</sub>(q, t) := ⟨J<sub>μ</sub> J<sub>ν</sub>, J<sub>λ</sub>⟩<sub>q,t</sub>.</p>
 <p>Homogeneity makes this zero unless the inputs and output have the same total size,
-  so put N := |μ| + |ν| = |λ|. Two specializations explain why this pairing
+  so put N := |μ| + |ν| = |λ|. Two specializations explain why this coefficient
   addresses Stanley’s questions. At q = t = 0 we get the
   <a href="lean:lrCoeff">Schur coefficient</a> c of the triple, the coefficient of the Schur
   function s<sub>λ</sub> in s<sub>μ</sub>s<sub>ν</sub>. Near q = t = 1, set
@@ -23,7 +23,7 @@
     k ≥ 0 the Jack pairing has nonnegative integer coefficients in α. The proof uses no admitted results.</li>
   <li><a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Ben Dali
     and D’Adderio’s Conjecture 3 for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>. The normalized
-    pairing G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup> has nonnegative integer coefficients
+    Macdonald coefficient G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup> has nonnegative integer coefficients
     in α and γ.</li>
   <li><a href="lean:UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds">Stanley’s
     Conjecture 8.5</a>. If c = 1, the Jack pairing is a product of N upper and N lower hooks,
@@ -39,7 +39,7 @@
 <p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
   in the plane. <a href="#story">How it was found</a> describes the computations with windows,
   symmetries and factorization that led to it. The
-  <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each pairing into an invariant
+  <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each Macdonald coefficient into an invariant
   of a tangent cone of the correspondence. The proofs then divide according to c.
   For c = 1 the correspondence is smooth at the point indexed by T, and its normal weights give
   the single hook product in <a href="#stanley-85">Stanley 8.5</a>. For
@@ -133,7 +133,7 @@
 </section>
 
 <section>
-  <h2 id="geometry">The union correspondence · How do the pairings become tangent-cone calculations?</h2>
+  <h2 id="geometry">The union correspondence · How do the Macdonald coefficients become tangent-cone calculations?</h2>
   <p>A partition specifies a monomial ideal in the plane. The boxes of its diagram index
     the monomials that form a basis of the quotient. Write H<sub>n</sub> for the Hilbert
     scheme of n points in the plane. The <a href="lean:UnionCorr.unionIdeal">union correspondence</a>
@@ -145,7 +145,7 @@
     TC<sub>T</sub> ⊂ V<sub>T</sub> for the tangent cone of 𝔏 there. Each box contributes two
     coordinates to V<sub>T</sub>, whose torus weights correspond to its upper and lower hooks.</p>
 
-  <h3 id="fk">The K-theoretic Grojnowski union theorem · Why is the pairing an invariant of the cone?</h3>
+  <h3 id="fk">The K-theoretic Grojnowski union theorem · Why is the Macdonald coefficient an invariant of the cone?</h3>
   <p>In localized torus-equivariant K-theory, every class on the Hilbert schemes is a
     combination of the classes of the fixed points. <a href="lean:UnionCorr.toSymK">Send</a> the
     class of the fixed point of ρ to J<sub>ρ</sub> times
@@ -156,13 +156,14 @@
     Statement F<sub>K</sub> of our notes, says that this map turns
     <a href="lean:UnionCorr.corrProdK">convolution along 𝔏</a> into multiplication of symmetric
     functions. The result is Grojnowski's: he announced it in cohomology in 1996, and this is
-    its form in equivariant K-theory. Taking one coefficient, the Macdonald pairing is a
-    signed monomial in q and t, determined by the three partitions, times the equivariant
+    its form in equivariant K-theory. Paired with J<sub>λ</sub>, it says that the Macdonald
+    coefficient G<sub>T</sub>(q, t) is a signed monomial in q and t, determined by the three
+    partitions, times the equivariant
     K-polynomial of TC<sub>T</sub> relative to V<sub>T</sub>, evaluated at
     (q, t<sup>−1</sup>). This holds at
     <a href="lean:UnionCorr.unionMacAll">every triple with matching sizes</a>. Off the
     correspondence the cone is empty and
-    <a href="lean:UnionCorr.offUnionVanish">the pairing vanishes</a>.</p>
+    <a href="lean:UnionCorr.offUnionVanish">the Macdonald coefficient vanishes</a>.</p>
   <p>The proof computes one torus character in two ways. Fix a triple and let R<sub>T</sub> be
     the local ring of 𝔏 at I<sub>T</sub>. Take the alternating sum of the torus characters of
     the groups Tor<sub>i</sub>(R<sub>T</sub>, ℂ), the derived fibre of 𝔏 at I<sub>T</sub>.
@@ -193,7 +194,7 @@
     diagonal gives the same answer on both sides. The
     <a href="repo:notes/grojnowski_union/k_theoretic_union_theorem.md">note on the theorem</a>
     explains the two cited inputs. The proof of 8.5 uses this result twice, first to show that
-    I<sub>T</sub> lies on 𝔏 and then to compute the pairing from the linear tangent cone
+    I<sub>T</sub> lies on 𝔏 and then to compute the Macdonald coefficient from the linear tangent cone
     there.</p>
 
   <h3>The Jack comparison · Change the basis before localizing</h3>
@@ -233,10 +234,10 @@
 
   <h3>Reduce the product to a smoothness statement</h3>
   <p>Why must I<sub>T</sub> lie on the union correspondence?
-    <a href="lean:UnionCorr.offUnionVanish">Off the correspondence</a> the Macdonald pairing
+    <a href="lean:UnionCorr.offUnionVanish">Off the correspondence</a> the Macdonald coefficient
     would vanish. Its <a href="lean:UnionCorr.StanleySmooth.macAtZero">value at q = t = 0</a>
     is c = 1. This proves <a href="lean:UnionCorr.StanleySmooth.Horn.onUnion_of_one">membership</a>.</p>
-  <p>The <a href="#fk">K-theoretic Grojnowski union theorem</a> computes the pairing
+  <p>The <a href="#fk">K-theoretic Grojnowski union theorem</a> computes the Macdonald coefficient
     from the tangent cone there. If the point is smooth, the cone is a linear space.
     Its defining linear equations give a product of factors, one for each normal weight.
     The ambient weights occur in complementary pairs indexed by boxes. The tangent space
@@ -315,8 +316,8 @@
   <h3>Remove the monomial and count the hooks</h3>
   <p>The linear cone gives the Macdonald product
     <a href="lean:UnionCorr.StanleySmooth.macPair_eq_monomial_value">up to a signed monomial</a>
-    ±q<sup>i</sup>t<sup>j</sup>. Two properties of the pairing remove the sign and the monomial.</p>
-  <p><strong>Inversion.</strong> Inverting q and t multiplies the pairing by a monomial
+    ±q<sup>i</sup>t<sup>j</sup>. Two properties of the Macdonald coefficient remove the sign and the monomial.</p>
+  <p><strong>Inversion.</strong> Inverting q and t multiplies the coefficient by a monomial
     κ<sub>T</sub> in q and t that depends only on the three partitions. This is the
     <a href="lean:SymFun.macPair_map_inversion">inversion identity</a>, from Macdonald’s
     book, VI (8.5). Inversion also multiplies each hook by a signed monomial, and the monomials
@@ -326,16 +327,16 @@
     two sides
     <a href="lean:UnionCorr.StanleySmooth.monomial_value_count">forces j = −i</a> and makes the
     diagram weight equal to 2i.</p>
-  <p><strong>Value at zero.</strong> The pairing is a polynomial with value c = 1 at q = t = 0,
+  <p><strong>Value at zero.</strong> The coefficient is a polynomial with value c = 1 at q = t = 0,
     and every hook has value 1 there. The remaining monomial is (q/t)<sup>i</sup>. On the line
     q = t it is 1, which forces the positive sign. On the line q = 2t it is 2<sup>i</sup>, which
     <a href="lean:UnionCorr.StanleySmooth.macPair_eq_sign_mul_value_of_monomial">forces i = 0</a>.</p>
   <p><a href="lean:StanleyDiagram.weight">Weight zero</a> means that the two inputs together
-    have as many L hook choices as the output. Evaluating the integral pairing
+    have as many L hook choices as the output. Evaluating the Macdonald coefficient
     <a href="lean:StanleyDiagram.value">reverses the hook choices on the output</a>, so exactly N lower
     and N upper factors occur. Substitute q = 1 + αγ and t = 1 + γ. Divide each hook by 1 − t.
     The upper and lower hooks tend to (a + 1)α + ℓ and aα + ℓ + 1, respectively.
-    The total divisor is γ<sup>2N</sup>, so the <a href="lean:JackLimit.macPair_limit">pairing</a>
+    The total divisor is γ<sup>2N</sup>, so the <a href="lean:JackLimit.macPair_limit">Macdonald coefficient</a>
     and the <a href="lean:JackLimit.value_macHook_limit">hook product</a> specialize at γ = 0.
     We obtain the <a href="lean:UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds">Jack product</a>
     with <a href="lean:UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds">the very same diagram</a>.</p>
@@ -491,7 +492,7 @@
     replaces each J<sub>ρ</sub> by
     <a href="lean:SymFun.bddJ">J<sub>ρ</sub> / (1 − t)<sup>|ρ|</sup></a>.
     For matching sizes it asks for nonnegative integer coefficients in α and γ of the
-    <a href="lean:SymFun.bddPair_eq_macPair_div">normalized pairing</a></p>
+    <a href="lean:SymFun.bddPair_eq_macPair_div">normalized Macdonald coefficient</a></p>
   <p class="guide-formula">G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup>.</p>
   <p>Even polynomiality requires two cancellations.</p>
   <p><strong>Remove negative powers of q and t.</strong> The product of the two inputs
@@ -521,7 +522,7 @@
   <h3 id="linear">What does the Jack pairing determine beyond the constant term?</h3>
   <p>For a matching triple, write g<sub>i</sub> for the coefficient of α<sup>i</sup> in
     the Jack pairing and h<sub>i</sub> for the coefficient of α<sup>i</sup>γ in
-    the normalized Macdonald pairing. Let A<sub>T</sub> be N plus the sum of the arm lengths in
+    the normalized Macdonald coefficient. Let A<sub>T</sub> be N plus the sum of the arm lengths in
     all three diagrams, and B<sub>T</sub> be N plus the sum of the leg lengths. The
     <a href="lean:SymFun.macPair_map_inversion">inversion identity</a> gives</p>
   <p class="guide-formula">G<sub>T</sub>(q, t) = q<sup>A<sub>T</sub></sup>t<sup>B<sub>T</sub></sup>
@@ -547,7 +548,7 @@
     <a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Macdonald hook theorem</a>
     proves Conjecture 3 for all μ, λ and k ≥ 0. By <a href="lean:UnionCorr.Zeta.bddNonneg_hook21_first">commutativity</a>
     either input may be the hook. When <a href="lean:UnionCorr.StanleySmooth.bddNonneg_of_lrCoeff_zero_or_one">c is zero or one</a>,
-    the pairing vanishes or is a single diagram product. Each hook divided by 1 − t
+    the Macdonald coefficient vanishes or is a single diagram product. Each hook divided by 1 − t
     has nonnegative coefficients after substitution. Indeed, for nonnegative integers
     a and b, put D<sub>a,b</sub> := (1 − q<sup>a</sup>t<sup>b</sup>)/(1 − t).
     Split the numerator at q<sup>a</sup> to obtain two geometric sums.</p>

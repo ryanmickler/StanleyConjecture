@@ -88,7 +88,7 @@ theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
 
 /-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
 `μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
-term in `γ` of the normalized Macdonald pairing. The independent Jack proof uses the
+term in `γ` of the normalized Macdonald coefficient. The independent Jack proof uses the
 admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
 four cases use double Pieri without admissions. -/
 theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :

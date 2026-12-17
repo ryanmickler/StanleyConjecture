@@ -209,7 +209,7 @@ accepts the equivalent hypothesis that exactly one LR tableau has shape
 $\lambda/\mu$ and content $\nu$. The
 [conclusion `Common`](../../../StanleyConj/HoneycombDiagram.lean) says that
 the physical diagram has weight zero and gives the norm-cleared Jack
-and Macdonald pairings. All declarations below are in
+pairing and the Macdonald coefficient. All declarations below are in
 `UnionCorr.StanleySmooth.Honeycomb`.
 
 Import `StanleyConj.HoneycombCuts` to use the rule from a given

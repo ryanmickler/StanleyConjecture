@@ -187,7 +187,7 @@ private theorem cutoff_count (D : StanleyDiagram μ ν lam) (p : ℕ × ℕ)
   split_ifs <;> omega
 
 /-- The polynomial recipe gives the upper counts whenever the diagram realizes
-the Macdonald pairing. Existence of such a diagram suffices for the extraction. -/
+the Macdonald coefficient. Existence of such a diagram suffices for the extraction. -/
 private theorem upperFromTriple_eq {P : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) (D : StanleyDiagram μ ν lam)
     (hD : macPair macQ macT P μ ν lam = value (macHook macQ macT) D) (p : ℕ × ℕ) :
@@ -248,7 +248,7 @@ private theorem value_by_arm_leg (D : StanleyDiagram μ ν lam) :
   obtain ⟨hp, hs⟩ := (Finset.mem_filter.mp hb).2
   rw [hp, hs]
 
-/-- At Schur multiplicity one, a diagram gives the Macdonald pairing exactly when
+/-- At Schur multiplicity one, a diagram gives the Macdonald coefficient exactly when
 the number of each kind of hook equals the count calculated from the three shapes.
 The reverse implication uses the existence theorem from smoothness. -/
 theorem macPair_eq_value_iff_armLegCount {P : YoungDiagram → SymFun QQt}

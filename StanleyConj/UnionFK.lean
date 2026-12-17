@@ -29,7 +29,7 @@ Appendix C (commit `a0b4982`, 9 December 2026). Write `N = |λ| = |μ| + |ν|`.
 ## Equivalent formulations
 
 Proposition C.2 passes from arbitrary classes (i) to the coefficients
-of `J_μ J_ν` (ii) and then to the norm-cleared pairing at every matching
+of `J_μ J_ν` (ii) and then to the Macdonald coefficient at every matching
 triple (iii), called `UnionMacAll`. The last form combines `UnionMac`
 on the correspondence with `OffUnionVanish` elsewhere. See
 `UnionFKProofs.lean` for the equivalences and `FKProofs.coefK` for the

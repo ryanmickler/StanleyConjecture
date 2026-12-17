@@ -250,7 +250,7 @@ theorem val_prod_macUpperUnit (σ : YoungDiagram) :
 
 /-! ## `mw_rule` -/
 
-/-- **The rule for the Macdonald pairing** (note §10.3). Under `matveev_wei_2301_06500v1_thm_1_4_pair_form` (the pair form of
+/-- **The rule for the Macdonald coefficient** (note §10.3). Under `matveev_wei_2301_06500v1_thm_1_4_pair_form` (the pair form of
 Matveev–Wei's Theorem 1.4, `MWRule.lean`, proved as `matveev_wei_2301_06500v1_thm_1_4_pair_form_holds` in
 `MacPieriHolds.lean`), for a Macdonald family `P` and the columns `Y` of a
 semistandard tableau that satisfy the column condition, with `λ_j = μ_j + χ_j(Y)`, `ν_r` the

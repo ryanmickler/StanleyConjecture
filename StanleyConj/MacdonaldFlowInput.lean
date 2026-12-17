@@ -7,7 +7,7 @@ import StanleyConj.WindowDDefs
 
 This module writes (−1)^{|μ|} J_μ as a finite linear combination of products of
 one elementary symmetric function with a product of at most μ′₂ functions g_m.
-This is the first step of the computation of the integral Macdonald pairing
+This is the first step of the computation of the Macdonald coefficient
 G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}: the flow graph has one block of intermediate vertices
 for each factor g_m, and the coefficients of this expansion are the input
 weights of the flow sums (`MacdonaldFlow.inputCoeff`). The expansion depends

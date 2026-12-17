@@ -216,7 +216,7 @@ semistandard tableau of shape `ν` and content `λ - μ` that satisfy the column
 row gaps `μ_j - μ_{j+1} ≥ N j (j+1)`,
 `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c'_λ · ψ · Π_{j<k} Π_{x<N j k} b(λ_j - λ_k + x, k - j) /
 b(μ_j - μ_k - 1 - x, k - j - 1)`, with `b = macB`, `ψ = psiBlocks macB` and the product `pairProd`.
-This is not the printed formula (1.4). It is the statement for the pairing `macPair`, which is
+This is not the printed formula (1.4). It is the statement for the Macdonald coefficient `macPair`, which is
 `c_μ c_ν c'_λ` times the coefficient of `P_λ` in `P_μ P_ν`, with the first factor of (1.4) written
 as `psiBlocks` and the product of (1.4) rewritten as `pairProd` (note §10.4, Step 1). The row gaps
 are an added hypothesis: the printed theorem also covers the triples with a small row gap, where

@@ -89,7 +89,7 @@ theorem shiftedLR_eq_zero_of_not_onUnion {Js : YoungDiagram → SymFun QQt}
     rw [U.torEuler_of_not_onUnion hoff, hc, map_zero]
   exact he.symm.trans (coefK_eq_zero_iff.mpr hc)
 
-/-- The Macdonald pairing vanishes at every matching-size triple outside
+/-- The Macdonald coefficient vanishes at every matching-size triple outside
 the union correspondence. This proves the off-union assertion of
 Appendix F, Corollary F.3, from the ordered resolution and Haiman's fibre
 character formula, independently of the on-union comparison. -/

@@ -128,7 +128,7 @@ equation and bounds the degree-one multiplicities. The
 coordinates are an enumeration of this multiset (`enumerate`), and
 `presentation_of_bound` gives the ideal and the isomorphism. The proof uses
 no specialization at the Schur point, no comparison with the Macdonald
-pairing and no hypothesis on a resolution. -/
+coefficient and no hypothesis on a resolution. -/
 theorem nonempty_presentation_of_onUnion (hm : 0 < μ.size) (hn : 0 < ν.size)
     (hle : ν ≤ lam) (hs : μ.size + ν.size = lam.size) (hu : OnUnion μ ν lam) :
     Nonempty (Presentation μ ν lam) := by

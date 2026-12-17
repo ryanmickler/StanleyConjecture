@@ -461,7 +461,7 @@ theorem ambientIdentity_of_resolution {A : Presentation μ ν lam} {F : FreeTerm
 endpoint factor (`endpointSum`) equals E_s · m_μ · K_{𝒱_s}(TC_T). This
 rewrite needs no hypothesis on P. For a Macdonald family, nonempty μ,
 |μ| + |ν| = |λ| and ν ⊆ λ, `MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`
-identifies this lattice sum with the pairing G_T. -/
+identifies this lattice sum with the Macdonald coefficient G_T. -/
 theorem AmbientIdentity.endpointSum_eq {A : Presentation μ ν lam}
     {P : YoungDiagram → SymFun QQt} (h : AmbientIdentity A P) :
     endpointSum P μ ν lam =
@@ -511,7 +511,7 @@ def FlowResolutionConjecture : Prop :=
 
 /-- The flow resolution conjecture implies the ambient theorem: sum the fibre
 identities and apply `ambientIdentity_of_resolution`. This implication
-uses no comparison with the Macdonald pairing. The ambient theorem is also
+uses no comparison with the Macdonald coefficient. The ambient theorem is also
 proved without this hypothesis, as `ambientSpaceTheorem_holds`. -/
 theorem ambientSpaceTheorem_of_flowResolutionConjecture
     (h : FlowResolutionConjecture) : AmbientSpaceTheorem := by

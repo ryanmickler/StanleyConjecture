@@ -2,13 +2,13 @@ import StanleyConj.MacPairPolynomial
 import StanleyConj.MacStanleyC1
 
 /-!
-# The normalized Macdonald pairing and its Jack specialization
+# The normalized Macdonald coefficient and its Jack specialization
 
 H. Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for Macdonald
 polynomials*, [arXiv:2404.03904v2](https://arxiv.org/abs/2404.03904v2), §5.1, equations
 (35)–(36), p. 18, substitutes `q = 1 + αγ` and `t = 1 + γ` and divides each `J_ρ` by
 `(1-t)^|ρ|`. Conjecture 3, p. 19, asks for nonnegative integer coefficients of the resulting
-pairing. Here we prove polynomiality over `ℚ` for all triples.
+normalized Macdonald coefficient. Here we prove polynomiality over `ℚ` for all triples.
 
 In matching degree `N` the ordinary pairing belongs to `ℚ[α][γ]` after substitution. The Jack
 limit makes its first `2N` coefficients in `γ` vanish. Dividing by `γ^(2N)` gives the required
@@ -45,7 +45,7 @@ private theorem bddSeries_coeff (p : B) (n : ℕ) :
   change (((p.map _ : Polynomial K) : PowerSeries K) : L).coeff n = _
   rw [LaurentSeries.coeff_coe_powerSeries, Polynomial.coeff_coe, Polynomial.coeff_map]
 
-/-- The series expansion of the ordinary pairing uses the same substitution
+/-- The series expansion of the Macdonald coefficient uses the same substitution
 as the Jack limit. -/
 private theorem bddSeries_expand : bddSeries.comp expandBdd = specPoly := by
   apply MvPolynomial.ringHom_ext
@@ -144,7 +144,7 @@ end JackLimit
 
 namespace SymFun
 
-/-- Dividing each integral form by `(1-t)^|ρ|` divides the whole pairing by
+/-- Dividing each integral form by `(1-t)^|ρ|` divides the whole Macdonald coefficient by
 `(1-t)^(|μ|+|ν|+|λ|)`, by bilinearity. This holds for every family. -/
 theorem bddPair_eq_macPair_div {F : Type*} [Field F] (q t : F) (P : YoungDiagram → SymFun F)
     (μ ν lam : YoungDiagram) : bddPair q t P μ ν lam =
@@ -156,7 +156,7 @@ theorem bddPair_eq_macPair_div {F : Type*} [Field F] (q t : F) (P : YoungDiagram
 
 open JackLimit
 
-/-- For every triple and any monic Macdonald and Jack families, the normalized pairing
+/-- For every triple and any monic Macdonald and Jack families, the normalized Macdonald coefficient
 has a representative `f ∈ ℚ[α,γ]` with `f(α,0) = ⟨J_μ J_ν, J_λ⟩_α`. When `N = |μ|+|ν| = |λ|`,
 the Jack limit gives divisibility of `G(1+αγ,1+γ)` by `γ^(2N)` and identifies the constant
 term of the quotient. Mismatched sizes give zero. The coefficient signs are a separate claim.
@@ -193,7 +193,7 @@ theorem bddPair_polynomial_with_jack_specialization
       RingHom.congr_fun bddBivariate_at_zero f]
     simpa only [← hr, ← hf, res, Nat.cast_zero] using (bddSeries_coeff f 0).symm
 
-/-- For every Macdonald family and every triple of partitions the normalized pairing belongs
+/-- For every Macdonald family and every triple of partitions the normalized Macdonald coefficient belongs
 to `ℚ[α,γ]`, with `α = (1-q)/(1-t)` and `γ = t-1`. This proves rational polynomiality in H.
 Ben Dali and M. D'Adderio, *Macdonald characters from a new formula for Macdonald
 polynomials*, [arXiv:2404.03904v2](https://arxiv.org/abs/2404.03904v2), Conjecture 3, p. 19.
@@ -205,7 +205,7 @@ theorem bddPair_is_polynomial {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonal
   exact ⟨f, hf⟩
 
 /-- For every Jack family and every partition triple the integral Jack pairing lies in `ℚ[α]`.
-It is the constant coefficient in `γ` of the normalized Macdonald pairing. The stronger
+It is the constant coefficient in `γ` of the normalized Macdonald coefficient. The stronger
 integrality result `jackPair_integral` is proved separately in `JackIntegrality`. -/
 theorem jackPair_is_polynomial {P : YoungDiagram → SymFun K} (hP : IsJackP jackAlpha P)
     (μ ν lam : YoungDiagram) :

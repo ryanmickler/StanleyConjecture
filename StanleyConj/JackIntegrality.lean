@@ -140,7 +140,7 @@ theorem macdonald1995_vi_remark_10_33_jackPair_integral_of_augmented (hP : IsJac
 
 I. G. Macdonald, [*Symmetric Functions and Hall
 Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf), 2nd ed. (1995), VI
-§10, Example 2(d), p. 384, uses the Macdonald pairing in matching degree. Here
+§10, Example 2(d), p. 384, uses the Macdonald coefficient in matching degree. Here
 `macPair_integral` supplies integrality directly. When `|μ| + |ν| = |λ|`, the Jack pairing is
 the coefficient of `γ^(2|λ|)` after substituting `q = 1 + αγ`, `t = 1 + γ`. Otherwise it
 vanishes by homogeneity. -/

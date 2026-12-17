@@ -55,8 +55,8 @@ theorem coefK_eq_shiftedLR {Js : YoungDiagram → SymFun QQt} (hJs : IsShiftedMa
 
 /-- Claim K at every matching triple, with no incidence hypothesis
 (`union_correspondence_note.tex`, Corollary F.3, commit `a0b4982`).
-Multiplying the coefficient by the output norm recovers the integral
-Macdonald pairing. Clearing the ambient factor gives the cone formula. -/
+Multiplying the coefficient by the output norm recovers the
+Macdonald coefficient. Clearing the ambient factor gives the cone formula. -/
 theorem unionMacAll : UnionMacAll := by
   intro P hP μ ν lam hs
   obtain ⟨Js, hJs⟩ := exists_isShiftedMacJ
@@ -65,7 +65,7 @@ theorem unionMacAll : UnionMacAll := by
   exact FKProofs.coefK_mul hs (tangentSpaceKNonzero_of_kPoly tangentSpaceKPoly μ ν lam hs)
 
 /-- Claim K on the union correspondence (equation (2.2) of the note).
-Restricting `unionMacAll` to the incidence locus keeps the same pairing
+Restricting `unionMacAll` to the incidence locus keeps the same Macdonald coefficient
 and tangent-cone normalization at `(u,v) = (q,t⁻¹)`. -/
 theorem unionMac : UnionMac :=
   fun P hP μ ν lam hs _ => unionMacAll P hP μ ν lam hs

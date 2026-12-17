@@ -2,7 +2,7 @@ import StanleyConj.UnionFKCharacterComparison
 import StanleyConj.UnionFibreHallPairing
 
 /-!
-# The Macdonald pairing in the dual-kernel trace
+# The Macdonald coefficient in the dual-kernel trace
 
 The Frobenius descriptions of the input and output fibres use inverse torus
 parameters. In the Hall pairing, Haiman's formula (3) for the two modified
@@ -116,7 +116,7 @@ theorem outputFibre_eq_modified_of_inverse_fibre (φ : QQt →+* ℂ) (ι : QQt 
 
 /-- For a matching-size triple, identifying its three fibre series with
 the modified functions gives the fixed dual complex's Euler trace as the
-Macdonald pairing times its three normalization factors. The hypotheses
+Macdonald coefficient times its three normalization factors. The hypotheses
 concern only these three fibres, so the formula applies degree by degree. -/
 theorem fixedUnionEulerValue_eq_macPair_of_fibre (φ : QQt →+* ℂ)
     {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)

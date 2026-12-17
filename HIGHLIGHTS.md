@@ -103,7 +103,7 @@ $`g_{\mu\nu;\lambda}=[D]_\alpha`$ (Mickler, *The Stanley Conjecture Revisited*,
 [arXiv:2401.01582v3, Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3);
 *Revisited* below).
 
-The Macdonald version uses the integral Macdonald polynomials, the integral pairing
+The Macdonald version uses the integral Macdonald polynomials, the Macdonald coefficient
 $G_{T}=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$, the upper hook $1-q^{a+1}t^{\ell}$ and
 the lower hook $1-q^{a}t^{\ell+1}$. Here the weight condition is automatic. If
 $G_{T}=[D]_{q,t}$, then $D$ has weight zero
@@ -112,8 +112,8 @@ $G_{T}=[D]_{q,t}$, then $D$ has weight zero
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19)).
 Divide each integral Macdonald polynomial $J_\rho$ by $(1-t)^{|\rho|}$, as in their (35)–(36), and set
-$q=1+\alpha\gamma$ and $t=1+\gamma$. The pairing of the normalized polynomials, the
-normalized Macdonald pairing, is a polynomial in $\alpha$ and $\gamma$ with nonnegative
+$q=1+\alpha\gamma$ and $t=1+\gamma$. The same coefficient for the normalized polynomials, the
+normalized Macdonald coefficient, is a polynomial in $\alpha$ and $\gamma$ with nonnegative
 integer coefficients. Its constant term in $\gamma$ is the Jack pairing, so the
 conjecture implies Conjecture 8.3.
 
@@ -222,7 +222,7 @@ which is open.
 
 **The flow polytope.** On 12 and 13 December 2026, the lattice-point kernel that Mickler's
 manuscript uses for ν = (2,1^k) led to a polytope for every triple. A signed sum over its
-lattice points gives every Macdonald pairing, and up to a monomial the same sum is the
+lattice points gives every Macdonald coefficient, and up to a monomial the same sum is the
 K-polynomial of the tangent cone. So the polytope gives a combinatorial route to the geometry of the union correspondence
 ([the flow polytope of a triple](#the-flow-polytope-of-a-triple)).
 
@@ -251,9 +251,9 @@ $\rho'$ for the transpose of $\rho$. Matching the fixed point of each partition 
 $`(-1)^{|\rho|}q^{-n(\rho')}t^{-|\rho|}J_\rho`$ turns convolution along $𝔏$ into
 multiplication of symmetric functions. This is Grojnowski's union theorem in equivariant
 K-theory, and the result is his ([below](#the-k-theoretic-grojnowski-union-theorem)). It makes
-the pairings invariants of the cone. The equivariant
+the Macdonald coefficients invariants of the cone. The equivariant
 K-polynomial of the cone, the numerator of the torus-graded Hilbert series of its
-coordinate ring, gives the Macdonald pairing,
+coordinate ring, gives the Macdonald coefficient,
 
 ```math
 G_T(q,t) = (-1)^N q^{n(\mu')+n(\nu')}\, t^{n(\lambda)+N}\, 𝒦_{V_T}(\mathrm{TC}_T)(q,t^{-1}),
@@ -293,7 +293,7 @@ geometric case of the proof for $\nu=(2,1^k)$ to the positivity of a multidegree
 
 In the [Lean statements](StanleyConj/UnionConjectures.lean), the cone invariants are computed
 in the ambient chart coordinate space rather than in $V_{T}$. The Jack pairing side therefore
-includes the multidegree of $V_{T}$ in that space, and the Macdonald pairing side includes its
+includes the multidegree of $V_{T}$ in that space, and the Macdonald coefficient side includes its
 K-polynomial.
 
 **Geometric KTT factorization.** In October we conjectured a geometric form of KTT
@@ -422,7 +422,7 @@ and the [affine calculations](notes/grojnowski_union/affine_calculations.md) giv
 | Equality of the two coefficients of step 1 | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
 | Claim K at every triple with $`\lvert\mu\rvert+\lvert\nu\rvert=\lvert\lambda\rvert`$, on or off the correspondence | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean#L57) | Haiman, Theorems 1 and 2 |
 | Claim K at triples on the correspondence | [`UnionCorr.unionMac`](StanleyConj/UnionFKTheorem.lean#L67) | Haiman, Theorems 1 and 2 |
-| Vanishing of the Macdonald pairing off the correspondence | [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean#L96) | Haiman, Theorems 1 and 2 |
+| Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean#L96) | Haiman, Theorems 1 and 2 |
 | Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
 
 Both transitive admissions are results of Haiman.
@@ -532,7 +532,7 @@ The [theorem](StanleyConj/Hook21Combined.lean#L37)
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
 uses the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family) only for vertical
 strips in at least three columns, where $c_{T}\ge 2$. There the Macdonald proof shows that
-the normalized Macdonald pairing lies in $ℕ[\alpha,\gamma]$. Its constant term in
+the normalized Macdonald coefficient lies in $ℕ[\alpha,\gamma]$. Its constant term in
 $\gamma$ is the integral Jack pairing, which therefore has nonnegative integer coefficients
 ([`SymFun.jack_nonneg_of_bdd`](StanleyConj/BddJackSpecialization.lean)).
 In the other four cases, listed under [Five skew shapes](#five-skew-shapes), the Jack double
@@ -614,7 +614,7 @@ pp. 1–2). Proposition 2.5 there gives the double Pieri formula.
 **Proved, up to five cited results.** For any triple with Schur coefficient one, the
 integral Jack pairing factors into one hook per box of the three diagrams. Exactly
 $|\lambda|$ hooks are upper and $|\lambda|$ are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
-also give a single weight-zero diagram for the Jack and Macdonald pairings. The proof is
+also give a single weight-zero diagram for the Jack pairing and the Macdonald coefficient. The proof is
 constructive: the honeycomb rule defines the diagram from the three partitions alone
 ([the canonical Stanley diagram](#the-canonical-stanley-diagram)). This is stronger than
 Conjecture 8.5, which asserts only that such a product exists.
@@ -624,9 +624,9 @@ The theorems are in the namespace `UnionCorr.StanleySmooth`. Import
 | Result | Lean declaration |
 | --- | --- |
 | Statement (S): the union correspondence is smooth at the monomial point of every triple with Schur coefficient one | [`statementS_holds`](StanleyConj/SmoothHornFinal.lean#L29) |
-| The integral Macdonald pairing of such a triple is the value of a Stanley diagram | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
+| The Macdonald coefficient of such a triple is the value of a Stanley diagram | [`macdonald_c1_diagram_value_exists_holds`](StanleyConj/SmoothHornFinal.lean#L36) |
 | [Stanley, Conjecture 8.5, (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36), with both hook counts | [`stanley1989_conj_8_5_c1_hook_product_holds`](StanleyConj/SmoothHornFinal.lean#L45) |
-| One weight-zero diagram gives both the Jack and the Macdonald pairing | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
+| One weight-zero diagram gives both the Jack pairing and the Macdonald coefficient | [`stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L51) |
 | [Mickler, *The Stanley conjecture revisited*, v3, Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3) | [`mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds`](StanleyConj/SmoothHornFinal.lean#L60) |
 | The canonical diagram $D_{T}$, defined by the honeycomb rule, gives both pairings | [`Honeycomb.honeycomb_formula`](StanleyConj/HoneycombProduct.lean#L162) |
 
@@ -672,7 +672,7 @@ and its dimension is half that of $V_{T}$, here $2N$.
    diagram $`D`$.
 4. **Sign, monomial and weight.** The K-theoretic Grojnowski union theorem and steps 1–3 give
    $`G_{T}=\eta\,q^{i}t^{j}[D]`$ with $`\eta=\pm1`$ and integers $`i`$ and $`j`$. Two
-   properties of the pairing remove the sign and the monomial.
+   properties of the Macdonald coefficient remove the sign and the monomial.
    * *Inversion.* Inverting $`q`$ and $`t`$ multiplies $`G_{T}`$ by a monomial $`\kappa_{T}`$
      that depends only on the partitions (I. G. Macdonald, *Symmetric Functions and Hall
      Polynomials*, 2nd ed., VI (8.5), p. 353). It multiplies $`[D]`$ by
@@ -787,7 +787,7 @@ Definition 2.6, p. 3, and Example 8.1, pp. 50–51). In the diagram the inputs h
 hook choices U and UL. The output has UU in its bottom row and L above. The diagram has weight
 zero because the inputs and the output each have one L.
 
-For the integral pairing, reverse the hook choices on the output. The picture shows the
+For the Macdonald coefficient, reverse the hook choices on the output. The picture shows the
 **factors after this reversal**. Each arrow gives the Jack limit of one
 Macdonald hook divided by $1-t$.
 
@@ -796,7 +796,7 @@ Macdonald hook divided by $1-t$.
 For a box with arm $a$ and leg $\ell$, the upper Macdonald hook is
 $1-q^{a+1}t^\ell$ and the lower one is $1-q^a t^{\ell+1}$.
 For example, the bottom-left output cell has $a=\ell=1$. Its lower hook
-is $1-qt^2$. Multiplication over all six cells gives the integral pairing
+is $1-qt^2$. Multiplication over all six cells gives the Macdonald coefficient
 
 $$ G_{T}(q,t) := \langle J_{(1)}\cdot J_{(2)},J_{(2,1)}\rangle_{q,t} = (1-q)^2(1-t)^2(1-q^2)(1-qt^2). $$
 
@@ -889,7 +889,7 @@ $$ n_L(a,\ell)=\dim_{ℚ}E_{T}(a,\ell)-\dim_{ℚ}H_{T}(a,\ell). $$
 Reverse the hook choices on the output to obtain $D_{T}$. The [diagram](StanleyConj/HoneycombCuts.lean#L136)
 is independent of the cuts and padding. Permuting the hook choices of the product
 within each arm and leg class gives [all common diagrams](StanleyConj/HoneycombCuts.lean#L158),
-the weight-zero diagrams whose values are both the Jack and the Macdonald pairing.
+the weight-zero diagrams whose values are both the Jack pairing and the Macdonald coefficient.
 The rule requires no further Littlewood–Richardson coefficients.
 
 **[Example](notes/stanley_8_5/canonical_diagram/examples.md#3-two-equal-rows).**
@@ -911,7 +911,7 @@ $$ \langle J_{(2,1)}^2,J_{(3,3)}\rangle_\alpha=12\alpha^4(\alpha+2)^2(2\alpha+1)
 
 **Proof dependencies.** The [count formula](notes/stanley_8_5/canonical_diagram/arm_leg_counts.md)
 gives the number of lower hooks in each arm and leg class from the three partitions. Lean
-proves without admissions that every diagram whose value is the Macdonald pairing has these
+proves without admissions that every diagram whose value is the Macdonald coefficient has these
 counts ([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)). Using
 the five cited inputs, [`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
 proves that some diagram has these counts, and that the weight-zero common diagrams are
@@ -946,7 +946,7 @@ rule has a written proof and no Lean proof.
 ### Macdonald nonnegativity for the hook family
 
 **Proved, up to five cited results.** For every $\mu$, $\lambda$ and $k\ge 0$, the
-normalized Macdonald pairing with input $\nu=(2,1^k)$ is a polynomial with nonnegative
+normalized Macdonald coefficient with input $\nu=(2,1^k)$ is a polynomial with nonnegative
 integer coefficients in $\alpha$ and $\gamma$. This is Ben Dali and D'Adderio's Conjecture 3
 ([the conjectures](#the-conjectures)) for this family. The
 [family theorem](StanleyConj/Hook21BddTarget.lean#L77)
@@ -954,7 +954,7 @@ integer coefficients in $\alpha$ and $\gamma$. This is Ben Dali and D'Adderio's 
 covers all outputs, and its [input exchange](StanleyConj/Hook21BddTarget.lean#L83) lets
 either input be $(2,1^k)$.
 
-The normalization divides the pairing by $(1-t)^{2N}$, where $N=|\lambda|$. For integers
+The normalization divides the Macdonald coefficient by $(1-t)^{2N}$, where $N=|\lambda|$. For integers
 $a,b\ge 0$, not both zero,
 
 $$ \frac{q^{a}t^{b}-1}{t-1}=\frac{(1+\alpha\gamma)^{a}(1+\gamma)^{b}-1}{\gamma}\in ℕ[\alpha,\gamma]. $$
@@ -965,7 +965,7 @@ with nonnegative exponents times $2N$ binomials $q^{a}t^{b}-1$ of this kind. The
 $c=c^\lambda_{\mu\nu}$. The [comparison by shape](notes/hook_family/examples.md#one-case-split-two-proofs)
 places each case alongside its Jack proof.
 
-**Schur coefficient zero or one.** If $c=0$ the pairing vanishes. If $c=1$, the Macdonald
+**Schur coefficient zero or one.** If $c=0$ the Macdonald coefficient vanishes. If $c=1$, the Macdonald
 form of [Conjecture 8.5](#stanleys-conjecture-85) gives $G_{T}=[D]_{q,t}$, a product of $2N$
 Macdonald hooks ([`BddSmallMultiplicity.lean`](StanleyConj/BddSmallMultiplicity.lean)).
 This case uses the five cited inputs of Conjecture 8.5.
@@ -1002,7 +1002,7 @@ Put $m=n-1$.
    $`(-1)^m`$. Their monomials make all the exponents of $`q^{A}t^{B}`$ nonnegative
    ([`cone_term`](StanleyConj/Hook21BddFan.lean#L115)).
 6. **Count.** Each term of $`G_{T}`$ is now a monomial with nonnegative exponents times
-   $`(2N-n^2-1)+(n^2+1)=2N`$ binomials, so the normalized pairing lies in
+   $`(2N-n^2-1)+(n^2+1)=2N`$ binomials, so the normalized Macdonald coefficient lies in
    $`ℕ[\alpha,\gamma]`$ ([`ConeSum.nonneg`](StanleyConj/Hook21BddFan.lean#L178)).
 
 **Where the cones come from.** The labels are the coordinate characters of a slice of the
@@ -1041,7 +1041,7 @@ polynomials: the product of stratum classes and the translated Jack fixed-point 
 ## The flow polytope of a triple
 
 Let $T=(\mu,\nu;\lambda)$ be a triple with μ nonempty, ν ⊆ λ and |λ| = |μ| + |ν|. The
-integral Macdonald pairing $`G_{T}`$ is a product of binomials in q and t times a signed sum
+Macdonald coefficient $`G_{T}`$ is a product of binomials in q and t times a signed sum
 over the lattice points of a polytope $`𝒫_{n,R,s}`$. The polytope depends only on three
 numbers read off the triple, so every triple with the same three numbers uses the same
 polytope. The rest of the triple enters separately. The first input μ determines the signed
@@ -1055,7 +1055,7 @@ connects the Macdonald difference operators with the geometry of
 [the union correspondence](#the-geometry-the-union-correspondence).
 
 ```text
-                       Macdonald pairing G_T
+                     Macdonald coefficient G_T
                         ↗                  ↖
           endpoint factor                  Claim K
                     ↗                          ↖
@@ -1168,7 +1168,7 @@ of the cone in $`𝒱_s`$. Lean proves the ambient theorem. For the same triples
 one graded presentation of $`\mathrm{TC}_{T}`$ in $`𝒱_s`$ in which this identity, Claim K and
 $`G_{T}=E_s\,𝒩_s(T)`$ hold together. Both results use Claim K, so they are proved up to the
 two cited theorems of Haiman.
-[Three ways to compute a Macdonald pairing](notes/inprogress/macdonald_flow_polytope/three_computations.md)
+[Three ways to compute a Macdonald coefficient](notes/inprogress/macdonald_flow_polytope/three_computations.md)
 follows the staircase triple through all three computations, where the cone is the cone
 over Gr(3,6).
 
@@ -1213,7 +1213,7 @@ the proofs.
 | --- | --- |
 | The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
 | Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
-| Pairing as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
+| The Macdonald coefficient as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | Factorization on the walls | [`MacdonaldFlow.Wall.latticeSum_factorization`](StanleyConj/MacdonaldFlowLatticeWalls.lean) |
 | Ambient theorem, with Claim K | [`MacdonaldFlow.Cone.ambientSpaceTheorem_holds`](StanleyConj/MacdonaldFlowAmbient.lean) |
@@ -1236,7 +1236,7 @@ Conjectures from our papers and related work:
   admitted results; [three-column symmetry](#three-column-symmetry)).
 * *Hidden Structure*: the congruences between coefficients of pivot-related triples,
   proved in *Congruences*. Lean proves the Macdonald congruences of *Congruences*,
-  Theorem 2, with no admitted results, and deduces them for the ordinary integral pairings
+  Theorem 2, with no admitted results, and deduces them for the ordinary Macdonald coefficients
   (`MacCongruence.macPair_pivot`;
   [the congruences](#macdonald-laurent-and-pivot-congruences)).
 * Alexandersson and Féray, *A positivity conjecture on the structure constants of shifted
@@ -1320,7 +1320,7 @@ cancelling the common input powers of $t$ gives
 
 $$ t^{-4}G_{321}\equiv t^{-7}G_{2211}\pmod{1-q^2t^3}. $$
 
-Lean derives the [ordinary pairing congruence](StanleyConj/UnionMacWalls.lean#L108)
+Lean derives the [congruence of the ordinary Macdonald coefficients](StanleyConj/UnionMacWalls.lean#L108)
 from the shifted theorem for triples with $|\mu|+|\nu|=|\lambda|$. For Jack,
 [Mickler, *Hidden Structure*,
 v1, equations (2)–(3)](https://arxiv.org/pdf/2605.10608v1#page=1) gives
@@ -1562,25 +1562,25 @@ g^{(4,3,3,3,1)}_{(4,2,2,1,1),(2,1,1)} = F\,g^{(2,2,2)}_{(1,1),(2,1,1)}.
 
 ## Polynomiality for all triples
 
-**Proved.** For every triple, the integral Jack pairing lies in `ℤ[α]` and the integral
-Macdonald pairing lies in `ℤ[q,t]`. The normalized pairing of Ben Dali and D'Adderio is a
+**Proved.** For every triple, the integral Jack pairing lies in `ℤ[α]` and the
+Macdonald coefficient lies in `ℤ[q,t]`. The normalized Macdonald coefficient of Ben Dali and D'Adderio is a
 polynomial over `ℚ` in `α = (1 − q)/(1 − t)` and `γ = t − 1`, and its constant term in `γ`
 is the integral Jack pairing.
 
 | Result | Lean declaration |
 | --- | --- |
 | Integral Jack pairing in `ℤ[α]` | [`SymFun.jackPair_integral`](StanleyConj/JackIntegrality.lean#L147) |
-| Integral Macdonald pairing in `ℤ[q,t]` | [`SymFun.macPair_integral`](StanleyConj/MacPairIntegral.lean#L256) |
-| Normalized pairing in `ℚ[α,γ]`, with the Jack pairing at `γ = 0` | [`SymFun.bddPair_polynomial_with_jack_specialization`](StanleyConj/BddPairPolynomial.lean#L166) |
+| Macdonald coefficient in `ℤ[q,t]` | [`SymFun.macPair_integral`](StanleyConj/MacPairIntegral.lean#L256) |
+| Normalized Macdonald coefficient in `ℚ[α,γ]`, with the Jack pairing at `γ = 0` | [`SymFun.bddPair_polynomial_with_jack_specialization`](StanleyConj/BddPairPolynomial.lean#L166) |
 
-For arbitrary partitions `μ, ν, λ`, Lean proves that the integral Macdonald pairing
+For arbitrary partitions `μ, ν, λ`, Lean proves that the Macdonald coefficient
 `G(q,t) = ⟨J_μ J_ν, J_λ⟩` belongs to `ℚ[q,t]`. The product `J_μ J_ν` has coefficients in
 `ℚ[q^±1, t^±1]`, and `J_λ` lies in the dual of that lattice for the scalar product, so the
-pairing lies in `ℚ[q^±1, t^±1]`. The pairing has no pole at `q = t = 0`, which rules out
+coefficient lies in `ℚ[q^±1, t^±1]`. The coefficient has no pole at `q = t = 0`, which rules out
 negative powers of either variable.
 See [`macPair_is_polynomial`](StanleyConj/MacPairPolynomial.lean).
 
-With `q = 1 + αγ`, `t = 1 + γ` and `N = |λ| = |μ| + |ν|`, the normalized pairing is
+With `q = 1 + αγ`, `t = 1 + γ` and `N = |λ| = |μ| + |ν|`, the normalized Macdonald coefficient is
 `G(1 + αγ, 1 + γ) / γ^(2N)`. The Jack limit gives vanishing of every coefficient below
 degree `2N` in `γ`. Division thus takes place in `ℚ[α,γ]`, and the constant coefficient
 in `γ` is the integral Jack pairing in `ℚ[α]`. All three pairings vanish when
@@ -1590,7 +1590,7 @@ in `γ` is the integral Jack pairing in `ℚ[α]`. All three pairings vanish whe
 Lean also proves `G(q,t) ∈ ℤ[q,t]`. The hook factors and their reciprocals have
 integer numerators and denominators with denominator constant term one. Removing
 the last column and using vertical Pieri in both factors gives the same property
-for the pairing. A rational polynomial with such a denominator has integer
+for the coefficient. A rational polynomial with such a denominator has integer
 coefficients by induction on total degree. Extracting the coefficient of
 `γ^(2N)` gives `jackPair_integral` for every triple. Applying the same argument
 to ordinary monomial coefficients gives Lapointe–Vinet's Theorem 2. Both Lean
@@ -1602,7 +1602,7 @@ The integer-coefficient statements also have a classical derivation. Macdonald e
 `J_λ[X/(1-t)]` in Schur functions, and Sahi proves its coefficients lie in `ℤ[q,t]`.
 The Hall pairing of this function with `(J_μ J_ν)[X(1-q)]` is exactly `G(q,t)` and
 has integer coefficients. Macdonald gives the implication from Kostka integrality
-to the ordinary pairing in VI §8, Example 11(b), and passes to the Jack limit in
+to the Macdonald coefficient in VI §8, Example 11(b), and passes to the Jack limit in
 VI §10, Example 2(d). Substitution and division by `γ^(2N)` also preserve integrality
 in the Ben Dali–D'Adderio variables.
 [Macdonald, VI §8, Example 11(b)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=378),
@@ -1665,7 +1665,7 @@ the given partition. See [JackRodrigues.lean](StanleyConj/JackRodrigues.lean).
 
 Coefficientwise nonnegativity of the pairing is the additional claim in Stanley's
 Conjecture 8.3. The Ben Dali–D'Adderio conjecture asks for nonnegative integer
-coefficients of the normalized Macdonald pairing. For arbitrary inputs Lean proves
+coefficients of the normalized Macdonald coefficient. For arbitrary inputs Lean proves
 polynomiality over `ℚ`. For [the hook family](#macdonald-nonnegativity-for-the-hook-family)
 Lean also proves the nonnegative integer coefficients. See
 [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35) and
@@ -1767,7 +1767,7 @@ The Jack results are obtained from the Macdonald ones by the Jack limit
 
 * The Matveev–Wei rule for triples with Kostka number 1 (`mw_rule_holds`) and their Theorem 1.4 as
   printed (`matveev_wei_2301_06500v1_thm_1_4_as_printed`) are proved.
-* If the integral Macdonald pairing is the value of a Stanley diagram `D`, then `D` has weight `0`.
+* If the Macdonald coefficient is the value of a Stanley diagram `D`, then `D` has weight `0`.
   Lean proves this for every triple
   ([`weight_eq_zero_of_macPair_eq_value`](StanleyConj/WeightZero.lean#L283)).
 * An exact [Sage computation](checks/jack_weight_counterexample.sage), not a Lean proof,
@@ -1936,14 +1936,14 @@ coefficient under reindexing. Consequently the evaluated `K`-polynomial is invar
 the induced action on character specializations. Neither result uses `sorry`.
 
 In this section and in [Jack to Macdonald](#jack-to-macdonald), the **normalized Macdonald
-pairing** (`normalizedMacPair`) is the integral Macdonald pairing divided by the sign and
+coefficient** (`normalizedMacPair`) is the Macdonald coefficient divided by the sign and
 monomial of Claim K. It is not the normalization of Ben Dali and D'Adderio in
 [the conjectures](#the-conjectures). The **relative cone `K`-polynomial** is the
 specialized `K`-polynomial of the tangent cone divided by that of the tangent space of the
 chart (`corrRestrK`). [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies the two.
 Suppose that two triples with $|\lambda|=|\mu|+|\nu|$ have relative cone `K`-polynomials
 given by the same model at characters related by its Weyl group. Then their normalized
-pairings agree. There is no hypothesis on hooks or chambers. The comparisons with the model
+Macdonald coefficients agree. There is no hypothesis on hooks or chambers. The comparisons with the model
 and Claim K for all triples (`UnionMacAll`) are explicit hypotheses. The library's proof of
 Claim K for all triples uses [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)
 with its two cited inputs.
@@ -1951,7 +1951,7 @@ with its two cited inputs.
 ## The hook flow polytope
 
 In this section the hook is the first input, $\mu=(2,1^k)$, and λ/ν is a vertical strip in
-n columns. The pairing is symmetric in its inputs, so this is the family of
+n columns. The Macdonald coefficient is symmetric in its inputs, so this is the family of
 [the matrix variety](#how-the-geometry-was-found) with the roles of μ and ν exchanged. It is
 the case R = s = 1 of [the flow polytope of a triple](#the-flow-polytope-of-a-triple).
 
@@ -2026,7 +2026,7 @@ of the row and the column of b, including $1-B=\eta$ at b, and the upper hooks $
 other boxes.
 
 For a Macdonald family, $\nu\subseteq\lambda$ and $|\lambda|=|\nu|+k+2$, Lean proves that
-the pairing $G_{T}$ is an explicit endpoint factor times a face sum of the same kind. Suppose
+the Macdonald coefficient $G_{T}$ is an explicit endpoint factor times a face sum of the same kind. Suppose
 in addition that ν is nonempty and $c_{T}>0$. Then, with Claim K, Lean proves that there is a
 graded presentation of $`\mathrm{TC}_{T}`$ in which this face sum is $`q\,t^{(k+2)(k+3)/2}`$
 times the K-polynomial of $`\mathrm{TC}_{T}`$ relative to the ambient representation. This
@@ -2080,7 +2080,7 @@ components is the same for every triangulation. Summed over c, these counts are 
 by the h-vector, which is the same for all triangulations by Theorem 3.10 of Kálmán and
 Postnikov, and we expect the refinement by c to follow from known results on unimodular
 triangulations. Lean proves that the Jack pairing
-is the limit of the Macdonald pairing. To write the Jack pairing of the family as a Jack face
+is the limit of the Macdonald coefficient. To write the Jack pairing of the family as a Jack face
 sum, Lean would also need the Jack limits of the endpoint factor and of the weights of the
 faces, which are not yet proved.
 
@@ -2117,10 +2117,10 @@ class of generic weights with the same initial ideal of the cone
 
 | Result | Lean status |
 |---|---|
-| Evaluation at chambers and transport by the Weyl symmetry group | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the Weyl symmetry group reindexes the `K`-polynomial of the initial ideal in the grading of the frame torus. After specialization to a coarser grading that contains the scalings, every chamber gives the same `K`-polynomial. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that `K`-polynomial with the normalized Macdonald pairing, assuming Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
+| Evaluation at chambers and transport by the Weyl symmetry group | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the Weyl symmetry group reindexes the `K`-polynomial of the initial ideal in the grading of the frame torus. After specialization to a coarser grading that contains the scalings, every chamber gives the same `K`-polynomial. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that `K`-polynomial with the normalized Macdonald coefficient, assuming Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
 | Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero condition for every Stanley sum that represents the pairing. |
-| The exterior factor of the window germ theorem | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves that, given the window germ theorem for tangent cones and Claim K, the normalized Macdonald pairing is a ratio of the Euler factors of the two ambient weight sets of that theorem. The ratio includes the character of the shift of rows after empty rows are deleted. Common factors are cancelled in the grading refined by the total degree, before evaluation. The theorem needs that no weight of the remaining denominator restricts to the trivial character of the two-dimensional torus. Lean proves the window germ theorem for tangent cones with one admitted result for [nested pairs in charts](StanleyConj/WGANested.lean), and proves Claim K from the K-theoretic Grojnowski union theorem. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also proves three identities of §65 of our positivity notes for the hook factors of windowing as identities of rational functions in ε₁ and ε₂: invariance under translation, the case of a connected strip, and Proposition 65.2 of the notes. |
-| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the congruences for the ordinary integral pairing from the shifted congruences of *Congruences* by taking top homogeneous parts. Under Claim K it gives the corresponding congruences for the relative cone `K`-polynomials. The geometric route instead assumes that the cone classes are the restrictions to the projective line of the pivot. The specialization and the determinant correction are proved. The extension to higher cyclotomic factors assumes a geometric congruence for the fixed components. The four wall identities for the `K`-polynomials of the two lattice varieties of the hook family (positivity notes, Proposition 17.3) are separate identities of the cone model ([`GeoKWalls.lean`](StanleyConj/GeoKWalls.lean)). |
+| The exterior factor of the window germ theorem | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves that, given the window germ theorem for tangent cones and Claim K, the normalized Macdonald coefficient is a ratio of the Euler factors of the two ambient weight sets of that theorem. The ratio includes the character of the shift of rows after empty rows are deleted. Common factors are cancelled in the grading refined by the total degree, before evaluation. The theorem needs that no weight of the remaining denominator restricts to the trivial character of the two-dimensional torus. Lean proves the window germ theorem for tangent cones with one admitted result for [nested pairs in charts](StanleyConj/WGANested.lean), and proves Claim K from the K-theoretic Grojnowski union theorem. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also proves three identities of §65 of our positivity notes for the hook factors of windowing as identities of rational functions in ε₁ and ε₂: invariance under translation, the case of a connected strip, and Proposition 65.2 of the notes. |
+| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the congruences for the ordinary Macdonald coefficient from the shifted congruences of *Congruences* by taking top homogeneous parts. Under Claim K it gives the corresponding congruences for the relative cone `K`-polynomials. The geometric route instead assumes that the cone classes are the restrictions to the projective line of the pivot. The specialization and the determinant correction are proved. The extension to higher cyclotomic factors assumes a geometric congruence for the fixed components. The four wall identities for the `K`-polynomials of the two lattice varieties of the hook family (positivity notes, Proposition 17.3) are separate identities of the cone model ([`GeoKWalls.lean`](StanleyConj/GeoKWalls.lean)). |
 | Obstruction to expansions in the frame torus | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that, after a monomial shift, an expansion with one hook per box in the characters of the frame torus allows only two consecutive exponents of each box character. Three distinct exponents, or two exponents that differ by at least two, rule out such an expansion. Exact computations find these obstructions in the representative chambers of the five orbits with edges for C = 2 ([below](#stanley-sums-of-chambers)) and in the 250 representatives of a chamber walk for ((3,2,1),(2,2);(4,3,2,1)). The computations of exponents are not Lean proofs about those initial ideals. |
 
 The Jack dimension criterion
@@ -2365,9 +2365,9 @@ statements concern the usual polynomials.
 | `stanley1989_conj_8_3_nonnegativity` | the integral Jack pairing has nonnegative integer coefficients | Stanley (1989), Conjecture 8.3 |
 | `stanley1989_conj_8_5_c1_hook_product` | if $c_{T}=1$, the Jack pairing is a product of one hook per box, with equally many upper and lower hooks | Stanley (1989), Conjecture 8.5 |
 | `mickler_2401_01582v3_conj_1_5_c1_diagram_exists` | the same, with a Stanley diagram of weight zero; proved equivalent | *Revisited*, Conjecture 1.5 |
-| `stanley_conj_8_5_macdonald_c1_common_diagram_exists` | if $c_{T}=1$, one weight-zero diagram gives both the Jack and the Macdonald pairing | our unpublished notes |
+| `stanley_conj_8_5_macdonald_c1_common_diagram_exists` | if $c_{T}=1$, one weight-zero diagram gives both the Jack pairing and the Macdonald coefficient | our unpublished notes |
 | `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley` | the shifted hook product when the monic shifted Schur coefficient is one | Alexandersson–Mickler, Conjecture 4.1 |
-| `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald pairing lies in $ℕ[\alpha,\gamma]$ | Ben Dali–D'Adderio, Conjecture 3 |
+| `bendali_daddario_2404_03904v2_conj_3_nonnegativity` | the normalized Macdonald coefficient lies in $ℕ[\alpha,\gamma]$ | Ben Dali–D'Adderio, Conjecture 3 |
 | `mickler_2401_01582v3_conj_1_7_general_structure_jack` | the general structure conjecture, Jack case | *Revisited*, Conjecture 1.7 |
 
 Ben Dali and D'Adderio place the output partition in the middle of their pairing. The

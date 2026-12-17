@@ -19,7 +19,7 @@ import StanleyConj.WGAAssembly
 The Jack proof uses the signed multidegree of the window. In a monomial
 degeneration its top-dimensional components contribute products of linear
 weights with positive multiplicities. Intersections of lower dimension
-do not contribute to that degree. The full Macdonald pairing can detect
+do not contribute to that degree. The full Macdonald coefficient can detect
 those intersections. `Hook21BddTarget` uses a disjoint partition of lattice
 points to compute all degrees. See `notes/hook_family/examples.md`.
 

@@ -7,7 +7,7 @@ Lean statements without knowing their names. This effort owns
 The generator integration is in `f75b405`. The narrative revision is in
 `0707b67e0ada6dd662ec43aec99db754b245c7ea`. It removes both illustrations
 from the index. Commit `c682927040013da3cac25f44bfa7a60112e1e74b` starts
-with the Macdonald pairing and uses monic Macdonald columns throughout the
+with the Macdonald coefficient and uses monic Macdonald columns throughout the
 Pieri calculation. The Lean sources, proof snapshot, workflow and original
 figures are unchanged.
 

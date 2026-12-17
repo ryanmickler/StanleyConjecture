@@ -3,9 +3,9 @@ import StanleyConj.MacCongruenceMain
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
-# Pivot congruences for the Macdonald pairing and the relative cone
+# Pivot congruences for the Macdonald coefficient and the relative cone
 
-The shifted LR congruences apply to the ordinary integral pairing in top degree.
+The shifted LR congruences apply to the ordinary Macdonald coefficient in top degree.
 Claim K then gives the congruences for the relative cone K-polynomials with the
 signed monomial normalization of the union-correspondence note.
 -/
@@ -42,7 +42,7 @@ private theorem top_mul {f g : SymFun QQt} {a b : ℕ} (hf : DegLE f a) (hg : De
   · exact ((weightedHomogeneousComponent_isWeightedHomogeneous a f).mul
       (weightedHomogeneousComponent_isWeightedHomogeneous b g)).coeff_eq_zero ρ hρ |>.symm
 
-/-- In top degree the shifted normalized LR coefficient is the ordinary integral pairing. -/
+/-- In top degree the shifted normalized LR coefficient is the ordinary Macdonald coefficient. -/
 theorem gShifted_eq_macPair {P Js : YoungDiagram → SymFun QQt}
     (hP : IsMacdonaldP macQ macT P) (hJs : IsShiftedMacJ Js)
     {d : YoungDiagram → YoungDiagram → YoungDiagram → QQt} (hd : IsShiftedLR Js d)
@@ -104,7 +104,7 @@ theorem TriplePivot.size_eq {μ ν lam μ' ν' lam' : YoungDiagram} {h : QQt}
     lam'.size = μ'.size + ν'.size := by
   cases hp <;> rename_i e <;> simpa only [size_pivot e] using hs
 
-/-- Mickler's pivot congruences for the ordinary integral Macdonald pairings. -/
+/-- Mickler's pivot congruences for the ordinary Macdonald coefficients. -/
 theorem macPair_pivot {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)
     {μ ν lam μ' ν' lam' : YoungDiagram} {h : QQt}
     (hp : TriplePivot μ ν lam μ' ν' lam' h) (hs : lam.size = μ.size + ν.size) :
@@ -134,7 +134,7 @@ def wallConeK (μ ν lam : YoungDiagram) : QQt :=
   tNorm μ ν lam * (macClaimKFactor μ ν lam * corrRestrK μ ν lam)
 
 /-- For a size-matched triple, Claim K identifies the signed, pivot-normalized cone
-restriction with the integral Macdonald pairing multiplied by `tNorm`. -/
+restriction with the Macdonald coefficient multiplied by `tNorm`. -/
 theorem wallConeK_eq_macPair (hK : UnionMacAll)
     {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)
     {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size) :

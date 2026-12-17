@@ -84,7 +84,7 @@ theorem macJ_mul_eq_sum_shiftedLR_top {P Js : YoungDiagram → SymFun QQt}
     change _ • weightedHomogeneousComponent _ n (Js κ) = _
     rw [weightedHomogeneousComponent_eq_zero_of_degLE (hJs.deg κ) hlt, smul_zero]
 
-/-- On matching-size triples the ordinary Macdonald pairing is the shifted
+/-- On matching-size triples the ordinary Macdonald coefficient is the shifted
 coefficient times the squared norm of the output integral form. This
 identifies the scalar to be compared with the localized geometric class. -/
 theorem macPair_eq_shiftedLR_mul_norm {P Js : YoungDiagram → SymFun QQt}
@@ -100,7 +100,7 @@ theorem macPair_eq_shiftedLR_mul_norm {P Js : YoungDiagram → SymFun QQt}
     rw [macJ_orthogonal hP hκ, mul_zero]
   · exact fun h => absurd (mem_sizeEq.mpr hs) h
 
-/-- The Macdonald pairing in Appendix C vanishes when either input diagram
+/-- The Macdonald coefficient in Appendix C vanishes when either input diagram
 is outside the output. Okounkov's extra
 vanishing (arXiv:q-alg/9605013v2, Proposition 4.6) kills the shifted coefficient in
 that position. Orthogonality then isolates that coefficient in the ordinary product. -/
