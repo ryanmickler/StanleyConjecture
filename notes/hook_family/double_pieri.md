@@ -1,4 +1,4 @@
-# From the Macdonald pairing to the hook window
+# From the Macdonald coefficient to the hook window
 
 The [comparison with Jack](examples.md) explains why
 the constant term gives Stanley 8.3 and what remains to prove for BDD.
@@ -22,7 +22,7 @@ is the second input `hook21 k`, and its size is `k + 2`. Thus each
 appearance of $k$ in formulas (2)–(6) below translates to `k + 2`.
 The library uses $1-q^a t^b$ for an ordinary hook. Reversing all
 hooks changes the window sign by $(-1)^{n^2+1}$ and leaves the
-whole pairing unchanged.
+whole Macdonald coefficient unchanged.
 
 [`UnionCorr.Hook21Mac.macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean)
 proves the factorization on every vertical strip in at least
@@ -38,7 +38,7 @@ shows that multiplicity greater than one occurs exactly on
 vertical strips in at least three columns. Outside this range
 there are zero or one Schur contributions after subtraction of
 the column term. The [geometric argument](../../StanleyConj/BddSmallMultiplicity.lean)
-gives either a zero Macdonald pairing or one Stanley diagram.
+gives either a zero Macdonald coefficient or one Stanley diagram.
 Every [normalized hook](../../StanleyConj/BddNonneg.lean) then belongs to
 $ℕ[\alpha,\gamma]$. The geometric argument uses the external
 inputs listed in the [progress note](../progress/bdd_hook21.md).
@@ -76,7 +76,7 @@ The lower hooks of $\xi$ have product
 
 $$ (qt^{k-1}-1)(t-1)\prod_{r=1}^{k-2}(t^r-1). $$
 
-Consequently the full integral pairing equals
+Consequently the full Macdonald coefficient equals
 
 $$ D\cdot (q-1)\prod_{r=1}^{k-2}(t^r-1)\left((qt^{k-1}-1)\frac{t-1}{q-1} Z-(t^k-1)\right). \tag{3} $$
 

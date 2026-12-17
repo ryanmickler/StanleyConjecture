@@ -18,7 +18,7 @@ compares the arguments by skew shape.
 Let $T=(\mu,\nu;\lambda)$ and $N=|\lambda|=|\mu|+|\nu|$. If the
 sizes disagree, both pairings vanish by homogeneity. Write $J_\rho$
 for the integral form indexed by the partition $\rho$ in the
-indicated scalar product. Define the Macdonald pairing and the
+indicated scalar product. Define the Macdonald coefficient and the
 normalized forms by
 
 $$ G_{T}(q,t):=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t},\qquad 𝔍_\rho:=\frac{J_\rho}{(1-t)^{|\rho|}}. $$
@@ -38,8 +38,8 @@ proves that $B_{T}$ is a polynomial over $ℚ$ and that
 $$ B_{T}(\alpha,0)=g_{\mu\nu;\lambda}(\alpha):=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
 In particular, the Jack pairing occurs at degree $2\cdot N$ in $\gamma$
-in the **original** pairing and at degree zero in the **normalized**
-pairing. Setting $q=t=1$ before division would lose this coefficient
+in the **original** Macdonald coefficient and at degree zero in the **normalized**
+coefficient. Setting $q=t=1$ before division would lose this coefficient
 for $N>0$. The product coefficient in the integral Jack basis is
 $g^\lambda_{\mu\nu}=g_{\mu\nu;\lambda}/j_\lambda$, where
 $j_\lambda=\langle J_\lambda,J_\lambda\rangle_\alpha$.
@@ -55,7 +55,7 @@ concerns the pairing before dividing by this squared norm.
 Lean works in the rational function field with
 $\alpha=(1-q)/(1-t)$ and $\gamma=t-1$. The two changes of variables
 are inverse. In particular, the polynomial representing the normalized
-pairing is unique. In matching degree
+coefficient is unique. In matching degree
 [`SymFun.jack_nonneg_of_bdd`](../../StanleyConj/BddJackSpecialization.lean)
 proves the implication from BDD to Stanley 8.3 by taking the constant term.
 The independent Jack proof has [different assumptions](#proof-status-and-reading-order).
@@ -156,7 +156,7 @@ $$ \gamma^{-12}D(1+\alpha\gamma,1+\gamma)=\gamma^2\alpha^6(\alpha-1)^2(1+\alpha\
 Each copy decreases the coefficient of $\alpha^7\gamma^2$ by two.
 The modified polynomial tests the limits of this argument. The
 [Macdonald proof](#how-the-macdonald-proof-controls-the-higher-coefficients)
-establishes the signs for the actual pairing.
+establishes the signs for the actual Macdonald coefficient.
 
 To check both examples in the power-sum basis, run
 `sage -python -B scripts/check_bdd_hook_comparison.py`.

@@ -4,12 +4,12 @@ import StanleyConj.Hook21Schur
 import StanleyConj.MacdonaldFlowLatticeFormula
 
 /-!
-# The Macdonald pairing from any triangulation of the hook cone
+# The Macdonald coefficient from any triangulation of the hook cone
 
 This module takes the hook μ = (2,1^k), of size k + 2, as the first input and ν as the
 second input; the project's main convention takes ν = (2,1^k). For ν ⊆ λ with
 |λ| = |ν| + k + 2, let T = (μ, ν; λ), let n be the number of growing columns of λ/ν,
-and let G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} be the integral Macdonald pairing. We combine the
+and let G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} be the Macdonald coefficient. We combine the
 two first-column words of `Hook21FlowInput` and `Hook21FlowWeights` with the bounded
 flow formula G_T = E₁ · 𝒩₁(T), where E₁ is the endpoint factor and 𝒩₁(T) is the
 cleared numerator. Then 𝒩₁(T) is the bounded sum with weight F_{k,n} at the physical

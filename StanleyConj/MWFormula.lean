@@ -4,7 +4,7 @@ import Mathlib.Data.List.GetD
 /-!
 # Formula (1.4) of Matveev–Wei as printed, and its pair form
 
-Derives the pair form `matveev_wei_2301_06500v1_thm_1_4_pair_form` of the Macdonald pairing
+Derives the pair form `matveev_wei_2301_06500v1_thm_1_4_pair_form` of the Macdonald coefficient
 `⟨J_μ J_ν, J_λ⟩_{q,t}` from formula (1.4) of Matveev–Wei (their Theorem 1.4), the value of the
 coefficient `ψ_Y`, and Macdonald's norm formula. The pair form is the hypothesis of `mw_rule`
 (`StanleyConj/MWRule.lean`, `StanleyConj/MWRuleSpec.lean`). It is replaced here by three
@@ -643,7 +643,7 @@ theorem mwPairForm_of_mwFormula (hMW : matveev_wei_2301_06500v1_thm_1_4_psi_mono
   rw [hpair, hform, hF, hNl]
   field_simp
 
-/-- **The rule for the Macdonald pairing, from the literature** (`mw_rule` with the hypotheses
+/-- **The rule for the Macdonald coefficient, from the literature** (`mw_rule` with the hypotheses
 `matveev_wei_2301_06500v1_thm_1_4_psi_monomial_coeff`, `MWPsiBlocks`, `macdonald1995_vi_eq_6_19_norm_formula` in place of `matveev_wei_2301_06500v1_thm_1_4_pair_form`). Let `P` be a family with
 `IsMacdonaldP`. For the columns of a semistandard tableau of shape `ν` (`hnu`) and content
 `λ - μ` (`hlam`) that satisfy the column condition and the row gaps

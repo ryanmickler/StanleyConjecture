@@ -14,7 +14,7 @@ gives all arms for each leg with endpoints linear in the root densities.
 **Input.** The unique LR tableau of shape $\lambda/\mu$ and content $\nu$,
 including the inner boundary. Write $T=(\mu,\nu;\lambda)$, with
 $c^\lambda_{\mu\nu}=1$. The algorithm takes this hypothesis as given.
-It never asks for another LR coefficient or for a Jack or Macdonald pairing.
+It never asks for another LR coefficient or for a Jack pairing or a Macdonald coefficient.
 
 **Output.** For each arm and leg, the counts of upper and lower hooks
 in the common product $G_T=[D_T]$. To obtain $D_T$, pool boxes of equal

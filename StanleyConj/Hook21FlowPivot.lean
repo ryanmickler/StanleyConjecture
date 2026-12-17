@@ -24,8 +24,8 @@ B := t/q (`MacdonaldFlow.z`), β := q/t (`MacdonaldFlow.beta`) and η := 1 − t
 (`MacdonaldFlow.eta`). This module takes the hook (2,1^k) as the first input μ and
 ν as the second input; the project's main convention takes ν = (2,1^k). For ν ⊆ λ
 with |λ| = |ν| + k + 2, T = (μ, ν; λ), n is the number of growing columns of λ/ν, E₁
-is the endpoint factor and G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the integral Macdonald
-pairing. The pivot monomial is M_p := q² t^k (`pivot`),
+is the endpoint factor and G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the Macdonald
+coefficient. The pivot monomial is M_p := q² t^k (`pivot`),
 H_k := (q − 1) ∏_{i=1}^{k} (tⁱ − 1) (`hookScalar`), and the weight of the two
 first-column words is
 

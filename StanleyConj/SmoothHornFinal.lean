@@ -30,7 +30,7 @@ theorem statementS_holds : StatementS := by
   intro μ ν lam hc
   exact ⟨2 * lam.size, Horn.smoothAtDim_of_one hc⟩
 
-/-- At Schur multiplicity one the norm-cleared Macdonald pairing is the
+/-- At Schur multiplicity one the Macdonald coefficient is the
 value of a Stanley diagram. This applies the smooth-point comparison to
 the general smoothness theorem. -/
 theorem macdonald_c1_diagram_value_exists_holds : macdonald_c1_diagram_value_exists :=
@@ -45,7 +45,7 @@ from Statement (S) by the Macdonald comparison and the Jack limit. -/
 theorem stanley1989_conj_8_5_c1_hook_product_holds : stanley1989_conj_8_5_c1_hook_product :=
   stanley1989_conj_8_5_c1_hook_product_of_smoothness statementS_holds
 
-/-- A single diagram of weight zero gives both norm-cleared pairings
+/-- A single diagram of weight zero gives both the norm-cleared Jack pairing and the Macdonald coefficient
 at Schur multiplicity one. This is the common-diagram equivalence of
 `MacStanleyC1` applied to the Macdonald product proved above. -/
 theorem stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds :

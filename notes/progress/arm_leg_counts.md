@@ -2,7 +2,7 @@
 
 [PR #12](https://github.com/ryanmickler/StanleyConjecture/pull/12) merged
 at `423f42d61ea3d4190967838ed87b3b843b70407f`. It gives a weight-zero
-diagram for the Jack and Macdonald integral pairings at every triple of
+diagram for the integral Jack pairing and the Macdonald coefficient at every triple of
 Schur multiplicity one.
 Import `StanleyConj.HoneycombCuts` for
 `UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` and
@@ -72,7 +72,7 @@ progress notes. No existing theorem statement changed.
 Import `StanleyConj.SmoothArmLeg` at the proof commit for the following results.
 
 - `UnionCorr.StanleySmooth.countFromTriple` takes only μ, ν, λ, the arm and leg pair and the hook state. `UnionCorr.StanleySmooth.gramP_eq` verifies monic normalization. `UnionCorr.StanleySmooth.removeBinomials_prod` from `StanleyConj.HookExponent` verifies the exponent calculation.
-- `UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value` proves necessity from a diagram realizing the Macdonald pairing. This theorem, the count definition, the Gram comparison and the binomial calculation have no transitive admissions.
+- `UnionCorr.StanleySmooth.armLegCount_eq_of_macPair_eq_value` proves necessity from a diagram realizing the Macdonald coefficient. This theorem, the count definition, the Gram comparison and the binomial calculation have no transitive admissions.
 - `UnionCorr.StanleySmooth.macPair_eq_value_iff_armLegCount` gives the converse when the Schur coefficient is one.
 - `UnionCorr.StanleySmooth.canonical_arm_leg_counts` proves existence and characterizes all weight-zero common diagrams at multiplicity one. The counts combine all three shapes after flipping the output states.
 

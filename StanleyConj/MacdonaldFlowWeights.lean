@@ -4,8 +4,8 @@ import StanleyConj.MacdonaldFlowCuts
 /-!
 # Edge and block weights of the flow polytope and the endpoint factor
 
-This module defines the terms of the signed lattice sum for the integral
-Macdonald pairing G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple T = (μ, ν; λ):
+This module defines the terms of the signed lattice sum for the
+Macdonald coefficient G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple T = (μ, ν; λ):
 the signed weight W_μ(f) of an integral forward flow f
 (`MacdonaldFlow.signedWeight`), the monomial Z^r X^c of its margins
 (`MacdonaldFlow.marginMonomial`, `MacdonaldFlow.margins`), the values of the node
@@ -337,7 +337,7 @@ def wordSum (ν lam : YoungDiagram) (R s : ℕ) (κ : YoungDiagram) : QQt :=
 /-- The product of E_s and the sum of W_μ(f) Z^{r(f)} X^{c(f)} at the physical
 nodes, over the integral points f of 𝒫_{n,R,s} for the triple. For a
 Macdonald family P, nonempty μ, ν ⊆ λ and |μ| + |ν| = |λ| it equals the
-integral Macdonald pairing G_T, by
+Macdonald coefficient G_T, by
 `MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum` and
 `MacdonaldFlow.endpointSum_eq_endpointFactor_mul`. The flow pairing
 (`MacdonaldFlow.flowPairing`) extends the formula to empty μ and to triples

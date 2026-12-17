@@ -220,7 +220,7 @@ theorem macSchurNormalization : MacSchurNormalization := by
     rw [hs, hs, show -k - -w = -(k - w) by omega, hf]
   simpa only [hflip _ (hφ _) _] using hn
 
-/-- For an inversion-symmetric Stanley sum representing the Macdonald pairing, the sum
+/-- For an inversion-symmetric Stanley sum representing the Macdonald coefficient, the sum
 of diagram weights multiplied by their Laurent coefficients evaluated at `s = 1` is zero.
 This consequence of Schur normalization does not assume coefficient integrality. -/
 theorem weight_clause (Q : YoungDiagram → SymFun QQt) (hQ : IsMacdonaldP macQ macT Q)

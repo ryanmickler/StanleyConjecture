@@ -2,7 +2,7 @@ import StanleyConj.BddNonneg
 import StanleyConj.NatPoly
 
 /-!
-# Jack nonnegativity from the normalized Macdonald pairing
+# Jack nonnegativity from the normalized Macdonald coefficient
 
 Ben Dali and D'Adderio, *Macdonald characters from a new formula for Macdonald
 polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=18),
@@ -49,7 +49,7 @@ theorem bddNonneg_residue {x : QQt} (h : BddNonneg x) :
         hg, res_mul hf.1 isInt_eps, res_eps]
       exact ⟨hf.1.mul isInt_eps, hf.2.mul NatPoly.zero⟩
 
-/-- In matching degree the residue of the normalized Macdonald pairing is
+/-- In matching degree the residue of the normalized Macdonald coefficient is
 the integral Jack pairing. Thus any BDD nonnegativity witness implies Jack
 nonnegativity for the same triple. -/
 theorem jack_nonneg_of_bdd {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonaldP macQ macT Q)

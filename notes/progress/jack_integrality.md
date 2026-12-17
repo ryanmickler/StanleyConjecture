@@ -4,14 +4,14 @@
 
 The branch `codex/jack-tableaux-integrality` starts at `ca78e9e` on `main`.
 The goal is to formalize the Jack tableau formulas and the integrality
-of the Jack and Macdonald pairings without admissions. This branch owns
+of the Jack pairing and the Macdonald coefficient without admissions. This branch owns
 the tableau, orbit and integrality modules, the column and Pieri lemmas,
 their documentation and their dependency checks.
 
 The code for all results below is available at
 `b60d9cadd5de573e37e730eab5b09b6916ae3967`. The Pieri lemmas
 are in `8d42faf71405d5020a71dc986b9e0b919fb45821`. The Macdonald
-pairing, integral lifts and creation operators are in
+coefficient, integral lifts and creation operators are in
 `d41fa1d93f8dd23b0277a1639a9f1a549b4f8709`.
 
 Lean proves both identities for arbitrary compositions in Knop–Sahi,
@@ -94,7 +94,7 @@ After merge, pin the declaration links in `RESULTS.md` to the reviewed
 commit on `main`. The table above gives the declarations and modules.
 
 - Knop–Sahi Theorem 5.1 for compositions and Theorem 1.1 for augmented monomials.
-- Lapointe–Vinet Theorem 2 and integrality of the Jack and Macdonald pairings for all triples.
+- Lapointe–Vinet Theorem 2 and integrality of the Jack pairing and the Macdonald coefficient for all triples.
 - Rational polynomiality in the Ben Dali–D'Adderio parameters and the Jack specialization.
   The nonnegativity claims remain open in general.
 

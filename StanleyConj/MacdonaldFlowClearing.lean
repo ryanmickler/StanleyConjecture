@@ -6,7 +6,7 @@ import StanleyConj.MacdonaldFlowPairing
 This module proves the cleared word identity (`MacdonaldFlow.ClearedWordIdentity`)
 for the empty word and both word identities for words with a block larger than
 the number n of sources. It then reduces the edge and block formula for the
-integral Macdonald pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} to the word identities for
+Macdonald coefficient G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} to the word identities for
 the remaining words (`MacdonaldFlow.FittingWordComparisons`). This is a step in
 the proof of `MacdonaldFlow.macPair_eq_flowPairing`.
 

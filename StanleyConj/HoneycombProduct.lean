@@ -151,7 +151,7 @@ theorem honeycomb_common_iff (t : Tree n T) (D : StanleyDiagram T.μ T.ν T.lam)
   common_iff_lower rowCollision_holds t D
 
 /-- Every admissible binary tree computes a weight-zero physical
-diagram giving both the Jack and Macdonald pairings. -/
+diagram giving both the Jack pairing and the Macdonald coefficient. -/
 theorem honeycomb_product (t : Tree n T) : Common T (diagram ℚ t) :=
   common_of_rowCollision rowCollision_holds t
 

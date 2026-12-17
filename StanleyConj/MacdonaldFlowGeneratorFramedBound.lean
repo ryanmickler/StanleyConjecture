@@ -177,7 +177,7 @@ theorem weightMultiplicity_swap_le (μ ν lam : YoungDiagram) (d : Weight) :
 /-- If the triple (μ, ν; λ) has Schur support, the monomial point lies on the
 union correspondence. For a Macdonald family P (from
 `SymFun.macdonald1995_vi_eq_4_7_existence`), `SchurSupported.macPair_ne_zero`
-shows that the integral pairing G_T is nonzero. If the point were not on
+shows that the Macdonald coefficient G_T is nonzero. If the point were not on
 the union, the K-polynomial of the tangent cone would be zero
 (`UnionCorr.FKProofs.kEval_kTC_of_not_onUnion`), and Claim K
 (`MacdonaldFlow.macPair_eq_claimKFactor_mul_corrRestrK`) would give G_T = 0.

@@ -11,7 +11,7 @@ import StanleyConj.UnionStairWeights
 Mickler's 26-term Petersen sum (`arxiv/final.tex`, equation `eq:721sum`) and the
 27-term direct sum (`wall_factorization_2.tex`, Example `ex:C2`) both evaluate to the
 integral Jack pairing at `((2,1), (2,1); (3,2,1))`. With Laurent coefficients and the
-diagram-weight factor, both diagram lists also give the integral Macdonald pairing.
+diagram-weight factor, both diagram lists also give the Macdonald coefficient.
 The evaluation proofs use double Pieri and exact polynomial identities checked by Lean.
 They require neither chamber certificates nor Claim K.
 
@@ -1256,7 +1256,7 @@ private theorem of_row_certificate {P : YoungDiagram → SymFun QQt} (hP : IsMac
   exact mul_left_cancel₀ (pow_ne_zero 8 hs) hv
 
 /-- The 27-term sum `phiPaper` of `wall_factorization_2.tex`, Example `ex:C2`, evaluates to
-the integral Macdonald pairing at `((2,1), (2,1); (3,2,1))` in the sense of `MacRepresents`.
+the Macdonald coefficient at `((2,1), (2,1); (3,2,1))` in the sense of `MacRepresents`.
 The proof uses double Pieri and a polynomial identity after `t = s² q`, without
 assuming `OneEdgeExpansion`. -/
 theorem c2PaperSum_holds : C2PaperSum := by
@@ -1273,7 +1273,7 @@ theorem c2PaperSum_holds : C2PaperSum := by
   rfl
 
 /-- The Laurent coefficients `phiPetersen` on Mickler's 26 Petersen diagrams give the
-integral Macdonald pairing at `((2,1), (2,1); (3,2,1))`, with the diagram-weight factor
+Macdonald coefficient at `((2,1), (2,1); (3,2,1))`, with the diagram-weight factor
 of `MacRepresents`. No realization as an initial-ideal expansion is assumed. -/
 theorem phiPetersen_represents {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P) :
     MacRepresents P phiPetersen := by

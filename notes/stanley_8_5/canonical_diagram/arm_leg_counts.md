@@ -102,7 +102,7 @@ Multiply by the lower hooks of all boxes, as in Macdonald VI (8.1) and
 
 $$ G_T(q,t)=F_T(q,t)\prod_{a,\ell}(1-q^a t^{\ell+1})^{m(a,\ell)},\qquad H(x)=G_T(x^{B+1},x^B). $$
 
-The resulting $G_T$ is the integral Macdonald pairing. The formula computes
+The resulting $G_T$ is the Macdonald coefficient. The formula computes
 it internally. It needs neither a supplied pairing nor a tangent space.
 The Lean definitions are noncomputable and specify an exact finite formula.
 

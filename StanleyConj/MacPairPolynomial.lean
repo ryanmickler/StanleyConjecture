@@ -5,7 +5,7 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
 /-!
-# Polynomiality of the integral Macdonald pairing
+# Polynomiality of the Macdonald coefficient
 
 The proof uses `macJ_isLaurent` and `macJ_isDualLaurent` from the library's treatment of R.
 Mickler, *Congruences of shifted Jack Littlewood–Richardson coefficients*,
@@ -93,7 +93,7 @@ end MacZero
 
 namespace SymFun
 
-/-- For any Macdonald family and all partitions `μ, ν, λ`, the integral-form pairing
+/-- For any Macdonald family and all partitions `μ, ν, λ`, the Macdonald coefficient
 `⟨J_μ J_ν, J_λ⟩` belongs to `ℚ[q,t]`. We pair a product in the Laurent lattice with an element
 of its scalar-product dual, then use regularity at `(0,0)` to remove the Laurent denominator.
 `macPair_integral` strengthens this to `ℤ[q,t]`. -/

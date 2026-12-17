@@ -3,8 +3,8 @@ import StanleyConj.MacdonaldFlowWeights
 /-!
 # Cancellation of the endpoint correction at the physical nodes
 
-This module proves the cancellation step in the formula `G_T = E_s · N^shift_s(T)` for the integral
-Macdonald pairing `G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}` of a triple `T = (μ, ν; λ)`. Here `N^shift_s(T)` is
+This module proves the cancellation step in the formula `G_T = E_s · N^shift_s(T)` for the
+Macdonald coefficient `G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}` of a triple `T = (μ, ν; λ)`. Here `N^shift_s(T)` is
 the sum, over the words of the first-column expansion of μ, of the shift sums of the cleared product
 (`MacdonaldFlow.shiftNumerator`). For each word the cleared edge sum equals this shift sum
 (`MacdonaldFlow.clearedWordIdentity`). The endpoint factor `E_s` times the shift sum of the cleared

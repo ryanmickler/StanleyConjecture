@@ -21,7 +21,7 @@ Lean files call its K-theoretic form Statement F_K. See the
 [guide's section](../HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem).
 
 - [The K-theoretic Grojnowski union theorem](grojnowski_union/k_theoretic_union_theorem.md): the statement, its relation
-  to Grojnowski's theorem, the derivation of Claim K (the Macdonald pairing of a triple as
+  to Grojnowski's theorem, the derivation of Claim K (the Macdonald coefficient of a triple as
   a K-polynomial of the tangent cone of the union correspondence) with two worked examples,
   the steps of the Lean proof and the checks. Lean proof, with two admitted results, Theorems 1 and 2 of
   Haiman.
@@ -51,7 +51,7 @@ Jack pairing is then a product of one upper or lower hook for each box. See the
 triple makes a hook choice, L (lower hook) or U (upper hook), at each box of the three
 partitions. The honeycomb rule constructs, from the three partitions alone, a Stanley
 diagram whose hooks multiply to the Jack pairing, and whose Macdonald hooks multiply to the
-Macdonald pairing. The rule is computed from the rigid Knutson–Tao honeycomb of the triple.
+Macdonald coefficient. The rule is computed from the rigid Knutson–Tao honeycomb of the triple.
 See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 
 - [The canonical Stanley diagram](stanley_8_5/canonical_diagram/canonical_diagram.md): the
@@ -90,12 +90,12 @@ output, union with a rectangle, Matveev–Wei and maximal filling) are to be wri
 
 - [Nonnegativity for the hook family](hook_family/hook_family_nonnegativity.md): the proof
   of Ben Dali and D'Adderio's conjecture for $\nu=(2,1^k)$ when the Schur coefficient is at
-  least two. The pairing is written as a sum over the lattice points of disjoint cones, each
+  least two. The Macdonald coefficient is written as a sum over the lattice points of disjoint cones, each
   contributing a polynomial with nonnegative coefficients. Lean proof, with no admitted
   results.
 - [Double Pieri reduction](hook_family/double_pieri.md): when $\lambda/\mu$ is a vertical
   strip in at least three columns, two applications of the vertical Pieri rule write the
-  Macdonald pairing with input $(2,1^k)$ as a product of hooks times a factor, the window,
+  Macdonald coefficient with input $(2,1^k)$ as a product of hooks times a factor, the window,
   determined by the columns and rows that meet the strip. Lean proof, with no admitted
   results. *To be merged.*
 - [Examples](hook_family/examples.md): the normalization, the six-hook example and a
@@ -146,12 +146,12 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 ## Macdonald flow polytopes and the geometry of the union
 
 [`inprogress/macdonald_flow_polytope/`](inprogress/macdonald_flow_polytope/). Work in progress. The Lean results so far were merged into `main` in PR #41 on 14 December 2026.
-For every triple $T=(\mu,\nu;\lambda)$ the integral Macdonald pairing $G_T$ is an
+For every triple $T=(\mu,\nu;\lambda)$ the Macdonald coefficient $G_T$ is an
 endpoint factor times a signed sum over the lattice points of a flow polytope
 $𝒫_{n,R,s}$. The polytope depends only on the number n of growing columns, the number R
 of cells of μ outside its first column and the height s of the second column of μ, so
 all triples with the same three numbers use the same polytope
-([the guide](../HIGHLIGHTS.md#the-flow-polytope-of-a-triple)). The pairing can therefore be
+([the guide](../HIGHLIGHTS.md#the-flow-polytope-of-a-triple)). The Macdonald coefficient can therefore be
 computed in three ways: with Macdonald difference operators, as a signed sum over the
 lattice points of a flow polytope, and as the K-polynomial of the tangent cone of the
 union correspondence. The identity between the operators and the polytope has a Lean
@@ -165,7 +165,7 @@ degrees, with the identity as differential. Constructing the differentials
 directly from operations on flows remains open in general. The
 [progress record](inprogress/macdonald_flow_polytope/progress.md) gives the status, the checks and the next step.
 
-- [Three ways to compute a Macdonald pairing](inprogress/macdonald_flow_polytope/three_computations.md): the three
+- [Three ways to compute a Macdonald coefficient](inprogress/macdonald_flow_polytope/three_computations.md): the three
   computations, the identities between them, and the triple
   $((2,1),(2,1);(3,2,1))$ followed through each. Start here.
 - [The Lean proof of the three identities](inprogress/macdonald_flow_polytope/lean_formalization.md): the steps of the

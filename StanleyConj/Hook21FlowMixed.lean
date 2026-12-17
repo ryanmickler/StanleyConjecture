@@ -12,9 +12,9 @@ commit `340f07f6`), `prop:dictionary`, `def:Un`, `eq:UnvsUall` and `eq:stanleyde
 of the box e = (i, j), Δ = ∏_e (1 − M_e) is the all-upper lattice product, W_b is the
 double star of b and W_b ∖ {b} its window, and the bounded sum with weight F_{k,n} is
 the cleared hook numerator for arbitrary node values. In the results about the
-pairing, B = t/q, β = q/t, η = 1 − t/q, H_k is the common first-column scalar, M_p is
+Macdonald coefficient, B = t/q, β = q/t, η = 1 − t/q, H_k is the common first-column scalar, M_p is
 the pivot monomial, A_n(B, U, g, p) is the active pivot completion, E₁ is the
-endpoint factor and G_T is the integral Macdonald pairing of T = (μ, ν; λ), with the
+endpoint factor and G_T is the Macdonald coefficient of T = (μ, ν; λ), with the
 hook (2,1^k) as the first input μ.
 
 For i < j Mickler uses the conjugate monomial M̄_ij := (B M_ij)⁻¹ (`prop:dictionary`).

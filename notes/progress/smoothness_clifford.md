@@ -16,7 +16,7 @@ requires no recursive call.
 Import `StanleyConj.SmoothHornFinal` for all five results at this commit.
 
 - `UnionCorr.StanleySmooth.statementS_holds` proves the existing `StatementS` for every triple of Schur multiplicity one. The witness for `KTT.SmoothAtDim` is twice the output size.
-- `UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds` realizes the norm-cleared Macdonald pairing as a Stanley diagram value.
+- `UnionCorr.StanleySmooth.macdonald_c1_diagram_value_exists_holds` realizes the Macdonald coefficient as a Stanley diagram value.
 - `UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds` proves both clauses of [Stanley (1989), Conjecture 8.5, (58), p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36). The integral Jack pairing has one hook per box of the three diagrams. The number of upper hooks and the number of lower hooks each equal the output size.
 - `UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds` gives one diagram of weight zero for both pairings.
 - `UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds` proves the equivalent formulation in [Mickler v3, Conjecture 1.5](https://arxiv.org/pdf/2401.01582v3#page=3).

@@ -2,12 +2,12 @@ import StanleyConj.GenStanleyChambers
 import StanleyConj.UnionFKTheorem
 
 /-!
-# Weyl invariance of the normalized Macdonald pairing
+# Weyl invariance of the normalized Macdonald coefficient
 
 Claim K at every size-matched triple (`UnionMacAll`, Proposition C.2 of
-`union_correspondence_note.tex`) identifies the Macdonald pairing divided by its signed monomial
+`union_correspondence_note.tex`) identifies the Macdonald coefficient divided by its signed monomial
 with `corrRestrK`, the specialized cone numerator relative to the chart tangent space.
-Two triples have the same normalized pairing if their `corrRestrK` values are specializations
+Two triples have the same normalized Macdonald coefficient if their `corrRestrK` values are specializations
 of the same weighted ideal and their specializations differ by a compatible Weyl action.
 The comparisons with that ideal are explicit hypotheses. The proof of
 `UnionMacAll` is available as `unionMacAll` from `UnionFKTheorem.lean`.
@@ -24,7 +24,7 @@ def macClaimKFactor (μ ν lam : YoungDiagram) : QQt :=
   (-1) ^ lam.size * macMono macQ macT μ ν lam
 
 /-- The signed monomial in Claim K is nonzero in the Macdonald rational function field,
-so it can be used to normalize the pairing. -/
+so it can be used to normalize the Macdonald coefficient. -/
 theorem macClaimKFactor_ne_zero (μ ν lam : YoungDiagram) :
     macClaimKFactor μ ν lam ≠ 0 := by
   unfold macClaimKFactor macMono
@@ -34,11 +34,11 @@ theorem macClaimKFactor_ne_zero (μ ν lam : YoungDiagram) :
         (Finset.prod_ne_zero_iff.mpr fun _ _ => pow_ne_zero _ macQ_ne_zero))
       (Finset.prod_ne_zero_iff.mpr fun _ _ => pow_ne_zero _ macT_ne_zero))
 
-/-- The integral Macdonald pairing divided by the signed monomial of Claim K. -/
+/-- The Macdonald coefficient divided by the signed monomial of Claim K. -/
 def normalizedMacPair (Q : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) : QQt :=
   macPair macQ macT Q μ ν lam / macClaimKFactor μ ν lam
 
-/-- Claim K identifies the normalized pairing with the relative cone `K`-polynomial. -/
+/-- Claim K identifies the normalized Macdonald coefficient with the relative cone `K`-polynomial. -/
 theorem normalizedMacPair_eq_corrRestrK (hK : UnionMacAll)
     {Q : YoungDiagram → SymFun QQt} (hQ : IsMacdonaldP macQ macT Q)
     {μ ν lam : YoungDiagram} (hs : lam.size = μ.size + ν.size) :
@@ -60,7 +60,7 @@ theorem macSpecializeKPoly_id (K : (TBasis →₀ ℤ) → ℤ) :
   unfold macSpecializeKPoly MonSymm.specializeKPoly kEval
   exact finsum_congr fun γ => (mul_assoc (K γ : QQt) _ _).symm
 
-/-- Normalized Macdonald pairings agree for two size-matched triples if their relative cone
+/-- Normalized Macdonald coefficients agree for two size-matched triples if their relative cone
 classes are obtained from the same model at specializations related by the Weyl action.
 There is no partition-shape, frame or chamber hypothesis. -/
 theorem normalizedMacPair_eq_of_weyl {σ G W : Type*} [Fintype σ] [Group W]
@@ -80,7 +80,7 @@ theorem normalizedMacPair_eq_of_weyl {σ G W : Type*} [Fintype σ] [Group W]
   exact MonSymm.specialize_kPoly_invariant I weights e ρ hw _ w ζ
 
 /-- Under Claim K for size-matched triples, every chamber of a compatible cone model computes
-the normalized Macdonald pairing. Compatibility requires a common grading that contains the
+the normalized Macdonald coefficient. Compatibility requires a common grading that contains the
 scalings and makes the model ideal homogeneous, and an identification of the specialized
 model with the relative cone restriction after removal of the chart tangent-space factor.
 No Stanley expansion is assumed. -/

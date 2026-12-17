@@ -7,7 +7,7 @@ import StanleyConj.MacdonaldFlowDeterminant
 This module proves the endpoint identity, equation (8) of
 `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §4, from the weight balance of the
 ambient space. The identity relates the endpoint factor `E_s`, which converts the cleared flow
-numerator into the integral Macdonald pairing `G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}`, to the signed monomial
+numerator into the Macdonald coefficient `G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}`, to the signed monomial
 `D_T` of Claim K, which converts the K-polynomial of the tangent cone into `G_T`. With Claim K and
 the change of ambient space it shows, for a triple with Schur support and nonempty μ, that the
 cleared-numerator formula `G_T = E_s · 𝒩_s(T)` and the cone formula `𝒩_s(T) = m_μ · K_{𝒱_s}(TC_T)`

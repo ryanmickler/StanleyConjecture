@@ -11,7 +11,7 @@ points of the flow polytope. For |κ| < k the Pieri sum equals (−1)^k ⟨e_{k�
 (`MacdonaldFlow.pieriSum_eq`). This module proves the strip-shift identity: the Pieri sum equals
 B/A times the shift sum of the residual strip product along the rows of κ
 (`MacdonaldFlow.stripShiftIdentity`). With `MacdonaldFlow.path_cancellation` it
-gives the formula G_T = E_s · N^{shift}_s(T) for the integral Macdonald pairing
+gives the formula G_T = E_s · N^{shift}_s(T) for the Macdonald coefficient
 (`MacdonaldFlow.macPair_eq_endpointFactor_mul_shiftNumerator`), where E_s is the endpoint factor and
 N^{shift}_s(T) the shift numerator (`MacdonaldFlow.endpointFactor`, `MacdonaldFlow.shiftNumerator`).
 
@@ -38,7 +38,7 @@ normalization. The identity holds for all ν ⊆ λ, with no bound on the overla
 
 ## Notation
 
-G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the integral Macdonald pairing of T = (μ, ν; λ), with the
+G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} is the Macdonald coefficient of T = (μ, ν; λ), with the
 Macdonald scalar product ⟨·,·⟩_{q,t} (`SymFun.macForm`). P_σ and J_λ are the Macdonald
 polynomials and their integral forms for a Macdonald family P (`SymFun.IsMacdonaldP`,
 `SymFun.macJ`). g_m is the function of Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd

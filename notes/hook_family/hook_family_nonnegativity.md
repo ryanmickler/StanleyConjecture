@@ -2,7 +2,7 @@
 
 **Lean proof, 12 December 2026.** [The family theorem](../../StanleyConj/Hook21BddTarget.lean#L77)
 proves Ben Dali and D’Adderio’s Conjecture 3 for either input
-$(2,1^k)$ and every output, including the zero pairing for a size
+$(2,1^k)$ and every output, including the zero coefficient for a size
 mismatch. The Lean conclusion is the normalized polynomial in
 $\alpha,\gamma$. The separate shifted statement in $X,Y$ has a
 written proof below.
@@ -20,7 +20,7 @@ use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks)
 
 | Step | Status and location |
 | --- | --- |
-| Physical pairing to the window, §2 | Proved by [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean) |
+| Physical Macdonald coefficient to the window, §2 | Proved by [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean) |
 | Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean) |
 | Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../../StanleyConj/Hook21BddPath.lean) |
 | Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean) |
@@ -37,7 +37,7 @@ use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks)
 | Integral numerator and geometric denominator, §6 | [`lift_exponents`](../../StanleyConj/Hook21BddMonomial.lean) and [`portion_total`](../../StanleyConj/Hook21BddConeTotal.lean) |
 | Sum over all full supports, §6 | [`pathSeries_expansion`](../../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../../StanleyConj/Hook21BddTarget.lean#L40) |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../../StanleyConj/Hook21BddFan.lean) |
-| Normalized pairing, all hook triples | [Higher multiplicities](../../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../../StanleyConj/Hook21BddTarget.lean#L77) |
+| Normalized Macdonald coefficient, all hook triples | [Higher multiplicities](../../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../../StanleyConj/Hook21BddTarget.lean#L77) |
 
 The [equal-degree comparison](hook_family_nonnegativity.md#a-coefficientwise-comparison) identifies
 any rational sum of the lattice graph with the path series $H$.
@@ -152,7 +152,7 @@ is
 $$ P_n^+=U^+\big((\pi^{-1}-1)\chi-(D^{-1}-1)\big),\qquad \chi:=B^{-m}\sum_{j=0}^m\prod_{i=0}^m\frac{1-BA_{ij}}{1-A_{ij}}\prod_{l\ne j}\frac{1-Bx_l/x_j}{1-x_l/x_j}. \tag{1} $$
 
 The residual unit of the lattice formula is already included in
-$P_n^+$. The physical pairing is the product of $P_n^+$ with the
+$P_n^+$. The physical Macdonald coefficient is the product of $P_n^+$ with the
 exterior and observer factors $F^+𝒪^+$ of [equation (4)](double_pieri.md#3-the-lattice-and-the-physical-hooks),
 together consisting of $2N-n^2-1$ reversed physical hooks.
 

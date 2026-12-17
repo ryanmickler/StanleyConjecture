@@ -5,7 +5,7 @@ import StanleyConj.UnionFKOffUnion
 /-!
 # Ben Dali–D'Adderio nonnegativity at Schur multiplicity zero or one
 
-The union correspondence detects the vanishing of the Macdonald pairing when
+The union correspondence detects the vanishing of the Macdonald coefficient when
 the Schur coefficient is zero. At multiplicity one, Statement (S) gives a
 Stanley diagram and each normalized hook has nonnegative integral coefficients.
 Both deductions apply to arbitrary inputs and use the geometric results of
@@ -18,7 +18,7 @@ namespace UnionCorr.StanleySmooth
 
 variable {P : YoungDiagram → SymFun QQt} {μ ν lam : YoungDiagram}
 
-/-- A zero Schur coefficient forces a zero integral Macdonald pairing. In matching
+/-- A zero Schur coefficient forces a zero Macdonald coefficient. In matching
 degree this follows from Horn positivity on the union and vanishing off it.
 Homogeneity treats every other degree. -/
 theorem macPair_eq_zero_of_lrCoeff_eq_zero (hP : IsMacdonaldP macQ macT P)

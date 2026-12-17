@@ -44,7 +44,7 @@ Each group builds on the preceding commits. Import
   dependency snapshot. `ShiftedJack.Incidence.simultaneous` prescribes the
   effective hooks at any common addable site of an ordinary multiplicity-one
   triple, using the five geometric inputs below. The same diagram works
-  for the Jack and Macdonald pairings. The final theorem
+  for the Jack pairing and the Macdonald coefficient. The final theorem
   `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds`
   assumes an ordinary monic Jack family and shifted Schur multiplicity one.
   It gives exactly one factor per cell, with as many upper hooks as output

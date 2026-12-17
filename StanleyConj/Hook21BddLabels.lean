@@ -224,7 +224,7 @@ theorem window_of_expansion (h : WindowExpansion) : BddHook21Window := by
 
 /-- A balanced expansion of the path series implies Ben Dali–D'Adderio
 nonnegativity for the entire hook family. The direct Pieri factorization
-of `Hook21BddResidue` supplies the comparison to the physical pairing. -/
+of `Hook21BddResidue` supplies the comparison to the physical Macdonald coefficient. -/
 theorem bdd_hook21_of_expansion (h : WindowExpansion) :
     bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k :=
   bdd_hook21_of_window (window_of_expansion h)

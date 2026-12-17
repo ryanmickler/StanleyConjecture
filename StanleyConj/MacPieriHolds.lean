@@ -61,8 +61,8 @@ Lemma~\ref{lem:Rvalue} gives the product.
 
 This is `pair_form` (`MWPairFormProof.lean`), whose hypotheses are now theorems: VI (6.24)(iv),
 (i) above, VI (4.9) (`macdonald1995_vi_eq_4_9_one_row_holds`) and VI (4.15) for $r=1$ (`macdonald1995_vi_eq_4_15_d1_eigenvalue_holds`). The
-statement `matveev_wei_2301_06500v1_thm_1_4_pair_form` is for the pairing $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$, and
-`mwPairForm_of_pairForm` passes from the coefficient to the pairing with the norm formula
+statement `matveev_wei_2301_06500v1_thm_1_4_pair_form` is for the Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$, and
+`mwPairForm_of_pairForm` passes from the expansion coefficient to the Macdonald coefficient with the norm formula
 VI (6.19) (`MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds`). This last step is not in
 `mw_rule.tex`.
 -/

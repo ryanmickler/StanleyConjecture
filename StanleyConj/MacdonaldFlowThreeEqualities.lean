@@ -4,9 +4,9 @@ import StanleyConj.GenLinearCone
 import StanleyConj.MacAtZero
 
 /-!
-# The three equalities for the integral Macdonald pairing
+# The three equalities for the Macdonald coefficient
 
-This module states three equalities. They relate the integral Macdonald pairing
+This module states three equalities. They relate the Macdonald coefficient
 of a triple, a signed sum over the integer points of the flow polytope of the
 triple, and the K-polynomial of the tangent cone of the union correspondence.
 The module proves the first equality for every triple. It also proves the
@@ -25,7 +25,7 @@ of `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §1.
   b(ρ) is the sum of their leg lengths plus |ρ|.
 * P is a family of Macdonald polynomials P_ρ(q, t) over ℚ(q, t)
   (`SymFun.IsMacdonaldP macQ macT P`), and J_ρ is the integral form. The
-  integral Macdonald pairing is G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}
+  Macdonald coefficient is G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}
   (`SymFun.macPair macQ macT P μ ν lam`).
 * The triple has Schur support if the Littlewood–Richardson coefficient of s_λ
   in s_μ s_ν is positive (`MacdonaldFlow.SchurSupported`). Any positive value is
@@ -69,8 +69,8 @@ of `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §1.
 
 ## The three equalities
 
-* (1) G_T = D_T · K_{V_T}(TC_T), comparing the pairing and the cone.
-* (3) G_T = E_s · 𝒩_s(T), comparing the pairing and the polytope.
+* (1) G_T = D_T · K_{V_T}(TC_T), comparing the Macdonald coefficient and the cone.
+* (3) G_T = E_s · 𝒩_s(T), comparing the Macdonald coefficient and the polytope.
 * (4) 𝒩_s(T) = m_μ · K_{𝒱_s}(TC_T), comparing the polytope and the cone.
 
 Equation (2) of the note is the definition of 𝒩_s(T). The structure
@@ -200,8 +200,8 @@ namespace MacdonaldFlow
 variable {P : YoungDiagram → SymFun QQt} {μ ν lam : YoungDiagram}
 
 /-- Equality (1) of `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`,
-§1, for every triple T = (μ, ν; λ) and every Macdonald family P: the integral
-Macdonald pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} equals D_T · K_{V_T}(TC_T). Here
+§1, for every triple T = (μ, ν; λ) and every Macdonald family P: the
+Macdonald coefficient G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} equals D_T · K_{V_T}(TC_T). Here
 D_T is the signed monomial of Claim K (`UnionCorr.macClaimKFactor`) and
 K_{V_T}(TC_T) is `UnionCorr.corrRestrK`. When |μ| + |ν| = |λ|, the latter is the
 K-polynomial of the tangent cone of the union correspondence divided by that of
@@ -229,7 +229,7 @@ theorem pieri_latticeSum_eq_claimKFactor_mul_corrRestrK (hP : IsMacdonaldP macQ 
   rw [← macPair_eq_pieri_latticeSum hP, macPair_eq_claimKFactor_mul_corrRestrK hP]
 
 /-- If the triple has Schur support, then for every Macdonald family P the
-integral Macdonald pairing G_T is nonzero in ℚ(q, t). The proof uses that the
+Macdonald coefficient G_T is nonzero in ℚ(q, t). The proof uses that the
 value of G_T at q = t = 0 is the Littlewood–Richardson coefficient
 (`MacZero.hasRes_macPair`). This nonvanishing excludes excess overlap
 (`MacdonaldFlow.SchurSupported.not_excessOverlap`). -/
@@ -563,8 +563,8 @@ theorem endpointIdentity_of_macPair_eq (A : Presentation μ ν lam)
 
 /-- The three equalities (1), (3) and (4) of
 `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`, §1, for a
-presentation A and a Macdonald family P. They compare the integral Macdonald
-pairing G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}, the cleared numerator 𝒩_s(T) and the
+presentation A and a Macdonald family P. They compare the Macdonald
+coefficient G_T = ⟨J_μ J_ν, J_λ⟩_{q,t}, the cleared numerator 𝒩_s(T) and the
 K-polynomial of the tangent cone TC_T of the union correspondence. The two
 K-polynomials are those of the same cone in two ambient spaces, V_T and 𝒱_s,
 and they have different multipliers.

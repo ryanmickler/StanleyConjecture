@@ -2,16 +2,16 @@ import StanleyConj.MacdonaldFlowWalls
 import StanleyConj.MacdonaldFlowClearing
 
 /-!
-# The wall factorization of the Macdonald pairing under a strip hypothesis
+# The wall factorization of the Macdonald coefficient under a strip hypothesis
 
-This module applies the wall factorization of `MacdonaldFlowWalls` to the integral Macdonald
-pairing G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple T = (μ, ν; λ), under an explicit hypothesis on
+This module applies the wall factorization of `MacdonaldFlowWalls` to the Macdonald
+coefficient G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} of a triple T = (μ, ν; λ), under an explicit hypothesis on
 strip evaluations. It is an earlier, conditional form of
 `MacdonaldFlow.Wall.macPair_factorization_of_nested` in `MacdonaldFlowLatticeWalls`, which
 proves the same factorization for ν ⊆ λ and |μ| + |ν| = |λ| without the hypothesis.
 
 **Notation.** P is a family of symmetric functions over QQt = ℚ(q, t) satisfying
-`IsMacdonaldP`, so P_λ is the Macdonald function and J_λ its integral form. The pairing G_T is
+`IsMacdonaldP`, so P_λ is the Macdonald function and J_λ its integral form. The Macdonald coefficient G_T is
 `macPair macQ macT P μ ν λ`. For the first input μ, s := μ'₂ is the length of its second column
 and R := |μ| − ℓ(μ) is the number of its cells outside the first column. The words are the
 partitions in `MacdonaldFlow.words R s`, and the input coefficient c_μ(κ)
@@ -102,7 +102,7 @@ theorem macPair_eq_numerator (hP : IsMacdonaldP macQ macT P) (hm : 0 < μ.length
   rw [path_cancellation ν lam _ κ (mem_words.mp hκ).2]
   exact hs
 
-/-- The wall factorization of the pairing under the strip hypothesis. Let P be a Macdonald family,
+/-- The wall factorization of the Macdonald coefficient under the strip hypothesis. Let P be a Macdonald family,
 let μ be nonempty, assume the strip hypothesis, let p < s = μ'₂, and let the box (i, j) lie on the
 upper or the lower wall of level p at the physical nodes. Then G_T = Eₛ · W · N'(c_μ), the
 endpoint factor times the window product times the residual with the input coefficients of μ.

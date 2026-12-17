@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # Our proof of the pair form of the Matveev–Wei coefficient
 
-Proves `pair_form`, the pair form of Theorem 1.4 of Matveev–Wei for the Macdonald pairing
+Proves `pair_form`, the pair form of Theorem 1.4 of Matveev–Wei for the Macdonald coefficient
 `⟨J_μ J_ν, J_λ⟩_{q,t}` of a triple with Kostka number one, from results of Macdonald's book only,
 and from it `mw_rule_of_macdonald`: the rule of `MWRule.lean` from results of Macdonald's book
 only. The file states and proves the results of Sections 5 to 12 of the note `mw_rule.tex` (called
@@ -76,7 +76,7 @@ of the printed book.
   `(q⁻¹, t⁻¹)`, which the proof of Lemma 5.1 needs, is the theorem `macD_toPoly_P_inv`, from
   `macdonald1995_vi_eq_4_15_d1_eigenvalue`, the naturality `map_macD` and VI (4.14)(iv) (`macdonald1995_vi_eq_4_14_iv_p_fixed_by_inversion`).
 * `macdonald1995_vi_eq_6_19_norm_formula` (`MWFormula.lean`): VI (6.19), only for `mwPairForm_of_pairForm` and
-  `mw_rule_of_macdonald`, since `matveev_wei_2301_06500v1_thm_1_4_pair_form` is stated for the pairing `macPair`.
+  `mw_rule_of_macdonald`, since `matveev_wei_2301_06500v1_thm_1_4_pair_form` is stated for the Macdonald coefficient `macPair`.
 
 (M1) and (M2) of the note are theorems here, from
 `IsMacdonaldP` (VI (4.7)) and from Macdonald I (2.3), p. 20, which is also a theorem
@@ -7318,7 +7318,7 @@ theorem mwPairForm_of_pairForm (hV : macdonald1995_vi_eq_6_24_iv_vertical_pieri)
   rw [hpair, hform, hF, hNl]
   field_simp
 
-/-- **The rule for the Macdonald pairing from results of Macdonald only.** Let `P` be a family with
+/-- **The rule for the Macdonald coefficient from results of Macdonald only.** Let `P` be a family with
 `IsMacdonaldP`. For the columns of a semistandard tableau of shape `ν` (`hnu`) and content
 `λ - μ` (`hlam`) that satisfy the column condition and the row gaps
 `μ_j - μ_{j+1} ≥ N j (j+1)`, the diagram `D` of the rule has weight `0` and

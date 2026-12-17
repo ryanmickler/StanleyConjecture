@@ -37,7 +37,7 @@ The calculation has three steps. First count admissible changes to the
 tableau. Then give each change a weight by moving boxes in the three
 boundaries. Finally take out the contributions of shorter hooks. The
 inputs are integer data, and the procedure uses polynomial arithmetic
-over the rationals. It needs no Macdonald pairing or tangent space as input.
+over the rationals. It needs no Macdonald coefficient or tangent space as input.
 For the simplest instance, [the corner formula](#the-first-coefficient)
 uses only changes that move a single box.
 

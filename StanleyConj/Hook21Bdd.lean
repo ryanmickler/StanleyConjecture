@@ -18,7 +18,7 @@ open SymFun
 
 namespace UnionCorr.Zeta
 
-/-- For every monic Macdonald family and all `μ, λ, k`, the pairing with
+/-- For every monic Macdonald family and all `μ, λ, k`, the Macdonald coefficient with
 `ν = (2,1^k)` belongs to `ℕ[α,γ]` after dividing each integral form by `1-t` per box.
 Here `k` counts the parts equal to one. When sizes match, the total divisor
 is `(1-t)^(2|λ|)`. The case `γ = 0` asks for Stanley's Jack nonnegativity.

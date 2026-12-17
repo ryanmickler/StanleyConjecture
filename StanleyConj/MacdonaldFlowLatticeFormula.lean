@@ -2,16 +2,16 @@ import StanleyConj.MacdonaldFlowKernelClearing
 import StanleyConj.MacdonaldFlowShiftCone
 
 /-!
-# The Macdonald pairing, the signed lattice sum and the tangent cone
+# The Macdonald coefficient, the signed lattice sum and the tangent cone
 
-This module proves the signed edge and block formula for every integral Macdonald pairing and
+This module proves the signed edge and block formula for every Macdonald coefficient and
 combines it with Claim K and the ambient identity. The three identities compared are
 equations (1), (3) and (4) of `notes/inprogress/macdonald_flow_polytope/ambient_theorem.md`,
 §1.
 
 **Notation.** Fix a triple T = (μ, ν; λ) and a family P of symmetric functions over
 QQt = ℚ(q, t). A Macdonald family is a family P with `SymFun.IsMacdonaldP macQ macT P`, and
-its integral forms are J_ρ := c_ρ P_ρ. The integral Macdonald pairing is
+its integral forms are J_ρ := c_ρ P_ρ. The Macdonald coefficient is
 G_T := ⟨J_μ J_ν, J_λ⟩_{q,t}. Put s := μ′₂, the length of the second column of μ, and
 R := |μ| − ℓ(μ), the number of cells of μ outside its first column. Let n be the number of
 columns of λ in which λ has more cells than ν. For a partition ρ, a(ρ) is the sum of the arm
@@ -114,7 +114,7 @@ theorem fittingClearedWords (P : YoungDiagram → SymFun QQt) (μ ν lam : Young
   intro _ _ _ _ κ hκ _ _ _
   exact clearedWordIdentity ν lam (mem_words.mp hκ).1 (mem_words.mp hκ).2
 
-/-- The signed edge and block formula for every integral Macdonald pairing. If P is a Macdonald
+/-- The signed edge and block formula for every Macdonald coefficient. If P is a Macdonald
 family, then for all partitions μ, ν, λ, G_T = ⟨J_μ J_ν, J_λ⟩_{q,t} equals the flow pairing
 (`MacdonaldFlow.flowPairing`). For μ nonempty, ν ⊆ λ and |μ| + |ν| = |λ| this is Eₛ · 𝒩ₛ(T)
 with s = μ′₂, a sum in which each integral forward vector of the flow polytope contributes
@@ -145,7 +145,7 @@ theorem macPair_eq_endpointFactor_mul_latticeSum (hP : IsMacdonaldP macQ macT P)
 
 /-- For every Macdonald family P and all partitions μ, ν, λ, K_{V_T}(TC_T) is the flow pairing
 divided by D_T, the signed monomial of Claim K. D_T is nonzero for every triple. When
-|μ| + |ν| ≠ |λ|, both K_{V_T}(TC_T) and the pairing are zero. The proof combines
+|μ| + |ν| ≠ |λ|, both K_{V_T}(TC_T) and the Macdonald coefficient are zero. The proof combines
 `MacdonaldFlow.macPair_eq_flowPairing` with equation (1) and so uses Claim K. -/
 theorem corrRestrK_eq_flowPairing_div (hP : IsMacdonaldP macQ macT P)
     (μ ν lam : YoungDiagram) :
@@ -155,7 +155,7 @@ theorem corrRestrK_eq_flowPairing_div (hP : IsMacdonaldP macQ macT P)
 
 /-- Let P be a Macdonald family, let μ be nonempty, let ν ⊆ λ with |μ| + |ν| = |λ|, and assume
 there is no excess overlap at s = μ′₂. Then 𝒩ₛ(T) = D_T · K_{V_T}(TC_T) / Eₛ. The absence of
-excess overlap is equivalent to Eₛ ≠ 0, which permits the division. The pairing G_T may be
+excess overlap is equivalent to Eₛ ≠ 0, which permits the division. The Macdonald coefficient G_T may be
 zero, and Schur support is not assumed. The proof combines equations (1) and (3) and so uses
 Claim K. -/
 theorem clearedNumerator_eq_corrRestrK_ratio (hP : IsMacdonaldP macQ macT P)

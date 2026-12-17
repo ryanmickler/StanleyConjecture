@@ -111,6 +111,9 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   its own conventions and identify any further deduction made here.
 - In Jack LR notation, `g_{μν;λ}` is the norm-cleared pairing
   `⟨J_μ J_ν, J_λ⟩`, and `g^λ_{μν}` is the coefficient `g_{μν;λ}/j_λ`.
+  Call `G_T(q,t) := ⟨J_μ J_ν, J_λ⟩_{q,t}` the Macdonald coefficient, and
+  its normalizations the normalized Macdonald coefficient. On the Macdonald
+  side, say “pairing” only for the scalar product `⟨·,·⟩_{q,t}` itself.
   Use the established upper and lower hooks and window notation. For the
   Macdonald wall-factorization manuscript, keep physical Stanley diagrams and
   lattice diagrams distinct, name the exterior factor, observer factor,

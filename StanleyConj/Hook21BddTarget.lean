@@ -8,7 +8,7 @@ Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#
 Conjecture 3, p. 19, with the normalization of (35)–(36), p. 18.
 Here `k` counts the parts equal to one. The hook has size `k+2`.
 
-For `N = |λ| = |μ| + |ν|`, write `G` for the integral Macdonald pairing.
+For `N = |λ| = |μ| + |ν|`, write `G` for the Macdonald coefficient.
 The theorem gives a witness in `ℕ[α,γ]` for `G(1+αγ,1+γ)/γ^(2N)`.
 Its constant term in `γ` is the integral Jack pairing by
 `SymFun.bddPair_polynomial_with_jack_specialization`. The geometric
@@ -56,7 +56,7 @@ theorem BddHook21Window_holds : BddHook21Window :=
 /-- For a vertical strip of `k+2` boxes in `n ≥ 3` columns, multiply the
 normalized window by the `2|λ| - n² - 1` normalized exterior and observer
 hooks. This proves coefficientwise nonnegativity of the entire Macdonald
-pairing in `α,γ` at Schur multiplicity greater than one, without admissions. -/
+coefficient in `α,γ` at Schur multiplicity greater than one, without admissions. -/
 theorem bddNonneg_hook21_of_lShaped
     {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP macQ macT P)
     {μ lam : YoungDiagram} {k : ℕ} (hL : LShaped μ lam k) :
@@ -64,11 +64,11 @@ theorem bddNonneg_hook21_of_lShaped
   bddNonneg_hook21_of_lShaped_of_window BddHook21Window_holds hP hL
 
 /-- **Ben Dali–D'Adderio, Conjecture 3 for `ν = (2,1^k)`.** For every monic Macdonald
-family and all `μ, λ, k` with `N = |λ| = |μ| + k + 2`, the integral pairing `G` satisfies
+family and all `μ, λ, k` with `N = |λ| = |μ| + k + 2`, the Macdonald coefficient `G` satisfies
 `G(1+αγ,1+γ) / γ^(2N) ∈ ℕ[α,γ]`. Its coefficient of `γ^0` is Stanley's integral Jack
 pairing. At Schur multiplicity greater than one, the balanced expansion proves the
 signs for every power of `γ` without admissions. The small-multiplicity proof uses
-the cited inputs of Conjecture 8.5. When sizes disagree the pairing is zero.
+the cited inputs of Conjecture 8.5. When sizes disagree the Macdonald coefficient is zero.
 
 Ben Dali and D'Adderio, *Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2](https://arxiv.org/pdf/2404.03904v2#page=19),

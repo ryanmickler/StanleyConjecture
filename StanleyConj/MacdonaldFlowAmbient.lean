@@ -2,13 +2,13 @@ import StanleyConj.MacdonaldFlowPresentation
 import StanleyConj.MacdonaldFlowLatticeWalls
 
 /-!
-# The ambient theorem: three expressions for the integral Macdonald pairing
+# The ambient theorem: three expressions for the Macdonald coefficient
 
 This module proves the ambient theorem,
 `MacdonaldFlow.Cone.ambientSpaceTheorem_holds`, and the three equalities
 behind it. Let T = (μ, ν; λ) with μ and ν nonempty and Schur support, let
-k := |μ| and s := μ′₂, and let G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} be the integral
-Macdonald pairing. `MacdonaldFlow.Cone.threeEqualities_exists` gives a graded
+k := |μ| and s := μ′₂, and let G_T := ⟨J_μ J_ν, J_λ⟩_{q,t} be the
+Macdonald coefficient. `MacdonaldFlow.Cone.threeEqualities_exists` gives a graded
 presentation A of the scheme-theoretic union tangent cone TC_T in the
 ambient space 𝒱_s such that, for every family P of Macdonald polynomials,
 the equalities (1), (3) and (4) of

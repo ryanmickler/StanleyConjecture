@@ -18,7 +18,7 @@ namespace SymFun
 
 /-- A witness in `ℕ[α,γ]` for the rational function `x`, evaluated at `α = (1-q)/(1-t)`
 and `γ = t-1`. This requires a nonnegative integer coefficient for every `α^i γ^j`.
-In the normalized pairing, the terms of degree zero in `γ` give the integral Jack pairing
+In the normalized Macdonald coefficient, the terms of degree zero in `γ` give the integral Jack pairing
 by `bddPair_polynomial_with_jack_specialization`. Stanley 8.3 concerns those terms.
 Ben Dali–D'Adderio Conjecture 3 also requires the signs for every `j > 0`. -/
 def BddNonneg (x : QQt) : Prop :=
@@ -151,7 +151,7 @@ theorem diagram {μ ν lam : YoungDiagram} (D : StanleyDiagram μ ν lam) :
 
 end BddNonneg
 
-/-- A Stanley diagram formula for the integral pairing suffices for Ben Dali–D'Adderio
+/-- A Stanley diagram formula for the Macdonald coefficient suffices for Ben Dali–D'Adderio
 nonnegativity at the given triple. Any family satisfying the formula is allowed. -/
 theorem bddNonneg_of_macPair_eq_value {P : YoungDiagram → SymFun QQt}
     {μ ν lam : YoungDiagram} {D : StanleyDiagram μ ν lam}
