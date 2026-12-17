@@ -1948,6 +1948,80 @@ and Claim K for all triples (`UnionMacAll`) are explicit hypotheses. The library
 Claim K for all triples uses [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)
 with its two cited inputs.
 
+### The equivariant Macdonald coefficient
+
+For every triple the [equivariant Macdonald coefficient](notes/geometric_symmetries/equivariant_macdonald.md)
+$`G_T(q,t,\zeta)`$, a name of ours, is the torus character of the union
+tangent cone in the tangent space, multiplied by the signed monomial of
+Claim K at matching sizes and zero otherwise. Before choosing a torus,
+`UnionCorr.ConeTor.torEuler` is the alternating sum of the
+finite-dimensional algebraic Tor representations of the full stabilizer.
+Lean computes these Tor groups by an explicit Koszul resolution of the
+residue field and does not compare them with Mathlib's Tor. The
+[restriction of `torEuler` to any compatible diagonal subgroup](StanleyConj/UnionMacTorRestriction.lean)
+is the geometric K-character. Theorem `UnionCorr.ConeTor.restrict_macdonaldClass`
+multiplies by the signed monomial, extends scalars and gives the
+equivariant Macdonald coefficient.
+The [free resolution](StanleyConj/UnionMacTorResolution.lean) and restriction
+theorems have no admissions and use no reductivity hypothesis.
+
+[`UnionCorr.equivariantMacPair_weyl`](StanleyConj/UnionMacEquivariant.lean)
+proves coefficientwise invariance for a diagonal subgroup with a compatible
+character lattice. Repeated weights are allowed. When the coordinate
+characters generate that lattice, [the normalizer determines the action](StanleyConj/GenGeometricWeylK.lean).
+The [comparison with chart coordinates](StanleyConj/UnionMacEquivariantCone.lean)
+and Weyl invariance have no admissions. Physical specialization recovers
+the Macdonald coefficient $`G_T(q,t)`$ for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
+This uses the two cited Haiman inputs through Claim K.
+
+**The family `ν = (2, 1^k)`.** Let T be an L-shaped triple: $\nu=(2,1^k)$ and
+$\lambda/\mu$ is a vertical strip of k + 2 boxes in n ≥ 3 columns. The
+[Macdonald form of `jackLink`](StanleyConj/Hook21MacKLink.lean), `UnionCorr.Zeta.kMacLink`,
+proves that there are a sign and integers i, j with
+
+```math
+G_T(q,t)=\pm\,q^{i}t^{j}\,F_T\,O_T\,\mathcal K(\mathcal P_n)(\zeta_T).
+```
+
+Here $F_T$ is the Macdonald exterior factor (`extProdMac`), $O_T$ is the observer factor
+(`obsMac`) and $`\mathcal K(\mathcal P_n)(\zeta_T)`$ is the K-polynomial of the matrix
+variety $\mathcal P_n$ at the zeta characters of T. In the Jack limit the K-polynomial
+becomes the multidegree of $\mathcal P_n$, which is $\pm P_C$ (`Geo.classP_eq_eps_PC`) for
+the factor $P_C$ of [`jackLink`](#conjecture-83-for-ν--2-1k). The proof combines
+Claim K with the isomorphisms of tangent cones behind `jackLink`
+(`UnionCorr.Zeta.kClassStrip`). It depends on the nested-pairs input and the two Haiman
+inputs.
+
+The [equivariant Macdonald note](notes/geometric_symmetries/equivariant_macdonald.md#6-the-core-formula)
+states a *core formula* (ours, 17 December 2026),
+
+```math
+G_T(q,t)=F^{\mathrm{win}}_T\,G_{\mathrm{core}(T)}(q,t,\zeta_T),
+```
+
+where $`F^{\mathrm{win}}_T`$ is a signed monomial times $F_T$ and
+$`\mathrm{core}(T)=(\delta_C,(2,1^{C-1});\delta_{C+1})`$ with C = n − 1. The
+equivariant coefficient of the core replaces the observer factor and the K-polynomial.
+The note derives the formula from `kMacLink` and a torus action on the tangent cone of the
+core. Lean does not yet define that action, and the plane weights it needs have been
+computed only for C = 2 and C = 3, so the core formula is not a Lean theorem.
+
+The note conjectures that the equivariant coefficient of the core is nonnegative in a hook
+form. For this family the statement is `Geo.KWindowNonneg n`, an expansion of
+$\mathcal K(\mathcal P_n)$ into products of hooks, which Lean proves for n = 2
+(`Geo.kWindowNonneg_two`). It is open for n ≥ 3. The
+[specialization theorem](StanleyConj/Hook21MacKLink.lean)
+`UnionCorr.Zeta.macPair_hook21_hookNonneg_of_kWindowNonneg` proves that
+`Geo.KWindowNonneg n` implies the following at every L-shaped triple with n strip columns:
+$`G_T/(F_T\,O_T)`$ is a signed monomial times a sum of products
+$`q^at^b\prod_m(q^{a_m}t^{b_m}-1)`$ with exponents in ℕ and no factor with
+$`(a_m,b_m)=(0,0)`$. It uses the same three admitted inputs as `kMacLink`. Macdonald
+nonnegativity for these triples is already proved without admissions by the algebraic route of
+[Macdonald nonnegativity for the hook family](#macdonald-nonnegativity-for-the-hook-family).
+The specialization theorem gives a second route, conditional on `Geo.KWindowNonneg n`, in
+which the expansions at all triples with n strip columns come from one expansion of
+$\mathcal K(\mathcal P_n)$.
+
 ## The hook flow polytope
 
 In this section the hook is the first input, $\mu=(2,1^k)$, and λ/ν is a vertical strip in
@@ -2286,6 +2360,12 @@ last column.
   of the lattice points of the flow polytope
   ([the flow polytope of a triple](#the-flow-polytope-of-a-triple)). Lean derives it from two
   explicit hypotheses, which have written arguments.
+* Equivariant nonnegativity of the core
+  ([`Geo.KWindowNonneg`](StanleyConj/GeoStatements.lean) for the family `ν = (2, 1^k)`) is
+  proved for n = 2 and open for n ≥ 3. With it, Lean proves a hook expansion of the Macdonald
+  coefficient at every L-shaped triple
+  ([the equivariant Macdonald coefficient](#the-equivariant-macdonald-coefficient)). The core
+  formula is derived in our notes and is not formalized.
 * Geometric KTT factorization ([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249),
   stated from our unpublished notes) and the Jack factorization conjecture (*Revisited*,
   Conjecture 4.4) remain open.

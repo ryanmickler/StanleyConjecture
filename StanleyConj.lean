@@ -85,6 +85,7 @@ import StanleyConj.GeoKWallsLattice
 import StanleyConj.GeoKWallsPivot
 import StanleyConj.GeoKWallsReverse
 import StanleyConj.GeoMoments
+import StanleyConj.GeoKWindowSpecialize
 import StanleyConj.GeoClassWalls
 import StanleyConj.GeoClassWallsReverse
 import StanleyConj.GeoIdentification
@@ -177,6 +178,7 @@ import StanleyConj.ZetaWeylInvariance
 import StanleyConj.S6WeylInvariance
 import StanleyConj.Case2Invariance
 import StanleyConj.GenGeometricWeyl
+import StanleyConj.GenGeometricWeylK
 import StanleyConj.ZetaGeometricWeyl
 import StanleyConj.ZetaStripWeyl
 import StanleyConj.ZetaStripGSG
@@ -262,6 +264,23 @@ import StanleyConj.UnionFKJetTorus
 import StanleyConj.UnionFKTheorem
 import StanleyConj.UnionGorensteinRing
 import StanleyConj.UnionMacWeyl
+import StanleyConj.UnionMacEquivariantCone
+import StanleyConj.UnionMacEquivariant
+import StanleyConj.UnionMacTorRegular
+import StanleyConj.UnionMacTorRing
+import StanleyConj.UnionMacTorWeights
+import StanleyConj.UnionMacTorKoszul
+import StanleyConj.UnionMacTorFinite
+import StanleyConj.UnionMacTorBaseChange
+import StanleyConj.UnionMacTorExact
+import StanleyConj.UnionMacTorAugment
+import StanleyConj.UnionMacTorAction
+import StanleyConj.UnionMacTorResolution
+import StanleyConj.UnionMacTorAlgebraic
+import StanleyConj.UnionMacTorGrading
+import StanleyConj.UnionMacTorExterior
+import StanleyConj.UnionMacTorEuler
+import StanleyConj.UnionMacTorRestriction
 import StanleyConj.UnionMacWalls
 import StanleyConj.WindowMac
 import StanleyConj.ZetaGroup
@@ -351,6 +370,7 @@ import StanleyConj.Hook21BddBalance
 import StanleyConj.Hook21BddTarget
 import StanleyConj.Hook21MacKAux
 import StanleyConj.Hook21MacKChain
+import StanleyConj.Hook21MacKLink
 import StanleyConj.Hook21Pieri
 import StanleyConj.Hook21Zero
 import StanleyConj.Hook21TwoCol
