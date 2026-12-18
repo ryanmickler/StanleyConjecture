@@ -357,8 +357,8 @@ in `Hook21Combined`. The independent geometric proof is
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window`
 in `Hook21Target`. The three-column statement has the same pair of names with
 `at_l_shaped_triples` in place of `for_nu_eq_2_1k`, in `Hook21Combined` and `ZetaTarget`. Before
-the renaming of 17 December 2026 the two names were exchanged: `…_holds` was the geometric proof, and the proof
-without admissions was `…_of_bdd_and_pieri` and `…_at_l_shaped_triples_of_bdd`.
+the renaming of 17 December 2026, `…_holds` was the geometric proof, and the proof without admissions
+was `…_of_bdd_and_pieri` and `…_at_l_shaped_triples_of_bdd`.
 
 For the full Macdonald proof, read [the Pieri calculation](double_pieri.md)
 and then the [path and balance proof map](hook_family_nonnegativity.md#lean-proof-map).
@@ -374,14 +374,16 @@ assumptions checked by Lean.
 Several groups of Lean modules begin with `Hook21` and do different jobs. The table says
 which proof each group belongs to. It was computed from the import lines of `main` at
 `faf321b` (17 December 2026): a module belongs to a proof when the module that proves that
-proof's theorem imports it, directly or through other modules.
+proof's theorem imports it, directly or through other modules. The two `Hook21Core*` modules
+added since by the core formula work were checked on the same rule at `71e6be7` (18 December 2026).
 
 | Modules | Content | Imported by |
 | --- | --- | --- |
 | `Hook21Pieri`, `Hook21TwoCol` | The Jack double Pieri formula and the two-column case with $c_T=1$ | the independent Jack proof and the Macdonald proof |
 | `Hook21Zero`, `Hook21Domino`, `Hook21Target` | The one-column and vanishing cases, the horizontal domino, and the independent Jack proof of Conjecture 8.3 | the independent Jack proof only |
 | `Hook21Schur`, `Hook21MacBox`, `Hook21MacDefs`, `Hook21MacFamily`, `Hook21MacPieri` | Schur multiplicities and the Macdonald form of double Pieri | the Macdonald proof |
-| `Hook21Bdd*` (51 modules, declarations in `UnionCorr.Zeta.HookFan` and `UnionCorr.Hook21Mac`) | The balanced window expansion and the Macdonald proof of Ben Dali and D’Adderio’s Conjecture 3 | the Macdonald proof. `Hook21BddSupport` is the one module `Hook21BddTarget` does not import |
+| `Hook21Bdd*` (51 modules, declarations in `UnionCorr.Zeta` and its sub-namespace `HookFan`, and in `UnionCorr.Hook21Mac`) | The balanced window expansion and the Macdonald proof of Ben Dali and D’Adderio’s Conjecture 3 | the Macdonald proof. `Hook21BddSupport` is the one module `Hook21BddTarget` does not import |
 | `Hook21Combined` | Conjecture 8.3 for $\nu=(2,1^k)$ without admissions | imports both proofs |
 | `Hook21MacKAux`, `Hook21MacKChain`, `Hook21MacKLink` | The $K$-theoretic Macdonald form of `jackLink`, described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
+| `Hook21CoreObserver`, `Hook21CoreFormula` | The observer factor of the core at the zeta characters, and the core formula for $\nu=(2,1^k)$ from the explicit hypothesis `CoreEquivariantK n`, described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
 | `Hook21Flow*` (23 modules, declarations in `MacdonaldFlow.Hook`) | The flow polytope of the hook, described in the [flow polytope notes](../inprogress/macdonald_flow_polytope/progress.md). These modules take the hook as the first input $\mu$, where the proofs above take it as $\nu$ | neither proof |
