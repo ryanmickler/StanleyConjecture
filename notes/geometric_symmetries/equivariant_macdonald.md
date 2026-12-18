@@ -485,7 +485,7 @@ by C further linear equations. Their plane weights are (1, 0), (0, 1)
 and (0, r + 1) for r = 1, …, C − 2. Corollary 6.3 (ii) of the union
 correspondence note (version of 7 December 2026, ours and unpublished)
 proves this for every C. There the equations are the linear parts of
-$t-\mathrm{tr}\,A$ and of the coefficients of $y^r$,
+$`t-\mathrm{tr}\,A`$ and of the coefficients of $y^r$,
 r = 1, …, C − 1, in the parametrization of the staircase theorem
 (its Theorem 6.1). Lean records these weights as
 `UnionCorr.StairTC.stairEq` and uses them in
