@@ -1,4 +1,5 @@
 import StanleyConj.UnionMacEquivariantCone
+import StanleyConj.GeoClassWalls
 
 /-!
 # Tangent coordinates after a graded change of coordinates
@@ -60,6 +61,49 @@ theorem changeCoords_coneIdeal (A : TangentCoordinates μ ν lam) {κ : Type} [F
     (A.changeCoords w' hdeg θ hθ').coneIdeal = A.coneIdeal.map θ.symm.toAlgHom := by
   rw [coneIdeal, coneIdeal, Ideal.map_mapₐ]
   rfl
+
+open StairTC in
+/-- **The weights of tangent coordinates are the weights of the tangent space**: the multiset of
+the weights `A.weight` is `vtWts μ ν lam` refined by the total degree `1`. Both multisets satisfy
+`∏ (1 - e^v) · 𝒦(V_T) = ∏_{wT'} (1 - e^v)` (`StanleySmooth.altSumM_kPoly_of_isPres`,
+`tangentSpaceKPoly`); comparing multidegrees gives equal products of linear forms
+(`LinCone.eq_of_prod_lin_eq`). -/
+theorem weights_eq_vtWts (A : TangentCoordinates μ ν lam) :
+    Finset.univ.val.map A.weight = (vtWts μ ν lam).map addDeg := by
+  have hd1 : ∀ v ∈ Finset.univ.val.map A.weight, v TBasis.deg = 1 := by
+    intro v hv
+    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.mp hv
+    exact A.degree i
+  have hd2 : ∀ v ∈ (vtWts μ ν lam).map addDeg, v TBasis.deg = 1 := by
+    intro v hv
+    obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.mp hv
+    simp [addDeg, (vtWts_mem μ ν lam u hu).1]
+  have hd3 : ∀ v ∈ Finset.univ.val.map (wT' μ ν lam), v TBasis.deg = 1 := by
+    intro v hv
+    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.mp hv
+    exact refineW_deg _ (wT_deg μ ν lam) i
+  have h1 := congrArg mdegF (StanleySmooth.altSumM_kPoly_of_isPres
+    (refineW_deg _ (wT_deg μ ν lam)) A.degree A.presentation)
+  change mdegF (altSumM (Finset.univ.val.map A.weight) (kTS μ ν lam)) =
+    mdegF (altSumM (Finset.univ.val.map (wT' μ ν lam)) delta0) at h1
+  have h2 := congrArg mdegF (tangentSpaceKPoly μ ν lam)
+  rw [mdegF_altSumM _ (fun v hv => LinCone.ne_zero_of_deg (hd1 v hv)) _
+      (kTS_finite μ ν lam),
+    mdegF_altSumM _ (wT'_ne_zero μ ν lam) _ delta0_support_finite, mdegF_delta0,
+    mul_one] at h1
+  rw [mdegF_altSumM _ (fun v hv => LinCone.ne_zero_of_deg (hd2 v hv)) _
+      (kTS_finite μ ν lam),
+    mdegF_altSumM _ (wT'_ne_zero μ ν lam) _ delta0_support_finite, mdegF_delta0,
+    mul_one] at h2
+  have hW : ((Finset.univ.val.map (wT' μ ν lam)).map lin).prod ≠ 0 := by
+    rw [Ne, Multiset.prod_eq_zero_iff, Multiset.mem_map]
+    rintro ⟨v, hv, h0⟩
+    exact ClassWalls.lin_ne_zero_of_apply v TBasis.deg (by rw [hd3 v hv]; exact one_ne_zero) h0
+  have hm : mdegF (kTS μ ν lam) ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero] at h1
+    exact hW h1.symm
+  exact LinCone.eq_of_prod_lin_eq hd1 hd2 (mul_right_cancel₀ hm (h1.trans h2.symm))
 
 end TangentCoordinates
 

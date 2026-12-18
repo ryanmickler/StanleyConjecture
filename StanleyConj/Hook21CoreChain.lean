@@ -2,6 +2,7 @@ import StanleyConj.GenGrMaps
 import StanleyConj.Hook21MacKChain
 import StanleyConj.UnionMacEquivariantCone
 import StanleyConj.ZetaCore
+import StanleyConj.Hook21CoreObserver
 
 /-!
 # The chain of tangent-cone isomorphisms at the core
@@ -63,12 +64,53 @@ theorem stripHom_core (m : ℕ) (hn : (KTT.stripCols (stair (m + 2)) (stair (m +
     congr 1 <;> push_cast <;> omega
   · rfl
 
+/-- The plane weights of the linear equations of the tangent space of the core
+`T_{m+3} = (δ_{m+2}, (2, 1^{m+1}); δ_{m+3})`: `ε₁`, `ε₂` and `(i + 1) ε₂` for `i = 1, …, m`. -/
+def coreLinWts (m : ℕ) : Multiset (TBasis →₀ ℤ) :=
+  {wt2 1 0, wt2 0 1} + (Finset.Icc 1 m).val.map fun i : ℕ => wt2 0 ((i : ℤ) + 1)
+
+/-- **The exterior weights at the core** (`extWeights`, zeta report Theorem 5.1): at
+`T_{m+3}` there are no exterior boxes (`Core.sdiff_coreMu_stair`, `Core.sdiff_coreLam_stair`,
+`Core.nuExt_stair`), and the observer `b_i = (m + 1 - i, 0)` of `ν = (2, 1^{m+1})` has arm `0`
+and leg `i`, so `-L_{b_i} = (i + 1) ε₂`. -/
+theorem extWeights_core (m : ℕ)
+    (hn : (KTT.stripCols (stair (m + 2)) (stair (m + 3))).card = m + 3) :
+    extWeights (stair (m + 2)) (stair (m + 3)) hn (m + 1) = coreLinWts m := by
+  have h1 : (stair (m + 2)).cells \ coreMu (stair (m + 2)) (stair (m + 3)) hn = ∅ :=
+    Core.sdiff_coreMu_stair (m := m + 2) hn
+  have h2 : (stair (m + 3)).cells \ coreLam (stair (m + 2)) (stair (m + 3)) hn = ∅ :=
+    Core.sdiff_coreLam_stair (m := m + 2) hn
+  have h3 : nuExt (stair (m + 2)) (stair (m + 3)) hn (m + 1) = ∅ :=
+    Core.nuExt_stair (m := m + 2) hn
+  have hv : v0 (stair (m + 2)) (stair (m + 3)) hn = 1 := Core.v0_stair (m := m + 2) hn
+  unfold extWeights
+  rw [h1, h2, h3, coreLinWts]
+  simp only [Finset.empty_val, Multiset.map_zero, zero_add]
+  congr 1
+  rw [show m + 3 - 3 = m by omega]
+  refine Multiset.map_congr rfl fun i hi => ?_
+  rw [Finset.mem_val, Finset.mem_Icc] at hi
+  have hrow : nuBRow (stair (m + 2)) (stair (m + 3)) hn (m + 1) i = m + 1 - i := by
+    unfold nuBRow; rw [hv]; omega
+  have harm : (hook21 (m + 1)).arm (m + 1 - i, 0) = 0 := by
+    simp only [YoungDiagram.arm, hook21_rowLen_of_pos (k := m + 1) (i := m + 1 - i) (by omega)
+      (by omega)]
+  have hleg : ((hook21 (m + 1)).leg (m + 1 - i, 0) : ℤ) = i := by
+    unfold YoungDiagram.leg
+    rw [hook21_colLen_zero]
+    omega
+  rw [hrow, lW, harm, hleg]
+  simp
+
 /-! ## The chain -/
 
 /-- Weights with no total-degree part refine to nonzero weights. -/
 theorem refineW_ne_zero' {σ : Type*} {w : σ → TBasis →₀ ℤ} (h : ∀ v, w v TBasis.deg = 0) :
     ∀ v, refineW TBasis.deg w v ≠ 0 :=
   Window.refineW_ne_zero w h
+
+/-- Refining weights by the total degree is composing with `addDeg`. -/
+theorem addDeg_comp {σ : Type*} (w : σ → TBasis →₀ ℤ) : addDeg ∘ w = refineW TBasis.deg w := rfl
 
 /-- The refinement of `Sum.elim` is the `Sum.elim` of the refinements. -/
 theorem refineW_sumElim {α β : Type*} (wa : α → TBasis →₀ ℤ) (wb : β → TBasis →₀ ℤ) :
@@ -81,19 +123,31 @@ theorem refineW_sumElim {α β : Type*} (wa : α → TBasis →₀ ℤ) (wb : β
 `1` and graded maps between the ring of the tangent cone of the union correspondence at `T_n`, in
 the coordinates of `A`, times the free coordinates of `𝔤𝔩_S`, and the ring of `TC_0 Y_n` times the
 free coordinates `F`. The coordinates of `Y_n` have the weights `StairTC.wYT n` (the torus of
-`Y_n` through `stairHom n`, refined by the total degree).
+`Y_n` through `stairHom n`, refined by the total degree). The weights balance: the weights
+`vtWts` of the tangent space and those of `𝔤𝔩_S` are the weights of `Y_n`, of `F` and of the
+linear equations `coreLinWts m` (`extWeights_core`), all refined by the total degree.
 
 The proof composes `TangentCoordinates.cone_equiv`, `WGA.windowGermTCw`, `KTT.hookModel` and
-`schurTCw` at `T_n`, as in the proof of `MacK.kClassStrip`. -/
-theorem coreChain (m : ℕ) (A : TangentCoordinates (stair (m + 2)) (hook21 (m + 1)) (stair (m + 3))) :
+`schurTCw` at `T_n`, as in the proof of `MacK.kClassStrip`, and takes the balance from the same
+proof (`Balance.charBalance`, `extWeightsTable`). -/
+theorem coreChain (m : ℕ)
+    (A : TangentCoordinates (stair (m + 2)) (hook21 (m + 1)) (stair (m + 3))) :
     ∃ (F : Type) (_ : Fintype F) (_ : DecidableEq F) (wF : F → TBasis →₀ ℤ),
       (∀ f, wF f TBasis.deg = 1) ∧
+      (vtWts (stair (m + 2)) (hook21 (m + 1)) (stair (m + 3))).map addDeg +
+          Finset.univ.val.map
+            (refineW TBasis.deg (Window.glWt (stair (m + 2)) (stair (m + 3)))) =
+        Finset.univ.val.map (wYT (m + 3)) + Finset.univ.val.map wF + (coreLinWts m).map addDeg ∧
       Nonempty (GrMaps
         (Sum.elim A.weight (refineW TBasis.deg (Window.glWt (stair (m + 2)) (stair (m + 3)))))
         (Sum.elim (wYT (m + 3)) wF)
         (A.coneIdeal.map (rename (Sum.inl : A.Coord → A.Coord ⊕
-          (Window.Skew (stair (m + 2)) (stair (m + 3)) × Window.Skew (stair (m + 2)) (stair (m + 3))))))
-        ((tangentConeIdeal (Yideal (m + 3))).map (rename (Sum.inl : YCoord (m + 3) → YCoord (m + 3) ⊕ F)))) := by
+          (Window.Skew (stair (m + 2)) (stair (m + 3)) ×
+            Window.Skew (stair (m + 2)) (stair (m + 3))))))
+        ((tangentConeIdeal (Yideal (m + 3))).map
+          (rename (Sum.inl : YCoord (m + 3) → YCoord (m + 3) ⊕ F)))) := by
+  have hL : LShaped (stair (m + 2)) (stair (m + 3)) (m + 1) := Core.lShaped_stair (m := m + 2)
+    (by omega)
   obtain ⟨hs, hsize, -⟩ := Core.lShaped_stair (m := m + 2) (by omega)
   replace hsize : (stair (m + 3)).size = (stair (m + 2)).size + (m + 1 + 2) := hsize
   let μ := stair (m + 2)
@@ -120,7 +174,7 @@ theorem coreChain (m : ℕ) (A : TangentCoordinates (stair (m + 2)) (hook21 (m +
     (GrMaps.ofEq (tangentConeIdeal_map_rename_inl _).symm)).castW rfl
       (refineW_sumElim (wT μ ν lam) (Window.glWt μ lam)).symm
   -- the window germ theorem
-  obtain ⟨LW, eW, hLW0, -, heW⟩ := WGA.windowGermTCw μ ν lam hs.1 hsizeν
+  obtain ⟨LW, eW, hLW0, hLWch, heW⟩ := WGA.windowGermTCw μ ν lam hs.1 hsizeν
   have hT0 : ∀ v, Sum.elim (wT μ ν lam) (Window.glWt μ lam) v TBasis.deg = 0 := by
     rintro (v | p)
     · exact wT_deg _ _ _ v
@@ -186,11 +240,32 @@ theorem coreChain (m : ℕ) (A : TangentCoordinates (stair (m + 2)) (hook21 (m +
   -- the composite
   refine ⟨_, inferInstance, inferInstance,
     Sum.elim (refineW TBasis.deg LS) (Sum.elim (refineW TBasis.deg (stairL (m + 1 + 2)))
-      (refineW TBasis.deg LW)), ?_, ⟨(P.trans (W.trans (M.trans (S.sumFree _).assocFree)))⟩⟩
-  rintro (j | j | j)
-  · exact refineW_deg _ hLS0 j
-  · exact refineW_deg _ (stairL_deg _) j
-  · exact refineW_deg _ hLW0 j
+      (refineW TBasis.deg LW)), ?_, ?_, ⟨(P.trans (W.trans (M.trans (S.sumFree _).assocFree)))⟩⟩
+  · rintro (j | j | j)
+    · exact refineW_deg _ hLS0 j
+    · exact refineW_deg _ (stairL_deg _) j
+    · exact refineW_deg _ hLW0 j
+  -- the balance of the weights, as in the proof of `MacK.kClassStrip`
+  have hbalM : vtWts μ ν lam +
+        (Finset.univ : Finset (Window.Skew μ lam × Window.Skew μ lam)).val.map (Window.glWt μ lam) =
+      (Finset.univ : Finset (Fin (2 * μ.size + ν.size))).val.map LW +
+        (Finset.univ : Finset (Fin (m + 1 + 2 - 1))).val.map (stairL (m + 1 + 2)) +
+        (Finset.univ : Finset (YCoord (m + 3))).val.map
+          (fun y => KTT.stripHom μ lam hn (wY y)) +
+        (Finset.univ : Finset (Fin ((m + 1 + 2 - (m + 3)) ^ 2 + 2 * (m + 1 + 2 - (m + 3)) *
+          (m + 3)))).val.map LS +
+        extWeights μ lam hn (m + 1) := by
+    apply multiset_eq_of_char
+    simp only [Multiset.map_add, Multiset.sum_add, ← sum_ex_eq]
+    rw [Balance.charBalance μ lam (m + 1) (m + 3) hn hL, hLWch, hLSch,
+      extWeightsTable μ lam (m + 1) (m + 3) hn hL]
+  have hext : extWeights μ lam hn (m + 1) = coreLinWts m := extWeights_core m hn
+  rw [hext] at hbalM
+  have h := congrArg (Multiset.map addDeg) hbalM
+  simp only [Multiset.map_add, Multiset.map_map, addDeg_comp] at h
+  rw [← hYT, univ_map_sum_elim, univ_map_sum_elim]
+  refine h.trans ?_
+  abel
 end
 
 end Zeta
