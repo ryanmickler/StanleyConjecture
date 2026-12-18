@@ -33,7 +33,7 @@ and the ring of `TC_0 Y_n` times free coordinates.
 * The `K`-polynomial of the cone is then `∏_e (1 - e^{w_e}) · 𝒦(TC_0 Y_n)`
   (`StairTC.kPoly_map_inl_sup_span`, `StairTC.kPoly_map_rename_subtype`, `kPoly_comp`).
 
-The deduction is ours (`notes/inprogress/equivariant_core/progress.md`).
+The deduction is ours (`notes/geometric_symmetries/equivariant_macdonald.md`, §6.3).
 -/
 
 open MvPolynomial Geo SymFun

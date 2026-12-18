@@ -9,8 +9,8 @@ each variable `k` to a polynomial of weight `w' k` and with inverse sending each
 a polynomial of weight `A.weight v`, give tangent coordinates `A.changeCoords θ` with coordinates
 `κ` and weights `w'`. Their cone ideal is the image of `A.coneIdeal` under `θ⁻¹`
 (`changeCoords_coneIdeal`). This is used to construct coordinates of the tangent space of the core
-in which the torus of `Y_n` acts diagonally (`notes/inprogress/equivariant_core/progress.md`,
-step 4).
+in which the torus of `Y_n` acts diagonally (steps 3 and 4 of the construction in
+`notes/geometric_symmetries/equivariant_macdonald.md`, §6.3).
 -/
 
 open MvPolynomial Geo

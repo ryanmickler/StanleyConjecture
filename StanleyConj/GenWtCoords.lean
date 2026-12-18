@@ -8,7 +8,7 @@ import StanleyConj.GenLinearCone
 A linear form on `ℂ^σ` is written `linForm c = ∑_v c_v X_v` for its coefficient vector
 `c : σ → ℂ`. A coordinate `v` has the weight `w v`, and `c` is a weight vector of weight `γ` when it
 lies in `WGA.wtPiece w γ`. This file proves the linear algebra used to change the coordinates of a
-tangent space (`notes/inprogress/equivariant_core/progress.md`, step 4).
+tangent space (step 3 of the construction in `notes/geometric_symmetries/equivariant_macdonald.md`, §6.3).
 
 * `basisAlgEquiv`: a basis `b` of `ℂ^σ` gives the algebra isomorphism `ℂ[κ] ≅ ℂ[σ]` sending the
   variable `k` to `linForm (b k)`. For a basis of weight vectors it and its inverse send each
