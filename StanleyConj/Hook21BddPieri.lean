@@ -3,7 +3,7 @@ import StanleyConj.Hook21MacFamily
 /-!
 # The Macdonald coefficient on a vertical hook strip
 
-This is §2, equation (3), of our `notes/hook_family/double_pieri.md`,
+This is §2, equation (3), of our `notes/hook_family/double_pieri.md` (version of 12 December 2026),
 with `k+2` in place of the note's hook size and ordinary hooks `1-q^a t^b`.
 We use I. G. Macdonald, [*Symmetric Functions and Hall Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=351),
 2nd ed. (1995), VI (6.23), (6.24)(iv), pp. 340–341 and VI (8.1), p. 352,

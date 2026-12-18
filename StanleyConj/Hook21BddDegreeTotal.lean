@@ -5,7 +5,7 @@ import StanleyConj.Hook21BddTotal
 # The rational value of the matched series
 
 This proves the summation in §3, “A coefficientwise comparison”, of
-our `notes/hook_family/hook_family_nonnegativity.md`. We extend the coefficients
+our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). We extend the coefficients
 of an ordinary power series by zero at negative indices. Each geometric
 sequence is summed by a single binomial difference. We use this to
 sum the matched series and identify the exact Macdonald residue.

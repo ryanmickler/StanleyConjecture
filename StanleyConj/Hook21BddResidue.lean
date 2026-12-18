@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddSquare
 /-!
 # The Macdonald residue identity for the hook strip
 
-This proves equation (5) of our `notes/hook_family/double_pieri.md`, §4.
+This proves equation (5) of our `notes/hook_family/double_pieri.md` (version of 12 December 2026), §4.
 The row interactions telescope on each interval. For a chain ending in
 component `j`, the diagonal interval supplies the factor at `M_jj`. Every
 other interval gives a pair of factors at `M_ij` and `C_i/C_j`, together

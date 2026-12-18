@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddOrder
 /-!
 # Rational sum of the two endpoint differences
 
-This proves the value in equation (7) of our `notes/hook_family/hook_family_nonnegativity.md`,
+This proves the value in equation (7) of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026),
 §3, for any rational sum of the endpoint array.
 The lattice and list descriptions agree vertex by vertex. The product
 of all edge differences commutes with the two endpoint shifts. The

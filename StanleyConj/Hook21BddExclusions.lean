@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddExchange
 # Forbidden pairs of rays
 
 These exchanges implement the edge exclusions of §5 of our
-`notes/hook_family/hook_family_nonnegativity.md`. For positive squares the
+`notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). For positive squares the
 competing term uses an even edge. For negative squares the competing
 term uses an odd edge, or just one square at a path endpoint.
 -/

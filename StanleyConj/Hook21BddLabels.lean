@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddFan
 /-!
 # The character formula for the hook window
 
-We specialize `notes/hook_family/hook_family_nonnegativity.md`, §2, (1)–(3),
+We specialize `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §2, (1)–(3),
 to the physical dictionary. We replace the missing square corner by the
 pivot in the index set itself. With `m+1` columns the denominator product
 has `(m+1)² + 2m + 1` factors and the ordinary sign is `(-1)^m`.

@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddGraph
 /-!
 # The lattice sum at the physical hook parameters
 
-We complete the comparison in §3 of our `notes/hook_family/hook_family_nonnegativity.md`. A rational sum of the weighted graph at the physical parameters
+We complete the comparison in §3 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). A rational sum of the weighted graph at the physical parameters
 is precisely `pathSeries` from `Hook21BddLabels`. The construction of a
 sum by balanced cones is separate.
 -/

@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddEndpointTotal
 /-!
 # Exact covers on the full hook path
 
-In the correction following (8) of our `notes/hook_family/hook_family_nonnegativity.md`, §3, the reciprocal of `W` counts exact edge covers.
+In the correction following (8) of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §3, the reciprocal of `W` counts exact edge covers.
 The demand at the first endpoint forces the first edge multiplicity.
 We use this recursion both to identify the cover interval and to
 compute the rational sum by binomial differences.

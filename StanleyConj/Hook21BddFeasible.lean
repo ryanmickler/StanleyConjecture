@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddGreedy
 /-!
 # The two lower bounds for integer combinations of hook labels
 
-We prove the lower bounds in §4 of our `notes/hook_family/hook_family_nonnegativity.md`. The full vector includes both endpoints. Its total `δ` is
+We prove the lower bounds in §4 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). The full vector includes both endpoints. Its total `δ` is
 the common sum of demands on each side. The costs are `t` and `t-δ`.
 After removing all pivots at cost `m` each, the remaining full path
 has independent maximum at most the remaining first cost. This one

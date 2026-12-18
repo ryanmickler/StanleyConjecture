@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddPieri
 /-!
 # The row factors remaining after the full-strip Pieri coefficient cancels
 
-This is the first step of equation (5) of our `notes/hook_family/double_pieri.md`, §4. We compute the same ratios by row pairs directly from
+This is the first step of equation (5) of our `notes/hook_family/double_pieri.md` (version of 12 December 2026), §4. We compute the same ratios by row pairs directly from
 I. G. Macdonald, [*Symmetric Functions and Hall Polynomials*](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=347),
 2nd ed. (1995), VI (6.13), p. 336. Only pairs involving the last row and
 another growing row contribute to the quotient.

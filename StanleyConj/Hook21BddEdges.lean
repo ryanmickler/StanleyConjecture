@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddSeries
 /-!
 # The coefficients of the weighted integrand
 
-This is the passage between (6) and (7) of our `notes/hook_family/hook_family_nonnegativity.md`,
+This is the passage between (6) and (7) of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026),
 §3. Multiply the full-path array by the edge factors
 `W`, leaving the vertex denominators in their geometric expansions.
 The mixed endpoint difference then gives the product of independent

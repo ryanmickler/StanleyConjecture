@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddRational
 /-!
 # The minimizing representation of a hook demand
 
-The weights of §5 in our `notes/hook_family/hook_family_nonnegativity.md`
+The weights of §5 in our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026)
 distinguish the two signs of the physical labels. After attaining the
 two cost minima, prefer the most negative sum of negative weights.
 The last comparison of individual coordinates only ensures uniqueness.

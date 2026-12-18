@@ -4,7 +4,7 @@ import Mathlib.Data.List.Basic
 /-!
 # The independent maxima and the exact cover interval of an even path
 
-We prove equation (5) of our `notes/hook_family/hook_family_nonnegativity.md`, §3,
+We prove equation (5) of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §3,
 for all integral demands, including negative demands. We add a pair of vertices
 at the right end. This gives a discrete proof of the identity for the four
 independent maxima, without differentiating the prefix recursion.

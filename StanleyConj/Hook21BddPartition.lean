@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddConeTotal
 /-!
 # The expansion of the physical path series
 
-We prove the half-open summation of §6 of our `notes/hook_family/hook_family_nonnegativity.md`, with the sign count of §5 as a separate input.
+We prove the half-open summation of §6 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), with the sign count of §5 as a separate input.
 Each full minimizing support contributes its representative monomials
 divided by the product of its geometric binomials. The comparison of
 §3 identifies their sum with the physical path series.

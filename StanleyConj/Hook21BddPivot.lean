@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddExact
 # The two exact-cover corrections
 
 We compute the two corrections after equation (8) in §3 of our
-`notes/hook_family/hook_family_nonnegativity.md`. In full demand coordinates
+`notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). In full demand coordinates
 `D` and `π` both translate by the all-ones vector. Their powers of
 `β` differ by one. The pivot difference therefore reduces to the
 difference of the two shifted cover arrays, and each rational sum

@@ -4,7 +4,7 @@ import StanleyConj.KernelSymmetry
 /-!
 # The rational constant term of the hook path
 
-In §3 of our `notes/hook_family/hook_family_nonnegativity.md`, equation (7)
+In §3 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), equation (7)
 is evaluated by residues. We use the interpolation in `KernelSymmetry`
 with the extra node moved from zero to the auxiliary variable `z`.
 The inside poles contribute multiples of `ξᵢ/(ξᵢ-z)`, with only negative

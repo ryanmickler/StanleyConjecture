@@ -9,7 +9,7 @@ For a vertical strip with `n ≥ 3` active columns, the exterior and observer
 factors together account for all but `n² + 1` powers of `1-t`. We count the
 boxes of the actual Stanley diagram, including the special choice of the last
 box in the first component. This proves the normalization used in our
-`notes/hook_family/double_pieri.md` (§§3–4, equations (4) and (6)), with
+`notes/hook_family/double_pieri.md` (version of 12 December 2026) (§§3–4, equations (4) and (6)), with
 ordinary hooks `1-q^a t^b` as in `Hook21MacDefs`.
 -/
 

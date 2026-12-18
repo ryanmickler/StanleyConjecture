@@ -3,7 +3,7 @@ import StanleyConj.Hook21Bdd
 /-!
 # From a balanced cone expansion to the BDD sign
 
-We prove the finite algebraic step of our `notes/hook_family/hook_family_nonnegativity.md`, §6, (10). Each term indexes a cone and a lattice point
+We prove the finite algebraic step of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §6, (10). Each term indexes a cone and a lattice point
 of its half-open parallelepiped. The lift has integral exponents. Its
 coordinates in the cone lie in `[0,1]`, which ensures that reversing the
 negative characters gives ordinary monomials. No unimodularity is needed.
