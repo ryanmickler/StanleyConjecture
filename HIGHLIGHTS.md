@@ -2003,8 +2003,25 @@ where $`F^{\mathrm{win}}_T`$ is a signed monomial times $F_T$ and
 $`\mathrm{core}(T)=(\delta_C,(2,1^{C-1});\delta_{C+1})`$ with C = n − 1. The
 equivariant coefficient of the core replaces the observer factor and the K-polynomial.
 The note derives the formula from `kMacLink` and a torus action on the tangent cone of the
-core. Lean does not yet define that action, and the plane weights it needs have been
-computed only for C = 2 and C = 3, so the core formula is not a Lean theorem.
+core. The action needs the plane weights of the linear equations of the tangent space of
+the core, which Corollary 6.3 (ii) of our union correspondence note proves for every C from
+its staircase theorem. Lean states the description of the tangent cone of the core that the
+derivation uses as the explicit hypothesis `UnionCorr.Zeta.IsCoreGrading` and proves the core
+formula from it
+([`UnionCorr.Zeta.coreFormula`](StanleyConj/Hook21CoreFormula.lean)). The hypothesis gives
+tangent coordinates of the core with a grading by the torus of $Y_n$ and the plane torus, for
+which the K-polynomial of the cone is the Euler product of the linear equations times
+$`\mathcal K(\mathrm{TC}_0Y_n)`$. Under it Lean also proves
+
+```math
+G_{\mathrm{core}}(q,t,\zeta)=K\,O(\zeta)\,\mathcal K(\mathcal P_n)(\zeta),
+```
+
+with K the signed monomial of Claim K and $O(\zeta)$ the Euler product of the linear
+equations (`UnionCorr.Zeta.evalEquivariantMacPair_core`). No such grading has
+been constructed in Lean, so the core formula is proved only under the hypothesis
+`UnionCorr.Zeta.CoreEquivariantK n`, that such a grading exists. `coreFormula` uses the same three
+admitted inputs as `kMacLink`.
 
 The note conjectures that the equivariant coefficient of the core is nonnegative in a hook
 form. For this family the statement is `Geo.KWindowNonneg n`, an expansion of
@@ -2364,8 +2381,10 @@ last column.
   ([`Geo.KWindowNonneg`](StanleyConj/GeoStatements.lean) for the family `ν = (2, 1^k)`) is
   proved for n = 2 and open for n ≥ 3. With it, Lean proves a hook expansion of the Macdonald
   coefficient at every L-shaped triple
-  ([the equivariant Macdonald coefficient](#the-equivariant-macdonald-coefficient)). The core
-  formula is derived in our notes and is not formalized.
+  ([the equivariant Macdonald coefficient](#the-equivariant-macdonald-coefficient)). Lean proves
+  the core formula under the explicit hypothesis `UnionCorr.Zeta.CoreEquivariantK n`, a grading
+  of the tangent cone of the core by the torus of $Y_n$ and the plane torus, which is not yet
+  constructed in Lean.
 * Geometric KTT factorization ([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249),
   stated from our unpublished notes) and the Jack factorization conjecture (*Revisited*,
   Conjecture 4.4) remain open.
