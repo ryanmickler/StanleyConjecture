@@ -346,7 +346,7 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.Zeta.jackLink_of_wga,
        ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w,
        ``UnionCorr.Zeta.jackLink,
-       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds]),
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window]),
     ("Stanley's 8.3 for every triple with ν = (2, 1^k): the double Pieri rule and the five shapes (NatPoly, JackPieri, JackLimitMain, Hook21Pieri, Hook21Zero, Hook21TwoCol, Hook21Domino, Hook21Target, Hook21BddTarget, BddJackSpecialization, Hook21Combined)",
       [``SymFun.NatPoly, ``SymFun.jackVPieriCoeff, ``knop_sahi1996_thm_6_3_jack_vertical_pieri, ``knop_sahi1996_thm_6_3_jack_vertical_pieri_holds,
        ``UnionCorr.Hook21.cK, ``UnionCorr.Hook21.gP, ``UnionCorr.Hook21.jackPair_hook21,
@@ -355,11 +355,11 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.Hook21.natPoly_twoCol,
        ``UnionCorr.Hook21.gP_domino, ``UnionCorr.Hook21.natPoly_domino,
        ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples,
-       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds,
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window,
        ``SymFun.BddNonneg, ``SymFun.bddNonneg_residue, ``SymFun.jack_nonneg_of_bdd,
        ``UnionCorr.Zeta.bddNonneg_hook21_of_lShaped,
-       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd,
-       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri]),
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds,
+       ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds]),
     ("KTT note Lemma 2.1 for tangent cones (HookModel): hook_model_algebraic.tex (KTTHookModel*)",
       [``UnionCorr.KTT.hookModel]),
     ("The Schur complement at y_T with weights: KTT note Lemma 2.2 (KTTSchurTCBlock, KTTSchurTCForm, KTTSchurTCMaps, KTTSchurTCStrip, KTTSchurTC)",
@@ -423,9 +423,9 @@ def assumptions : List Name :=
 /-- Statements (`Prop`s) that a theorem of the library proves outright, with that theorem. -/
 def provedBy : Name → Option Name
   | ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples =>
-    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd
+    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
   | ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k =>
-    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri
+    some ``UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
   | ``UnionCorr.StanleySmooth.StatementS =>
     some ``UnionCorr.StanleySmooth.statementS_holds
   | ``macdonald_c1_diagram_value_exists =>

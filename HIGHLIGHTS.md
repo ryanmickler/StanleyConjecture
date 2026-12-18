@@ -528,8 +528,8 @@ The family therefore contains triples with every positive value of $c_{T}$, for 
 $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and $\lambda=(n,\dots,1)$ with $c_{T}=n-1$. To our
 knowledge, it is the first infinite family of triples with $c_{T}>1$ for which Conjecture 8.3
 has been proved.
-The [theorem](StanleyConj/Hook21Combined.lean#L37)
-`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`
+The [theorem](StanleyConj/Hook21Combined.lean#L42)
+`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`
 uses the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family) only for vertical
 strips in at least three columns, where $c_{T}\ge 2$. There the Macdonald proof shows that
 the normalized Macdonald coefficient lies in $ℕ[\alpha,\gamma]$. Its constant term in
@@ -539,8 +539,8 @@ In the other four cases, listed under [Five skew shapes](#five-skew-shapes), the
 Pieri calculation suffices.
 The [examples note](notes/hook_family/examples.md) gives the normalization and examples.
 
-The [independent Jack theorem](StanleyConj/Hook21Target.lean#L97)
-`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` uses the same
+The [independent Jack theorem](StanleyConj/Hook21Target.lean#L99)
+`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window` uses the same
 case split and a geometric proof for the first case.
 
 1. The double Pieri rule writes the pairing as `g_T = c_μ c_ν c'_λ g^P_T`, with

@@ -9,7 +9,7 @@ import StanleyConj.WGAAssembly
 /-!
 # Stanley's Conjecture 8.3 at the L-shaped triples
 
-* `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`: for `ν = (2, 1^k)` and every
+* `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window`: for `ν = (2, 1^k)` and every
   triple with `λ/μ` a vertical strip of `k + 2` boxes in at least three columns (`c_T ≥ 2`), the
   integral Jack pairing `g_T = g_{μν;λ} = ⟨J_μ J_ν, J_λ⟩_α` is a polynomial in `α` with nonnegative integer
   coefficients.
@@ -127,8 +127,11 @@ vertical strip `λ/μ` of `k+2` boxes in at least three columns, the integral
 Jack pairing belongs to `ℕ[α]`. The sign counts in `Geo.classP_nonneg` give
 products of linear hooks in the window. The exterior and observer hooks
 are already nonnegative. This proof uses the two external results and
-three admissions with local arguments described above. -/
-theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds :
+three admissions with local arguments described above.
+`stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds` (`Hook21Combined`) proves the
+same statement without admissions. This proof was named `…_at_l_shaped_triples_holds` before
+the rename of the two proofs. -/
+theorem stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window :
     stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples :=
   stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_window_germ_tc_w WGA.windowGermTCw
 

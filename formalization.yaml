@@ -108,11 +108,11 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
   main_results:
-    - declaration: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri"
+    - declaration: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"
       file: "StanleyConj/Hook21Combined.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - declaration: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"
+    - declaration: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window"
       file: "StanleyConj/Hook21Target.lean"
       sorry_count: 5
       axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
@@ -201,7 +201,7 @@ alignment:
     - source: "Stanley (1989), Conjecture 8.3 for nu = (2, 1^k)"
       lean: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k"
       module: "StanleyConj/ZetaLink.lean"
-      proof: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri"
+      proof: "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"
       status: "proved"
     - source: "Stanley (1989), Conjecture 8.3"
       lean: "stanley1989_conj_8_3_nonnegativity"

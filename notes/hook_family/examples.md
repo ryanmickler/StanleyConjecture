@@ -352,6 +352,14 @@ two entries with no admissions. It uses the direct Jack calculation when
 $c\le 1$ and specializes the Macdonald expansion when $c>1$. Lean checks
 this theorem and the independent geometric proof separately.
 
+The theorem without admissions is `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`
+in `Hook21Combined`. The independent geometric proof is
+`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window`
+in `Hook21Target`. The three-column statement has the same pair of names with
+`at_l_shaped_triples` in place of `for_nu_eq_2_1k`, in `Hook21Combined` and `ZetaTarget`. Before
+the renaming of 17 December 2026 the two names were exchanged: `…_holds` was the geometric proof, and the proof
+without admissions was `…_of_bdd_and_pieri` and `…_at_l_shaped_triples_of_bdd`.
+
 For the full Macdonald proof, read [the Pieri calculation](double_pieri.md)
 and then the [path and balance proof map](hook_family_nonnegativity.md#lean-proof-map).
 The Pieri guide uses $k$ for the hook **size**. Its $k$ is $k+2$ in

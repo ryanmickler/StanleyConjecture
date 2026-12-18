@@ -30,7 +30,7 @@ Littlewood–Richardson coefficient. A vertical strip has `k+2` boxes.
 
 * At least three occupied columns in a vertical strip give `c_T ≥ 2`.
   The signed multidegree gives the nonnegative window factor in
-  `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`.
+  `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window`.
 * Two columns in a vertical strip give `c_T = 1`. Use `Hook21.natPoly_twoCol`.
 * One column in a vertical strip gives `c_T = 0`. Use `Hook21.gP_oneCol`.
 * A horizontal domino and one box in each of `k` other rows give
@@ -92,12 +92,14 @@ theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
 signed multidegree of the window and the admissions listed in `ZetaTarget` for vertical
 strips in at least three columns. The other four cases use double Pieri without admissions.
 The pairing is also the constant term in `γ` of the normalized Macdonald coefficient, and
-`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri` (`Hook21Combined`)
-proves the same statement through that constant term without admissions. -/
-theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` (`Hook21Combined`)
+proves the same statement through that constant term without admissions. The name
+`_holds` belongs to that proof. This one was named `…_for_nu_eq_2_1k_holds` before the
+rename of the two proofs. -/
+theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window :
     stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k :=
   stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
-    stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
+    stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window
 
 end Zeta
 
