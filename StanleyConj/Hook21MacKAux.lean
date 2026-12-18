@@ -98,14 +98,6 @@ theorem altSumM_trans {G : Type*} {X Y Y' Z : Multiset (G →₀ ℤ)} {f g : (G
     (h : altSumM Y f = altSumM Y' g) (hX : X = Z + Y) : altSumM X f = altSumM (Z + Y') g := by
   rw [hX, altSumM_add, h, ← altSumM_add]
 
-/-- The weights of the coordinates of `α ⊕ β`. -/
-theorem univ_map_sum_elim {α β M : Type*} [Fintype α] [Fintype β] (f : α → M) (g : β → M) :
-    (Finset.univ : Finset (α ⊕ β)).val.map (Sum.elim f g) =
-      (Finset.univ : Finset α).val.map f + (Finset.univ : Finset β).val.map g := by
-  rw [← Finset.univ_disjSum_univ, Finset.val_disjSum, Multiset.disjSum, Multiset.map_add,
-    Multiset.map_map, Multiset.map_map]
-  rfl
-
 /-! ## `K`-polynomials from Hilbert functions and isomorphisms -/
 
 variable {σ τ : Type*} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ]
@@ -161,7 +153,7 @@ theorem kclass_step {γ δ : Type*} [Fintype γ] [DecidableEq γ] [Fintype δ] [
         rintro (v | v)
         · exact refineW_deg _ hc v
         · exact refineW_deg _ hd v)) _ hK]
-  rw [hm, hsum, univ_map_sum_elim] at hcl
+  rw [hm, hsum, TSProof.univ_val_map_sumElim] at hcl
   exact ⟨hI, hcl⟩
 
 /-- `kclass_step` for an isomorphism that is linear and `𝕋`-equivariant. -/

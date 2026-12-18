@@ -173,7 +173,7 @@ theorem kClassStrip (μ lam : YoungDiagram) (k n : ℕ) (hn : (KTT.stripCols μ 
     rw [tangentConeIdeal_map_rename_inl, hσ',
       kPoly_map_rename_inl _ _ (Window.wT'_glWt_positive μ (hook21 k) lam) _ hU]
     rfl
-  rw [hkT, hσ', univ_map_sum_elim] at hkW
+  rw [hkT, hσ', TSProof.univ_val_map_sumElim] at hkW
   -- the balance of the weights
   have hbalM : vtWts μ (hook21 k) lam +
         (Finset.univ : Finset (Window.Skew μ lam × Window.Skew μ lam)).val.map (Window.glWt μ lam) =
