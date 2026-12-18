@@ -1,4 +1,5 @@
 import StanleyConj.WGAGraded
+import StanleyConj.WGAAux
 
 /-!
 # Lemma 3.1 of the algebraic window germ note: the space `T`
@@ -294,11 +295,6 @@ theorem mem_range_dAll (h0 : (0, 0) ∈ μ.cells) (M : Matrix (Cell μ) (Cell μ
   rw [Matrix.smul_mul, Matrix.trace_smul, hM e, smul_zero]
 
 /-! ## The pairs of `Nm` -/
-
-/-- The entry `(i, c)` of `tanMat μ d z` (the matrix `a` of the tangent vector `z` of `𝔸_μ` for
-`.x`, `b` for `.y`) is the coordinate `z^d_{i,c}` when `step d c ∉ B_μ`, and `0` otherwise. -/
-theorem tanMat_apply (d : Dir) (z : ChartVar μ → ℂ) (b c : Cell μ) :
-    tanMat μ d z b c = if h : step d c.1 ∉ μ.cells then z ⟨(d, b, c), h⟩ else 0 := rfl
 
 theorem tanMat_of_mem (d : Dir) (z : ChartVar μ → ℂ) (b c : Cell μ) (h : step d c.1 ∈ μ.cells) :
     tanMat μ d z b c = 0 := by

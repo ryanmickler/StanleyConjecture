@@ -45,7 +45,7 @@ theorem x_entry {z : ChartVar ρ → ℂ} (hw : z ∈ wtPiece (chartWt ρ) (lowe
   have hwt : chartWt ρ ⟨(.x,b,c),hc⟩ = lowerWt a l := by
     by_contra h
     apply hne
-    rw [Tangent.tanMat_apply, dif_pos hc]
+    rw [WGA.tanMat_apply, dif_pos hc]
     exact hw _ h
   have h₁ := congrArg (fun w : TBasis →₀ ℤ => w .e1) hwt
   have h₂ := congrArg (fun w : TBasis →₀ ℤ => w .e2) hwt
@@ -79,7 +79,7 @@ theorem y_zero {z : ChartVar ρ → ℂ} (ht : z ∈ tanSpace ρ)
   induction j with
   | zero =>
     intro c hc b
-    rw [Tangent.tanMat_apply]
+    rw [WGA.tanMat_apply]
     split
     · apply hw
       intro he

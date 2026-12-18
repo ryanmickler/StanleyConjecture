@@ -35,13 +35,6 @@ private theorem mem_vStrips_iff {μ lam : YoungDiagram} {r : ℕ} :
     lam ∈ vStrips μ r ↔ lam.size = μ.size + r ∧ μ ≤ lam ∧ ∀ i, lam.rowLen i ≤ μ.rowLen i + 1 := by
   simp only [vStrips, Finset.mem_filter, PairForm.mem_partitionsOf]
 
-/-- `μ ⊆ λ` gives `μ_i ≤ λ_i`. -/
-private theorem rowLen_mono {μ lam : YoungDiagram} (h : μ ≤ lam) (i : ℕ) :
-    μ.rowLen i ≤ lam.rowLen i := by
-  by_contra hlt
-  push_neg at hlt
-  exact lt_irrefl _ (mem_iff_lt_rowLen.1 (h (mem_iff_lt_rowLen.2 hlt)))
-
 /-- A row length determined by the cells of the row. -/
 private theorem rowLen_eq_of {σ : YoungDiagram} {i m : ℕ} (h : ∀ c, (i, c) ∈ σ ↔ c < m) :
     σ.rowLen i = m := by
@@ -82,34 +75,11 @@ private theorem exists_erase_corner (lam : YoungDiagram) (c : ℕ × ℕ) (h1 : 
     · exact h2 (lam.up_left_mem hy1.ge (by omega) hy')
     · exact hy.1 (Prod.ext hy1 (le_antisymm h' hx2) |>.trans hxc)
 
-/-- `a + b α ≠ 0` in `ℚ(α)` for natural numbers `a`, `b`, not both `0`. -/
-private theorem natCast_add_mul_X_ne_zero' (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0) :
-    ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) ≠ 0 := by
-  have e : ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) =
-      algebraMap (Polynomial ℚ) (RatFunc ℚ)
-        ((a : Polynomial ℚ) + (b : Polynomial ℚ) * Polynomial.X) := by
-    simp [RatFunc.algebraMap_X]
-  rw [e]
-  intro h0
-  have h1 := (map_eq_zero_iff _ (RatFunc.algebraMap_injective ℚ)).1 h0
-  have c0 := congrArg (Polynomial.coeff · 0) h1
-  have c1 := congrArg (Polynomial.coeff · 1) h1
-  simp at c0 c1
-  omega
-
 /-- `b_σ(s) ≠ 0` in `ℚ(α)`. -/
 private theorem jackBox_ne_zero (σ : YoungDiagram) (s : ℕ × ℕ) : jackBox jackAlpha σ s ≠ 0 := by
   unfold jackBox
   split_ifs
-  · refine div_ne_zero ?_ ?_
-    · have h := natCast_add_mul_X_ne_zero' (σ.leg s + 1) (σ.arm s) (Or.inl (Nat.succ_ne_zero _))
-      unfold jackLower
-      push_cast at h
-      exact h
-    · have h := natCast_add_mul_X_ne_zero' (σ.leg s) (σ.arm s + 1) (Or.inr (Nat.succ_ne_zero _))
-      unfold jackUpper
-      push_cast at h
-      exact h
+  · exact div_ne_zero (jackLower_alpha_ne_zero _ _) (jackUpper_alpha_ne_zero _ _)
   · exact one_ne_zero
 
 /-- `b_σ(s)` depends only on the arm and the leg of `s ∈ σ`. -/
@@ -251,10 +221,11 @@ theorem gP_oneCol (μ lam : YoungDiagram) (k : ℕ) (hv : lam ∈ vStrips μ (k 
     unfold size
     rw [hcells0, Finset.card_erase_of_mem ((mem_cells _).2 hnl)]
   have hρ₀mem : ρ₀ ∈ vStrips μ (k + 1) :=
-    mem_vStrips_iff.2 ⟨by omega, hμρ₀, fun i => (rowLen_mono hρ₀le i).trans (hrow i)⟩
+    mem_vStrips_iff.2 ⟨by omega, hμρ₀,
+      fun i => (EnumerativeCombinatorics.rowLen_le_rowLen_of_le hρ₀le i).trans (hrow i)⟩
   have hlρ₀ : lam ∈ vStrips ρ₀ 1 :=
     mem_vStrips_iff.2 ⟨by omega, hρ₀le, fun i => (hrow i).trans (by
-      have := rowLen_mono hμρ₀ i
+      have := EnumerativeCombinatorics.rowLen_le_rowLen_of_le hμρ₀ i
       omega)⟩
   -- `ρ₀` is the only `ρ`: the box of `λ/ρ` is a box `(i, j)` of `λ/μ`, and `(n, j) ∉ ρ`
   have huniq : ∀ ρ ∈ vStrips μ (k + 1), lam ∈ vStrips ρ 1 → ρ = ρ₀ := by

@@ -1,4 +1,5 @@
 import StanleyConj.WGAChartNum
+import StanleyConj.WGAChartTC
 
 /-!
 # Proposition 2.3 (`NestedChart`)
@@ -843,20 +844,10 @@ theorem exists_add_eq_one {I J : Ideal Plane} (hIJ : I ⊔ J = ⊤) :
   obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.1 h1
   exact ⟨a, ha, b, hb, hab⟩
 
-theorem unionGL_subset_nestDom {x : LVar μ ν lam → ℂ} (hx : x ∈ unionGL μ ν lam) :
-    x ∈ nestDom μ ν lam := by
-  obtain ⟨⟨hz1, -, hz3, -, hI⟩, hdet⟩ := hx
-  refine ⟨⟨hz1, hz3, ?_⟩, hdet⟩
-  show pointIdeal lam (zThreeL μ ν lam x) ≤ pointIdeal μ (zOneL μ ν lam x)
-  have hI' : pointIdeal lam (zThreeL μ ν lam x) =
-      pointIdeal μ (zOneL μ ν lam x) ⊓ pointIdeal ν (zTwoL μ ν lam x) := hI
-  rw [hI']
-  exact inf_le_left
-
 /-- **`Ψ(𝔏°_T × GL_S) ⊆ Π°_dis`** (note lines 297–300). -/
 theorem psi_mem_piDis (h : μ ≤ lam) (h0 : (0, 0) ∈ μ.cells) {x : LVar μ ν lam → ℂ}
     (hx : x ∈ unionGL μ ν lam) : psiMap μ ν lam x ∈ piDisSet μ ν lam := by
-  have hn := unionGL_subset_nestDom hx
+  have hn := ChartNum.unionGL_sub_nestDom hx
   obtain ⟨⟨-, hz2, hz3, hcop, hI⟩, -⟩ := hx
   have hz2' : IsChartPoint ν (zTwoL μ ν lam x) := hz2
   have hz3' : IsChartPoint lam (zThreeL μ ν lam x) := hz3

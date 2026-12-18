@@ -1,5 +1,6 @@
 import StanleyConj.KnopInterp
 import StanleyConj.MacdonaldExists
+import StanleyConj.MacExtraVanishing
 
 /-!
 # (K1): the top homogeneous part of `J#_μ`
@@ -46,7 +47,7 @@ neither the `E_λ` nor Knop's Lemma 3.10 and Theorem 3.11.
 
 (i) **The top part** (`knop_q_alg_9603028v1_thm_3_9_top_part_sym_interp`): the homogeneous component of degree
 `|μ| = n + 1` of `P^K_μ(z_0, …, z_n)` is `P_μ(z_0, …, z_n; q, t)`.
-* `Σ_i Ξ_i` is multiplication by `Σ_i λ̄_i^{-1}` on `𝒫_λ` (`sum_Xi_of_mem_orbitSpace`, Knop's
+* `Σ_i Ξ_i` is multiplication by `Σ_i λ̄_i^{-1}` on `𝒫_λ` (`KnopInterp.sum_Xi_of_mem_orbitSpace'`, Knop's
   Corollary 3.8 for `p = e_1`), and the component of degree `d` of `Ξ_i f` is `ξ_i^{-1}` of the
   component of degree `d` of `f` when `deg f ≤ d` (`homogeneousComponent_Xi`).
 * **Coset identity** (`sum_xiInv_of_isSymmetric`): on symmetric polynomials in `n + 1` variables,
@@ -1056,25 +1057,6 @@ theorem homogeneousComponent_Xi {q t : K} (hg : Generic q t) (a : Fin (n + 1)) {
   rw [h0, homogeneousComponent_map_of_isHomogeneous (xiInv q t n a)
     (fun k f hf => isHomogeneous_xiInv q t a hf)]
 
-/-- For generic `q`, `t` and a partition `λ`: on Knop's space `𝒫_λ` (`orbitSpace`, the polynomials
-of degree at most `|λ|` that vanish at `μ̄` for every `μ ∉ Wλ` with `|μ| ≤ |λ|`), `Σ_i Ξ_i` is
-multiplication by `Σ_i λ̄_i^{-1}` (Corollary 3.8 for `p = e_1`). -/
-theorem sum_Xi_of_mem_orbitSpace {q t : K} (hg : Generic q t) {lam : Fin (n + 1) → ℕ}
-    (hl : Antitone lam) {f : MvPolynomial (Fin (n + 1)) K} (hf : f ∈ orbitSpace q t lam) :
-    ∑ a, Xi q t n a f = (∑ a, (bar q t lam a)⁻¹) • f := by
-  have key : ∀ a, Xi q t n a f = XiLin hg n a f := fun a => rfl
-  simp only [key]
-  rw [eq_sum_E_of_mem_orbitSpace hg hf]
-  simp only [map_sum, map_smul, XiLin_apply, knop_q_alg_9603028v1_thm_3_6_xi_eigen hg, smul_smul, Finset.smul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun nu hnu => ?_
-  have hs : sortC nu = lam := by
-    rw [sortC_eq_of_inOrbit (mem_orbitFin.mp hnu), sortC_of_antitone hl]
-  have hsum : ∑ a, (bar q t nu a)⁻¹ = ∑ a, (bar q t lam a)⁻¹ := by
-    rw [bar_eq_bar_sortC q t nu, hs]
-    exact Equiv.sum_comp (kPerm nu) (fun a => (bar q t lam a)⁻¹)
-  rw [← Finset.sum_smul, ← Finset.mul_sum, hsum, mul_comm]
-
 /-- **The top part of `P^K_λ`.** For generic `q`, `t` and a partition `λ` with `n + 1` parts (some
 may be `0`), the homogeneous component `top(P^K_λ)` of degree `|λ|` of Knop's `P^K_λ` satisfies
 `t^n D_{n+1}^1(q^{-1}, t^{-1}) top(P^K_λ) = (Σ_i λ̄_i^{-1}) top(P^K_λ)`. -/
@@ -1083,7 +1065,7 @@ theorem top_P_eigen {q t : K} (hg : Generic q t) {lam : Fin (n + 1) → ℕ} (hl
       (∑ a, (bar q t lam a)⁻¹) • homogeneousComponent (size lam) (P q t lam) := by
   have hdeg := totalDegree_P_le hg lam
   have h2 := congrArg (homogeneousComponent (size lam))
-    (sum_Xi_of_mem_orbitSpace hg hl (P_mem_orbitSpace hg lam))
+    (KnopInterp.sum_Xi_of_mem_orbitSpace' hg hl (P_mem_orbitSpace hg lam))
   rw [map_sum, map_smul] at h2
   simp only [homogeneousComponent_Xi hg _ hdeg] at h2
   rw [← sum_xiInv_of_isSymmetric hg.t_ne_zero

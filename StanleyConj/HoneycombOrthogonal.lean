@@ -104,7 +104,7 @@ theorem xRow_wtProj (ρ : YoungDiagram) (a l i : ℕ) (z : ChartVar ρ → ℂ) 
       simp only [step]
       omega
     simp only [LinearMap.coe_mk, AddHom.coe_mk]
-    rw [Tangent.tanMat_apply, Tangent.tanMat_apply, dif_pos hn, dif_pos hn]
+    rw [WGA.tanMat_apply, WGA.tanMat_apply, dif_pos hn, dif_pos hn]
     apply if_pos
     have hx : ρ.rowLen i - 1 = ρ.rowLen i - (a+1) + a := by omega
     simp [chartWt, dirWt, cellWt, lowerWt, wt2, hx, Finsupp.single_add]

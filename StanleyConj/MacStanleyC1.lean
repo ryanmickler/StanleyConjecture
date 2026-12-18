@@ -136,7 +136,8 @@ theorem macC_limit (σ : YoungDiagram) :
       ι (SymFun.macC macQ macT σ) = (-eps) ^ σ.size * y :=
   prod_limit σ.cells _ _ (-eps) fun c _ => macHook_limit HookState.L σ c
 
-/-- `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`, with `J_σ = c_σ(q,t) P_σ`. -/
+/-- `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`, with `J_σ = c_σ(q,t) P_σ`
+(Macdonald VI (8.3)). -/
 theorem macPair_eq_mul (Q : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) :
     SymFun.macPair macQ macT Q μ ν lam = SymFun.macC macQ macT μ * SymFun.macC macQ macT ν *
       SymFun.macC macQ macT lam * SymFun.macForm macQ macT (Q μ * Q ν) (Q lam) := by

@@ -1,4 +1,5 @@
 import StanleyConj.MWPsiTab
+import StanleyConj.MWPsiBox
 
 /-!
 # The column identity
@@ -34,14 +35,16 @@ open YoungDiagram SymFun StanleyDiagram
 
 The entry `colEntry S r` in row `r` of a column `S` is described by the number
 `#{w ∈ S | w < z}` of elements of `S` less than `z`, written `(S.filter (· < z)).card`:
-for `r < |S|`, `colEntry S r < z` exactly when `r < #{w ∈ S | w < z}` (`colEntry_lt_iff`). For the
-column `S' = (S \ {x}) ∪ {y}` with `x ∈ S`, `y ∉ S`, these numbers for `S'` and `S` differ by
+for `r < |S|`, `colEntry S r < z` exactly when `r < #{w ∈ S | w < z}`
+(`PsiBox.colEntry_lt_iff`). For the column `S' = (S \ {x}) ∪ {y}` with `x ∈ S`, `y ∉ S`, these numbers for `S'` and `S` differ by
 `[y < z] - [x < z]` (`card_filter_insert_erase`). With `ρ = #{w ∈ S | w < x}` (the row of `x` in
 `S`) and `k = #{w ∈ S | w < y}` (so `y` is in row `k - 1` of `S'`), this gives the conditions of
 `mw_rule.tex` for `c'` to be counted in `p_{(r,c)}` and in `p'_{(r,c)}`
 (`colEntry_insert_erase_eq_iff`, `colEntry_insert_erase_lt_iff`). -/
 
 namespace MWTab.PsiColumn
+
+open MWTab.PsiBox (colEntry_mem colEntry_lt_iff col_mem_cols_of_lt colEntry_strictMono)
 
 /-- For `r < |S|`, `colEntry S r` is the value at `r` of the order embedding
 `Fin |S| ↪o ℕ` with image `S`. -/
@@ -50,43 +53,6 @@ theorem colEntry_eq_orderEmb {S : Finset ℕ} {r : ℕ} (hr : r < S.card) :
   rw [Finset.orderEmbOfFin_apply, colEntry,
     List.getD_eq_getElem _ _ (by rw [Finset.length_sort]; exact hr)]
   rfl
-
-/-- For `r < |S|`, `colEntry S r ∈ S`. -/
-theorem colEntry_mem {S : Finset ℕ} {r : ℕ} (hr : r < S.card) : colEntry S r ∈ S := by
-  rw [colEntry_eq_orderEmb hr]
-  exact Finset.orderEmbOfFin_mem S rfl _
-
-/-- For `r < |S|`: `colEntry S r < z` if and only if `r < #{w ∈ S | w < z}`. -/
-theorem colEntry_lt_iff {S : Finset ℕ} {r : ℕ} (hr : r < S.card) (z : ℕ) :
-    colEntry S r < z ↔ r < (S.filter (· < z)).card := by
-  set e := S.orderEmbOfFin rfl
-  rw [colEntry_eq_orderEmb hr]
-  constructor
-  · intro h
-    have hsub : (Finset.Iic (⟨r, hr⟩ : Fin S.card)).map e.toEmbedding ⊆ S.filter (· < z) := by
-      intro w hw
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_map.1 hw
-      rw [Finset.mem_Iic] at hi
-      rw [Finset.mem_filter]
-      exact ⟨Finset.orderEmbOfFin_mem S rfl i, lt_of_le_of_lt (e.monotone hi) h⟩
-    have := Finset.card_le_card hsub
-    rw [Finset.card_map, Fin.card_Iic] at this
-    exact this
-  · intro h
-    by_contra hle
-    push_neg at hle
-    have hsub : S.filter (· < z) ⊆ (Finset.Iio (⟨r, hr⟩ : Fin S.card)).map e.toEmbedding := by
-      intro w hw
-      rw [Finset.mem_filter] at hw
-      have hw' : w ∈ Set.range e := by rw [Finset.range_orderEmbOfFin]; exact hw.1
-      obtain ⟨i, rfl⟩ := hw'
-      refine Finset.mem_map.2 ⟨i, ?_, rfl⟩
-      rw [Finset.mem_Iio]
-      exact e.lt_iff_lt.1 (lt_of_lt_of_le hw.2 hle)
-    have := Finset.card_le_card hsub
-    rw [Finset.card_map, Fin.card_Iio] at this
-    simp only at this
-    omega
 
 /-- `#{w ∈ S | w < z + 1} = #{w ∈ S | w < z} + [z ∈ S]`. -/
 theorem card_filter_lt_succ (S : Finset ℕ) (z : ℕ) :
@@ -148,12 +114,6 @@ theorem lt_colEntry_iff {S : Finset ℕ} {r : ℕ} (hr : r < S.card) (a : ℕ) :
     a < colEntry S r ↔ (S.filter (· < a + 1)).card ≤ r := by
   have h := colEntry_lt_iff hr (a + 1)
   omega
-
-/-- The entries of a column increase from row to row. -/
-theorem colEntry_lt_colEntry {S : Finset ℕ} {r s : ℕ} (hrs : r < s) (hs : s < S.card) :
-    colEntry S r < colEntry S s := by
-  rw [colEntry_lt_iff (lt_trans hrs hs), card_filter_colEntry hs]
-  exact hrs
 
 /-- For `x ∈ C` and `y ∉ C`, `(C \ {x}) ∪ {y}` has as many elements as `C`. -/
 theorem card_insert_erase {C : Finset ℕ} {x y : ℕ} (hx : x ∈ C) (hy : y ∉ C) :
@@ -255,11 +215,6 @@ theorem prod_div_single {G : Type*} [CommGroup G] (B : ℕ → G) (f g : ℕ →
   intro r hr hne
   rw [h1 r (Finset.mem_range.1 hr) hne, div_self']
 
-/-- A column of index less than the number of columns is one of the columns. -/
-theorem col_mem_cols_of_lt (Y : MWTab) {w : ℕ} (hw : w < Y.cols.length) : Y.col w ∈ Y.cols := by
-  rw [col, List.getD_eq_getElem _ _ hw]
-  exact List.getElem_mem hw
-
 /-- **Lemma 3.1(b) of `mw_rule.tex`**, for two columns with the same number of entries. For
 `c < c'` with `|C_{c'}| = |C_c|`, either `C_{c'} = C_c`, or `C_{c'}` is `C_c` with an entry `x`
 replaced by an integer `y > x` (column condition, `eq_insert_erase_of_colCond`, and
@@ -348,7 +303,7 @@ theorem MWTab.prod_boxes_column {G : Type*} [CommGroup G] {Y : MWTab} (hss : Y.S
     fun r c' h => by rw [h]
   have hEqP' : ∀ r c', Y.col c' = Y.col c →
       (r + 1 < (Y.col c).card → colEntry (Y.col c') r < colEntry (Y.col c) (r + 1)) :=
-    fun r c' h hr => by rw [h]; exact PsiColumn.colEntry_lt_colEntry (Nat.lt_succ_self r) hr
+    fun r c' h hr => by rw [h]; exact PsiBox.colEntry_strictMono (Nat.lt_succ_self r) hr
   -- The two conditions for a column equal to `C_c` with `x` replaced by `y`.
   have hExP : ∀ r c' x y, x ∈ Y.col c → y ∉ Y.col c → x < y →
       Y.col c' = insert y ((Y.col c).erase x) → r < (Y.col c).card →
@@ -398,9 +353,9 @@ theorem MWTab.prod_boxes_column {G : Type*} [CommGroup G] {Y : MWTab} (hss : Y.S
     intro A hA
     rw [hS] at hA
     rcases Finset.mem_insert.1 hA with rfl | hA
-    · exact ⟨PsiColumn.col_mem_cols_of_lt Y hc, rfl⟩
+    · exact ⟨PsiBox.col_mem_cols_of_lt Y hc, rfl⟩
     · obtain ⟨c', hc', rfl⟩ := Finset.mem_image.1 hA
-      exact ⟨PsiColumn.col_mem_cols_of_lt Y (memT c' hc').1, (memT c' hc').2.2⟩
+      exact ⟨PsiBox.col_mem_cols_of_lt Y (memT c' hc').1, (memT c' hc').2.2⟩
   have h2 : 2 ≤ S.card :=
     Finset.one_lt_card.2 ⟨Y.col c, hCS, Y.col c1, hTS c1 hc1T, fun h => hc1ne h.symm⟩
   have hdiff : ∀ A ∈ S, ∀ B ∈ S, A ≠ B → (A \ B).card = 1 := by

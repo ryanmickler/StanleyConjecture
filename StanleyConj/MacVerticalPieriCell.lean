@@ -101,23 +101,14 @@ def pf (μ lam : YoungDiagram) (i c j : ℕ) : QQt :=
 /-- The telescoping factor `h^U(a, e) / h^U(a, e + 1) · h^L(a, e + 1) / h^L(a, e)`. -/
 def tf (a e : ℕ) : QQt := hU a e / hU a (e + 1) * (hL a (e + 1) / hL a e)
 
-/-- `∏_{a ≤ i < b} g(i) / g(i + 1) = g(a) / g(b)`. -/
-theorem prod_Ico_div_succ (g : ℕ → QQt) (hg : ∀ i, g i ≠ 0) {a b : ℕ} (hab : a ≤ b) :
-    ∏ i ∈ Finset.Ico a b, g i / g (i + 1) = g a / g b := by
-  induction b, hab using Nat.le_induction with
-  | base => simp [div_self (hg a)]
-  | succ n hn ih =>
-    rw [Finset.prod_Ico_succ_top hn, ih, div_mul_div_comm, mul_comm (g a),
-      mul_div_mul_left _ _ (hg n)]
-
 /-- For `p ≤ q`, the product of the telescoping factors of arm `a` over `p ≤ e < q` is
 `h^U(a, p) / h^U(a, q) · h^L(a, q) / h^L(a, p)`. -/
 theorem prod_Ico_tf (a p q : ℕ) (hpq : p ≤ q) :
     ∏ e ∈ Finset.Ico p q, tf a e = hU a p / hU a q * (hL a q / hL a p) := by
   unfold tf
-  rw [Finset.prod_mul_distrib, prod_Ico_div_succ (hU a) (hU_ne_zero a) hpq]
+  rw [Finset.prod_mul_distrib, MacDual.prod_Ico_div_succ₀ (hU a) (hU_ne_zero a) hpq]
   congr 1
-  have h := prod_Ico_div_succ (fun e => (hL a e)⁻¹) (fun e => inv_ne_zero (hL_ne_zero a e)) hpq
+  have h := MacDual.prod_Ico_div_succ₀ (fun e => (hL a e)⁻¹) (fun e => inv_ne_zero (hL_ne_zero a e)) hpq
   simp only [inv_div_inv] at h
   exact h
 

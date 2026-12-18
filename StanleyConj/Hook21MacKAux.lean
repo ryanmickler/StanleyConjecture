@@ -1,5 +1,6 @@
 import StanleyConj.ZetaTarget
 import StanleyConj.UnionFKTheorem
+import StanleyConj.SmoothIsotropic
 
 /-!
 # `K`-polynomials of tangent cones from equivariant isomorphisms
@@ -10,10 +11,10 @@ L-shaped triples (`Hook21MacKChain.lean`). They are the `K`-theoretic forms of t
 `GenTangentConeClass.lean` and `ZetaTCYClass.lean`, which serve the proof of `classStrip_of`
 (`ZetaClass.lean`).
 
-* `dOp_injective`, `altSumM_injective`: `1 - e^v` and `∏_{v ∈ M} (1 - e^v)` are injective on
-  finitely supported functions for nonzero `v`. In the classes, `classStrip_of` cancels nonzero
-  products of linear forms. Here the products `∏ (1 - e^v)` are cancelled in the same way, before
-  any evaluation, so that weights with no `𝕋`-part cause no division by `0`.
+* `Isotropic.altSumM_injective` (`SmoothIsotropic.lean`): `∏_{v ∈ M} (1 - e^v)` is injective on
+  finitely supported functions when no `v ∈ M` is `0`. In the classes, `classStrip_of` cancels
+  nonzero products of linear forms. Here the products `∏ (1 - e^v)` are cancelled in the same way,
+  before any evaluation, so that weights with no `𝕋`-part cause no division by `0`.
 * `kclass_of_hilb_eq`, `kclass_step`, `kclass_step_lin`: the `K`-polynomial forms of
   `class_of_hilb_eq`, `class_step`, `class_step_lin` (`GenTangentConeClass.lean`), with the same
   proofs except the last step.
@@ -49,62 +50,10 @@ set_option linter.unusedSectionVars false
 
 /-! ## `∏ (1 - e^v)` is injective on finitely supported functions -/
 
-/-- `D_v f = f - f(· - v)` determines a finitely supported `f` when `v ≠ 0`. -/
-theorem dOp_injective {G : Type*} (v : G →₀ ℤ) (hv : v ≠ 0) {f g : (G →₀ ℤ) → ℤ}
-    (hf : (Function.support f).Finite) (hg : (Function.support g).Finite)
-    (h : Geo.dOp v f = Geo.dOp v g) : f = g := by
-  funext γ
-  by_contra hne
-  have hstep : ∀ δ, f δ - g δ = f (δ - v) - g (δ - v) := by
-    intro δ
-    have := congrFun h δ
-    simp only [Geo.dOp] at this
-    linarith
-  have hiter : ∀ k : ℕ, f (γ - (k : ℤ) • v) - g (γ - (k : ℤ) • v) = f γ - g γ := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      rw [← ih, hstep (γ - (k : ℤ) • v)]
-      congr 2 <;> · push_cast; rw [add_smul, one_smul, sub_sub]
-  have hsub : ∀ k : ℕ, γ - (k : ℤ) • v ∈ Function.support f ∪ Function.support g := by
-    intro k
-    by_contra hk
-    simp only [Set.mem_union, Function.mem_support, not_or, not_not] at hk
-    apply hne
-    have := hiter k
-    rw [hk.1, hk.2, sub_zero] at this
-    linarith
-  have hinj : Function.Injective fun k : ℕ => γ - (k : ℤ) • v := by
-    intro a b hab
-    simp only [sub_right_inj] at hab
-    exact_mod_cast smul_left_injective ℤ hv hab
-  exact Set.infinite_of_injective_forall_mem hinj hsub (hf.union hg)
-
-/-- `∏_{v ∈ M} (1 - e^v) f` determines a finitely supported `f` when no `v ∈ M` is `0`. -/
-theorem altSumM_injective {G : Type*} (M : Multiset (G →₀ ℤ)) (hM : ∀ v ∈ M, v ≠ 0)
-    {f g : (G →₀ ℤ) → ℤ} (hf : (Function.support f).Finite) (hg : (Function.support g).Finite)
-    (h : altSumM M f = altSumM M g) : f = g := by
-  induction M using Multiset.induction_on with
-  | empty => rwa [altSumM_zero, altSumM_zero] at h
-  | cons a M ih =>
-    rw [altSumM_cons, altSumM_cons] at h
-    exact ih (fun v hv => hM v (Multiset.mem_cons_of_mem hv))
-      (dOp_injective a (hM a (Multiset.mem_cons_self a M)) (altSumM_support_finite M f hf)
-        (altSumM_support_finite M g hg) h)
-
 /-- One substitution in a chain of identities `∏ (1 - e^v) f = ∏ (1 - e^v) g`. -/
 theorem altSumM_trans {G : Type*} {X Y Y' Z : Multiset (G →₀ ℤ)} {f g : (G →₀ ℤ) → ℤ}
     (h : altSumM Y f = altSumM Y' g) (hX : X = Z + Y) : altSumM X f = altSumM (Z + Y') g := by
   rw [hX, altSumM_add, h, ← altSumM_add]
-
-/-- The weights of the coordinates of `α ⊕ β`. -/
-theorem univ_map_sum_elim {α β M : Type*} [Fintype α] [Fintype β] (f : α → M) (g : β → M) :
-    (Finset.univ : Finset (α ⊕ β)).val.map (Sum.elim f g) =
-      (Finset.univ : Finset α).val.map f + (Finset.univ : Finset β).val.map g := by
-  rw [← Finset.univ_disjSum_univ, Finset.val_disjSum, Multiset.disjSum, Multiset.map_add,
-    Multiset.map_map, Multiset.map_map]
-  rfl
 
 /-! ## `K`-polynomials from Hilbert functions and isomorphisms -/
 
@@ -161,7 +110,7 @@ theorem kclass_step {γ δ : Type*} [Fintype γ] [DecidableEq γ] [Fintype δ] [
         rintro (v | v)
         · exact refineW_deg _ hc v
         · exact refineW_deg _ hd v)) _ hK]
-  rw [hm, hsum, univ_map_sum_elim] at hcl
+  rw [hm, hsum, TSProof.univ_val_map_sumElim] at hcl
   exact ⟨hI, hcl⟩
 
 /-- `kclass_step` for an isomorphism that is linear and `𝕋`-equivariant. -/
@@ -207,7 +156,7 @@ theorem chain_altSumM {G : Type*} {vt ext T gl wA LW hook stairL strip LS : Mult
     (hf1 : (Function.support (altSumM vt kTC)).Finite)
     (hf2 : (Function.support (altSumM (ext + T) S)).Finite) :
     altSumM vt kTC = altSumM (ext + T) S := by
-  apply altSumM_injective (wA + LW + hook + stairL + strip + LS) hR hf1 hf2
+  apply Isotropic.altSumM_injective (wA + LW + hook + stairL + strip + LS) hR hf1 hf2
   rw [← altSumM_add, ← altSumM_add]
   have e1 := altSumM_trans (X := wA + LW + hook + stairL + strip + LS + vt)
     (Z := vt + hook + stairL + strip + LS) hW (by abel)
