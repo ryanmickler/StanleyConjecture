@@ -539,7 +539,7 @@ In the other four cases, listed under [Five skew shapes](#five-skew-shapes), the
 Pieri calculation suffices.
 The [examples note](notes/hook_family/examples.md) gives the normalization and examples.
 
-The [independent Jack theorem](StanleyConj/Hook21Target.lean#L94)
+The [independent Jack theorem](StanleyConj/Hook21Target.lean#L97)
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` uses the same
 case split and a geometric proof for the first case.
 
@@ -989,21 +989,21 @@ Put $m=n-1$.
    of its entries over sets of pairwise nonadjacent vertices of a path.
 3. **A fan.** These exponents are linear on the cones of a subdivision of the lattice. A
    tie-breaking rule chooses the cones so that each full-dimensional cone is spanned by
-   $`m`$ labels of each sign ([balance](StanleyConj/Hook21BddBalance.lean#L103)).
+   $`m`$ labels of each sign ([balance](StanleyConj/Hook21BddBalance.lean#L102)).
 4. **Each lattice point once.** A generic displacement assigns every lattice point,
    including the points on shared faces, to exactly one cone. Summing the geometric series
    on each cone writes $`H`$ as a finite sum of terms $`q^{A}t^{B}/\prod_{z\in F}(1-\chi_z)`$,
    where $`F`$ is the set of labels spanning the cone and $`\chi_z`$ is $`h_z`$ or $`h_z^{-1}`$ by
-   the sign of $`z`$ ([partition](StanleyConj/Hook21BddPartition.lean#L67)). No overlap
+   the sign of $`z`$ ([partition](StanleyConj/Hook21BddPartition.lean#L66)). No overlap
    needs to be subtracted.
 5. **Clear denominators.** Multiplying by the product of the $`1-h_z`$ cancels the
    denominator of each term and leaves $`n^2+1`$ binomials, one for each label outside
    $`F`$. Each of the $`m`$ negative labels in $`F`$ gives one sign, and together they cancel
    $`(-1)^m`$. Their monomials make all the exponents of $`q^{A}t^{B}`$ nonnegative
-   ([`cone_term`](StanleyConj/Hook21BddFan.lean#L115)).
+   ([`cone_term`](StanleyConj/Hook21BddFan.lean#L114)).
 6. **Count.** Each term of $`G_{T}`$ is now a monomial with nonnegative exponents times
    $`(2N-n^2-1)+(n^2+1)=2N`$ binomials, so the normalized Macdonald coefficient lies in
-   $`ℕ[\alpha,\gamma]`$ ([`ConeSum.nonneg`](StanleyConj/Hook21BddFan.lean#L178)).
+   $`ℕ[\alpha,\gamma]`$ ([`ConeSum.nonneg`](StanleyConj/Hook21BddFan.lean#L177)).
 
 **Where the cones come from.** The labels are the coordinate characters of a slice of the
 matrix variety for $\nu=(2,1^k)$, and our notes proposed the cones as a fan for that
