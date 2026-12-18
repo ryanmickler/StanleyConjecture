@@ -16,10 +16,9 @@ plane torus. Items 3 and 4 of the plan in the note were assigned to
 Codex (A041) and Devin (A042) in the coordination log and taken back
 by Claude at Ryan's request (A044).
 
-- **Branch.** `claude/equivariant-core` (PR 49), from commit 305e465 of
-  `claude/equivariant-macdonald` (PR 48). The construction of the
-  grading is on `claude/core-grading`, from 7e243b5 of
-  `claude/equivariant-core` (local, not pushed).
+- **Branch.** The core formula from the hypothesis merged as PR 49
+  (71e6be7 on `main`). The construction of the grading is on
+  `claude/core-grading`, from 71e6be7.
 - **Files owned.** `StanleyConj/Hook21CoreObserver.lean`,
   `StanleyConj/Hook21CoreFormula.lean`, this folder, and the changes to
   §6.3 and §7 of the equivariant Macdonald note, to item 9 of
@@ -31,8 +30,8 @@ by Claude at Ryan's request (A044).
   `StanleyConj/Hook21CoreChain.lean` and
   `StanleyConj/Hook21CoreGrading.lean`.
   `StanleyConj/GenLineality.lean` is DeepSeek's commit 972fc88 of
-  `deepseek/lineality`, picked onto this branch as 02a823f, with
-  corrected docstrings in f85b981.
+  `deepseek/lineality`, picked onto this branch as 9fc29a4, with
+  corrected docstrings in 7b280ed.
 
 ## Completed
 
@@ -120,7 +119,7 @@ reported 18 declarations, unchanged; the highlights output agreed with
 `scripts/highlights.expected`.
 
 Checks of the construction of the grading (17 December 2026, branch
-`claude/core-grading` at f85b981 and the note changes): `lake build
+`claude/core-grading` at 7b280ed and the note changes): `lake build
 StanleyConj` passed (11007 jobs). The kernel replay with
 `scripts/Replay.lean` of `GenGrMaps`, `GenLineality`, `GenConeCoords`,
 `GenWtCoords`, `GenKPolyLinear`, `UnionTangentCoordsChange`,
@@ -176,7 +175,7 @@ steps are the following.
 
 ## Next step
 
-The effort's goal is reached. A PR of `claude/core-grading` into `main`
-(after PR 49) is Ryan's call. When the work merges, the results are
+The effort's goal is reached. `claude/core-grading` is in review as a
+PR into `main`. When the work merges, the results are
 already in §6.3 and §7 of the note and in the guide, and this folder
 can be removed.
