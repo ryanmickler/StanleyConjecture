@@ -40,12 +40,15 @@ T* = ((2,1), (2,1); (3,2,1)). The script computes, exactly:
    times the torus of those two directions.
 9. The plane weights of the linear equations that cut the tangent space of
    the union correspondence out of the product of the three Hilbert scheme
-   tangent spaces, at the cores of C = 2 and C = 3 (CORES). Their Euler
+   tangent spaces, at the cores of C = 2, ..., 8 (CORES). The script asserts
+   that they are (1, 0) and (0, m) for m = 1, ..., C - 1, the weights that
+   Corollary 6.3 (ii) of union_correspondence_note.tex (version of 7 December
+   2026) gives for every C, and that StairTC.stairEq records. Their Euler
    factors give the observer factor (1 - q)(1 - t) prod_{i=1}^{C-2}
    (1 - t^{i+1}) up to a signed monomial.
 
 Range: the triple T* for 1-7, the four triples listed in TESTS for 8, and
-the two cores in CORES for 9.
+the seven cores in CORES for 9.
 Items 1-7 do not use the Lean declarations; they recompute the objects that
 the declarations name.
 """
@@ -64,7 +67,8 @@ from gsg_search import compute  # noqa: E402
 TSTAR = ((2, 1), (2, 1), (3, 2, 1))
 TESTS = [((2, 1), (2, 1), (3, 2, 1)), ((3, 1), (2, 1), (4, 2, 1)),
          ((2, 1, 1), (2, 1), (3, 2, 1, 1)), ((2, 1), (2, 1, 1), (3, 2, 1, 1))]
-CORES = [((2, 1), (2, 1), (3, 2, 1)), ((3, 2, 1), (2, 1, 1), (4, 3, 2, 1))]
+CORES = [(tuple(range(C, 0, -1)), (2,) + (1,) * (C - 1), tuple(range(C + 1, 0, -1)))
+         for C in range(2, 9)]
 
 
 def kpoly(gens, mon, L):
@@ -321,7 +325,10 @@ def main():
     # 9. Linear equations of the tangent space at the cores.
     print("9. plane weights of the extra linear equations at the cores:")
     for core in CORES:
-        print("  ", core, ":", linear_equation_weights(core))
+        C = len(core[0])
+        weights = linear_equation_weights(core)
+        assert weights == sorted([(1, 0)] + [(0, m) for m in range(1, C)]), (core, weights)
+        print("  ", core, ":", weights)
 
 
 if __name__ == "__main__":

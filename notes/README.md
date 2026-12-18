@@ -131,7 +131,10 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   for ν = (2, 1ᵏ) and states equivariant nonnegativity at the core as
   a conjecture. Lean proves the Macdonald form of `jackLink` and that
   the (2, 1ᵏ) case of the conjecture gives hook-form nonnegativity at
-  every L-shaped triple.
+  every L-shaped triple. Lean proves the core formula for (2, 1ᵏ)
+  under an explicit hypothesis on the torus of the core. The
+  [progress record](inprogress/equivariant_core/progress.md) of the
+  effort to prove that hypothesis gives the status and the next step.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.
