@@ -118,7 +118,7 @@ theorem xRow_shift (ρ : YoungDiagram) (i : ℕ) :
       simp only [step]
       omega
     rw [xRow, dif_pos (by simp only [Nat.add_zero]; omega)]
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, Tangent.tanMat_apply, dif_pos hn]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, WGA.tanMat_apply, dif_pos hn]
     simp [Horn.shiftX, step, Nat.sub_add_cancel hi]
   · simp [xRow, Nat.eq_zero_of_not_pos hi]
 

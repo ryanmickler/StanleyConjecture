@@ -106,7 +106,7 @@ theorem kMacLink (Q : YoungDiagram → SymFun QQt) (hQ : IsMacdonaldP macQ macT 
       macPair macQ macT Q μ (hook21 k) lam =
         ε * macQ ^ i * macT ^ j * extProdMac μ lam hn k * obsMac μ lam hn k *
           kEvalP n (zetaHom μ lam hn) := by
-  have hsize : lam.size = μ.size + (hook21 k).size := by rw [hook21_size]; exact hL.2.1
+  have hsize : lam.size = μ.size + (hook21 k).size := by rw [Hook21.hook21_size_eq]; exact hL.2.1
   have hU := unionMacAll Q hQ μ (hook21 k) lam hsize
   rw [kClassStrip μ lam k n hn hL, kEvalP_strip_eq_zeta] at hU
   obtain ⟨ε, i, j, hε, hprod⟩ := macExtSign μ lam k n hn
@@ -365,13 +365,6 @@ theorem sum_fin_filter {M : Type*} [AddCommMonoid M] {n : ℕ} (f : Fin n → M)
   rw [ht', Finset.sum_map]
   exact Finset.sum_congr rfl fun v _ => hfG v
 
-theorem wt2_sum {ι : Type*} (s : Finset ι) (a b : ι → ℤ) :
-    ∑ i ∈ s, wt2 (a i) (b i) = wt2 (∑ i ∈ s, a i) (∑ i ∈ s, b i) := by
-  induction s using Finset.induction_on with
-  | empty => simp [wt2]
-  | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, Finset.sum_insert hx, ih,
-      wt2_add]
-
 theorem tele_col (C : ℕ → ℤ) (j : ℕ) :
     ∑ _m ∈ Finset.range j, (1 : ℤ) + ∑ m ∈ Finset.Ico 1 (j + 1), (C m - C (m - 1) - 1) =
       C j - C 0 := by
@@ -403,7 +396,7 @@ theorem sum_gapF (P : Fin n → Prop) [DecidablePred P] (j : ℕ)
   rw [sum_fin_filter _ (fun m => (if 0 < m then
       wt2 (colN μ lam hn m - colN μ lam hn (m - 1) - 1)
         (lastN μ lam hn m - firstN μ lam hn (m - 1) + 1) else 0) + wt2 0 (-1))
-      (fun v => gapSum_gapF μ lam hn v) P _ ht, ← wt2_sum]
+      (fun v => gapSum_gapF μ lam hn v) P _ ht, ← KTT.wt2_sum]
   refine Finset.sum_congr rfl fun m hm => ?_
   have hm0 : 0 < m := by simp only [Finset.mem_Ico] at hm; omega
   simp only [hm0, ↓reduceIte, wt2_add]
@@ -414,7 +407,7 @@ theorem sum_gapE (P : Fin n → Prop) [DecidablePred P] (t : Finset ℕ)
     ∑ v ∈ Finset.univ.filter P, gapSum μ lam hn (gapE v) =
       wt2 (∑ _m ∈ t, (1 : ℤ)) (∑ m ∈ t, (firstN μ lam hn m - lastN μ lam hn m)) := by
   rw [sum_fin_filter _ (fun m => wt2 1 (firstN μ lam hn m - lastN μ lam hn m))
-      (fun v => gapSum_gapE μ lam hn v) P t ht, wt2_sum]
+      (fun v => gapSum_gapE μ lam hn v) P t ht, KTT.wt2_sum]
 
 /-- **The gap counts give the shifted zeta characters**: for every basis element `b` of `Wt n`,
 `gapSum (gapImg b)` is the value of `gapHom` at `b`, with `a₀ = 0`. The proof telescopes the sums

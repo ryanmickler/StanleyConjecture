@@ -232,8 +232,15 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   then runs `tools/check_layers.sh` to enforce the general and family import
   boundaries. On a PR it also runs `scripts/check_notes_updated.sh`, which
   warns when the PR changes no file under `notes/`.
+- **Lean changes** runs `scripts/check_lean_changed.sh`. On a PR, the build and
+  the kernel replay run only when the PR changes a `.lean` file, the Lake
+  configuration, `scripts/sorry_report.py`, `scripts/highlights.expected`,
+  `scripts/replay.py` or the workflow. Pushes to `main` and manual runs always
+  build.
 - **Build and check** builds `StanleyConj` with the pinned toolchain and audits
-  axioms against the allowlist in the workflow. It runs
+  axioms against the allowlist in the workflow. It starts from the cached build
+  of the latest `main` commit, which only runs on `main` save, so a PR compiles
+  only the modules it changes and the modules that import them. It runs
   `scripts/sorry_report.py --strict`,
   publishes the report as an artifact, and compares the output of
   `scripts/Highlights.lean` with `scripts/highlights.expected`. If a PR
@@ -245,7 +252,8 @@ provenance in a handoff. A build verifies elaboration under those dependencies.
   After `lake build`, run `python3 scripts/replay.py 0 8` to reproduce
   the first job locally. Use indices 0 through 7 for the full check.
   Add `--list` to inspect a job’s modules without replaying them.
-- **CI passed** requires the audit, build and every replay job. The checked-in ruleset
+- **CI passed** requires the change detection and the audit, and, when Lean files
+  changed, the build and every replay job. The checked-in ruleset
   `.github/rulesets/main.json` specifies PRs, an up-to-date branch, and that
   passing check for the default branch. Wait for **CI passed**, then use
   **Squash and merge** by default. Use a squash commit message that summarizes

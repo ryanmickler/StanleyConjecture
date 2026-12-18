@@ -259,7 +259,7 @@ theorem macPair_integral {P : YoungDiagram → SymFun QQt} (hP : IsMacdonaldP ma
         macPair macQ macT P μ ν lam := by
   obtain ⟨p, hp⟩ := macPair_is_polynomial hP μ ν lam
   obtain ⟨f, hf⟩ := MacZero.integral_of_mem_origin p (by
-    rw [hp, MacZero.macPair_eq_mul]
+    rw [hp, JackLimit.macPair_eq_mul]
     exact MacZero.integralAtOrigin.mul_mem ((MacZero.hookUnits.mul_mem
       (MacZero.hookUnits.mul_mem (MacZero.macC_unit μ) (MacZero.macC_unit ν)) (MacZero.macC_unit lam)).2.1)
       (MacZero.monic_pair_mem_origin hP ν μ lam))

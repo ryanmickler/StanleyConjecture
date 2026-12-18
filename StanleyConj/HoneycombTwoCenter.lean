@@ -111,7 +111,7 @@ theorem phi_border {p v : ChartVar ρ → ℂ} (hz : IsChartPoint ρ (infinitesi
   rw [map_sub,sub_eq_zero] at h
   simp only [C_mul'] at h
   rw [phi_sum] at h
-  rw [← he,cellMono_step,h,Tangent.tanMat_apply,dif_pos hn]
+  rw [← he,cellMono_step,h,WGA.tanMat_apply,dif_pos hn]
   change TrivSqZeroExt.snd (mulMat ρ (infinitesimal p v) .x b c) = _
   unfold mulMat
   rw [dif_pos hn]

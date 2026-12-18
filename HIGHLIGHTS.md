@@ -693,7 +693,7 @@ gives exactly one hook for each box. These steps show that some diagram has the 
 but do not say which. The honeycomb rule constructs one, $D_{T}$, from the three partitions
 ([the canonical Stanley diagram](#the-canonical-stanley-diagram)).
 In Lean, the [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean) gives the
-Macdonald diagram, and the [Jack limit](StanleyConj/MacStanleyC1.lean#L257) gives the hook
+Macdonald diagram, and the [Jack limit](StanleyConj/MacStanleyC1.lean#L258) gives the hook
 product and both counts.
 
 #### How (S) is proved
