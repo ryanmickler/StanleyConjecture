@@ -374,6 +374,7 @@ import StanleyConj.Hook21MacKLink
 import StanleyConj.Hook21CoreObserver
 import StanleyConj.Hook21CoreFormula
 import StanleyConj.GenGrMaps
+import StanleyConj.GenLineality
 import StanleyConj.GenConeCoords
 import StanleyConj.GenWtCoords
 import StanleyConj.GenKPolyLinear

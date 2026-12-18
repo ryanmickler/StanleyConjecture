@@ -35,7 +35,8 @@ affine space, inside that tangent space (the staircase theorem of the same note,
 The characters of the linear equations are a choice: scaling these coordinates preserves the
 ideal of the cone, so any characters with the correct plane restriction would do. The note's
 choice is the one whose values at the zeta characters are the observer weights
-(`Hook21CoreObserver.lean`). The hypothesis is ours and is not proved in Lean.
+(`Hook21CoreObserver.lean`). The hypothesis is ours. `coreEquivariantK` (`Hook21CoreGrading.lean`)
+proves that such a grading exists for every `n ≥ 3`.
 
 **Proved here.**
 
@@ -105,11 +106,11 @@ def IsCoreGrading (n : ℕ) [NeZero n]
     kPoly D.weight A.coneIdeal =
       altSumM (coreEqWeights n) (kPush (coreEmbed n) (wYR n) (tangentConeIdeal (Yideal n)))
 
-/-- **The equivariant tangent cone of the core** (ours; open in Lean): tangent coordinates of
-`T_n` with a grading by the torus `S` as in `IsCoreGrading`. It would follow from the staircase
-theorem (`GermStaircase`) or the chain `windowGermTCw`, `KTT.hookModel`, `schurTCw` at `T_n`,
-once the isomorphism is realized by coordinates of the tangent space in which the torus of `Y_n`
-acts diagonally. -/
+/-- **The equivariant tangent cone of the core** (ours): tangent coordinates of `T_n` with a
+grading by the torus `S` as in `IsCoreGrading`. `coreEquivariantK` (`Hook21CoreGrading.lean`)
+proves it for every `n ≥ 3` from the chain `windowGermTCw`, `KTT.hookModel`, `schurTCw` at `T_n`
+(`coreChain`), in coordinates of the tangent space in which the torus of `Y_n` acts
+diagonally. -/
 def CoreEquivariantK (n : ℕ) [NeZero n] : Prop :=
   ∃ (A : TangentCoordinates (stair (n - 1)) (hook21 (n - 2)) (stair n))
     (D : ConeGrading A (CoreL n)), IsCoreGrading n D

@@ -2,6 +2,7 @@ import StanleyConj.GenGrMaps
 import StanleyConj.GenLinearCone
 import StanleyConj.WindowTools
 import StanleyConj.GenWtCoords
+import StanleyConj.GenLineality
 
 /-!
 # Cancelling free factors of graded maps between cone rings
@@ -868,6 +869,33 @@ def PderivSplitting : Prop :=
   ∀ (Y : Type) (p : Y → Prop) (J : Ideal (MvPolynomial Y ℂ)),
     (∀ y, ¬ p y → ∀ f ∈ J, pderiv y f ∈ J) →
       J = (J.comap (rename (Subtype.val : {y // p y} → Y))).map (rename Subtype.val)
+
+/-- **`PderivSplitting` holds.** Order the variables as `{y // p y} ⊕ {y // ¬ p y}`
+(`Equiv.sumCompl`) and apply `Lineality.eq_map_comap_of_pderiv_mem` to the renamed ideal; the
+derivatives commute with the renaming (`MvPolynomial.pderiv_rename`). -/
+theorem pderivSplitting : PderivSplitting := by
+  intro Y p J hJ
+  classical
+  set e := Equiv.sumCompl p
+  set J' := J.comap (rename e)
+  have hJ' : ∀ t, ∀ f ∈ J', pderiv (Sum.inr t) f ∈ J' := by
+    intro t f hf
+    rw [Ideal.mem_comap, ← pderiv_rename e.injective]
+    exact hJ (e (Sum.inr t)) t.2 _ hf
+  have hsplit := Lineality.eq_map_comap_of_pderiv_mem J' hJ'
+  have hval : (rename (Subtype.val : {y // p y} → Y) : MvPolynomial _ ℂ →ₐ[ℂ] _) =
+      (rename e).comp (rename Sum.inl) := by
+    rw [rename_comp_rename]
+    rfl
+  have hJe : J = J'.map (rename e) :=
+    (Ideal.map_comap_of_surjective _ (renameEquiv ℂ e).surjective J).symm
+  have hcomap : J'.comap (rename Sum.inl) = J.comap (rename (Subtype.val : {y // p y} → Y)) := by
+    rw [hval, ← Ideal.comap_comapₐ]
+  calc J = J'.map (rename e) := hJe
+    _ = ((J'.comap (rename Sum.inl)).map (rename Sum.inl)).map (rename e) := by
+        rw [← hsplit]
+    _ = (J.comap (rename Subtype.val)).map (rename Subtype.val) := by
+        rw [Ideal.map_mapₐ, ← hval, hcomap]
 
 end ConeCoords
 
