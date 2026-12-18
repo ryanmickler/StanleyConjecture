@@ -1,0 +1,499 @@
+import StanleyConj.GenGrMaps
+import StanleyConj.GenLinearCone
+import StanleyConj.WindowTools
+
+/-!
+# Cancelling free factors of graded maps between cone rings
+
+Let `P : GrMaps (wσ ⊕ wS) (wY ⊕ wF) I^e J^e` be graded maps between `ℂ[σ ⊕ S]/I^e` and
+`ℂ[Y ⊕ F]/J^e`, where `I^e` and `J^e` are the extensions of ideals `I ⊆ ℂ[σ]` and `J ⊆ ℂ[Y]` and
+all the weights have total degree `1`. This file proves the facts used to cancel the free
+coordinates `S` and `F` (`notes/inprogress/equivariant_core/progress.md`, steps 2 and 3).
+
+* `isHomogeneous_one_of_isWeightedHomogeneous`: weights of total degree `1` make the maps linear.
+* `GrMaps.fwd_bwd_X`: if `J` contains no nonzero linear form, `fwd ∘ bwd` is the identity.
+* `noLinear_map_inl`: the extension of such an ideal by free variables contains no nonzero linear
+  form.
+* `pderiv_aeval`: the chain rule for partial derivatives of a substitution.
+* `pderiv_mem_of_directional`: the derivative of the image under `bwd` in a free direction `s ∈ S`
+  gives a directional derivative that maps `J` into `J`. With weights of the torus of `Y` that
+  separate the coordinates, each coordinate direction it involves maps `J` into `J`.
+
+The file is elementary and uses no external source.
+-/
+
+open MvPolynomial Geo
+
+namespace UnionCorr
+
+noncomputable section
+
+namespace ConeCoords
+
+variable {σ τ : Type*}
+
+/-! ## Weights of total degree one -/
+
+/-- A polynomial homogeneous for weights of total degree `1`, of a weight of total degree `1`, is
+homogeneous of degree `1`. -/
+theorem isHomogeneous_one_of_isWeightedHomogeneous {w : σ → TBasis →₀ ℤ}
+    (hw : ∀ v, w v TBasis.deg = 1) {f : MvPolynomial σ ℂ} {γ : TBasis →₀ ℤ}
+    (hf : IsWeightedHomogeneous w f γ) (hγ : γ TBasis.deg = 1) : f.IsHomogeneous 1 := by
+  intro d hd
+  have e : ((d.sum fun _ c => c : ℕ) : ℤ) = (Finsupp.weight w d) TBasis.deg := by
+    rw [Finsupp.weight_apply, Finsupp.sum, Finsupp.sum, Nat.cast_sum, Finsupp.finsetSum_apply]
+    simp [hw]
+  rw [hf hd, hγ] at e
+  simp only [Finsupp.weight_apply, Pi.one_apply, smul_eq_mul, mul_one]
+  exact_mod_cast e
+
+/-! ## No linear forms -/
+
+/-- If `K` contains no nonzero linear form and `α` is nonempty, then the extension of `K` by free
+variables contains no nonzero linear form. -/
+theorem noLinear_map_inl {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    (a₀ : α) (K : Ideal (MvPolynomial α ℂ)) (hK : ∀ g ∈ K, g.IsHomogeneous 1 → g = 0) :
+    ∀ g ∈ K.map (rename (Sum.inl : α → α ⊕ β)), g.IsHomogeneous 1 → g = 0 := by
+  intro g hg hg1
+  -- the maps sending the free variables to constants
+  let π : β → (β → ℂ) → MvPolynomial (α ⊕ β) ℂ →ₐ[ℂ] MvPolynomial α ℂ :=
+    fun _ c => aeval (Sum.elim X fun b => C (c b))
+  have hπK : ∀ c : β → ℂ, ∀ f ∈ K.map (rename (Sum.inl : α → α ⊕ β)),
+      aeval (Sum.elim X fun b => C (c b)) f ∈ K := by
+    intro c f hf
+    have hle : K.map (rename (Sum.inl : α → α ⊕ β)) ≤
+        K.comap (aeval (Sum.elim X fun b => C (c b)) : MvPolynomial (α ⊕ β) ℂ →ₐ[ℂ] _) := by
+      rw [Ideal.map_le_iff_le_comap]
+      intro k hk
+      rw [Ideal.mem_comap, Ideal.mem_comap]
+      have : (aeval (Sum.elim X fun b => C (c b)) : MvPolynomial (α ⊕ β) ℂ →ₐ[ℂ] _).comp
+          (rename Sum.inl) = AlgHom.id ℂ _ := by
+        apply MvPolynomial.algHom_ext; intro a; simp
+      have h2 := AlgHom.congr_fun this k
+      simp only [AlgHom.comp_apply, AlgHom.id_apply] at h2
+      rw [h2]
+      exact hk
+    exact hle hf
+  set c : α ⊕ β → ℂ := fun x => coeff (Finsupp.single x 1) g with hc
+  have hg_eq : g = ∑ x, C (c x) * X x := LinCone.eq_sum_of_isHomogeneous_one hg1
+  rw [hg_eq] at hg ⊢
+  -- the value of the substitution
+  have hval : ∀ d : β → ℂ, aeval (Sum.elim X fun b => C (d b))
+      (∑ x, C (c x) * X x : MvPolynomial (α ⊕ β) ℂ) =
+        (∑ a, C (c (Sum.inl a)) * X a) + C (∑ b, c (Sum.inr b) * d b) := by
+    intro d
+    rw [Fintype.sum_sum_type, map_add, map_sum, map_sum, map_sum]
+    congr 1
+    · refine Finset.sum_congr rfl fun a _ => ?_
+      simp only [map_mul, aeval_C, aeval_X, Sum.elim_inl, algebraMap_eq]
+    · refine Finset.sum_congr rfl fun b _ => ?_
+      simp only [map_mul, aeval_C, aeval_X, Sum.elim_inr, algebraMap_eq, C_mul]
+  -- the coefficients on `α` vanish
+  have hα : ∀ a, c (Sum.inl a) = 0 := by
+    have h0 := hπK 0 _ hg
+    rw [hval] at h0
+    simp only [Pi.zero_apply, mul_zero, Finset.sum_const_zero, map_zero, add_zero] at h0
+    have h1 : (∑ a, C (c (Sum.inl a)) * X a : MvPolynomial α ℂ).IsHomogeneous 1 :=
+      IsHomogeneous.sum _ _ _ fun a _ => (isHomogeneous_C_mul_X _ a)
+    have h2 := hK _ h0 h1
+    intro a
+    have := congrArg (coeff (Finsupp.single a 1)) h2
+    simpa [coeff_sum, coeff_C_mul, coeff_X, Finsupp.single_eq_single_iff] using this
+  -- the coefficients on `β` vanish
+  have hβ : ∀ b, c (Sum.inr b) = 0 := by
+    intro b
+    have h0 := hπK (Pi.single b 1) _ hg
+    rw [hval] at h0
+    simp only [hα, map_zero, zero_mul, Finset.sum_const_zero, zero_add] at h0
+    have h1 := hK _ (K.mul_mem_right (X a₀) h0) (isHomogeneous_C_mul_X _ a₀)
+    have h2 := congrArg (coeff (Finsupp.single a₀ 1)) h1
+    simp only [coeff_C_mul, coeff_X, ite_true, mul_one, coeff_zero] at h2
+    simpa [Pi.single_apply] using h2
+  refine Finset.sum_eq_zero fun x _ => ?_
+  rcases x with a | b
+  · simp only [hα a, map_zero, zero_mul]
+  · simp only [hβ b, map_zero, zero_mul]
+
+end ConeCoords
+
+/-! ## The maps are inverse on the target -/
+
+namespace GrMaps
+
+variable {σ τ : Type*} {wσ : σ → TBasis →₀ ℤ} {wτ : τ → TBasis →₀ ℤ} {I : Ideal (MvPolynomial σ ℂ)}
+  {J : Ideal (MvPolynomial τ ℂ)}
+
+/-- **`fwd ∘ bwd` is the identity** when the weights of `τ` have total degree `1` and `J` contains
+no nonzero linear form. -/
+theorem fwd_bwd_X (P : GrMaps wσ wτ I J) (hτ : ∀ u, wτ u TBasis.deg = 1)
+    (hJ : ∀ g ∈ J, g.IsHomogeneous 1 → g = 0) (u : τ) : P.fwd (P.bwd (X u)) = X u := by
+  have h1 := StairTC.isWeightedHomogeneous_algHom P.fwd P.fwd_hom (P.bwd_hom u)
+  have h2 := isWeightedHomogeneous_X ℂ wτ u
+  exact sub_eq_zero.mp (hJ _ (P.fwd_bwd (X u))
+    ((ConeCoords.isHomogeneous_one_of_isWeightedHomogeneous hτ h1 (hτ u)).sub
+      (ConeCoords.isHomogeneous_one_of_isWeightedHomogeneous hτ h2 (hτ u))))
+
+theorem fwd_comp_bwd (P : GrMaps wσ wτ I J) (hτ : ∀ u, wτ u TBasis.deg = 1)
+    (hJ : ∀ g ∈ J, g.IsHomogeneous 1 → g = 0) : P.fwd.comp P.bwd = AlgHom.id ℂ _ :=
+  MvPolynomial.algHom_ext fun u => P.fwd_bwd_X hτ hJ u
+
+/-- The images of the coordinates under `bwd` are linear forms. -/
+theorem bwd_X_isHomogeneous (P : GrMaps wσ wτ I J) (hσ : ∀ v, wσ v TBasis.deg = 1)
+    (hτ : ∀ u, wτ u TBasis.deg = 1) (u : τ) : (P.bwd (X u)).IsHomogeneous 1 :=
+  ConeCoords.isHomogeneous_one_of_isWeightedHomogeneous hσ (P.bwd_hom u) (hτ u)
+
+end GrMaps
+
+namespace ConeCoords
+
+variable {σ τ : Type*}
+
+/-! ## The chain rule -/
+
+/-- **The chain rule** for a substitution:
+`∂ₛ (g(h)) = ∑ₜ (∂ₜ g)(h) · ∂ₛ hₜ`. -/
+theorem pderiv_aeval [Fintype τ] (h : τ → MvPolynomial σ ℂ) (s : σ) (g : MvPolynomial τ ℂ) :
+    pderiv s (aeval h g) = ∑ t, aeval h (pderiv t g) * pderiv s (h t) := by
+  classical
+  induction g using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
+  | mul_X p t hp =>
+    have key : ∀ t', aeval h (pderiv t' (p * X t)) * pderiv s (h t') =
+        h t * (aeval h (pderiv t' p) * pderiv s (h t')) +
+          (if t' = t then aeval h p * pderiv s (h t) else 0) := by
+      intro t'
+      rw [pderiv_mul, pderiv_X]
+      by_cases ht : t' = t
+      · subst ht
+        simp only [Pi.single_eq_same, mul_one, map_add, map_mul, aeval_X, ite_true]
+        ring
+      · have ht' : ¬ t = t' := fun e => ht e.symm
+        simp only [Pi.single_apply, ht', ht, ite_false, mul_zero, add_zero, map_mul, aeval_X]
+        ring
+    rw [Finset.sum_congr rfl (fun t' _ => key t'), Finset.sum_add_distrib, ← Finset.mul_sum,
+      Finset.sum_ite_eq' Finset.univ t]
+    simp only [Finset.mem_univ, ↓reduceIte]
+    rw [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, smul_eq_mul]
+    ring
+
+/-! ## Derivatives of linear forms and of homogeneous polynomials -/
+
+/-- The derivative of a linear form is its coefficient. -/
+theorem pderiv_of_isHomogeneous_one [Fintype σ] [DecidableEq σ] {f : MvPolynomial σ ℂ}
+    (hf : f.IsHomogeneous 1) (i : σ) : pderiv i f = C (coeff (Finsupp.single i 1) f) := by
+  conv_lhs => rw [LinCone.eq_sum_of_isHomogeneous_one hf]
+  simp only [map_sum, pderiv_C_mul, pderiv_X, Pi.single_apply, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+
+/-- The derivative of a homogeneous polynomial of weight `γ` along `i` is homogeneous of weight
+`γ - w i`. -/
+theorem isWeightedHomogeneous_pderiv {G : Type*} [AddCommGroup G] {w : σ → G}
+    {f : MvPolynomial σ ℂ} {γ : G} (hf : IsWeightedHomogeneous w f γ) (i : σ) :
+    IsWeightedHomogeneous w (pderiv i f) (γ - w i) := by
+  classical
+  intro m hm
+  rw [coeff_pderiv] at hm
+  have h1 : coeff (m + Finsupp.single i 1) f ≠ 0 := left_ne_zero_of_mul hm
+  have h2 := hf h1
+  have hs : Finsupp.weight w (Finsupp.single i 1) = w i := by
+    simp [Finsupp.weight_apply]
+  rw [map_add, hs] at h2
+  rw [← h2]
+  abel
+
+/-- A linear form with no coefficient on the variables `inr s` is renamed from the left. -/
+theorem eq_rename_inl_of_coeff_inr {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
+    [DecidableEq β] {f : MvPolynomial (α ⊕ β) ℂ} (hf : f.IsHomogeneous 1)
+    (h0 : ∀ b, coeff (Finsupp.single (Sum.inr b) 1) f = 0) :
+    f = rename Sum.inl (∑ a, C (coeff (Finsupp.single (Sum.inl a) 1) f) * X a) := by
+  conv_lhs => rw [LinCone.eq_sum_of_isHomogeneous_one hf]
+  rw [Fintype.sum_sum_type, map_sum]
+  simp only [h0, map_zero, zero_mul, Finset.sum_const_zero, add_zero, map_mul, rename_C,
+    rename_X]
+
+/-- Partial derivatives in the free variables preserve an extended ideal. -/
+theorem pderiv_inr_mem_map_inl {α β : Type*} (K : Ideal (MvPolynomial α ℂ)) (b : β)
+    {f : MvPolynomial (α ⊕ β) ℂ} (hf : f ∈ K.map (rename (Sum.inl : α → α ⊕ β))) :
+    pderiv (Sum.inr b) f ∈ K.map (rename (Sum.inl : α → α ⊕ β)) := by
+  classical
+  induction hf using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨k, -, rfl⟩ := hx
+    rw [pderiv_eq_zero_of_notMem_vars]
+    · exact Ideal.zero_mem _
+    · intro hb
+      obtain ⟨a, -, ha⟩ := Finset.mem_image.mp (vars_rename _ _ hb)
+      exact Sum.inl_ne_inr ha
+  | zero => simp
+  | add x y _ _ hx hy => rw [map_add]; exact Ideal.add_mem _ hx hy
+  | smul a x hx' hx =>
+    rw [smul_eq_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+    exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hx) (Ideal.mul_mem_right _ _ hx')
+
+/-! ## Free directions -/
+
+section Free
+
+variable {S Y F : Type*} [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S]
+  [Fintype Y] [DecidableEq Y] [Fintype F] [DecidableEq F]
+  {wσ : σ → TBasis →₀ ℤ} {wS : S → TBasis →₀ ℤ} {wY : Y → TBasis →₀ ℤ} {wF : F → TBasis →₀ ℤ}
+  {I : Ideal (MvPolynomial σ ℂ)} {J : Ideal (MvPolynomial Y ℂ)}
+
+/-- The coefficient of the free variable `s` in the image under `bwd` of the coordinate `x`. -/
+def freeCoeff (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF) (I.map (rename Sum.inl))
+    (J.map (rename Sum.inl))) (s : S) (x : Y ⊕ F) : ℂ :=
+  coeff (Finsupp.single (Sum.inr s) 1) (P.bwd (X x))
+
+/-- **A free direction gives a directional derivative that preserves `J`.** For `g ∈ J` and a
+free coordinate `s`, `∑_y a_{s,y} ∂_y g ∈ J`, where `a_{s,y}` is the coefficient of `s` in
+`bwd(y)`. The proof differentiates `bwd(g) ∈ I^e` along `s` (`pderiv_inr_mem_map_inl`), uses the
+chain rule and applies `fwd`, which inverts `bwd` (`GrMaps.fwd_bwd_X`). -/
+theorem dirDeriv_mem (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF) (I.map (rename Sum.inl))
+    (J.map (rename Sum.inl)))
+    (hL : ∀ x, Sum.elim wσ wS x TBasis.deg = 1) (hR : ∀ x, Sum.elim wY wF x TBasis.deg = 1)
+    (y₀ : Y) (hJ : ∀ g ∈ J, g.IsHomogeneous 1 → g = 0) (s : S) {g : MvPolynomial Y ℂ}
+    (hg : g ∈ J) : ∑ y, C (freeCoeff P s (Sum.inl y)) * pderiv y g ∈ J := by
+  have hJe := noLinear_map_inl (β := F) y₀ J hJ
+  have h1 := pderiv_inr_mem_map_inl I s (P.bwd_mem _ (Ideal.mem_map_of_mem (rename Sum.inl) hg))
+  have h2 := P.fwd_mem _ h1
+  have hlin : ∀ x, pderiv (Sum.inr s) (P.bwd (X x)) = C (freeCoeff P s x) := fun x =>
+    pderiv_of_isHomogeneous_one (P.bwd_X_isHomogeneous hL hR x) _
+  rw [MvPolynomial.aeval_unique P.bwd, pderiv_aeval, Fintype.sum_sum_type] at h2
+  simp only [Function.comp_apply, hlin, pderiv_rename Sum.inl_injective] at h2
+  have hz : ∀ f : F, pderiv (Sum.inr f) (rename (Sum.inl : Y → Y ⊕ F) g) = 0 := fun f =>
+    pderiv_eq_zero_of_notMem_vars fun hv => by
+      obtain ⟨a, -, ha⟩ := Finset.mem_image.mp (vars_rename _ _ hv)
+      exact Sum.inl_ne_inr ha
+  simp only [hz, map_zero, zero_mul, Finset.sum_const_zero, add_zero, map_sum, map_mul,
+    algHom_C, algebraMap_eq] at h2
+  have hfb : ∀ q, P.fwd (aeval (P.bwd ∘ X) q) = q := fun q => by
+    have e : aeval (P.bwd ∘ X) q = P.bwd q :=
+      congrArg (· q) (MvPolynomial.aeval_unique P.bwd).symm
+    rw [e]
+    exact AlgHom.congr_fun (P.fwd_comp_bwd hR hJe) q
+  simp only [hfb] at h2
+  have h3 : rename (Sum.inl : Y → Y ⊕ F) (∑ y, C (freeCoeff P s (Sum.inl y)) * pderiv y g) ∈
+      J.map (rename Sum.inl) := by
+    simpa only [map_sum, map_mul, rename_C, mul_comm] using h2
+  have h4 := Ideal.mem_comap.mpr h3
+  rwa [Window.comap_map_rename_inl] at h4
+
+/-- **Each coordinate direction involved in a free direction preserves `J`**, when `J` is
+homogeneous for weights `wT` that separate the coordinates of `Y`. If the free coordinate `s`
+appears in `bwd(y₀)`, then `∂_{y₀}` maps `J` into `J`. -/
+theorem pderiv_mem_of_freeCoeff_ne {H : Type*} (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
+    (I.map (rename Sum.inl)) (J.map (rename Sum.inl)))
+    (hL : ∀ x, Sum.elim wσ wS x TBasis.deg = 1) (hR : ∀ x, Sum.elim wY wF x TBasis.deg = 1)
+    (hJ : ∀ g ∈ J, g.IsHomogeneous 1 → g = 0) (wT : Y → H →₀ ℤ) (hinj : Function.Injective wT)
+    (hJT : IsHomogeneousIdeal wT J) (s : S) (y₀ : Y) (hne : freeCoeff P s (Sum.inl y₀) ≠ 0)
+    {g : MvPolynomial Y ℂ} (hg : g ∈ J) : pderiv y₀ g ∈ J := by
+  -- the homogeneous components
+  have hcomp : ∀ γ, pderiv y₀ (weightedHomogeneousComponent wT γ g) ∈ J := by
+    intro γ
+    set gγ := weightedHomogeneousComponent wT γ g
+    have hgγ : IsWeightedHomogeneous wT gγ γ :=
+      weightedHomogeneousComponent_isWeightedHomogeneous _ _
+    have hd := dirDeriv_mem P hL hR y₀ hJ s (hJT g hg γ)
+    have hc := hJT _ hd (γ - wT y₀)
+    rw [map_sum, Finset.sum_eq_single y₀] at hc
+    · rw [weightedHomogeneousComponent_C_mul,
+        (isWeightedHomogeneous_pderiv hgγ y₀).weightedHomogeneousComponent_same] at hc
+      have := J.mul_mem_left (C (freeCoeff P s (Sum.inl y₀))⁻¹) hc
+      rwa [← mul_assoc, ← C_mul, inv_mul_cancel₀ hne, C_1, one_mul] at this
+    · intro y _ hy
+      rw [weightedHomogeneousComponent_C_mul,
+        (isWeightedHomogeneous_pderiv hgγ y).weightedHomogeneousComponent_ne _ (fun he =>
+          hy (hinj (sub_right_injective he).symm)), mul_zero]
+    · simp
+  -- the sum of the components
+  have hsum := sum_weightedHomogeneousComponent wT g
+  rw [finsum_eq_sum_of_support_subset _ (Set.Finite.coe_toFinset
+    (weightedHomogeneousComponent_finsupp g)).symm.subset] at hsum
+  rw [← hsum, map_sum]
+  exact Ideal.sum_mem _ fun γ _ => hcomp γ
+
+/-! ## Setting the free coordinates to zero -/
+
+/-- The substitution `S = 0`, from `ℂ[σ ⊕ S]` to `ℂ[σ]`. -/
+def evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] MvPolynomial σ ℂ := aeval (Sum.elim X 0)
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] in
+theorem evalFree0_comp_rename :
+    (evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _).comp (rename Sum.inl) = AlgHom.id ℂ _ :=
+  MvPolynomial.algHom_ext fun v => by simp [evalFree0]
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] in
+/-- Setting the free coordinates to zero maps an extended ideal back into the ideal. -/
+theorem evalFree0_mem {f : MvPolynomial (σ ⊕ S) ℂ} (hf : f ∈ I.map (rename Sum.inl)) :
+    evalFree0 f ∈ I := by
+  have hle : I.map (rename (Sum.inl : σ → σ ⊕ S)) ≤ I.comap (evalFree0 : _ →ₐ[ℂ] _) := by
+    rw [Ideal.map_le_iff_le_comap]
+    intro k hk
+    rw [Ideal.mem_comap, Ideal.mem_comap]
+    have h2 := AlgHom.congr_fun (evalFree0_comp_rename (σ := σ) (S := S)) k
+    simp only [AlgHom.comp_apply, AlgHom.id_apply] at h2
+    rw [h2]
+    exact hk
+  exact hle hf
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] in
+/-- Setting the free coordinates to zero preserves homogeneity. -/
+theorem isWeightedHomogeneous_evalFree0 {f : MvPolynomial (σ ⊕ S) ℂ} {γ : TBasis →₀ ℤ}
+    (hf : IsWeightedHomogeneous (Sum.elim wσ wS) f γ) :
+    IsWeightedHomogeneous wσ (evalFree0 f) γ := by
+  refine StairTC.isWeightedHomogeneous_algHom _ (fun v => ?_) hf
+  rcases v with v | s
+  · simpa [evalFree0] using isWeightedHomogeneous_X ℂ wσ v
+  · simpa [evalFree0] using isWeightedHomogeneous_zero ℂ wσ (wS s)
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] in
+/-- Setting the free coordinates to zero maps a linear form to a linear form. -/
+theorem isHomogeneous_evalFree0 {f : MvPolynomial (σ ⊕ S) ℂ} (hf : f.IsHomogeneous 1) :
+    (evalFree0 f : MvPolynomial σ ℂ).IsHomogeneous 1 := by
+  have h := StairTC.isWeightedHomogeneous_algHom (wσ := (1 : σ ⊕ S → ℕ))
+    (wτ := (1 : σ → ℕ)) (evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _) (fun v => by
+      rcases v with v | s
+      · simpa [evalFree0] using isWeightedHomogeneous_X ℂ (1 : σ → ℕ) v
+      · simpa [evalFree0] using isWeightedHomogeneous_zero ℂ (1 : σ → ℕ) 1)
+    (m := 1) hf
+  exact h
+
+/-- The form on `σ` of the coordinate `y`: the image of `y` under `bwd`, with the free
+coordinates set to zero. -/
+def coordForm (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF) (I.map (rename Sum.inl))
+    (J.map (rename Sum.inl))) (y : Y) : MvPolynomial σ ℂ :=
+  evalFree0 (P.bwd (X (Sum.inl y)))
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] [Fintype Y] [DecidableEq Y]
+  [Fintype F] [DecidableEq F] in
+theorem aeval_coordForm (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF) (I.map (rename Sum.inl))
+    (J.map (rename Sum.inl))) :
+    aeval (coordForm P) = evalFree0.comp (P.bwd.comp (rename Sum.inl)) :=
+  MvPolynomial.algHom_ext fun y => by simp [coordForm]
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] [Fintype Y] [DecidableEq Y]
+  [Fintype F] [DecidableEq F] in
+/-- The form of a coordinate is homogeneous of the weight of the coordinate. -/
+theorem coordForm_isWeightedHomogeneous (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
+    (I.map (rename Sum.inl)) (J.map (rename Sum.inl))) (y : Y) :
+    IsWeightedHomogeneous wσ (coordForm P y) (wY y) :=
+  isWeightedHomogeneous_evalFree0 (P.bwd_hom (Sum.inl y))
+
+omit [Fintype σ] [DecidableEq σ] [Fintype S] [DecidableEq S] [Fintype Y] [DecidableEq Y]
+  [Fintype F] [DecidableEq F] in
+/-- **The ideal is generated by its linear forms and the image of `J`.** For graded maps
+between `ℂ[σ ⊕ S]/I^e` and `ℂ[Y ⊕ F]/J^e` with weights of total degree `1`, `I` is generated by
+the linear forms in `I` and by the polynomials `g(z)`, `g ∈ J`, where `z_y` is `coordForm P y`.
+The proof writes `f ∈ I` as `(f - bwd(fwd f)) + bwd(fwd f)`. The first term lies in the ideal
+generated by the linear forms of `I^e`, since `bwd ∘ fwd` moves each coordinate by a linear form of
+`I^e`, and the second lies in the image of `J^e`. Setting `S = 0` then gives the claim. -/
+theorem eq_span_linear_sup (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
+    (I.map (rename Sum.inl)) (J.map (rename Sum.inl)))
+    (hL : ∀ x, Sum.elim wσ wS x TBasis.deg = 1) :
+    I = Ideal.span {ℓ | ℓ ∈ I ∧ ℓ.IsHomogeneous 1} ⊔ J.map (aeval (coordForm P)) := by
+  refine le_antisymm (fun f hf => ?_) (sup_le ?_ ?_)
+  · obtain ⟨f', hf'def⟩ : ∃ f' : MvPolynomial (σ ⊕ S) ℂ, f' = rename Sum.inl f := ⟨_, rfl⟩
+    have hf' : f' ∈ I.map (rename Sum.inl) := hf'def ▸ Ideal.mem_map_of_mem _ hf
+    let Q : Ideal (MvPolynomial (σ ⊕ S) ℂ) :=
+      Ideal.span {ℓ | ℓ ∈ I.map (rename Sum.inl) ∧ ℓ.IsHomogeneous 1}
+    have hχ : (Ideal.Quotient.mkₐ ℂ Q).comp (P.bwd.comp P.fwd) = Ideal.Quotient.mkₐ ℂ Q := by
+      apply MvPolynomial.algHom_ext
+      intro v
+      simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
+      rw [Ideal.Quotient.eq]
+      apply Ideal.subset_span
+      refine ⟨P.bwd_fwd (X v), ?_⟩
+      have h1 := StairTC.isWeightedHomogeneous_algHom P.bwd P.bwd_hom (P.fwd_hom v)
+      have h2 := isWeightedHomogeneous_X ℂ (Sum.elim wσ wS) v
+      exact (isHomogeneous_one_of_isWeightedHomogeneous hL h1 (hL v)).sub
+        (isHomogeneous_one_of_isWeightedHomogeneous hL h2 (hL v))
+    have hQ : f' - P.bwd (P.fwd f') ∈ Q := by
+      have := AlgHom.congr_fun hχ f'
+      simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] at this
+      exact Ideal.Quotient.eq.mp this.symm
+    -- the first term
+    have h1 : evalFree0 (f' - P.bwd (P.fwd f')) ∈
+        Ideal.span {ℓ | ℓ ∈ I ∧ ℓ.IsHomogeneous 1} := by
+      have hle : Q ≤ (Ideal.span {ℓ | ℓ ∈ I ∧ ℓ.IsHomogeneous 1}).comap
+          (evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _) := by
+        rw [Ideal.span_le]
+        rintro ℓ ⟨hℓ, hℓ1⟩
+        exact Ideal.subset_span ⟨evalFree0_mem hℓ, isHomogeneous_evalFree0 hℓ1⟩
+      exact hle hQ
+    -- the second term
+    have h2 : evalFree0 (P.bwd (P.fwd f')) ∈ J.map (aeval (coordForm P)) := by
+      have hfw := P.fwd_mem _ hf'
+      have hle : J.map (rename (Sum.inl : Y → Y ⊕ F)) ≤ (J.map (aeval (coordForm P))).comap
+          ((evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _).comp P.bwd) := by
+        rw [Ideal.map_le_iff_le_comap]
+        intro g hg
+        rw [Ideal.mem_comap, Ideal.mem_comap]
+        have : ((evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _).comp P.bwd)
+            (rename Sum.inl g) = aeval (coordForm P) g := by
+          rw [aeval_coordForm]; rfl
+        erw [this]
+        exact Ideal.mem_map_of_mem _ hg
+      exact hle hfw
+    have hm := Ideal.add_mem _ (Ideal.mem_sup_left (T := J.map (aeval (coordForm P))) h1)
+      (Ideal.mem_sup_right (S := Ideal.span {ℓ | ℓ ∈ I ∧ ℓ.IsHomogeneous 1}) h2)
+    rw [← map_add, sub_add_cancel, hf'def] at hm
+    have e := AlgHom.congr_fun (evalFree0_comp_rename (σ := σ) (S := S)) f
+    simp only [AlgHom.comp_apply, AlgHom.id_apply] at e
+    rwa [e] at hm
+  · rw [Ideal.span_le]
+    exact fun ℓ hℓ => hℓ.1
+  · rw [Ideal.map_le_iff_le_comap]
+    intro g hg
+    have : aeval (coordForm P) g = evalFree0 (P.bwd (rename Sum.inl g)) := by
+      rw [aeval_coordForm]; rfl
+    rw [Ideal.mem_comap]
+    erw [this]
+    exact evalFree0_mem (P.bwd_mem _ (Ideal.mem_map_of_mem _ hg))
+
+omit [Fintype σ] [DecidableEq σ] [Fintype Y] [DecidableEq Y] [Fintype F] [DecidableEq F] in
+/-- If no free coordinate appears in `bwd(y)`, then `bwd(y)` is the form of `y` on `σ`. -/
+theorem rename_coordForm (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
+    (I.map (rename Sum.inl)) (J.map (rename Sum.inl)))
+    (hL : ∀ x, Sum.elim wσ wS x TBasis.deg = 1) (hR : ∀ x, Sum.elim wY wF x TBasis.deg = 1)
+    [Fintype σ] [DecidableEq σ] {y : Y} (hy : ∀ s, freeCoeff P s (Sum.inl y) = 0) :
+    rename Sum.inl (coordForm P y) = P.bwd (X (Sum.inl y)) := by
+  have h := eq_rename_inl_of_coeff_inr (P.bwd_X_isHomogeneous hL hR (Sum.inl y)) hy
+  rw [coordForm, h, ← AlgHom.comp_apply (evalFree0 : MvPolynomial (σ ⊕ S) ℂ →ₐ[ℂ] _),
+    evalFree0_comp_rename, AlgHom.id_apply]
+
+/-- **The forms of the coordinates untouched by the free directions are independent modulo `I`.**
+If `c` vanishes off the coordinates `y` with no free coordinate in `bwd(y)` and `∑ c_y z_y ∈ I`,
+then `c = 0`. The image of `∑ c_y z_y` under `fwd` is `∑ c_y y`, a linear form in `J^e`. -/
+theorem coordForm_linearIndependent (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
+    (I.map (rename Sum.inl)) (J.map (rename Sum.inl)))
+    (hL : ∀ x, Sum.elim wσ wS x TBasis.deg = 1) (hR : ∀ x, Sum.elim wY wF x TBasis.deg = 1)
+    (y₀ : Y) (hJ : ∀ g ∈ J, g.IsHomogeneous 1 → g = 0) (c : Y → ℂ)
+    (hc : ∀ y, c y ≠ 0 → ∀ s, freeCoeff P s (Sum.inl y) = 0)
+    (hmem : ∑ y, C (c y) * coordForm P y ∈ I) : c = 0 := by
+  have hJe := noLinear_map_inl (β := F) y₀ J hJ
+  have hterm : ∀ y, C (c y) * rename Sum.inl (coordForm P y) =
+      C (c y) * P.bwd (X (Sum.inl y)) := by
+    intro y
+    by_cases h0 : c y = 0
+    · simp [h0]
+    · rw [rename_coordForm P hL hR (hc y h0)]
+  have h1 : P.bwd (∑ y, C (c y) * X (Sum.inl y)) ∈ I.map (rename Sum.inl) := by
+    have := Ideal.mem_map_of_mem (rename (Sum.inl : σ → σ ⊕ S)) hmem
+    simp only [map_sum, map_mul, rename_C] at this
+    simp only [map_sum, map_mul, algHom_C, algebraMap_eq]
+    simpa only [hterm] using this
+  have h2 := P.fwd_mem _ h1
+  rw [← AlgHom.comp_apply, P.fwd_comp_bwd hR hJe, AlgHom.id_apply] at h2
+  have h3 := hJe _ h2 (IsHomogeneous.sum _ _ _ fun y _ => isHomogeneous_C_mul_X _ _)
+  funext y
+  have := congrArg (coeff (Finsupp.single (Sum.inl y) 1)) h3
+  simpa [coeff_sum, coeff_C_mul, coeff_X, Finsupp.single_eq_single_iff] using this
+
+end Free
+
+end ConeCoords
+
+end
+
+end UnionCorr
