@@ -15,6 +15,34 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides whether the build and the kernel replay run. On a pull request they run only when it
+  # changes a Lean file, the Lake configuration, a script the build job runs or this workflow
+  # (`scripts/check_lean_changed.sh`). Pushes to `main` and manual runs always build, so the cache
+  # of `main` stays current.
+  changes:
+    name: Lean changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lean: ${{ steps.filter.outputs.lean }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Compare with the merge base
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            scripts/check_lean_changed.sh "$BASE_SHA" "$HEAD_SHA"
+          else
+            echo "lean=true" | tee -a "$GITHUB_OUTPUT"
+          fi
+
   audit:
     name: Audit (axioms, sorry inventory, local paths, layering, notes)
     runs-on: ubuntu-latest
@@ -42,6 +70,8 @@ jobs:
 
   build:
     name: Build and check
+    needs: changes
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -55,19 +85,49 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The whole `.lake` directory (about 4.3 GB) is cached, with the key that `lean-action` uses.
+      # Only runs on `main` save it (step after the build). GitHub keeps at most 10 GB of caches
+      # per repository, evicting the least recently used, and a pull request can read the caches
+      # of `main` but not those of another pull request. When pull requests saved their own
+      # caches, they evicted the cache of `main`, and the next pull request rebuilt the library
+      # from scratch (about two hours). A pull request now restores the latest build of `main`
+      # and compiles only the modules it changes and the modules that import them.
+      - name: Restore the latest build of main
+        id: lake-cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
       # `lake exe cache get`, `lake build`, then the axiom allowlist.
       # Kernel replay runs separately on these exact build products.
       # `sorryAx` is allowed because the library keeps cited and in-progress results as `sorry`;
       # `scripts/audit.sh` reports where. `native_decide` occurs only inside `example`s at the
       # time of writing, which add no declaration, so `Lean.ofReduceBool` is not allowed.
+      # GitHub-hosted runners for public repositories have four cores and 16 GB of memory, so
+      # Lake builds four modules at a time. Lower this if a build runs out of memory.
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         env:
-          LEAN_NUM_THREADS: "2"
+          LEAN_NUM_THREADS: "4"
         with:
           axiom-audit: "true"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound,sorryAx"
+          # The two cache steps around this one replace the cache of `lean-action`.
+          use-github-cache: "false"
           # Enable once the repository is public and has two stars.
           # check-reservoir-eligibility: "true"
+
+      # Saved before the checks below, as `lean-action` did, so that a failing sorry report or
+      # highlights check still keeps the build.
+      - name: Save the build of main
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          steps.lake-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .lake
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
 
       # The list of declarations with `sorry`, from the compiler's warnings (a cached `lake build`
       # replays them). `--strict` fails if a declaration has no docstring marker, so that no
@@ -146,17 +206,32 @@ jobs:
           python3 scripts/replay.py ${{ strategy.job-index }} ${{ strategy.job-total }}
 
   # The one check that the branch ruleset requires (`.github/rulesets/main.json`). It fails when
-  # any job above failed, was cancelled or was skipped, so a Lean compile error, a failed
-  # `leanchecker` or `axiom-audit`, a new axiom or a local path blocks the merge.
+  # the change detection or the audit did not succeed. When Lean-relevant files changed, it also
+  # fails unless the build and every replay job succeeded, so a Lean compile error, a failed
+  # `leanchecker` or `axiom-audit`, a new axiom or a local path blocks the merge. Otherwise the
+  # build and the replay must have been skipped.
   ci-passed:
     name: CI passed
     if: always()
-    needs: [audit, build, replay]
+    needs: [changes, audit, build, replay]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every job to have succeeded
+      - name: Require every job that had to run to have succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          LEAN: ${{ needs.changes.outputs.lean }}
+          AUDIT: ${{ needs.audit.result }}
+          BUILD: ${{ needs.build.result }}
+          REPLAY: ${{ needs.replay.result }}
         run: |
-          echo "audit: ${{ needs.audit.result }}, build: ${{ needs.build.result }}, replay: ${{ needs.replay.result }}"
-          test "${{ needs.audit.result }}" = success
-          test "${{ needs.build.result }}" = success
-          test "${{ needs.replay.result }}" = success
+          echo "changes: $CHANGES (lean=$LEAN), audit: $AUDIT, build: $BUILD, replay: $REPLAY"
+          test "$CHANGES" = success
+          test "$AUDIT" = success
+          if [ "$LEAN" = true ]; then
+            test "$BUILD" = success
+            test "$REPLAY" = success
+          else
+            test "$LEAN" = false
+            test "$BUILD" = skipped
+            test "$REPLAY" = skipped
+          fi
