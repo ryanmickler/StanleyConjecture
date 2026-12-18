@@ -3,8 +3,7 @@ import StanleyConj.Hook21BddChoice
 /-!
 # Integral lifts of rational cone coordinates
 
-We use the simultaneous minima from §4 of our `notes/hook_family/hook_family_nonnegativity.md`,
-commit `2407701`, to implement the integrality argument of §6.
+We use the simultaneous minima from §4 of our `notes/hook_family/hook_family_nonnegativity.md`, to implement the integrality argument of §6.
 The common total and the projection determine the entire balanced
 vector. Any integral linear functional on that vector is consequently
 the same rational combination of its values on the full generators.

@@ -6,8 +6,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Endpoint and pivot cancellation for the hook path
 
-We prove the coefficient calculation in `notes/hook_family/hook_family_nonnegativity.md`,
-commit `888bde9`, §3, (8)–(9) and the subsequent pivot correction.
+We prove the coefficient calculation in `notes/hook_family/hook_family_nonnegativity.md`, §3, (8)–(9) and the subsequent pivot correction.
 For a fixed path and fixed `β` we index the coefficients by `τ^(-δ)`.
 Multiplying by `1-τ` is then a finite difference. No assertion about
 convergence or the constant term of the residue sum is needed here.

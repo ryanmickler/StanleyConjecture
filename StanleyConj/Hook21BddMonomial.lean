@@ -5,7 +5,7 @@ import StanleyConj.Hook21BddSupportSpace
 /-!
 # Physical exponents of the lattice lifts
 
-Section 6 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, uses the
+Section 6 of our `notes/hook_family/hook_family_nonnegativity.md`, uses the
 same Laurent monomial in the demand coordinates and the cone coordinates.
 We identify its two exponents over the integers in the former coordinates
 and over the rationals in the latter. All labels are kept distinct, even

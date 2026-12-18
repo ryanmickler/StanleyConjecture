@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddCells
 /-!
 # Successive differences on half-open cones
 
-For §6 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, after
+For §6 of our `notes/hook_family/hook_family_nonnegativity.md`, after
 differences in directions `S` the remaining points have no predecessor
 in those directions. A difference in one further direction imposes
 the corresponding condition and leaves the earlier ones unchanged.

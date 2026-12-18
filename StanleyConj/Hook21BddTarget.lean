@@ -26,7 +26,7 @@ Our proof splits by Schur multiplicity.
   nonnegative after clearing the denominators. This part uses no admissions.
 
 The calculations are in `notes/hook_family/double_pieri.md`, §§2–4, and
-`notes/hook_family/hook_family_nonnegativity.md`, §§2–6, at `48dbb74`.
+`notes/hook_family/hook_family_nonnegativity.md`, §§2–6.
 -/
 
 open SymFun

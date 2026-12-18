@@ -12,7 +12,7 @@ uses the signed multidegree for this case instead.
 
 See Stanley, *Some combinatorial properties of Jack symmetric functions*, Adv.
 Math. 77 (1989), [Conjecture 8.3, p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
-and `notes/hook_family/examples.md`, “Proof status and reading order” at `cbac109`.
+and `notes/hook_family/examples.md`, “Proof status and reading order”.
 -/
 
 noncomputable section

@@ -3,8 +3,7 @@ import StanleyConj.Hook21BddFiber
 /-!
 # Edge differences on the full demand lattice
 
-For the comparison in §3 of our `notes/hook_family/hook_family_nonnegativity.md`, commit
-`2407701`, one coordinate on each side of the path changes when we
+For the comparison in §3 of our `notes/hook_family/hook_family_nonnegativity.md`, one coordinate on each side of the path changes when we
 use an edge. We read demands in path order and prove that the lattice
 differences are exactly those of `Path.clearEdges`. We also relate the
 ordinary shifts to shifts weighted by the physical characters.

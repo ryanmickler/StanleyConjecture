@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddEndpoint
 /-!
 # The full-path generating function and the endpoint differences
 
-We prove equation (6) of our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `888bde9`,
+We prove equation (6) of our `notes/hook_family/hook_family_nonnegativity.md`, §3,
 coefficientwise after clearing its denominator. The coefficient at demands
 `p` is `β ^ optimum p`. At the first vertex we apply the two factors
 `1 - 1/w₀` and `1 - β w₀ w₁`. Their product gives zero unless the demand

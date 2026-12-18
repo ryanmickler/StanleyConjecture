@@ -10,8 +10,7 @@ import Mathlib.Data.Set.Finite.Lemmas
 /-!
 # Choosing a unique minimizing representation
 
-For the subdivision in §5 of our `notes/hook_family/hook_family_nonnegativity.md`, commit
-`2407701`, we compare rational coefficients by two linear forms and
+For the subdivision in §5 of our `notes/hook_family/hook_family_nonnegativity.md`, we compare rational coefficients by two linear forms and
 then by the coefficients themselves in a fixed order. The first form
 will be twice the first cost plus the second cost. Its minimum detects
 both minima because the same representation attains them. The second

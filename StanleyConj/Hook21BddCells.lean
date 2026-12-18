@@ -5,8 +5,7 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 /-!
 # Half-open assignment to minimizing supports
 
-We prove the displacement rule of §6 of our `notes/hook_family/hook_family_nonnegativity.md`,
-commit `2407701`, using rational coefficients only. Instead of moving
+We prove the displacement rule of §6 of our `notes/hook_family/hook_family_nonnegativity.md`, using rational coefficients only. Instead of moving
 `r` by a small multiple of `b`, consider `t • r + b` for large rational
 `t`. Some minimizing support occurs for arbitrarily large `t`. On
 that support the coefficients are affine in `t`, so their signs

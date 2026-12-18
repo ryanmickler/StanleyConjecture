@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddProject
 /-!
 # Equal totals as a projection of the two demand vectors
 
-In the comparison of our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `2407701`,
+In the comparison of our `notes/hook_family/hook_family_nonnegativity.md`, §3,
 the constant term selects equal totals on the two sides. We prove that
 the weighted vertex array has finite support on every such fiber and
 that summing it over the fiber gives the marked product coefficient.

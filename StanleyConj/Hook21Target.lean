@@ -40,7 +40,8 @@ Littlewood–Richardson coefficient. A vertical strip has `k+2` boxes.
 **Sources.** R. P. Stanley, *Some combinatorial properties of Jack symmetric
 functions*, Adv. Math. 77 (1989), [Conjecture 8.3, p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35),
 states the conjecture for all triples. The hook proof is ours, as recorded
-in the modules above at `48dbb74` and in `staircase.tex`, Lemma 3.5 for `c_T = 1`.
+in `Hook21Pieri`, `Hook21Zero`, `Hook21TwoCol` and `Hook21Domino` and in `staircase.tex`,
+Lemma 3.5 for `c_T = 1`.
 -/
 
 open YoungDiagram SymFun
@@ -87,10 +88,12 @@ theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples
       exact NatPoly.zero
 
 /-- **Stanley's Conjecture 8.3 for `ν = (2, 1^k)`.** For every monic Jack family and all
-`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This is the constant
-term in `γ` of the normalized Macdonald coefficient. The independent Jack proof uses the
-admissions listed in `ZetaTarget` for vertical strips in at least three columns. The other
-four cases use double Pieri without admissions. -/
+`μ, λ, k`, the integral pairing `⟨J_μ J_ν, J_λ⟩_α` belongs to `ℕ[α]`. This proof uses the
+signed multidegree of the window and the admissions listed in `ZetaTarget` for vertical
+strips in at least three columns. The other four cases use double Pieri without admissions.
+The pairing is also the constant term in `γ` of the normalized Macdonald coefficient, and
+`stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri` (`Hook21Combined`)
+proves the same statement through that constant term without admissions. -/
 theorem stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds :
     stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k :=
   stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_l_shaped_triples

@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddFan
 /-!
 # The character formula for the hook window
 
-We specialize `notes/hook_family/hook_family_nonnegativity.md`, commit `888bde9`, §2, (1)–(3),
+We specialize `notes/hook_family/hook_family_nonnegativity.md`, §2, (1)–(3),
 to the physical dictionary. We replace the missing square corner by the
 pivot in the index set itself. With `m+1` columns the denominator product
 has `(m+1)² + 2m + 1` factors and the ordinary sign is `(-1)^m`.
@@ -204,7 +204,7 @@ a finite rational expansion. The support of each term has `2m` labels,
 exactly `m` of them inverted. These counts concern the denominator. The
 `(m+1)²+1` complementary labels become the normalized window hooks.
 `HookFan.WindowExpansion_holds` in `Hook21BddTarget` proves this claim
-using §§3–6 of `notes/hook_family/hook_family_nonnegativity.md` at `48dbb74`. -/
+using §§3–6 of `notes/hook_family/hook_family_nonnegativity.md`. -/
 def WindowExpansion : Prop :=
   ∀ (μ lam : YoungDiagram) (k m : ℕ) (hn : (KTT.stripCols μ lam).card = m + 1),
     LShaped μ lam k → Nonempty (ConeSum m (physicalLabel hn k) (pathSeries hn k))
