@@ -3,6 +3,7 @@ import StanleyConj.Hook21MacKChain
 import StanleyConj.UnionMacEquivariantCone
 import StanleyConj.ZetaCore
 import StanleyConj.Hook21CoreObserver
+import StanleyConj.Hook21Pieri
 
 /-!
 # The chain of tangent-cone isomorphisms at the core
@@ -154,7 +155,7 @@ theorem coreChain (m : ℕ)
   let μ := stair (m + 2)
   let ν := hook21 (m + 1)
   let lam := stair (m + 3)
-  have hsizeν : lam.size = μ.size + ν.size := by rw [hook21_size]; exact hsize
+  have hsizeν : lam.size = μ.size + ν.size := by rw [Hook21.hook21_size_eq]; exact hsize
   have hcard : Fintype.card (Window.Skew μ lam) = m + 1 + 2 := by
     rw [Fintype.card_coe, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hs.1)]
     show (stair (m + 3)).size - (stair (m + 2)).size = m + 1 + 2
@@ -264,7 +265,7 @@ theorem coreChain (m : ℕ)
   rw [hext] at hbalM
   have h := congrArg (Multiset.map addDeg) hbalM
   simp only [Multiset.map_add, Multiset.map_map, addDeg_comp] at h
-  rw [← hYT, univ_map_sum_elim, univ_map_sum_elim]
+  rw [← hYT, TSProof.univ_val_map_sumElim, TSProof.univ_val_map_sumElim]
   refine h.trans ?_
   abel
 end
