@@ -56,18 +56,6 @@ private theorem coreLam_image (h0 : 0 < n) :
       simp [coreRow, ei, ej]
     · exact Or.inl ⟨i, j, hj, hi, by simp [coreRow, hi]⟩
 
-/-- All boxes indexed by the weak lower triangle belong to `λ`. -/
-theorem coreLam_subset (hs : KTT.IsVerticalStrip μ lam) (h0 : 0 < n) :
-    coreLam μ lam hn ⊆ lam.cells := by
-  rw [coreLam_image hn h0]
-  intro c hc
-  obtain ⟨⟨i, j⟩, hp, rfl⟩ := Finset.mem_image.mp hc
-  have hj : j ≤ i := (Finset.mem_filter.mp hp).2
-  obtain ⟨ha, hb⟩ := coreRow_bounds hn i
-  have hr := (Hook21Mac.rowLen_of_comp hn hs ha hb).2
-  rw [mem_cells, mem_iff_lt_rowLen, hr]
-  exact Nat.lt_succ_of_le ((compCol_strictMono μ lam hn).monotone hj)
-
 /-- The input and output cores index complementary triangles of the square
 of active columns. In particular their combined cardinality is `n²`. -/
 theorem card_cores (hs : KTT.IsVerticalStrip μ lam) (h0 : 0 < n) :
@@ -126,7 +114,7 @@ theorem exteriorObserverCount_add_window (hL : LShaped μ lam k) :
   have h3 := hL.2.2
   rw [hn] at h3
   have hμ := coreMu_subset hn hL.1
-  have hout := coreLam_subset hn hL.1 (by omega)
+  have hout := Table.coreLam_subset hn hL.1 (by omega)
   have ha := Finset.card_le_card hμ
   have hb := Finset.card_le_card hout
   have hc := card_cores hn hL.1 (by omega)

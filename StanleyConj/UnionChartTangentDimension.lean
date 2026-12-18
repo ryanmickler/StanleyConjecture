@@ -127,9 +127,9 @@ private theorem tangent_pair_mem_ker (z : ChartVar μ → ℂ) (v : tanAt (chart
     split_ifs <;> first | exact eval_X _ _ | simp
   have ht (d : Dir) (i j : Cell μ) : derivAt z (genMat μ d i j) v.val = tanMat μ d v.val i j := by
     by_cases hn : step d j.1 ∉ μ.cells
-    · simp only [genMat, mulMat, dif_pos hn, WGA.Tangent.tanMat_apply]
+    · simp only [genMat, mulMat, dif_pos hn, WGA.tanMat_apply]
       exact derivAt_coordinate z v.val (⟨(d,i,j), hn⟩ : ChartVar μ)
-    · simp only [genMat, mulMat, dif_neg hn, WGA.Tangent.tanMat_apply]
+    · simp only [genMat, mulMat, dif_neg hn, WGA.tanMat_apply]
       split_ifs <;> simp [derivAt_apply]
   change commutatorDifferential z _ = 0
   ext i j

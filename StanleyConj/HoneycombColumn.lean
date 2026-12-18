@@ -185,7 +185,7 @@ theorem xRow_column {i : ℕ} (h : ρ.rowLen i - ρ.rowLen (i+l) ≤ a) (j : ℕ
       omega
     rw [xRow, dif_pos ⟨hi,by omega⟩]
     simp only [LinearMap.coe_mk, AddHom.coe_mk]
-    rw [Tangent.tanMat_apply, dif_pos hn]
+    rw [WGA.tanMat_apply, dif_pos hn]
     simp only [column, moved, step]
     grind
   · rw [xRow, dif_neg (by omega), if_neg (by omega)]

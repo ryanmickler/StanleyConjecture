@@ -1,6 +1,7 @@
 import StanleyConj.GeoPLemmas
 import StanleyConj.GeoNLemmas
 import StanleyConj.GeoZeroLocus
+import StanleyConj.GeoDimsMinus
 
 /-!
 # Lemma `geo:lem:dims`, positive part
@@ -73,25 +74,6 @@ theorem extZero_mem_zeroLocus [Fintype σ] [DecidableEq σ] (pos : σ → Bool)
   exact hy _ (Ideal.mem_map_of_mem _ hp)
 
 end Split
-
-/-! ### Points in the image of a map to a ring with a map to `ℂ` -/
-
-/-- If `ev ∘ φ` sends `X c` to `z c` for every coordinate `c`, then `z` lies in the zero set of
-`ker φ`. -/
-theorem mem_zeroLocus_ker {σ S : Type*} [CommRing S] [Algebra ℂ S]
-    (φ : MvPolynomial σ ℂ →ₐ[ℂ] S) (ev : S →+* ℂ) (hev : ∀ a : ℂ, ev (algebraMap ℂ S a) = a)
-    (z : σ → ℂ) (hz : ∀ c, ev (φ (X c)) = z c) : z ∈ zeroLocus ℂ (RingHom.ker φ) := by
-  have key : ev.comp (φ : MvPolynomial σ ℂ →+* S) = eval z := by
-    apply MvPolynomial.ringHom_ext
-    · intro a
-      simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe, eval_C]
-      rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes, hev]
-    · intro c
-      simp [hz]
-  intro p hp
-  rw [aeval_eq_eval, ← key]
-  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
-  rw [RingHom.mem_ker.mp hp, map_zero]
 
 /-! ### The parameters -/
 
@@ -228,7 +210,7 @@ theorem mem_zeroLocus_ker_phiS (o : Option (Fin n × Fin n)) (t : Par n → ℂ)
     rw [map_mul, map_one, hev1] at h1
     simp only [gPar, eval_X, tC, Equiv.symm_apply_apply] at h1
     exact eq_inv_of_mul_eq_one_right h1
-  apply mem_zeroLocus_ker (phiS o) ev
+  apply DimsMinus.mem_zeroLocus_ker (phiS o) ev
   · intro a
     rw [IsScalarTower.algebraMap_apply ℂ (MvPolynomial (Fin (n.choose 2 + 1)) ℂ) (LocP n), hev1]
     simp

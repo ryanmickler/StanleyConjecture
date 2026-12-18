@@ -300,7 +300,7 @@ theorem classStrip_of (hW : WGA.WindowGermTCw) (hM : KTT.HookModel) (hS : SchurT
   intro μ lam k n hn hL
   obtain ⟨hs, hsize, h3⟩ := id hL
   have hn3 : 3 ≤ n := hn ▸ h3
-  have hsizeν : lam.size = μ.size + (hook21 k).size := by rw [hook21_size]; exact hsize
+  have hsizeν : lam.size = μ.size + (hook21 k).size := by rw [Hook21.hook21_size_eq]; exact hsize
   have hcard : Fintype.card (Window.Skew μ lam) = k + 2 := by
     rw [Fintype.card_coe, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hs.1)]
     show lam.size - μ.size = k + 2

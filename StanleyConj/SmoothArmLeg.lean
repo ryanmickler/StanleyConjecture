@@ -146,7 +146,7 @@ private theorem triplePolynomial_eq_prod {P : YoungDiagram → SymFun QQt}
   unfold triplePolynomial
   have hpoly : Function.invFun f (f H) = H :=
     Function.leftInverse_invFun (IsFractionRing.injective _ _) H
-  simp only [gramP_eq hP, ← macPair_eq_mul, hlift]
+  simp only [gramP_eq hP, ← JackLimit.macPair_eq_mul, hlift]
   rw [hpoly]
   simp only [H, map_prod, map_factor, MvPolynomial.aeval_X]
   refine Finset.prod_congr rfl fun b _ => ?_

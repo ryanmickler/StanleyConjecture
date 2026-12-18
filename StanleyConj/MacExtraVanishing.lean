@@ -224,9 +224,10 @@ theorem eval_Xi_bar {q t : K} (hg : Generic q t) {lam : Fin (n + 1) → ℕ}
   rw [eval_mul, eval_X, map_add, hY, add_zero] at h
   rw [← h, inv_mul_cancel_left₀ (bar_ne_zero hg lam a)]
 
-/-- On `𝒫_λ`, `Σ_i Ξ_i` is multiplication by `Σ_i λ̄_i^{-1}` (Knop, Corollary 3.8 for `p = e_1`).
-The same statement and proof as `KnopTopPart.sum_Xi_of_mem_orbitSpace`, repeated here so that this
-file imports only `KnopInterp.lean`. -/
+/-- For generic `q`, `t` and a partition `λ`: on Knop's space `𝒫_λ` (`orbitSpace`, the polynomials
+of degree at most `|λ|` that vanish at `μ̄` for every `μ ∉ Wλ` with `|μ| ≤ |λ|`), `Σ_i Ξ_i` is
+multiplication by `Σ_i λ̄_i^{-1}` (Knop, Corollary 3.8 for `p = e_1`). `KnopTopPart.lean` uses
+this lemma too. -/
 theorem sum_Xi_of_mem_orbitSpace' {q t : K} (hg : Generic q t) {lam : Fin (n + 1) → ℕ}
     (hl : Antitone lam) {f : MvPolynomial (Fin (n + 1)) K} (hf : f ∈ orbitSpace q t lam) :
     ∑ a, Xi q t n a f = (∑ a, (bar q t lam a)⁻¹) • f := by
