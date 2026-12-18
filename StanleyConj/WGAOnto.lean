@@ -1,4 +1,5 @@
 import StanleyConj.WGAGraded
+import StanleyConj.WGAAux
 
 /-!
 # Proposition 3.2 of the algebraic window germ note: `Λ` maps `T ⊕ Nm_PQ` onto `𝔈`
@@ -133,18 +134,6 @@ theorem mul_col_zero {α β γ : Type*} [Fintype β] (M : Matrix α β ℂ) (N :
   rw [Matrix.mul_apply]
   exact Finset.sum_eq_zero fun j _ => by rw [h j, mul_zero]
 
-/-- The matrices `X_1 = X_μ(0)` and `Y_1 = Y_μ(0)` of the monomial point of the chart of `μ`
-commute: `X_1 Y_1 = Y_1 X_1`. -/
-theorem mat0_comm (μ : YoungDiagram) : mat0 μ .x * mat0 μ .y = mat0 μ .y * mat0 μ .x := by
-  ext k c
-  rw [mat0_eq, mat0_eq, shift_mul_shift, shift_mul_shift]
-  refine if_congr ?_ rfl rfl
-  constructor
-  · rintro ⟨_, hk⟩
-    exact ⟨mem_of_step μ .y (by rw [← step_comm, ← hk]; exact k.2), hk⟩
-  · rintro ⟨_, hk⟩
-    exact ⟨mem_of_step μ .x (by rw [step_comm, ← hk]; exact k.2), hk⟩
-
 /-- A cell `step d c` with `c ∉ μ` and `step e (step d c) ∈ λ` is a cell of `λ/μ`. -/
 theorem skew_step_mem (μ lam : YoungDiagram) (d e : Dir) {c : ℕ × ℕ} (hc : c ∉ μ.cells)
     (h : step e (step d c) ∈ lam.cells) : step d c ∈ lam.cells \ μ.cells :=
@@ -184,11 +173,6 @@ theorem ptRel (μ lam : YoungDiagram) :
     simp [h, h']
 
 /-! ## The image of `Λ` lies in `𝔈` -/
-
-/-- The entry `(i, c)` of `tanMat μ d z` (the matrix `a` of the tangent vector `z` of `𝔸_μ` for
-`.x`, `b` for `.y`) is the coordinate `z^d_{i,c}` when `step d c ∉ B_μ`, and `0` otherwise. -/
-theorem tanMat_apply (μ : YoungDiagram) (d : Dir) (z : ChartVar μ → ℂ) (b c : Cell μ) :
-    tanMat μ d z b c = if h : step d c.1 ∉ μ.cells then z ⟨(d, b, c), h⟩ else 0 := rfl
 
 theorem pqMat_apply (μ lam : YoungDiagram) (d : Dir) (z : PQVar μ lam → ℂ) (k : Skew μ lam)
     (c : Cell μ) :

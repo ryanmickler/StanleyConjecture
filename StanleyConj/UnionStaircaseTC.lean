@@ -7,6 +7,7 @@ import StanleyConj.UnionYnFacts
 import StanleyConj.UnionStairWeights
 import StanleyConj.GenTangentCone
 import StanleyConj.TangentSpaceProof
+import StanleyConj.Hook21Pieri
 
 /-!
 # The tangent cone of `𝔏` at the staircase triples
@@ -604,13 +605,6 @@ theorem stair_size (n : ℕ) : (stair n).size = ∑ i ∈ Finset.range n, (n - i
     omega
   rw [this, Finset.card_range]
 
-/-- The partition `(2, 1^k)` has size `k + 2`. -/
-theorem hook21_size (k : ℕ) : (hook21 k).size = k + 2 := by
-  unfold YoungDiagram.size hook21
-  simp only
-  rw [Finset.card_filter, Finset.sum_product, Finset.sum_range_succ']
-  simp [Finset.sum_range_succ]
-
 /-- `|δ_{m+1}| = |δ_m| + m + 1`. -/
 theorem stair_size_succ (m : ℕ) : (stair (m + 1)).size = (stair m).size + (m + 1) := by
   rw [stair_size, stair_size, Finset.sum_range_succ']
@@ -619,7 +613,7 @@ theorem stair_size_succ (m : ℕ) : (stair (m + 1)).size = (stair m).size + (m +
 theorem stair_size_eq (n : ℕ) (hn : 2 ≤ n) :
     (stair n).size = (stair (n - 1)).size + (hook21 (n - 2)).size := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  rw [stair_size_succ, hook21_size, Nat.add_sub_cancel]
+  rw [stair_size_succ, Hook21.hook21_size_eq, Nat.add_sub_cancel]
   congr 1
   omega
 

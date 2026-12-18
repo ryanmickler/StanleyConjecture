@@ -36,7 +36,7 @@ namespace Hook21Mac
 open Zeta
 
 open Hook21.TwoColAux (eraseCell mem_eraseCell rowLen_eraseCell colLen_eraseCell
-  eraseCell_le colLen_le rowLen_le rowLen_eq_of_iff colLen_eq_of_iff)
+  eraseCell_le colLen_le rowLen_eq_of_iff colLen_eq_of_iff)
 
 variable {μ lam : YoungDiagram} {n : ℕ} (hn : (KTT.stripCols μ lam).card = n)
 
@@ -77,7 +77,7 @@ theorem stripRow_iff (r : ℕ) :
 theorem rowLen_eq_of_not_stripRow (hs : KTT.IsVerticalStrip μ lam) {r : ℕ}
     (hr : ¬ stripRow μ lam r) : μ.rowLen r = lam.rowLen r := by
   unfold stripRow at hr
-  have := rowLen_le hs.1 r
+  have := EnumerativeCombinatorics.rowLen_le_rowLen_of_le hs.1 r
   omega
 
 theorem image_compCol : Finset.univ.image (compCol μ lam hn) = KTT.stripCols μ lam := by
@@ -181,7 +181,8 @@ theorem rho_mem {k : ℕ} (hsz : lam.size = μ.size + (k + 2)) (j : Fin n) :
     rho hn hs j ∈ vStrips μ (k + 1) ∧ lam ∈ vStrips (rho hn hs j) 1 := by
   have hsr := size_rho hn hs j
   simp only [vStrips, Finset.mem_filter, PairForm.mem_partitionsOf]
-  refine ⟨⟨by omega, le_rho hn hs j, fun i => (rowLen_le (rho_le hn hs j) i).trans (hs.2 i)⟩,
+  refine ⟨⟨by omega, le_rho hn hs j, fun i =>
+      (EnumerativeCombinatorics.rowLen_le_rowLen_of_le (rho_le hn hs j) i).trans (hs.2 i)⟩,
     ⟨by omega, rho_le hn hs j, fun i => ?_⟩⟩
   rw [rho_rowLen]
   split_ifs with hi

@@ -59,42 +59,20 @@ def bB (a l : ℕ) : RatFunc ℚ :=
   ((l : RatFunc ℚ) + 1 + (a : RatFunc ℚ) * jackAlpha) /
     ((l : RatFunc ℚ) + ((a : RatFunc ℚ) + 1) * jackAlpha)
 
-/-- `a + b α ≠ 0` in `ℚ(α)` for natural numbers `a`, `b`, not both `0`. -/
-theorem lin_ne_zero (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0) :
-    ((a : RatFunc ℚ) + (b : RatFunc ℚ) * jackAlpha) ≠ 0 := by
-  have e : ((a : RatFunc ℚ) + (b : RatFunc ℚ) * jackAlpha) =
-      algebraMap (Polynomial ℚ) (RatFunc ℚ)
-        ((a : Polynomial ℚ) + (b : Polynomial ℚ) * Polynomial.X) := by
-    simp [RatFunc.algebraMap_X]
-  rw [e]
-  intro h0
-  have h1 := (map_eq_zero_iff _ (RatFunc.algebraMap_injective ℚ)).1 h0
-  have c0 := congrArg (Polynomial.coeff · 0) h1
-  have c1 := congrArg (Polynomial.coeff · 1) h1
-  simp at c0 c1
-  omega
-
 theorem bB_num_ne_zero (a l : ℕ) :
     ((l : RatFunc ℚ) + 1 + (a : RatFunc ℚ) * jackAlpha) ≠ 0 := by
-  have h := lin_ne_zero (l + 1) a (Or.inl (Nat.succ_ne_zero _))
+  have h := natCast_add_natCast_mul_alpha_ne_zero (l + 1) a (Or.inl (Nat.succ_ne_zero _))
   push_cast at h
   exact h
 
 theorem bB_den_ne_zero (a l : ℕ) :
     ((l : RatFunc ℚ) + ((a : RatFunc ℚ) + 1) * jackAlpha) ≠ 0 := by
-  have h := lin_ne_zero l (a + 1) (Or.inr (Nat.succ_ne_zero _))
+  have h := natCast_add_natCast_mul_alpha_ne_zero l (a + 1) (Or.inr (Nat.succ_ne_zero _))
   push_cast at h
   exact h
 
 theorem bB_ne_zero (a l : ℕ) : bB a l ≠ 0 :=
   div_ne_zero (bB_num_ne_zero a l) (bB_den_ne_zero a l)
-
-/-- If `σ ⊆ τ`, then every row of `σ` is at most as long as the same row of `τ`. -/
-theorem rowLen_le {σ τ : YoungDiagram} (h : σ ≤ τ) (i : ℕ) : σ.rowLen i ≤ τ.rowLen i := by
-  by_contra hlt
-  push_neg at hlt
-  have h2 := mem_iff_lt_rowLen.1 (h (mem_iff_lt_rowLen.2 hlt))
-  omega
 
 /-- If `σ ⊆ τ`, then every column of `σ` is at most as long as the same column of `τ`. -/
 theorem colLen_le {σ τ : YoungDiagram} (h : σ ≤ τ) (j : ℕ) : σ.colLen j ≤ τ.colLen j := by
@@ -121,34 +99,6 @@ theorem colLen_eq_of_iff {σ : YoungDiagram} {j x : ℕ} (h : ∀ i, (i, j) ∈ 
   · exact heq
   · exact absurd ((h _).1 (mem_iff_lt_colLen.2 hgt)) (lt_irrefl _)
 
-/-- Row `i` contains a cell of `τ` outside `σ` if and only if row `i` of `σ` is shorter than row `i`
-of `τ`. -/
-theorem rowMeets_iff {σ τ : YoungDiagram} (i : ℕ) :
-    (∃ c ∈ τ.cells, c ∉ σ.cells ∧ c.1 = i) ↔ σ.rowLen i < τ.rowLen i := by
-  constructor
-  · rintro ⟨⟨i', j⟩, hc, hcσ, hci⟩
-    simp only at hci
-    subst hci
-    rw [mem_cells, mem_iff_lt_rowLen] at hc hcσ
-    omega
-  · intro hlt
-    exact ⟨(i, σ.rowLen i), mem_iff_lt_rowLen.2 hlt,
-      fun hm => lt_irrefl _ (mem_iff_lt_rowLen.1 hm), rfl⟩
-
-/-- Column `j` contains a cell of `τ` outside `σ` if and only if column `j` of `σ` is shorter than
-column `j` of `τ`. -/
-theorem colMeets_iff {σ τ : YoungDiagram} (j : ℕ) :
-    (∃ c ∈ τ.cells, c ∉ σ.cells ∧ c.2 = j) ↔ σ.colLen j < τ.colLen j := by
-  constructor
-  · rintro ⟨⟨i, j'⟩, hc, hcσ, hcj⟩
-    simp only at hcj
-    subst hcj
-    rw [mem_cells, mem_iff_lt_colLen] at hc hcσ
-    omega
-  · intro hlt
-    exact ⟨(σ.colLen j, j), mem_iff_lt_colLen.2 hlt,
-      fun hm => lt_irrefl _ (mem_iff_lt_colLen.1 hm), rfl⟩
-
 /-- For `σ ⊆ τ`, the cell `(i, j)` lies in `C_{τ/σ} - R_{τ/σ}` (`colNotRow`) if and only if it lies
 in `τ`, column `j` of `σ` is shorter than column `j` of `τ`, and row `i` has the same length in `σ`
 and in `τ`. -/
@@ -157,7 +107,7 @@ theorem mem_colNotRow {σ τ : YoungDiagram} (_h : σ ≤ τ) (i j : ℕ) :
       j < τ.rowLen i ∧ σ.colLen j < τ.colLen j ∧ ¬ σ.rowLen i < τ.rowLen i := by
   unfold colNotRow
   simp only [Finset.mem_filter]
-  rw [rowMeets_iff, colMeets_iff, mem_cells, mem_iff_lt_rowLen]
+  rw [Jack613Aux.rowMeets_iff, Jack613Aux.colMeets_iff, mem_cells, mem_iff_lt_rowLen]
 
 theorem jackBox_eq (σ : YoungDiagram) (i j : ℕ) :
     jackBox jackAlpha σ (i, j) =
@@ -218,7 +168,7 @@ theorem vPieri_eq_twoCols {σ τ : YoungDiagram} (h : σ ≤ τ) {j₀ j₁ N₀
   have hsub : colNotRow σ τ ⊆ Finset.range N₀ ×ˢ {j₀} ∪ Finset.range N₁ ×ˢ {j₁} := by
     rintro ⟨i, j⟩ hs
     have hs' := (mem_colNotRow h i j).1 hs
-    obtain ⟨c, hc, hcσ, hcj⟩ := (colMeets_iff j).2 hs'.2.1
+    obtain ⟨c, hc, hcσ, hcj⟩ := (Jack613Aux.colMeets_iff j).2 hs'.2.1
     have hi : i < τ.colLen j := mem_iff_lt_colLen.1 (mem_iff_lt_rowLen.2 hs'.1)
     simp only [Finset.mem_union, Finset.mem_product, Finset.mem_range, Finset.mem_singleton]
     rcases hcol c hc hcσ with h0 | h0
@@ -244,15 +194,6 @@ theorem vPieri_eq_twoCols {σ τ : YoungDiagram} (h : σ ≤ τ) {j₀ j₁ N₀
     _ = _ := by
         rw [Finset.prod_union hdisj, Finset.prod_product, Finset.prod_product]
         simp only [Finset.prod_singleton]
-
-/-- `∏_{a ≤ i < b} g(i) / g(i + 1) = g(a) / g(b)`. -/
-theorem prod_Ico_div_succ (g : ℕ → RatFunc ℚ) (hg : ∀ i, g i ≠ 0) {a b : ℕ} (hab : a ≤ b) :
-    ∏ i ∈ Finset.Ico a b, g i / g (i + 1) = g a / g b := by
-  induction b, hab using Nat.le_induction with
-  | base => simp [div_self (hg a)]
-  | succ n hn ih =>
-    rw [Finset.prod_Ico_succ_top hn, ih, div_mul_div_comm, mul_comm (g a),
-      mul_div_mul_left _ _ (hg n)]
 
 /-! ### Removing a corner -/
 
@@ -353,9 +294,9 @@ theorem setup_of {μ lam : YoungDiagram} {k : ℕ} (hv : lam ∈ vStrips μ (k +
     have : c.2 ∈ KTT.stripCols μ lam := (hmem _).2 ⟨c, hc1, hc2, rfl⟩
     rw [hc] at this
     simpa using this
-  · rw [← colMeets_iff, ← hmem, hc]
+  · rw [← Jack613Aux.colMeets_iff, ← hmem, hc]
     simp
-  · rw [← colMeets_iff, ← hmem, hc]
+  · rw [← Jack613Aux.colMeets_iff, ← hmem, hc]
     simp
 
 namespace Setup
@@ -411,7 +352,7 @@ theorem row₀ {i : ℕ} (hi1 : μ.colLen j₀ ≤ i) (hi2 : i < lam.colLen j₀
 
 theorem row_other {i : ℕ} (h₀ : ¬ (μ.colLen j₀ ≤ i ∧ i < lam.colLen j₀))
     (h₁ : ¬ (μ.colLen j₁ ≤ i ∧ i < lam.colLen j₁)) : μ.rowLen i = lam.rowLen i := by
-  have hle := rowLen_le S.le i
+  have hle := EnumerativeCombinatorics.rowLen_le_rowLen_of_le S.le i
   by_contra hne
   have hlt : μ.rowLen i < lam.rowLen i := lt_of_le_of_ne hle hne
   have hc1 : (i, μ.rowLen i) ∈ lam := mem_iff_lt_rowLen.2 hlt
@@ -591,7 +532,8 @@ theorem rho₀_mem {k : ℕ} (hsz : lam.size = μ.size + (k + 2)) :
     S.rho₀ ∈ vStrips μ (k + 1) ∧ lam ∈ vStrips S.rho₀ 1 := by
   have hs := S.size_rho₀
   simp only [vStrips, Finset.mem_filter, PairForm.mem_partitionsOf]
-  refine ⟨⟨by omega, S.le_rho₀, fun i => (rowLen_le S.rho₀_le i).trans (S.row i)⟩,
+  refine ⟨⟨by omega, S.le_rho₀,
+    fun i => (EnumerativeCombinatorics.rowLen_le_rowLen_of_le S.rho₀_le i).trans (S.row i)⟩,
     ⟨by omega, S.rho₀_le, fun i => ?_⟩⟩
   rw [S.rho₀_rowLen]
   split_ifs with hi
@@ -603,7 +545,8 @@ theorem rho₁_mem {k : ℕ} (hsz : lam.size = μ.size + (k + 2)) :
     S.rho₁ ∈ vStrips μ (k + 1) ∧ lam ∈ vStrips S.rho₁ 1 := by
   have hs := S.size_rho₁
   simp only [vStrips, Finset.mem_filter, PairForm.mem_partitionsOf]
-  refine ⟨⟨by omega, S.le_rho₁, fun i => (rowLen_le S.rho₁_le i).trans (S.row i)⟩,
+  refine ⟨⟨by omega, S.le_rho₁,
+    fun i => (EnumerativeCombinatorics.rowLen_le_rowLen_of_le S.rho₁_le i).trans (S.row i)⟩,
     ⟨by omega, S.rho₁_le, fun i => ?_⟩⟩
   rw [S.rho₁_rowLen]
   split_ifs with hi
@@ -702,9 +645,9 @@ theorem psi₀ : jackVPieriCoeff jackAlpha μ S.rho₀ * jackVPieriCoeff jackAlp
         simp only [Finset.mem_Ico, Finset.mem_range] at hx ⊢; omega),
       Finset.inter_eq_right.2 (fun x hx => by
         simp only [Finset.mem_Ico, Finset.mem_range] at hx ⊢; omega),
-      prod_Ico_div_succ (fun i => bB (j₁ - j₀) (lam.colLen j₀ - 1 - i)) (fun _ => bB_ne_zero _ _)
+      Jack613Aux.prod_Ico_div_succ (fun i => bB (j₁ - j₀) (lam.colLen j₀ - 1 - i)) (fun _ => bB_ne_zero _ _)
         hm₁.le,
-      prod_Ico_div_succ (fun i => bB 0 (lam.colLen j₀ - 1 - i)) (fun _ => bB_ne_zero _ _)
+      Jack613Aux.prod_Ico_div_succ (fun i => bB 0 (lam.colLen j₀ - 1 - i)) (fun _ => bB_ne_zero _ _)
         (by omega : μ.colLen j₀ ≤ lam.colLen j₀ - 1), Nat.sub_self]
   have hp0 : (∏ i ∈ Finset.range (lam.colLen j₀), cf μ S.rho₀ (i, j₀)) *
       (∏ i ∈ Finset.range (lam.colLen j₀), cf S.rho₀ lam (i, j₀)) =
@@ -815,7 +758,7 @@ theorem psi₁ : jackVPieriCoeff jackAlpha μ S.rho₁ * jackVPieriCoeff jackAlp
     rw [Finset.prod_ite_mem,
       Finset.inter_eq_right.2 (fun x hx => by
         simp only [Finset.mem_Ico, Finset.mem_range] at hx ⊢; omega),
-      prod_Ico_div_succ (fun i => bB 0 (lam.colLen j₁ - 1 - i)) (fun _ => bB_ne_zero _ _)
+      Jack613Aux.prod_Ico_div_succ (fun i => bB 0 (lam.colLen j₁ - 1 - i)) (fun _ => bB_ne_zero _ _)
         (by omega : μ.colLen j₁ ≤ lam.colLen j₁ - 1), Nat.sub_self]
   have hp0 : (∏ i ∈ Finset.range (lam.colLen j₀), cf μ S.rho₁ (i, j₀)) *
       (∏ i ∈ Finset.range (lam.colLen j₀), cf S.rho₁ lam (i, j₀)) =
@@ -840,7 +783,7 @@ end Setup
 
 theorem ne_zero_of_eq_lin {x : RatFunc ℚ} (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0)
     (hx : x = (a : RatFunc ℚ) + (b : RatFunc ℚ) * jackAlpha) : x ≠ 0 :=
-  hx ▸ lin_ne_zero a b h
+  hx ▸ natCast_add_natCast_mul_alpha_ne_zero a b h
 
 theorem div_mul_mul_eq {a b c : RatFunc ℚ} (hb : b ≠ 0) : a / b * (b * c) = a * c := by
   rw [← mul_assoc, div_mul_cancel₀ a hb]

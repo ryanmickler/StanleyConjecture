@@ -53,39 +53,11 @@ def dominoSwLam (μ lam : YoungDiagram) (r₀ : ℕ) : Finset (ℕ × ℕ) :=
 
 section DominoProof
 
-private theorem dom_natCast_add_mul_X_ne_zero (a b : ℕ) (h : a ≠ 0 ∨ b ≠ 0) :
-    ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) ≠ 0 := by
-  have e : ((a : RatFunc ℚ) + (b : RatFunc ℚ) * RatFunc.X) =
-      algebraMap (Polynomial ℚ) (RatFunc ℚ)
-        ((a : Polynomial ℚ) + (b : Polynomial ℚ) * Polynomial.X) := by
-    simp [RatFunc.algebraMap_X]
-  rw [e]
-  intro h0
-  have h1 := (map_eq_zero_iff _ (RatFunc.algebraMap_injective ℚ)).1 h0
-  have c0 := congrArg (Polynomial.coeff · 0) h1
-  have c1 := congrArg (Polynomial.coeff · 1) h1
-  simp at c0 c1
-  omega
-
-private theorem dom_upper_ne_zero (σ : YoungDiagram) (c : ℕ × ℕ) :
-    jackUpper jackAlpha σ c ≠ 0 := by
-  have h := dom_natCast_add_mul_X_ne_zero (σ.leg c) (σ.arm c + 1) (Or.inr (Nat.succ_ne_zero _))
-  unfold jackUpper
-  push_cast at h
-  exact h
-
-private theorem dom_lower_ne_zero (σ : YoungDiagram) (c : ℕ × ℕ) :
-    jackLower jackAlpha σ c ≠ 0 := by
-  have h := dom_natCast_add_mul_X_ne_zero (σ.leg c + 1) (σ.arm c) (Or.inl (Nat.succ_ne_zero _))
-  unfold jackLower
-  push_cast at h
-  exact h
-
 private theorem dom_jackBox_ne_zero (σ : YoungDiagram) (s : ℕ × ℕ) :
     jackBox jackAlpha σ s ≠ 0 := by
   unfold jackBox
   split_ifs
-  · exact div_ne_zero (dom_lower_ne_zero _ _) (dom_upper_ne_zero _ _)
+  · exact div_ne_zero (jackLower_alpha_ne_zero _ _) (jackUpper_alpha_ne_zero _ _)
   · exact one_ne_zero
 
 private theorem dom_jackBox_congr {σ τ : YoungDiagram} {s t : ℕ × ℕ} (hs : s ∈ σ) (ht : t ∈ τ)
@@ -107,40 +79,10 @@ private theorem dom_colLen_eq {σ : YoungDiagram} {j n : ℕ} (h : ∀ i, (i, j)
   · exact heq
   · exact absurd ((h _).1 (mem_iff_lt_colLen.2 hgt)) (lt_irrefl _)
 
-private theorem dom_rowLen_le {σ τ : YoungDiagram} (h : σ ≤ τ) (i : ℕ) :
-    σ.rowLen i ≤ τ.rowLen i := by
-  by_contra hc
-  push_neg at hc
-  exact lt_irrefl _ (mem_iff_lt_rowLen.1 (h (mem_iff_lt_rowLen.2 hc)))
-
-/-- A row `i` meets `τ/σ` iff `σ_i < τ_i`. -/
-private theorem dom_rowMeet {σ τ : YoungDiagram} (i : ℕ) :
-    (∃ c ∈ τ.cells, c ∉ σ.cells ∧ c.1 = i) ↔ σ.rowLen i < τ.rowLen i := by
-  constructor
-  · rintro ⟨⟨a, b⟩, hc, hn, rfl⟩
-    simp only [mem_cells, mem_iff_lt_rowLen] at hc hn
-    show σ.rowLen a < τ.rowLen a
-    omega
-  · intro h
-    exact ⟨(i, σ.rowLen i), mem_iff_lt_rowLen.2 h,
-      fun h' => lt_irrefl _ (mem_iff_lt_rowLen.1 h'), rfl⟩
-
-/-- A column `j` meets `τ/σ` iff `σ'_j < τ'_j`. -/
-private theorem dom_colMeet {σ τ : YoungDiagram} (j : ℕ) :
-    (∃ c ∈ τ.cells, c ∉ σ.cells ∧ c.2 = j) ↔ σ.colLen j < τ.colLen j := by
-  constructor
-  · rintro ⟨⟨a, b⟩, hc, hn, rfl⟩
-    simp only [mem_cells, mem_iff_lt_colLen] at hc hn
-    show σ.colLen b < τ.colLen b
-    omega
-  · intro h
-    exact ⟨(σ.colLen j, j), mem_iff_lt_colLen.2 h,
-      fun h' => lt_irrefl _ (mem_iff_lt_colLen.1 h'), rfl⟩
-
 private theorem dom_mem_colNotRow {σ τ : YoungDiagram} {s : ℕ × ℕ} :
     s ∈ colNotRow σ τ ↔
       s ∈ τ ∧ σ.colLen s.2 < τ.colLen s.2 ∧ ¬ σ.rowLen s.1 < τ.rowLen s.1 := by
-  rw [colNotRow, Finset.mem_filter, dom_rowMeet, dom_colMeet, mem_cells]
+  rw [colNotRow, Finset.mem_filter, Jack613Aux.rowMeets_iff, Jack613Aux.colMeets_iff, mem_cells]
 
 /-- The second part of `dominoSwMu`. -/
 private def domA (μ lam : YoungDiagram) (r₀ : ℕ) : Finset (ℕ × ℕ) :=
@@ -161,12 +103,12 @@ private theorem dominoSwLam_eq (μ lam : YoungDiagram) (r₀ : ℕ) :
 private theorem mem_domA {μ lam : YoungDiagram} {r₀ : ℕ} {s : ℕ × ℕ} :
     s ∈ domA μ lam r₀ ↔
       s ∈ μ ∧ s.2 + 2 = lam.rowLen r₀ ∧ s.1 < r₀ ∧ μ.rowLen s.1 < lam.rowLen s.1 := by
-  rw [domA, Finset.mem_filter, dom_rowMeet, mem_cells]
+  rw [domA, Finset.mem_filter, Jack613Aux.rowMeets_iff, mem_cells]
 
 private theorem mem_domB {μ lam : YoungDiagram} {r₀ : ℕ} {s : ℕ × ℕ} :
     s ∈ domB μ lam r₀ ↔
       s ∈ lam ∧ s.2 + 1 = lam.rowLen r₀ ∧ s.1 < r₀ ∧ μ.rowLen s.1 < lam.rowLen s.1 := by
-  rw [domB, Finset.mem_filter, dom_rowMeet, mem_cells]
+  rw [domB, Finset.mem_filter, Jack613Aux.rowMeets_iff, mem_cells]
 
 /-- `c_μ` times the switches of `μ`. -/
 private theorem dom_prod_mu (μ : YoungDiagram) (A : Finset (ℕ × ℕ)) :
@@ -174,7 +116,7 @@ private theorem dom_prod_mu (μ : YoungDiagram) (A : Finset (ℕ × ℕ)) :
       jackC jackAlpha μ * ∏ s ∈ μ.cells, if s ∈ A then (jackBox jackAlpha μ s)⁻¹ else 1 := by
   rw [jackC, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun s hs => ?_
-  have hL := dom_lower_ne_zero μ s
+  have hL := jackLower_alpha_ne_zero μ s
   split_ifs with h
   · rw [jackBox, if_pos hs, inv_div]
     field_simp
@@ -186,7 +128,7 @@ private theorem dom_prod_lam (lam : YoungDiagram) (B : Finset (ℕ × ℕ)) :
       jackCU jackAlpha lam * ∏ s ∈ lam.cells, if s ∈ B then jackBox jackAlpha lam s else 1 := by
   rw [jackCU, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun s hs => ?_
-  have hU := dom_upper_ne_zero lam s
+  have hU := jackUpper_alpha_ne_zero lam s
   split_ifs with h
   · rw [jackBox, if_pos hs]
     field_simp
@@ -218,7 +160,7 @@ private theorem dom_core (μ lam ρ : YoungDiagram) (r₀ m : ℕ) (hle : μ ≤
     jackVPieriCoeff jackAlpha μ ρ * jackVPieriCoeff jackAlpha ρ lam =
       (∏ s ∈ μ.cells, if s ∈ dominoSwMu μ lam r₀ then (jackBox jackAlpha μ s)⁻¹ else 1) *
         ∏ s ∈ lam.cells, if s ∈ dominoSwLam μ lam r₀ then jackBox jackAlpha lam s else 1 := by
-  have hML : ∀ i, μ.rowLen i ≤ lam.rowLen i := dom_rowLen_le hle
+  have hML : ∀ i, μ.rowLen i ≤ lam.rowLen i := EnumerativeCombinatorics.rowLen_le_rowLen_of_le hle
   have hcorner : ∀ i, r₀ < i → lam.rowLen i ≤ m + 1 := fun i hi => by
     have h1 := hLM i (Nat.ne_of_gt hi)
     have h2 := μ.rowLen_anti r₀ i hi.le

@@ -20,8 +20,6 @@ file follows.
   `b_λ` on p. 339 (`MacCongruence.macdonald1995_vi_eq_6_19_norm_formula_holds`), and `c_λ`, `c'_λ`
   of (8.1), (8.1′) on p. 352.
 
-* `Hook21Mac.orthoP_rect_one`: `P_{(1^r)} = e_r` for every family with `IsOrthoTriangular`, in
-  particular for the Macdonald family.
 * `Hook21Mac.macForm_mul_eFun`: `⟨P_μ e_r, P_λ⟩_{q,t} = ψ'_{λ/μ} ⟨P_λ, P_λ⟩_{q,t}` if `λ/μ` is a
   vertical `r`-strip, and `0` otherwise.
 * `Hook21Mac.cKM k = ψ'_{(1^{k+2})/(1^{k+1})}`, equal to
@@ -41,55 +39,6 @@ noncomputable section
 namespace UnionCorr
 
 namespace Hook21Mac
-
-section Ortho
-
-variable {F : Type*} [Field F]
-
-/-- **`P_{(1^r)} = e_r`** for every family with `IsOrthoTriangular`: `(1^r)` is the least
-partition of `r` in dominance order, so `P_{(1^r)} = m_{(1^r)} = e_r`. The proof is the proof of
-`SymFun.macdonald1995_vi_sec_10_jack_p_one_column_eq_e`, which uses only the triangularity. -/
-theorem orthoP_rect_one {form : SymFun F → SymFun F → F} {P : YoungDiagram → SymFun F}
-    (hP : IsOrthoTriangular form P) (r : ℕ) : P (rect 1 r) = eFun r := by
-  have : CharZero F := IsOrthoTriangular.charZero hP
-  classical
-  have hsize : (rect 1 r).size = r := by rw [PairForm.size_rect, one_mul]
-  have hlen : (rect 1 r).length ≤ r := by
-    have := YoungDiagram.length_le_size (rect 1 r)
-    rwa [hsize] at this
-  have hhomP := hP.homogeneous (rect 1 r)
-  rw [hsize] at hhomP
-  have hsub : IsHomogeneous (P (rect 1 r) - eFun r) r :=
-    (MvPolynomial.weightedHomogeneousSubmodule F (fun k : ℕ+ => (k : ℕ)) r).sub_mem hhomP
-      (isHomogeneous_eFun r)
-  refine sub_eq_zero.1 (eq_zero_of_monCoeff hsub fun μ hμ => ?_)
-  have hall : expVec (rect 1 r) r = ∑ i : Fin r, Finsupp.single i 1 := by
-    ext i
-    simp [expVec, rowLen_rect, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  have he : monCoeff r μ (eFun r : SymFun F) = if μ = rect 1 r then 1 else 0 := by
-    rw [monCoeff, toPoly_eFun, esymm_card_eq_monomial, MvPolynomial.coeff_monomial, ← hall]
-    by_cases h : μ = rect 1 r
-    · rw [if_pos (by rw [h]), if_pos h]
-    · rw [if_neg (fun h' => h (expVec_injOn hμ hlen h'.symm)), if_neg h]
-  have hPc : monCoeff r μ (P (rect 1 r)) = if μ = rect 1 r then 1 else 0 := by
-    by_cases h : μ = rect 1 r
-    · rw [if_pos h, h]
-      have := hP.monic (rect 1 r)
-      rwa [hsize] at this
-    · rw [if_neg h]
-      by_contra hne
-      have hdom := hP.triangular (rect 1 r) μ (by rw [hsize]; exact hμ)
-        (by rw [hsize]; exact hne)
-      have h0 := hdom.2 1
-      simp only [Finset.sum_range_one, rowLen_rect] at h0
-      have h1 : μ.rowLen 0 ≤ 1 := by split_ifs at h0 <;> omega
-      have hμeq := eq_rect_one_of_rowLen_zero_le_one h1
-      have hs := congrArg YoungDiagram.size hμeq
-      rw [PairForm.size_rect, one_mul, hdom.1, hsize] at hs
-      exact h (hμeq.trans (by rw [← hs]))
-  rw [monCoeff_sub, he, hPc, sub_self]
-
-end Ortho
 
 variable {P : YoungDiagram → SymFun QQt}
 
@@ -213,8 +162,8 @@ theorem macP_hook21 (hP : IsMacdonaldP macQ macT P) (k : ℕ) :
     P (hook21 k) = eFun 1 * eFun (k + 1) - cKM k • eFun (k + 2) := by
   classical
   have hv := macdonald1995_vi_eq_6_24_iv_vertical_pieri_holds P hP (rect 1 (k + 1)) 1 le_rfl
-  rw [orthoP_rect_one hP, Hook21.vStrips_rect_one_one, Finset.sum_pair (Hook21.hook21_ne_rect_one k),
-    vPieriCoeff_rect_one_hook21, one_smul, orthoP_rect_one hP] at hv
+  rw [IsOrthoTriangular.one_column_eq_e hP, Hook21.vStrips_rect_one_one, Finset.sum_pair (Hook21.hook21_ne_rect_one k),
+    vPieriCoeff_rect_one_hook21, one_smul, IsOrthoTriangular.one_column_eq_e hP] at hv
   rw [mul_comm, hv, cKM, add_sub_cancel_right]
 
 /-- `c'_λ = Π_{c ∈ λ} (1 - q^{a(c)+1} t^{l(c)})`, the product of the upper hooks (Macdonald

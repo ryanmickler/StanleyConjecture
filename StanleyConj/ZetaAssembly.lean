@@ -241,7 +241,7 @@ characters of `T`. -/
 theorem jackLink_of_classStrip (hC : ClassStrip) : JackLink := by
   intro P hP μ lam k n hn hL
   have hsize : lam.size = μ.size + (hook21 k).size := by
-    rw [StairTC.hook21_size]; exact hL.2.1
+    rw [Hook21.hook21_size_eq]; exact hL.2.1
   have hU := unionJack P hP μ (hook21 k) lam hsize
   have hT := tangentSpaceNonzero μ (hook21 k) lam hsize
   have hC' := hC μ lam k n hn hL
