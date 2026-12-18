@@ -415,7 +415,7 @@ does not require another induction. This proves (S). ∎
 
 **From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L55)
 uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald coefficient.
-The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L257) then gives
+The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L258) then gives
 [both clauses of Conjecture 8.5](../../StanleyConj/Conjectures.lean#L84).
 In the [diagram convention](../../StanleyConj/StanleyDiagram.lean#L74), evaluating
 the product flips the output states. Weight zero therefore gives $N$ lower

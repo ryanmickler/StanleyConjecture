@@ -106,7 +106,7 @@ theorem kMacLink (Q : YoungDiagram → SymFun QQt) (hQ : IsMacdonaldP macQ macT 
       macPair macQ macT Q μ (hook21 k) lam =
         ε * macQ ^ i * macT ^ j * extProdMac μ lam hn k * obsMac μ lam hn k *
           kEvalP n (zetaHom μ lam hn) := by
-  have hsize : lam.size = μ.size + (hook21 k).size := by rw [hook21_size]; exact hL.2.1
+  have hsize : lam.size = μ.size + (hook21 k).size := by rw [Hook21.hook21_size_eq]; exact hL.2.1
   have hU := unionMacAll Q hQ μ (hook21 k) lam hsize
   rw [kClassStrip μ lam k n hn hL, kEvalP_strip_eq_zeta] at hU
   obtain ⟨ε, i, j, hε, hprod⟩ := macExtSign μ lam k n hn

@@ -33,7 +33,7 @@ for `𝕋` and the total degree. Each
 gives an equality of Hilbert functions (`Window.hilb_eq_of_isEquivariant`), hence an identity
 `∏_τ (1 - e^w) 𝒦(I) = ∏_σ (1 - e^w) 𝒦(J)` (`MacK.kclass_step`). With the balance of characters
 (`charBalance`, `extWeightsTable`), the products of the free factors cancel
-(`MacK.altSumM_injective`: every weight is refined by the total degree, so no factor is `0`), and
+(`Isotropic.altSumM_injective`: every weight is refined by the total degree, so no factor is `0`), and
 `∏_{V_T} (1 - e^v) 𝒦(TC_T) = ∏_E (1 - e^v) ∏_{A_T} (1 - e^v) 𝒦(TC_0 Y_n)` (`MacK.chain_altSumM`).
 The `K`-polynomial of the tangent space (`tangentSpaceKPoly`) is
 `∏_{V_T} (1 - e^v) 𝒦(V_T) = ∏_{A_T} (1 - e^v)`. At `u = q`, `v = 1/t` the tangent weights give
@@ -118,7 +118,7 @@ theorem kClassStrip (μ lam : YoungDiagram) (k n : ℕ) (hn : (KTT.stripCols μ 
           1 - macQ ^ (w TBasis.e1) * macT⁻¹ ^ (w TBasis.e2)).prod := by
   obtain ⟨hs, hsize, h3⟩ := id hL
   have hn3 : 3 ≤ n := hn ▸ h3
-  have hsizeν : lam.size = μ.size + (hook21 k).size := by rw [hook21_size]; exact hsize
+  have hsizeν : lam.size = μ.size + (hook21 k).size := by rw [Hook21.hook21_size_eq]; exact hsize
   have hcard : Fintype.card (Window.Skew μ lam) = k + 2 := by
     rw [Fintype.card_coe, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hs.1)]
     show lam.size - μ.size = k + 2

@@ -1,5 +1,6 @@
 import StanleyConj.MacAtZeroRes
 import StanleyConj.StanleySmoothDefs
+import StanleyConj.MacStanleyC1
 
 /-!
 # The Macdonald coefficient `⟨J_μ J_ν, J_λ⟩_{q,t}` at `q = t = 0`
@@ -36,7 +37,7 @@ the point `q = t = 0`.
   (`SymFun.IsOrthoTriangular.unique`). This is the origin case of Macdonald VI (4.14)(i).
   It also follows from the Hall–Littlewood specializations VI (4.14)(ii) and III (2.3).
 * `MacZero.hasRes_macPair`: `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`
-  (`MacZero.macPair_eq_mul`), each `c_σ = Π_{c ∈ σ} (1 - q^{a(c)} t^{l(c)+1})` has value `1`
+  (`JackLimit.macPair_eq_mul`), each `c_σ = Π_{c ∈ σ} (1 - q^{a(c)} t^{l(c)+1})` has value `1`
   (`MacZero.hasRes_macC`), and `⟨P_μ P_ν, P_λ⟩_{q,t}` has value `⟨s_μ s_ν, s_λ⟩ = c^λ_{μν}`.
 -/
 
@@ -254,22 +255,13 @@ theorem hasRes_macForm_macP {Q : YoungDiagram → SymFun QQt}
     macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ,
     macdonald1995_vi_eq_4_14_i_p_at_origin_eq_schur hQ] at h
 
-/-- `⟨J_μ J_ν, J_λ⟩_{q,t} = c_μ c_ν c_λ ⟨P_μ P_ν, P_λ⟩_{q,t}`, with `J_σ = c_σ(q,t) P_σ`
-(Macdonald VI (8.3)). -/
-theorem macPair_eq_mul (Q : YoungDiagram → SymFun QQt) (μ ν lam : YoungDiagram) :
-    SymFun.macPair macQ macT Q μ ν lam = SymFun.macC macQ macT μ * SymFun.macC macQ macT ν *
-      SymFun.macC macQ macT lam * SymFun.macForm macQ macT (Q μ * Q ν) (Q lam) := by
-  unfold SymFun.macPair SymFun.macJ
-  rw [smul_mul_smul_comm, SymFun.macForm_smul_left, SymFun.macForm_smul_right]
-  ring
-
 /-- **`⟨J_μ J_ν, J_λ⟩_{q,t}` is regular at `q = t = 0`, with value `c^λ_{μν}`.** The factors
 `c_σ(q, t)` have value `1` (`hasRes_macC`), and `⟨P_μ P_ν, P_λ⟩_{q,t}` has value `c^λ_{μν}`
 (`hasRes_macForm_macP`). -/
 theorem hasRes_macPair {Q : YoungDiagram → SymFun QQt} (hQ : SymFun.IsMacdonaldP macQ macT Q)
     (μ ν lam : YoungDiagram) :
     HasRes (SymFun.macPair macQ macT Q μ ν lam) (lrCoeff μ ν lam) := by
-  rw [macPair_eq_mul]
+  rw [JackLimit.macPair_eq_mul]
   simpa using (((hasRes_macC μ).mul (hasRes_macC ν)).mul (hasRes_macC lam)).mul
     (hasRes_macForm_macP hQ μ ν lam)
 

@@ -28,8 +28,7 @@ This file imports no file for `ν = (2, 1^k)`.
   multiplicity of `γ` in `M`. Then there is `A ⊆ S` with
   `P = Σ_{b ∈ S \ A} {p b} + Σ_{b ∈ A} {q b}`.
 * `altSumM_injective`: `∏_{v ∈ M} (1 - e^v)` is injective on finitely supported functions when no
-  `v ∈ M` is `0`. The same statement and proof are `Zeta.MacK.altSumM_injective`
-  (`Hook21MacKAux.lean`), a file for `ν = (2, 1^k)` that a general file cannot import.
+  `v ∈ M` is `0`. `Hook21MacKAux.lean`, a file for `ν = (2, 1^k)`, uses it.
 -/
 
 open Module
@@ -282,8 +281,7 @@ section Injective
 
 open StairTC
 
-/-- `D_v f = f - f(· - v)` determines a finitely supported `f` when `v ≠ 0`. The same statement
-and proof are `Zeta.MacK.dOp_injective` (`Hook21MacKAux.lean`). -/
+/-- `D_v f = f - f(· - v)` determines a finitely supported `f` when `v ≠ 0`. -/
 theorem dOp_injective {G : Type*} (v : G →₀ ℤ) (hv : v ≠ 0) {f g : (G →₀ ℤ) → ℤ}
     (hf : (Function.support f).Finite) (hg : (Function.support g).Finite)
     (h : Geo.dOp v f = Geo.dOp v g) : f = g := by
@@ -315,8 +313,7 @@ theorem dOp_injective {G : Type*} (v : G →₀ ℤ) (hv : v ≠ 0) {f g : (G �
     exact_mod_cast smul_left_injective ℤ hv hab
   exact Set.infinite_of_injective_forall_mem hinj hsub (hf.union hg)
 
-/-- `∏_{v ∈ M} (1 - e^v) f` determines a finitely supported `f` when no `v ∈ M` is `0`. The same
-statement and proof are `Zeta.MacK.altSumM_injective` (`Hook21MacKAux.lean`). -/
+/-- `∏_{v ∈ M} (1 - e^v) f` determines a finitely supported `f` when no `v ∈ M` is `0`. -/
 theorem altSumM_injective {G : Type*} (M : Multiset (G →₀ ℤ)) (hM : ∀ v ∈ M, v ≠ 0)
     {f g : (G →₀ ℤ) → ℤ} (hf : (Function.support f).Finite) (hg : (Function.support g).Finite)
     (h : altSumM M f = altSumM M g) : f = g := by

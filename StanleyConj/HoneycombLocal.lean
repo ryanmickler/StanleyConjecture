@@ -78,7 +78,7 @@ theorem padded_row {v : ChartVar ρ → ℂ} (h : IsChartPoint ρ (infinitesimal
     have hn : step .y c.val ∉ ρ.cells := by simp [step,c,mem_iff_lt_rowLen,hr]
     have hm (b : Cell ρ) : mulMat ρ (infinitesimal 0 v) .y b c = 0 := by
       have hb := hv c rfl b
-      rw [Tangent.tanMat_apply,dif_pos hn] at hb
+      rw [WGA.tanMat_apply,dif_pos hn] at hb
       rw [mulMat,dif_pos hn]
       simp only [infinitesimal,hb,TrivSqZeroExt.inr_zero,add_zero]
       rfl
@@ -92,7 +92,7 @@ theorem border_mem {v : ChartVar ρ → ℂ} (h : IsChartPoint ρ (infinitesimal
   have hn : step .x c.val ∉ ρ.cells := by rw [hc]; simp [mem_iff_lt_rowLen]
   have hm (b : Cell ρ) :
       mulMat ρ (infinitesimal 0 v) .x b c = TrivSqZeroExt.inr (tanMat ρ .x v b c) := by
-    rw [mulMat,dif_pos hn,Tangent.tanMat_apply,dif_pos hn]
+    rw [mulMat,dif_pos hn,WGA.tanMat_apply,dif_pos hn]
     exact (congrArg (· + TrivSqZeroExt.inr (v ⟨(.x,b,c),hn⟩))
       (show (TrivSqZeroExt.inl (0:ℂ) : D) = 0 from rfl)).trans (zero_add _)
   rw [← hc,cellMono_step]
@@ -146,7 +146,7 @@ y border column of any cell with abscissa zero. -/
 theorem firstColumn_of_weight {v : ChartVar ρ → ℂ}
     (h : v ∈ wtPiece (chartWt ρ) (lowerWt a l)) : FirstColumn v := by
   intro c hc b
-  rw [Tangent.tanMat_apply]
+  rw [WGA.tanMat_apply]
   split
   · apply h
     intro he
@@ -172,7 +172,7 @@ theorem weight_border {v : ChartVar ρ → ℂ} (h : v ∈ wtPiece (chartWt ρ) 
     have hh : chartWt ρ ⟨(.x,b,c),hn⟩ = lowerWt a l := by
       by_contra hm
       apply hb
-      rw [Tangent.tanMat_apply,dif_pos hn]
+      rw [WGA.tanMat_apply,dif_pos hn]
       exact h _ hm
     have h₁ := congrArg (fun w : TBasis →₀ ℤ => w .e1) hh
     have h₂ := congrArg (fun w : TBasis →₀ ℤ => w .e2) hh
