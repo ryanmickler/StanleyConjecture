@@ -345,7 +345,7 @@ proof and the independent Jack proof by Schur multiplicity $c$.
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
 | $c\le 1$ | [Five cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
-| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Five external results and three admissions with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
+| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Five admissions, two external results and three with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
 
 The [second Jack proof](../../StanleyConj/Hook21Combined.lean) combines the
 two entries with no admissions. It uses the direct Jack calculation when
@@ -360,3 +360,20 @@ this guide and in Lean. For the independent Jack proof, start with
 [window link](../../StanleyConj/ZetaTarget.lean). The
 [dependency snapshot](../../scripts/highlights.expected) records the
 assumptions checked by Lean.
+
+### Lean modules whose names begin with `Hook21`
+
+Several groups of Lean modules begin with `Hook21` and do different jobs. The table says
+which proof each group belongs to. It was computed from the import lines of `main` at
+`faf321b` (17 December 2026): a module belongs to a proof when the module that proves that
+proof's theorem imports it, directly or through other modules.
+
+| Modules | Content | Imported by |
+| --- | --- | --- |
+| `Hook21Pieri`, `Hook21TwoCol` | The Jack double Pieri formula and the two-column case with $c_T=1$ | the independent Jack proof and the Macdonald proof |
+| `Hook21Zero`, `Hook21Domino`, `Hook21Target` | The one-column and vanishing cases, the horizontal domino, and the independent Jack proof of Conjecture 8.3 | the independent Jack proof only |
+| `Hook21Schur`, `Hook21MacBox`, `Hook21MacDefs`, `Hook21MacFamily`, `Hook21MacPieri` | Schur multiplicities and the Macdonald form of double Pieri | the Macdonald proof |
+| `Hook21Bdd*` (51 modules, declarations in `UnionCorr.Zeta.HookFan` and `UnionCorr.Hook21Mac`) | The balanced window expansion and the Macdonald proof of Ben Dali and D’Adderio’s Conjecture 3 | the Macdonald proof. `Hook21BddSupport` is the one module `Hook21BddTarget` does not import |
+| `Hook21Combined` | Conjecture 8.3 for $\nu=(2,1^k)$ without admissions | imports both proofs |
+| `Hook21MacKAux`, `Hook21MacKChain`, `Hook21MacKLink` | The $K$-theoretic Macdonald form of `jackLink`, described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
+| `Hook21Flow*` (23 modules, declarations in `MacdonaldFlow.Hook`) | The flow polytope of the hook, described in the [flow polytope notes](../inprogress/macdonald_flow_polytope/progress.md). These modules take the hook as the first input $\mu$, where the proofs above take it as $\nu$ | neither proof |

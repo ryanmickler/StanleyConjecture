@@ -23,10 +23,10 @@ use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks)
 | Physical Macdonald coefficient to the window, §2 | Proved by [`macPair_hook21_eq_window`](../../StanleyConj/Hook21BddResidue.lean) |
 | Window to the rational function $H$, (2)–(3) | Proved by [`PMacF_eq_pathSeries`](../../StanleyConj/Hook21BddLabels.lean) |
 | Independent maxima and exact covers, (5) | Proved for integer demands by [`Path.identities` and `Path.cover_iff`](../../StanleyConj/Hook21BddPath.lean) |
-| Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean) |
-| Uniqueness of the supported solution, (6) | Proved by [`Path.fullPath_unique`](../../StanleyConj/Hook21BddSupport.lean) |
+| Full-path coefficients after clearing the denominator, (6) | Proved by [`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean). The family theorem does not depend on it |
+| Uniqueness of the supported solution, (6) | Proved by [`Path.fullPath_unique`](../../StanleyConj/Hook21BddSupport.lean). The family theorem does not depend on it, and `Hook21BddTarget` does not import this module |
 | Independent vertex factors after multiplying by $W$ | Proved by [`Path.weightedCoefficient_eq`](../../StanleyConj/Hook21BddEdges.lean) |
-| Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../../StanleyConj/Hook21BddConstantTerm.lean) |
+| Rational decomposition of the integrand, (7) | Proved by [`weightedIntegrand_split` and `pathSeries_split`](../../StanleyConj/Hook21BddConstantTerm.lean). The family theorem does not depend on either |
 | Endpoint choices for the constant term, (8) | Proved by [`Path.constant_term_iff` and `Path.endpointProduct_eq`](../../StanleyConj/Hook21BddSeries.lean) |
 | [Equal-degree summation](hook_family_nonnegativity.md#a-coefficientwise-comparison) and comparison of the expansions, (6)–(9) | Proved for every rational sum by [`physicalGraph_total`](../../StanleyConj/Hook21BddPhysical.lean) |
 | Endpoint and pivot cancellation starting from (8) | Proved by [`Path.single_coefficient`](../../StanleyConj/Hook21BddEndpoint.lean) |
@@ -38,6 +38,13 @@ use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks)
 | Sum over all full supports, §6 | [`pathSeries_expansion`](../../StanleyConj/Hook21BddPartition.lean) and [`WindowExpansion_holds`](../../StanleyConj/Hook21BddTarget.lean#L40) |
 | Finite sum to normalized nonnegativity, (10) | Proved by [`ConeSum.nonneg`](../../StanleyConj/Hook21BddFan.lean) |
 | Normalized Macdonald coefficient, all hook triples | [Higher multiplicities](../../StanleyConj/Hook21BddTarget.lean#L60), [multiplicity zero and one](../../StanleyConj/BddSmallMultiplicity.lean) and [both input orders](../../StanleyConj/Hook21BddTarget.lean#L77) |
+
+The three entries marked above record Lean proofs of identities (6) and (7) of this note. The
+elaborated proof of the [family theorem](../../StanleyConj/Hook21BddTarget.lean#L77) does not mention
+them: it reaches the endpoint cancellation through `Path.weightedCoefficient_eq`,
+`Path.constant_term_iff` and `Path.single_coefficient`. This was checked on 17 December 2026
+at `faf321b` by collecting the constants reachable from the type and proof term of the theorem.
+Every other declaration of the table is reachable.
 
 The [equal-degree comparison](hook_family_nonnegativity.md#a-coefficientwise-comparison) identifies
 any rational sum of the lattice graph with the path series $H$.
@@ -318,6 +325,8 @@ Thus the sum is $-D\chi$, proving (7).
 
 ### The two Lean identities
 
+These two identities are proved in Lean, but the [family theorem](../../StanleyConj/Hook21BddTarget.lean#L77)
+does not depend on them (see the [proof map](#lean-proof-map)).
 [`Path.fullPath_series`](../../StanleyConj/Hook21BddSeries.lean)
 proves (6) after clearing the denominator. If the first demand
 is $x$ and the next one is $y$, the two factors for the first
@@ -369,6 +378,7 @@ by increasing its demand past $a$.
 [`Path.fullPath_unique`](../../StanleyConj/Hook21BddSupport.lean)
 proves uniqueness of the array satisfying the cleared equation
 over the field of Laurent series in $\beta$ with rational coefficients.
+No later step of the Lean proof uses this uniqueness.
 
 **Clear just the edges.** Multiplying by $W$ and then taking the
 two endpoint differences divided by $(1-\beta)^2$ gives the

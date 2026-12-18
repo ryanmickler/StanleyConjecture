@@ -100,7 +100,8 @@ output, union with a rectangle, Matveev–Wei and maximal filling) are to be wri
   results. *To be merged.*
 - [Examples](hook_family/examples.md): the normalization, the six-hook example and a
   comparison of the Jack and Macdonald proofs, checked by
-  [`check_bdd_hook_comparison.py`](../scripts/check_bdd_hook_comparison.py).
+  [`check_bdd_hook_comparison.py`](../scripts/check_bdd_hook_comparison.py). It ends with a
+  table of the Lean modules whose names begin with `Hook21` and the proof each belongs to.
 
 ## Shifted Jack functions
 
@@ -230,6 +231,28 @@ directly from operations on flows remains open in general. The
 - Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
   modules and checks while the polytope formula was built) and the
   [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).
+
+## Unpublished manuscripts cited in the Lean files
+
+Docstrings in `StanleyConj/` cite unpublished manuscripts and working notes by file name. They
+are in Ryan's research repository, in the folder `hidden_structure_2/`, and are not part of
+this repository. The table lists each file, its title and the version the Lean docstrings
+cite, and the number of Lean modules that name it (counted on `main` at `faf321b`,
+17 December 2026). Where two files have similar names they are different documents or
+different versions, as the table says.
+
+| File | Title | Version cited | Lean modules |
+| --- | --- | --- | --- |
+| `wall_factorization.tex` | Macdonald Littlewood–Richardson coefficients via congruences | version of 5 September 2026 | 19 (the `Hook21Flow*` modules) |
+| `wall_factorization_2.tex` | the same title | the later version, 7 December 2026 | 28 |
+| `staircase.tex` | Stanley sums for Macdonald Littlewood–Richardson coefficients with ν = (2, 1ᵏ) | most modules give no version; one cites the version of 5 December 2026 | 15 |
+| `positivity_notes.md` | Positivity of Jack Littlewood–Richardson coefficients for ν = (2, 1ᵏ): notes | sections added from 10 November to 9 December 2026 | 67 |
+| `window_germ_note.tex` | Removing an empty row or column: the tangent cone of the union correspondence and commuting matrices | note of 8 December 2026 | 11 |
+| `window_germ_algebraic.tex` | The germ theorem for the union correspondence, for tangent cones: a proof without analytic geometry | note of 8 December 2026 | 66 |
+| `ktt_tangent_cones_note.tex` | The factorization of King, Tollu and Toumazet and the tangent cones of the union correspondence | note of 8 December 2026 | 20 |
+| `two_kernels.tex` | One decomposition and two kernels | the draft of August 2026 | 7 |
+| `zeta_symmetry_report.md` | The lattice group and the zeta characters from the tangent cone of the union correspondence | report of 8 December 2026 | 14 |
+| `zeta_formalization_brief.md` | Brief for the formalization of the zeta results | 8 December 2026 | 1 |
 
 ## Work in progress and records
 

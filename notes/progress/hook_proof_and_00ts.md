@@ -46,7 +46,7 @@ proof and its importing module. `#print axioms` and `#sorry_deps` checked
 `lake env lean scripts/Highlights.lean` gave identical output on two runs.
 Against `cbac109`, 23 results lost exactly 00TS, 161 were unchanged and
 six entries were added with no admissions. The geometric hook proof now has
-[five external and three mixed admissions](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+[five admissions, two external and three mixed](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 [F_K](../grojnowski_union/k_theoretic_union_theorem.md#published-inputs) uses only Haiman's Theorems 1 and 2.
 [Statement (S), 8.5 and the diagram](smoothness_clifford.md#remaining-admissions)
 also use Fulton, Belkale and Knutson–Tao–Woodward. The full Macdonald hook
