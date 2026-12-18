@@ -810,8 +810,8 @@ theorem exists_split_coords (P : GrMaps (Sum.elim wσ wS) (Sum.elim wY wF)
       simp [hxv]
   · set θ := WtCoords.basisAlgEquiv b
     have hθk : ∀ k, θ.symm (WtCoords.linForm (e k)) = X (Sum.inl (Sum.inl k)) := fun k => by
-      rw [show e k = b (Sum.inl (Sum.inl k)) from (hbu (Sum.inl k)).symm, ← WtCoords.basisAlgEquiv_X,
-        AlgEquiv.symm_apply_apply]
+      rw [show e k = b (Sum.inl (Sum.inl k)) from (hbu (Sum.inl k)).symm,
+        ← WtCoords.basisAlgEquiv_X, AlgEquiv.symm_apply_apply]
     have hθy : ∀ y, θ.symm (coordForm P y.1) = X (Sum.inl (Sum.inr y)) := fun y => by
       rw [← hzlin y, show z y = b (Sum.inl (Sum.inr y)) from (hbu (Sum.inr y)).symm,
         ← WtCoords.basisAlgEquiv_X, AlgEquiv.symm_apply_apply]

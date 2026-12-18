@@ -376,6 +376,8 @@ import StanleyConj.Hook21CoreFormula
 import StanleyConj.GenGrMaps
 import StanleyConj.GenConeCoords
 import StanleyConj.GenWtCoords
+import StanleyConj.GenKPolyLinear
+import StanleyConj.UnionTangentCoordsChange
 import StanleyConj.Hook21CoreChain
 import StanleyConj.Hook21Pieri
 import StanleyConj.Hook21Zero
