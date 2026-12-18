@@ -152,6 +152,8 @@ theorem sum_coreMu (hs : KTT.IsVerticalStrip μ lam) :
     simp only [Prod.mk.injEq] at h
     rw [compCol_inj μ lam hn h.2, lastRow_toNat_inj hn hs h.1]
 
+/-- All core boxes `coreLam` of a vertical strip `λ/μ` belong to `λ`: the boxes indexed by the weak
+lower triangle, and `c_00`. -/
 theorem coreLam_subset (hs : KTT.IsVerticalStrip μ lam) (h0 : 0 < n) :
     coreLam μ lam hn ⊆ lam.cells := by
   intro c hc
