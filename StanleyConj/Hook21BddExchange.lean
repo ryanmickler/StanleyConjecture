@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddPartition
 /-!
 # Local exchanges on a minimizing support
 
-Section 5 of our `notes/hook_family/hook_family_nonnegativity.md`, compares
+Section 5 of our `notes/hook_family/hook_family_nonnegativity.md` compares
 small combinations on a support with alternatives of the same projected
 demand. A replacement at lower primary price is impossible. At equal
 price we compare the sum of the negative parts of the weights.

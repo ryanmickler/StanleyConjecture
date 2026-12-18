@@ -44,7 +44,12 @@ elaborated proof of the [family theorem](../../StanleyConj/Hook21BddTarget.lean#
 them: it reaches the endpoint cancellation through `Path.weightedCoefficient_eq`,
 `Path.constant_term_iff` and `Path.single_coefficient`. This was checked on 17 December 2026
 at `faf321b` by collecting the constants reachable from the type and proof term of the theorem.
-Every other declaration of the table is reachable.
+Every other declaration of the table is reachable, with one exception. The row "Higher multiplicities"
+links [`bddNonneg_hook21_of_lShaped`](../../StanleyConj/Hook21BddTarget.lean#L60), which is
+`bddNonneg_hook21_of_lShaped_of_window` (`Hook21Bdd.lean`) with the window hypothesis supplied by
+`BddHook21Window_holds`. The family theorem reaches `bddNonneg_hook21_of_lShaped_of_window` and does
+not reach this wrapper, which `Hook21Combined` uses. A second walk on 18 December 2026 found the
+exception.
 
 The [equal-degree comparison](hook_family_nonnegativity.md#a-coefficientwise-comparison) identifies
 any rational sum of the lattice graph with the path series $H$.

@@ -23,8 +23,10 @@ do not contribute to that degree. The full Macdonald coefficient can detect
 those intersections. `Hook21BddTarget` uses a disjoint partition of lattice
 points to compute all degrees. See `notes/hook_family/examples.md`.
 
-Both theorems assemble the inputs of `jackLink_of` and of
-`stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_all_inputs` (`ZetaClass.lean`).
+Both theorems assemble the inputs of `jackLink_of` (`ZetaClass.lean`). The first is
+`stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_jack_link` applied to `jackLink`. The
+conditional form `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_all_inputs`
+(`ZetaClass.lean`) takes the same inputs as hypotheses and has no user in Lean.
 Each input is proved, with the admissions listed below:
 `WindowGermTCw` (`WGA.windowGermTCw`, `WGAAssembly.lean`; window germ note Thm 1.3 with the
 weights of the free factor), `KTT.HookModel` (`KTT.hookModel`, `KTTHookModel.lean`; KTT note

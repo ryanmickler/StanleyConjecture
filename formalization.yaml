@@ -104,7 +104,7 @@ status:
     nonnegativity for nu = (2, 1^k). Alexandersson and Mickler's Conjecture 4.1 in
     monic normalization uses those five inputs and results of Molev and Lassalle.
     HIGHLIGHTS.md gives the scope and dependencies.
-  sorry_count: 17                        # Direct admissions in the CI report
+  sorry_count: 18                        # Direct admissions in the CI report
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
   main_results:
