@@ -340,8 +340,11 @@ follows from one equivariant nonnegativity statement for its core
 The formula, the name *core* and this reduction are ours (Ryan,
 17 December 2026). For ν = (2, 1ᵏ) the formula follows from results
 proved in Lean together with Claim K (§6.1 to §6.3). That deduction is
-ours. Lean proves its first step, `UnionCorr.Zeta.kMacLink` (§6.2), but
-does not define the equivariant coefficient of the core (§6.3). In this family the Jack limit of the core
+ours. Lean proves its first step, `UnionCorr.Zeta.kMacLink` (§6.2). It
+states the description of the tangent cone of the core used in §6.3 as
+the explicit hypothesis `UnionCorr.Zeta.IsCoreGrading` and proves the
+core formula from it (`UnionCorr.Zeta.coreFormula`). No grading with
+this property has been constructed in Lean. In this family the Jack limit of the core
 formula is the product formula `UnionCorr.Zeta.jackLink` of the first
 proof: exterior factor times observer factor times $`P_C(\zeta_T)`$. The
 core formula combines the observer factor and $P_C$ into the
@@ -455,8 +458,10 @@ the origin, $\varrho=0$, and the chain identifies the tangent cone of
 the core with $Y_n$ times an affine space. Through this isomorphism
 the torus of $Y_n$ acts on the tangent cone of the core. The
 equivariant parameters ζ of $G_{\mathrm{core}(T)}(q,t,\zeta)$ are the
-characters of this torus times the plane torus. Lean has no
-`ConeGrading` for it yet.
+characters of this torus times the plane torus. Lean does not yet
+construct a `ConeGrading` for this torus. It states the grading that
+the argument below needs as the hypothesis `IsCoreGrading` (end of this
+section).
 
 **The equivariant observer factor.** The observer factor of T is
 $`O_T=(1-q)(1-t)\prod_{r=1}^{C-2}h^L_\nu(b_r)`$. By the definitions of
@@ -477,8 +482,16 @@ $`t_{00}=\mathrm{row}_0+\mathrm{col}_0`$ (`Geo.tt`). Inside the space
 $V_T$ of §1, the tangent space of the union correspondence at the core
 is cut out of the product of the three Hilbert scheme tangent spaces
 by C further linear equations. Their plane weights are (1, 0), (0, 1)
-and (0, r + 1) for r = 1, …, C − 2. This was computed for C = 2 and
-C = 3 (item 7 of §6.5). In coordinates of $V_T$ in which these
+and (0, r + 1) for r = 1, …, C − 2. Corollary 6.3 (ii) of the union
+correspondence note (version of 7 December 2026, ours and unpublished)
+proves this for every C. There the equations are the linear parts of
+$t-\mathrm{tr}\,A$ and of the coefficients of $y^r$,
+r = 1, …, C − 1, in the parametrization of the staircase theorem
+(its Theorem 6.1). Lean records these weights as
+`UnionCorr.StairTC.stairEq` and uses them in
+`UnionCorr.StairTC.stair_classTC_refined`, with the staircase
+theorem as the hypothesis `UnionCorr.GermStaircase`. The check
+computes them for C = 2, …, 8 (item 7 of §6.5). In coordinates of $V_T$ in which these
 equations are coordinates, scaling them preserves the ideal of the
 cone. So the torus S of §1 can act on them by any characters with the
 correct plane restriction. Give them the characters $\varepsilon_1$,
@@ -513,9 +526,41 @@ Macdonald hooks of the exterior boxes of T. In the Jack limit the
 K-polynomial becomes the multidegree, which is $\pm P_C$ by
 `Geo.classP_eq_eps_PC`. The Jack coefficient of the core is then
 the Jack limit of $O(\zeta)$ times $P_C(\zeta)$, up to sign, and the
-core formula becomes `jackLink`. That the C linear equations of the
-core have these plane weights has been checked only for C = 2 and
-C = 3. The choice of their characters is not determined by the cone.
+core formula becomes `jackLink`. The plane weights of the C linear
+equations rest on the staircase theorem of the union correspondence
+note, which Lean takes as a hypothesis. The choice of their characters
+is not determined by the cone.
+
+**In Lean.** [Hook21CoreObserver.lean](../../StanleyConj/Hook21CoreObserver.lean)
+proves the computation of the observer characters.
+`UnionCorr.Zeta.zetaHom_tt_zero_sub` gives
+$`\zeta_T(\chi_r)=(0,-(v_0+r))`$. `UnionCorr.Zeta.neg_chi_zeta_eq_lW`
+identifies $`\zeta_T(-\chi_r)`$ with the weight of the lower hook of
+$b_r$, and `UnionCorr.Zeta.obsChar_zeta_eq` shows that $O(\zeta_T)$ is
+$O_T$ up to a signed monomial.
+[Hook21CoreFormula.lean](../../StanleyConj/Hook21CoreFormula.lean)
+states the rest. The lattice of characters of the torus of $Y_n$ times
+the plane torus is `UnionCorr.Zeta.CoreL n`, and `coreSpec φ` is the
+specialization that is φ on the torus of $Y_n$ and the identity on the
+plane torus. The characters $\varepsilon_1$, $\varepsilon_2$ and
+$-\chi_r$, each with total degree 1, are `coreEqWeights n`. For a
+grading D of tangent coordinates of $T_n$, `IsCoreGrading n D` says that
+D restricts to the physical weights through `coreSpec (stairHom n)` and
+that the K-polynomial of the cone for D is the Euler product of
+`coreEqWeights n` times $`\mathcal K(\mathrm{TC}_0Y_n)`$ for the grading
+`UnionCorr.StairTC.wYR n`. The physical restriction uses `stairHom n`,
+the weights of the staircase theorem. At the core, `stairHom n` and the
+zeta characters agree on every $t_{ab}$ and on β. The hypothesis that
+such a grading exists is `UnionCorr.Zeta.CoreEquivariantK n`. Under
+`IsCoreGrading`, `UnionCorr.Zeta.evalEquivariantMacPair_core` proves
+the display above at every specialization `coreSpec φ` with no
+total-degree part, with the signed monomial of Claim K for the core in
+place of $`\pm q^{i_0}t^{j_0}`$. It uses `kEval_TCY_at` and
+`YnClassEq n`, which follows from `detColon`.
+`UnionCorr.Zeta.coreFormula` proves the core formula at every L-shaped
+triple, with $`F^{\mathrm{win}}_T`$ a signed monomial times
+`extProdMac`. The plan for constructing the grading is in
+[the progress note of the effort](../inprogress/equivariant_core/progress.md).
 
 ### 6.4 Equivariant nonnegativity
 
@@ -628,8 +673,9 @@ All computations are exact.
 6. The script computes $`G_T/G_{T_\star}(q,t,\zeta_T)`$, with $G_T$
    from Sage's Macdonald J polynomials, for T⋆ and three other
    L-shaped triples with n = 3 (table below).
-7. At the cores for C = 2 and C = 3, the linear equations of item 2
-   (item 9 of the log) have plane weights (1, 0), (0, 1) and (1, 0), (0, 1), (0, 2).
+7. At the cores for C = 2, …, 8, the linear equations of item 2
+   (item 9 of the log) have the plane weights (1, 0) and (0, m) for
+   m = 1, …, C − 1.
 
 With items 4 and 5, as functions of the characters ζ of the torus of
 $Y_3$,
@@ -700,3 +746,19 @@ passed kernel replay with `scripts/Replay.lean`,
 `tools/check_layers.sh` reported no forbidden imports, the strict
 admission report was unchanged, and the output of
 `scripts/Highlights.lean` agreed with `scripts/highlights.expected`.
+
+Also on 17 December 2026, the same checks covered
+[Hook21CoreObserver.lean](../../StanleyConj/Hook21CoreObserver.lean)
+and [Hook21CoreFormula.lean](../../StanleyConj/Hook21CoreFormula.lean).
+`UnionCorr.Zeta.obsChar_zeta_eq` and
+`UnionCorr.Zeta.evalEquivariantMacPair_core` depend on no admission.
+`UnionCorr.Zeta.coreFormula` depends on the nested-pairs input and the
+two Haiman inputs, through `kMacLink`, and takes `IsCoreGrading` as a
+hypothesis. `lake build` passed with both modules in the umbrella
+(10999 jobs). Both modules passed kernel replay with
+`scripts/Replay.lean`. `tools/check_layers.sh` reported no forbidden
+imports. The strict admission report was unchanged, and the output of
+`scripts/Highlights.lean` agreed with `scripts/highlights.expected`.
+The check script, extended to the cores with C = 2, …, 8, passed under
+`sage -python -B checks/check_core_formula_c2.py` (Sage 10.9, 1 min
+50 s).
