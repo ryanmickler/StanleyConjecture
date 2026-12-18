@@ -373,6 +373,8 @@ import StanleyConj.Hook21MacKChain
 import StanleyConj.Hook21MacKLink
 import StanleyConj.Hook21CoreObserver
 import StanleyConj.Hook21CoreFormula
+import StanleyConj.GenGrMaps
+import StanleyConj.Hook21CoreChain
 import StanleyConj.Hook21Pieri
 import StanleyConj.Hook21Zero
 import StanleyConj.Hook21TwoCol
