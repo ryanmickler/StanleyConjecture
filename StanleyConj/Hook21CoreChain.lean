@@ -19,9 +19,10 @@ pair of graded maps (`GrMaps`) between
 
 for the plane weights refined by the total degree. The coordinates of `Y_n` have the weights
 `StairTC.wYT n`, those of the torus of `Y_n` through `stairHom n` (`stripHom_core`). The proof
-follows the proof of `MacK.kClassStrip` (`Hook21MacKChain.lean`), with graded maps in place of
-`K`-polynomials. The torus of `Y_n` cannot yet be moved to the tangent coordinates: the free factors
-on the two sides must first be cancelled (`notes/inprogress/equivariant_core/progress.md`).
+follows the proof of `kClassStrip` (`Hook21MacKChain.lean`), with graded maps in place of
+`K`-polynomials. It also records the balance of the weights from the same proof. The free
+factors on the two sides are cancelled in `Hook21CoreGrading.lean`, which moves the torus of `Y_n`
+to tangent coordinates (`coreEquivariantK`).
 -/
 
 open MvPolynomial Geo
@@ -128,7 +129,7 @@ free coordinates `F`. The coordinates of `Y_n` have the weights `StairTC.wYT n` 
 linear equations `coreLinWts m` (`extWeights_core`), all refined by the total degree.
 
 The proof composes `TangentCoordinates.cone_equiv`, `WGA.windowGermTCw`, `KTT.hookModel` and
-`schurTCw` at `T_n`, as in the proof of `MacK.kClassStrip`, and takes the balance from the same
+`schurTCw` at `T_n`, as in the proof of `kClassStrip`, and takes the balance from the same
 proof (`Balance.charBalance`, `extWeightsTable`). -/
 theorem coreChain (m : ℕ)
     (A : TangentCoordinates (stair (m + 2)) (hook21 (m + 1)) (stair (m + 3))) :
@@ -245,7 +246,7 @@ theorem coreChain (m : ℕ)
     · exact refineW_deg _ hLS0 j
     · exact refineW_deg _ (stairL_deg _) j
     · exact refineW_deg _ hLW0 j
-  -- the balance of the weights, as in the proof of `MacK.kClassStrip`
+  -- the balance of the weights, as in the proof of `kClassStrip`
   have hbalM : vtWts μ ν lam +
         (Finset.univ : Finset (Window.Skew μ lam × Window.Skew μ lam)).val.map (Window.glWt μ lam) =
       (Finset.univ : Finset (Fin (2 * μ.size + ν.size))).val.map LW +

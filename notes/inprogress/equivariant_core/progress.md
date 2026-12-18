@@ -18,14 +18,21 @@ by Claude at Ryan's request (A044).
 
 - **Branch.** `claude/equivariant-core` (PR 49), from commit 305e465 of
   `claude/equivariant-macdonald` (PR 48). The construction of the
-  grading continues on `claude/core-grading`, from 7e243b5 of
-  `claude/equivariant-core`.
+  grading is on `claude/core-grading`, from 7e243b5 of
+  `claude/equivariant-core` (local, not pushed).
 - **Files owned.** `StanleyConj/Hook21CoreObserver.lean`,
   `StanleyConj/Hook21CoreFormula.lean`, this folder, and the changes to
   §6.3 and §7 of the equivariant Macdonald note, to item 9 of
   `checks/check_core_formula_c2.py` and to the guide's section on the
   equivariant Macdonald coefficient. On `claude/core-grading` also
-  `StanleyConj/GenGrMaps.lean` and `StanleyConj/Hook21CoreChain.lean`.
+  `StanleyConj/GenGrMaps.lean`, `StanleyConj/GenConeCoords.lean`,
+  `StanleyConj/GenWtCoords.lean`, `StanleyConj/GenKPolyLinear.lean`,
+  `StanleyConj/UnionTangentCoordsChange.lean`,
+  `StanleyConj/Hook21CoreChain.lean` and
+  `StanleyConj/Hook21CoreGrading.lean`.
+  `StanleyConj/GenLineality.lean` is DeepSeek's commit 972fc88 of
+  `deepseek/lineality`, picked onto this branch as 02a823f, with
+  corrected docstrings in f85b981.
 
 ## Completed
 
@@ -67,8 +74,7 @@ part, extended by the identity on the plane torus, $K_{T_n}$ is the
 signed monomial of Claim K for the core and $O(\varphi)$ is the Euler
 product of the linear equations.
 
-- **Step 1 of the plan below: the isomorphism at the core** (branch
-  `claude/core-grading`, staged, not committed). `UnionCorr.GrMaps`
+- **The isomorphism at the core** (branch `claude/core-grading`). `UnionCorr.GrMaps`
   (`GenGrMaps.lean`, a general module) records a pair of graded algebra
   maps between two cone rings that are inverse to each other modulo the
   ideals. Unlike isomorphisms of quotients, such pairs extend directly by
@@ -79,7 +85,14 @@ product of the linear equations.
   `WGA.windowGermTCw`, `KTT.hookModel` and `schurTCw` at $T_n$, n = m + 3.
   It gives graded maps between $`\mathbb C[V\oplus S]/I^{e}`$ and
   $`\mathbb C[Y\oplus F]/J^{e}`$ for the weights `StairTC.wYT n` on Y and
-  weights of total degree 1 on F. `#print axioms` shows `sorryAx`, and
+  weights of total degree 1 on F. Here V is the tangent space of the
+  product of the three Hilbert schemes, with the coordinates of
+  `A.Coord` and the cone ideal I = `A.coneIdeal`. S is the space of the
+  $n^2$ coordinates of $`\mathfrak{gl}_S`$ from the window germ theorem.
+  Y is the space of the coordinates `YCoord n`, and
+  J = `tangentConeIdeal (Yideal n)`. F is a space of free coordinates,
+  and the superscript e denotes the extension to the larger polynomial
+  ring. `#print axioms` shows `sorryAx`, and
   `#sorry_deps` names only
   `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`,
   the nested-pairs input of the window germ theorem.
@@ -106,68 +119,64 @@ and 0 offending imports; `python3 scripts/sorry_report.py --strict`
 reported 18 declarations, unchanged; the highlights output agreed with
 `scripts/highlights.expected`.
 
-## Blocker
+Checks of the construction of the grading (17 December 2026, branch
+`claude/core-grading` at f85b981 and the note changes): `lake build
+StanleyConj` passed (11007 jobs). The kernel replay with
+`scripts/Replay.lean` of `GenGrMaps`, `GenLineality`, `GenConeCoords`,
+`GenWtCoords`, `GenKPolyLinear`, `UnionTangentCoordsChange`,
+`Hook21CoreChain`, `Hook21CoreGrading` and `Hook21CoreFormula` exited
+with 0. `bash tools/check_layers.sh` reported 218 family files, 639
+general files and 0 offending imports. `python3 scripts/sorry_report.py
+--strict` reported 18 declarations, unchanged. The output of
+`scripts/Highlights.lean` agreed with `scripts/highlights.expected`.
+`#print axioms` gave propext, Classical.choice and Quot.sound for
+`Lineality.eq_map_comap_of_pderiv_mem`, `ConeCoords.pderivSplitting`,
+`ConeCoords.exists_split_coords`, `StairTC.kPoly_map_inl_sup_span`,
+`StairTC.kPoly_map_rename_subtype` and
+`TangentCoordinates.weights_eq_vtWts`. `#sorry_deps` names only the
+nested-pairs input for `Zeta.coreChain` and `Zeta.coreEquivariantK`,
+and the nested-pairs input and the two Haiman inputs for
+`Zeta.coreFormula_exists`.
 
-`CoreEquivariantK n` is not proved. Proving it means constructing tangent
-coordinates of $T_n$ in which the torus of $Y_n$ acts diagonally.
+## The grading (done, 17 December 2026)
 
-The chain `WGA.windowGermTCw`, `KTT.hookModel`, `schurTCw` does not give
-this directly. At $T_n$ (where $\varrho=0$) it gives a graded isomorphism
+`UnionCorr.Zeta.coreEquivariantK` proves `CoreEquivariantK n` for every
+n ≥ 3, and `UnionCorr.Zeta.coreFormula_exists` states the core formula
+with this grading. §6.3 of the
+[equivariant Macdonald note](../../geometric_symmetries/equivariant_macdonald.md#6-the-core-formula)
+describes the construction in five steps. The Lean declarations of the
+steps are the following.
 
-```math
-\mathbb C[V\oplus S]/I^{e}\;\cong\;\mathbb C[Y\oplus F]/J^{e},
-```
+1. **The isomorphism at the core.** `Zeta.coreChain`, which also gives
+   the balance of the weights with the plane weights `Zeta.coreLinWts m`
+   of the linear equations (`Zeta.extWeights_core`).
+2. **Cancelling the free factors.** `ConeCoords.pderiv_mem_of_freeCoeff_ne`
+   shows that the coordinates of $Y_n$ whose images under the maps of
+   step 1 involve a free coordinate are directions in which J is
+   translation invariant. `ConeCoords.pderivSplitting` (from
+   `Lineality.eq_map_comap_of_pderiv_mem`) then extends J from the ideal
+   $J_0$ in the other coordinates $Y_0$. `ConeCoords.eq_span_linear_sup`
+   writes I as the linear forms of I plus the image of J under the
+   coordinate forms, and `ConeCoords.coordForm_linearIndependent`
+   proves that the forms of $Y_0$ are independent modulo I.
+3. **Coordinates.** `WtCoords.exists_linear_wtBasis` gives a basis of
+   weight vectors of the linear forms of I, and
+   `ConeCoords.exists_split_coords` extends it with the forms of $Y_0$
+   and coordinate vectors to a basis in which
+   $`I=J_0(z)^{e}+(E)`$, with E the variables of the linear forms of I
+   and z those of the forms of $Y_0$. `TangentCoordinates.changeCoords` moves A to
+   these coordinates.
+4. **The grading.** `ConeCoords.weights_balance`, the balance of
+   `coreChain` and `TangentCoordinates.weights_eq_vtWts` give the
+   weights of E. `Zeta.coreEqWeights_map` and `Zeta.coreEqLift` match
+   them with `coreEqWeights n`.
+5. **The K-polynomial.** `StairTC.kPoly_map_inl_sup_span`,
+   `StairTC.kPoly_map_rename_inl`, `StairTC.kPoly_map_rename_subtype`
+   and `kPoly_comp`.
 
-equivariant for the plane weights and the total degree, with free
-coordinates on both sides. Here V is the tangent space of the product of
-the three Hilbert schemes, with the coordinates of `A.Coord` and the cone
-ideal I = `A.coneIdeal`. S is the space of the $n^2$ coordinates of
-$`\mathfrak{gl}_S`$ from the window germ theorem. Y is the space of the
-coordinates `YCoord n`, and J = `tangentConeIdeal (Yideal n)`. F is a
-space of free coordinates. The superscript e denotes the extension to the
-larger polynomial ring. The torus of $Y_n$ acts on the right-hand side,
-but an isomorphism of this form need not take V to a subspace that this
-torus preserves. The free factors have to be cancelled first.
+## Next step
 
-## Next step: constructing the grading (plan of 17 December 2026)
-
-1. **The isomorphism at the core** (Claude; done as `coreChain`, above). Compose the chain at $T_n$
-   with the presentation of A, as in the proof of `MacK.kClassStrip`. The
-   weights of the coordinates of Y are `stairHom n ∘ wY`. At $T_n$ the
-   strip columns are n − 1 − i, so `KTT.stripHom` equals `stairHom n`.
-2. **Coordinates** (Claude). J contains no linear form for n ≥ 3
-   (`UnionCorr.Zeta.tcYNoLinear`). So $`(V\oplus S)^{*}`$ has a basis consisting of
-   a basis E of the n − 1 linear forms in I and of lifts $u_y$, $u_f$ of
-   the preimages of the coordinates of Y and F. In this basis
-   $`I^{e}=(E)+J(u_Y)^{e}`$.
-3. **Cancelling the free factors.** Each derivative $`\partial/\partial s`$,
-   s ∈ S, maps $I^e$ into itself. In the new basis it is the derivative
-   along a direction with no component in E, because $I^e$ contains no
-   constant, and with its component in Y in the lineality space Λ(J), the
-   directions whose derivative maps J into J. Two general lemmas, task
-   A046 for DeepSeek (`coordination/A046_GenLineality.lean`), give the
-   rest. First, Λ(J) is spanned by weight vectors of the torus of $Y_n$.
-   For n ≥ 3 the coordinates of Y have pairwise distinct weights for this
-   torus: the coefficients of β in `wY` are 0 on $A_{ij}$, 1 on $B_{ji}$,
-   n − 1 on $B_p$ and 2 − n on $a_p$, and within each group the weights
-   differ. So Λ(J) is spanned by coordinate vectors, $`Y=Y_0\sqcup Y_1`$,
-   and no change of coordinates of Y is needed. Second, J is extended
-   from an ideal $J_0$ in the coordinates $Y_0$.
-   Restricting to V × 0 then gives $`I=(E)+J_0(z)^{e}`$ with
-   $`z=u_{Y_0}|_V`$. The forms z are linearly independent modulo E,
-   because a dependence would give a nonzero linear form in the
-   coordinates of S alone that all the derivatives $`\partial/\partial s`$
-   annihilate.
-4. **The grading** (Claude). The coordinates z get the characters
-   `coreEmbed n (wYR n y)`. E gets `coreEqWeights n`, which needs the plane
-   weights of E to be `StairTC.stairEq n`. These weights follow from the
-   character of the degree-1 part under the isomorphism of step 1 and the
-   balance of characters used in `MacK.kClassStrip`. The remaining
-   coordinates get `corePlane` of their plane weights. Homogeneity comes
-   from `StairTC.TCY_homogeneous_wYR`, and the physical restriction holds
-   by step 1.
-5. **The K-polynomial** (Claude). The ideal (E) + $J_0^e$ has K-polynomial
-   $`\prod_{w\in E}(1-e^{w})\,\mathcal K(J_0)`$. Free coordinates do not
-   change the K-polynomial (`StairTC.kPoly_map_rename_inl`), so
-   $`\mathcal K(J_0)=\mathcal K(J)`$. A change of coordinates of Y by
-   weight vectors does not change $`\mathcal K(J)`$ either.
+The effort's goal is reached. A PR of `claude/core-grading` into `main`
+(after PR 49) is Ryan's call. When the work merges, the results are
+already in §6.3 and §7 of the note and in the guide, and this folder
+can be removed.
