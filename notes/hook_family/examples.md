@@ -374,8 +374,9 @@ assumptions checked by Lean.
 Several groups of Lean modules begin with `Hook21` and do different jobs. The table says
 which proof each group belongs to. It was computed from the import lines of `main` at
 `faf321b` (17 December 2026): a module belongs to a proof when the module that proves that
-proof's theorem imports it, directly or through other modules. The two `Hook21Core*` modules
-added since by the core formula work were checked on the same rule at `71e6be7` (18 December 2026).
+proof's theorem imports it, directly or through other modules. The four `Hook21Core*` modules
+added since by the core formula work were checked on the same rule on the branch of PR #55 at
+`3337f5d` (18 December 2026).
 
 | Modules | Content | Imported by |
 | --- | --- | --- |
@@ -386,4 +387,5 @@ added since by the core formula work were checked on the same rule at `71e6be7` 
 | `Hook21Combined` | Conjecture 8.3 for $\nu=(2,1^k)$ without admissions | imports both proofs |
 | `Hook21MacKAux`, `Hook21MacKChain`, `Hook21MacKLink` | The $K$-theoretic Macdonald form of `jackLink`, described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
 | `Hook21CoreObserver`, `Hook21CoreFormula` | The observer factor of the core at the zeta characters, and the core formula for $\nu=(2,1^k)$ from the explicit hypothesis `CoreEquivariantK n`, described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
+| `Hook21CoreChain`, `Hook21CoreGrading` | The chain of tangent-cone isomorphisms at the core, and a grading at the core that proves `CoreEquivariantK n` for every n ≥ 3. With it Lean states the core formula with no hypothesis on the core (`UnionCorr.Zeta.coreFormula_exists`), described in [the equivariant Macdonald coefficient](../geometric_symmetries/equivariant_macdonald.md) | neither proof |
 | `Hook21Flow*` (23 modules, declarations in `MacdonaldFlow.Hook`) | The flow polytope of the hook, described in the [flow polytope notes](../inprogress/macdonald_flow_polytope/progress.md). These modules take the hook as the first input $\mu$, where the proofs above take it as $\nu$ | neither proof |
