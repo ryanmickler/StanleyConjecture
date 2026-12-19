@@ -133,8 +133,21 @@ The second is Nakajima's fixed-point formula for Jack polynomials (arXiv:1401.67
 Theorem 3.18), which Theorem A.6 of the note translates. Its consequence for Jack pairings
 is `UnionCorr.unionJack`: $`g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]`$, where
 $`[\mathrm{TC}_{T}]`$ is the multidegree of the tangent cone, its equivariant cohomology class
-written in $\epsilon_1$ and $\epsilon_2$, evaluated at $(\epsilon_1,\epsilon_2)=(\alpha,-1)$. No
-proof of the equivariant statement for the plane has been found in print. The nearest proved
+written in $\epsilon_1$ and $\epsilon_2$, evaluated at $(\epsilon_1,\epsilon_2)=(\alpha,-1)$.
+The Lean statement records classes by their restrictions to the fixed points. That the
+restriction of the class of $𝔏$ to $I_T$ is the class of $`\mathrm{TC}_{T}`$ in $V_T$ is
+property (C4) of the note. It is Anderson and Fulton, *Equivariant Cohomology in Algebraic
+Geometry*, Cambridge Stud. Adv. Math. 210, Cambridge University Press, 2024, §17.4,
+Proposition 4.1, proved there by the deformation to the normal cone. It applies because
+$`H_{|\mu|}\times H_{|\nu|}\times H_N`$ is smooth and its tangent weights at $I_T$ are nonzero.
+The proposition was read in the authors' draft of 31 August 2021, p. 339. The pivot congruences
+of the note's appendix use the K-theoretic form of (C4), for which no published proof at these
+points was found; the docstring of
+[`MacCongruence.wallConeK_pivot_of_edge`](../../StanleyConj/UnionMacWalls.lean#L303) gives the
+status.
+
+No proof of the equivariant Grojnowski union theorem for the plane has been found in print.
+The nearest proved
 result found is in Chávez Sarmiento, *The Hilbert–Chow algebra of a proper surface and
 Grojnowski calculus*, Harvard doctoral dissertation (2024). For the Chow groups of the
 Hilbert schemes of a proper surface, without a torus action, it proves that the union
