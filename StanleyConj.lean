@@ -266,6 +266,13 @@ import StanleyConj.UnionGorensteinRing
 import StanleyConj.UnionMacWeyl
 import StanleyConj.UnionMacEquivariantCone
 import StanleyConj.UnionMacEquivariant
+import StanleyConj.MacdonaldFlowGapCharacters
+import StanleyConj.MacdonaldFlowComponentKernel
+import StanleyConj.MacdonaldFlowComponentGaps
+import StanleyConj.MacdonaldFlowGapInsertion
+import StanleyConj.MacdonaldFlowComponentEndpoint
+import StanleyConj.MacdonaldFlowSliceComparison
+import StanleyConj.MacdonaldFlowEquivariant
 import StanleyConj.UnionMacTorRegular
 import StanleyConj.UnionMacTorRing
 import StanleyConj.UnionMacTorWeights

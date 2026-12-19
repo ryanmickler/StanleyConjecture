@@ -134,6 +134,9 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   every L-shaped triple. Lean proves the core formula for (2, 1ᵏ),
   with a grading of the tangent cone of the core by the torus of
   $Y_n$ and the plane torus that it constructs.
+- [Component ratios and the flow polytope](inprogress/flow_component_twists/progress.md)
+  records the equivariant kernel and endpoint, the conditional Lean
+  theorem for the GSG character, and the remaining graded slice comparison.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.

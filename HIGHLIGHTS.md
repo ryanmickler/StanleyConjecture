@@ -1974,6 +1974,19 @@ and Weyl invariance have no admissions. Physical specialization recovers
 the Macdonald coefficient $`G_T(q,t)`$ for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
 This uses the two cited Haiman inputs through Claim K.
 
+**Component ratios and the flow polytope.**
+[The component formula](notes/inprogress/flow_component_twists/equivariant_polytope_sum.md)
+uses the same lattice points and signed weights as the physical flow sum.
+Each growing column multiplies its sink node by its component character
+and divides its source node by that character. The endpoint also changes.
+[`MacdonaldFlow.Component.component_polytope_sum`](StanleyConj/MacdonaldFlowEquivariant.lean)
+proves the formula for a given cone grading under `SliceTransport`, a
+graded isomorphism after adjoining free coordinates with an equality of
+ambient weight multisets at each gap. Constructing such a grading and
+isomorphisms in general remains open in Lean. The physical specialization
+and the case with no separating cut use the ordinary endpoint and need
+no transport hypothesis. These formulas use the two Haiman inputs above.
+
 **The family `ν = (2, 1^k)`.** Let T be an L-shaped triple: $\nu=(2,1^k)$ and
 $\lambda/\mu$ is a vertical strip of k + 2 boxes in n ≥ 3 columns. The
 [Macdonald form of `jackLink`](StanleyConj/Hook21MacKLink.lean), `UnionCorr.Zeta.kMacLink`,
