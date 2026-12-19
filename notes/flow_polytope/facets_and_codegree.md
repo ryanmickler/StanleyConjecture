@@ -135,9 +135,10 @@ makes every admissible cut strict.
 **Nonnegativity of e** (`MacdonaldFlow.exists_witness_nonneg`). The detour of e
 (`MacdonaldFlow.detour`) is 1 on e, plus 1/n on each edge from a source into the start of e
 if e starts at an intermediate vertex, plus 1/n on each edge from the end of e to a sink if e
-ends at an intermediate vertex. It is conserved. The witness is δ·(b − b_e·detour(e)), where
-b is the base flow. It vanishes on e. On any other edge e′ the subtracted amount is at most
-$`b_e/n<2A_0/n\le A_0`$ when e′ is a boundary edge and zero otherwise, so the witness is
+ends at an intermediate vertex. It is conserved. The witness is
+$`\delta\,(b-b_e\,\mathrm{detour}(e))`$, where b is the base flow. It vanishes on e. On any
+other edge e′ the subtracted amount is at most $`b_e/n<2A_0/n\le A_0`$ when e′ is a boundary
+edge and zero otherwise, so the witness is
 positive there (`MacdonaldFlow.detour_bound`, which uses n ≥ 2). Its total is below 1/4, so
 every capacity inequality is strict and every margin is below 1 ≤ s. Every sink has two
 distinct incoming edges, from the first intermediate vertex and from the first source at
@@ -145,8 +146,8 @@ level 0, so every margin is positive. The rank-one table $`r_ic_j/\sum_jc_j`$ th
 entry strictly between 0 and s (`MacdonaldFlow.lhs_lt_of_pos`).
 
 **Capacity of the direct edge d** (`MacdonaldFlow.exists_witness_cap`). Start from
-δ·b + (1 − δ/2)·𝟙_d, which is 1 on d and δ/2 on every other direct edge. Its margins are
-below 1/4 + 1 ≤ 3n/4. Add flow routed through the first intermediate vertex
+$`\delta\,b+(1-\delta/2)\,𝟙_d`$, where $`𝟙_d`$ is the indicator of d. This is 1 on d and
+δ/2 on every other direct edge, and its margins are below 1/4 + 1 ≤ 3n/4. Add flow routed through the first intermediate vertex
 (`MacdonaldFlow.route`, `MacdonaldFlow.exists_route`) to make every margin 3n/4. The routed
 flow is nonnegative and zero on the direct edges. The constant table 3/4 has these margins,
 and 3/4 < s.
@@ -188,7 +189,8 @@ the set of all sinks and |B| = n − 1, and $`(2^n-2)^2`$ have A and B nonempty 
 
 ## 2. The codegree
 
-An integer forward vector z is a **strict interior point** of the dilate k·𝒫
+An integer forward vector z is a **strict interior point** of the dilate
+$`k\,𝒫_{n,R,s}`$, written k·𝒫 below,
 (`MacdonaldFlow.IsStrictInteriorPoint k z`) if z is conserved, $`z_e\ge 1`$ on every forward
 edge, $`z_d\le k-1`$ on every direct edge, and
 
