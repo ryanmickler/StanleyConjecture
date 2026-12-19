@@ -392,9 +392,11 @@ theorem sum_sinkExtra (R : ℕ) : ∑ u ∈ range R, sinkExtra R u = R * R / 2 :
   simp only [sinkExtra, sourceExtra]
   omega
 
+/-- The starting positions `MacdonaldFlow.sourceStart R t` increase with t. -/
 theorem sourceStart_mono (R : ℕ) : Monotone (sourceStart R) :=
   monotone_nat_of_le_succ fun t => by simp [sourceStart, sum_range_succ]
 
+/-- The starting positions `MacdonaldFlow.sinkStart R t` increase with t. -/
 theorem sinkStart_mono (R : ℕ) : Monotone (sinkStart R) :=
   monotone_nat_of_le_succ fun t => by simp [sinkStart, sum_range_succ]
 

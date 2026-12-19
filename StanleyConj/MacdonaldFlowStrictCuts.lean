@@ -118,45 +118,61 @@ theorem conserved_iff (x : Forward n R s → ℝ) : Conserved x ↔ ∀ t : Fin 
 
 /-! ### Linearity -/
 
+/-- The outflow at a vertex is additive in the forward vector. -/
 @[simp] theorem outflow_add (x y : Forward n R s → ℝ) (v : Vertex n R) :
     outflow (x + y) v = outflow x v + outflow y v := by
   simp [outflow, sum_add_distrib]
 
+/-- The inflow at a vertex is additive in the forward vector. -/
 @[simp] theorem inflow_add (x y : Forward n R s → ℝ) (v : Vertex n R) :
     inflow (x + y) v = inflow x v + inflow y v := by
   simp [inflow, sum_add_distrib]
 
+/-- The outflow at a vertex is homogeneous in the forward vector. -/
 @[simp] theorem outflow_smul (c : ℝ) (x : Forward n R s → ℝ) (v : Vertex n R) :
     outflow (c • x) v = c * outflow x v := by
   simp [outflow, mul_sum]
 
+/-- The inflow at a vertex is homogeneous in the forward vector. -/
 @[simp] theorem inflow_smul (c : ℝ) (x : Forward n R s → ℝ) (v : Vertex n R) :
     inflow (c • x) v = c * inflow x v := by
   simp [inflow, mul_sum]
 
+/-- The outflow at a vertex of a difference of forward vectors is the difference of the
+outflows. -/
 @[simp] theorem outflow_sub (x y : Forward n R s → ℝ) (v : Vertex n R) :
     outflow (x - y) v = outflow x v - outflow y v := by
   simp [outflow, sum_sub_distrib]
 
+/-- The inflow at a vertex of a difference of forward vectors is the difference of the
+inflows. -/
 @[simp] theorem inflow_sub (x y : Forward n R s → ℝ) (v : Vertex n R) :
     inflow (x - y) v = inflow x v - inflow y v := by
   simp [inflow, sum_sub_distrib]
 
+/-- The sink margins are additive in the forward vector. -/
 @[simp] theorem sinkMargin_add (x y : Forward n R s → ℝ) (i : Fin n) :
     sinkMargin (x + y) i = sinkMargin x i + sinkMargin y i := inflow_add x y _
 
+/-- The source margins are additive in the forward vector. -/
 @[simp] theorem sourceMargin_add (x y : Forward n R s → ℝ) (j : Fin n) :
     sourceMargin (x + y) j = sourceMargin x j + sourceMargin y j := outflow_add x y _
 
+/-- The sink margins are homogeneous in the forward vector. -/
 @[simp] theorem sinkMargin_smul (c : ℝ) (x : Forward n R s → ℝ) (i : Fin n) :
     sinkMargin (c • x) i = c * sinkMargin x i := inflow_smul c x _
 
+/-- The source margins are homogeneous in the forward vector. -/
 @[simp] theorem sourceMargin_smul (c : ℝ) (x : Forward n R s → ℝ) (j : Fin n) :
     sourceMargin (c • x) j = c * sourceMargin x j := outflow_smul c x _
 
+/-- The sink margins of a difference of forward vectors are the differences of the sink
+margins. -/
 @[simp] theorem sinkMargin_sub (x y : Forward n R s → ℝ) (i : Fin n) :
     sinkMargin (x - y) i = sinkMargin x i - sinkMargin y i := inflow_sub x y _
 
+/-- The source margins of a difference of forward vectors are the differences of the source
+margins. -/
 @[simp] theorem sourceMargin_sub (x y : Forward n R s → ℝ) (j : Fin n) :
     sourceMargin (x - y) j = sourceMargin x j - sourceMargin y j := outflow_sub x y _
 
