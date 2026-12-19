@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddAttain
 /-!
 # The unique balanced lift at both minimum costs
 
-Section 4 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, specifies
+Section 4 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026) specifies
 the two exponents of a projected demand. Here we recover the endpoints
 from the common total, and show that for an integral demand any
 representation of a positive multiple attaining the two minima gives

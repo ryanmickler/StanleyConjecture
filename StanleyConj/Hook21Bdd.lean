@@ -93,7 +93,7 @@ theorem bdd_hook21_iff_pieri :
 `PMacF/(1-t)^(n²+1)` has nonnegative integral coefficients in `α,γ` after
 physical substitution. The exponent counts the labels outside a full
 support. The exterior and observer hooks are normalized separately.
-See `notes/hook_family/hook_family_nonnegativity.md`, §6, (10), at `48dbb74`, in ordinary hook
+See `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §6, (10), in ordinary hook
 signs here. `BddHook21Window_holds` in `Hook21BddTarget` proves this claim. -/
 def BddHook21Window : Prop :=
   ∀ (μ lam : YoungDiagram) (k n : ℕ) (hn : (KTT.stripCols μ lam).card = n),

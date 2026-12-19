@@ -24,7 +24,7 @@ Adv. Math. 77 (1989), [p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#
 says that $g_{\mu\nu;\lambda}$ is a polynomial in $\alpha$ with nonnegative integer
 coefficients. Lean proves it when $\nu=(2,1^k)$, for every $k\ge 0$ and all $\mu$ and
 $\lambda$, with no admitted results
-(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri`).
+(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
 This family contains triples with every positive value of the Littlewood–Richardson
 coefficient $c^\lambda_{\mu\nu}$ of Schur functions. For example,
 $c^\lambda_{\mu\nu}=n-1$ for $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and

@@ -38,8 +38,8 @@ snapshot. `scripts/audit.sh`, `tools/check_layers.sh` and
 existing [proof status](../hook_family/examples.md#proof-status-and-reading-order).
 The higher-multiplicity BDD theorem uses no admissions. The full
 hook proof uses [five external inputs](bdd_hook21.md#proof-dependencies-and-checks).
-The independent Jack theorem uses [five external results and three
-admissions with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+The independent Jack theorem uses [five admissions, two external
+results and three with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
 No hypotheses, admissions or imports changed.
 
 The next step is review of the written deduction. The general

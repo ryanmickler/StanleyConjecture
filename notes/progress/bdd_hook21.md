@@ -26,10 +26,10 @@ triple through the Macdonald normalization and Jack specialization.
 It includes a six-hook coefficient table, the five cases, a proof
 diagram and a three-column count. The two-plane calculation explains
 why multidegree additivity alone cannot establish the higher signs.
-The independent Jack proof uses eight admissions only at higher
-multiplicity, five external results and three with local arguments.
+The independent Jack proof uses five admissions, all at higher
+multiplicity: two external results and three with local arguments.
 The [source list](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
-identifies all eight. The [combined proof](hook_proof_and_00ts.md) uses none.
+identifies all five. The [combined proof](hook_proof_and_00ts.md) uses none.
 The general specialization theorem
 `SymFun.bddPair_polynomial_with_jack_specialization` uses no admissions.
 
@@ -87,10 +87,10 @@ also appears in `README.md`, `HIGHLIGHTS.md`, `RESULTS.md`,
 | `Hook21BddExterior` | `UnionCorr.Zeta.exteriorObserverCount_add_window` counts the ordinary hooks with the separate observer convention of `MacLink`. |
 | `Hook21Bdd` | `UnionCorr.Zeta.bddNonneg_hook21_of_not_lShaped` proves the remaining shapes. `UnionCorr.Zeta.bdd_hook21_iff_pieri` gives a direct equivalent sign question. `UnionCorr.Zeta.bdd_hook21_of_window` requires only the window sign. |
 | `Hook21BddPath`, `Hook21BddEndpoint` | `UnionCorr.Zeta.HookFan.Path.identities`, `cover_iff` and `single_coefficient` prove (5), the exact cover interval and the cancellation starting from (8) for integer demands. |
-| `Hook21BddSeries` | `UnionCorr.Zeta.HookFan.Path.fullPath_series` proves (6) coefficientwise after clearing the denominator. `UnionCorr.Zeta.HookFan.Path.fullPath_single_coefficient` computes the corrected coefficient directly from the full path. |
-| `Hook21BddSupport` | `UnionCorr.Zeta.HookFan.Path.fullPath_unique` proves uniqueness after clearing the denominator on arrays of Laurent series with the demand and degree bounds. |
+| `Hook21BddSeries` | `UnionCorr.Zeta.HookFan.Path.fullPath_series` proves (6) coefficientwise after clearing the denominator. `UnionCorr.Zeta.HookFan.Path.fullPath_single_coefficient` computes the corrected coefficient directly from the full path. The family theorem uses neither. |
+| `Hook21BddSupport` | `UnionCorr.Zeta.HookFan.Path.fullPath_unique` proves uniqueness after clearing the denominator on arrays of Laurent series with the demand and degree bounds. The family theorem does not use it, and `Hook21BddTarget` does not import this module. |
 | `Hook21BddEdges` | `UnionCorr.Zeta.HookFan.Path.fullSeries_mul_edges` and `UnionCorr.Zeta.HookFan.Path.weightedCoefficient_eq` compute the individual vertex factors after multiplying by the edge denominator and taking the endpoint differences. |
-| `Hook21BddConstantTerm` | `UnionCorr.Zeta.HookFan.weightedIntegrand_split` gives the rational decomposition of (7) over a field. `UnionCorr.Zeta.HookFan.pathSeries_split` identifies the corrected constant at the physical dictionary. |
+| `Hook21BddConstantTerm` | `UnionCorr.Zeta.HookFan.weightedIntegrand_split` gives the rational decomposition of (7) over a field. `UnionCorr.Zeta.HookFan.pathSeries_split` identifies the corrected constant at the physical dictionary. The family theorem uses neither. |
 | `Hook21BddTotal`, `Hook21BddProject` | `UnionCorr.Zeta.HookFan.HasTotal.unique` and `UnionCorr.Zeta.HookFan.HasTotal.project_eq` prove uniqueness of rational sums and invariance under affine projection with finite contributing fibers. |
 | `Hook21BddEqualDegree`, `Hook21BddDegreeTotal`, `Hook21BddFiber` | `UnionCorr.Zeta.HookFan.Degree.matched_value` evaluates the series of matched coefficients by partial fractions. `UnionCorr.Zeta.HookFan.vertexArray_value` determines any rational sum of the weighted vertex array. |
 | `Hook21BddCoordinates`, `Hook21BddOrder`, `Hook21BddEndpointTotal` | `UnionCorr.Zeta.HookFan.Lattice.endpoint_total` proves (7) for the endpoint array with a rational sum. The two preceding modules implement the edge differences and their order. |

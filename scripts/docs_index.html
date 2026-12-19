@@ -18,7 +18,7 @@
   leg ℓ, the Jack upper hook is (a + 1)α + ℓ and the Jack lower hook is aα + ℓ + 1.</p>
 <p>Lean proves three results.</p>
 <ul>
-  <li><a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri">Stanley’s
+  <li><a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">Stanley’s
     Conjecture 8.3 for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>. For all μ, λ and
     k ≥ 0 the Jack pairing has nonnegative integer coefficients in α. The proof uses no admitted results.</li>
   <li><a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Ben Dali
@@ -369,7 +369,7 @@
     Jack pairing has nonnegative integer coefficients in α. When c = 1 this
     follows from 8.5 because every Jack hook has nonnegative coefficients.
     Lean proves the case <span class="formula">ν = (2, 1<sup>k</sup>)</span> in two ways. The
-    <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
+    <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
     allows any μ and λ and every k ≥ 0, and uses no admitted results. For c &gt; 1,
     <a href="lean:SymFun.jack_nonneg_of_bdd">setting γ = 0</a> in the
     <a href="#macdonald-hooks">Macdonald theorem</a> proves the Jack result. Two applications of
@@ -475,10 +475,10 @@
     whose coefficients are <a href="lean:UnionCorr.Zeta.gapNonneg">nonnegative gap counts</a>,
     numbers of boxes determined by the gaps between the columns of the strip.
     This proves <a href="lean:UnionCorr.Zeta.Assembly.isNat_PCat">nonnegativity of the remaining factor</a>,
-    which completes the <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds">geometric case</a>.
+    which completes the <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window">geometric case</a>.
     With the domino, the other shapes that are not vertical strips, and vertical strips in one
     and in two columns, this completes the five cases of the hook family.</p>
-  <p class="status">The independent <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">geometric proof</a>
+  <p class="status">The independent <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window">geometric proof</a>
     admits two results of Knutson and Miller on multidegrees. It also admits three published
     results in our translation: Gangopadhyay, Rasul and Sebastian on nested charts, Costello
     and Grojnowski on products of stratum classes, and Nakajima on the Jack fixed-point map.
