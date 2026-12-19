@@ -7,7 +7,9 @@ on the ambient normal directions below.
 
 **Lean scope.** [The formalization](progress.md) proves the formula under
 the graded slice comparison `MacdonaldFlow.Component.SliceTransport`.
-The existence of the grading with that property remains a written argument.
+Lean constructs the component grading and the graded ring isomorphisms.
+The [ambient character tests](progress.md#remaining-character-calculation)
+needed to prove transport for the prescribed normal weights remain open.
 
 ## 1. The coefficient and the theorem
 

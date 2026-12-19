@@ -273,6 +273,14 @@ import StanleyConj.MacdonaldFlowGapInsertion
 import StanleyConj.MacdonaldFlowComponentEndpoint
 import StanleyConj.MacdonaldFlowSliceComparison
 import StanleyConj.MacdonaldFlowEquivariant
+import StanleyConj.MacdonaldFlowFramedGrading
+import StanleyConj.MacdonaldFlowFrameWindow
+import StanleyConj.MacdonaldFlowPivot
+import StanleyConj.MacdonaldFlowUnionGrading
+import StanleyConj.MacdonaldFlowFrameSplit
+import StanleyConj.MacdonaldFlowWindowTransport
+import StanleyConj.MacdonaldFlowJointBalance
+import StanleyConj.MacdonaldFlowNormalAssignment
 import StanleyConj.UnionMacTorRegular
 import StanleyConj.UnionMacTorRing
 import StanleyConj.UnionMacTorWeights

@@ -4,14 +4,15 @@
 from `c20a00a`. The goal is to prove the [component formula](equivariant_polytope_sum.md)
 for the equivariant Macdonald coefficient of the geometric symmetry
 group (GSG). The theorem for nontrivial component ratios is conditional
-on `MacdonaldFlow.Component.SliceTransport`. The physical specialization
+on two finite character tests. The component grading and the stable
+graded ring comparison are proved. The physical specialization
 and the case with no separating cut need no transport. No new admissions.
 
 ## What Lean proves
 
 All names below are in `MacdonaldFlow.Component`. Import
-[MacdonaldFlowEquivariant](../../../StanleyConj/MacdonaldFlowEquivariant.lean).
-This effort owns these seven new modules, this folder and the two
+[MacdonaldFlowNormalAssignment](../../../StanleyConj/MacdonaldFlowNormalAssignment.lean).
+This effort owns these fifteen new modules, this folder and the two
 scripts linked below. Shared changes are the umbrella imports, the
 notes index and the guide's equivariant Macdonald section.
 
@@ -57,33 +58,135 @@ notes index and the guide's equivariant Macdonald section.
   `physical_polytope_sum` and `noGap_polytope_sum` use the ordinary
   endpoint directly.
 
-## Remaining geometric step
+## Component grading and comparison of rings
 
-Construct a compatible `UnionCorr.ConeGrading` and lattice projection
-and prove `SliceTransport` for them. At each canonical insertion this
-requires a graded isomorphism after adjoining free variables, with the
-ambient lists balanced by J + U and C + P. The written proof uses a
-common transverse slice. The existing `UnionCorr.WGA.windowGermTCw`
-gives a stable isomorphism for the plane and degree grading. It does
-not supply the extra component action on tangent coordinates or its
-compatibility with the chosen nested normals. The next step is to
-transport the framed graph grading through the transverse decomposition,
-separating the free coordinates and the equations of the nested pair.
-The construction of the component labels and the identification of the
-framed ideals are available independently of this open step.
+The following eight modules construct the action and compare the schemes.
+The ambient character calculation in the next section is still open.
+
+- [FramedGrading](../../../StanleyConj/MacdonaldFlowFramedGrading.lean).
+  The joint lattice has basis `TBasis ⊕ Gap ν lam`. The restriction
+  `plane` retains the physical weights and degree. The projection
+  `ratios` records the component characters. A matrix variable has
+  the label of its source minus the label of its target. For
+  `frame_homogeneous`, successively take homogeneous parts for the
+  physical grading and each gap separately. The resulting monomial
+  support is exactly the joint weight space. For every insertion,
+  `Inserted.frame_transport` identifies the specialized framed
+  tangent cone with the translated one by reindexing cells.
+- [FrameWindow](../../../StanleyConj/MacdonaldFlowFrameWindow.lean).
+  Apply `UnionCorr.WGA.windowGermTCw` with the nested input first.
+  The maps in `union_window` compare the union with free frame variables
+  to the graph with smooth variables. Those in `inserted_window`
+  compare any inserted presentation with the original graph at
+  specialized weights.
+- [Pivot](../../../StanleyConj/MacdonaldFlowPivot.lean).
+  In `cancel_frame`, supplement the union variables by pullbacks of
+  selected graph or smooth variables. These form a basis because the
+  linear equations of the extended ideal involve no free variables.
+  The selected characters restrict to the physical frame character.
+  Setting these variables to zero recovers the original union ring.
+  Differentiation in the new free variables gives translation directions
+  dual to the selected variables.
+- [UnionGrading](../../../StanleyConj/MacdonaldFlowUnionGrading.lean).
+  For ν contained in λ, matching sizes and `OnUnion μ ν lam`,
+  `exists_union_grading` constructs tangent coordinates A and a
+  `UnionCorr.ConeGrading A (TBasis ⊕ Gap ν lam)` satisfying `FromWindow`.
+  Choose a basis of the ambient linear equations and supplement it by
+  pullbacks of homogeneous section generators. The initial choice on
+  all linear equations is trivial in the component directions. This
+  choice may need to change to realize the prescribed endpoint.
+- [FrameSplit](../../../StanleyConj/MacdonaldFlowFrameSplit.lean).
+  Project each translation direction to the weight of its dual
+  coordinate. The ideal remains stable under the projected derivatives,
+  and the identity matrix of pairings is unchanged. Polynomial
+  translation gives the inverse maps in `split_section`. Thus
+  `FromWindow.split` restores the free factors equivariantly at every
+  gap, including when some weights coincide.
+- [WindowTransport](../../../StanleyConj/MacdonaldFlowWindowTransport.lean).
+  `exists_window_split` supplies the grading and splitting.
+  Under Schur support, `WindowSplit.transport_maps` gives graded maps
+  inverse modulo the ideals for every gap vector and every inserted
+  presentation. Adjoin the selected coordinates and the inserted
+  smooth variables on the union side, and the inserted frame and
+  original smooth variables on the presentation side. Apply
+  `quotient_maps` to get an equivariant quotient isomorphism.
+  `NormalLift.split` preserves this result under any change of the
+  component weights of coordinates zero in the quotient.
+- [JointBalance](../../../StanleyConj/MacdonaldFlowJointBalance.lean).
+  `WindowSplit.sliceTransport_of_joint` reduces the whole family of
+  comparisons to one joint multiset equality at the original diagram.
+  The proof specializes the vertical entries and direct slots by
+  reindexing. The inserted smooth character cancels by
+  `MacdonaldFlow.Cone.Generators.balance`.
+- [NormalAssignment](../../../StanleyConj/MacdonaldFlowNormalAssignment.lean).
+  `WindowSplit.exists_jointBalance_iff` gives the exact two tests for
+  a lift satisfying that equality in the chosen splitting.
+  `WindowSplit.exists_sliceTransport` proves the original transport
+  from the tests. `WindowSplit.exists_component_polytope_sum` applies
+  it to the GSG coefficient under the usual Macdonald hypotheses.
+
+## Remaining character calculation
+
+Fix the splitting W constructed above. `W.fixed` consists of the missing
+levels J, the dual orbit weights U and the selected free coordinates.
+`W.target` consists of the nested normals C, high levels P, tangent
+weights of μ, vertical matrix entries, direct slots and original smooth
+variables. All have total degree one. The desired joint equality adds
+the union tangent coordinates to `W.fixed` to obtain `W.target`.
+
+1. `W.PhysicalBalance` requires this equality after forgetting all gap
+   characters. The selected coordinates restrict to the frame by
+   `W.frame_eq`. The remaining calculation needs the chain character
+   identity and control of multiset subtraction in the definitions of
+   C and U. In particular one must check that the dual centralizer
+   weights fit in the mixed hooks with multiplicity.
+2. `W.GeneratorBound` requires that at each joint weight the fixed
+   multiplicity plus the number of union variables nonzero in the
+   quotient is at most the target multiplicity. The existing physical
+   generator bound does not track the component ratios or subtract U.
+   The next step is a weightwise rank bound for the linearized
+   commutator on the framed graph. Its cokernel should be the twisted
+   dual of the simultaneous centralizer by the trace pairing. See
+   `98eda0f:notes/bdd_module.md`, §§4 and 6, especially the endpoint
+   argument after Lemma 7.
+
+If both tests hold, subtract the fixed and nonvanishing weights. The
+first test identifies the physical restriction of the remainder with
+the weights of the coordinates zero in the quotient. Assign the remaining
+joint weights to those coordinates in each physical weight space. Lean
+proves this assignment and the converse for joint balance. Neither test
+has been proved in general. In particular the graded isomorphisms alone
+do not establish the desired equivariant endpoint.
 
 ## Verification
 
-On 19 December 2026, `lake build StanleyConj.MacdonaldFlowEquivariant`
+For the component grading, run
+`lake build StanleyConj.MacdonaldFlowNormalAssignment` and `lake build`.
+Use `REPLAY_MODULE=StanleyConj.MacdonaldFlowNormalAssignment LEAN_NUM_THREADS=1 lake env lean -j1 scripts/Replay.lean`
+and substitute the other seven module names for the remaining replays.
+Both builds and all eight replays passed. The layer check, audit, strict
+report and Highlights comparison below passed again.
+
+The grading and comparison use the existing cited admission
+`UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`
+through the window theorem. This is the chart translation of Gangopadhyay,
+Rasul and Sebastian, arXiv:2209.09003v2, Theorem 3.8, documented in
+[WGANested](../../../StanleyConj/WGANested.lean). The framed grading,
+insertion isomorphism and `WindowSplit.balance_of_joint` use no
+admissions. The conditional `WindowSplit.exists_component_polytope_sum`
+uses that nested-pair input and the two Haiman results below. These
+dependencies were checked with `#print axioms` and `#sorry_deps`.
+
+For the earlier component formula, `lake build StanleyConj.MacdonaldFlowEquivariant`
 and the full `lake build` passed. Kernel replay via `scripts/Replay.lean`
-passed for each of the seven new modules. `bash tools/check_layers.sh`
+passed for each of the first seven modules. `bash tools/check_layers.sh`
 found zero offending imports. `python3 scripts/sorry_report.py --strict`
 reported 18 classified declarations, none new. The output of
 `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
 Checked the main declarations with `#print axioms` and `#sorry_deps`.
 
 The signed formulas use the library's Claim K. The only transitive
-admissions found by `#sorry_deps` on the main formulas are the two cited
+admissions found by `#sorry_deps` on the earlier formulas are the two cited
 inputs `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
 and `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 The interpolation, Weyl invariance of the character, denominator proof,
@@ -240,4 +343,4 @@ passed on all three diagrams with first input (2,2) using
 `sage -python -B checks/check_flow_margin_kernel.py`. These checks
 recover the slice by division. An independent singular cone computation
 for the L and singleton would test the identification directly.
-The extension of the component action to C is still a choice.
+The prescribed component action on C is trivial. Realizing it in the ambient lift is part of the remaining character calculation.

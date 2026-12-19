@@ -1982,8 +1982,16 @@ and divides its source node by that character. The endpoint also changes.
 [`MacdonaldFlow.Component.component_polytope_sum`](StanleyConj/MacdonaldFlowEquivariant.lean)
 proves the formula for a given cone grading under `SliceTransport`, a
 graded isomorphism after adjoining free coordinates with an equality of
-ambient weight multisets at each gap. Constructing such a grading and
-isomorphisms in general remains open in Lean. The physical specialization
+ambient weight multisets at each gap.
+[`exists_window_split`](StanleyConj/MacdonaldFlowWindowTransport.lean)
+constructs the grading on the union tangent cone and
+`WindowSplit.transport_maps` proves the stable ring comparison.
+[`WindowSplit.exists_sliceTransport`](StanleyConj/MacdonaldFlowNormalAssignment.lean)
+reduces the normal assignment to physical weight balance and a bound
+on generator multiplicities at each joint weight. Both tests remain
+open. The construction uses the cited nested-pair irreducibility
+theorem of Gangopadhyay, Rasul and Sebastian through the window theorem.
+The physical specialization
 and the case with no separating cut use the ordinary endpoint and need
 no transport hypothesis. These formulas use the two Haiman inputs above.
 
