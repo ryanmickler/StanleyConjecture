@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddTotal
 # Projecting a rational lattice sum
 
 This proves the change of index used in the equal-degree comparison in
-our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `2407701`. Collecting the terms
+our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §3. Collecting the terms
 over the fibers of an affine map preserves the rational sum when the
 support has finite intersection with each fiber. The proof commutes a
 single binomial difference through the projection and uses induction.

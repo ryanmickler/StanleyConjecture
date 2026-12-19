@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # Supports and a common displacement for the hook subdivision
 
-For §6 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, choose a
+For §6 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), choose a
 rational displacement outside every proper subspace spanned by a
 subset of the projected columns. An independent support representing
 that vector has exactly as many labels as the dimension.

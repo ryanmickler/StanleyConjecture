@@ -25,8 +25,8 @@ Our proof splits by Schur multiplicity.
   on shared faces. The sign count makes each resulting rational summand
   nonnegative after clearing the denominators. This part uses no admissions.
 
-The calculations are in `notes/hook_family/double_pieri.md`, §§2–4, and
-`notes/hook_family/hook_family_nonnegativity.md`, §§2–6, at `48dbb74`.
+The calculations are in `notes/hook_family/double_pieri.md` (version of 12 December 2026), §§2–4, and
+`notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §§2–6.
 -/
 
 open SymFun

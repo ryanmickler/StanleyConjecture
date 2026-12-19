@@ -3,8 +3,7 @@ import StanleyConj.Hook21BddMatching
 /-!
 # Balance of the full minimizing supports
 
-This finishes the sign count of §5 of our `notes/hook_family/hook_family_nonnegativity.md`,
-commit `2407701`. If an upper square occurs, the pivot is absent and
+This finishes the sign count of §5 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026). If an upper square occurs, the pivot is absent and
 one even pair can be dropped by equality of the side totals. Without
 an upper square at least two even edges are missing, so the possible
 pivot still leaves at most `m` negative labels. Both sign bounds are

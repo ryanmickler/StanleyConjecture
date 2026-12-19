@@ -24,11 +24,11 @@ namespace Highlights
 /-- The highlighted declarations, by full name or by the last component. -/
 def highlights : List String :=
   [ -- Stanley's Conjecture 8.3 and 8.5
-    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri",
-    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd",
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
+    "UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
     "SymFun.jack_nonneg_of_bdd",
-    "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds",
-    "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds",
+    "stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window",
+    "stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window",
     "UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds",
     "UnionCorr.Zeta.bddNonneg_hook21_of_lShaped",
     "UnionCorr.Zeta.HookFan.WindowExpansion_holds",

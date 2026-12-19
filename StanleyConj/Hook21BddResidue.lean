@@ -4,7 +4,7 @@ import StanleyConj.Hook21BddSquare
 /-!
 # The Macdonald residue identity for the hook strip
 
-This proves equation (5) of our `notes/hook_family/double_pieri.md`, §4, commit `95456f6`.
+This proves equation (5) of our `notes/hook_family/double_pieri.md` (version of 12 December 2026), §4.
 The row interactions telescope on each interval. For a chain ending in
 component `j`, the diagonal interval supplies the factor at `M_jj`. Every
 other interval gives a pair of factors at `M_ij` and `C_i/C_j`, together
@@ -277,7 +277,7 @@ The physical hooks in `outsideProduct` give the combined exterior and observer
 product, using the first row of each component. The window `PMacF` includes
 both the residual unit `-(t/q)^{-(n-1)}` and the active factor. They must be
 treated together in the sign calculation. This identity precedes division by
-`(1-t)^(2|λ|)`. See `notes/hook_family/double_pieri.md`, §§3–4, (4)–(6), at `48dbb74`. -/
+`(1-t)^(2|λ|)`. See `notes/hook_family/double_pieri.md`, §§3–4, (4)–(6). -/
 theorem macPair_hook21_eq_window {P : YoungDiagram → SymFun QQt} {k : ℕ}
     (hP : IsMacdonaldP macQ macT P) (hL : LShaped μ lam k) :
     macPair macQ macT P μ (hook21 k) lam =

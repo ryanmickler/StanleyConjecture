@@ -605,7 +605,7 @@ the property required of $h_m$ at $\zeta_T$
 (`Geo.kWindowNonneg_two`) and open for n ≥ 3. Its Jack limit has the form of `Geo.PCNonneg n`, which
 `Geo.PC_nonneg` proves for n ≥ 2. Together with `jackLink`, that is
 the proof of Conjecture 8.3 for the family
-(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds`).
+(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window`).
 
 `UnionCorr.Zeta.macPair_hook21_hookNonneg_of_kWindowNonneg` proves
 the following. Assume `Geo.KWindowNonneg n`. Then at every L-shaped T

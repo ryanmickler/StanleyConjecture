@@ -4,7 +4,7 @@ import Mathlib.RingTheory.LaurentSeries
 /-!
 # Uniqueness for the full-path coefficient identity
 
-Equation (6) in our `notes/hook_family/hook_family_nonnegativity.md`, §3, commit `888bde9`, is
+Equation (6) in our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), §3, is
 an equality after geometric expansion. We use a formal variable `β`
 and consider Laurent series over the rationals as coefficients.
 At degree `a`, every demand is at most `a` and `a` is nonnegative.
@@ -12,6 +12,9 @@ The cleared identity of `Path.fullPath_series` has exactly one solution
 with this support. To invert an edge factor we descend in the degree,
 and to invert a vertex factor we increase its demand past the degree.
 This avoids a convergence assumption on the weights.
+
+The family theorem `bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`
+does not use this uniqueness, and `Hook21BddTarget` does not import this module.
 -/
 
 noncomputable section

@@ -1,8 +1,8 @@
-UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_bdd_and_pieri
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
-UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_bdd
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
@@ -10,11 +10,11 @@ SymFun.jack_nonneg_of_bdd
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
-UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (5): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
-UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
+UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (5): Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds

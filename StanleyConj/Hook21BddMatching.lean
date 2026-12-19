@@ -3,7 +3,7 @@ import StanleyConj.Hook21BddRank
 /-!
 # The two matching projections for the sign count
 
-In §5 of our `notes/hook_family/hook_family_nonnegativity.md`, commit `2407701`, the positive
+In §5 of our `notes/hook_family/hook_family_nonnegativity.md` (version of 12 December 2026), the positive
 labels use the odd matching and the negative labels use the even one.
 When the matching edge is present, the two coordinates agree on all
 labels of that sign. Otherwise at most one coordinate occurs among
