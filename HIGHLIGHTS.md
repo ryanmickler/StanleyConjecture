@@ -2206,8 +2206,16 @@ is the limit of the Macdonald coefficient. To write the Jack pairing of the fami
 sum, Lean would also need the Jack limits of the endpoint factor and of the weights of the
 faces, which are not yet proved.
 
-The Lean results below have no admissions, except the comparison with the K-polynomial,
-which uses Claim K and through it two cited theorems of Haiman. Whether the faces index a
+For a vertical strip of size $k+2$ in at least three columns, the component
+kernel agrees with Mickler’s kernel in every tree chart. One grading gives the
+active factor formula for every triangulation, with the general endpoint and
+the mixed unit as in the [hook specialization](notes/geometric_symmetries/component_twists/formalization.md#hook-specialization).
+
+The kernel and active factor identities have no admissions. The K-polynomial
+comparison uses Claim K and through it two cited theorems of Haiman. The
+component character formula also uses the cited nested-pair theorem of
+Gangopadhyay, Rasul and Sebastian. The remaining results below have no
+admissions. Whether the faces index a
 free resolution of $\mathrm{TC}_{T}$ is open
 ([chain cancellation](notes/inprogress/macdonald_flow_polytope/hook_chain_cancellation.md)).
 The [hook comparison](notes/inprogress/macdonald_flow_polytope/hook_triangulation.md) gives the
@@ -2219,6 +2227,7 @@ proofs.
 | Triangulation expansion | [`MacdonaldFlow.Hook.Triangulation.mickler2026_triangulation_expansion`](StanleyConj/Hook21FlowMeszaros.lean) |
 | Wall factorization | [`MacdonaldFlow.Hook.mickler2026_lattice_wall_factorization`](StanleyConj/Hook21FlowPivot.lean) |
 | Pairing as a face sum | [`MacdonaldFlow.Hook.macPair_eq_faces`](StanleyConj/Hook21FlowPairing.lean) |
+| [Component character and Mickler’s active factor](notes/geometric_symmetries/component_twists/formalization.md#hook-specialization) | [`MacdonaldFlow.Hook.exists_equivariant_mixed_active`](StanleyConj/Hook21FlowComponentFormula.lean) |
 | Face sum and K-polynomial, with Claim K | [`MacdonaldFlow.Hook.exists_presentation_faces`](StanleyConj/Hook21FlowCone.lean) |
 | Jack face sum for every triangulation | [`MacdonaldFlow.Hook.Triangulation.jackFaceSum_eq`](StanleyConj/Hook21FlowJack.lean) |
 | Jack wall factorization | [`MacdonaldFlow.Hook.Triangulation.jack_wall_factorization`](StanleyConj/Hook21FlowJack.lean) |

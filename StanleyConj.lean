@@ -427,6 +427,8 @@ import StanleyConj.Hook21FlowInput
 import StanleyConj.Hook21FlowPairing
 import StanleyConj.Hook21FlowPivot
 import StanleyConj.Hook21FlowMixed
+import StanleyConj.Hook21FlowEquivariant
+import StanleyConj.Hook21FlowComponentFormula
 import StanleyConj.Hook21FlowCone
 import StanleyConj.Hook21FlowFaceCounts
 import StanleyConj.Hook21FlowJack

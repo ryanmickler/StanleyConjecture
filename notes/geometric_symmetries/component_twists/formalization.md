@@ -373,3 +373,90 @@ recover the slice by division. An independent singular cone computation
 for the L and singleton would test the identification directly.
 The component action on C is trivial. The normal assignment realizes
 this choice in the ambient lift.
+
+## Hook specialization
+
+Take the first input $μ=(2,1^k)$ and suppose $λ/ν$ is a vertical
+strip of size $k+2$ in $n ≥ 3$ columns (`Zeta.LShaped`).
+`MacdonaldFlow.Hook.exists_equivariant_mixed_active` gives one
+grading of the union tangent cone with physical restriction equal to the
+plane grading and with slice transport. For every triangulation D, its
+component character satisfies
+
+```math
+u(M)\,K_T = E\,H_k\,(q/t)^{n-1}\,A_D(M).
+```
+
+Here E is [the general endpoint](equivariant_polytope_sum.md)
+(`Component.endpoint`) and $`H_k=(q-1)\prod_{i=1}^k(t^i-1)`$.
+Mickler's box variables specialize as follows. Write $b_i$ for the
+zero-based column index, $V_i$ and $L_i$ for its lengths in ν and λ,
+and $a_i$ for the indicator vector of the gaps to its left. Write χ
+for the gap characters.
+
+```math
+ζ_{ij}=M_{ij}=Z_i X_j χ^{a_i-a_j},
+\qquad Z_i=\frac{q^{b_i+1}}{t^{V_i+1}},
+\qquad X_j=\frac{t^{L_j}}{q^{b_j}}.
+```
+
+For a lattice point x with margins m, choose any integral table T
+with boundary m. The kernel is
+
+```math
+K(x,χ)=\prod_{i,j} ζ_{ij}^{T_{ij}}.
+```
+
+Indeed, collecting powers of the twisted row and column nodes leaves
+only the row and column sums. `kernel_eq_chart` allows negative entries
+when the margins lie in the cone. Taking T supported on any spanning
+tree gives the chart formula and proves independence of the tree.
+
+Set $B=t/q$, $η=1-B$ and $p=q^2t^k$. The mixed unit u converts the
+all-upper product to the mixed reference product U. In the rational
+master sum, v(G) counts the occupied vertices of a face G.
+
+```math
+\begin{aligned}
+u(M)&=\frac{(-1)^{\binom{n}{2}}}{\prod_{i < j}M_{ij}},
+& U&=u(M)\prod_{i,j}(1-M_{ij}),\\
+Φ_D&=\sum_{G\in D}η^{v(G)-|G|}\prod_{e\in G}\frac{η M_e}{1-M_e},
+& g_D&=\frac{Φ_D-B^n}{η}.
+\end{aligned}
+```
+
+The empty face contributes 1. The pivot completion gives the active factor
+
+```math
+A_D(M)=-U\left[g_D(1-Bp)+B^n(1-p)-(B^n+B^{n-1})(1-Bp)\right].
+```
+
+The two hook words give the bounded numerator. The triangulation
+expansion and pivot identity give `numerator_eq_mixed_active`.
+Here `vertical_regular` excludes a unit box weight by setting the gap
+characters to 1 and applying the vertical strip condition. Substituting
+in `Component.exists_component_polytope_sum` proves the character
+identity. For any Schur-supported hook with nonempty ν,
+`exists_equivariant_faces` gives the cleared face sum even on a wall.
+
+This comparison is in the fraction field of component characters.
+It uses the rational expression for the master sum. It does not require
+analytic convergence or identify the GSG endpoint separately with the
+exterior factor, observer factor and residual unit of a physical diagram.
+
+**Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via
+congruences*, `hidden_structure_2/wall_factorization.tex`, 5 September 2026,
+blob `01e14a87271fab179fea2e302f5acce9b64ee76a`, `lem:Miszeta`,
+`def:trichartkernel`, `lem:trichartindep`, `def:master`, `def:gfrak`,
+`eq:UnvsUall` and `eq:stanleydef`. The comparison with the component
+grading is ours. The Lean proofs are in
+[Hook21FlowEquivariant](../../../StanleyConj/Hook21FlowEquivariant.lean)
+and [Hook21FlowComponentFormula](../../../StanleyConj/Hook21FlowComponentFormula.lean)
+in namespace `MacdonaldFlow.Hook`.
+
+The targeted and full Lake builds and kernel replay of both hook modules
+passed. The layer check, audit, strict admission inventory and Highlights
+snapshot comparison passed. Both `#print axioms` and `#sorry_deps` show
+no admissions for `kernel_eq_chart`, `vertical_regular` or
+`numerator_eq_mixed_active`. Both existence results use exactly the three
+cited inputs listed above for `exists_component_polytope_sum`.

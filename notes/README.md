@@ -138,6 +138,8 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   records the equivariant kernel and endpoint, the constructed grading
   on the union tangent cone and the Lean proofs of slice transport
   and the GSG formula for Schur-supported triples with nonempty inputs.
+  The [hook specialization](geometric_symmetries/component_twists/formalization.md#hook-specialization)
+  identifies the component kernel in every spanning-tree chart.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.
