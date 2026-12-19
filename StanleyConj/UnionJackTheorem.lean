@@ -39,7 +39,9 @@ From these, and the Jack norm formula `SymFun.jackForm_jackJ_self` (proved, `Jac
   `g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`, stated in the chart space.
 
 Everything is in the localized model: the restriction of a class to a fixed point is the class of
-its tangent cone (union note (C4)), and `⋆` is given by the localization formula.
+its tangent cone (union note (C4); D. Anderson and W. Fulton, *Equivariant Cohomology in Algebraic
+Geometry*, Cambridge Stud. Adv. Math. 210, 2024, §17.4, Proposition 4.1, with the check recorded
+in `UnionGrojnowski.lean`), and `⋆` is given by the localization formula.
 -/
 
 open MvPolynomial SymFun
@@ -63,7 +65,8 @@ surfaces, citing Grojnowski §3. These passages give no proof of the product ide
 proves `[𝔑_μ] ⋆ [𝔑_ν] = ∏_j binom(m_j(μ) + m_j(ν), m_j(μ)) [𝔑_{μ∪ν}]` in integral equivariant
 cohomology by a dimension count in equivariant Chow groups using Briançon's theorem.
 The admission includes this stratum formula and its expression at fixed points via `NLoc`,
-(C4) and the localization formula for `corrProd`.
+(C4) and the localization formula for `corrProd`. The cohomological statement (C4) is Anderson
+and Fulton, §17.4, Proposition 4.1.
 
 **What Grojnowski prints.** I. Grojnowski, *Instantons and affine algebras I: the Hilbert scheme
 and vertex operators*, Math. Res. Lett. 3 (1996), 275–291. Page numbers are those of the journal,

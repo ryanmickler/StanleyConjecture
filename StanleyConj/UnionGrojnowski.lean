@@ -37,8 +37,15 @@ Hilbert schemes. The statement is made in localized form.
   `e_λ = ∏_b hU_b · (-hL_b)` (`eulerJ`), and the class of the point `I_λ` has the restriction
   `e_λ` at `I_λ` and `0` elsewhere.
 * The restriction of `[𝔏_{|μ|,|ν|}]` to `I_T = (I_μ, I_ν, I_λ)` is the class of the tangent cone
-  `TC_T` in `V_T`, by the deformation to the normal cone (union note (C4)). It is defined here by
-  this property: `[TC_T]` in the chart space divided by `[V_T]` (`corrRestr`).
+  `TC_T` in `V_T` (union note (C4)). This is D. Anderson and W. Fulton, *Equivariant Cohomology
+  in Algebraic Geometry*, Cambridge Stud. Adv. Math. 210, Cambridge University Press, 2024,
+  §17.4, Proposition 4.1, which they prove by the deformation to the normal cone. The proposition
+  takes a `𝕋`-stable closed subvariety of a variety and a fixed point at which the variety is
+  nonsingular and its tangent weights are nonzero. Here the variety is the smooth
+  `H_{|μ|} × H_{|ν|} × H_{|λ|}`, and its tangent weights at `I_T` are nonzero. The proposition was
+  read on 18 December 2026 in the authors' draft of 31 August 2021 (p. 339). In the printed book
+  §17.4 begins on p. 320; the printed label of the proposition was not checked. Lean defines the
+  restriction by this property: `[TC_T]` in the chart space divided by `[V_T]` (`corrRestr`).
 * By the localization formula, `ϑ₁ ⋆ ϑ₂ = p_{3*}([𝔏] · p_1^* ϑ₁ · p_2^* ϑ₂)` has the restriction
   `Σ_{μ,ν} [𝔏]|_{(μ,ν,λ)} ϑ₁(μ) ϑ₂(ν) / (e_μ e_ν)` at `I_λ` (`corrProd`).
 * The Nakajima–Grojnowski identification sends the class of `I_λ` to `J_λ` with `α = -ε₁/ε₂`

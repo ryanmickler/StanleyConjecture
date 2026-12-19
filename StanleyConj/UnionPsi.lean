@@ -36,7 +36,10 @@ supported at one point, these points being pairwise different, and `𝔑_d` is i
 * The restriction of `[𝔑_d]` to `I_λ` is, by property (C4) of the note (§1: the restriction of
   a class to a fixed point is the class of the tangent cone there), the class of the tangent
   cone of the closure of `NSet d λ` in the chart, divided by the class of the tangent space of
-  the chart (`NLoc`, built from `localClass`).
+  the chart (`NLoc`, built from `localClass`). Property (C4) is D. Anderson and W. Fulton,
+  *Equivariant Cohomology in Algebraic Geometry*, Cambridge Stud. Adv. Math. 210, 2024, §17.4,
+  Proposition 4.1, applied to the closed subvariety `𝔑_d` of the smooth `H_{|d|}` (see
+  `UnionGrojnowski.lean` for the hypotheses and the check).
 
 **The statements.**
 * `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes` (Theorem A.2):
