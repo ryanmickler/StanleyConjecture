@@ -144,7 +144,8 @@ def evalAT : MvPolynomial TBasis ℚ →ₐ[ℚ] AT :=
     | .deg => 0
 
 /-- The restriction `[𝔏]|_{I_T}` at `ε₁ = α`, `ε₂ = -θ`: the class `[TC_T]` of the tangent cone in
-`V_T`, by property (C4) of `union_correspondence_note.tex` §1. It is `0` unless
+`V_T`, by property (C4) of `union_correspondence_note.tex` §1 (Anderson and Fulton,
+*Equivariant Cohomology in Algebraic Geometry*, §17.4, Proposition 4.1). It is `0` unless
 `|λ| = |μ| + |ν|`. -/
 def corrRestrAT (μ ν lam : YoungDiagram) : AT :=
   if lam.size = μ.size + ν.size then evalAT (classTC μ ν lam) / evalAT (classTS μ ν lam) else 0

@@ -281,7 +281,25 @@ private theorem wallFactor_pivot {μ ν lam μ' ν' lam' : YoungDiagram} {h : QQ
 Here `K,K'` are the integral Laurent forms of the relative cone numerators and the
 two given equalities identify their normalizations with `corrRestrK`.
 The remaining geometric input is that the two restrictions on the pivot line have
-the form `lineRestrictions`. -/
+the form `lineRestrictions`.
+
+On paper this input is the proof of Theorem `thm:congruences`(ii) in the appendix
+"Pivot congruences for the tangent cones" of `union_correspondence_note.tex`
+(7 December 2026). It restricts the class of `𝒪_𝔏` to the equivariant projective line
+of the pivot, which joins `I_T` and `I_{T'}`. Lemma `lem:edge` of that appendix gives the
+two-term form of the restrictions to the ends. The K-theoretic statement (C4) of the note
+identifies these restrictions with the cone numerators. Lean proves this identification at a
+matching triple with nonempty inputs as `UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`,
+which says that the alternating Tor character of the union at `I_T` is `corrRestrK`, with
+Haiman's Theorem 1 as admitted input. The equality of the restriction to a point of the
+smooth `H_{|μ|} × H_{|ν|} × H_{|λ|}` with this Tor character is standard and is not
+formalized, and neither are the projective line and Thomason's resolution theorem, which the
+proof uses to define the class of `𝒪_𝔏`. No published proof of the K-theoretic (C4) at these
+points was found. W. Graham and V. Kreiman, *Excited Young diagrams, equivariant K-theory, and
+Schubert varieties*, arXiv:1302.3009v2, Proposition 2.1, prove it at attractive fixed points,
+where the tangent weights lie in an open half-plane. The point `I_T` is not attractive when
+`μ = (2)` and `ν = (1,1)`: the factors of `eulerK μ` and `eulerK ν` include `1 - q t` and
+`1 - q⁻¹ t⁻¹`, so the tangent weights at `I_T` include a character and its inverse. -/
 theorem wallConeK_pivot_of_edge {μ ν lam μ' ν' lam' : YoungDiagram} {h : QQt}
     (hp : TriplePivot μ ν lam μ' ν' lam' h) {K K' : TorusLaurent}
     (hK : corrRestrK μ ν lam = (specializeTorusLaurent K : QQt))
