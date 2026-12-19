@@ -4,7 +4,7 @@ import StanleyConj.GenGrMaps
 /-!
 # The common framed cone for the union and the inserted presentations
 
-For the common slice in §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+For the common slice in §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), apply the proved window theorem with the nested input
 first. The resulting maps include both lists of free variables. They do
 not yet cancel a frame or select the characters of the linear equations.

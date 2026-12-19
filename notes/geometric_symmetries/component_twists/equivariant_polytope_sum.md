@@ -5,11 +5,11 @@ transverse slice theorem and Claim K. The extra torus acts by one scalar
 per edge-connected component of the skew diagram. We specify its action
 on the ambient normal directions below.
 
-**Lean scope.** [The formalization](progress.md) proves the formula under
-the graded slice comparison `MacdonaldFlow.Component.SliceTransport`.
-Lean constructs the component grading and the graded ring isomorphisms.
-The [ambient character tests](progress.md#remaining-character-calculation)
-needed to prove transport for the prescribed normal weights remain open.
+**Lean scope.** [The formalization](formalization.md) constructs the grading
+and proves slice transport for every Schur-supported triple.
+For nonempty inputs, `MacdonaldFlow.Component.exists_component_polytope_sum`
+proves the identity for that grading, including the specified normal
+corrections. See the [character calculation](formalization.md#character-calculation-and-slice-transport).
 
 ## 1. The coefficient and the theorem
 
@@ -205,7 +205,7 @@ polynomial in the plane and component characters, as is also clear
 from its finite Tor characters. This construction gives the grading
 in §1 without requiring an action on the whole Hilbert scheme.
 
-**The physical identity.** At $ζ=1$ the [ambient theorem](../macdonald_flow_polytope/ambient_theorem.md)
+**The physical identity.** At $ζ=1$ the [ambient theorem](../../inprogress/macdonald_flow_polytope/ambient_theorem.md)
 at `32f6611`, §§1–4, (4) and (7), gives
 
 ```math
@@ -356,11 +356,11 @@ The physical lattice sum is
 `MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`.
 The new argument is the lift from (5) to (6) for the specified
 component grading. This note relies on the written geometric
-identifications in the module and ambient notes. Lean proves the interpolation and the comparison given
-the graded isomorphisms and the weight balance. The choice of action
+identifications in the module and ambient notes. Lean proves the graded isomorphisms,
+weight balance, interpolation and comparison. The choice of action
 on the normal directions is part of the statement.
 
-The [five cone comparisons](progress.md) compute both sides from
+The [five cone comparisons](formalization.md) compute both sides from
 separate local models. In two cases the physical endpoint alone
 fails. The [three further examples](margin_kernel.md#exact-checks)
 test consequences of (6) by exact division, including the oriented

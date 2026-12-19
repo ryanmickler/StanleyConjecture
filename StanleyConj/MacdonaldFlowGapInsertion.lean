@@ -5,7 +5,7 @@ import StanleyConj.ShiftedMacExistence
 /-!
 # Inserting arbitrary gaps between components of a skew diagram
 
-Construction in §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+Construction in §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026). A cut after column b extends the first ν′_b rows of
 both diagrams. We prove that the translated growing columns have exactly
 the old heights and exhaust the new growing columns.

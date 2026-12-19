@@ -3,7 +3,7 @@ import StanleyConj.MacdonaldFlowFrameSplit
 /-!
 # Transport through the common framed cone
 
-For §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+For §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), compare the regraded union presentation and every
 inserted flow presentation by composing their stabilized maps. This
 separates the ring comparison from the ambient character calculation.

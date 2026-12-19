@@ -3,7 +3,7 @@ import StanleyConj.MacdonaldFlowUnionGrading
 /-!
 # Equivariant splitting along free directions
 
-For the common slice of §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+For the common slice of §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), project the frame translation directions to their
 individual torus weights. Translation by the projected directions splits
 the coordinate section equivariantly even for repeated weights.
@@ -189,13 +189,12 @@ theorem GradedSection.maps {z : σ → (TBasis ⊕ Gap ν lam) →₀ ℤ}
     apply LinCone.ne_zero_of_deg
     simp [specialize, hz]
 
-/-- The union cone after regrading and restoring the selected variables
-is the framed cone with the original smooth factor. -/
-theorem FromWindow.split (h : FromWindow A D) :
-    ∃ (L : Fin (2 * ν.size + μ.size) → Weight) (T : Finset (WindowVars μ ν lam)),
-      (∀ i, L i .deg = 0) ∧ ∑ i, ex (L i) = Cone.Generators.smoothChar ν lam ∧
-    univ.val.map (fun j : T => plane (windowWeight μ ν lam L j.val)) =
-      univ.val.map (frameFree ν lam) ∧
+/-- Split the specified free coordinates, retaining their indexing
+for comparison with the selected linear generators. -/
+theorem split_given (hd : D.physical = plane) (L : Fin (2 * ν.size + μ.size) → Weight)
+    (T : Finset (WindowVars μ ν lam)) (hL : ∀ i, L i .deg = 0)
+    (free : FreeSection ((tangentConeIdeal (Window.Aideal ν μ lam)).map (rename Sum.inl)) T)
+    (hF : GradedSection A D (windowWeight μ ν lam L) (windowSection μ ν lam T)) :
       ∀ g : Gap ν lam → ℕ,
         Nonempty (GrMaps (Sum.elim (regraded D ratios g)
           (fun t : T => specialize plane ratios g (windowWeight μ ν lam L t.val)))
@@ -203,8 +202,8 @@ theorem FromWindow.split (h : FromWindow A D) :
           (A.coneIdeal.map (rename Sum.inl))
           ((tangentConeIdeal (Window.Aideal ν μ lam)).map (rename Sum.inl))) := by
   classical
-  obtain ⟨hd,L,T,hL,hχ,hT,⟨u,hu,ha⟩,hF⟩ := h
-  refine ⟨L,T,hL,hχ,hT,fun g => ?_⟩
+  obtain ⟨u,hu,ha⟩ := free
+  intro g
   let z := windowWeight μ ν lam L
   have hz : ∀ i, plane (z i) .deg = 1 := by
     rintro (i|i)
@@ -226,5 +225,21 @@ theorem FromWindow.split (h : FromWindow A D) :
     change plane (z (.inr i)) + Finsupp.single .e1 (shift g (ratios (z (.inr i)))) = _
     rw [he, map_zero, Finsupp.single_zero, add_zero]
     ext; rfl
+
+/-- The union cone after regrading and restoring the selected variables
+is the framed cone with the original smooth factor. -/
+theorem FromWindow.split (h : FromWindow A D) :
+    ∃ (L : Fin (2 * ν.size + μ.size) → Weight) (T : Finset (WindowVars μ ν lam)),
+      (∀ i, L i .deg = 0) ∧ ∑ i, ex (L i) = Cone.Generators.smoothChar ν lam ∧
+    univ.val.map (fun j : T => plane (windowWeight μ ν lam L j.val)) =
+      univ.val.map (frameFree ν lam) ∧
+      ∀ g : Gap ν lam → ℕ,
+        Nonempty (GrMaps (Sum.elim (regraded D ratios g)
+          (fun t : T => specialize plane ratios g (windowWeight μ ν lam L t.val)))
+          (Sum.elim (specialize plane ratios g ∘ frameWeight μ ν lam) (refineW .deg L))
+          (A.coneIdeal.map (rename Sum.inl))
+          ((tangentConeIdeal (Window.Aideal ν μ lam)).map (rename Sum.inl))) := by
+  obtain ⟨hd,L,T,hL,hχ,hT,free,hF⟩ := h
+  exact ⟨L,T,hL,hχ,hT,split_given hd L T hL free hF⟩
 
 end MacdonaldFlow.Component

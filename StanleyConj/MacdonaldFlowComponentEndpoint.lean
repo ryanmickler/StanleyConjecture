@@ -3,7 +3,7 @@ import StanleyConj.MacdonaldFlowComponentKernel
 /-!
 # Euler products for the component-equivariant endpoint
 
-The four multisets in §3 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+The four multisets in §3 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026). We use the source-over-target convention for matrix
 coefficients. The simultaneous centralizer is computed by weight spaces,
 so the construction uses no choice of a basis of commuting matrices.

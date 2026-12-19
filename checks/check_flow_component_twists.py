@@ -6,7 +6,7 @@ The ambient identities and the corrected endpoint identities must hold
 exactly. Keeping the original endpoint fails for the two horizontal dominoes.
 The cone computation uses the local models cited in the accompanying note.
 All weights are Laurent monomials, u=t^-1. The last component has twist 1.
-See notes/inprogress/flow_component_twists/progress.md for the derivation.
+See notes/geometric_symmetries/component_twists/formalization.md for the derivation.
 """
 from collections import Counter
 from functools import cache

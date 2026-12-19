@@ -6,7 +6,7 @@ import StanleyConj.UnionTangentCoordsChange
 # Selecting homogeneous coordinates for a transverse section
 
 In the common slice argument of §4 of
-`notes/inprogress/flow_component_twists/equivariant_polytope_sum.md` (19 December 2026),
+`notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md` (19 December 2026),
 a plane-equivariant comparison may mix the free frame variables with
 the union variables. Select target coordinates complementary to the union
 variables on the source. Cutting by these target coordinates preserves

@@ -4,7 +4,7 @@ import StanleyConj.MacdonaldFlowAmbient
 /-!
 # A component character for each lattice point
 
-Equations (1)–(2) of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+Equations (1)–(2) of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026). A column label gives the exponents of its component
 in the successive gap ratios. The kernel uses opposite labels on the two
 ends of a column. The flow weight and the lattice points are unchanged.

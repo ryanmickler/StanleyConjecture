@@ -1975,7 +1975,7 @@ the Macdonald coefficient $`G_T(q,t)`$ for every triple by `UnionCorr.evalEquiva
 This uses the two cited Haiman inputs through Claim K.
 
 **Component ratios and the flow polytope.**
-[The component formula](notes/inprogress/flow_component_twists/equivariant_polytope_sum.md)
+[The component formula](notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md)
 uses the same lattice points and signed weights as the physical flow sum.
 Each growing column multiplies its sink node by its component character
 and divides its source node by that character. The endpoint also changes.
@@ -1986,11 +1986,16 @@ ambient weight multisets at each gap.
 [`exists_window_split`](StanleyConj/MacdonaldFlowWindowTransport.lean)
 constructs the grading on the union tangent cone and
 `WindowSplit.transport_maps` proves the stable ring comparison.
-[`WindowSplit.exists_sliceTransport`](StanleyConj/MacdonaldFlowNormalAssignment.lean)
-reduces the normal assignment to physical weight balance and a bound
-on generator multiplicities at each joint weight. Both tests remain
-open. The construction uses the cited nested-pair irreducibility
-theorem of Gangopadhyay, Rasul and Sebastian through the window theorem.
+[`WindowSplit.physicalBalance`](StanleyConj/MacdonaldFlowPhysicalBalance.lean)
+recovers the plane weights from the two centralizer inclusions.
+[`WindowSplit.generatorBound`](StanleyConj/MacdonaldFlowSliceTransport.lean)
+uses the selected independent coordinates and the rank of the linearized
+commutator. Thus `MacdonaldFlow.Component.exists_sliceTransport` gives a
+grading with transport for every Schur-supported triple. For nonempty
+inputs, [`MacdonaldFlow.Component.exists_component_polytope_sum`](StanleyConj/MacdonaldFlowSliceTransport.lean)
+proves the GSG formula for that grading and every Macdonald family.
+The construction uses the cited nested-pair irreducibility theorem of
+Gangopadhyay, Rasul and Sebastian through the window theorem.
 The physical specialization
 and the case with no separating cut use the ordinary endpoint and need
 no transport hypothesis. These formulas use the two Haiman inputs above.

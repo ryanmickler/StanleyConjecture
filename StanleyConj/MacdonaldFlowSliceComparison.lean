@@ -6,7 +6,7 @@ import StanleyConj.WindowTools
 /-!
 # Comparing two graded cones after adjoining free variables
 
-Geometric input for §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+Geometric input for §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026). A common transverse slice gives a stable graded isomorphism
 and a balance of ambient weights. We prove that these data suffice for the
 Euler comparison without assuming an equality of Hilbert functions or

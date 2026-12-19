@@ -2,9 +2,9 @@
 
 19 December 2026. Written deductions from the project's written theorems.
 The geometry uses Claim K and the slice construction as in the
-[ambient theorem](../macdonald_flow_polytope/ambient_theorem.md), §§1–4.
-The [Lean formalization](progress.md) proves the component identity
-under graded slice comparison. The Newton polytope assertions and
+[ambient theorem](../../inprogress/macdonald_flow_polytope/ambient_theorem.md), §§1–4.
+The [Lean formalization](formalization.md) proves the component identity
+for the constructed grading. The Newton polytope assertions and
 the exposed coefficient calculation are written arguments only.
 
 ## The common formula
@@ -90,7 +90,7 @@ successive univariate interpolation. This proves (1).
 
 The flow ambient has numerator $𝒩(w)/M_μ$. For the Hilbert ambient
 choose the trivial extra action on the nested normals C as in
-[the tests](progress.md). Then $`K_V(w)=𝖾(C)K_{\rm sl}(w)`$.
+[the tests](formalization.md). Then $`K_V(w)=𝖾(C)K_{\rm sl}(w)`$.
 In the normalization of the ambient note (1), (3), (8), this gives
 
 ```math
@@ -204,7 +204,7 @@ the four input coefficients in `fd31fdf:notes/bdd_kernel_flows.md`,
 vertex coefficient and the support functions in (2), (4). It obtains
 the slice by exact division in (1) and computes the centralizers by
 linear equations. This tests consequences of (1). The five independent
-cone calculations are in [progress.md](progress.md).
+cone calculations are in [formalization.md](formalization.md).
 
 | ν | λ | d | Range in w for 𝒩 | Range in w for the slice |
 |---|---|---|---|---|

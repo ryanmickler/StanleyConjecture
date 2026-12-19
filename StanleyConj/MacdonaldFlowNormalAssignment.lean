@@ -3,7 +3,7 @@ import StanleyConj.MacdonaldFlowJointBalance
 /-!
 # Assigning component characters to the equations of the union cone
 
-In §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+In §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), a normal coordinate is zero on the cone, so its
 extra character may be chosen independently. The two tests here are
 physical equality and a bound on multiplicities of the coordinates not

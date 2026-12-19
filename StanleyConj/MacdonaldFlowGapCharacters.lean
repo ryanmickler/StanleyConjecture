@@ -3,7 +3,7 @@ import StanleyConj.UnionMacEquivariant
 /-!
 # Gap interpolation and the geometric Weyl action
 
-Written argument: `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`,
+Written argument: `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`,
 §4 (19 December 2026). Use one Laurent variable per successive component ratio.
 Artin independence on the additive monoid of nonnegative gaps proves the
 interpolation step. The restricted character uses the existing cone grading

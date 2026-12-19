@@ -4,7 +4,7 @@ import StanleyConj.MacdonaldFlowGeneratorBalance
 /-!
 # Reducing slice transport to one character identity
 
-For §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+For §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), the window smooth character cancels from the inserted
 side by `Cone.Generators.balance`. Thus the only required calculation
 is a multiset equality on the original diagram with joint weights.

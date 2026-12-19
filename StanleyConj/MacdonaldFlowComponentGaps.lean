@@ -4,7 +4,7 @@ import StanleyConj.WindowAideal
 /-!
 # Component gaps on the skew module
 
-For §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+For §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), index each gap by the last growing column of the
 component to its left. The adjacent columns there share no skew row.
 We prove homogeneity for every gap direction on the framed matrix graph,

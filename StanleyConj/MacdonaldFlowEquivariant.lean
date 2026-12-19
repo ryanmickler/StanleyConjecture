@@ -6,12 +6,13 @@ import StanleyConj.UnionMacTorRestriction
 /-!
 # The component-equivariant polytope formula under graded slice comparison
 
-Source: `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`,
+Source: `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`,
 §§1–4, 19 December 2026. `GapComparison` isolates the geometric input of
 the written proof. It requires inserted diagrams and stable graded ring
 isomorphisms with ambient weight balance at each gap. It assumes neither
-a Macdonald identity nor an equality of K-polynomials. The construction
-of compatible graded slices for all gaps remains open in Lean.
+a Macdonald identity nor an equality of K-polynomials. The theorem
+`MacdonaldFlow.Component.exists_sliceTransport` in
+`MacdonaldFlowSliceTransport` supplies this comparison for the selected grading.
 
 The left side is the Laurent restriction of `UnionCorr.equivariantMacPair`.
 The theorem also applies after the geometric Weyl action on both lattice

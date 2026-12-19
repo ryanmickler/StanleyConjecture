@@ -3,7 +3,7 @@ import StanleyConj.MacdonaldFlowEquivariant
 /-!
 # Simultaneous component weights on the framed tangent cone
 
-In §4 of `notes/inprogress/flow_component_twists/equivariant_polytope_sum.md`
+In §4 of `notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md`
 (19 December 2026), the framed matrix graph is common to all insertions.
 Here we grade its tangent cone by the full component lattice and identify
 each specialization with the corresponding inserted framed cone.
