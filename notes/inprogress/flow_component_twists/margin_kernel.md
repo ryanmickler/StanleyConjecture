@@ -9,10 +9,20 @@ the exposed coefficient calculation are written arguments only.
 
 ## The common formula
 
-Take nonempty μ and ν with $c^λ_{μν}>0$. Put $k:=|μ|$, $R:=k-μ'_1$,
-$s:=μ'_2$, $u:=1/t$ and $β:=qu$. Index the n growing columns by their
-actual zero-based positions i. Write $V_i:=ν'_{i+1}$,
-$L_i:=λ'_{i+1}$ and $h_i:=L_i-V_i$. Set
+Take nonempty μ and ν with $c^λ_{μν}>0$. Index the n growing
+columns by their actual zero-based positions i. Set
+
+```math
+k:=|μ|,\qquad R:=k-μ'_1,\qquad s:=μ'_2,\qquad u:=1/t,\qquad β:=qu.
+```
+
+The two column lengths and their difference are
+
+```math
+V_i:=ν'_{i+1},\qquad L_i:=λ'_{i+1},\qquad h_i:=L_i-V_i.
+```
+
+Define the physical nodes and levels by
 
 ```math
 Z_i:=q^{1+i}u^{1+V_i},\qquad X_i:=q^{-i}u^{-L_i},\qquad

@@ -334,9 +334,13 @@ In particular the weights contain no component characters. Grouping
 
 ```math
 K_T(q,t,ζ)=E_T(q,t,ζ)
-\sum_{(r,c)\in ℬ_{n,s}} A_{μ,n}(r,c)\,Z(ζ)^r X(ζ)^c,\qquad
-A_{μ,n}(r,c):=\sum_{\substack{x\in 𝒫_{n,R,s}\cap ℤ^{ℰ}\\
-r(x)=r,\ c(x)=c}} W_μ(x;q,t).
+\sum_{(r,c)\in ℬ_{n,s}} A_{μ,n}(r,c)\,Z(ζ)^r X(ζ)^c.
+```
+
+The coefficient is the sum on one margin fibre.
+
+```math
+A_{μ,n}(r,c):=\sum_{\substack{x\in 𝒫_{n,R,s}\cap ℤ^{ℰ}\\ r(x)=r,\ c(x)=c}} W_μ(x;q,t).
 ```
 
 Here $ℬ_{n,s}$ consists of the margins of integral n by n tables with
