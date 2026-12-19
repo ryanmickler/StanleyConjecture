@@ -417,12 +417,13 @@ all-upper product to the mixed reference product U. In the rational
 master sum, v(G) counts the occupied vertices of a face G.
 
 ```math
-\begin{aligned}
-u(M)&=\frac{(-1)^{\binom{n}{2}}}{\prod_{i < j}M_{ij}},
-& U&=u(M)\prod_{i,j}(1-M_{ij}),\\
-Φ_D&=\sum_{G\in D}η^{v(G)-|G|}\prod_{e\in G}\frac{η M_e}{1-M_e},
-& g_D&=\frac{Φ_D-B^n}{η}.
-\end{aligned}
+u(M)=\frac{(-1)^{\binom{n}{2}}}{\prod_{i < j}M_{ij}},
+\qquad U=u(M)\prod_{i,j}(1-M_{ij}).
+```
+
+```math
+Φ_D=\sum_{G\in D}η^{v(G)-|G|}\prod_{e\in G}\frac{η M_e}{1-M_e},
+\qquad g_D=\frac{Φ_D-B^n}{η}.
 ```
 
 The empty face contributes 1. The pivot completion gives the active factor
