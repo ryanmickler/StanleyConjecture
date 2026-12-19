@@ -1237,7 +1237,7 @@ the proofs.
 | --- | --- |
 | The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
 | Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
-| Irredundant description by 2nR + R(R − 1) + 2n²s + (2ⁿ − 2)² + 2n inequalities | [`MacdonaldFlow.exists_facet_witness`](StanleyConj/MacdonaldFlowFacets.lean), [`MacdonaldFlow.card_facetIneq`](StanleyConj/MacdonaldFlowFacets.lean) |
+| Irredundant description by inequalities, and their number | [`MacdonaldFlow.exists_facet_witness`](StanleyConj/MacdonaldFlowFacets.lean), [`MacdonaldFlow.card_facetIneq`](StanleyConj/MacdonaldFlowFacets.lean) |
 | The least dilate with a strict interior lattice point | [`MacdonaldFlow.isLeast_codegree`](StanleyConj/MacdonaldFlowCodegree.lean) |
 | The Macdonald coefficient as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
