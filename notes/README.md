@@ -236,6 +236,12 @@ directly from operations on flows remains open in general. The
 - [The Plücker resolution](inprogress/macdonald_flow_polytope/plucker_resolution.md): a free resolution of length at
   most ten of the cone over $\mathrm{Gr}(3,6)$, with a Lean proof, and the minimal
   resolution, by an exact computation.
+- [Facets and codegree of the flow polytope](flow_polytope/facets_and_codegree.md), in the
+  folder [`flow_polytope/`](flow_polytope/): for n ≥ 2 and R, s ≥ 1, an irredundant
+  description of the polytope by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, whose
+  faces are exactly the facets; and for n, R, s ≥ 1 the dimension, the relative interior and
+  the codegree, the least k ≥ 1 for which the relative interior of the dilate by k contains
+  an integer point. Lean proof with no admitted results.
 - Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
   modules and checks while the polytope formula was built) and the
   [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).
