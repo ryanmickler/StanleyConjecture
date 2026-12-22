@@ -8,8 +8,8 @@ the library lifts to algebra maps `fwd : ℂ[σ] → ℂ[τ]` and `bwd : ℂ[τ]
 coordinate to a homogeneous polynomial of its weight and are inverse to each other modulo `I` and
 `J` (`StairTC.exists_maps_of_equiv`). `GrMaps wσ wτ I J` records such a pair. Unlike isomorphisms
 of quotients, these pairs extend directly by free variables and compose directly, which is how the
-chain of tangent-cone isomorphisms at the core is assembled (`Hook21CoreChain.lean`). The file is
-elementary and uses no external source.
+chain of tangent-cone isomorphisms at an L-shaped triple is assembled (`Zeta.lShapedChain`,
+`ZetaClass.lean`). The file is elementary and uses no external source.
 
 * `GrMaps`: the structure; `GrMaps.symm`, `GrMaps.trans`, `GrMaps.ofEq`.
 * `GrMaps.nonempty_of_equiv`: the pair given by an equivariant isomorphism.

@@ -412,8 +412,14 @@ group of $Y_n$ is a torus of rank 2n. By `UnionCorr.YnClassEq`, which
 follows from `UnionCorr.detColon`, $Y_n$ and $\mathcal P_n$ have the
 same K-polynomial.
 
-The isomorphisms give equal Hilbert functions, so they give
-identities of K-polynomials as well as of multidegrees.
+`UnionCorr.Zeta.lShapedChain`
+([ZetaClass.lean](../../StanleyConj/ZetaClass.lean)) composes the
+isomorphisms of 1–3 and permits free coordinates on both sides. They
+give equal Hilbert functions, so they give one identity of
+K-polynomials, `UnionCorr.Zeta.altSumM_kTC_eq`. Its lowest-degree part
+is the identity of multidegrees `UnionCorr.Zeta.classStrip_of`, used
+in the geometric proof of Conjecture 8.3 for ν = (2, 1^k). Its value at
+u = q and v = 1/t is `UnionCorr.Zeta.kClassStrip`.
 [Hook21MacKChain.lean](../../StanleyConj/Hook21MacKChain.lean)
 proves the following at every L-shaped triple, at u = q and v = 1/t.
 `UnionCorr.Zeta.kClassStrip` states
@@ -569,10 +575,10 @@ constructs the grading. `UnionCorr.Zeta.coreEquivariantK` proves
 `UnionCorr.Zeta.coreFormula_exists` states the core formula with this
 grading, with no hypothesis on the core. The construction is ours.
 
-1. `UnionCorr.Zeta.coreChain` composes the chain of §6.2 at the core
-   with the passage to tangent coordinates. It gives graded maps,
-   inverse to each other modulo the ideals, between the ring of the
-   tangent cone of the core times free coordinates and the ring of
+1. `UnionCorr.Zeta.coreChain` composes the chain of §6.2 at the core,
+   `UnionCorr.Zeta.lShapedChain`, with the passage to tangent
+   coordinates. It gives graded maps, inverse to each other modulo the
+   ideals, between the ring of the tangent cone of the core times free coordinates and the ring of
    $`\mathrm{TC}_0Y_n`$ times free coordinates.
 2. A coordinate of $Y_n$ whose image involves a free coordinate is a
    direction in which $`\mathrm{TC}_0Y_n`$ is translation invariant,
@@ -587,7 +593,7 @@ grading, with no hypothesis on the core. The construction is ours.
    diagonally in these coordinates.
 4. The plane weights of the linear equations are ε₁, ε₂ and
    $`(r+1)\varepsilon_2`$ for r = 1, …, C − 2. They follow from the
-   balance of characters in the proof of `UnionCorr.Zeta.kClassStrip`
+   balance of characters `UnionCorr.Zeta.Balance.charBalance`
    (`UnionCorr.Zeta.extWeights_core`,
    `UnionCorr.TangentCoordinates.weights_eq_vtWts`). They are the
    restrictions of `coreEqWeights n` through `stairHom n`.

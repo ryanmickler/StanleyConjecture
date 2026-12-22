@@ -1,25 +1,11 @@
 import StanleyConj.ZetaTarget
 import StanleyConj.UnionFKTheorem
-import StanleyConj.SmoothIsotropic
 
 /-!
-# `K`-polynomials of tangent cones from equivariant isomorphisms
+# The `K`-polynomial of `TC_0 Y_n` at any characters
 
-Lemmas that give the `K`-polynomial of the tangent cone of the union correspondence at a triple from
-the `K`-polynomial of `𝒫`, for every triple. They are used by the `K`-theoretic chain for the
-L-shaped triples (`Hook21MacKChain.lean`). They are the `K`-theoretic forms of the lemmas of
-`GenTangentConeClass.lean` and `ZetaTCYClass.lean`, which serve the proof of `classStrip_of`
-(`ZetaClass.lean`).
+Lemmas for the `K`-theoretic chain for the L-shaped triples (`Hook21MacKChain.lean`).
 
-* `Isotropic.altSumM_injective` (`SmoothIsotropic.lean`): `∏_{v ∈ M} (1 - e^v)` is injective on
-  finitely supported functions when no `v ∈ M` is `0`. In the classes, `classStrip_of` cancels
-  nonzero products of linear forms. Here the products `∏ (1 - e^v)` are cancelled in the same way,
-  before any evaluation, so that weights with no `𝕋`-part cause no division by `0`.
-* `kclass_of_hilb_eq`, `kclass_step`, `kclass_step_lin`: the `K`-polynomial forms of
-  `class_of_hilb_eq`, `class_step`, `class_step_lin` (`GenTangentConeClass.lean`), with the same
-  proofs except the last step.
-* `chain_altSumM`: the algebra of the three steps of `classStrip_of` with `∏ (1 - e^v)` in place of
-  products of linear forms.
 * `kEval_TCY_at`: the `K`-polynomial form of `tcYClass` (`ZetaTCYClass.lean`): at any characters
   `φ` with no total-degree part, `𝒦(TC_0 Y_n)` evaluated at `e^{ε₁} = u`, `e^{ε₂} = v` is `𝒦(𝒫)`
   evaluated through `φ`. It generalizes `StairTC.kEval_TCY` (`UnionStaircaseTC.lean`), the case
@@ -48,124 +34,7 @@ noncomputable section
 
 set_option linter.unusedSectionVars false
 
-/-! ## `∏ (1 - e^v)` is injective on finitely supported functions -/
-
-/-- One substitution in a chain of identities `∏ (1 - e^v) f = ∏ (1 - e^v) g`. -/
-theorem altSumM_trans {G : Type*} {X Y Y' Z : Multiset (G →₀ ℤ)} {f g : (G →₀ ℤ) → ℤ}
-    (h : altSumM Y f = altSumM Y' g) (hX : X = Z + Y) : altSumM X f = altSumM (Z + Y') g := by
-  rw [hX, altSumM_add, h, ← altSumM_add]
-
-/-! ## `K`-polynomials from Hilbert functions and isomorphisms -/
-
 variable {σ τ : Type*} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ]
-
-/-- Two ideals with the same Hilbert function: `∏_τ (1 - e^w) 𝒦(I) = ∏_σ (1 - e^w) 𝒦(J)`. -/
-theorem kclass_of_hilb_eq (wσ : σ → TBasis →₀ ℤ) (wτ : τ → TBasis →₀ ℤ)
-    (I : Ideal (MvPolynomial σ ℂ)) (J : Ideal (MvPolynomial τ ℂ)) (h : hilb wσ I = hilb wτ J) :
-    altSumM ((Finset.univ : Finset τ).val.map wτ) (kPoly wσ I) =
-      altSumM ((Finset.univ : Finset σ).val.map wσ) (kPoly wτ J) := by
-  rw [kPoly_eq_altSum, kPoly_eq_altSum, altSum_eq_altSumM, altSum_eq_altSumM, ← altSumM_add,
-    ← altSumM_add, add_comm, h]
-
-/-- The `K`-polynomial form of `class_step` (`GenTangentConeClass.lean`): an isomorphism of the
-coordinate ring of a cone `I` with that of `TC(K) × ℂ^δ`, equivariant for `𝕋` and the total
-degree. Then `I` is homogeneous and `∏_γ (1 - e^w) ∏_δ (1 - e^w) 𝒦(I) = ∏_σ (1 - e^w) 𝒦(TC(K))`,
-all weights refined by the total degree. -/
-theorem kclass_step {γ δ : Type*} [Fintype γ] [DecidableEq γ] [Fintype δ] [DecidableEq δ]
-    (wσ : σ → TBasis →₀ ℤ) (wc : γ → TBasis →₀ ℤ) (wd : δ → TBasis →₀ ℤ)
-    (hσ : ∀ v, wσ v TBasis.deg = 0) (hc : ∀ v, wc v TBasis.deg = 0)
-    (hd : ∀ v, wd v TBasis.deg = 0)
-    (I : Ideal (MvPolynomial σ ℂ)) (K : Ideal (MvPolynomial γ ℂ))
-    (hK : IsHomogeneousIdeal (refineW TBasis.deg wc) (tangentConeIdeal K))
-    (J : Ideal (MvPolynomial (γ ⊕ δ) ℂ)) (hJK : J = tangentConeIdeal (K.map (rename Sum.inl)))
-    (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial (γ ⊕ δ) ℂ ⧸ J))
-    (he : IsEquivariant (refineW TBasis.deg wσ) (refineW TBasis.deg (Sum.elim wc wd)) e) :
-    IsHomogeneousIdeal (refineW TBasis.deg wσ) I ∧
-      altSumM ((Finset.univ : Finset γ).val.map (refineW TBasis.deg wc) +
-          (Finset.univ : Finset δ).val.map (refineW TBasis.deg wd))
-        (kPoly (refineW TBasis.deg wσ) I) =
-      altSumM ((Finset.univ : Finset σ).val.map (refineW TBasis.deg wσ))
-        (kPoly (refineW TBasis.deg wc) (tangentConeIdeal K)) := by
-  subst hJK
-  have hcd : ∀ v, Sum.elim wc wd v TBasis.deg = 0 := by
-    rintro (v | v)
-    exacts [hc v, hd v]
-  have hsum : refineW TBasis.deg (Sum.elim wc wd) =
-      Sum.elim (refineW TBasis.deg wc) (refineW TBasis.deg wd) := by
-    funext v; rcases v with v | v <;> rfl
-  have hJ : IsHomogeneousIdeal (refineW TBasis.deg (Sum.elim wc wd))
-      (tangentConeIdeal (K.map (rename Sum.inl))) := by
-    rw [tangentConeIdeal_map_rename_inl, hsum]
-    exact isHomogeneousIdeal_map_rename_inl _ _ _ hK
-  have hI := (exists_maps_of_equiv _ _ (Window.refineW_ne_zero _ hσ)
-    (Window.refineW_ne_zero _ hcd) _ _ hJ e he).1
-  have hH := Window.hilb_eq_of_isEquivariant _ _ (Window.refineW_ne_zero _ hσ)
-    (Window.refineW_ne_zero _ hcd) _ _ hJ e he
-  have hcl := kclass_of_hilb_eq _ _ _ _ hH
-  have hm : kPoly (refineW TBasis.deg (Sum.elim wc wd))
-      (tangentConeIdeal (K.map (rename Sum.inl))) =
-      kPoly (refineW TBasis.deg wc) (tangentConeIdeal K) := by
-    rw [tangentConeIdeal_map_rename_inl, hsum,
-      kPoly_map_rename_inl _ _ (isPositive_of_deg _ (by
-        rintro (v | v)
-        · exact refineW_deg _ hc v
-        · exact refineW_deg _ hd v)) _ hK]
-  rw [hm, hsum, TSProof.univ_val_map_sumElim] at hcl
-  exact ⟨hI, hcl⟩
-
-/-- `kclass_step` for an isomorphism that is linear and `𝕋`-equivariant. -/
-theorem kclass_step_lin {γ δ : Type*} [Fintype γ] [DecidableEq γ] [Fintype δ] [DecidableEq δ]
-    (wσ : σ → TBasis →₀ ℤ) (wc : γ → TBasis →₀ ℤ) (wd : δ → TBasis →₀ ℤ)
-    (hσ : ∀ v, wσ v TBasis.deg = 0) (hc : ∀ v, wc v TBasis.deg = 0)
-    (hd : ∀ v, wd v TBasis.deg = 0)
-    (I : Ideal (MvPolynomial σ ℂ)) (K : Ideal (MvPolynomial γ ℂ))
-    (hK : IsHomogeneousIdeal (refineW TBasis.deg wc) (tangentConeIdeal K))
-    (J : Ideal (MvPolynomial (γ ⊕ δ) ℂ)) (hJK : J = tangentConeIdeal (K.map (rename Sum.inl)))
-    (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial (γ ⊕ δ) ℂ ⧸ J)) (hl : IsLinearIso e)
-    (he : IsEquivariant wσ (Sum.elim wc wd) e) :
-    IsHomogeneousIdeal (refineW TBasis.deg wσ) I ∧
-      altSumM ((Finset.univ : Finset γ).val.map (refineW TBasis.deg wc) +
-          (Finset.univ : Finset δ).val.map (refineW TBasis.deg wd))
-        (kPoly (refineW TBasis.deg wσ) I) =
-      altSumM ((Finset.univ : Finset σ).val.map (refineW TBasis.deg wσ))
-        (kPoly (refineW TBasis.deg wc) (tangentConeIdeal K)) := by
-  have hcd : ∀ v, Sum.elim wc wd v TBasis.deg = 0 := by
-    rintro (v | v)
-    exacts [hc v, hd v]
-  have hsum : refineW TBasis.deg (Sum.elim wc wd) =
-      Sum.elim (refineW TBasis.deg wc) (refineW TBasis.deg wd) := by
-    funext v; rcases v with v | v <;> rfl
-  have hJ : IsHomogeneousIdeal (Sum.elim wc wd) J := by
-    apply isHomogeneousIdeal_of_refine _ hcd
-    rw [hJK, tangentConeIdeal_map_rename_inl, hsum]
-    exact isHomogeneousIdeal_map_rename_inl _ _ _ hK
-  exact kclass_step wσ wc wd hσ hc hd I K hK J hJK e (isEquivariant_refine _ _ hJ e hl he)
-
-/-! ## The chain of three isomorphisms -/
-
-/-- The algebra of the proof of `classStrip_of` with `∏ (1 - e^v)` in place of products of linear
-forms. With `W`, `M`, `S` the identities given by the three isomorphisms and the balance of the
-weights, `∏_{V_T} (1 - e^v) 𝒦(TC_T) = ∏_E (1 - e^v) ∏_{A_T} (1 - e^v) 𝒦(TC_0 Y_n)`. -/
-theorem chain_altSumM {G : Type*} {vt ext T gl wA LW hook stairL strip LS : Multiset (G →₀ ℤ)}
-    {kTC A H S : (G →₀ ℤ) → ℤ}
-    (hW : altSumM (wA + LW) kTC = altSumM (T + gl) A)
-    (hM : altSumM (hook + stairL) A = altSumM wA H)
-    (hS : altSumM (strip + LS) H = altSumM hook S)
-    (hbal : vt + gl = LW + stairL + strip + LS + ext)
-    (hR : ∀ v ∈ wA + LW + hook + stairL + strip + LS, v ≠ 0)
-    (hf1 : (Function.support (altSumM vt kTC)).Finite)
-    (hf2 : (Function.support (altSumM (ext + T) S)).Finite) :
-    altSumM vt kTC = altSumM (ext + T) S := by
-  apply Isotropic.altSumM_injective (wA + LW + hook + stairL + strip + LS) hR hf1 hf2
-  rw [← altSumM_add, ← altSumM_add]
-  have e1 := altSumM_trans (X := wA + LW + hook + stairL + strip + LS + vt)
-    (Z := vt + hook + stairL + strip + LS) hW (by abel)
-  have e2 := altSumM_trans (X := vt + hook + stairL + strip + LS + (T + gl))
-    (Z := vt + strip + LS + T + gl) hM (by abel)
-  have e3 := altSumM_trans (X := vt + strip + LS + T + gl + wA)
-    (Z := vt + T + gl + wA) hS (by abel)
-  rw [e1, e2, e3, show vt + T + gl + wA + hook = (vt + gl) + (T + wA + hook) by abel, hbal]
-  exact congrArg (fun M => altSumM M S) (by abel1)
 
 /-! ## `𝒦(TC_0 Y_n)` at any characters -/
 

@@ -779,106 +779,6 @@ section KPoly
 
 open Geo StairTC
 
-/-- **The coordinate ring of a homogeneous subspace, with the character.** For a subspace `V`
-homogeneous for the weights `wt` and the ideal `I` of the polynomials vanishing on `V`, `ℂ[ι]/I`
-is presented as a polynomial ring in `dim V` variables of weights `L k` (refined by the total
-degree `1`), the weights of a homogeneous basis of `V`: each `L k` is the weight of a coordinate,
-and `Σ_k e^{L k}` is the character of the coordinates on `V`. This is
-`LinCone.exists_isPres_vanishing` with the character of `Cor44.exists_wtBasis` kept. -/
-theorem exists_isPres_vanishing_char {ι : Type} [Fintype ι] [DecidableEq ι]
-    (wt : ι → TBasis →₀ ℤ) (V : Submodule ℂ (ι → ℂ)) (hV : IsWtHom wt V)
-    (I : Ideal (MvPolynomial ι ℂ)) (hI : ∀ f, f ∈ I ↔ ∀ z ∈ V, eval z f = 0) :
-    ∃ (N : ℕ) (L : Fin N → TBasis →₀ ℤ) (Φ : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin N) ℂ)
-      (Ψ : MvPolynomial (Fin N) ℂ →ₐ[ℂ] MvPolynomial ι ℂ),
-      TSProof.IsPres (refineW TBasis.deg wt) (refineW TBasis.deg L) I Φ Ψ ∧
-        (∀ k, L k ∈ Finset.univ.image wt) ∧ ∑ k, ex (L k) = coordChar wt V := by
-  obtain ⟨N, hN⟩ : ∃ N, Module.finrank ℂ V = N := ⟨_, rfl⟩
-  obtain ⟨b, L, hbV, hbw, hLim, hli, hspan, hchar⟩ := WGA.Cor44.exists_wtBasis wt V hV N hN
-  let B : (Fin N → ℂ) →ₗ[ℂ] (ι → ℂ) := Fintype.linearCombination ℂ b
-  have hB : ∀ t, B t = ∑ k, t k • b k := fun t => Fintype.linearCombination_apply ℂ b t
-  have hBV : ∀ t, B t ∈ V := fun t => by
-    rw [hB]
-    exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (hbV k)
-  have hker : LinearMap.ker B = ⊥ := by
-    rw [LinearMap.ker_eq_bot']
-    intro t ht
-    exact hli t (by rw [← hB]; exact ht)
-  obtain ⟨ψ, hψ⟩ := LinearMap.exists_leftInverse_of_injective B hker
-  have hψB : ∀ t, ψ (B t) = t := fun t => by
-    have := LinearMap.congr_fun hψ t
-    simpa using this
-  let ℓ : Fin N → MvPolynomial ι ℂ := fun k =>
-    ∑ v, C (ψ (fun j => if v = j then 1 else 0) k) * X v
-  let Φ : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin N) ℂ := aeval fun v => ∑ k, C (b k v) * X k
-  let Ψ : MvPolynomial (Fin N) ℂ →ₐ[ℂ] MvPolynomial ι ℂ := aeval ℓ
-  have hℓ : ∀ k z, eval z (ℓ k) = ψ z k := by
-    intro k z
-    rw [LinearMap.pi_apply_eq_sum_univ ψ z]
-    simp only [ℓ, map_sum, map_mul, eval_C, eval_X, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul]
-    exact Finset.sum_congr rfl fun v _ => mul_comm _ _
-  have hΦev : ∀ t f, eval t (Φ f) = eval (B t) f := by
-    intro t f
-    have h : (eval t).comp (Φ : MvPolynomial ι ℂ →+* MvPolynomial (Fin N) ℂ) = eval (B t) := by
-      apply MvPolynomial.ringHom_ext
-      · intro r
-        simp [Φ]
-      · intro v
-        simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom, Φ, aeval_X,
-          map_sum, map_mul, eval_C, eval_X, hB, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-        exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-    exact RingHom.congr_fun h f
-  have hΨev : ∀ z g, eval z (Ψ g) = eval (ψ z) g := by
-    intro z g
-    have h : (eval z).comp (Ψ : MvPolynomial (Fin N) ℂ →+* MvPolynomial ι ℂ) = eval (ψ z) := by
-      apply MvPolynomial.ringHom_ext
-      · intro r
-        simp [Ψ]
-      · intro k
-        simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom, Ψ, aeval_X,
-          eval_X, hℓ]
-    exact RingHom.congr_fun h g
-  refine ⟨N, L, Φ, Ψ, ⟨?_, ?_, ?_, ?_⟩, hLim, hchar⟩
-  · -- `Φ` sends a coordinate to a polynomial of the same weight
-    intro v
-    show IsWeightedHomogeneous _ (aeval _ (X v)) _
-    rw [aeval_X]
-    refine IsWeightedHomogeneous.sum _ _ _ fun k _ => ?_
-    by_cases h0 : b k v = 0
-    · rw [h0, C_0, zero_mul]
-      exact isWeightedHomogeneous_zero _ _ _
-    · have hw : wt v = L k := by
-        by_contra hne
-        exact h0 (hbw k v hne)
-      have h := (isWeightedHomogeneous_C (refineW TBasis.deg L) (b k v)).mul
-        (isWeightedHomogeneous_X ℂ (refineW TBasis.deg L) k)
-      rw [zero_add] at h
-      convert h using 1
-      simp [refineW, hw]
-  · -- `Φ` vanishes on `I`, since `B t ∈ V`
-    intro f hf
-    apply MvPolynomial.funext
-    intro t
-    rw [hΦev, map_zero]
-    exact (hI f).1 hf _ (hBV t)
-  · -- `Φ (Ψ t_k) = t_k`
-    intro k
-    apply MvPolynomial.funext
-    intro t
-    rw [hΦev]
-    show eval (B t) (aeval ℓ (X k)) = _
-    rw [aeval_X, hℓ, hψB, eval_X]
-  · -- `z_v - Ψ (Φ z_v)` vanishes on `V`
-    intro v
-    rw [hI]
-    intro z hz
-    obtain ⟨c, rfl⟩ := hspan z hz
-    rw [map_sub, eval_X, hΨev, hΦev, eval_X]
-    have h : ψ (∑ k, c k • b k) = c := by
-      rw [← hB]
-      exact hψB c
-    rw [h, hB, sub_self]
-
 /-- **The `K`-polynomial of a presented quotient**: if `ℂ[σ]/I` is presented as the polynomial
 ring `ℂ[τ]`, with all weights of total-degree coordinate `1`, then
 `∏_{τ} (1 - e^{wτ}) 𝒦(ℂ[σ]/I) = ∏_{σ} (1 - e^{w})`. This is the first part of the proof of
@@ -916,7 +816,7 @@ theorem ktcLinear_with_tangent_counts {μ ν lam : YoungDiagram} (hs : lam.size 
         finrank ℂ ↥(Submodule.span ℂ (tcZero μ ν lam) ⊓ wtPiece (wT μ ν lam) γ) := by
   obtain ⟨W, hWd, hWh, hWI, hWz⟩ := exists_subspace_of_smoothAtDim h
   have hpiece := finrank_tc_piece hs h hWd hWh hWz
-  obtain ⟨n, L, Φ, Ψ, hP, hLim, hchar⟩ := exists_isPres_vanishing_char (wT μ ν lam) W hWh _ hWI
+  obtain ⟨n, L, Φ, Ψ, hP, hLim, hchar⟩ := LinCone.exists_isPres_vanishing (wT μ ν lam) W hWh _ hWI
   set P : Multiset (TBasis →₀ ℤ) := (Finset.univ : Finset (Fin n)).val.map L with hPdef
   have hPchar : (P.map ex).sum = coordChar (wT μ ν lam) W := by
     rw [hPdef, Multiset.map_map, ← hchar]

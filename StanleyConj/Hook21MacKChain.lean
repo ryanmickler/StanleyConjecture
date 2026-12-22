@@ -8,7 +8,7 @@ Proves the `K`-theoretic forms, at `u = q`, `v = 1/t`, of the steps of the proof
 identity `g_T = F_T · O · P_C` (`jackLink`, `ZetaTarget.lean`). That proof uses `unionJack`,
 `ClassStrip` (`classStrip_of`, `ZetaClass.lean`), `classPReversal` with `zetaHom_eq`, and
 `extSign`. Here the `K`-theoretic forms of `ClassStrip`, of the reversal and of `ExtSign` are
-proved at every L-shaped triple. No other file of the library imports this file.
+proved at every L-shaped triple.
 
 Here `TC_T` is the tangent cone of the union correspondence at `I_T` and `V_T` the tangent space of
 the chart at `I_T`, both in the coordinates of the chart (the chart space), with `K`-polynomials
@@ -25,20 +25,16 @@ of the hooks of `F_T · O`.
   of the dictionary, `e^{row_a} = ξ_a`, `e^{col_b} = C_b`, `e^β = q/t` (`zetaRowQ`, `zetaColQ`),
   because the weights of the coordinates of `𝒫` have as many `row` as `col` letters.
 
-**Proof of `kClassStrip`.** It follows `classStrip_of` (`ZetaClass.lean`, whose proof is the TeX
-text there) with `K`-polynomials in place of classes. The window germ theorem
-(`WGA.windowGermTCw`), Lemma 2.1 (`KTT.hookModel`) and Lemma 2.2 (`schurTCw`) of
-`ktt_tangent_cones_note.tex` are isomorphisms of coordinate rings of tangent cones, equivariant
-for `𝕋` and the total degree. Each
-gives an equality of Hilbert functions (`Window.hilb_eq_of_isEquivariant`), hence an identity
-`∏_τ (1 - e^w) 𝒦(I) = ∏_σ (1 - e^w) 𝒦(J)` (`MacK.kclass_step`). With the balance of characters
-(`charBalance`, `extWeightsTable`), the products of the free factors cancel
-(`Isotropic.altSumM_injective`: every weight is refined by the total degree, so no factor is `0`), and
-`∏_{V_T} (1 - e^v) 𝒦(TC_T) = ∏_E (1 - e^v) ∏_{A_T} (1 - e^v) 𝒦(TC_0 Y_n)` (`MacK.chain_altSumM`).
+**Proof of `kClassStrip`.** The composite of the window germ theorem (`WGA.windowGermTCw`), Lemma 2.1
+(`KTT.hookModel`) and Lemma 2.2 (`schurTCw`) of `ktt_tangent_cones_note.tex`, with the balance of
+characters (`charBalance`, `extWeightsTable`), gives
+`∏_{V_T} (1 - e^v) 𝒦(TC_T) = ∏_E (1 - e^v) ∏_{A_T} (1 - e^v) 𝒦(TC_0 Y_n)` (`altSumM_kTC_eq`,
+`ZetaClass.lean`), where `E` is `extWeights` and every weight is refined by the total degree. The
+class of this identity is `ClassStrip` (`classStrip_of`). Here it is evaluated at `u = q`, `v = 1/t`.
 The `K`-polynomial of the tangent space (`tangentSpaceKPoly`) is
-`∏_{V_T} (1 - e^v) 𝒦(V_T) = ∏_{A_T} (1 - e^v)`. At `u = q`, `v = 1/t` the tangent weights give
-nonzero factors, and `𝒦(TC_0 Y_n) = 𝒦(𝒫)` at the characters `stripHom` (`MacK.kEval_TCY_at`, from
-`YnClassEq n`, which follows from `detColon`).
+`∏_{V_T} (1 - e^v) 𝒦(V_T) = ∏_{A_T} (1 - e^v)`. The tangent weights give nonzero factors, and
+`𝒦(TC_0 Y_n) = 𝒦(𝒫)` at the characters `stripHom` (`MacK.kEval_TCY_at`, from `YnClassEq n`, which
+follows from `detColon`).
 
 **Sources.** All are ours and unpublished.
 * `zeta_symmetry_report.md` (version of 8 December 2026), Theorem 5.1 and Corollary 5.2 (1): the
@@ -116,113 +112,14 @@ theorem kClassStrip (μ lam : YoungDiagram) (k n : ℕ) (hn : (KTT.stripCols μ 
       kEval macQ macT⁻¹ (kTS μ (hook21 k) lam) * kEvalP n (KTT.stripHom μ lam hn) *
         ((extWeights μ lam hn k).map fun w =>
           1 - macQ ^ (w TBasis.e1) * macT⁻¹ ^ (w TBasis.e2)).prod := by
-  obtain ⟨hs, hsize, h3⟩ := id hL
-  have hn3 : 3 ≤ n := hn ▸ h3
-  have hsizeν : lam.size = μ.size + (hook21 k).size := by rw [Hook21.hook21_size_eq]; exact hsize
-  have hcard : Fintype.card (Window.Skew μ lam) = k + 2 := by
-    rw [Fintype.card_coe, Finset.card_sdiff_of_subset (YoungDiagram.cells_subset_iff.2 hs.1)]
-    show lam.size - μ.size = k + 2
-    omega
-  let ι : Window.Skew μ lam ≃ Fin (k + 2) := Fintype.equivFinOfCardEq hcard
-  obtain ⟨LW, eW, hLW0, hLWch, heW⟩ := WGA.windowGermTCw μ (hook21 k) lam hs.1 hsizeν
-  obtain ⟨eM, hlM, heM⟩ := KTT.hookModel μ lam k hs.1 hsize ι
-  obtain ⟨LS, eS, hlS, hLSch, heS⟩ := schurTCw μ lam k n hn (by omega) hs hsize ι
-  -- the weights have no total-degree part
-  have hstrip0 : ∀ m : YCoord n, KTT.stripHom μ lam hn (wY m) TBasis.deg = 0 :=
-    fun m => stripHom_deg μ lam hn _
-  have hhook0 : ∀ m : YCoord (k + 2), KTT.hookHom μ lam ι (wY m) TBasis.deg = 0 :=
-    fun m => hookHom_deg μ lam ι _
-  have hLS0 : ∀ j, LS j TBasis.deg = 0 :=
-    deg_of_char LS _ hLSch ((deg0_ex (wt2_deg 0 1)).mul
-      (((deg0_qChar _).mul (deg0_conj (deg0_qChar _))).sub
-        ((deg0_qChar _).mul (deg0_conj (deg0_qChar _)))))
-  have hT0 : ∀ v, Sum.elim (wT μ (hook21 k) lam) (Window.glWt μ lam) v TBasis.deg = 0 := by
-    rintro (v | p)
-    · exact wT_deg _ _ _ v
-    · exact Window.glWt_deg μ lam p
-  have hYS : IsHomogeneousIdeal (refineW TBasis.deg (fun m => KTT.stripHom μ lam hn (wY m)))
-      (tangentConeIdeal (Yideal n)) :=
-    isHomogeneousIdeal_tangentConeIdeal _ _ hstrip0 _
-      (isHomogeneousIdeal_comp wY (KTT.stripHom μ lam hn) (Yideal n) (Yideal_homogeneous n))
-  -- the three steps
-  obtain ⟨hIS, hkS⟩ := kclass_step_lin (fun m => KTT.hookHom μ lam ι (wY m))
-    (fun m => KTT.stripHom μ lam hn (wY m)) LS hhook0 hstrip0 hLS0
-    (tcAt (Yideal (k + 2)) (KTT.yPtY μ lam ι)) (Yideal n) hYS _ rfl eS hlS heS
-  obtain ⟨-, hkH⟩ := kclass_step_lin (Window.wA μ (hook21 k) lam)
-    (fun m => KTT.hookHom μ lam ι (wY m)) (stairL (k + 2)) (Window.wA_deg μ (hook21 k) lam) hhook0
-    (stairL_deg (k + 2))
-    (tangentConeIdeal (Window.Aideal μ (hook21 k) lam))
-    ((Yideal (k + 2)).map (Window.transl (KTT.yPtY μ lam ι))) hIS
-    _ (tcAt_YLideal (k + 2) (k + 2 - 1) (KTT.yPtY μ lam ι)) eM hlM heM
-  obtain ⟨hIW, hkW⟩ := kclass_step (Sum.elim (wT μ (hook21 k) lam) (Window.glWt μ lam))
-    (Window.wA μ (hook21 k) lam) LW hT0 (Window.wA_deg μ (hook21 k) lam) hLW0
-    _ (Window.Aideal μ (hook21 k) lam) (Window.TCA_homogeneous μ (hook21 k) lam) _ rfl eW heW
-  -- the `K`-polynomial of `TC_T × gl_s` is `kTC`
-  have hσ' : refineW TBasis.deg (Sum.elim (wT μ (hook21 k) lam) (Window.glWt μ lam)) =
-      Sum.elim (wT' μ (hook21 k) lam) (refineW TBasis.deg (Window.glWt μ lam)) := by
-    funext v; rcases v with v | p <;> rfl
-  have hU : IsHomogeneousIdeal (wT' μ (hook21 k) lam)
-      (tangentConeIdeal (unionIdeal μ (hook21 k) lam)) := by
-    rw [tangentConeIdeal_map_rename_inl] at hIW
-    have h2 := KPolyFinite.isHomogeneousIdeal_comap_rename Sum.inl _ _ hIW
-    rw [Window.comap_map_rename_inl] at h2
-    exact h2
-  have hkT : kPoly (refineW TBasis.deg (Sum.elim (wT μ (hook21 k) lam) (Window.glWt μ lam)))
-      (tangentConeIdeal ((unionIdeal μ (hook21 k) lam).map (rename Sum.inl))) =
-      kTC μ (hook21 k) lam := by
-    rw [tangentConeIdeal_map_rename_inl, hσ',
-      kPoly_map_rename_inl _ _ (Window.wT'_glWt_positive μ (hook21 k) lam) _ hU]
-    rfl
-  rw [hkT, hσ', TSProof.univ_val_map_sumElim] at hkW
-  -- the balance of the weights
-  have hbalM : vtWts μ (hook21 k) lam +
-        (Finset.univ : Finset (Window.Skew μ lam × Window.Skew μ lam)).val.map (Window.glWt μ lam) =
-      (Finset.univ : Finset (Fin (2 * μ.size + (hook21 k).size))).val.map LW +
-        (Finset.univ : Finset (Fin (k + 2 - 1))).val.map (stairL (k + 2)) +
-        (Finset.univ : Finset (YCoord n)).val.map (fun m => KTT.stripHom μ lam hn (wY m)) +
-        (Finset.univ : Finset (Fin ((k + 2 - n) ^ 2 + 2 * (k + 2 - n) * n))).val.map LS +
-        extWeights μ lam hn k := by
-    apply multiset_eq_of_char
-    simp only [Multiset.map_add, Multiset.sum_add, ← sum_ex_eq]
-    rw [Balance.charBalance μ lam k n hn hL, hLWch, hLSch, extWeightsTable μ lam k n hn hL]
-  have hbal : (vtWts μ (hook21 k) lam).map addDeg +
-        (Finset.univ : Finset (Window.Skew μ lam × Window.Skew μ lam)).val.map
-          (refineW TBasis.deg (Window.glWt μ lam)) =
-      (Finset.univ : Finset (Fin (2 * μ.size + (hook21 k).size))).val.map (refineW TBasis.deg LW) +
-        (Finset.univ : Finset (Fin (k + 2 - 1))).val.map (refineW TBasis.deg (stairL (k + 2))) +
-        (Finset.univ : Finset (YCoord n)).val.map
-          (refineW TBasis.deg (fun m => KTT.stripHom μ lam hn (wY m))) +
-        (Finset.univ : Finset (Fin ((k + 2 - n) ^ 2 + 2 * (k + 2 - n) * n))).val.map
-          (refineW TBasis.deg LS) +
-        (extWeights μ lam hn k).map addDeg := by
-    have h := congrArg (Multiset.map addDeg) hbalM
-    simp only [Multiset.map_add, Multiset.map_map] at h
-    exact h
-  -- finiteness
-  have hfinTC : (Function.support (kTC μ (hook21 k) lam)).Finite :=
-    Window.kTC_finite_of_homogeneous _ _ _ hU
-  have hfinS : (Function.support (kPoly (refineW TBasis.deg (fun m => KTT.stripHom μ lam hn (wY m)))
-      (tangentConeIdeal (Yideal n)))).Finite :=
-    kPoly_support_finite _ (isPositive_of_deg _ (refineW_deg _ hstrip0)) _ hYS
-  -- the chain
-  have hA := chain_altSumM hkW hkH hkS hbal
-    (by
-      intro v hv
-      simp only [Multiset.mem_add] at hv
-      rcases hv with ((((h | h) | h) | h) | h) | h
-      · exact Window.multiset_refine_ne_zero _ (Window.wA_deg μ (hook21 k) lam) v h
-      · exact Window.multiset_refine_ne_zero _ hLW0 v h
-      · exact Window.multiset_refine_ne_zero _ hhook0 v h
-      · exact Window.multiset_refine_ne_zero _ (stairL_deg (k + 2)) v h
-      · exact Window.multiset_refine_ne_zero _ hstrip0 v h
-      · exact Window.multiset_refine_ne_zero _ hLS0 v h)
-    (altSumM_support_finite _ _ hfinTC) (altSumM_support_finite _ _ hfinS)
-  -- evaluation at `u = q`, `v = 1/t`
+  have hn3 : 3 ≤ n := hn ▸ hL.2.2
+  have hU := LinCone.tc_homogeneous μ (hook21 k) lam
   have hq : macQ ≠ 0 := macQ_ne_zero
   have ht : macT⁻¹ ≠ 0 := inv_ne_zero macT_ne_zero
-  have e1 := congrArg (kEval macQ macT⁻¹) hA
-  rw [kEval_altSumM _ _ hq ht _ _ hfinTC, kEval_altSumM _ _ hq ht _ _ hfinS, Multiset.map_add,
-    Multiset.prod_add,
+  have e1 := congrArg (kEval macQ macT⁻¹) (altSumM_kTC_eq WGA.windowGermTCw KTT.hookModel schurTCw
+    Balance.charBalance μ lam k n hn hL)
+  rw [kEval_altSumM _ _ hq ht _ _ (Window.kTC_finite_of_homogeneous _ _ _ hU),
+    kEval_altSumM _ _ hq ht _ _ (stripHom_kTCY_finite μ lam n hn), Multiset.map_add, Multiset.prod_add,
     kEval_TCY_at n hn3 (ynClassEq_of_detColon n hn3 (detColon n (by omega)))
       (KTT.stripHom μ lam hn) (stripHom_deg μ lam hn)] at e1
   have e2 := congrArg (kEval macQ macT⁻¹) (tangentSpaceKPoly μ (hook21 k) lam)
