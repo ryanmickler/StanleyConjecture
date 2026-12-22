@@ -34,11 +34,11 @@ Put m(n, R) := R + ⌈⌊R²/2⌋ / n⌉ (`MacdonaldFlow.codegreeLoad`).
   (`MacdonaldFlow.codegree`).
 
 The strict interior points are stated by the strict inequalities, not through the relative
-interior of k·𝒫_{n,R,s} as a subset of ℝ^N. The two agree because the construction below gives a
-point that is strict in every inequality, but this module does not prove the comparison with
-`intrinsicInterior`. So the least k above is the codegree of 𝒫_{n,R,s} in the usual sense
-(the least k for which the relative interior of k·𝒫_{n,R,s} has a lattice point) once that
-comparison is granted.
+interior of k·𝒫_{n,R,s} as a subset of ℝ^N. `MacdonaldFlowRelativeInterior` proves that for k ≥ 1
+they are the integer points of the relative interior
+(`MacdonaldFlow.isStrictInteriorPoint_iff_mem_intrinsicInterior`). So the least k above is the
+codegree of 𝒫_{n,R,s} in the usual sense, the least k ≥ 1 for which the relative interior of
+k·𝒫_{n,R,s} has a lattice point (`MacdonaldFlow.isLeast_codegree_intrinsicInterior`).
 
 ## Proof
 
@@ -629,8 +629,10 @@ edge, and satisfies ∑_{i ∈ A} r_i(z) − ∑_{j ∈ B} c_j(z) ≤ k·s·|A|�
 (A, B) other than (∅, ∅) and (all sinks, all sources), exists if and only if k ≥ 2 and
 m(n, R) + 1 ≤ (k − 1)·s·n, where m(n, R) = R + ⌈⌊R²/2⌋/n⌉ (`MacdonaldFlow.codegreeLoad`).
 
-The theorem concerns these strict inequalities. It does not identify the strict interior points
-with the integer points of the relative interior of k·𝒫_{n,R,s} (`intrinsicInterior`).
+The theorem concerns these strict inequalities.
+`MacdonaldFlow.isStrictInteriorPoint_iff_mem_intrinsicInterior` in
+`MacdonaldFlowRelativeInterior` identifies the strict interior points for k ≥ 1 with the integer
+points of the relative interior of k·𝒫_{n,R,s} (`intrinsicInterior`).
 
 *Ours, 18 December 2026*, from the codegrees recorded at commit `07f28f4` of the branch
 `copilot/flow-polytope-ehrhart`; see `notes/flow_polytope/facets_and_codegree.md`. -/

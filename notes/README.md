@@ -232,11 +232,10 @@ directly from operations on flows remains open in general. The
   resolution, by an exact computation.
 - [Facets and codegree of the flow polytope](flow_polytope/facets_and_codegree.md), in the
   folder [`flow_polytope/`](flow_polytope/): for n ≥ 2 and R, s ≥ 1, an irredundant
-  description of the polytope by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, each
-  tight at a point where all the others are strict; and for n, R, s ≥ 1 the least dilate
-  with an integer point strictly inside every inequality. Lean proof with no admitted
-  results. The deduction that these inequalities give the facets, and the comparison with
-  the relative interior, are not formalized.
+  description of the polytope by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, whose
+  faces are exactly the facets; and for n, R, s ≥ 1 the dimension, the relative interior and
+  the codegree, the least k ≥ 1 for which the relative interior of the dilate by k contains
+  an integer point. Lean proof with no admitted results.
 - Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
   modules and checks while the polytope formula was built) and the
   [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).

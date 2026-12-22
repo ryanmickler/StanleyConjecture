@@ -1209,14 +1209,14 @@ all the others are strict, none of them can be omitted, and there are
 2nR+R(R-1)+2n^2s+(2^n-2)^2+2n
 ```
 
-of them. By the dimension theory of polyhedra this is the number of facets of
-$`𝒫_{n,R,s}`$; that deduction is not formalized. For n, R, s ≥ 1, Lean also proves that
-the dilate $`k\,𝒫_{n,R,s}`$ has an integer point satisfying every inequality strictly
-exactly when k ≥ 2 and m + 1 ≤ (k − 1)sn, where
-$`m:=R+\lceil\lfloor R^2/2\rfloor/n\rceil`$. So the least such k is
-$`1+\lceil(m+1)/(sn)\rceil`$. This is the codegree once the lattice points of the relative
-interior are identified with the integer points satisfying every inequality strictly, a
-comparison that Lean does not prove. Both results and their proofs are ours,
+of them. The facets of $`𝒫_{n,R,s}`$, its exposed faces of codimension one, are exactly the
+faces on which one of these inequalities is an equality, so this is the number of facets.
+For n, R, s ≥ 1, Lean also proves that the polytope has dimension
+$`2nR+R(R-1)+n^2s-R`$, that its relative interior consists of the balanced vectors
+satisfying every inequality strictly, and that for k ≥ 1 the relative interior of the dilate
+$`k\,𝒫_{n,R,s}`$ contains an integer point exactly when k ≥ 2 and m + 1 ≤ (k − 1)sn, where
+$`m:=R+\lceil\lfloor R^2/2\rfloor/n\rceil`$. So the codegree, the least such k, is
+$`1+\lceil(m+1)/(sn)\rceil`$. The facet and codegree theorems and their proofs are ours,
 found on 18 December 2026 from exact computations of the facets and codegrees.
 [Facets and codegree](notes/flow_polytope/facets_and_codegree.md) gives the arguments and
 the checks.
@@ -1226,7 +1226,7 @@ and one level of direct edges. The flows through the vertex form Mickler's cone,
 [the hook flow polytope](#the-hook-flow-polytope) studies this case through the
 triangulations of the cone.
 
-The first seven results below have no admissions. For the formula for every triple, CI checks
+The first nine results below have no admissions. For the formula for every triple, CI checks
 the absence of admissions through [`scripts/Highlights.lean`](scripts/Highlights.lean). The next two use Claim K
 and through it two cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
 the two explicit hypotheses above. The
@@ -1238,7 +1238,9 @@ the proofs.
 | The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
 | Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
 | Irredundant description by inequalities, and their number | [`MacdonaldFlow.exists_facet_witness`](StanleyConj/MacdonaldFlowFacets.lean), [`MacdonaldFlow.card_facetIneq`](StanleyConj/MacdonaldFlowFacets.lean) |
-| The least dilate with a strict interior lattice point | [`MacdonaldFlow.isLeast_codegree`](StanleyConj/MacdonaldFlowCodegree.lean) |
+| The facets and their number | [`MacdonaldFlow.isFacet_polytope_iff`](StanleyConj/MacdonaldFlowRelativeInterior.lean), [`MacdonaldFlow.ncard_facets`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
+| Dimension and relative interior | [`MacdonaldFlow.polytopeDim_polytope`](StanleyConj/MacdonaldFlowRelativeInterior.lean), [`MacdonaldFlow.intrinsicInterior_polytope`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
+| The codegree | [`MacdonaldFlow.isLeast_codegree_intrinsicInterior`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
 | The Macdonald coefficient as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | Factorization on the walls | [`MacdonaldFlow.Wall.latticeSum_factorization`](StanleyConj/MacdonaldFlowLatticeWalls.lean) |
