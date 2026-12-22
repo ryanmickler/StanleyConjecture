@@ -2,21 +2,21 @@
 
 This note proves two results about the flow polytope $`𝒫_{n,R,s}`$ of
 [the guide](../../HIGHLIGHTS.md#the-flow-polytope-of-a-triple): an irredundant description
-by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, and the least dilate with an integer
-point strictly inside every inequality. Both results and their proofs are ours, found on
+by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, one for each facet, and the codegree, the
+least k ≥ 1 for which the relative interior of the dilate by k contains an integer point.
+Both results and their proofs are ours, found on
 18 December 2026 from the facet counts and codegrees recorded in
 `notes/inprogress/macdonald_flow_polytope/ehrhart_conjectures.md` on the branch
 `copilot/flow-polytope-ehrhart` (commit `07f28f4`).
 
 **Status.** Lean proofs with no admitted results and no explicit hypotheses, in
 [`MacdonaldFlowFacets.lean`](../../StanleyConj/MacdonaldFlowFacets.lean),
-[`MacdonaldFlowCodegree.lean`](../../StanleyConj/MacdonaldFlowCodegree.lean) and the shared
+[`MacdonaldFlowCodegree.lean`](../../StanleyConj/MacdonaldFlowCodegree.lean),
+[`MacdonaldFlowRelativeInterior.lean`](../../StanleyConj/MacdonaldFlowRelativeInterior.lean)
+and the shared
 module [`MacdonaldFlowStrictCuts.lean`](../../StanleyConj/MacdonaldFlowStrictCuts.lean).
 `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every main
-theorem. Two deductions are not formalized: from the facts proved in §1 to the statement
-that the faces are facets and that there are no others, and the comparison of the strict
-interior points of §2 with the relative interior (`intrinsicInterior`). The exact
-computations of
+theorem. The exact computations of
 [`check_flow_facets_codegree.py`](../../checks/check_flow_facets_codegree.py) agree with
 both formulas (§3).
 
@@ -82,18 +82,33 @@ $`\mathrm{lhs}_ι(x)\le\mathrm{rhs}_ι`$ with a linear left side.
 5. For n, R, s ≥ 1 the polytope has a point at which every inequality of 𝓛 is strict
    (`MacdonaldFlow.exists_mem_polytope_forall_lt`).
 
-By 1 and 5, $`𝒫_{n,R,s}`$ is full-dimensional in the space of conserved vectors. By 2, the
-face of each inequality of 𝓛 contains a point at which all the other inequalities are
-strict, so it has dimension one less than the polytope, and by 1 every facet is the face of
-some inequality of 𝓛. Hence $`𝒫_{n,R,s}`$ has exactly
-$`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ facets for n ≥ 2 and R, s ≥ 1. This last deduction uses
-the dimension theory of polyhedra and is not formalized; Lean proves 1 to 5.
+A **facet** of a convex set P (`MacdonaldFlow.Polyhedron.IsFacet`) is a nonempty exposed face
+of P, the set of maximizers over P of some linear functional, whose dimension is one less than
+that of P. The dimension is that of the affine span.
+
+**Theorem 2.** The following hold.
+
+1. For n, R, s ≥ 1 the affine span of $`𝒫_{n,R,s}`$ is the space of conserved vectors
+   (`MacdonaldFlow.affineSpan_polytope`), and the dimension of $`𝒫_{n,R,s}`$ is
+   $`2nR+R(R-1)+n^2s-R`$ (`MacdonaldFlow.polytopeDim_polytope`).
+2. For n, R, s ≥ 1 the relative interior of $`𝒫_{n,R,s}`$ is the set of conserved vectors at
+   which every inequality of 𝓛 is strict (`MacdonaldFlow.intrinsicInterior_polytope`). For
+   real c > 0, the relative interior of the dilate by c is the set of conserved x with
+   $`\mathrm{lhs}_ι(x) < c\,\mathrm{rhs}_ι`$ for every ι ∈ 𝓛
+   (`MacdonaldFlow.intrinsicInterior_smul_polytope`).
+3. Let n ≥ 2 and R, s ≥ 1. The facets of $`𝒫_{n,R,s}`$ are exactly the faces
+   $`\{x\in𝒫_{n,R,s}:\mathrm{lhs}_ι(x)=\mathrm{rhs}_ι\}`$ for ι ∈ 𝓛
+   (`MacdonaldFlow.isFacet_polytope_iff`). They are also the maximal elements among the
+   exposed faces other than $`𝒫_{n,R,s}`$ (`MacdonaldFlow.isFacet_polytope_iff_maximal`).
+4. For n ≥ 2 and R, s ≥ 1, $`𝒫_{n,R,s}`$ has exactly $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$
+   facets (`MacdonaldFlow.ncard_facets`).
 
 The count splits as N nonnegativity inequalities, $`n^2s`$ capacity inequalities and
 $`(2^n-2)^2+2n`$ cut inequalities. For n = 1 the cut ({1}, ∅) is in both of the first two
-classes, the count is different, and the theorem is not claimed.
+classes, the count is different, and parts 2 to 4 of Theorem 1 and parts 3 and 4 of Theorem 2
+are not claimed.
 
-### Proof of 1
+### Proof of Theorem 1.1
 
 The forward direction is `MacdonaldFlow.mem_polytope_iff_cuts`. For the converse, the
 admissible cut ({i}, ∅) gives $`r_i\le sn`$. The admissible cut (all sinks, all sources but
@@ -108,7 +123,7 @@ admissible.
 
 In every other case A and B are nonempty and proper, so (A, B) is admissible.
 
-### Proof of 2
+### Proof of Theorem 1.2
 
 Each witness is built from the positive conserved vector `MacdonaldFlow.baseFlow`. Put
 $`A_0:=R(R-1)+1`$ and let $`d^+(t)`$ and $`d^-(t)`$ be the numbers of internal edges leaving
@@ -169,7 +184,7 @@ they give that A is the set of all sinks and B ⊆ B′, and then |B| = n − 1 
 In all three witnesses every forward edge is positive and every direct edge other than a
 tight one is below 1, so the remaining inequalities of 𝓛 are strict.
 
-### Proof of 3, 4 and 5
+### Proof of Theorem 1.3, 1.4 and 1.5
 
 For 3, move the witness of ι a small distance along a conserved direction v that increases
 the left side of ι: minus the detour of e for a nonnegativity inequality, the indicator of d
@@ -186,6 +201,48 @@ There are nR + Rn boundary edges, R(R − 1) internal edges (`MacdonaldFlow.card
 $`n^2s`$ direct edges, each with one nonnegativity inequality, and the direct edges have
 $`n^2s`$ capacity inequalities. Among the admissible pairs, n have |A| = 1 and B = ∅, n have A
 the set of all sinks and |B| = n − 1, and $`(2^n-2)^2`$ have A and B nonempty and proper.
+
+### Proof of Theorem 2
+
+Lean proves the following for the set P of points of an affine subspace A of a finite-dimensional
+real vector space that satisfy finitely many inequalities $`f_i(x)\le b_i`$, with some
+$`x_0\in A`$ at which every inequality is strict (namespace `MacdonaldFlow.Polyhedron`). For
+the flow polytope A is the space of conserved vectors, the inequalities are those of 𝓛, and
+$`x_0`$ is the point of Theorem 1.5. These are standard facts about polyhedra.
+
+**Affine span.** For y ∈ A the point $`x_0+ε(y-x_0)`$ lies in P for small ε > 0, so y lies in
+the affine span of P. Hence the affine span is A.
+
+**Dimension.** The space of conserved vectors is the kernel of the linear map that sends x to
+its outflow minus its inflow at each of the R intermediate vertices. For n ≥ 1 this map is
+surjective, since the edges from t to the sinks change only its value at t. So the kernel has
+dimension N − R (`MacdonaldFlow.finrank_conservedSubmodule`).
+
+**Relative interior.** The points of A at which every inequality is strict form a relatively
+open subset of A contained in P. Conversely, let x be in the relative interior and let g ≤ c
+be a linear inequality that holds on P and is strict at a point y of P. Then
+$`x+ε(x-y)`$ lies in P for some ε > 0, so $`(1+ε)\,g(x)\le c+ε\,g(y)`$, which is less than
+$`(1+ε)\,c`$. Hence g(x) < c (`MacdonaldFlow.Polyhedron.lt_of_mem_intrinsicInterior`). Apply
+this to every $`f_i\le b_i`$ with $`y=x_0`$. The dilate by c > 0 is described by the same
+functionals with right sides $`c\,b_i`$ and contains the strict point $`c\,x_0`$.
+
+**The faces of 𝓛 are facets.** Let x be the witness of the inequality i, and let F be the face
+of P on which $`f_i=b_i`$. It is the set of maximizers of $`f_i`$ over P, because
+$`f_i(x)=b_i`$. The first step, applied to the affine subspace of A on which $`f_i=b_i`$, the
+other inequalities and the point x, shows that the affine span of F is this subspace. Its
+direction is the kernel of $`f_i`$ on the direction of A. There $`f_i`$ is not zero, since
+$`f_i(x_0)`$ is less than $`f_i(x)`$. So F has dimension one less than P.
+
+**There are no other facets.** Let F ≠ P be a nonempty exposed face, the set of maximizers of a
+functional l. Suppose that for every i some point x of F satisfies $`f_i(x) < b_i`$. Since F
+is convex, repeated averaging gives a point z of F at which every inequality is strict. For
+y ∈ P the point $`z+ε(z-y)`$ lies in P for some ε > 0, so $`l(z)\le l(y)`$ and y ∈ F. Then
+F = P, a contradiction. So F is contained in the face of some inequality i
+(`MacdonaldFlow.Polyhedron.exists_subset_tightFace`). If F has dimension one less than P, then F
+and the face of i have the same affine span. The functional l is constant on the affine span
+of F, so every point of the face of i maximizes l, and the two faces are equal. The same
+inclusion, with the fact that the witness of i lies on no face of another inequality, gives the
+description by maximality. Part 4 follows from part 3 and Theorem 1.4.
 
 ## 2. The codegree
 
@@ -207,18 +264,21 @@ m(n,R):=R+\left\lceil \lfloor R^2/2\rfloor/n\right\rceil
 
 (`MacdonaldFlow.codegreeLoad`).
 
-**Theorem 2.** Let n, R, s ≥ 1.
+**Theorem 3.** Let n, R, s ≥ 1.
 
 1. For every natural number k, a strict interior point of k·𝒫 exists if and only if k ≥ 2
    and $`m(n,R)+1\le (k-1)\,s\,n`$ (`MacdonaldFlow.exists_isStrictInteriorPoint_iff`).
 2. The least such k is $`1+\lceil (m(n,R)+1)/(sn)\rceil`$ (`MacdonaldFlow.codegree`,
    `MacdonaldFlow.isLeast_codegree`).
+3. For k ≥ 1 an integer forward vector is a strict interior point of k·𝒫 if and only if it
+   lies in the relative interior of k·𝒫
+   (`MacdonaldFlow.isStrictInteriorPoint_iff_mem_intrinsicInterior`).
+4. The codegree of $`𝒫_{n,R,s}`$, the least k ≥ 1 for which the relative interior of k·𝒫
+   contains an integer point, is $`1+\lceil (m(n,R)+1)/(sn)\rceil`$
+   (`MacdonaldFlow.isLeast_codegree_intrinsicInterior`).
 
-The least k is the codegree of $`𝒫_{n,R,s}`$, the least k for which the relative interior of
-k·𝒫 has a lattice point, once the strict interior points are identified with the lattice
-points of the relative interior. The construction below gives a point strict in every
-inequality, and Theorem 1.5 gives one for 𝓛, but the comparison with `intrinsicInterior` is
-not formalized.
+In part 4 the condition k ≥ 1 is needed. For k = 0 the dilate is {0}, and its relative interior
+is {0}.
 
 ### Necessity
 
@@ -243,6 +303,21 @@ e := ⌊R²/2⌋ mod n, exactly the sources and sinks with index below e receive
 table $`(r_i+c_j)/n-(\sum_ir_i)/n^2`$ has these margins, and each entry lies strictly between
 0 and ks when $`m(n,R)+1\le (k-1)sn`$. So every nontrivial cut is strict
 (`MacdonaldFlow.cutValue_lt_of_table`, `MacdonaldFlow.isStrictInteriorPoint_interiorPoint`).
+
+### Strict interior points and the relative interior
+
+The strict interior points are defined with every cut other than (∅, ∅) and (all sinks, all
+sources), while Theorem 2.2 uses only the admissible cuts. An admissible pair is neither of the
+two excluded pairs, so a strict interior point of k·𝒫 lies in the relative interior.
+
+Conversely, let z be an integer point of the relative interior of k·𝒫, k ≥ 1. Theorem 2.2 gives
+$`z_e > 0`$ and $`z_d < k`$, hence $`z_e\ge 1`$ and $`z_d\le k-1`$. Let w be a strict interior point
+of the dilate by the codegree K, which exists by part 2. The point (k/K)·w lies in k·𝒫, and
+every cut other than the two excluded ones is strict there. Each of these cuts holds on k·𝒫, so
+it is strict at z by the argument for the relative interior in the proof of Theorem 2. The cut
+value of z and its bound are integers, so the cut value is at most the bound minus 1.
+
+Part 4 follows from parts 2 and 3.
 
 ## 3. Checks
 
@@ -275,7 +350,15 @@ listed in the script, among them 9 for (1, 3, 1), 14 for (1, 4, 1), 9 for (2, 6,
 | Distinct faces and their number | `MacdonaldFlow.face_injective`, `MacdonaldFlow.ncard_faces` |
 | Number of inequalities | `MacdonaldFlow.card_facetIneq`, `MacdonaldFlow.card_admissiblePair` |
 | A point strict in every inequality | `MacdonaldFlow.exists_mem_polytope_forall_lt` |
+| Affine span and dimension | `MacdonaldFlow.affineSpan_polytope`, `MacdonaldFlow.polytopeDim_polytope` |
+| Relative interior of 𝒫 and of its dilates | `MacdonaldFlow.intrinsicInterior_polytope`, `MacdonaldFlow.intrinsicInterior_smul_polytope` |
+| Dimension of the face of an inequality | `MacdonaldFlow.polytopeDim_face` |
+| The facets and their number | `MacdonaldFlow.isFacet_polytope_iff`, `MacdonaldFlow.isFacet_polytope_iff_maximal`, `MacdonaldFlow.ncard_facets` |
 | Strict interior points of k·𝒫 | `MacdonaldFlow.exists_isStrictInteriorPoint_iff` |
 | The least such k | `MacdonaldFlow.isLeast_codegree` |
+| Strict interior points and the relative interior | `MacdonaldFlow.isStrictInteriorPoint_iff_mem_intrinsicInterior` |
+| Lattice points in the relative interior of k·𝒫 | `MacdonaldFlow.latticePoints_intrinsicInterior_nonempty_iff` |
+| The codegree | `MacdonaldFlow.isLeast_codegree_intrinsicInterior` |
 
-Build: `lake build StanleyConj.MacdonaldFlowFacets StanleyConj.MacdonaldFlowCodegree`.
+Build: `lake build StanleyConj.MacdonaldFlowRelativeInterior`, which also builds the three
+modules it depends on.

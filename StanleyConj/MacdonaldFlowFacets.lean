@@ -39,11 +39,10 @@ lhs(x) ≤ rhs, with a linear left side.
 
 Together these say that, inside the affine space of conserved vectors, 𝒫_{n,R,s} is
 described by 𝓛, has a point strictly inside every inequality, and each inequality of 𝓛 meets
-𝒫_{n,R,s} in a face that contains a point strictly inside all the other inequalities. By the
-standard dimension theory of polyhedra this makes each such face a facet, makes these faces
-pairwise distinct, and shows that every facet arises this way, so 𝒫_{n,R,s} has exactly
-2nR + R(R − 1) + 2n²s + (2ⁿ − 2)² + 2n facets. That last deduction, which needs the dimension of
-faces, is not formalized here.
+𝒫_{n,R,s} in a face that contains a point strictly inside all the other inequalities.
+`MacdonaldFlowRelativeInterior` deduces that these faces are exactly the facets of 𝒫_{n,R,s}
+(`MacdonaldFlow.isFacet_polytope_iff`), so that 𝒫_{n,R,s} has
+2nR + R(R − 1) + 2n²s + (2ⁿ − 2)² + 2n facets (`MacdonaldFlow.ncard_facets`).
 
 ## Proof
 
@@ -1013,8 +1012,8 @@ theorem face_injective (hn : 2 ≤ n) (hR : 1 ≤ R) (hs : 1 ≤ s) :
 /-- **The number of faces of 𝓛.** For n ≥ 2, R ≥ 1 and s ≥ 1, the inequalities of 𝓛 cut out
 2nR + R(R − 1) + 2n²s + (2ⁿ − 2)² + 2n distinct faces {x ∈ 𝒫_{n,R,s} : lhs_ι(x) = rhs_ι} of
 𝒫_{n,R,s}. Each contains a point at which every other inequality of 𝓛 is strict
-(`MacdonaldFlow.exists_facet_witness`); that each is a facet, and that 𝒫_{n,R,s} has no other
-facets, follows by the dimension theory of polyhedra, which is not formalized here.
+(`MacdonaldFlow.exists_facet_witness`). `MacdonaldFlow.isFacet_polytope_iff` in
+`MacdonaldFlowRelativeInterior` proves that these faces are exactly the facets of 𝒫_{n,R,s}.
 
 *Ours, 18 December 2026*, from the facet counts recorded at commit `07f28f4` of the branch
 `copilot/flow-polytope-ehrhart`; see `notes/flow_polytope/facets_and_codegree.md`. -/

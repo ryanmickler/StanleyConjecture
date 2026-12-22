@@ -238,6 +238,7 @@ import StanleyConj.MacdonaldFlowAmbient
 import StanleyConj.MacdonaldFlowStrictCuts
 import StanleyConj.MacdonaldFlowFacets
 import StanleyConj.MacdonaldFlowCodegree
+import StanleyConj.MacdonaldFlowRelativeInterior
 import StanleyConj.MacdonaldRouteWall
 import StanleyConj.MacdonaldPhysicalWalls
 import StanleyConj.MacdonaldTwoPositionWalls
