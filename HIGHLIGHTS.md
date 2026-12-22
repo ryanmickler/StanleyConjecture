@@ -1209,14 +1209,14 @@ all the others are strict, none of them can be omitted, and there are
 2nR+R(R-1)+2n^2s+(2^n-2)^2+2n
 ```
 
-of them. By the dimension theory of polyhedra this is the number of facets of
-$`𝒫_{n,R,s}`$; that deduction is not formalized. For n, R, s ≥ 1, Lean also proves that
-the dilate $`k\,𝒫_{n,R,s}`$ has an integer point satisfying every inequality strictly
-exactly when k ≥ 2 and m + 1 ≤ (k − 1)sn, where
-$`m:=R+\lceil\lfloor R^2/2\rfloor/n\rceil`$. So the least such k is
-$`1+\lceil(m+1)/(sn)\rceil`$. This is the codegree once the lattice points of the relative
-interior are identified with the integer points satisfying every inequality strictly, a
-comparison that Lean does not prove. Both results and their proofs are ours,
+of them. The facets of $`𝒫_{n,R,s}`$, its exposed faces of codimension one, are exactly the
+faces on which one of these inequalities is an equality, so this is the number of facets.
+For n, R, s ≥ 1, Lean also proves that the polytope has dimension
+$`2nR+R(R-1)+n^2s-R`$, that its relative interior consists of the balanced vectors
+satisfying every inequality strictly, and that for k ≥ 1 the relative interior of the dilate
+$`k\,𝒫_{n,R,s}`$ contains an integer point exactly when k ≥ 2 and m + 1 ≤ (k − 1)sn, where
+$`m:=R+\lceil\lfloor R^2/2\rfloor/n\rceil`$. So the codegree, the least such k, is
+$`1+\lceil(m+1)/(sn)\rceil`$. The facet and codegree theorems and their proofs are ours,
 found on 18 December 2026 from exact computations of the facets and codegrees.
 [Facets and codegree](notes/flow_polytope/facets_and_codegree.md) gives the arguments and
 the checks.
@@ -1226,7 +1226,7 @@ and one level of direct edges. The flows through the vertex form Mickler's cone,
 [the hook flow polytope](#the-hook-flow-polytope) studies this case through the
 triangulations of the cone.
 
-The first seven results below have no admissions. For the formula for every triple, CI checks
+The first nine results below have no admissions. For the formula for every triple, CI checks
 the absence of admissions through [`scripts/Highlights.lean`](scripts/Highlights.lean). The next two use Claim K
 and through it two cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
 the two explicit hypotheses above. The
@@ -1238,7 +1238,9 @@ the proofs.
 | The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
 | Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
 | Irredundant description by inequalities, and their number | [`MacdonaldFlow.exists_facet_witness`](StanleyConj/MacdonaldFlowFacets.lean), [`MacdonaldFlow.card_facetIneq`](StanleyConj/MacdonaldFlowFacets.lean) |
-| The least dilate with a strict interior lattice point | [`MacdonaldFlow.isLeast_codegree`](StanleyConj/MacdonaldFlowCodegree.lean) |
+| The facets and their number | [`MacdonaldFlow.isFacet_polytope_iff`](StanleyConj/MacdonaldFlowRelativeInterior.lean), [`MacdonaldFlow.ncard_facets`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
+| Dimension and relative interior | [`MacdonaldFlow.polytopeDim_polytope`](StanleyConj/MacdonaldFlowRelativeInterior.lean), [`MacdonaldFlow.intrinsicInterior_polytope`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
+| The codegree | [`MacdonaldFlow.isLeast_codegree_intrinsicInterior`](StanleyConj/MacdonaldFlowRelativeInterior.lean) |
 | The Macdonald coefficient as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | Factorization on the walls | [`MacdonaldFlow.Wall.latticeSum_factorization`](StanleyConj/MacdonaldFlowLatticeWalls.lean) |
@@ -2000,6 +2002,32 @@ and Weyl invariance have no admissions. Physical specialization recovers
 the Macdonald coefficient $`G_T(q,t)`$ for every triple by `UnionCorr.evalEquivariantMacPair_physical`.
 This uses the two cited Haiman inputs through Claim K.
 
+**Component ratios and the flow polytope.**
+[The component formula](notes/geometric_symmetries/component_twists/equivariant_polytope_sum.md)
+uses the same lattice points and signed weights as the physical flow sum.
+Each growing column multiplies its sink node by its component character
+and divides its source node by that character. The endpoint also changes.
+[`MacdonaldFlow.Component.component_polytope_sum`](StanleyConj/MacdonaldFlowEquivariant.lean)
+proves the formula for a given cone grading under `SliceTransport`, a
+graded isomorphism after adjoining free coordinates with an equality of
+ambient weight multisets at each gap.
+[`exists_window_split`](StanleyConj/MacdonaldFlowWindowTransport.lean)
+constructs the grading on the union tangent cone and
+`WindowSplit.transport_maps` proves the stable ring comparison.
+[`WindowSplit.physicalBalance`](StanleyConj/MacdonaldFlowPhysicalBalance.lean)
+recovers the plane weights from the two centralizer inclusions.
+[`WindowSplit.generatorBound`](StanleyConj/MacdonaldFlowSliceTransport.lean)
+uses the selected independent coordinates and the rank of the linearized
+commutator. Thus `MacdonaldFlow.Component.exists_sliceTransport` gives a
+grading with transport for every Schur-supported triple. For nonempty
+inputs, [`MacdonaldFlow.Component.exists_component_polytope_sum`](StanleyConj/MacdonaldFlowSliceTransport.lean)
+proves the GSG formula for that grading and every Macdonald family.
+The construction uses the cited nested-pair irreducibility theorem of
+Gangopadhyay, Rasul and Sebastian through the window theorem.
+The physical specialization
+and the case with no separating cut use the ordinary endpoint and need
+no transport hypothesis. These formulas use the two Haiman inputs above.
+
 **The family `ν = (2, 1^k)`.** Let T be an L-shaped triple: $\nu=(2,1^k)$ and
 $\lambda/\mu$ is a vertical strip of k + 2 boxes in n ≥ 3 columns. The
 [Macdonald form of `jackLink`](StanleyConj/Hook21MacKLink.lean), `UnionCorr.Zeta.kMacLink`,
@@ -2206,8 +2234,16 @@ is the limit of the Macdonald coefficient. To write the Jack pairing of the fami
 sum, Lean would also need the Jack limits of the endpoint factor and of the weights of the
 faces, which are not yet proved.
 
-The Lean results below have no admissions, except the comparison with the K-polynomial,
-which uses Claim K and through it two cited theorems of Haiman. Whether the faces index a
+For a vertical strip of size $k+2$ in at least three columns, the component
+kernel agrees with Mickler’s kernel in every tree chart. One grading gives the
+active factor formula for every triangulation, with the general endpoint and
+the mixed unit as in the [hook specialization](notes/geometric_symmetries/component_twists/formalization.md#hook-specialization).
+
+The kernel and active factor identities have no admissions. The K-polynomial
+comparison uses Claim K and through it two cited theorems of Haiman. The
+component character formula also uses the cited nested-pair theorem of
+Gangopadhyay, Rasul and Sebastian. The remaining results below have no
+admissions. Whether the faces index a
 free resolution of $\mathrm{TC}_{T}$ is open
 ([chain cancellation](notes/inprogress/macdonald_flow_polytope/hook_chain_cancellation.md)).
 The [hook comparison](notes/inprogress/macdonald_flow_polytope/hook_triangulation.md) gives the
@@ -2219,6 +2255,7 @@ proofs.
 | Triangulation expansion | [`MacdonaldFlow.Hook.Triangulation.mickler2026_triangulation_expansion`](StanleyConj/Hook21FlowMeszaros.lean) |
 | Wall factorization | [`MacdonaldFlow.Hook.mickler2026_lattice_wall_factorization`](StanleyConj/Hook21FlowPivot.lean) |
 | Pairing as a face sum | [`MacdonaldFlow.Hook.macPair_eq_faces`](StanleyConj/Hook21FlowPairing.lean) |
+| [Component character and Mickler’s active factor](notes/geometric_symmetries/component_twists/formalization.md#hook-specialization) | [`MacdonaldFlow.Hook.exists_equivariant_mixed_active`](StanleyConj/Hook21FlowComponentFormula.lean) |
 | Face sum and K-polynomial, with Claim K | [`MacdonaldFlow.Hook.exists_presentation_faces`](StanleyConj/Hook21FlowCone.lean) |
 | Jack face sum for every triangulation | [`MacdonaldFlow.Hook.Triangulation.jackFaceSum_eq`](StanleyConj/Hook21FlowJack.lean) |
 | Jack wall factorization | [`MacdonaldFlow.Hook.Triangulation.jack_wall_factorization`](StanleyConj/Hook21FlowJack.lean) |

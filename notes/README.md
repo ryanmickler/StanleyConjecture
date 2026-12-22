@@ -134,6 +134,12 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
   every L-shaped triple. Lean proves the core formula for (2, 1ᵏ),
   with a grading of the tangent cone of the core by the torus of
   $Y_n$ and the plane torus that it constructs.
+- [Component ratios and the flow polytope](geometric_symmetries/component_twists/formalization.md)
+  records the equivariant kernel and endpoint, the constructed grading
+  on the union tangent cone and the Lean proofs of slice transport
+  and the GSG formula for Schur-supported triples with nonempty inputs.
+  The [hook specialization](geometric_symmetries/component_twists/formalization.md#hook-specialization)
+  identifies the component kernel in every spanning-tree chart.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the
   tangent cone of a triple with $\nu=(2,1^{s-2})$ and $\lambda/\mu$ a vertical strip, when
   its Schur coefficient C is at least three. Lean proof; the note states the scope.
@@ -232,11 +238,10 @@ directly from operations on flows remains open in general. The
   resolution, by an exact computation.
 - [Facets and codegree of the flow polytope](flow_polytope/facets_and_codegree.md), in the
   folder [`flow_polytope/`](flow_polytope/): for n ≥ 2 and R, s ≥ 1, an irredundant
-  description of the polytope by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, each
-  tight at a point where all the others are strict; and for n, R, s ≥ 1 the least dilate
-  with an integer point strictly inside every inequality. Lean proof with no admitted
-  results. The deduction that these inequalities give the facets, and the comparison with
-  the relative interior, are not formalized.
+  description of the polytope by $`2nR+R(R-1)+2n^2s+(2^n-2)^2+2n`$ inequalities, whose
+  faces are exactly the facets; and for n, R, s ≥ 1 the dimension, the relative interior and
+  the codegree, the least k ≥ 1 for which the relative interior of the dilate by k contains
+  an integer point. Lean proof with no admitted results.
 - Records of earlier stages: the [construction record](inprogress/macdonald_flow_polytope/construction_record.md) (Lean
   modules and checks while the polytope formula was built) and the
   [Plücker resolution record](inprogress/macdonald_flow_polytope/plucker_resolution_record.md).
