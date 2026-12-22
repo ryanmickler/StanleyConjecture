@@ -236,6 +236,9 @@ import StanleyConj.MacdonaldFlowEndpointIdentity
 import StanleyConj.MacdonaldFlowShiftCone
 import StanleyConj.MacdonaldFlowLatticeWalls
 import StanleyConj.MacdonaldFlowAmbient
+import StanleyConj.MacdonaldFlowStrictCuts
+import StanleyConj.MacdonaldFlowFacets
+import StanleyConj.MacdonaldFlowCodegree
 import StanleyConj.MacdonaldRouteWall
 import StanleyConj.MacdonaldPhysicalWalls
 import StanleyConj.MacdonaldTwoPositionWalls

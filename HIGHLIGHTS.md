@@ -1197,12 +1197,36 @@ The weights $`W_\mu(F)`$ are signed, so the formula does not by itself prove the
 compares it with results on flow polytopes, chessboard complexes and Segre syzygies, and asks
 which of them could give that positivity.
 
+**Facets and codegree.** Call a pair (I, J) of a set of sinks and a set of sources
+admissible if |I| = 1 and J = ∅, or I is the set of all sinks and |J| = n − 1, or I and J
+are both nonempty and proper. For n ≥ 2 and R, s ≥ 1, Lean proves that among the vectors
+balanced at the intermediate vertices, $`𝒫_{n,R,s}`$ is cut out by the nonnegativity
+inequalities, the capacity inequalities of the direct edges and the cut inequalities of the
+admissible pairs. Each of these inequalities is an equality at a point of the polytope where
+all the others are strict, none of them can be omitted, and there are
+
+```math
+2nR+R(R-1)+2n^2s+(2^n-2)^2+2n
+```
+
+of them. By the dimension theory of polyhedra this is the number of facets of
+$`𝒫_{n,R,s}`$; that deduction is not formalized. For n, R, s ≥ 1, Lean also proves that
+the dilate $`k\,𝒫_{n,R,s}`$ has an integer point satisfying every inequality strictly
+exactly when k ≥ 2 and m + 1 ≤ (k − 1)sn, where
+$`m:=R+\lceil\lfloor R^2/2\rfloor/n\rceil`$. So the least such k is
+$`1+\lceil(m+1)/(sn)\rceil`$. This is the codegree once the lattice points of the relative
+interior are identified with the integer points satisfying every inequality strictly, a
+comparison that Lean does not prove. Both results and their proofs are ours,
+found on 18 December 2026 from exact computations of the facets and codegrees.
+[Facets and codegree](notes/flow_polytope/facets_and_codegree.md) gives the arguments and
+the checks.
+
 **The hook case.** For μ = (2,1^k), R = s = 1, so the polytope has one intermediate vertex
 and one level of direct edges. The flows through the vertex form Mickler's cone, and
 [the hook flow polytope](#the-hook-flow-polytope) studies this case through the
 triangulations of the cone.
 
-The first five results below have no admissions. For the formula for every triple, CI checks
+The first seven results below have no admissions. For the formula for every triple, CI checks
 the absence of admissions through [`scripts/Highlights.lean`](scripts/Highlights.lean). The next two use Claim K
 and through it two cited theorems of Haiman. The flow resolution conjecture is stated, and Lean derives it from
 the two explicit hypotheses above. The
@@ -1213,6 +1237,8 @@ the proofs.
 | --- | --- |
 | The flow polytope of a triple is compact and integral | [`MacdonaldFlow.triplePolytope_integral`](StanleyConj/MacdonaldFlowPolytope.lean) |
 | Description by cut inequalities | [`MacdonaldFlow.mem_polytope_iff_cuts`](StanleyConj/MacdonaldFlowCuts.lean) |
+| Irredundant description by inequalities, and their number | [`MacdonaldFlow.exists_facet_witness`](StanleyConj/MacdonaldFlowFacets.lean), [`MacdonaldFlow.card_facetIneq`](StanleyConj/MacdonaldFlowFacets.lean) |
+| The least dilate with a strict interior lattice point | [`MacdonaldFlow.isLeast_codegree`](StanleyConj/MacdonaldFlowCodegree.lean) |
 | The Macdonald coefficient as endpoint factor times the signed sum | [`MacdonaldFlow.macPair_eq_endpointFactor_mul_latticeSum`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | The formula for every triple | [`MacdonaldFlow.macPair_eq_flowPairing`](StanleyConj/MacdonaldFlowLatticeFormula.lean) |
 | Factorization on the walls | [`MacdonaldFlow.Wall.latticeSum_factorization`](StanleyConj/MacdonaldFlowLatticeWalls.lean) |
