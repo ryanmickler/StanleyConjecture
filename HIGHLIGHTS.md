@@ -2475,7 +2475,7 @@ result with a translation of ours; they are marked below.
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Knutson and Miller, [arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3), Theorems D and 1.7.1. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
 
-Of the 18 declarations, 15 are external results and three include arguments from our notes.
+Of the 16 declarations, 13 are external results and three include arguments from our notes.
 These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.

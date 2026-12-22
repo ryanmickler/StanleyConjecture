@@ -2,7 +2,6 @@ import StanleyConj.S6StanleySums
 import StanleyConj.S6GeomClass
 import StanleyConj.ZetaTarget
 import StanleyConj.UnionDetColon
-import StanleyConj.UnionYnDetColon3
 import StanleyConj.UnionYnFacts
 import StanleyConj.GeoIdentification
 
@@ -89,8 +88,8 @@ def C2ClassPFormula : Prop :=
 
 /-! ### Lemmas (proved here) -/
 
-/-- `YnClassEq 3`, from `detColon3` (`UnionYnDetColon3.lean`, proved with no `sorry`). -/
-theorem ynClassEq3 : YnClassEq 3 := ynClassEq_of_detColon 3 le_rfl detColon3
+/-- `YnClassEq 3`, from `detColon` (`UnionDetColon.lean`, proved with no `sorry`). -/
+theorem ynClassEq3 : YnClassEq 3 := ynClassEq_of_detColon 3 le_rfl (detColon 3 (by norm_num))
 
 /-- The weights of a coordinate and of its complement sum to `β`. -/
 theorem wY_add_complE (m : YCoord 3) : wY m + wY (complE m) = (bet : Wt 3) := by
@@ -244,7 +243,7 @@ torus of the plane followed by `ε₁ = α`, `ε₂ = -1`. The characters are th
 `ZetaTranspose`) is needed. These are needed only to pass to the characters `stripHom` of
 `ktt_tangent_cones_note.tex`. `ε₃ = Geo.eps 3`. Status: proved here from (H2a) (`c2JackFormula`),
 with the library's `jackLink` (which rests on cited statements) and `YnClassEq 3` (proved with
-no `sorry`, from `detColon3`). -/
+no `sorry`, from `detColon`). -/
 def C2JackFormula : Prop :=
   ∀ P : YoungDiagram → SymFun (RatFunc ℚ), SymFun.IsJackP jackAlpha P →
     ∀ (μ lam : YoungDiagram) (k : ℕ) (hn : (KTT.stripCols μ lam).card = 3), Zeta.LShaped μ lam k →

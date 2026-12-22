@@ -28,7 +28,7 @@ This file imports no file for `ν = (2, 1^k)`.
   multiplicity of `γ` in `M`. Then there is `A ⊆ S` with
   `P = Σ_{b ∈ S \ A} {p b} + Σ_{b ∈ A} {q b}`.
 * `altSumM_injective`: `∏_{v ∈ M} (1 - e^v)` is injective on finitely supported functions when no
-  `v ∈ M` is `0`. `Hook21MacKAux.lean`, a file for `ν = (2, 1^k)`, uses it.
+  `v ∈ M` is `0`. `altSumM_kTC_eq` (`ZetaClass.lean`), for `ν = (2, 1^k)`, uses it.
 -/
 
 open Module

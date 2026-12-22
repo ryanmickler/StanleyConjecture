@@ -1,4 +1,11 @@
-import StanleyConj.UnionYnDetColon3
+import StanleyConj.FischerProduct
+import StanleyConj.UnionYnClassDEP
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # `DetColon n`, proved for every `n ≥ 2`
@@ -9,22 +16,20 @@ the ideal of the minors of size `n - 1` (the entries of `adj(B)`), and
 
   if `det(B) · h ∈ F_{k+2}`, then `h ∈ F_k`
 
-(`UnionCorr.detColonN`). It uses neither the cited statement
-`de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds` nor
-`bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds` of `UnionDetColon.lean`, and no
-`sorry`. It proves the colon statement only, not the description `𝔭^{(k)} = F_k` of the symbolic
-powers.
+(`UnionCorr.detColonN`). It uses no `sorry` and no published result on determinantal ideals. It
+proves the colon statement only, not the description `𝔭^{(k)} = F_k` of the symbolic powers.
 
-**Sources.** The proof is ours, from the case `n = 3` of `UnionYnDetColon3.lean`. The statement
-`DetColon n` is the one that `UnionDetColon.lean` deduces from Theorem 7.1 (2) of C. De Concini,
-D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*, Invent. Math. 56 (1980),
-129–165, and from Section 2 of W. Bruns, A. Conca, arXiv:math/0302058v3.
+**Sources.** The proof is ours and unpublished. The statement `DetColon n` is the one that the
+proof of Proposition 3.1 of `union_correspondence_note.tex` (version of 7 December 2026) deduces
+from Theorem 7.1 (2), p. 158, of C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and
+determinantal varieties*, Invent. Math. 56 (1980), 129–165, which describes the symbolic powers of
+`𝔭`, and from the additivity of the order of vanishing along `𝔭` (W. Bruns, A. Conca, *Gröbner
+bases and determinantal ideals*, arXiv:math/0302058v3, Section 2).
 
 ## The proof
 
-The method is the highest weight argument of `UnionYnDetColon3.lean` (the case `n = 3`), for the
-action of `GL_n × GL_n` on `ℂ[B]`, with the Lie algebra operators and the Fischer inner product.
-The steps that the case `n = 3` checks entry by entry are proved here for every `n`.
+The method is the highest weight argument for the action of `GL_n × GL_n` on `ℂ[B]`, with the Lie
+algebra operators and the Fischer inner product.
 
 * **Operators.** For `i ≠ j` let `E^{row}_{ij} = ∑_l B_il ∂/∂B_jl` (`Erow`) and
   `E^{col}_{ij} = ∑_l B_li ∂/∂B_lj` (`Ecol`). The coefficient of `t` of `f(B + t c(B))` is
@@ -43,7 +48,7 @@ The steps that the case `n = 3` checks entry by entry are proved here for every 
   `E^{row}_{ij}`, `E^{col}_{ij}` map weight `(a, b)` to `(a + e_i - e_j, b)`, resp.
   `(a, b + e_i - e_j)` (`Erow_isWH`, `Ecol_isWH`), and decrease
   `μ(a, b) = ∑_k k (a_k + b_k)` (`μ_shiftRow`, `μ_shiftCol`).
-* **Fischer inner product.** `⟪f, g⟫ = ∑_m m! conj(f_m) g_m` (`DetColon3Proof.fis`), with
+* **Fischer inner product.** `⟪f, g⟫ = ∑_m m! conj(f_m) g_m` (`Fischer.fis`), with
   `E^{row}_{ij}` adjoint to `E^{row}_{ji}` (`fis_Erow`) and likewise for the columns
   (`fis_Ecol`).
 * **Highest weight vectors.** If the raising operators vanish on `z`, then `z(M)` is unchanged by
@@ -73,10 +78,10 @@ The steps that the case `n = 3` checks entry by entry are proved here for every 
   (`mem_Fk_of_comp`).
 
 Library inputs: `Geo.BRing`, `Geo.Bgen`, `UnionCorr.minorIdeal`, `UnionCorr.FkTerm`,
-`UnionCorr.Fk`, `UnionCorr.DetColon`, `UnionCorr.YnClass.Fk_mul`, and from
-`UnionYnDetColon3.lean` the Fischer inner product (`DetColon3Proof.fis` and its lemmas) and the
-lemmas `DetColon3Proof.deriv_mem_span`, `deriv_mem_pow`, `deriv_mem_mul_span`,
-`deriv_mem_iSup` on derivations and ideals. Everything else is Mathlib.
+`UnionCorr.Fk`, `UnionCorr.DetColon`, `UnionCorr.YnClass.Fk_mul`, and from `FischerProduct.lean`
+the Fischer inner product (`Fischer.fis` and its lemmas) and the lemmas
+`Fischer.deriv_mem_span`, `deriv_mem_pow`, `deriv_mem_mul_span`, `deriv_mem_iSup` on derivations
+and ideals. Everything else is Mathlib.
 -/
 
 open MvPolynomial Geo UnionCorr ComplexConjugate
@@ -89,7 +94,7 @@ noncomputable section
 
 set_option linter.unusedSectionVars false
 
-open UnionCorr.DetColon3Proof (fis fis_X_mul fis_sum_left fis_sum_right fis_pderiv_left
+open UnionCorr.Fischer (fis fis_X_mul fis_sum_left fis_sum_right fis_pderiv_left
   fis_conj_symm fis_definite fisCore deriv_mem_span deriv_mem_pow deriv_mem_mul_span
   deriv_mem_iSup)
 
@@ -141,14 +146,14 @@ theorem Ecol_apply (i j : Fin n) (f : BRing n) :
   simp only [colField, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
 /-- `⟪E^{row}_{ij} f, g⟫ = ⟪f, E^{row}_{ji} g⟫` for the Fischer inner product, by
-`DetColon3Proof.fis_X_mul` and `DetColon3Proof.fis_pderiv_left`. -/
+`Fischer.fis_X_mul` and `Fischer.fis_pderiv_left`. -/
 theorem fis_Erow (i j : Fin n) (f g : BRing n) : fis (Erow i j f) g = fis f (Erow j i g) := by
   rw [Erow_apply, Erow_apply, fis_sum_left, fis_sum_right]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [fis_X_mul, fis_pderiv_left]
 
 /-- `⟪E^{col}_{ij} f, g⟫ = ⟪f, E^{col}_{ji} g⟫` for the Fischer inner product, by
-`DetColon3Proof.fis_X_mul` and `DetColon3Proof.fis_pderiv_left`. -/
+`Fischer.fis_X_mul` and `Fischer.fis_pderiv_left`. -/
 theorem fis_Ecol (i j : Fin n) (f g : BRing n) : fis (Ecol i j f) g = fis f (Ecol j i g) := by
   rw [Ecol_apply, Ecol_apply, fis_sum_left, fis_sum_right]
   refine Finset.sum_congr rfl fun l _ => ?_
@@ -340,8 +345,8 @@ theorem Ecol_adj (i j : Fin n) (hij : i ≠ j) (k l : Fin n) :
 /-! ## Derivations that preserve the ideals `F_k` -/
 
 /-- A derivation of `ℂ[B]` that maps the entries of `adj(B)` into `𝔭` and vanishes on `det B`
-preserves every `F_k` (`DetColon3Proof.deriv_mem_span`, `DetColon3Proof.deriv_mem_pow`,
-`DetColon3Proof.deriv_mem_mul_span`, `DetColon3Proof.deriv_mem_iSup`,
+preserves every `F_k` (`Fischer.deriv_mem_span`, `Fischer.deriv_mem_pow`,
+`Fischer.deriv_mem_mul_span`, `Fischer.deriv_mem_iSup`,
 `Derivation.leibniz_pow`). -/
 theorem deriv_mem_Fk (D : Derivation ℂ (BRing n) (BRing n))
     (hp : ∀ k l : Fin n, D ((Bgen n).adjugate k l) ∈ minorIdeal n) (hd : D (Bgen n).det = 0)
@@ -1620,7 +1625,7 @@ instance : AddCommGroup (Fis n) := inferInstanceAs (AddCommGroup (BRing n))
 
 instance : Module ℂ (Fis n) := inferInstanceAs (Module ℂ (BRing n))
 
-/-- The Fischer inner product on `Fis n` (`DetColon3Proof.fisCore`). -/
+/-- The Fischer inner product on `Fis n` (`Fischer.fisCore`). -/
 @[instance_reducible]
 def fisCoreF : InnerProductSpace.Core ℂ (Fis n) := fisCore (σ := Fin n × Fin n)
 
@@ -1652,7 +1657,7 @@ theorem orth_decomp (Y : Submodule ℂ (BRing n)) [FiniteDimensional ℂ Y] (f :
 
 /-- For a raising operator `E` with adjoint `E'`: if `z` is orthogonal to `F_k ∩ R_w`, and
 `E' E z ∈ F_k` has weight `w`, then `E z = 0`, since `⟪E z, E z⟫ = ⟪z, E' E z⟫ = 0`
-(`DetColon3Proof.fis_conj_symm`, `DetColon3Proof.fis_definite`). -/
+(`Fischer.fis_conj_symm`, `Fischer.fis_definite`). -/
 theorem raise_eq_zero {k : ℕ} {w : WtM n} {z : BRing n}
     (hz : ∀ u ∈ (Fk n k).restrictScalars ℂ ⊓ weightedHomogeneousSubmodule ℂ wt w, fis u z = 0)
     (E E' : BRing n → BRing n) (hadj : fis (E z) (E z) = fis z (E' (E z)))

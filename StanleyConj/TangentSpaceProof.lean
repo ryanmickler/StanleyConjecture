@@ -202,18 +202,27 @@ the subspace `V` of `ι → ℂ`. -/
 def linIdeal {ι : Type*} (V : Submodule ℂ (ι → ℂ)) : Ideal (MvPolynomial ι ℂ) :=
   Ideal.span {f | f.IsHomogeneous 1 ∧ ∀ z ∈ V, eval z f = 0}
 
-/-- **The coordinate ring of a homogeneous subspace.** For a subspace `V` of `ι → ℂ` homogeneous
-for the degrees `wt` of the coordinates, `ℂ[ι]/linIdeal V` is presented as a polynomial ring in
-`N = dim V` variables of degrees `L k` (refined by the total degree `1`), where `Σ_k e^{L k}` is
-the character of the coordinates on `V`. -/
+/-- Every element of `linIdeal V` vanishes on `V`. -/
+theorem linIdeal_vanish {ι : Type*} (V : Submodule ℂ (ι → ℂ)) (f : MvPolynomial ι ℂ)
+    (hf : f ∈ linIdeal V) : ∀ z ∈ V, eval z f = 0 := fun z hz =>
+  (Ideal.span_le (I := RingHom.ker (eval z)).2 fun _ hg => hg.2 z hz) hf
+
+/-- **The coordinate ring of a homogeneous subspace.** Let `V` be a subspace of `ι → ℂ`
+homogeneous for the degrees `wt` of the coordinates, and `I` an ideal of polynomials vanishing on
+`V` that contains the linear forms vanishing on `V`. Then `ℂ[ι]/I` is presented as a polynomial
+ring in `N = dim V` variables of degrees `L k` (refined by the total degree `1`). Each `L k` is the
+degree of a coordinate, and `Σ_k e^{L k}` is the character of the coordinates on `V`. The
+hypotheses hold for `linIdeal V` (`linIdeal_vanish`) and for the ideal of all polynomials
+vanishing on `V` (`LinCone.exists_isPres_vanishing`). -/
 theorem exists_isPres {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → TBasis →₀ ℤ)
-    (V : Submodule ℂ (ι → ℂ)) (hV : IsWtHom wt V) :
+    (V : Submodule ℂ (ι → ℂ)) (hV : IsWtHom wt V) (I : Ideal (MvPolynomial ι ℂ))
+    (hVI : linIdeal V ≤ I) (hIV : ∀ f ∈ I, ∀ z ∈ V, eval z f = 0) :
     ∃ (N : ℕ) (L : Fin N → TBasis →₀ ℤ) (Φ : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin N) ℂ)
       (Ψ : MvPolynomial (Fin N) ℂ →ₐ[ℂ] MvPolynomial ι ℂ),
-      IsPres (refineW TBasis.deg wt) (refineW TBasis.deg L) (linIdeal V) Φ Ψ ∧
-        ∑ k, ex (L k) = coordChar wt V := by
+      IsPres (refineW TBasis.deg wt) (refineW TBasis.deg L) I Φ Ψ ∧
+        (∀ k, L k ∈ Finset.univ.image wt) ∧ ∑ k, ex (L k) = coordChar wt V := by
   obtain ⟨N, hN⟩ : ∃ N, Module.finrank ℂ V = N := ⟨_, rfl⟩
-  obtain ⟨b, L, hbV, hbw, -, hli, hspan, hchar⟩ := Cor44.exists_wtBasis wt V hV N hN
+  obtain ⟨b, L, hbV, hbw, hLim, hli, hspan, hchar⟩ := Cor44.exists_wtBasis wt V hV N hN
   let B : (Fin N → ℂ) →ₗ[ℂ] (ι → ℂ) := Fintype.linearCombination ℂ b
   have hB : ∀ t, B t = ∑ k, t k • b k := fun t => Fintype.linearCombination_apply ℂ b t
   have hker : LinearMap.ker B = ⊥ := by
@@ -257,7 +266,7 @@ theorem exists_isPres {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → TBa
     exact RingHom.congr_fun h g
   have hℓhom : ∀ k, (ℓ k).IsHomogeneous 1 := fun k =>
     IsHomogeneous.sum _ _ _ fun v _ => isHomogeneous_C_mul_X _ _
-  refine ⟨N, L, Φ, Ψ, ⟨?_, ?_, ?_, ?_⟩, hchar⟩
+  refine ⟨N, L, Φ, Ψ, ⟨?_, ?_, ?_, ?_⟩, hLim, hchar⟩
   · -- `Φ` sends a coordinate to a polynomial of the same weight
     intro v
     show IsWeightedHomogeneous _ (aeval _ (X v)) _
@@ -274,20 +283,14 @@ theorem exists_isPres {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → TBa
       rw [zero_add] at h
       convert h using 1
       simp [refineW, hw]
-  · -- `Φ` vanishes on the linear forms that vanish on `V`
+  · -- `Φ` vanishes on `I`, since `B t ∈ V`
     intro f hf
-    have hle : linIdeal V ≤
-        RingHom.ker (Φ : MvPolynomial ι ℂ →+* MvPolynomial (Fin N) ℂ) := by
-      rw [linIdeal, Ideal.span_le]
-      rintro g ⟨-, hgV⟩
-      rw [SetLike.mem_coe, RingHom.mem_ker]
-      apply MvPolynomial.funext
-      intro t
-      rw [AlgHom.coe_toRingHom, hΦev, map_zero]
-      apply hgV
-      rw [hB]
-      exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (hbV k)
-    exact hle hf
+    apply MvPolynomial.funext
+    intro t
+    rw [hΦev, map_zero]
+    refine hIV f hf _ ?_
+    rw [hB]
+    exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (hbV k)
   · -- `Φ (Ψ t_k) = t_k`
     intro k
     apply MvPolynomial.funext
@@ -297,6 +300,7 @@ theorem exists_isPres {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → TBa
     rw [aeval_X, hℓ, hψB, eval_X]
   · -- `z_v - Ψ (Φ z_v)` is a linear form vanishing on `V`
     intro v
+    apply hVI
     apply Ideal.subset_span
     refine ⟨?_, ?_⟩
     · have h1 : (Ψ (Φ (X v))).IsHomogeneous 1 := by
@@ -364,8 +368,8 @@ theorem exists_isPres_chart (μ : YoungDiagram) :
       IsPres (refineW TBasis.deg (chartWt μ)) (refineW TBasis.deg L)
         (tangentConeIdeal (chartIdeal μ)) Φ Ψ ∧
       (Finset.univ : Finset (Fin N)).val.map L = tangentWts μ := by
-  obtain ⟨N, L, Φ, Ψ, hP, hchar⟩ :=
-    exists_isPres (chartWt μ) (tanSpace μ) (tangentChart μ).2.2.1
+  obtain ⟨N, L, Φ, Ψ, hP, -, hchar⟩ :=
+    exists_isPres (chartWt μ) (tanSpace μ) (tangentChart μ).2.2.1 _ le_rfl (linIdeal_vanish _)
   refine ⟨N, L, Φ, Ψ, ?_, ?_⟩
   · rw [initialChart μ]
     exact hP

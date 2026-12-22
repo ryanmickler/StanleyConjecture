@@ -207,6 +207,7 @@ import StanleyConj.S6MicklerWindows
 import StanleyConj.GenStanleySumsConj
 import StanleyConj.UnionYnClass
 import StanleyConj.UnionYnClassDEP
+import StanleyConj.FischerProduct
 import StanleyConj.UnionDetColon
 import StanleyConj.KTTSchurTC
 import StanleyConj.KTTHookModel

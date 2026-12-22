@@ -73,8 +73,7 @@ symbolic power of `𝔭` is the sum of the products of minors in which a minor o
 `1` and the determinant counts `2`, with total at least `k`, that is `𝔭^{(k)} = F_k`. Then
 `ord`, the order of vanishing along the matrices of rank at most `n - 2`, is a valuation of `ℂ[B]`
 with `ord(det B) = 2` and `F_k = {f : ord(f) ≥ k}`, so `det(B) h ∈ F_{k+2}` gives `h ∈ F_k`.
-`detColon_of_published` (`UnionDetColon.lean`) formalizes this deduction from two cited
-statements, which `detColonN` does not use. -/
+`detColonN` does not use this deduction or the published results. -/
 def DetColon (n : ℕ) : Prop :=
   ∀ (k : ℕ) (h : BRing n), (Bgen n).det * h ∈ Fk n (k + 2) → h ∈ Fk n k
 

@@ -1,4 +1,5 @@
 import StanleyConj.WindowDefs
+import StanleyConj.GenGrMaps
 
 /-!
 # Tools for the window corollaries
@@ -7,6 +8,8 @@ Facts of commutative algebra about Hilbert functions, tangent cones and `K`-poly
 renaming of the coordinates, used in `WindowCor.lean`, `TangentSpaceProof.lean`,
 `ZetaReversal.lean` and other files. They are elementary, with no source.
 
+* `GrMaps.hilb_eq`: cone rings related by a pair of graded maps (`GenGrMaps.lean`) have the same
+  Hilbert function.
 * `hilb_eq_of_isEquivariant`: an isomorphism `ℂ[σ]/I ≃ ℂ[τ]/J` sending each coordinate to a
   polynomial of the same weight, for nonzero weights and `J` homogeneous, gives equal Hilbert
   functions.
@@ -86,6 +89,24 @@ end ToolsAux
 
 open ToolsAux
 
+/-- Cone rings related by a pair of graded maps have the same Hilbert function: the maps induce
+inverse isomorphisms of the graded pieces. -/
+theorem _root_.UnionCorr.GrMaps.hilb_eq {σ τ : Type*} {wσ : σ → TBasis →₀ ℤ}
+    {wτ : τ → TBasis →₀ ℤ} {I : Ideal (MvPolynomial σ ℂ)} {J : Ideal (MvPolynomial τ ℂ)}
+    (P : GrMaps wσ wτ I J) : hilb wσ I = hilb wτ J := by
+  funext γ
+  unfold hilb
+  refine (LinearEquiv.ofLinear (gradedMap wσ wτ I J P.fwd P.fwd_hom P.fwd_mem γ)
+    (gradedMap wτ wσ J I P.bwd P.bwd_hom P.bwd_mem γ) ?_ ?_).finrank_eq
+  · refine Submodule.linearMap_qext _ (LinearMap.ext fun g => ?_)
+    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply, gradedMap_mk]
+    rw [Submodule.Quotient.eq]
+    exact P.fwd_bwd g
+  · refine Submodule.linearMap_qext _ (LinearMap.ext fun f => ?_)
+    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply, gradedMap_mk]
+    rw [Submodule.Quotient.eq]
+    exact P.bwd_fwd f
+
 /-- Let `wσ`, `wτ` be nonzero weights of the coordinates and `J` homogeneous for `wτ`. An algebra
 isomorphism `ℂ[σ]/I ≃ ℂ[τ]/J` that sends each coordinate to a polynomial of the same weight
 gives equal Hilbert functions: `hilb wσ I = hilb wτ J`. -/
@@ -94,21 +115,8 @@ theorem hilb_eq_of_isEquivariant {σ τ : Type*} [Fintype σ] [DecidableEq σ] [
     (hτ : ∀ u, wτ u ≠ 0) (I : Ideal (MvPolynomial σ ℂ)) (J : Ideal (MvPolynomial τ ℂ))
     (hJ : IsHomogeneousIdeal wτ J)
     (e : (MvPolynomial σ ℂ ⧸ I) ≃ₐ[ℂ] (MvPolynomial τ ℂ ⧸ J)) (he : IsEquivariant wσ wτ e) :
-    hilb wσ I = hilb wτ J := by
-  obtain ⟨-, Φ, Ψ, hΦ, hΨ, -, -, hΦI, hΨJ, hΨΦ, hΦΨ, -⟩ :=
-    StairTC.exists_maps_of_equiv wσ wτ hσ hτ I J hJ e he
-  funext γ
-  unfold hilb
-  refine (LinearEquiv.ofLinear (gradedMap wσ wτ I J Φ hΦ hΦI γ)
-    (gradedMap wτ wσ J I Ψ hΨ hΨJ γ) ?_ ?_).finrank_eq
-  · refine Submodule.linearMap_qext _ (LinearMap.ext fun g => ?_)
-    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply, gradedMap_mk]
-    rw [Submodule.Quotient.eq]
-    exact hΦΨ g
-  · refine Submodule.linearMap_qext _ (LinearMap.ext fun f => ?_)
-    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, LinearMap.id_apply, gradedMap_mk]
-    rw [Submodule.Quotient.eq]
-    exact hΨΦ f
+    hilb wσ I = hilb wτ J :=
+  (GrMaps.nonempty_of_equiv hσ hτ hJ e he).some.hilb_eq
 
 /-- For a bijection `e` of the coordinates, the tangent cone ideal of the preimage of `J` under
 the renaming by `e` is the preimage of the tangent cone ideal of `J`. -/

@@ -325,9 +325,7 @@ def headlines : List (String × List Name) :=
       [``UnionCorr.YnSection, ``UnionCorr.minorIdeal, ``UnionCorr.Fk, ``UnionCorr.DetColon,
        ``UnionCorr.ynClassEq_of_section, ``UnionCorr.ynSection_of_detColon,
        ``UnionCorr.detColon_of_ynSection, ``UnionCorr.ynClassEq_of_detColon,
-       ``UnionCorr.symbPow, ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors,
-       ``UnionCorr.detColon_of_published, ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds,
-       ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds, ``UnionCorr.detColon]),
+       ``UnionCorr.detColonN, ``UnionCorr.detColon]),
     ("Stanley's 8.3 at the L-shaped triples, assembled (ZetaAssembly, ZetaClass, ZetaTCYClass, ZetaTarget)",
       [``UnionCorr.Zeta.CharBalance,
        ``UnionCorr.Zeta.Assembly.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_jack_link,
@@ -438,8 +436,6 @@ def provedBy : Name → Option Name
   | ``matveev_wei_2301_06500v1_thm_1_4_pair_form => some ``matveev_wei_2301_06500v1_thm_1_4_pair_form_holds
   | ``matveev_wei_2301_06500v1_thm_1_4_psi_monomial_coeff => some ``matveev_wei_2301_06500v1_thm_1_4_psi_monomial_coeff_holds
   | ``MWPsiBlocks => some ``mwPsiBlocks_holds
-  | ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors => some ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds
-  | ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors => some ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds
   | ``UnionCorr.DetColon => some ``UnionCorr.detColon
   | ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product =>
     some ``UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds
@@ -465,8 +461,7 @@ def citedAdmissions : List Name :=
    ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
    ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
-   ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn,
-   ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors_holds, ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors_holds]
+   ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn]
 
 /-- Labels for statements in the dependency graph. -/
 def statementLabel : Name → Option String
@@ -511,10 +506,8 @@ def statementLabel : Name → Option String
   | ``UnionCorr.GermCorner => some "GermCorner\\ngerm note Thm 1.2"
   | ``UnionCorr.GermStaircase => some "GermStaircase\\ngerm note Thm 1.1"
   | ``UnionCorr.YnClassEq => some "YnClassEq\\nunion note Prop. 3.1"
-  | ``UnionCorr.DetColon => some "DetColon\\n(F_{k+2} : det B) ⊆ F_k (from DEP80)"
+  | ``UnionCorr.DetColon => some "DetColon\\n(F_{k+2} : det B) ⊆ F_k"
   | ``UnionCorr.YnSection => some "YnSection\\nY_n ∩ {a_p = 0} reduced"
-  | ``UnionCorr.de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors => some "de_concini_eisenbud_procesi1980_thm_7_1_part_2_symbolic_power_minors\\n[DEP80] Thm 7.1 (2), published"
-  | ``UnionCorr.bruns_conca_math_0302058v3_sec_2_order_additive_minors => some "bruns_conca_math_0302058v3_sec_2_order_additive_minors\\nBruns–Conca §2, published"
   | ``UnionCorr.ChartNuIdentities => some "ChartNuIdentities\\n(E1)"
   | ``UnionCorr.HilbertBurchChart => some "HilbertBurchChart\\n(E2) Lemma 2.1"
   | ``UnionCorr.NestedCommuting => some "NestedCommuting\\n(E2) Lemma 3.1"

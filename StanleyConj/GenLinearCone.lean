@@ -33,7 +33,7 @@ form. Then `I` is the ideal of the polynomials vanishing on the image `W` of a l
 (`exists_linMap_of_linearIso`). Since `I` is homogeneous, `W` is homogeneous
 (`isWtHom_of_vanishing`, by the double annihilator of `W`). A homogeneous basis of `W`
 (`WGA.Cor44.exists_wtBasis`) presents `ℂ[V_T]/I` as a polynomial ring equivariantly
-(`exists_isPres_vanishing`, the argument of `TSProof.exists_isPres`). The `K`-polynomial of a
+(`exists_isPres_vanishing`, from `TSProof.exists_isPres`). The `K`-polynomial of a
 presented quotient is `∏ (1 - e^v)` over a sub-multiset `N` of the coordinate weights
 (`kPoly_eq_altSumM_of_isPres`): the classes give `∏_{τ} v · [I] = ∏_{σ} v`, and the factors are
 linear forms with total-degree coordinate `1`, which are primes of `ℚ[ε₁, ε₂, σ]`, pairwise
@@ -312,104 +312,20 @@ theorem isWtHom_of_vanishing {σ : Type*} [Fintype σ] [DecidableEq σ] (w₀ : 
   have h2 := (hV _).1 (hI _ h1 (γ + Finsupp.single TBasis.deg 1)) x hx
   rwa [eval_component_lp] at h2
 
-/-- **The coordinate ring of a homogeneous subspace**, for every ideal with that zero set. For a
-subspace `V` homogeneous for the weights `wt` and the ideal `I` of the polynomials vanishing on
-`V`, `ℂ[ι]/I` is presented as a polynomial ring in `dim V` variables whose weights `L k` are
-weights of coordinates. This is `TSProof.exists_isPres`, with `I` in place of `linIdeal V` and
-with the conclusion on the weights instead of the character. -/
+/-- **The coordinate ring of a homogeneous subspace**, for the ideal of all polynomials vanishing on
+it. For a subspace `V` homogeneous for the weights `wt` and the ideal `I` of the polynomials
+vanishing on `V`, `ℂ[ι]/I` is presented as a polynomial ring in `dim V` variables of weights `L k`.
+Each `L k` is the weight of a coordinate, and `Σ_k e^{L k}` is the character of the coordinates on
+`V`. From `TSProof.exists_isPres`. -/
 theorem exists_isPres_vanishing {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → TBasis →₀ ℤ)
     (V : Submodule ℂ (ι → ℂ)) (hV : WGA.IsWtHom wt V) (I : Ideal (MvPolynomial ι ℂ))
     (hI : ∀ f, f ∈ I ↔ ∀ z ∈ V, eval z f = 0) :
     ∃ (N : ℕ) (L : Fin N → TBasis →₀ ℤ) (Φ : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin N) ℂ)
       (Ψ : MvPolynomial (Fin N) ℂ →ₐ[ℂ] MvPolynomial ι ℂ),
       TSProof.IsPres (refineW TBasis.deg wt) (refineW TBasis.deg L) I Φ Ψ ∧
-        ∀ k, L k ∈ Finset.univ.image wt := by
-  obtain ⟨N, hN⟩ : ∃ N, Module.finrank ℂ V = N := ⟨_, rfl⟩
-  obtain ⟨b, L, hbV, hbw, hLim, hli, hspan, -⟩ := WGA.Cor44.exists_wtBasis wt V hV N hN
-  let B : (Fin N → ℂ) →ₗ[ℂ] (ι → ℂ) := Fintype.linearCombination ℂ b
-  have hB : ∀ t, B t = ∑ k, t k • b k := fun t => Fintype.linearCombination_apply ℂ b t
-  have hBV : ∀ t, B t ∈ V := fun t => by
-    rw [hB]
-    exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (hbV k)
-  have hker : LinearMap.ker B = ⊥ := by
-    rw [LinearMap.ker_eq_bot']
-    intro t ht
-    exact hli t (by rw [← hB]; exact ht)
-  obtain ⟨ψ, hψ⟩ := LinearMap.exists_leftInverse_of_injective B hker
-  have hψB : ∀ t, ψ (B t) = t := fun t => by
-    have := LinearMap.congr_fun hψ t
-    simpa using this
-  let ℓ : Fin N → MvPolynomial ι ℂ := fun k =>
-    ∑ v, C (ψ (fun j => if v = j then 1 else 0) k) * X v
-  let Φ : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin N) ℂ := aeval fun v => ∑ k, C (b k v) * X k
-  let Ψ : MvPolynomial (Fin N) ℂ →ₐ[ℂ] MvPolynomial ι ℂ := aeval ℓ
-  have hℓ : ∀ k z, eval z (ℓ k) = ψ z k := by
-    intro k z
-    rw [LinearMap.pi_apply_eq_sum_univ ψ z]
-    simp only [ℓ, map_sum, map_mul, eval_C, eval_X, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul]
-    exact Finset.sum_congr rfl fun v _ => mul_comm _ _
-  have hΦev : ∀ t f, eval t (Φ f) = eval (B t) f := by
-    intro t f
-    have h : (eval t).comp (Φ : MvPolynomial ι ℂ →+* MvPolynomial (Fin N) ℂ) = eval (B t) := by
-      apply MvPolynomial.ringHom_ext
-      · intro r
-        simp [Φ]
-      · intro v
-        simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom, Φ, aeval_X,
-          map_sum, map_mul, eval_C, eval_X, hB, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-        exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-    exact RingHom.congr_fun h f
-  have hΨev : ∀ z g, eval z (Ψ g) = eval (ψ z) g := by
-    intro z g
-    have h : (eval z).comp (Ψ : MvPolynomial (Fin N) ℂ →+* MvPolynomial ι ℂ) = eval (ψ z) := by
-      apply MvPolynomial.ringHom_ext
-      · intro r
-        simp [Ψ]
-      · intro k
-        simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom, Ψ, aeval_X,
-          eval_X, hℓ]
-    exact RingHom.congr_fun h g
-  refine ⟨N, L, Φ, Ψ, ⟨?_, ?_, ?_, ?_⟩, hLim⟩
-  · -- `Φ` sends a coordinate to a polynomial of the same weight
-    intro v
-    show IsWeightedHomogeneous _ (aeval _ (X v)) _
-    rw [aeval_X]
-    refine IsWeightedHomogeneous.sum _ _ _ fun k _ => ?_
-    by_cases h0 : b k v = 0
-    · rw [h0, C_0, zero_mul]
-      exact isWeightedHomogeneous_zero _ _ _
-    · have hw : wt v = L k := by
-        by_contra hne
-        exact h0 (hbw k v hne)
-      have h := (isWeightedHomogeneous_C (refineW TBasis.deg L) (b k v)).mul
-        (isWeightedHomogeneous_X ℂ (refineW TBasis.deg L) k)
-      rw [zero_add] at h
-      convert h using 1
-      simp [refineW, hw]
-  · -- `Φ` vanishes on `I`, since `B t ∈ V`
-    intro f hf
-    apply MvPolynomial.funext
-    intro t
-    rw [hΦev, map_zero]
-    exact (hI f).1 hf _ (hBV t)
-  · -- `Φ (Ψ t_k) = t_k`
-    intro k
-    apply MvPolynomial.funext
-    intro t
-    rw [hΦev]
-    show eval (B t) (aeval ℓ (X k)) = _
-    rw [aeval_X, hℓ, hψB, eval_X]
-  · -- `z_v - Ψ (Φ z_v)` vanishes on `V`
-    intro v
-    rw [hI]
-    intro z hz
-    obtain ⟨c, rfl⟩ := hspan z hz
-    rw [map_sub, eval_X, hΨev, hΦev, eval_X]
-    have h : ψ (∑ k, c k • b k) = c := by
-      rw [← hB]
-      exact hψB c
-    rw [h, hB, sub_self]
+        (∀ k, L k ∈ Finset.univ.image wt) ∧ ∑ k, ex (L k) = WGA.coordChar wt V :=
+  TSProof.exists_isPres wt V hV I
+    (fun f hf => (hI f).2 (TSProof.linIdeal_vanish V f hf)) fun f => (hI f).1
 
 /-- **An equivariant presentation of a linear cone.** If `I` is homogeneous for `w₀` refined by the
 total degree and `ℂ[σ]/I ≅ ℂ[τ]` by an isomorphism sending each coordinate to the class of a linear
@@ -425,7 +341,9 @@ theorem exists_isPres_of_linearIso {σ τ : Type} [Fintype σ] [DecidableEq σ] 
       TSProof.IsPres (refineW TBasis.deg w₀) (refineW TBasis.deg L) I Φ Ψ ∧
         ∀ k, L k ∈ Finset.univ.image w₀ := by
   obtain ⟨A, hA⟩ := exists_linMap_of_linearIso e he
-  exact exists_isPres_vanishing w₀ _ (isWtHom_of_vanishing w₀ _ I hI hA) I hA
+  obtain ⟨N, L, Φ, Ψ, h, hL, -⟩ :=
+    exists_isPres_vanishing w₀ _ (isWtHom_of_vanishing w₀ _ I hI hA) I hA
+  exact ⟨N, L, Φ, Ψ, h, hL⟩
 
 end Linear
 

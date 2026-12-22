@@ -1,6 +1,6 @@
 import StanleyConj.ZetaTarget
 import StanleyConj.S6GeomClass
-import StanleyConj.UnionYnDetColon3
+import StanleyConj.UnionDetColon
 
 /-!
 # `S_6 × ℤ_2` fixes the class `[𝒫]` at `n = 3`, and the factor `P_C` of the Jack link
@@ -25,12 +25,11 @@ refereed).
   `pCat3WeylInvariance` and `jackRatio3WeylInvariance`.
 
 Status. Every theorem of this file is proved here from theorems of the library. They rest on
-`YnClassEq 3`, derived here from `detColon3` (`UnionYnDetColon3.lean`, proved with no `sorry`),
+`YnClassEq 3`, derived here from `detColon` (`UnionDetColon.lean`, proved with no `sorry`),
 and `jackRatio3WeylInvariance` rests also on `jackLink` (`ZetaTarget.lean`). By `#sorry_deps`
 (12 December 2026):
 * `classPWeylInvariance` and `pCat3WeylInvariance` reach no `sorry`.
-* `jackRatio3WeylInvariance` rests, through `jackLink`, on five results left as `sorry`
-  (`detColon n` for general `n` is proved, `UnionYnDetColonN.lean`):
+* `jackRatio3WeylInvariance` rests, through `jackLink`, on five results left as `sorry`:
   - `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`
     (`WGANested.lean`);
   - `Geo.knutson_miller2005_thm_d_positivity_multidegree_prime`,
@@ -57,9 +56,9 @@ noncomputable section
 section Weyl3
 
 /-- `YnClassEq 3`: `𝒦(Y_3) = 𝒦(𝒫)` and `[Y_3] = [𝒫]` (`UnionGerm.lean`). Proved from
-`detColon3` (`UnionYnDetColon3.lean`, proved with no `sorry` by highest weight vectors for
-`GL_3 × GL_3`). -/
-theorem ynClassEq3 : YnClassEq 3 := ynClassEq_of_detColon 3 le_rfl detColon3
+`detColon` (`UnionDetColon.lean`, proved with no `sorry` by highest weight vectors for
+`GL_n × GL_n`). -/
+theorem ynClassEq3 : YnClassEq 3 := ynClassEq_of_detColon 3 le_rfl (detColon 3 (by norm_num))
 
 /-- `classP 3` is `classG` at `x̂_k ↦ θ(e_k)/3` (`YnClassEq 3` and `S6.classFromGL6`). -/
 theorem classP3_eq : classP 3 =
@@ -135,7 +134,7 @@ algebra endomorphism `Φ` of `ℚ[Wt 3]` that acts on them as an element `(s, b)
 action of `Φ` on a complement of that subspace, since `classP 3` is a polynomial in the
 `lin θ(e_k)` (`classP3_eq`).
 Status: proved here (`classPWeylInvariance`), from `classFromGL6`, `s6Invariance`,
-`complementInvariance` and `YnClassEq 3` of the library. `YnClassEq 3` is proved from `detColon3`
+`complementInvariance` and `YnClassEq 3` of the library. `YnClassEq 3` is proved from `detColon`
 and reaches no `sorry`. Not proved here: that such a `Φ` exists for every
 `(s, b)`. By `S6.linMap_theta_injective` the six forms `lin θ(e_k)` are linearly independent, so
 one exists, but that deduction is not formalized. -/
