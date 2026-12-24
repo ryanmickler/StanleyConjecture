@@ -713,8 +713,8 @@ and its dimension is half that of $V_{T}$, here $2N$.
    $`2N`$ boxes, so the other $`N`$ hooks are upper. This is Conjecture 8.5.
 
 So smoothness gives a product because the cone becomes linear, and the Lagrangian property
-gives exactly one hook for each box. These steps show that some diagram has the right value
-but do not say which. The honeycomb rule constructs one, $D_{T}$, from the three partitions
+gives exactly one hook for each box. These steps prove that the diagram $D$ exists. The
+honeycomb rule constructs a diagram $D_{T}$ with the same value from the three partitions
 ([the canonical Stanley diagram](#the-canonical-stanley-diagram)).
 In Lean, the [smooth-point comparison](StanleyConj/StanleySmoothFinal.lean) gives the
 Macdonald diagram, and the [Jack limit](StanleyConj/MacStanleyC1.lean#L258) gives the hook
@@ -948,7 +948,7 @@ gives the number of lower hooks in each arm and leg class from the three partiti
 proves without admissions that every diagram whose value is the Macdonald coefficient has these
 counts ([`armLegCount_eq_of_macPair_eq_value`](StanleyConj/SmoothArmLeg.lean#L220)). Using
 the five cited inputs, [`canonical_arm_leg_counts`](StanleyConj/SmoothArmLeg.lean#L268)
-proves that some diagram has these counts, and that the weight-zero common diagrams are
+proves that a diagram with these counts exists, and that the weight-zero common diagrams are
 exactly the diagrams with these counts. A diagram whose value is only the Jack pairing need
 not have these counts. At ((2),(2);(2,2)), where $c_{T}=1$, an exact Sage computation finds a
 diagram of weight −1 whose value is the Jack pairing
