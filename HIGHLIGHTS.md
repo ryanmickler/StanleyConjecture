@@ -113,9 +113,9 @@ Macdonald hooks.
 The Macdonald version uses the integral Macdonald polynomials, also written $J_\lambda$, and
 the **Macdonald coefficient** $G_{T}=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$. The upper
 hook is $1-q^{a+1}t^{\ell}$ and the lower hook is $1-q^{a}t^{\ell+1}$, and $J_\lambda$ is
-again the monic polynomial $P_\lambda$ times the lower hooks of its boxes. Write $[D]_{q,t}$
-for the value of $D$ with these hooks. Here the weight condition is automatic. If
-$G_{T}=[D]_{q,t}$, then $D$ has weight zero (`SymFun.weight_eq_zero_of_macPair_eq_value`).
+again the monic polynomial $P_\lambda$ times the lower hooks of its boxes. Write
+$`[D]_{q,t}`$ for the value of $D$ with these hooks. Here the weight condition is automatic. If
+$`G_{T}=[D]_{q,t}`$, then $D$ has weight zero (`SymFun.weight_eq_zero_of_macPair_eq_value`).
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19)).
