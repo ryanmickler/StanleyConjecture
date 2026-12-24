@@ -104,26 +104,48 @@ Stanley found this factorization in each case computed with $c_{T}=1$. Since eve
 nonnegative integer coefficients, Conjecture 8.5 implies Conjecture 8.3 for the triples
 with $c_{T}=1$.
 
-We describe these products with **Stanley diagrams**. A Stanley diagram $D$ for $T$ makes a
-hook choice, U (upper) or L (lower), at each box of $\mu$, $\nu$ and $\lambda$. Its value
-$`[D]_\alpha`$ is the product of the named hooks on the boxes of $\mu$ and $\nu$ and the
-opposite hooks on the boxes of $\lambda$. Its weight $\mathrm{wt}(D)$ is the number of L
-boxes in $\mu$ and $\nu$ minus the number in $\lambda$. In these terms, Conjecture 8.5
-says that if $c_{T}=1$, then $`g_{\mu\nu;\lambda}=[D]_\alpha`$ for a Stanley diagram $D$ of
-weight zero (Mickler, *The Stanley Conjecture Revisited*,
-[arXiv:2401.01582v3, Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3);
-*Revisited* below).
+Conjecture 8.5 led Mickler to define Stanley diagrams and to restate Stanley's conjectures
+in terms of them (*The Stanley Conjecture Revisited*,
+[arXiv:2401.01582v3, §1.2–1.3](https://arxiv.org/pdf/2401.01582v3#page=2); *Revisited* below).
+A **Stanley diagram** $D$ for $T$ makes a hook choice, U (upper) or L (lower), at each box of
+$\mu$, $\nu$ and $\lambda$ (Definition 1.4). *Revisited* works with the coefficient
+$g^\lambda_{\mu\nu}=g_{\mu\nu;\lambda}/j_\lambda$ and puts the hooks of $\lambda$ in the
+denominator. Since $j_\lambda$ is the product of the upper and the lower hooks of all boxes of
+$\lambda$, multiplying by $j_\lambda$ replaces each hook in the denominator by the opposite
+hook in the numerator. In this guide the value $`[D]_\alpha`$ is therefore the product of the
+chosen hooks on the boxes of $\mu$ and $\nu$ and the opposite hooks on the boxes of $\lambda$.
+The weight $\mathrm{wt}(D)$ is the number of L boxes in $\mu$ and $\nu$ minus the number in
+$\lambda$.
 
-When $c_{T}>1$ we look instead for a **Stanley sum**, a linear combination of values of
-Stanley diagrams. Its coefficients are integers for Jack hooks and Laurent polynomials for
-Macdonald hooks.
+**Conjecture 8.5, restated** (*Revisited*, [Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3)).
+If $c_{T}=1$, then there is a Stanley diagram $D$ of weight zero with
+$`g_{\mu\nu;\lambda}=[D]_\alpha`$.
 
-The Macdonald version uses the integral Macdonald polynomials, also written $J_\lambda$, and
+Weight zero means that $|\lambda|$ of the $2|\lambda|$ hooks in $`[D]_\alpha`$ are upper, so
+this is equivalent to Stanley's statement. Lean proves the equivalence
+(`stanley1989_conj_8_5_c1_hook_product_iff_mickler_2401_01582v3_conj_1_5_c1_diagram_exists`).
+
+For $c_{T}>1$, Stanley considered whether $g_{\mu\nu;\lambda}$ is a sum of $c_{T}$ products of
+this form, each possibly multiplied by a power of $\alpha$, and gave a counterexample
+([p. 114](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=39)). *Revisited* allows any
+number of diagrams, with integer coefficients that can be negative. A **Stanley sum** is a
+linear combination $`\sum_D c_D D`$ of Stanley diagrams for $T$ with integer coefficients. Its
+value is $`\sum_D c_D[D]_\alpha`$ and its weight is $`\sum_D c_D\,\mathrm{wt}(D)`$.
+
+**General structure conjecture** (*Revisited*, [Conjecture 1.7, pp. 3–4](https://arxiv.org/pdf/2401.01582v3#page=3)).
+For every triple $T$, the pairing $g_{\mu\nu;\lambda}$ is the value of a Stanley sum of weight
+zero.
+
+This conjecture is open. [Jack Stanley sums](#jack-stanley-sums) describes a conditional proof
+in Lean of part of it.
+
+The Macdonald version of these statements uses the integral Macdonald polynomials, also written $J_\lambda$, and
 the **Macdonald coefficient** $G_{T}=\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$. The upper
 hook is $1-q^{a+1}t^{\ell}$ and the lower hook is $1-q^{a}t^{\ell+1}$, and $J_\lambda$ is
 again the monic polynomial $P_\lambda$ times the lower hooks of its boxes. Write
 $`[D]_{q,t}`$ for the value of $D$ with these hooks. Here the weight condition is automatic. If
 $`G_{T}=[D]_{q,t}`$, then $D$ has weight zero (`SymFun.weight_eq_zero_of_macPair_eq_value`).
+In a Stanley sum for Macdonald hooks we allow Laurent polynomials as coefficients.
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
 Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2, pp. 18–19](https://arxiv.org/pdf/2404.03904v2#page=19)).
@@ -1064,9 +1086,8 @@ coordinate subspaces of Stanley diagrams with multiplicities. The theorems also 
 union theorem for Jack polynomials (`unionJack`). Its two admitted results use the arguments
 of Theorems A.2 and A.6 of the union note.
 
-*Revisited*, [Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), asserts that every
-pairing is an integer combination of values of Stanley diagrams whose coefficients satisfy a
-weight condition.
+The [general structure conjecture](#the-conjectures) (*Revisited*, Conjecture 1.7) says that
+every Jack pairing is the value of a Stanley sum of weight zero.
 [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean) gives a Stanley-diagram expansion with
 integer coefficients for every triple with $|\lambda|=|\mu|+|\nu|$. For triples containing boxes with arm and
 leg lengths `(1, 0)`, `(0, 1)` and `(0, 0)`, the coefficients also satisfy `Σ_D c_D wt(D) = 0`.
