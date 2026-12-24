@@ -19,6 +19,9 @@ the Jack scalar product $\langle\cdot,\cdot\rangle_\alpha$ is
 
 $$ g_{\mu\nu;\lambda}:=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
+The guide [defines the scalar products and the normalizations](HIGHLIGHTS.md#the-conjectures)
+used here.
+
 **Stanley's Conjecture 8.3** (*Some combinatorial properties of Jack symmetric functions*,
 Adv. Math. 77 (1989), [p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35))
 says that $g_{\mu\nu;\lambda}$ is a polynomial in $\alpha$ with nonnegative integer
@@ -32,31 +35,35 @@ $\lambda=(n,\dots,1)$. To our knowledge, it is the first infinite family of trip
 $c^\lambda_{\mu\nu}>1$ for which Conjecture 8.3 has been proved.
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
-Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19))
-is a Macdonald form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$
-by $(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that
-the Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
-polynomials is a polynomial in $\alpha$ and $\gamma$ with nonnegative integer coefficients.
-Its constant term in $\gamma$ is $g_{\mu\nu;\lambda}$. Lean proves the conjecture when
-$\nu=(2,1^k)$, assuming five published theorems
+Macdonald polynomials*,
+[arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19)) is a Macdonald
+form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$ by
+$(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that the
+Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
+polynomials, taken with the Macdonald scalar product, is a polynomial in $\alpha$ and
+$\gamma$ with nonnegative integer coefficients. Its constant term in $\gamma$ is
+$g_{\mu\nu;\lambda}$. Lean proves the conjecture when $\nu=(2,1^k)$, assuming five
+published theorems
 (`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
 
-**Stanley's Conjecture 8.5** ([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36))
-concerns the triples with $c^\lambda_{\mu\nu}=1$. A box with arm $a$ and leg $\ell$ has the upper hook $(a+1)\alpha+\ell$
-and the lower hook $a\alpha+\ell+1$. The conjecture says that if $c^\lambda_{\mu\nu}=1$,
-then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of $\mu$, $\nu$ and
-$\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves it for all such
-triples, assuming the same five published theorems
+**Stanley's Conjecture 8.5**
+([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)) concerns the triples
+with $c^\lambda_{\mu\nu}=1$. Draw partitions with the longest row at the bottom. A box with
+$a$ boxes to its right (its arm) and $\ell$ boxes above it (its leg) has the upper hook
+$(a+1)\alpha+\ell$ and the lower hook $a\alpha+\ell+1$. The conjecture says that if
+$c^\lambda_{\mu\nu}=1$, then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of
+$\mu$, $\nu$ and $\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves
+it for all such triples, assuming the same five published theorems
 (`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`). The proof also
-constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from
-Knutson–Tao honeycombs, which the guide calls the
-[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the lower
-hook of each box. Lean proves that the product of the chosen hooks equals
+constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from Knutson–Tao
+honeycombs, which the guide calls the
+[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the
+lower hook of each box. Lean proves that the product of the chosen hooks equals
 $g_{\mu\nu;\lambda}$. The same hook choices, with the Macdonald upper hook
 $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald coefficient
 $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
-(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture 8.5,
-which asserts only that such a product exists.
+(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture
+8.5, which asserts only that such a product exists.
 
 The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
 and of Knutson, Tao and Woodward. They are stated in Lean and admitted with `sorry`, that is,
@@ -118,9 +125,11 @@ writing, and automated formalization in Lean. GPT Astra 6.3 has been used extens
 December 2026.
 
 * GPT Astra 6.2 and Claude Opus 5.5 found the proof of
-  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). It says that the union correspondence is
-  smooth at the torus-fixed point of each triple with $c^\lambda_{\mu\nu}=1$, and the proof
-  of Conjecture 8.5 rests on it.
+  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). The
+  [union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence) is the closure of
+  the graph of the map that sends two disjoint finite subschemes of the plane to their union.
+  Statement (S) says that it is smooth at the torus-fixed point of each triple with
+  $c^\lambda_{\mu\nu}=1$, and the proof of Conjecture 8.5 rests on it.
 * AI found the proof, given in our notes, of
   [the K-theoretic form of Grojnowski's union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem) (Statement F_K),
   which expresses the Macdonald coefficient through a tangent cone. The result is Grojnowski's.
