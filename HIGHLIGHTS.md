@@ -88,12 +88,19 @@ coefficients.
 
 The arm $a$ of a box is the number of boxes to its right in its row, and the leg $\ell$ is
 the number of boxes above it in its column. The box has the upper hook $(a+1)\alpha+\ell$
-and the lower hook $a\alpha+\ell+1$. In each case that Stanley computed with $c_{T}=1$, the
-pairing was a product of hooks, one for each box of $\mu$, $\nu$ and $\lambda$, with equally
-many upper and lower hooks.
+and the lower hook $a\alpha+\ell+1$.
 
 **Conjecture 8.5** (Stanley 1989, [p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)).
-If $c_{T}=1$, then $g_{\mu\nu;\lambda}$ is such a product. Since every hook has
+If $c_{T}=1$, then
+
+```math
+g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in\lambda}h_\lambda(b),
+```
+
+where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
+$2|\lambda|$ factors are upper hooks.
+
+Stanley found this factorization in each case computed with $c_{T}=1$. Since every hook has
 nonnegative integer coefficients, Conjecture 8.5 implies Conjecture 8.3 for the triples
 with $c_{T}=1$.
 
@@ -101,8 +108,9 @@ We describe these products with **Stanley diagrams**. A Stanley diagram $D$ for 
 hook choice, U (upper) or L (lower), at each box of $\mu$, $\nu$ and $\lambda$. Its value
 $`[D]_\alpha`$ is the product of the named hooks on the boxes of $\mu$ and $\nu$ and the
 opposite hooks on the boxes of $\lambda$. Its weight $\mathrm{wt}(D)$ is the number of L
-boxes in $\mu$ and $\nu$ minus the number in $\lambda$. Conjecture 8.5 asks for a diagram of
-weight zero with $`g_{\mu\nu;\lambda}=[D]_\alpha`$ (Mickler, *The Stanley Conjecture Revisited*,
+boxes in $\mu$ and $\nu$ minus the number in $\lambda$. In these terms, Conjecture 8.5
+says that if $c_{T}=1$, then $`g_{\mu\nu;\lambda}=[D]_\alpha`$ for a Stanley diagram $D$ of
+weight zero (Mickler, *The Stanley Conjecture Revisited*,
 [arXiv:2401.01582v3, Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3);
 *Revisited* below).
 
@@ -624,13 +632,16 @@ pp. 1–2). Proposition 2.5 there gives the double Pieri formula.
 
 ### Stanley's Conjecture 8.5
 
-**Proved, up to five cited results.** For any triple with Schur coefficient one, the
-integral Jack pairing factors into one hook per box of the three diagrams. Exactly
-$|\lambda|$ hooks are upper and $|\lambda|$ are lower. The [final theorems](StanleyConj/SmoothHornFinal.lean)
-also give a single weight-zero diagram for the Jack pairing and the Macdonald coefficient. The proof is
-constructive: the honeycomb rule defines the diagram from the three partitions alone
-([the canonical Stanley diagram](#the-canonical-stanley-diagram)). This is stronger than
-Conjecture 8.5, which asserts only that such a product exists.
+**Proved, up to five cited results.** If $c_{T}=1$, then the integral Jack pairing
+$g_{\mu\nu;\lambda}$ is a product of $2|\lambda|$ hooks, one for each box of $\mu$, $\nu$ and
+$\lambda$, of which $|\lambda|$ are upper and $|\lambda|$ are lower. The same hook choices, with
+Macdonald hooks, give the Macdonald coefficient $G_{T}$
+([final theorems](StanleyConj/SmoothHornFinal.lean)).
+
+The proof is constructive. The honeycomb rule determines the hook at each box from the three
+partitions alone ([the canonical Stanley diagram](#the-canonical-stanley-diagram)). This is
+stronger than Conjecture 8.5, which does not specify the hooks.
+
 The theorems are in the namespace `UnionCorr.StanleySmooth`. Import
 `StanleyConj.SmoothHornFinal` to use them.
 
@@ -833,12 +844,10 @@ all triples. The library leaves general nonnegativity open.
 ### The canonical Stanley diagram
 
 **Proved, up to the [five cited inputs of 8.5](#stanleys-conjecture-85).**
-Conjecture 8.5 asserts that some product of hooks equals the Jack pairing. This section gives the
-product explicitly. Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$.
-The [honeycomb formula](StanleyConj/HoneycombProduct.lean#L162)
-`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula` defines a weight-zero Stanley
-diagram $D_{T}$ from the three partitions alone.
-For the integral Jack and Macdonald forms, respectively, it gives
+Let $T=(\mu,\nu;\lambda)$ have Schur coefficient $c^\lambda_{\mu\nu}=1$. The honeycomb rule
+defines a Stanley diagram $D_{T}$ of weight zero from the three partitions alone, and the
+[honeycomb formula](StanleyConj/HoneycombProduct.lean#L162)
+(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`) states that
 
 $$ \langle J_\mu J_\nu,J_\lambda\rangle_\alpha=[D_{T}]_\alpha,\qquad \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}=[D_{T}]_{q,t}. $$
 

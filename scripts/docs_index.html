@@ -29,8 +29,8 @@
     Conjecture 8.5</a>. If c = 1, the Jack pairing is a product of N upper and N lower hooks,
     one for each box of μ, ν and λ. The proof also constructs the product: the
     <a href="lean:UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula">honeycomb rule</a>
-    chooses the hook of each box from μ, ν and λ alone. This is stronger than the conjecture,
-    which asserts only that such a product exists.</li>
+    determines the hook of each box from μ, ν and λ alone. This is stronger than the conjecture,
+    which does not specify the hooks.</li>
 </ul>
 <p>The proofs of the last two assume five published theorems, two of Haiman and one each of
   Fulton, Belkale, and Knutson, Tao and Woodward. Lean states these theorems and admits them
@@ -218,8 +218,8 @@
 <section>
   <h2 id="stanley-85">Stanley 8.5 · Why should there be one hook per box?</h2>
   <p>Suppose c = 1. <a href="lean:stanley1989_conj_8_5_c1_hook_product">Conjecture 8.5</a>
-    asks for a factorization of the Jack pairing into N upper and N lower hooks,
-    one for each of the 2N boxes. We first seek the
+    says that the Jack pairing is a product of N upper and N lower hooks,
+    one for each of the 2N boxes. We first prove the
     <a href="lean:stanley_conj_8_5_macdonald_c1_common_diagram_exists">Macdonald analogue</a>.
     For a box with arm length a and leg length ℓ, the
     <a href="lean:SymFun.macUpper">upper hook</a> is
@@ -229,8 +229,9 @@
     Keeping q and t independent lets us recover the hook counts by inversion. A Stanley
     diagram of T makes a hook choice, L or U, at each box of μ, ν and λ. Its value is the product of one
     factor per box: the lower hook for L and the upper hook for U on the inputs, and the
-    opposite choice on the output. The conjecture asks only that some diagram have the pairing
-    as its value. Our proof also <a href="#canonical">constructs one</a>.</p>
+    opposite choice on the output. In these terms, the conjecture says that the
+    pairing is the value of a Stanley diagram, with N upper and N lower hooks in the product. Our proof
+    <a href="#canonical">constructs the diagram</a>.</p>
 
   <h3>Reduce the product to a smoothness statement</h3>
   <p>Why must I<sub>T</sub> lie on the union correspondence?
@@ -342,8 +343,8 @@
     with <a href="lean:UnionCorr.StanleySmooth.stanley_conj_8_5_macdonald_c1_common_diagram_exists_holds">the very same diagram</a>.</p>
 
   <h3 id="canonical">Which boxes get the lower hooks?</h3>
-  <p>The argument above shows that some diagram has the right value but does not say which.
-    We construct one from the three partitions, which is more than Conjecture 8.5 asks.
+  <p>The argument above proves that a diagram with the right value exists. The honeycomb rule
+    constructs one from the three partitions, which is stronger than Conjecture 8.5.
     Boxes with the same arm and leg have identical hook factors. The product determines
     <a href="lean:UnionCorr.StanleySmooth.canonical_arm_leg_counts">how many lower hooks</a>
     occur in each class, but exchanging equal factors can hide their positions.

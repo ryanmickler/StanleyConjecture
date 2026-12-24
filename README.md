@@ -47,23 +47,27 @@ published theorems
 (`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
 
 **Stanley's Conjecture 8.5**
-([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)) concerns the triples
-with $c^\lambda_{\mu\nu}=1$. Draw partitions with the longest row at the bottom. A box with
-$a$ boxes to its right (its arm) and $\ell$ boxes above it (its leg) has the upper hook
-$(a+1)\alpha+\ell$ and the lower hook $a\alpha+\ell+1$. The conjecture says that if
-$c^\lambda_{\mu\nu}=1$, then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of
-$\mu$, $\nu$ and $\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves
-it for all such triples, assuming the same five published theorems
-(`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`). The proof also
-constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from Knutson–Tao
-honeycombs, which the guide calls the
-[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the
-lower hook of each box. Lean proves that the product of the chosen hooks equals
-$g_{\mu\nu;\lambda}$. The same hook choices, with the Macdonald upper hook
-$1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald coefficient
-$\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
-(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture
-8.5, which asserts only that such a product exists.
+([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)). Draw partitions with
+the longest row at the bottom. A box with $a$ boxes to its right (its arm) and $\ell$ boxes
+above it (its leg) has the upper hook $(a+1)\alpha+\ell$ and the lower hook
+$a\alpha+\ell+1$. If $c^\lambda_{\mu\nu}=1$, then
+
+```math
+g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in\lambda}h_\lambda(b),
+```
+
+where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
+$2|\lambda|$ factors are upper hooks. Lean proves this for all $\mu$, $\nu$ and $\lambda$ with
+$c^\lambda_{\mu\nu}=1$, assuming the same five published theorems
+(`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`).
+
+The proof is constructive. The
+[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), built from Knutson–Tao
+honeycombs, determines from $\mu$, $\nu$ and $\lambda$ which hook to take at each box. This is
+stronger than the conjecture, which does not specify the hooks. The same hook choices, with
+the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the
+Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
+(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
 The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
 and of Knutson, Tao and Woodward. They are stated in Lean and admitted with `sorry`, that is,
