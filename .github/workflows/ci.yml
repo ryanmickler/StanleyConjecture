@@ -107,7 +107,7 @@ jobs:
       # time of writing, which add no declaration, so `Lean.ofReduceBool` is not allowed.
       # GitHub-hosted runners for public repositories have four cores and 16 GB of memory, so
       # Lake builds four modules at a time. Lower this if a build runs out of memory.
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         env:
           LEAN_NUM_THREADS: "4"
         with:
@@ -187,7 +187,7 @@ jobs:
 
       # Use the checkout's lean-toolchain. The shard needs only Elan and the
       # compiled libraries from this run, with no second build or cache restore.
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           auto-config: "false"
           use-github-cache: "false"
