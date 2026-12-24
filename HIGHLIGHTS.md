@@ -104,18 +104,20 @@ Stanley found this factorization in each case computed with $c_{T}=1$. Since eve
 nonnegative integer coefficients, Conjecture 8.5 implies Conjecture 8.3 for the triples
 with $c_{T}=1$.
 
-Conjecture 8.5 led Mickler to define Stanley diagrams and to restate Stanley's conjectures
-in terms of them (*The Stanley Conjecture Revisited*,
-[arXiv:2401.01582v3, §1.2–1.3](https://arxiv.org/pdf/2401.01582v3#page=2); *Revisited* below).
-A **Stanley diagram** $D$ for $T$ makes a hook choice, U (upper) or L (lower), at each box of
-$\mu$, $\nu$ and $\lambda$ (Definition 1.4). *Revisited* works with the coefficient
-$g^\lambda_{\mu\nu}=g_{\mu\nu;\lambda}/j_\lambda$ and puts the hooks of $\lambda$ in the
-denominator. Since $j_\lambda$ is the product of the upper and the lower hooks of all boxes of
-$\lambda$, multiplying by $j_\lambda$ replaces each hook in the denominator by the opposite
-hook in the numerator. In this guide the value $`[D]_\alpha`$ is therefore the product of the
-chosen hooks on the boxes of $\mu$ and $\nu$ and the opposite hooks on the boxes of $\lambda$.
-The weight $\mathrm{wt}(D)$ is the number of L boxes in $\mu$ and $\nu$ minus the number in
+Conjecture 8.5 prompts the following definition (Mickler, *The Stanley Conjecture Revisited*,
+[arXiv:2401.01582v3, Definition 1.4, p. 2](https://arxiv.org/pdf/2401.01582v3#page=2);
+*Revisited* below).
+
+**Definition.** A **Stanley diagram** $D$ for $T$ makes a hook choice, U (upper) or L (lower),
+at each box of $\mu$, $\nu$ and $\lambda$. Its value $`[D]_\alpha`$ is the product of the chosen
+hooks on the boxes of $\mu$ and $\nu$ and the opposite hooks on the boxes of $\lambda$. Its
+weight $\mathrm{wt}(D)$ is the number of L boxes in $\mu$ and $\nu$ minus the number in
 $\lambda$.
+
+The value takes the opposite hooks on $\lambda$ because *Revisited* works with the coefficient
+$g^\lambda_{\mu\nu}=g_{\mu\nu;\lambda}/j_\lambda$ and puts the chosen hooks of $\lambda$ in the
+denominator. The norm $j_\lambda$ is the product of the upper and the lower hooks of all boxes
+of $\lambda$, so multiplying by it leaves the opposite hooks in the numerator.
 
 **Conjecture 8.5, restated** (*Revisited*, [Conjecture 1.5, p. 3](https://arxiv.org/pdf/2401.01582v3#page=3)).
 If $c_{T}=1$, then there is a Stanley diagram $D$ of weight zero with
