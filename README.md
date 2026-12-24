@@ -119,7 +119,7 @@ Axiom Math for making them available.
 
 The ideas behind this project go back to 2021. "We" in this repository means Ryan Mickler.
 The project has made increasing use of AI since late 2025, and most of the progress since
-August 2026 has come through guided use of AI. Anthropic's Claude Opus (4.6 through 5.5)
+August 2026 has come through guided use of AI. Anthropic's Claude Opus (4.6 through 5.6)
 and OpenAI's GPT models (GPT-5 through GPT-6.3) have been used for mathematical discussion,
 writing, and automated formalization in Lean. GPT Astra 6.3 has been used extensively since
 December 2026.
