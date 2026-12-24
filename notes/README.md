@@ -86,9 +86,9 @@ output, union with a rectangle, Matveev–Wei and maximal filling) are to be wri
 
 [`hook_family/`](hook_family/). See the guide's sections on
 [Conjecture 8.3](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) and on
-[Macdonald nonnegativity](../HIGHLIGHTS.md#macdonald-nonnegativity-for-the-hook-family).
+[Macdonald nonnegativity](../HIGHLIGHTS.md#macdonald-nonnegativity-for-ν--2-1k).
 
-- [Nonnegativity for the hook family](hook_family/hook_family_nonnegativity.md): the proof
+- [Macdonald nonnegativity](hook_family/hook_family_nonnegativity.md): the proof
   of Ben Dali and D'Adderio's conjecture for $\nu=(2,1^k)$ when the Schur coefficient is at
   least two. The Macdonald coefficient is written as a sum over the lattice points of disjoint cones, each
   contributing a polynomial with nonnegative coefficients. Lean proof, with no admitted
@@ -137,7 +137,8 @@ written. Until then, see the [progress note](progress/shifted_jack_integrality.m
 - [Component ratios and the flow polytope](geometric_symmetries/component_twists/formalization.md)
   records the equivariant kernel and endpoint, the constructed grading
   on the union tangent cone and the Lean proofs of slice transport
-  and the GSG formula for Schur-supported triples with nonempty inputs.
+  and of the polytope formula for the equivariant Macdonald coefficient
+  of Schur-supported triples with nonempty inputs.
   The [hook specialization](geometric_symmetries/component_twists/formalization.md#hook-specialization)
   identifies the component kernel in every spanning-tree chart.
 - [The hook matrix cone](geometric_symmetries/hook_matrix_cone.md): the symmetry group of the

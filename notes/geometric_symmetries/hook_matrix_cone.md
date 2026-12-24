@@ -35,7 +35,7 @@ strip the first letter of the Littlewood–Richardson word is 1 and
 the second 1 can start any of the other n − 1 columns. The remaining
 letters are forced in increasing order. Outside the vertical case the
 coefficient is at most one. Thus the formula covers all triples of the
-stated hook family with C ≥ 3, including exchanges of the two inputs.
+stated family with C ≥ 3, including exchanges of the two inputs.
 
 The definitions of the GSG and GWG are those of the positivity notes,
 §58.1. Theorem 58.4(c) there already gives the Weyl group. The component

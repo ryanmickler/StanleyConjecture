@@ -39,7 +39,7 @@ tangent vectors themselves need not be fixed.
 | Why does isotropy suffice? | [`smoothAtDim_iff_tanAt_isotropic`](../../StanleyConj/SmoothTangentCriterion.lean#L204) compares the tangent dimension with the local dimension. |
 | What does a tight Horn inequality detect? | [`relativeX_not_tangent`](../../StanleyConj/SmoothHornTangent.lean#L122) tests the infinitesimal translations in §1. |
 | Why is there a detecting inequality for nonempty inputs? | [`obstruction_or_transpose`](../../StanleyConj/SmoothHornDetection.lean#L159) uses the [flag argument](#flag-proof-of-lemma-3-used-in-lean) in §2. |
-| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../../StanleyConj/SmoothHornSeparation.lean#L84) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
+| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../../StanleyConj/SmoothHornSeparation.lean#L161) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
 | How does the proof reduce the output size? | [`fixed_decomposition`](../../StanleyConj/SmoothHornFixedDecomposition.lean#L105) gives either [translation to the origin](../../StanleyConj/SmoothHornMove.lean#L442) or [two smaller factors](../../StanleyConj/SmoothHornEtale.lean#L156). |
 | Why do both factors have multiplicity one? | [`of_split`](../../StanleyConj/SmoothHornInduction.lean#L86) uses positivity, the row-union inequality and integrality. |
 
@@ -53,7 +53,7 @@ Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y
 
 $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 
-This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L146).
+This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L145).
 Off the union the Macdonald coefficient vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)
@@ -413,7 +413,7 @@ Only step 1 invokes the induction hypothesis. In particular, passing
 from the monomial point to a split point of the same size in step 2
 does not require another induction. This proves (S). ∎
 
-**From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L55)
+**From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L54)
 uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald coefficient.
 The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L258) then gives
 [both clauses of Conjecture 8.5](../../StanleyConj/Conjectures.lean#L84).

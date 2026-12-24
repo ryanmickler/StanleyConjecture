@@ -127,8 +127,8 @@ December 2026.
 * The explicit product for Conjecture 8.5
   ([the canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram)) was found
   together with AI, after we suggested Knutson–Tao honeycombs.
-* AI found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$, building
-  on the work we had done together with AI.
+* GPT Astra 6.2 found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$,
+  building on the work we had done together with AI.
 
 ## Citing
 

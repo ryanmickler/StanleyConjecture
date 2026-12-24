@@ -386,7 +386,7 @@ the following upper and lower counts in this class,
 $$ n_{U}=N-\dim W_u,\qquad n_{L}=N-\dim W_v,\qquad n_{U}+n_{L}=N. $$
 
 Indeed the Lagrangian identity gives $\dim W_u+\dim W_v=N$.
-The [tangent multiplicity theorem](../../StanleyConj/SmoothOneHook.lean#L912)
+The [tangent multiplicity theorem](../../StanleyConj/SmoothOneHook.lean#L812)
 and the [lower count formula](../../StanleyConj/HoneycombTangent.lean#L68)
 give $n_{L}=\dim W_u$. The [canonical counts theorem](../../StanleyConj/SmoothArmLeg.lean#L268)
 allows **any** assignment with those counts. Here and throughout

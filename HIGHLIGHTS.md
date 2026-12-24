@@ -216,15 +216,15 @@ invariant of the correspondence at the torus-fixed point of its triple
 ([the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem)). With
 the union correspondence these examples became instances of one construction, described
 next. Up to a factor of affine space, its tangent cone at $T_\star$ is the cone over
-Gr(3,6), and its tangent cones for $\nu=(2,1^k)$ are the matrix varieties. We conjecture that KTT factorization also has a
-geometric form there (GKTT, stated in [the next section](#the-geometry-the-union-correspondence)),
-which is open.
+Gr(3,6), and its tangent cones for $\nu=(2,1^k)$ are the matrix varieties. We conjecture
+that KTT factorization also has a geometric form there (GKTT, stated in
+[the next section](#the-geometry-the-union-correspondence)), which is open.
 
 **The flow polytope.** On 12 and 13 December 2026, the lattice-point kernel that Mickler's
 manuscript uses for ν = (2,1^k) led to a polytope for every triple. A signed sum over its
 lattice points gives every Macdonald coefficient, and up to a monomial the same sum is the
-K-polynomial of the tangent cone. So the polytope gives a combinatorial route to the geometry of the union correspondence
-([the flow polytope of a triple](#the-flow-polytope-of-a-triple)).
+K-polynomial of the tangent cone. So the polytope gives a combinatorial route to the
+geometry of the union correspondence ([the flow polytope of a triple](#the-flow-polytope-of-a-triple)).
 
 ## The geometry: the union correspondence
 
@@ -369,7 +369,7 @@ compares the two and lists the searches of the literature.
    $`K^\vee_{T}/E_\lambda`$. In $`\iota(\delta_\mu)\iota(\delta_\nu)`$ it is $`n_\mu n_\nu`$ times the
    coefficient of $`J_\lambda`$ in $`J_\mu J_\nu`$. Lean proves that the two agree at every
    triple with $`|\mu|+|\nu|=|\lambda|`$
-   ([`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean#L46)). By
+   ([`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean#L49)). By
    Proposition C.2 of the union note, this equality is equivalent to Claim K
    together with the vanishing off $`𝔏`$, and it implies multiplicativity.
 2. **Empty inputs.** If an input is empty, $`𝔏`$ is a diagonal and both coefficients
@@ -420,8 +420,8 @@ and the [affine calculations](notes/grojnowski_union/affine_calculations.md) giv
 | --- | --- | --- |
 | The alternating Tor trace equals $`K^\vee_{T}`$ (step 5) | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean) | Haiman, Theorem 1 |
 | Equality of the two coefficients of step 1 | [`UnionCorr.coefK_eq_shiftedLR`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
-| Claim K at every triple with $`\lvert\mu\rvert+\lvert\nu\rvert=\lvert\lambda\rvert`$, on or off the correspondence | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean#L57) | Haiman, Theorems 1 and 2 |
-| Claim K at triples on the correspondence | [`UnionCorr.unionMac`](StanleyConj/UnionFKTheorem.lean#L67) | Haiman, Theorems 1 and 2 |
+| Claim K at every triple with $`\lvert\mu\rvert+\lvert\nu\rvert=\lvert\lambda\rvert`$, on or off the correspondence | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean#L60) | Haiman, Theorems 1 and 2 |
+| Claim K at triples on the correspondence | [`UnionCorr.unionMac`](StanleyConj/UnionFKTheorem.lean#L70) | Haiman, Theorems 1 and 2 |
 | Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean#L96) | Haiman, Theorems 1 and 2 |
 | Multiplicativity | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) | Haiman, Theorems 1 and 2 |
 
@@ -521,16 +521,17 @@ invariance of the full Jack coefficient ([`S6WeylInvariance.lean`](StanleyConj/S
 ### Conjecture 8.3 for `ν = (2, 1^k)`
 
 **Proved without admissions.** For every `μ`, `λ` and `k ≥ 0`, the integral pairing
-`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`.
+`⟨J_μ J_{(2,1^k)}, J_λ⟩_α` is a polynomial in `α` with coefficients in `ℕ`. We call the
+triples with input $\nu=(2,1^k)$ the L family.
 When $\lambda/\mu$ is a vertical strip in $n$ columns, the Littlewood–Richardson coefficient
 is $c_{T}=n-1$, and otherwise $c_{T}\le 1$ (see [the hook matrix cone](notes/geometric_symmetries/hook_matrix_cone.md)).
-The family therefore contains triples with every positive value of $c_{T}$, for example
+The L family therefore contains triples with every positive value of $c_{T}$, for example
 $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and $\lambda=(n,\dots,1)$ with $c_{T}=n-1$. To our
 knowledge, it is the first infinite family of triples with $c_{T}>1$ for which Conjecture 8.3
 has been proved.
 The [theorem](StanleyConj/Hook21Combined.lean#L42)
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`
-uses the [Macdonald proof](#macdonald-nonnegativity-for-the-hook-family) only for vertical
+uses the [Macdonald proof](#macdonald-nonnegativity-for-ν--2-1k) only for vertical
 strips in at least three columns, where $c_{T}\ge 2$. There the Macdonald proof shows that
 the normalized Macdonald coefficient lies in $ℕ[\alpha,\gamma]$. Its constant term in
 $\gamma$ is the integral Jack pairing, which therefore has nonnegative integer coefficients
@@ -943,7 +944,7 @@ rule has a written proof and no Lean proof.
 [Offline explorer](notes/stanley_8_5/canonical_diagram/explorer.html) ·
 [Proof and scope of the Lean formalization](notes/stanley_8_5/canonical_diagram/proof_guide.md)
 
-### Macdonald nonnegativity for the hook family
+### Macdonald nonnegativity for `ν = (2, 1^k)`
 
 **Proved, up to five cited results.** For every $\mu$, $\lambda$ and $k\ge 0$, the
 normalized Macdonald coefficient with input $\nu=(2,1^k)$ is a polynomial with nonnegative
@@ -952,7 +953,8 @@ integer coefficients in $\alpha$ and $\gamma$. This is Ben Dali and D'Adderio's 
 [family theorem](StanleyConj/Hook21BddTarget.lean#L77)
 `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`
 covers all outputs, and its [input exchange](StanleyConj/Hook21BddTarget.lean#L83) lets
-either input be $(2,1^k)$.
+either input be $(2,1^k)$. Mickler found the form of $G_{T}$ for this family, and
+GPT Astra 6.2 found the proof of nonnegativity.
 
 The normalization divides the Macdonald coefficient by $(1-t)^{2N}$, where $N=|\lambda|$. For integers
 $a,b\ge 0$, not both zero,
@@ -1063,9 +1065,9 @@ connects the Macdonald difference operators with the geometry of
                              ambient theorem
 ```
 
-**How the polytope was found.** It grew out of the hook family. Mickler's manuscript
+**How the polytope was found.** It grew out of the L family, ν = (2,1^k). Mickler's manuscript
 *Macdonald Littlewood–Richardson coefficients via congruences*
-(`hidden_structure_2/wall_factorization.tex`) studies the family ν = (2,1^k) with a kernel
+(`hidden_structure_2/wall_factorization.tex`) studies this family with a kernel
 summed over the lattice points of a cone over a product of two simplices
 ([below](#the-hook-flow-polytope)). On 12 December 2026 we extended this kernel to every triple
 on the same cone, with capacity s at each of the n² boxes that index the generators of the
@@ -1694,7 +1696,7 @@ the given partition. See [JackRodrigues.lean](StanleyConj/JackRodrigues.lean).
 Coefficientwise nonnegativity of the pairing is the additional claim in Stanley's
 Conjecture 8.3. The Ben Dali–D'Adderio conjecture asks for nonnegative integer
 coefficients of the normalized Macdonald coefficient. For arbitrary inputs Lean proves
-polynomiality over `ℚ`. For [the hook family](#macdonald-nonnegativity-for-the-hook-family)
+polynomiality over `ℚ`. For [the L family](#macdonald-nonnegativity-for-ν--2-1k)
 Lean also proves the nonnegative integer coefficients. See
 [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35) and
 [Ben Dali–D'Adderio, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2).
@@ -2021,7 +2023,7 @@ uses the selected independent coordinates and the rank of the linearized
 commutator. Thus `MacdonaldFlow.Component.exists_sliceTransport` gives a
 grading with transport for every Schur-supported triple. For nonempty
 inputs, [`MacdonaldFlow.Component.exists_component_polytope_sum`](StanleyConj/MacdonaldFlowSliceTransport.lean)
-proves the GSG formula for that grading and every Macdonald family.
+proves the formula for that grading and every Macdonald family.
 The construction uses the cited nested-pair irreducibility theorem of
 Gangopadhyay, Rasul and Sebastian through the window theorem.
 The physical specialization
@@ -2058,12 +2060,14 @@ $`\mathrm{core}(T)=(\delta_C,(2,1^{C-1});\delta_{C+1})`$ with C = n − 1. The
 equivariant coefficient of the core replaces the observer factor and the K-polynomial.
 The note derives the formula from `kMacLink` and a torus action on the tangent cone of the
 core. The action needs the plane weights of the linear equations of the tangent space of
-the core, which Corollary 6.3 (ii) of our union correspondence note proves for every C from
-its staircase theorem. Lean states the description of the tangent cone of the core that the
-derivation uses as `UnionCorr.Zeta.IsCoreGrading` and proves the core formula from it
-([`UnionCorr.Zeta.coreFormula`](StanleyConj/Hook21CoreFormula.lean)). `IsCoreGrading` describes
-tangent coordinates of the core with a grading by the torus of $Y_n$ and the plane torus, for
-which the K-polynomial of the cone is the Euler product of the linear equations times
+the core. Corollary 6.3 (ii) of our union correspondence note derives them for every C from
+its staircase theorem. Lean does not use that theorem and derives them from a balance of
+characters (`UnionCorr.Zeta.Balance.charBalance`). Lean states the description of the tangent
+cone of the core that the derivation uses as `UnionCorr.Zeta.IsCoreGrading` and proves the core
+formula from it ([`UnionCorr.Zeta.coreFormula`](StanleyConj/Hook21CoreFormula.lean)).
+`IsCoreGrading` describes tangent coordinates of the core with a grading by the torus of $Y_n$
+and the plane torus, for which the K-polynomial of the cone is the Euler product of the linear
+equations times
 $`\mathcal K(\mathrm{TC}_0Y_n)`$. Under it Lean also proves
 
 ```math
@@ -2093,7 +2097,7 @@ $`G_T/(F_T\,O_T)`$ is a signed monomial times a sum of products
 $`q^at^b\prod_m(q^{a_m}t^{b_m}-1)`$ with exponents in ℕ and no factor with
 $`(a_m,b_m)=(0,0)`$. It uses the same three admitted inputs as `kMacLink`. Macdonald
 nonnegativity for these triples is already proved without admissions by the algebraic route of
-[Macdonald nonnegativity for the hook family](#macdonald-nonnegativity-for-the-hook-family).
+[Macdonald nonnegativity for `ν = (2, 1^k)`](#macdonald-nonnegativity-for-ν--2-1k).
 The specialization theorem gives a second route, conditional on `Geo.KWindowNonneg n`, in
 which the expansions at all triples with n strip columns come from one expansion of
 $\mathcal K(\mathcal P_n)$.
@@ -2279,7 +2283,7 @@ class of generic weights with the same initial ideal of the cone
 | Evaluation at chambers and transport by the Weyl symmetry group | [`GenStanleyChambers.lean`](StanleyConj/GenStanleyChambers.lean) proves that the Weyl symmetry group reindexes the `K`-polynomial of the initial ideal in the grading of the frame torus. After specialization to a coarser grading that contains the scalings, every chamber gives the same `K`-polynomial. [`UnionMacWeyl.lean`](StanleyConj/UnionMacWeyl.lean) identifies that `K`-polynomial with the normalized Macdonald coefficient, assuming Claim K and the comparison with the relative cone. No Stanley expansion is needed. |
 | Schur normalization of Stanley sums (Mickler, Proposition 2.13 of `wall_factorization_2.tex`) | [`MacStanleySchur.lean`](StanleyConj/MacStanleySchur.lean) sets `t = s² q` and takes the constant term in `q`. The two weight-shifted Laurent sums of an inversion-symmetric representing sum both equal the Schur LR coefficient. Differentiation at `s = 1` gives the weight-zero condition for every Stanley sum that represents the pairing. |
 | The exterior factor of the window germ theorem | [`WindowMac.lean`](StanleyConj/WindowMac.lean) proves that, given the window germ theorem for tangent cones and Claim K, the normalized Macdonald coefficient is a ratio of the Euler factors of the two ambient weight sets of that theorem. The ratio includes the character of the shift of rows after empty rows are deleted. Common factors are cancelled in the grading refined by the total degree, before evaluation. The theorem needs that no weight of the remaining denominator restricts to the trivial character of the two-dimensional torus. Lean proves the window germ theorem for tangent cones with one admitted result for [nested pairs in charts](StanleyConj/WGANested.lean), and proves Claim K from the K-theoretic Grojnowski union theorem. [`WindowDEval.lean`](StanleyConj/WindowDEval.lean) also proves three identities of §65 of our positivity notes for the hook factors of windowing as identities of rational functions in ε₁ and ε₂: invariance under translation, the case of a connected strip, and Proposition 65.2 of the notes. |
-| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the congruences for the ordinary Macdonald coefficient from the shifted congruences of *Congruences* by taking top homogeneous parts. Under Claim K it gives the corresponding congruences for the relative cone `K`-polynomials. The geometric route instead assumes that the cone classes are the restrictions to the projective line of the pivot ([`wallConeK_pivot_of_edge`](StanleyConj/UnionMacWalls.lean#L303)). On paper this follows from the edge lemma for that line and the restrictions of the class of the structure sheaf of the union to the fixed points (union note, appendix on the pivot congruences). Lean computes these restrictions at matching triples with nonempty inputs as alternating Tor characters ([`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean#L123), given Haiman's Theorem 1). No published proof of this K-theoretic restriction at these points was found. The specialization and the determinant correction are proved. The extension to higher cyclotomic factors assumes a geometric congruence for the fixed components. The four wall identities for the `K`-polynomials of the two lattice varieties of the hook family (positivity notes, Proposition 17.3) are separate identities of the cone model ([`GeoKWalls.lean`](StanleyConj/GeoKWalls.lean)). |
+| Pivot congruences | [`UnionMacWalls.lean`](StanleyConj/UnionMacWalls.lean) derives the congruences for the ordinary Macdonald coefficient from the shifted congruences of *Congruences* by taking top homogeneous parts. Under Claim K it gives the corresponding congruences for the relative cone `K`-polynomials. The geometric route instead assumes that the cone classes are the restrictions to the projective line of the pivot ([`wallConeK_pivot_of_edge`](StanleyConj/UnionMacWalls.lean#L303)). On paper this follows from the edge lemma for that line and the restrictions of the class of the structure sheaf of the union to the fixed points (union note, appendix on the pivot congruences). Lean computes these restrictions at matching triples with nonempty inputs as alternating Tor characters ([`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](StanleyConj/UnionFKJetComparison.lean#L123), given Haiman's Theorem 1). No published proof of this K-theoretic restriction at these points was found. The specialization and the determinant correction are proved. The extension to higher cyclotomic factors assumes a geometric congruence for the fixed components. The four wall identities for the `K`-polynomials of the two lattice varieties of the L family (positivity notes, Proposition 17.3) are separate identities of the cone model ([`GeoKWalls.lean`](StanleyConj/GeoKWalls.lean)). |
 | Obstruction to expansions in the frame torus | [`MacStanleySums.lean`](StanleyConj/MacStanleySums.lean) proves that, after a monomial shift, an expansion with one hook per box in the characters of the frame torus allows only two consecutive exponents of each box character. Three distinct exponents, or two exponents that differ by at least two, rule out such an expansion. Exact computations find these obstructions in the representative chambers of the five orbits with edges for C = 2 ([below](#stanley-sums-of-chambers)) and in the 250 representatives of a chamber walk for ((3,2,1),(2,2);(4,3,2,1)). The computations of exponents are not Lean proofs about those initial ideals. |
 
 The Jack dimension criterion
@@ -2425,8 +2429,8 @@ last column.
 
 | Conjecture | Lean proposition | Proved cases |
 | --- | --- | --- |
-| [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35), for all triples | [`stanley1989_conj_8_3_nonnegativity`](StanleyConj/Conjectures.lean#L75) | [The hook family](#conjecture-83-for-ν--2-1k) |
-| [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [The hook family](#macdonald-nonnegativity-for-the-hook-family) and [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
+| [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35), for all triples | [`stanley1989_conj_8_3_nonnegativity`](StanleyConj/Conjectures.lean#L75) | [`ν = (2, 1^k)`](#conjecture-83-for-ν--2-1k) |
+| [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [`ν = (2, 1^k)`](#macdonald-nonnegativity-for-ν--2-1k) and [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
 | [Mickler, *The Stanley conjecture revisited*, v3, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [Conditional diagram expansions](#jack-stanley-sums) |
 | [Mickler, *Hidden Structure*, v1, Conjecture 1.7, (11)](https://arxiv.org/pdf/2605.10608v1#page=4) | [`MacStanleySums.C2.MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean#L138) | [The base triple](#micklers-26-term-petersen-sum) |
 
@@ -2472,11 +2476,14 @@ result with a translation of ours; they are marked below.
 | Conjecture 8.3 for $\nu=(2,1^k)$ | none |
 | Conjecture 8.5, the diagram $D_{T}$, and Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
 | The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1; Lassalle, [arXiv:math/0703487v2](https://arxiv.org/abs/math/0703487v2), §3 |
+| Laurent integrality of shifted Jack coefficients, by interpolation | Lassalle, as above. Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
+| Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Knutson and Miller, [arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3), Theorems D and 1.7.1. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
+| None: stated in [`GenKTT.lean`](StanleyConj/GenKTT.lean#L196) and used in no proof | King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4 |
 
 Of the 16 declarations, 13 are external results and three include arguments from our notes.
-These three concern [nested pairs in charts](StanleyConj/WGANested.lean), the
+These three are the theorem on [nested pairs in charts](StanleyConj/WGANested.lean) and the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean).
 The report classifies every admission. None is wholly our own.
 CI publishes the generated `sorry-report/SORRIES.md` and
