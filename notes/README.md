@@ -77,10 +77,24 @@ See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 - [Figures](stanley_8_5/canonical_diagram/figures/): the TeX source and the exported SVG
   files.
 
-Notes on the cases of 8.5 formalized before the general proof (the Pieri case, rectangular
-output, union with a rectangle, Matveev–Wei and maximal filling) are to be written in
-`stanley_8_5/cases/`. Until then, see the guide and the progress notes on
-[Cai–Jing](progress/cai_jing.md) and [rectangular unions](progress/rectangular_union.md).
+### Cases proved before the general theorem
+
+- [Rectangular output and unions with a rectangle](stanley_8_5/cases/rectangles.md): the
+  theorems of Cai and Jing and of Alexandersson and Mickler, with an example. Lean proof, with
+  no admitted results.
+
+Notes on the Pieri case, Matveev–Wei and maximal filling are to be written in
+`stanley_8_5/cases/`.
+
+## Stanley sums at the Petersen triple
+
+[`stanley_sums/`](stanley_sums/). See the
+[guide's section](../HIGHLIGHTS.md#micklers-26-term-petersen-sum).
+
+- [The Petersen triple](stanley_sums/petersen_triple.md): Mickler's 26-term Stanley sum for
+  ((2,1),(2,1);(3,2,1)), its two seven-parameter families of windows, and a pivot congruence.
+  Lean proof of the sum and of the congruence, with no admitted results. The conjecture for
+  the windows is open in Lean.
 
 ## Conjecture 8.3 and Ben Dali–D'Adderio for ν = (2, 1^k)
 
@@ -117,10 +131,23 @@ output, union with a rectangle, Matveev–Wei and maximal filling) are to be wri
 A note on the integer strengthening of Alexandersson and Féray, Proposition 2, is to be
 written. Until then, see the [progress note](progress/shifted_jack_integrality.md).
 
+## Polynomiality
+
+- [Polynomiality for all triples](polynomiality/polynomiality.md): the Jack pairing and the
+  Macdonald coefficient have integer coefficients, and the normalized Macdonald coefficient is
+  a polynomial. The note also covers the integrality theorems of Lapointe and Vinet and of Knop
+  and Sahi. Lean proof, with no admitted results. See the
+  [guide's section](../HIGHLIGHTS.md#polynomiality-for-all-triples).
+
 ## Geometric symmetries
 
 [`geometric_symmetries/`](geometric_symmetries/). See the
 [guide's section](../HIGHLIGHTS.md#geometric-symmetries).
+
+- [Weyl symmetry](geometric_symmetries/weyl_symmetry.md): the definitions of the symmetry
+  groups, the groups computed for three kinds of cone, the invariance of the multidegree and the
+  K-polynomial, and the results that pass from Jack to Macdonald. Lean proofs; tables state the
+  scope and the hypotheses.
 
 - [The equivariant Macdonald coefficient](geometric_symmetries/equivariant_macdonald.md)
   gives the full stabilizer class as an alternating sum of Koszul Tor groups,

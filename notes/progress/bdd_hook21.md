@@ -28,7 +28,7 @@ diagram and a three-column count. The two-plane calculation explains
 why multidegree additivity alone cannot establish the higher signs.
 The independent Jack proof uses five admissions, all at higher
 multiplicity: two external results and three with local arguments.
-The [source list](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)
+The [source list](../hook_family/examples.md#published-inputs-of-the-independent-jack-proof)
 identifies all five. The [combined proof](hook_proof_and_00ts.md) uses none.
 The general specialization theorem
 `SymFun.bddPair_polynomial_with_jack_specialization` uses no admissions.

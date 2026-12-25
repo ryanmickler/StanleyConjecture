@@ -78,17 +78,18 @@ axioms of its own.
 
 ## Building
 
-Install Lean 4 with [`elan` and
-`lake`](https://leanprover-community.github.io/get_started.html). The library uses Lean
-`v4.34.0-rc2` and the [Mathlib
-revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
-pinned by [Axiom Math's
-Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
-It imports Stacks modules for the [commutative algebra of the
-charts](HIGHLIGHTS.md#commutative-algebra-of-the-charts), and [Axiom Math's
-EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
-for [Schur coefficients and Littlewood–Richardson
-tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
+Install Lean 4 with
+[`elan` and `lake`](https://leanprover-community.github.io/get_started.html). The library
+uses Lean `v4.34.0-rc2` and the
+[Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
+pinned by
+[Axiom Math's Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+It imports Stacks modules for the
+[commutative algebra of the charts](notes/grojnowski_union/affine_calculations.md#commutative-algebra-from-the-stacks-project),
+and
+[Axiom Math's EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
+for
+[Schur coefficients and Littlewood–Richardson tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
 [`lake-manifest.json`](lake-manifest.json) records the exact revisions.
 
 ```bash

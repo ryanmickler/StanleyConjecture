@@ -430,6 +430,83 @@ $$ K(Y_n)=K(M)+e^{-2h_p}K(L_1)+\left(e^{-h_p}+e^{\beta-h_p}\right)K(L_2). $$
 
 This deduction requires no formula for the individual numerator of M.
 
+## 6. The lattice of boxes
+
+Let n = C + 1. An n × n lattice that indexes the coordinates of the matrix variety is a
+rearrangement of boxes of the triple. Mickler's *Macdonald Littlewood–Richardson
+coefficients via congruences* (`wall_factorization_2.tex`, 7 December 2026, Lemma 2.18 and
+Definition 2.21) constructs it, starting from the staircase triple
+
+```math
+(\delta_C,(2,1^{C-1});\delta_{C+1}),\qquad \delta_r:=(r,r-1,\dots,1),
+```
+
+whose Littlewood–Richardson coefficient is C. For C = 2 it is $T_\star$.
+
+![The staircase triple with C = 3, its boxes labelled, and the 4 by 4 lattice of its boxes](../../docs/hook-lattice.svg)
+
+The figure shows C = 3, with the boxes labelled as in Lemma 2.18 of the manuscript. The
+lattice has the box $b_0$ of the second input in the top-left corner, the boxes $c_{ij}$
+with $i\ge 1$ of the output on and below the diagonal, and the boxes $a_{ji}$ of the first input above the
+diagonal, where they are written $\bar a_{ji}$. The four grey boxes are not in the lattice.
+The box $p$ is the pivot.
+
+This lattice, and the matrix of the Macdonald monomials of its boxes defined below, which
+has tropical rank one, led us to the matrix variety form of the union correspondence for
+these triples ([How the geometry was found](../../HIGHLIGHTS.md#how-the-geometry-was-found)).
+
+For a box with arm $a$ and leg $\ell$ write $M:=q^{a+1}t^\ell$. The upper Macdonald hook of the
+box is $1-M$ and its lower hook is $1-tM/q$. Each lattice box $(i,j)$ has a monomial
+$M_{ij}$. On and below the diagonal $M_{ij}$ is the monomial $M$ of the box, so that its
+upper hook is $1-M_{ij}$. Above the diagonal the lower hook of $a_{ji}$ is $1-M_{ij}^{-1}$.
+For the staircase triple $M_{ij}=q^{i-j+1}t^{i-j}$.
+
+For any triple of the family, Lemma 2.18 of the manuscript names the corresponding boxes.
+Count the rows and columns of a diagram from one, and number the columns of the strip λ/μ
+from the left starting at zero. Let column $j$ of the strip be column $\gamma_j$ of the
+diagram, with boxes in rows $\tau_j$ to $\varrho_j$. Proposition 2.24 of the manuscript
+proves that
+
+```math
+M_{ij}=\zeta^{\mathrm r}_i\,\zeta^{\mathrm c}_j,\qquad \zeta^{\mathrm r}_i:=q^{\gamma_i}t^{-\tau_i},\qquad \zeta^{\mathrm c}_j:=q^{1-\gamma_j}t^{\varrho_j}.
+```
+
+The exponents of the $M_{ij}$ therefore form a matrix of tropical rank one, and the hooks
+of the $n^2$ lattice boxes depend on $2n-1$ parameters (Proposition 2.25). Lean proves
+these expressions for the hooks for every vertical strip in n columns
+([`UnionCorr.Hook21Mac.lower_triangle` and `upper_triangle`](../../StanleyConj/Hook21BddSquare.lean)).
+In place of $b_0$ it uses the bottom box of the first strip column of the output, which has
+the same monomial. The row and column characters $`\zeta^{\mathrm r}_i`$ and
+$`\zeta^{\mathrm c}_j`$ are the zeta characters. In the indexing of the report on zeta
+characters cited above, the torus of the triple acts on the entry in row i and column j of
+the matrix A of §1 with the weight of $`M_{ij}`$ (Theorem 3.1 and Corollary 3.2 of
+the report).
+
+**Wall factorization.** Mickler found this lattice in work on the family $\nu=(2,1^k)$ from
+March to August 2026. The draft *Macdonald Littlewood–Richardson coefficients via
+subdivision algebra* (`macd.tex`, 2 August 2026) arranges the boxes of the staircase triple
+in the lattice and records that the exponents of the $`M_{ij}`$ form a matrix of tropical rank
+one. It proposes a formula for the core of the triple, the factor of the Macdonald coefficient that
+remains after the exterior and observer factors are removed. For Jack polynomials the core
+is $P_C$. The formula is built from the subdivision algebra of Mészáros (*Root polytopes,
+triangulations, and the subdivision algebra* I and II, Trans. Amer. Math. Soc. 363 (2011)).
+The manuscript *Wall factorization from a fractional subdivision* (`wall_factorization.tex`,
+14 August 2026) conjectures that for every triple of the family the core is, up to a
+monomial unit, a product of hooks on each of the $n^2$ lattice walls $`M_{ij}=1`$ and on the
+wall where the lower hook of the pivot box $p$ vanishes. It derives this factorization at
+each wall where the pivoted triple has Schur coefficient one and the hooks of its Jack
+diagram match those of a diagram of the triple, box by box, modulo the hook that vanishes on
+the wall. The derivation assumes
+[Mickler's pivot congruences](../../HIGHLIGHTS.md#pivot-congruences) and the Macdonald
+form of Conjecture 8.5 for the pivoted triple. Lean now proves the pivot congruences, and
+the Macdonald form of Conjecture 8.5 up to its five cited results. The manuscript constructs
+a lattice factor in the variables $`x_{ij}=\eta M_{ij}/(1-M_{ij})`$, with $\eta=1-t/q$, and
+checks by computer that it has the required wall factorization at every lattice wall for
+n = 3, …, 6. The December version proves this (`wall_factorization_2.tex`, Theorem 5.1,
+using the triangulations of Theorem 4.18). *Hidden Structure* had treated $T_\star$ through
+all ten of its boxes, in the Petersen model. The lattice gives a description that is the
+same for every C.
+
 ## Reproduction and provenance
 
 The proof is uniform in n. As independent checks, run from the
