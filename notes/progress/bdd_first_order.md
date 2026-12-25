@@ -13,7 +13,7 @@ It tests the constraints alone. The actual hook theorem gives all
 orders.
 
 This branch owns the guide correction, its link in the
-[highlights](../../HIGHLIGHTS.md#six-hooks-and-the-jack-limit),
+highlights (now the [six-hook example](../hook_family/examples.md#six-hooks-and-four-coefficients)),
 the [example check](../../scripts/check_bdd_hook_comparison.py)
 and four docstrings in `BddPairPolynomial`, `BddNonneg`,
 `Hook21Target` and `Hook21BddTarget`. Comparing against the base
@@ -39,7 +39,7 @@ existing [proof status](../hook_family/examples.md#proof-status-and-reading-orde
 The higher-multiplicity BDD theorem uses no admissions. The full
 hook proof uses [five external inputs](bdd_hook21.md#proof-dependencies-and-checks).
 The independent Jack theorem uses [five admissions, two external
-results and three with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+results and three with local arguments](../hook_family/examples.md#published-inputs-of-the-independent-jack-proof).
 No hypotheses, admissions or imports changed.
 
 The next step is review of the written deduction. The general

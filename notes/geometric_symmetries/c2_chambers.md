@@ -10,9 +10,18 @@ the Weyl symmetry group reaches from six recorded representatives. By the comput
 classification of Section 1 they are all the chambers, but Lean states that classification
 as propositions and does not prove it. The rule has no written proof and no Lean statement.
 
-The guide's section [Stanley sums of chambers](../../HIGHLIGHTS.md#stanley-sums-of-chambers)
-defines frames, generic weights, chambers and Stanley expansions. It also shows the two
-figures drawn from these data.
+**Definitions.** A frame pairs the coordinates of a cone, two for each box, and marks one
+coordinate of each pair as upper.
+A weight on the coordinates is a frame weight when the two coordinates of each
+box have weights with the same sum. It is generic when the initial ideal of the cone for
+this weight is stable under the frame torus. A chamber is a class of generic weights with
+the same initial ideal. A Stanley expansion of a chamber writes the cycle of its initial
+ideal as a sum of the coordinate subspaces of Stanley diagrams with nonnegative
+multiplicities. The [Weyl symmetry group](weyl_symmetry.md#the-symmetry-groups) acts on chambers and sends
+a Stanley expansion of a chamber to a Stanley expansion of the transformed chamber. It sends
+the diagrams of largest multiplicity to those of the transformed chamber. A chamber has an
+attracting diagram when one diagram has strictly the largest multiplicity. A chamber with
+tied maxima has none.
 
 ## 1. The chambers
 
@@ -114,8 +123,11 @@ $P_\Gamma$ has 15 edges, and the rule has $26+e$ transversals:
 This agrees with item 3 of Section 1. The multiplicities sum to 42, the degree of
 Gr(3,6). When $\Gamma$ has no edge, the rule gives a 26-term expansion: $X$ with
 multiplicity 7, one term with multiplicity 2 for each box and one term with multiplicity 1
-for each edge of the Petersen graph. The guide compares it with
-[Mickler's 26-term Petersen sum](../../HIGHLIGHTS.md#micklers-26-term-petersen-sum).
+for each edge of the Petersen graph. In
+[Mickler's 26-term Petersen sum](../stanley_sums/petersen_triple.md) the vertices of the graph are
+his ten flips, one of which changes three boxes of the triple. Lean matches the two tables of 26
+terms after an explicit symmetry
+([`S6DirectStanleySum.lean`](../../StanleyConj/S6DirectStanleySum.lean)).
 
 ## 4. Walls
 
@@ -148,6 +160,13 @@ second type is as follows.
 | star with four edges | star with three edges | 4 | |
 | star with four edges | star with four edges | | 1 |
 
+The figure shows the graph $\Gamma$ of each type and, next to it, the number of chambers of
+that type. A solid line stands for walls $x_a+x_b=0$ and a dashed line for walls
+$\lvert x_i\rvert=\lvert x_j\rvert$. The number at each end of a line is the number of walls of
+one chamber of the type at that end.
+
+![The six types of chambers for C = 2, ordered by the number of edges of their graphs, with the walls between them](../../docs/chamber-types.svg)
+
 For each pair of types, the number of chambers of the first type times the walls from it
 equals the number of chambers of the second type times the walls back.
 
@@ -163,6 +182,13 @@ It has ten terms, its multiplicities sum to zero, and each of its transversals a
 $X$ outside the four boxes $g$ and $N(g)$. For the recorded representatives, Lean proves that
 the two tables differ by a formula on these four boxes
 ([`UnionCorr.FrameSums.C2.petersenWall_table_difference`](../../StanleyConj/S6StanleyChamberWall.lean)).
+
+![Two copies of the Petersen graph on the ten boxes. In the second the box 24 is filled, its three edges are dashed and the triangle on its neighbours is thick.](../../docs/chamber-wall.svg)
+
+The figure shows the representative with $i=3$, where the labels are pairs from
+$`\{1,2,4,5,6\}`$. At the left is the graph $P_\Gamma$ for the chamber with no edge, which is the
+Petersen graph. At the right is $P_\Gamma$ for the neighbouring chamber across the wall of the
+box $g=24$: the three edges at 24 are replaced by the triangle on $`N(g)=\{15,16,56\}`$.
 
 ## 5. Verification
 
@@ -212,3 +238,37 @@ Both checks ran on 14 December 2026 and passed.
 - **Computed, not proved.** These 912 chambers are all the chambers (items 2 and 4 of
   Section 1, `C2Chambers` and `C2StanleySums`).
 - **Not done.** A written proof of the rule and a Lean statement of it.
+
+## 7. Lean results on chambers and exact checks
+
+| Result | Status |
+|---|---|
+| Action of the Weyl symmetry group on chambers, and equivariance of the diagrams of largest multiplicity | Proved in [`GenStanleyChambers.lean`](../../StanleyConj/GenStanleyChambers.lean). Uniqueness of Stanley expansions is proved. The existence of a Stanley expansion for arbitrary triples is a hypothesis in Lean. |
+| Chamber-wall congruence | [`GenStanleyChamberWalls.lean`](../../StanleyConj/GenStanleyChamberWalls.lean) proves that two refinements of a common wall ideal have the same restricted `K`-polynomial. Their difference in the grading of the frame torus is divisible by `1 - e^χ` when restriction kills exactly the multiples of `χ`. The Weyl symmetry group transports the congruence by acting on both chambers and on the character. The identity for refinements of weights is proved in [`GenInitialRefinement.lean`](../../StanleyConj/GenInitialRefinement.lean). These results do not require a Stanley expansion or Claim K. |
+| Jack evaluation in each chamber of a triple | Lean proves the evaluation, with a sign, from the existence of a Stanley expansion, its compatibility with the triple and the union theorem for Jack polynomials (`TripleFrame.evalJack_chamberClass`). The transport by the Weyl symmetry group needs neither these geometric hypotheses nor the hook choices of the diagrams. |
+| ν = (2,1^k), λ/μ a vertical strip in four columns, C = 3 | An exact check computes three sample cycles of degree 287, with 151, 152 and 161 diagrams, each with a unique maximizer. |
+| ν = (2,1^k), λ/μ a vertical strip in three columns, C = 2 | Lean verifies the attracting diagrams of the six tables of representatives recorded in the library. An exact check ([`checks/stanley_chambers.py`](../../checks/stanley_chambers.py)) matches all six cycles of initial ideals and verifies that their translates give 912 distinct sums. Lean does not prove that these are all the chambers. |
+| [Petersen sum](../stanley_sums/petersen_triple.md) and 27-term alternate | In [`S6DirectStanleySum.lean`](../../StanleyConj/S6DirectStanleySum.lean), the tables of multiplicities match the representatives of the chambers with no edge and with one edge, respectively, after explicit permutations. The theorems that realize these sums as chambers assume that the initial ideals are those computed. |
+| Wall between the chamber with no edge and a chamber with one edge | [`S6StanleyChamberWall.lean`](../../StanleyConj/S6StanleyChamberWall.lean) verifies the primitive character of the wall, the signs of the two perturbations, the common attracting diagram, and the four-box formula for the difference of the 26- and 27-term tables. The application in Lean assumes that the wall ideal is homogeneous and the two identifications of initial ideals. The exact Sage check verifies those conditions for the Plücker model, the common facet and both cycles. It also verifies that the restricted `K`-polynomials are equal although the `K`-polynomials in the grading of the frame torus differ. |
+| Mickler's seven-parameter window conjecture | [`S6MicklerWindows.lean`](../../StanleyConj/S6MicklerWindows.lean) states the conjecture with the marked cells and exterior hook factors of both families in the paper. Lean proves the all-zero case in the paper's coefficient convention and reduces the extra-row family to an explicit double Pieri identity. The general identities remain open in Lean. |
+| ((3,2,1),(2,2);(4,3,2,1)) | Exact checks match the 250 cycles of the quadratic model recorded from a chamber walk and find two weights with tied maxima among 30 sampled generic weights. The chamber walk is not exhaustive. |
+
+The exact checks are in [`checks/stanley_chambers.py`](../../checks/stanley_chambers.py). They include
+a recomputation of the 27-term cycle in the coordinates of
+[`S6DirectStanleySum.lean`](../../StanleyConj/S6DirectStanleySum.lean), but do not certify
+completeness of a chamber fan. The optional `--kpoly` flag recomputes exponent support by
+refining the weight
+initial ideal to monomials and computing the multigraded numerator. This was rerun for the six
+representatives for C = 2 recorded in the library and for the first recorded representative
+of ((3,2,1),(2,2);(4,3,2,1)). The 250 support counts for that triple are from the separate
+recorded computations, not a new full recomputation. In Lean, the remaining geometric
+hypothesis for realizing the 27-term sum as a chamber, and for its cone-class formula, is that
+the one-edge weight is generic and that its initial ideal has the 27-term Stanley expansion
+(`OneEdgeExpansion`). The corresponding chamber statement for the Petersen sum assumes that
+the initial ideal at the weight of the chamber with no edge is the one computed. With the
+Jack link, the cone-class formula of the chamber with one edge gives a Jack formula in the
+zeta characters, conditional on that hypothesis, for $\nu=(2,1^k)$ with $\lambda/\mu$ a
+vertical strip in three columns. Independently, [`checks/mickler_windows.py`](../../checks/mickler_windows.py)
+tests the 26-term window identity over the rational function field in the Jack parameter. It
+reads the Lean definitions and checks 21 row-branch and 30 column-branch instances with gaps in
+`{0,1}` and output size at most 9 against Sage's integral Jack basis.

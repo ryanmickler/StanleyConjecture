@@ -162,9 +162,9 @@ entry strictly between 0 and s (`MacdonaldFlow.lhs_lt_of_pos`).
 
 **Capacity of the direct edge d** (`MacdonaldFlow.exists_witness_cap`). Start from
 $`\delta\,b+(1-\delta/2)\,𝟙_d`$, where $`𝟙_d`$ is the indicator of d. This is 1 on d and
-δ/2 on every other direct edge, and its margins are below 1/4 + 1 ≤ 3n/4. Add flow routed through the first intermediate vertex
-(`MacdonaldFlow.route`, `MacdonaldFlow.exists_route`) to make every margin 3n/4. The routed
-flow is nonnegative and zero on the direct edges. The constant table 3/4 has these margins,
+δ/2 on every other direct edge, and its margins are below 1/4 + 1 ≤ 3n/4. Add flow routed
+through the first intermediate vertex (`MacdonaldFlow.route`, `MacdonaldFlow.exists_route`)
+to make every margin 3n/4. The routed flow is nonnegative and zero on the direct edges. The constant table 3/4 has these margins,
 and 3/4 < s.
 
 **Cut of an admissible pair (A, B)** (`MacdonaldFlow.exists_witness_cut`). Let y be the table

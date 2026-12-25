@@ -1134,8 +1134,53 @@ containing the point is smooth over the base field
 The proof shows that the local ring is regular (`regularLocalRing_of_parameters`) and applies
 the Axiom Math proof of the lemma.
 
-The window argument of the geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ uses
-further tags, in `WGARegularLocal` (00KQ, 00NP, 00NQ) and `WGAFlatStacks` (00MG, 00TF,
-033B). Two points deserve review: the comparison of closed fibres in the application of
-00TF, and the order of the parameters in the application of 00NQ.
+### The window germ theorem
+
+The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ uses the window germ theorem of our
+unpublished note `window_germ_algebraic.tex` (Theorem 1.2). For a triple with $\mu\subseteq\lambda$
+and $|\lambda|=|\mu|+|\nu|$, it identifies the tangent cone of $𝔏$ at $I_T$ with the product
+of an affine space and the tangent cone of a smaller variety. Its Lean proof and the chart
+lemmas of the union theorem use the commutative algebra of the Stacks Project, as formalized
+in [Axiom Math’s Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+Lemmas 4.1 and 4.2 below are lemmas of the window germ note. All of the applications below
+have Lean proofs without admissions.
+
+* For [Lemma 4.1](../../StanleyConj/WGADimLowerBound.lean), the lower bound on
+  the local dimension comes from an affine domain over $ℂ$.
+  Each maximal ideal has height equal to the transcendence degree of the
+  domain ([00OS](https://stacks.math.columbia.edu/tag/00OS) and
+  [00P0](https://stacks.math.columbia.edu/tag/00P0)). The number of
+  generators of the maximal ideal of the local ring gives an upper bound
+  by [00KQ](https://stacks.math.columbia.edu/tag/00KQ).
+* In a regular local ring, a regular system of parameters is a regular
+  sequence. The quotient by its first $c$ elements is a regular local
+  domain of dimension $d-c$, where $d$ is the original dimension
+  ([00NQ](https://stacks.math.columbia.edu/tag/00NQ) and
+  [00NP](https://stacks.math.columbia.edu/tag/00NP)).
+  Our [proof](../../StanleyConj/WGARegularLocal.lean) identifies the ideal of
+  each initial segment of the ordered list with the span of the
+  corresponding indexed parameters.
+* For a flat local map of Noetherian local rings, a sequence regular on the
+  closed fibre cuts out a flat quotient ([00MG](https://stacks.math.columbia.edu/tag/00MG)).
+  [Lemma 4.2(iii)](../../StanleyConj/WGAFlatT1.lean) uses this flatness to transfer
+  the nonzerodivisor condition.
+* At a closed point of a finite type algebra over an algebraically closed
+  field, regularity gives a [smooth principal neighbourhood](../../StanleyConj/WGASmoothAtRegular.lean)
+  by [00TS, (1) ⇒ (4)](https://stacks.math.columbia.edu/tag/00TS).
+
+For a finitely presented $R$-algebra $S$ and a maximal ideal $𝔭$
+of $R$, the isomorphism $R/𝔭 \simeq \kappa(𝔭)$ identifies the
+two presentations of the closed fibre used in
+[the smoothness criterion](../../StanleyConj/WGAFlatStacks.lean):
+
+$$ S/𝔭 S \simeq \kappa(𝔭) \otimes_R S. $$
+
+At a prime of $S$ over $𝔭$, flatness over $R$ and smoothness
+of the fibre at the corresponding point give smoothness over $R$
+by [00TF](https://stacks.math.columbia.edu/tag/00TF). A smooth algebra
+over a reduced ring is reduced ([033B](https://stacks.math.columbia.edu/tag/033B)),
+which gives [Lemma 4.2(ii)](../../StanleyConj/WGAFlatT2.lean).
+
+Two points deserve review: the comparison of closed fibres in the application of 00TF, and the
+order of the parameters in the application of 00NQ.
 

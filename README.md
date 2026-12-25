@@ -19,6 +19,9 @@ the Jack scalar product $\langle\cdot,\cdot\rangle_\alpha$ is
 
 $$ g_{\mu\nu;\lambda}:=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha. $$
 
+The guide [defines the scalar products and the normalizations](HIGHLIGHTS.md#the-conjectures)
+used here.
+
 **Stanley's Conjecture 8.3** (*Some combinatorial properties of Jack symmetric functions*,
 Adv. Math. 77 (1989), [p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35))
 says that $g_{\mu\nu;\lambda}$ is a polynomial in $\alpha$ with nonnegative integer
@@ -32,31 +35,39 @@ $\lambda=(n,\dots,1)$. To our knowledge, it is the first infinite family of trip
 $c^\lambda_{\mu\nu}>1$ for which Conjecture 8.3 has been proved.
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
-Macdonald polynomials*, [arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19))
-is a Macdonald form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$
-by $(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that
-the Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
-polynomials is a polynomial in $\alpha$ and $\gamma$ with nonnegative integer coefficients.
-Its constant term in $\gamma$ is $g_{\mu\nu;\lambda}$. Lean proves the conjecture when
-$\nu=(2,1^k)$, assuming five published theorems
+Macdonald polynomials*,
+[arXiv:2404.03904v2, §5.2.2](https://arxiv.org/pdf/2404.03904v2#page=19)) is a Macdonald
+form of Conjecture 8.3. Divide each integral Macdonald polynomial $J_\rho$ by
+$(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture says that the
+Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
+polynomials, taken with the Macdonald scalar product, is a polynomial in $\alpha$ and
+$\gamma$ with nonnegative integer coefficients. Its constant term in $\gamma$ is
+$g_{\mu\nu;\lambda}$. Lean proves the conjecture when $\nu=(2,1^k)$, assuming five
+published theorems
 (`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
 
-**Stanley's Conjecture 8.5** ([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36))
-concerns the triples with $c^\lambda_{\mu\nu}=1$. A box with arm $a$ and leg $\ell$ has the upper hook $(a+1)\alpha+\ell$
-and the lower hook $a\alpha+\ell+1$. The conjecture says that if $c^\lambda_{\mu\nu}=1$,
-then $g_{\mu\nu;\lambda}$ is a product of one hook for each box of $\mu$, $\nu$ and
-$\lambda$, with $|\lambda|$ upper and $|\lambda|$ lower hooks. Lean proves it for all such
-triples, assuming the same five published theorems
-(`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`). The proof also
-constructs the product. From $\mu$, $\nu$ and $\lambda$ alone, a rule built from
-Knutson–Tao honeycombs, which the guide calls the
-[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), chooses the upper or the lower
-hook of each box. Lean proves that the product of the chosen hooks equals
-$g_{\mu\nu;\lambda}$. The same hook choices, with the Macdonald upper hook
-$1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the Macdonald coefficient
-$\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
-(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`). This is stronger than Conjecture 8.5,
-which asserts only that such a product exists.
+**Stanley's Conjecture 8.5**
+([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)). Draw partitions with
+the longest row at the bottom. A box with $a$ boxes to its right (its arm) and $\ell$ boxes
+above it (its leg) has the upper hook $(a+1)\alpha+\ell$ and the lower hook
+$a\alpha+\ell+1$. If $c^\lambda_{\mu\nu}=1$, then
+
+```math
+g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in\lambda}h_\lambda(b),
+```
+
+where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
+$2|\lambda|$ factors are upper hooks. Lean proves this for all $\mu$, $\nu$ and $\lambda$ with
+$c^\lambda_{\mu\nu}=1$, assuming the same five published theorems
+(`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`).
+
+The proof is constructive. The
+[honeycomb rule](HIGHLIGHTS.md#the-canonical-stanley-diagram), built from Knutson–Tao
+honeycombs, determines from $\mu$, $\nu$ and $\lambda$ which hook to take at each box. This is
+stronger than the conjecture, which does not specify the hooks. The same hook choices, with
+the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$, give the
+Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
+(`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
 The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
 and of Knutson, Tao and Woodward. They are stated in Lean and admitted with `sorry`, that is,
@@ -67,17 +78,18 @@ axioms of its own.
 
 ## Building
 
-Install Lean 4 with [`elan` and
-`lake`](https://leanprover-community.github.io/get_started.html). The library uses Lean
-`v4.34.0-rc2` and the [Mathlib
-revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
-pinned by [Axiom Math's
-Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
-It imports Stacks modules for the [commutative algebra of the
-charts](HIGHLIGHTS.md#commutative-algebra-of-the-charts), and [Axiom Math's
-EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
-for [Schur coefficients and Littlewood–Richardson
-tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
+Install Lean 4 with
+[`elan` and `lake`](https://leanprover-community.github.io/get_started.html). The library
+uses Lean `v4.34.0-rc2` and the
+[Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/16edf57de7933555826307a3d81b4391a3657a09)
+pinned by
+[Axiom Math's Stacks](https://github.com/AxiomMath/Stacks/tree/012108f61d7f92a6ffc35ec3f263b6da5d438125).
+It imports Stacks modules for the
+[commutative algebra of the charts](notes/grojnowski_union/affine_calculations.md#commutative-algebra-from-the-stacks-project),
+and
+[Axiom Math's EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics/tree/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa)
+for
+[Schur coefficients and Littlewood–Richardson tableaux](HIGHLIGHTS.md#classical-littlewoodrichardson-coefficients).
 [`lake-manifest.json`](lake-manifest.json) records the exact revisions.
 
 ```bash
@@ -112,23 +124,25 @@ Axiom Math for making them available.
 
 The ideas behind this project go back to 2021. "We" in this repository means Ryan Mickler.
 The project has made increasing use of AI since late 2025, and most of the progress since
-August 2026 has come through guided use of AI. Anthropic's Claude Opus (4.6 through 5.5)
+August 2026 has come through guided use of AI. Anthropic's Claude Opus (4.6 through 5.6)
 and OpenAI's GPT models (GPT-5 through GPT-6.3) have been used for mathematical discussion,
 writing, and automated formalization in Lean. GPT Astra 6.3 has been used extensively since
 December 2026.
 
 * GPT Astra 6.2 and Claude Opus 5.5 found the proof of
-  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). It says that the union correspondence is
-  smooth at the torus-fixed point of each triple with $c^\lambda_{\mu\nu}=1$, and the proof
-  of Conjecture 8.5 rests on it.
+  [Statement (S)](HIGHLIGHTS.md#how-s-is-proved). The
+  [union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence) is the closure of
+  the graph of the map that sends two disjoint finite subschemes of the plane to their union.
+  Statement (S) says that it is smooth at the torus-fixed point of each triple with
+  $c^\lambda_{\mu\nu}=1$, and the proof of Conjecture 8.5 rests on it.
 * AI found the proof, given in our notes, of
   [the K-theoretic form of Grojnowski's union theorem](HIGHLIGHTS.md#the-k-theoretic-grojnowski-union-theorem) (Statement F_K),
   which expresses the Macdonald coefficient through a tangent cone. The result is Grojnowski's.
 * The explicit product for Conjecture 8.5
   ([the canonical Stanley diagram](HIGHLIGHTS.md#the-canonical-stanley-diagram)) was found
   together with AI, after we suggested Knutson–Tao honeycombs.
-* AI found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$, building
-  on the work we had done together with AI.
+* GPT Astra 6.2 found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$,
+  building on the work we had done together with AI.
 
 ## Citing
 

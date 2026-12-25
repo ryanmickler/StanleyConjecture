@@ -72,10 +72,10 @@ $$ D_{a,b}=\alpha\sum_{i=0}^{a-1}q^i+q^a\sum_{j=0}^{b-1}t^j,\qquad D_{a,b}(\alph
 Every summand has nonnegative coefficients after substitution. For
 example, $D_{1,1}=\alpha+1+\alpha\gamma$. The Jack hook is $\alpha+1$.
 
-Take $\mu=(1)$, $\nu=(2)$ and $\lambda=(2,1)$. The
-[six-hook diagram](../../HIGHLIGHTS.md#six-hooks-and-the-jack-limit)
-uses the output states after multiplication by the norm. Its factors
-are shown in French notation, with the longest row at the bottom.
+Take $\mu=(1)$, $\nu=(2)$ and $\lambda=(2,1)$. The figure shows the
+hook chosen at each box and its Jack limit. On the output these are the
+hooks after multiplication by the norm, opposite to the hook choices of
+the Stanley diagram.
 
 ![The six Macdonald factors and their normalized Jack limits](../../docs/six-hooks.svg)
 
@@ -183,8 +183,8 @@ Lean calls this condition `LShaped`.
 | All other cases | 0 | Vanishing | [No Pieri term](../../StanleyConj/Hook21Zero.lean) |
 
 In the first four rows, $\mu\subseteq\lambda$ and the skew shape has $k+2$ boxes.
-The [five diagrams](../../HIGHLIGHTS.md#five-skew-shapes) illustrate
-the rows with $\mu=\nu=(2,1)$. At $c\le 1$, the
+For $\mu=\nu=(2,1)$ the outputs $(2,1,1,1,1)$, $(2,2,1,1)$, $(3,2,1)$,
+$(4,2)$ and $(5,1)$ are examples of the five rows, with $c=0,1,2,1,0$. At $c\le 1$, the
 [Macdonald argument](../../StanleyConj/BddSmallMultiplicity.lean)
 applies to arbitrary inputs. At $c>1$ both proofs use the hook shape.
 
@@ -320,8 +320,8 @@ components or require a Stanley diagram for every summand.
 
 ### The first higher multiplicity
 
-Take $\mu=\nu=(2,1)$ and $\lambda=(3,2,1)$, the third of the
-[five skew shapes](../../HIGHLIGHTS.md#five-skew-shapes). Here
+Take $\mu=\nu=(2,1)$ and $\lambda=(3,2,1)$, a vertical strip in three
+columns. Here
 $N=6$, $n=3$ and $c=m=2$.
 
 * The Macdonald calculation starts with 14 labels. Each support
@@ -345,7 +345,7 @@ proof and the independent Jack proof by Schur multiplicity $c$.
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
 | $c\le 1$ | [Five cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
-| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Five admissions, two external results and three with local arguments](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) |
+| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Five admissions, two external results and three with local arguments](#published-inputs-of-the-independent-jack-proof) |
 
 The [second Jack proof](../../StanleyConj/Hook21Combined.lean) combines the
 two entries with no admissions. It uses the direct Jack calculation when
@@ -368,6 +368,37 @@ this guide and in Lean. For the independent Jack proof, start with
 [window link](../../StanleyConj/ZetaTarget.lean). The
 [dependency snapshot](../../scripts/highlights.expected) records the
 assumptions checked by Lean.
+
+### Published inputs of the independent Jack proof
+
+All five admissions of the independent Jack proof occur when $c>1$. None assumes a case of
+Conjecture 8.3.
+
+**Two are published results used as stated.** Knutson and Miller prove additivity and positivity of
+[multidegrees](../../StanleyConj/GeoExternal.lean) in
+[Theorems 1.7.1 and D](https://arxiv.org/pdf/math/0110058v3#page=17).
+The [commutative algebra of the
+charts](../grojnowski_union/affine_calculations.md#commutative-algebra-from-the-stacks-project) is
+not admitted: Lean proves it.
+
+**Three are published results, admitted in a translation that uses arguments from our notes.**
+
+* [Nested pairs in two charts](../../StanleyConj/WGANested.lean). Gangopadhyay, Rasul and Sebastian
+  [prove irreducibility for a smooth projective surface](https://arxiv.org/pdf/2209.09003v2#page=8)
+  in Theorem 3.8. The window germ note, Proposition 5.2, restricts to pairs supported in the
+  affine plane. [Haiman's Proposition 2.1](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6)
+  gives the charts in which irreducibility becomes primeness of the vanishing ideal.
+* [Product of stratum classes](../../StanleyConj/UnionJackTheorem.lean). Costello and Grojnowski
+  [state the Fock space product](https://arxiv.org/pdf/math/0310189v1#page=18) in Theorems 6.1.1–6.1.2.
+  Mozgovoy uses its equivariant form on Nakajima monomials in the
+  [proof of Theorem 1.4](https://arxiv.org/pdf/2612.06115v1#page=8). The union note, Theorem A.2,
+  proves the binomial formula for stratum closures. Lean admits its fixed-point restrictions.
+* [Jack fixed-point formula](../../StanleyConj/UnionJackTheorem.lean).
+  Nakajima gives the monic and integral forms in [Theorem 3.18 and the discussion after
+  Corollary 3.20](https://arxiv.org/pdf/1401.6782v1#page=21). Proposition A.5 and Theorem A.6
+  of the union note identify Nakajima's map, after exchanging the coordinate weights, with the
+  library's map from symmetric functions to classes (`psiMap`) composed with the twist
+  $`p_k\mapsto\alpha\,p_k`$.
 
 ### Lean modules whose names begin with `Hook21`
 
