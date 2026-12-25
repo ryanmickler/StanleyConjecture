@@ -435,7 +435,7 @@ $\varepsilon_1+\varepsilon_2-w$.
    equations whose weights are one of the two weights of each box. Its K-polynomial is therefore a
    product with one factor for each box, given by the upper or the lower hook of that box. Up to a
    signed monomial, this product is the value $[D]$ of a Stanley diagram $D$.
-4. *Sign, monomial and weight.* Statement $F_{K}$ and steps 1–3 give $G_{T}=\eta\,q^{i}t^{j}[D]$ with
+4. *Sign, monomial and weight.* Statement $F_{K}$ and steps 1–3 give $`G_{T}=\eta\,q^{i}t^{j}[D]`$ with
    $\eta=\pm1$ and integers $i$ and $j$. Inverting $q$ and $t$ multiplies $G_{T}$ by a monomial
    $\kappa_{T}$ that depends only on the partitions (I. G. Macdonald, *Symmetric Functions and Hall
    Polynomials*, 2nd ed., VI (8.5), p. 353). It multiplies $[D]$ by

@@ -795,7 +795,7 @@ integrality theorems of Lapointe and Vinet and of Knop and Sahi, which Lean prov
 ### Shifted Jack products
 
 Let $`J^\#_\mu`$ now be the integral shifted Jack function, whose part of top degree is $J_\mu$ and
-which vanishes at every other partition of size at most $|\mu|$. Let $G^\#$ be the coefficient of
+which vanishes at every other partition of size at most $|\mu|$. Let $`G^\#`$ be the coefficient of
 $`J^\#_\lambda`$ in $`J^\#_\mu J^\#_\nu`$ times the norm $j_\lambda$.
 
 **Proved, up to one cited result.** If both inputs are nonempty and $d=|\mu|+|\nu|-|\lambda|$, then
@@ -810,7 +810,7 @@ coefficients (`ShiftedJack.alexandersson_feray_1912_05203v1_prop_2_integer_stren
 conjecture that the coefficients are nonnegative is open. The
 [proof](StanleyConj/ShiftedJackCharacters.lean) uses Ben Dali's theorem on Jack characters
 ([arXiv:2402.14668v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14)). A
-[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows that $G^\#$ is an integer Laurent
+[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows that $`G^\#`$ is an integer Laurent
 polynomial from results of Lassalle and of Naqvi, Sahi and Sergel, and the
 [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and Féray's
 rational polynomiality.
@@ -818,7 +818,7 @@ rational polynomiality.
 **The shifted strong Stanley conjecture: proved, up to seven cited results.** Conjecture 4.1 of
 Alexandersson and Mickler ([arXiv:2309.13870v3, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23))
 concerns the triples for which the coefficient of the monic shifted functions at $\alpha=1$ is one.
-It says that $G^\#$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
+It says that $`G^\#`$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
 $|\mu|+|\nu|$ lower hooks ([Lean theorem](StanleyConj/ShiftedStrongStanley.lean)). The proof shows
 that $d$ is 0 or 1. If $d=0$, this is Conjecture 8.5. If $d=1$, the three partitions have a unique
 common removable box, and deleting it gives a triple with $c_{T}=1$. The
