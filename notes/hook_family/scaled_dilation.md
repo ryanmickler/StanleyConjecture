@@ -44,8 +44,8 @@ of $u$ dividing $F_{T}$ has exponent
 
 ```math
 m_{T}:=\begin{cases}
-N+(a+1)b & c>1,\\
-N & c=1 .
+N+(a+1)b & c>1,
+\\ N & c=1 .
 \end{cases}
 ```
 
@@ -201,8 +201,8 @@ last column defines an *oriented character* $v_e$.
 ```math
 \begin{array}{c|c|c}
  & \chi_e & v_e\text{ at }t=su\\ \hline
-\text{upper} & u q^{i+1}t^j & \chi_e=q^{i+1}s^j u^{j+1}\\
-\text{lower} & u q^{-i}t^{-j-1} & \chi_e^{-1}=q^i s^{j+1}u^j .
+\text{upper} & u q^{i+1}t^j & \chi_e=q^{i+1}s^j u^{j+1}
+\\ \text{lower} & u q^{-i}t^{-j-1} & \chi_e^{-1}=q^i s^{j+1}u^j .
 \end{array}
 ```
 
@@ -467,7 +467,7 @@ B_{F}+|D(F)|+N
 A facet can have $|D(F)|$ smaller than $(a+1)b$. By (9) the additional
 power $u^{B_{F}}$ produced by $t=su$ makes up for the difference.
 
-*Proof of Theorem 1 for $c>1$.* Divide (3) by $u^{m_{T}}$. By (9) the
+*Proof of Theorem 1 for c > 1.* Divide (3) by $u^{m_{T}}$. By (9) the
 exponents remain nonnegative. Expanding the $2N$ factors $v_e-1$ as
 before gives (1). At $q=s=0$ exactly the $c$ minimizing facets contribute,
 each with value 1 after division. This gives $F_{T}(0,0,u)=c u^{m_{T}}$
@@ -539,8 +539,8 @@ $J^d$. For every triple with a hook input and $c>0$,
 ```math
 \mathrm{ord}_{J}\widehat G=
 \begin{cases}
-  2N & c=1,\\
-  2N-(p^2+1) & c>1 .
+  2N & c=1,
+\\ 2N-(p^2+1) & c>1 .
 \end{cases}
 \tag{12}
 ```
@@ -574,8 +574,8 @@ particular values.
 These have written proofs only. The theorems above do not use them.
 
 **Other scalings.** Let $\alpha\ge0$ and $\gamma\ge1$ be integers. Then
-$G^{\mathrm{sat}}_{T}(q u^\alpha,s u^\gamma,u)$ has the same lowest power
-$m_{T}$ of $u$ and an expansion of the form (1). To see this, substitute
+$`G^{\mathrm{sat}}_{T}(q u^\alpha,s u^\gamma,u)`$ has the same lowest power
+$`m_{T}`$ of $u$ and an expansion of the form (1). To see this, substitute
 $q u^\alpha$ for $q$ and $s u^{\gamma-1}$ for $s$ in (1) and expand the
 new differences. The value at $q=s=0$ does not change. This includes the
 simultaneous scaling of both plane variables.

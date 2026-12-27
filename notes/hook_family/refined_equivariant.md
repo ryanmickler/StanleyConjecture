@@ -111,7 +111,7 @@ of maximality of this torus is needed.
 The [stabilized comparison](../../StanleyConj/HookRibbonGermTorus.lean)
 allows extra polynomial variables on both sides of an equivariant
 isomorphism of coordinate rings. It compares the union tangent cone
-$\mathrm{TC}_{T}$ with the tangent cone of $Y_{a,b}$ at zero. The
+$`\mathrm{TC}_{T}`$ with the tangent cone of $`Y_{a,b}`$ at zero. The
 [cancellation of free variables](../../StanleyConj/HookRibbonGermSplit.lean)
 uses the absence of linear equations in the matrix cone for $a,b>0$
 and a grading that distinguishes its coordinates. This is how the proof
@@ -141,7 +141,7 @@ K-polynomials in the matrix grading,
 $$ K(\mathrm{TC}_0 Y_{a,b})=K(Y_{a,b})=K(Z_{a,b}). $$
 
 This step compares characters. It gives no isomorphism between
-$\mathrm{TC}_{T}$ and $Z_{a,b}$. In particular, ordinary cone dilation
+$`\mathrm{TC}_{T}`$ and $`Z_{a,b}`$. In particular, ordinary cone dilation
 is available on $\mathrm{TC}_{T}$, while the weighted specialization
 below has its own degrees.
 
