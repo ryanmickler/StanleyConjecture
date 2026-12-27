@@ -18,11 +18,13 @@
   leg ℓ, the Jack upper hook is (a + 1)α + ℓ and the Jack lower hook is aα + ℓ + 1.</p>
 <p>Lean proves three results.</p>
 <ul>
-  <li><a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">Stanley’s
-    Conjecture 8.3 for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>. For all μ, λ and
-    k ≥ 0 the Jack pairing has nonnegative integer coefficients in α. The proof uses no admitted results.</li>
-  <li><a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Ben Dali
-    and D’Adderio’s Conjecture 3 for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>. The normalized
+  <li><a href="lean:SymFun.HookRibbon.stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds">Stanley’s
+    Conjecture 8.3 for every hook <span class="formula">ν = (1 + r, 1<sup>ℓ</sup>)</span></a>. For all μ, λ and
+    r, ℓ ≥ 0 the Jack pairing has nonnegative integer coefficients in α. For
+    <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds"><span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
+    a separate proof uses no admitted results.</li>
+  <li><a href="lean:SymFun.HookRibbon.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_hook_inputs_holds">Ben Dali
+    and D’Adderio’s Conjecture 3 for every hook ν</a>. The normalized
     Macdonald coefficient G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup> has nonnegative integer coefficients
     in α and γ.</li>
   <li><a href="lean:UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds">Stanley’s
@@ -32,8 +34,9 @@
     determines the hook of each box from μ, ν and λ alone. This is stronger than the conjecture,
     which does not specify the hooks.</li>
 </ul>
-<p>The proofs of the last two assume five published theorems, two of Haiman and one each of
-  Fulton, Belkale, and Knutson, Tao and Woodward. Lean states these theorems and admits them
+<p>All three proofs assume two theorems of Haiman. The first two also assume the theorem of
+  Gangopadhyay, Rasul and Sebastian on nested pairs, translated to charts. The last assumes one theorem
+  each of Fulton, Belkale, and Knutson, Tao and Woodward. Lean states these theorems and admits them
   without proof. The <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">guide</a> lists every
   admitted result and how the library uses it.</p>
 <p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
@@ -60,7 +63,7 @@
   <a href="#stanley-85">8.5 · The hook product</a>
   <a href="#smoothness">Why smoothness holds</a>
   <a href="#canonical">Choosing the hooks</a>
-  <a href="#stanley-83">8.3 · The case ν = (2, 1<sup>k</sup>)</a>
+  <a href="#stanley-83">8.3 · Nonnegativity for hooks</a>
   <a href="#positivity">From a cone to a sum</a>
   <a href="#bdd">The Jack limit</a>
   <a href="#linear">The linear term</a>
@@ -370,7 +373,12 @@
   <p><a href="lean:stanley1989_conj_8_3_nonnegativity">Conjecture 8.3</a> asks whether the
     Jack pairing has nonnegative integer coefficients in α. When c = 1 this
     follows from 8.5 because every Jack hook has nonnegative coefficients.
-    Lean proves the case <span class="formula">ν = (2, 1<sup>k</sup>)</span> in two ways. The
+    For <a href="lean:SymFun.HookRibbon.stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds">every
+    hook ν</a> it follows from the <a href="repo:HIGHLIGHTS.md#nonnegativity-for-every-hook-input">Macdonald
+    expansion for hooks</a>.
+    The hooks <span class="formula">ν = (2, 1<sup>k</sup>)</span> were the first case. This section
+    describes two earlier proofs for them, which follow a strategy closer to Mickler’s work on
+    <a href="#story">windows</a>. The
     <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds">theorem for <span class="formula">ν = (2, 1<sup>k</sup>)</span></a>
     allows any μ and λ and every k ≥ 0, and uses no admitted results. For c &gt; 1,
     <a href="lean:SymFun.jack_nonneg_of_bdd">setting γ = 0</a> in the
@@ -496,7 +504,18 @@
     For matching sizes it asks for nonnegative integer coefficients in α and γ of the
     <a href="lean:SymFun.bddPair_eq_macPair_div">normalized Macdonald coefficient</a></p>
   <p class="guide-formula">G<sub>T</sub>(1 + αγ, 1 + γ) / γ<sup>2N</sup>.</p>
-  <p>Even polynomiality requires two cancellations.</p>
+  <p>For every hook input ν the <a href="lean:SymFun.HookRibbon.hook_mixedDifference_holds">integral
+    expansion</a> writes G<sub>T</sub> as the sum over 0 ≤ i ≤ 2N of the terms</p>
+  <p class="guide-formula">(q − 1)<sup>i</sup>(t − 1)<sup>2N − i</sup> H<sub>i</sub>(q, t), &nbsp;
+    H<sub>i</sub> ∈ ℕ[q, t].</p>
+  <p>After the substitution and the division the i-th term is α<sup>i</sup> H<sub>i</sub>(1 + αγ, 1 + γ),
+    which has nonnegative coefficients. The
+    <a href="repo:notes/hook_family/refined_equivariant.md#the-physical-coefficient-for-every-hook">proof</a>
+    computes the K-polynomial of the tangent cone from a squarefree initial ideal. It gives the same
+    kind of expansion for an
+    <a href="lean:SymFun.HookRibbon.Characters.refinedHookNonnegativity_holds">equivariant refinement</a>
+    of G<sub>T</sub> in more variables.</p>
+  <p>For general inputs even polynomiality requires two cancellations.</p>
   <p><strong>Remove negative powers of q and t.</strong> The product of the two inputs
     belongs to the <a href="lean:MacCongruence.macJ_isLaurent">Laurent lattice</a>, the
     symmetric functions whose power-sum coefficients lie in ℚ[q<sup>±1</sup>, t<sup>±1</sup>],
@@ -546,7 +565,7 @@
     deduction from Lean results</a>.</p>
 
   <h3 id="macdonald-hooks">How the hook proof controls every power of γ</h3>
-  <p>For <span class="formula">ν = (2, 1<sup>k</sup>)</span>, the
+  <p>This section describes the first proof for the hooks <span class="formula">ν = (2, 1<sup>k</sup>)</span>. The
     <a href="lean:UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds">Macdonald hook theorem</a>
     proves Conjecture 3 for all μ, λ and k ≥ 0. By <a href="lean:UnionCorr.Zeta.bddNonneg_hook21_first">commutativity</a>
     either input may be the hook. When <a href="lean:UnionCorr.StanleySmooth.bddNonneg_of_lrCoeff_zero_or_one">c is zero or one</a>,

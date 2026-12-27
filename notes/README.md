@@ -96,13 +96,33 @@ Notes on the Pieri case, Matveev–Wei and maximal filling are to be written in
   Lean proof of the sum and of the congruence, with no admitted results. The conjecture for
   the windows is open in Lean.
 
-## Conjecture 8.3 and Ben Dali–D'Adderio for ν = (2, 1^k)
+## Conjecture 8.3 and Ben Dali–D'Adderio for hook inputs
 
-[`hook_family/`](hook_family/). See the guide's sections on
-[Conjecture 8.3](../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k) and on
-[Macdonald nonnegativity](../HIGHLIGHTS.md#macdonald-nonnegativity-for-ν--2-1k).
+[`hook_family/`](hook_family/). See the guide's section on
+[every hook input](../HIGHLIGHTS.md#nonnegativity-for-every-hook-input). For a hook
+$\nu=(1+r,1^l)$ and all $\mu,\lambda$:
 
-- [Macdonald nonnegativity](hook_family/hook_family_nonnegativity.md): the proof
+- [Refined equivariant nonnegativity](hook_family/refined_equivariant.md): the main note. It proves
+  the expansion of the equivariant coefficient from the geometry of the tangent cone, and
+  [deduces](hook_family/refined_equivariant.md#the-physical-coefficient-for-every-hook) the integral
+  expansion of the Macdonald coefficient and both conjectures. Lean proof, with six admitted
+  results for the equivariant theorem and three for the other results.
+- [The circular complex](hook_family/circular_complex.md): the simplicial complex used in the main
+  note, with two small examples, and an outline of the combinatorial part of its proof. It also
+  lists the unpublished notes named in the Lean files. Lean proof, with no admitted results.
+- [Scaled dilation](hook_family/scaled_dilation.md): the exact power of the dilation variable that
+  divides the coefficient, and the expansion that remains after removing it. Lean proof, with six
+  admitted results. The
+  [exact check](hook_family/check_scaled_staircase.py) of one example uses Sage.
+- [The factorization](hook_family/hook_inputs.md): the Macdonald coefficient as a product of
+  binomials times one rational function, with a separate proof of the expansion in small ranks,
+  including every $\nu=(2,1^k)$. Lean proof, with no admitted results.
+
+The hooks $\nu=(2,1^k)$, [the L family](../HIGHLIGHTS.md#the-l-family), were the first case. These
+notes give the earlier proofs for them, which follow an earlier strategy, closer to Mickler's work
+on windows. The theorem for every hook generalizes the result.
+
+- [Macdonald nonnegativity for the L family](hook_family/hook_family_nonnegativity.md): the proof
   of Ben Dali and D'Adderio's conjecture for $\nu=(2,1^k)$ when the Schur coefficient is at
   least two. The Macdonald coefficient is written as a sum over the lattice points of disjoint cones, each
   contributing a polynomial with nonnegative coefficients. Lean proof, with no admitted
