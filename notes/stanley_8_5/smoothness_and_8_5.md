@@ -39,7 +39,7 @@ tangent vectors themselves need not be fixed.
 | Why does isotropy suffice? | [`smoothAtDim_iff_tanAt_isotropic`](../../StanleyConj/SmoothTangentCriterion.lean#L204) compares the tangent dimension with the local dimension. |
 | What does a tight Horn inequality detect? | [`relativeX_not_tangent`](../../StanleyConj/SmoothHornTangent.lean#L122) tests the infinitesimal translations in §1. |
 | Why is there a detecting inequality for nonempty inputs? | [`obstruction_or_transpose`](../../StanleyConj/SmoothHornDetection.lean#L159) uses the [flag argument](#flag-proof-of-lemma-3-used-in-lean) in §2. |
-| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../../StanleyConj/SmoothHornSeparation.lean#L84) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
+| Why must the support split if isotropy fails? | [`separated_of_nonisotropic`](../../StanleyConj/SmoothHornSeparation.lean#L161) produces a fixed point with nonzero relative trace by [algebraic separation](#algebraic-separation-in-lean). |
 | How does the proof reduce the output size? | [`fixed_decomposition`](../../StanleyConj/SmoothHornFixedDecomposition.lean#L105) gives either [translation to the origin](../../StanleyConj/SmoothHornMove.lean#L442) or [two smaller factors](../../StanleyConj/SmoothHornEtale.lean#L156). |
 | Why do both factors have multiplicity one? | [`of_split`](../../StanleyConj/SmoothHornInduction.lean#L86) uses positivity, the row-union inequality and integrality. |
 
@@ -53,7 +53,7 @@ Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y
 
 $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 
-This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L146).
+This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L145).
 Off the union the Macdonald coefficient vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)
@@ -413,12 +413,45 @@ Only step 1 invokes the induction hypothesis. In particular, passing
 from the monomial point to a split point of the same size in step 2
 does not require another induction. This proves (S). ∎
 
-**From (S) to 8.5.** The [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L55)
+### From the tangent cone to the hook product
+
+**From (S) to 8.5.** Let $V_{T}$ be the tangent space of $H_a\times H_b\times H_{N}$ at $p_{T}$ and
+let $G_{T}$ be the Macdonald coefficient. Each $H_d$ has a symplectic form. Write $\varepsilon_1$
+and $\varepsilon_2$ for the characters by which the torus scales the two coordinates of the plane.
+The torus scales the symplectic form by $\varepsilon_1+\varepsilon_2$. On $V_{T}$ use the form
+$\omega_\mu+\omega_\nu-\omega_\lambda$ built from the forms on the three factors. The two
+coordinates of a box have weights that add up to $\varepsilon_1+\varepsilon_2$, and the form
+pairs a coordinate of weight $w$ only with coordinates of weight
+$\varepsilon_1+\varepsilon_2-w$.
+
+1. *The cone is linear.* By (S) the tangent cone is the tangent space of $X$ at $p_{T}$, a linear
+   subspace of $V_{T}$ of dimension $2N$ stable under the torus.
+2. *The cone is Lagrangian.* The union correspondence is Lagrangian for this form (Grojnowski,
+   *Instantons and affine algebras I: the Hilbert scheme and vertex operators*, Math. Res. Lett. 3
+   (1996), Lemma 1; Stroppel and Wehrhan, *Existence and orthogonality of stable envelopes for bow
+   varieties*, arXiv:2312.03144v1, Proposition 7.4). Lean proves this at smooth points with no
+   admitted results (`UnionCorr.StanleySmooth.tangentCone_lagrangian`).
+3. *One hook for each box.* A torus-stable Lagrangian subspace of $V_{T}$ is cut out by linear
+   equations whose weights are one of the two weights of each box. Its K-polynomial is therefore a
+   product with one factor for each box, given by the upper or the lower hook of that box. Up to a
+   signed monomial, this product is the value $[D]$ of a Stanley diagram $D$.
+4. *Sign, monomial and weight.* Statement $F_{K}$ and steps 1–3 give $`G_{T}=\eta\,q^{i}t^{j}[D]`$ with
+   $\eta=\pm1$ and integers $i$ and $j$. Inverting $q$ and $t$ multiplies $G_{T}$ by a monomial
+   $\kappa_{T}$ that depends only on the partitions (I. G. Macdonald, *Symmetric Functions and Hall
+   Polynomials*, 2nd ed., VI (8.5), p. 353). It multiplies $[D]$ by
+   $`\kappa_{T}(t/q)^{-\mathrm{wt}(D)}`$, because an upper and a lower hook of the same box give
+   monomials that differ by $t/q$. Comparing the two sides gives $j=-i$ and
+   $`\mathrm{wt}(D)=2i`$. Moreover $G_{T}$ is a polynomial with value $c(T)=1$ at $q=t=0$, and $[D]$
+   has value 1 there. On the line $q=t$ the monomial $(q/t)^{i}$ is 1, which gives $\eta=1$. On the
+   line $q=2t$ it is $2^{i}$, which gives $i=0$. So $G_{T}=[D]$ and $D$ has weight zero.
+5. *The Jack limit.* Specializing the Macdonald identity gives $`g_{\mu\nu;\lambda}=[D]_\alpha`$. A
+   diagram of weight zero has $N$ lower hooks among its $2N$ boxes, so the other $N$ hooks are
+   upper. This is Conjecture 8.5.
+
+In Lean, the [smooth-point comparison](../../StanleyConj/StanleySmoothFinal.lean#L54)
 uses $F_{K}$ to give a weight-zero Stanley diagram for the Macdonald coefficient.
 The [Jack limit](../../StanleyConj/MacStanleyC1.lean#L258) then gives
 [both clauses of Conjecture 8.5](../../StanleyConj/Conjectures.lean#L84).
 In the [diagram convention](../../StanleyConj/StanleyDiagram.lean#L74), evaluating
-the product flips the output states. Weight zero therefore gives $N$ lower
-hooks. There are $`2\,N`$ boxes in the three diagrams, so the other $N$
-hooks are upper. [`SmoothHornFinal`](../../StanleyConj/SmoothHornFinal.lean)
+the product flips the output states. [`SmoothHornFinal`](../../StanleyConj/SmoothHornFinal.lean)
 also gives the common diagram and Mickler's equivalent formulation.

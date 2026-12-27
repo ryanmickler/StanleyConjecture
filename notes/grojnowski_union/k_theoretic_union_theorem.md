@@ -11,7 +11,7 @@ unpublished, `union_correspondence_note.tex` in the private research repository,
 `a0b4982`, 9 December 2026; *the note* below) writes down the
 K-theoretic form in Appendix C, where it is called Statement F_K, and gives a proof in
 Appendix F, Theorem F.2. The Lean theorem is
-[`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97).
+[`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L108).
 
 ## The statement
 
@@ -143,7 +143,7 @@ $`H_{|\mu|}\times H_{|\nu|}\times H_N`$ is smooth and its tangent weights at $I_
 The proposition was read in the authors' draft of 31 August 2021, p. 339. The pivot congruences
 of the note's appendix use the K-theoretic form of (C4), for which no published proof at these
 points was found; the docstring of
-[`MacCongruence.wallConeK_pivot_of_edge`](../../StanleyConj/UnionMacWalls.lean#L303) gives the
+[`UnionCorr.wallConeK_pivot_of_edge`](../../StanleyConj/UnionMacWalls.lean#L303) gives the
 status.
 
 No proof of the equivariant Grojnowski union theorem for the plane has been found in print.
@@ -302,12 +302,12 @@ union, so [taking lowest forms](../../StanleyConj/SmoothOneHook.lean#L305) place
 inside $V_{T}$. Each extra coordinate is zero on both the cone and $V_{T}$. For a
 coordinate of character $w$, the Hilbert series stays the same while the numerator acquires
 a factor $1-w$. These common factors form the
-[tangent-space numerator](../../StanleyConj/TangentSpaceProof.lean#L513). Cancelling them
+[tangent-space numerator](../../StanleyConj/TangentSpaceProof.lean#L517). Cancelling them
 leaves the K-polynomial in $V_{T}$.
 
 The [ambient factor is nonzero](../../StanleyConj/UnionFKProofs.lean#L460) in
 $ℚ(q,t)$. Multiplying through gives the Lean statement
-[`UnionCorr.UnionMacAll`](../../StanleyConj/UnionFK.lean#L115), which Lean proves as
+[`UnionCorr.UnionMacAll`](../../StanleyConj/UnionFK.lean#L117), which Lean proves as
 `UnionCorr.unionMacAll`.
 
 ```math
@@ -399,7 +399,7 @@ Jack pairing is $6\alpha^3(\alpha+1)$.
 | Pass from the theorem to the product coefficient | [`FKProofs.normK_eq_mul`](../../StanleyConj/UnionFKProofs.lean#L85) and [Proposition C.2(i) ⇒ (ii)](../../StanleyConj/UnionFKProofs.lean#L209) |
 | Pair with the output | [`FKProofs.macPair_of_basis`](../../StanleyConj/UnionFKProofs.lean#L325) |
 | Compute the signed monomial | [`eulerK_eq`](../../StanleyConj/UnionFKProofs.lean#L38), [`macMono_eq`](../../StanleyConj/UnionFKProofs.lean#L61) and [`FKProofs.coefK_mul`](../../StanleyConj/UnionFKProofs.lean#L314) |
-| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L562) |
+| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L566) |
 
 The [equivalence](../../StanleyConj/UnionFKProofs.lean#L433) holds in both directions and
 has no admitted inputs. With the theorem as a hypothesis, its forward implication (`.mp`)
@@ -426,9 +426,9 @@ the class $e^{-N\beta}[𝒪_{𝔏}]^\vee$. Induction is multiplication of
 symmetric functions under the Frobenius characteristic, which gives the theorem.
 
 Lean proves the theorem one triple at a time. It proves Claim K at every matching triple
-([`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57)) without assuming the
+([`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L60)) without assuming the
 theorem, and then deduces the theorem by Proposition C.2, (iii) ⇒ (i)
-([proof](../../StanleyConj/UnionFKTheorem.lean#L97)). The local calculation at a triple
+([proof](../../StanleyConj/UnionFKTheorem.lean#L108)). The local calculation at a triple
 computes one torus character in two ways. It is the pointwise form of Theorem F.1: the
 derived fibre of the kernel at $I_{T}$, its derived restriction to the point $I_T$, has as
 homology the Tor groups of the local ring of $𝔏$ at $I_T$ against the residue field.
@@ -462,7 +462,7 @@ Taking degree $N$ gives the product of the ordinary integral forms. Consequently
 $d^\lambda_{\mu\nu}=c^\lambda_{\mu\nu}(q,t)$ when $|\lambda|=|\mu|+|\nu|$
 ([top-degree argument](../../StanleyConj/UnionFKNested.lean)).
 
-The [coefficient theorem](../../StanleyConj/UnionFKTheorem.lean#L46),
+The [coefficient theorem](../../StanleyConj/UnionFKTheorem.lean#L49),
 `UnionCorr.coefK_eq_shiftedLR`, equates these numbers at every triple with
 $|\lambda|=|\mu|+|\nu|$. It makes no assertion about lower degrees of the shifted product.
 
@@ -544,8 +544,8 @@ Hall pairing. The vanishing of the derived fibre replaces the finite-jet calcula
 ## Published inputs
 
 These are the two published results that the theorem, the coefficient theorem, Claim K and
-the vanishing off the union assume without Lean proof, directly or through lemmas. Haiman's Theorem 1 says that the
-isospectral Hilbert scheme is normal, Cohen–Macaulay and Gorenstein. By the fact recorded
+the vanishing off the union assume without Lean proof, directly or through lemmas. Haiman's
+Theorem 1 says that the isospectral Hilbert scheme is normal, Cohen–Macaulay and Gorenstein. By the fact recorded
 in his §3.10, a finite morphism onto a smooth scheme of the same dimension is flat exactly
 when its source is Cohen–Macaulay, and §5.1 draws this conclusion for the ordered cover.
 Theorem 6 of the same paper is the isomorphism with the $S_n$-Hilbert scheme, not the
@@ -565,10 +565,10 @@ gives a smooth principal neighborhood of each regular closed point
 
 | Result | Lean declaration | Import | Admitted inputs |
 | --- | --- | --- | --- |
-| The theorem | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L97) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
-| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](../../StanleyConj/UnionFKTheorem.lean#L46) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
-| Claim K at every matching triple | [`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L57) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
-| Claim K at triples on the correspondence | [`UnionCorr.unionMac`](../../StanleyConj/UnionFKTheorem.lean#L67) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| The theorem | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](../../StanleyConj/UnionFKTheorem.lean#L108) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Equality of the two coefficients in top degree | [`UnionCorr.coefK_eq_shiftedLR`](../../StanleyConj/UnionFKTheorem.lean#L49) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Claim K at every matching triple | [`UnionCorr.unionMacAll`](../../StanleyConj/UnionFKTheorem.lean#L60) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
+| Claim K at triples on the correspondence | [`UnionCorr.unionMac`](../../StanleyConj/UnionFKTheorem.lean#L70) | `StanleyConj.UnionFKTheorem` | Haiman, Theorems 1 and 2 |
 | Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean#L96) | `StanleyConj.UnionFKOffUnion` | Haiman, Theorems 1 and 2 |
 | Tor character equals the normalized cone restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](../../StanleyConj/UnionFKJetComparison.lean) | `StanleyConj.UnionFKJetComparison` | Haiman, Theorem 1 |
 | The theorem is equivalent to Claim K at every triple | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_at_every_triple_holds`](../../StanleyConj/UnionFKProofs.lean#L433) | `StanleyConj.UnionFKProofs` | none |

@@ -16,7 +16,7 @@ four cases to both proofs.
 has no admissions. The independent geometric proof,
 `UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window`,
 still uses the geometric window at higher multiplicities. Its dependencies are
-[listed in the highlights](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+[listed in the examples note](../hook_family/examples.md#published-inputs-of-the-independent-jack-proof).
 
 Before the rename of the two proofs, the geometric proof was named `…_holds` and the proof
 without admissions `…_of_bdd_and_pieri`. The three-column statement was renamed in the same way:
@@ -53,7 +53,7 @@ proof and its importing module. `#print axioms` and `#sorry_deps` checked
 `lake env lean scripts/Highlights.lean` gave identical output on two runs.
 Against `cbac109`, 23 results lost exactly 00TS, 161 were unchanged and
 six entries were added with no admissions. The geometric hook proof now has
-[five admissions, two external and three mixed](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k).
+[five admissions, two external and three mixed](../hook_family/examples.md#published-inputs-of-the-independent-jack-proof).
 [F_K](../grojnowski_union/k_theoretic_union_theorem.md#published-inputs) uses only Haiman's Theorems 1 and 2.
 [Statement (S), 8.5 and the diagram](smoothness_clifford.md#remaining-admissions)
 also use Fulton, Belkale and Knutson–Tao–Woodward. The full Macdonald hook

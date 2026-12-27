@@ -522,8 +522,8 @@ G_{\mathrm{core}(T)}(q,t,\zeta)=\pm\,q^{i_0}t^{j_0}\,O(\zeta)\,\mathcal K(\mathc
 ```
 
 where $`\pm q^{i_0}t^{j_0}`$ is a signed monomial. The exterior factor
-does not appear, because it is 1 at a core. Dividing the formula of §6.2 by this one at $\zeta=\zeta_T$ gives the
-core formula with
+does not appear, because it is 1 at a core. Dividing the formula of
+§6.2 by this one at $\zeta=\zeta_T$ gives the core formula with
 
 ```math
 F^{\mathrm{win}}_T=\pm\,q^{i-i_0}t^{j-j_0}\,F_T .
@@ -534,10 +534,11 @@ Macdonald hooks of the exterior boxes of T. In the Jack limit the
 K-polynomial becomes the multidegree, which is $\pm P_C$ by
 `Geo.classP_eq_eps_PC`. The Jack coefficient of the core is then
 the Jack limit of $O(\zeta)$ times $P_C(\zeta)$, up to sign, and the
-core formula becomes `jackLink`. The plane weights of the C linear
-equations rest on the staircase theorem of the union correspondence
-note, which Lean takes as a hypothesis. The choice of their characters
-is not determined by the cone.
+core formula becomes `jackLink`. In this derivation the plane weights of
+the C linear equations rest on the staircase theorem of the union
+correspondence note. The Lean proof below does not use that theorem and
+derives the weights from a balance of characters (item 4). The choice of
+their characters is not determined by the cone.
 
 **In Lean.** [Hook21CoreObserver.lean](../../StanleyConj/Hook21CoreObserver.lean)
 proves the computation of the observer characters.
@@ -578,8 +579,8 @@ grading, with no hypothesis on the core. The construction is ours.
 1. `UnionCorr.Zeta.coreChain` composes the chain of §6.2 at the core,
    `UnionCorr.Zeta.lShapedChain`, with the passage to tangent
    coordinates. It gives graded maps, inverse to each other modulo the
-   ideals, between the ring of the tangent cone of the core times free coordinates and the ring of
-   $`\mathrm{TC}_0Y_n`$ times free coordinates.
+   ideals, between the ring of the tangent cone of the core times free
+   coordinates and the ring of $`\mathrm{TC}_0Y_n`$ times free coordinates.
 2. A coordinate of $Y_n$ whose image involves a free coordinate is a
    direction in which $`\mathrm{TC}_0Y_n`$ is translation invariant,
    because the weights of the torus of $Y_n$ separate the coordinates

@@ -260,7 +260,7 @@ leg $\ell$, the ambient weights are $(a+1,-\ell)$ and $(-a,\ell+1)$.
 They pair perfectly, and the normal multiplicity of either weight equals
 the tangent multiplicity of the other. The normal factors are the hooks
 in the product. In particular a positive first pivot coordinate counts
-a lower hook. This is the [one-hook argument](../../../StanleyConj/SmoothOneHook.lean#L913)
+a lower hook. This is the [one-hook argument](../../../StanleyConj/SmoothOneHook.lean#L812)
 and [Macdonald comparison](../../../StanleyConj/StanleySmoothMac.lean#L550)
 in the proof of 8.5. The [uniqueness theorem](../../../StanleyConj/SmoothArmLeg.lean#L268)
 identifies the resulting counts with the canonical common diagram.

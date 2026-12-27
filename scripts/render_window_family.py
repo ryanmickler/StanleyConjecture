@@ -16,8 +16,8 @@ other cells have the hook choice U or L of the window factor, except the grey ce
 have no factor.
 
 For every choice of the parameters in {0, 1, 2}, the script expands the diagrams and checks
-that the partitions agree with the row blocks listed in HIGHLIGHTS.md, which are those of
-windowShape, and that |mu| + |nu| = |lambda|. It also checks that the member of the first
+that the partitions agree with the row blocks listed in
+notes/stanley_sums/petersen_triple.md, which are those of windowShape, and that |mu| + |nu| = |lambda|. It also checks that the member of the first
 family with every parameter equal to 1 is ((4,4,3,2,2,1),(2,1,1,1,1);(5,5,3,3,3,1,1,1)).
 It stops if a check fails.
 
@@ -78,7 +78,7 @@ def expand(diagram, p):
 
 
 def table(p):
-    """The row blocks of HIGHLIGHTS.md, from windowShape in StanleyConj/S6MicklerWindows.lean."""
+    """The row blocks of the Petersen note, from windowShape in S6MicklerWindows.lean."""
     m1, m2, m3, n1, n2, r1, r2, n4 = (p[k] for k in PARAMETERS)
     assert r2 * n4 == 0
     w, d = n1 + n2 + 2, n1 + 2

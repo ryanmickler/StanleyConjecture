@@ -18,7 +18,7 @@ figures are unchanged.
   isotropy at the origin to isotropy at split support and then to two
   smaller triples. Inversion fixes the hook counts and the Jack limit
   gives the same diagram. The rank calculation chooses the labels.
-- For the hook family in 8.3, Macdonald VI (6.24)(iv) gives the two terms
+- For ν = (2, 1ᵏ) in 8.3, Macdonald VI (6.24)(iv) gives the two terms
   in the column product. `UnionCorr.Hook21Mac.cKM_eq` gives the Macdonald
   correction. The Jack limit agrees with `UnionCorr.Hook21.cK_eq`.
   Double Pieri isolates the vertical strips in

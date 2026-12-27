@@ -4,10 +4,12 @@
 Littlewood–Richardson coefficient,
 `MacdonaldFlow.Component.exists_component_polytope_sum` constructs
 tangent coordinates and one component grading of the union cone.
-Its GSG character equals the endpoint times the signed sum over the
-original forward lattice points for every Macdonald family. The grading
-includes a choice of action on the ambient normal directions. The
-theorem does not assert this formula for every lift of the action.
+The equivariant Macdonald coefficient for that grading, restricted to
+the plane weights and the component ratios, equals the endpoint times
+the signed sum over the original forward lattice points, for every
+Macdonald family. The grading includes a choice of action on the ambient
+normal directions. The theorem does not assert this formula for every
+lift of the action.
 
 ## What Lean proves
 
@@ -124,7 +126,7 @@ The next section proves both character tests.
   a lift satisfying that equality in the chosen splitting.
   `WindowSplit.exists_sliceTransport` proves the original transport
   from the tests. `WindowSplit.exists_component_polytope_sum` applies
-  it to the GSG coefficient under the usual Macdonald hypotheses.
+  it to the equivariant coefficient under the usual Macdonald hypotheses.
 
 ## Character calculation and slice transport
 
@@ -174,7 +176,7 @@ membership in the union. Assign the remaining joint weights to the
 vanishing coordinates within each physical weight space.
 Under Schur support, `exists_sliceTransport` gives the grading and
 transport for every gap vector. With nonempty inputs,
-`exists_component_polytope_sum` applies the GSG formula above.
+`exists_component_polytope_sum` applies the component formula.
 
 ## Verification
 
@@ -190,8 +192,8 @@ Both builds passed. Kernel replay passed for the six modules from
 `MacdonaldFlowCentralizer` through `MacdonaldFlowSliceTransport` listed
 above and for `MacdonaldFlowUnionGrading` and `MacdonaldFlowFrameSplit`.
 The repository audit, layer check, strict report on the full build log
-and Highlights comparison also passed. The inventory has 18 classified
-declarations and zero unclassified declarations.
+and Highlights comparison also passed. The strict report classified every
+admission.
 
 The checks with `#print axioms` and `#sorry_deps` found no transitive
 admissions for `WindowSplit.physicalBalance`, `WindowSplit.generatorBound`
@@ -203,13 +205,13 @@ Rasul and Sebastian, arXiv:2209.09003v2, Theorem 3.8, documented in
 [WGANested](../../../StanleyConj/WGANested.lean).
 The two final results `exists_sliceTransport` and
 `exists_component_polytope_sum` use that input and the two cited
-Haiman results below. There are no new admissions.
+Haiman results below.
 
 For the earlier component formula, `lake build StanleyConj.MacdonaldFlowEquivariant`
 and the full `lake build` passed. Kernel replay via `scripts/Replay.lean`
 passed for each of the first seven modules. `bash tools/check_layers.sh`
 found zero offending imports. `python3 scripts/sorry_report.py --strict`
-reported 18 classified declarations, none new. The output of
+classified every admission. The output of
 `lake env lean scripts/Highlights.lean` matched `scripts/highlights.expected`.
 Checked the main declarations with `#print axioms` and `#sorry_deps`.
 
@@ -219,7 +221,7 @@ inputs `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
 and `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
 The interpolation, Weyl invariance of the character, denominator proof,
 kernel specialization, refined comparison and Tor coefficient equality
-have none. Existing theorem statements and the proof snapshot are unchanged.
+have none.
 
 ## Five independent cone checks
 
@@ -359,8 +361,7 @@ case one extra high level of weight q belongs to the original ambient.
 
 [The theorem and proof](equivariant_polytope_sum.md) use x for a
 forward lattice point and give the endpoint, kernel and signed weights.
-Both Sage scripts passed again on 19 December 2026. This note
-and its checks are independent of the facets and codegree PR.
+Both Sage scripts passed again on 19 December 2026.
 
 [The margin kernel](margin_kernel.md) gives a written argument for the
 component identity by gap interpolation, the two Newton polytopes and
@@ -442,7 +443,7 @@ identity. For any Schur-supported hook with nonempty ν,
 
 This comparison is in the fraction field of component characters.
 It uses the rational expression for the master sum. It does not require
-analytic convergence or identify the GSG endpoint separately with the
+analytic convergence or identify the endpoint separately with the
 exterior factor, observer factor and residual unit of a physical diagram.
 
 **Source.** Mickler, *Macdonald Littlewood–Richardson coefficients via
