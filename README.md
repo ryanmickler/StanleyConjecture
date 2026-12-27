@@ -25,13 +25,13 @@ used here.
 **Stanley's Conjecture 8.3** (*Some combinatorial properties of Jack symmetric functions*,
 Adv. Math. 77 (1989), [p. 110](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35))
 says that $g_{\mu\nu;\lambda}$ is a polynomial in $\alpha$ with nonnegative integer
-coefficients. Lean proves it when $\nu=(2,1^k)$, for every $k\ge 0$ and all $\mu$ and
-$\lambda$, with no admitted results
-(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`).
-This family contains triples with every positive value of the Littlewood–Richardson
+coefficients. Lean proves it for every hook $\nu=(1+r,1^l)$, with $r,l\ge 0$, and all $\mu$ and
+$\lambda$, assuming three published theorems
+(`SymFun.HookRibbon.stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds`).
+Hook inputs give triples with every positive value of the Littlewood–Richardson
 coefficient $c^\lambda_{\mu\nu}$ of Schur functions. For example,
 $c^\lambda_{\mu\nu}=n-1$ for $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$ and
-$\lambda=(n,\dots,1)$. To our knowledge, it is the first infinite family of triples with
+$\lambda=(n,\dots,1)$. To our knowledge, hook inputs are the first infinite family of triples with
 $c^\lambda_{\mu\nu}>1$ for which Conjecture 8.3 has been proved.
 
 **Ben Dali and D'Adderio's Conjecture 3** (*Macdonald characters from a new formula for
@@ -42,9 +42,19 @@ $(1-t)^{|\rho|}$ and set $q=1+\alpha\gamma$ and $t=1+\gamma$. The conjecture say
 Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ of the normalized
 polynomials, taken with the Macdonald scalar product, is a polynomial in $\alpha$ and
 $\gamma$ with nonnegative integer coefficients. Its constant term in $\gamma$ is
-$g_{\mu\nu;\lambda}$. Lean proves the conjecture when $\nu=(2,1^k)$, assuming five
-published theorems
-(`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`).
+$g_{\mu\nu;\lambda}$. Lean proves the conjecture for every hook $\nu$, assuming the same three
+theorems
+(`SymFun.HookRibbon.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_hook_inputs_holds`).
+For the hooks $\nu=(2,1^k)$ earlier proofs of both conjectures use no admitted results
+(`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds` and
+`SymFun.HookRibbon.bdd_L_family`).
+
+For hooks Lean proves a stronger statement. The coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
+is a combination of the products $(q-1)^i(t-1)^{2|\lambda|-i}$, for $0\le i\le 2|\lambda|$, whose
+coefficients are polynomials in $q$ and $t$ with nonnegative integer coefficients
+(`SymFun.HookRibbon.hook_mixedDifference_holds`). An equivariant refinement of the coefficient has
+an expansion of the same kind in more variables. The guide
+[states both results](HIGHLIGHTS.md#nonnegativity-for-every-hook-input).
 
 **Stanley's Conjecture 8.5**
 ([p. 111](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=36)). Draw partitions with
@@ -58,7 +68,7 @@ g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in
 
 where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
 $2|\lambda|$ factors are upper hooks. Lean proves this for all $\mu$, $\nu$ and $\lambda$ with
-$c^\lambda_{\mu\nu}=1$, assuming the same five published theorems
+$c^\lambda_{\mu\nu}=1$, assuming five published theorems
 (`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`).
 
 The proof is constructive. The
@@ -69,9 +79,10 @@ the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$,
 Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
-The five published theorems are two theorems of Haiman and theorems of Fulton, of Belkale,
-and of Knutson, Tao and Woodward. They are stated in Lean and admitted with `sorry`, that is,
-assumed without a Lean proof. The guide
+The three published theorems are two theorems of Haiman and a theorem of Gangopadhyay, Rasul and
+Sebastian, which we use in a form translated to charts. The five published theorems are the same two
+theorems of Haiman and theorems of Fulton, of Belkale, and of Knutson, Tao and Woodward. All six are
+stated in Lean and admitted with `sorry`, that is, assumed without a Lean proof. The guide
 [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart
 from these admissions the proofs use only Lean's standard axioms. The library declares no
 axioms of its own.
@@ -143,6 +154,9 @@ December 2026.
   together with AI, after we suggested Knutson–Tao honeycombs.
 * GPT Astra 6.2 found the proof of Ben Dali and D'Adderio's conjecture for $`\nu=(2,1^k)`$,
   building on the work we had done together with AI.
+* The geometric approach to the coefficients is Mickler's idea. The proof for every hook input
+  follows it and was found together with AI. GPT Astra 6.3 found the form of the expansion and the
+  partition of the circular complex into intervals.
 
 ## Citing
 

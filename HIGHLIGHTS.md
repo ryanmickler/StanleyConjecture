@@ -20,8 +20,7 @@ the full proofs, more examples and the computations.
 * [How the geometry was found](#how-the-geometry-was-found)
 * [The geometry: the union correspondence](#the-geometry-the-union-correspondence)
 * [Stanley's conjectures](#stanleys-conjectures)
-  * [Conjecture 8.3 for `ν = (2, 1^k)`](#conjecture-83-for-ν--2-1k)
-  * [Macdonald nonnegativity for `ν = (2, 1^k)`](#macdonald-nonnegativity-for-ν--2-1k)
+  * [Nonnegativity for every hook input](#nonnegativity-for-every-hook-input)
   * [Stanley's Conjecture 8.5](#stanleys-conjecture-85)
   * [The canonical Stanley diagram](#the-canonical-stanley-diagram)
   * [Jack Stanley sums](#jack-stanley-sums)
@@ -343,90 +342,104 @@ nothing about the tangent cone.
 
 ## Stanley's conjectures
 
-### Conjecture 8.3 for `ν = (2, 1^k)`
+### Nonnegativity for every hook input
 
-**Proved.** For every $\mu$, $\lambda$ and $k\ge 0$, the pairing
-$\langle J_\mu J_{(2,1^k)},J_\lambda\rangle_\alpha$ is a polynomial in $\alpha$ with
-nonnegative integer coefficients
-([`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21Combined.lean#L42)).
+**Proved, up to three cited results.** Let $\nu=(1+r,1^l)$ be a hook, with $r,l\ge 0$, let $\mu$
+and $\lambda$ be any partitions, and put $N=|\lambda|$. Lean proves
+[Ben Dali and D'Adderio's Conjecture 3](https://arxiv.org/pdf/2404.03904v2#page=19) for
+$T=(\mu,\nu;\lambda)$, and with it Stanley's Conjecture 8.3. It also proves two stronger statements.
+Every positive value of $c_{T}$ occurs for hook inputs. To our knowledge, they are the first infinite
+family of triples with $c_{T}>1$ for which Conjecture 8.3 has been proved.
 
-We call the triples with input $\nu=(2,1^k)$ the **L family**. When $\lambda/\mu$ is a vertical
-strip in $n$ columns, $c_{T}=n-1$. Otherwise $c_{T}\le 1$. So the family contains triples with
-every positive value of $c_{T}$, for example the **staircase triple**
-$\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$, $\lambda=(n,\dots,1)$ with $c_{T}=n-1$. To our knowledge, it
-is the first infinite family of triples with $c_{T}>1$ for which Conjecture 8.3 has been proved.
+**The integral expansion.** There are polynomials $H_i$ with
 
-The proof expands $P_{(2,1^k)}$ by the vertical Pieri rule and separates cases by the shape of
-$\lambda/\mu$ (`Hook21.jackPair_hook21`).
+```math
+G_{T}(q,t)=\sum_{i=0}^{2N}(q-1)^i(t-1)^{2N-i}H_i(q,t),\qquad H_i\in ℕ[q,t].
+```
 
-* For a vertical strip in at least three columns, the
-  [Macdonald theorem below](#macdonald-nonnegativity-for-ν--2-1k) shows that the normalized
-  Macdonald coefficient has nonnegative coefficients. Its constant term in $\gamma$ is the Jack
-  pairing ([`SymFun.jack_nonneg_of_bdd`](StanleyConj/BddJackSpecialization.lean)). This case of the
-  Macdonald theorem uses no admitted results.
-* For a vertical strip in two columns, the denominators in the Pieri rule cancel against hooks
-  (`Hook21.natPoly_twoCol`).
-* For two adjacent boxes in one row and one box in each of $k$ other rows, an explicit Stanley
-  diagram gives the pairing (`Hook21.natPoly_domino`).
-* For all other shapes the pairing is zero.
+For $q=1+\alpha\gamma$ and $t=1+\gamma$ the $i$-th term is $\gamma^{2N}\alpha^iH_i$. Dividing by
+$\gamma^{2N}$ gives Conjecture 3, and the constant term in $\gamma$ gives the Jack pairing
 
-**A second, geometric proof.** This proof uses the tangent cone when $\lambda/\mu$ is a
-vertical strip in $n\ge 3$ columns
-([`UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window`](StanleyConj/Hook21Target.lean#L99)).
-The [Jack link](StanleyConj/ZetaTarget.lean) (`UnionCorr.Zeta.jackLink`) writes the pairing
-as a product of three factors: the exterior factor, which is a product of hooks of the boxes
-outside a set of core boxes; the observer factor, which is $\alpha$ times $n-3$ lower hooks
-of $\nu$; and, up to sign, the multidegree $P_{C}$ of the matrix variety $Y_n$, where
-$C=n-1$. A degeneration of $Y_n$ to coordinate subspaces then writes $P_{C}$ as a sum of
-products of hooks with positive multiplicities. This proof uses
-[five published results](#what-is-left-as-sorry), none of which assumes a case of Conjecture
-8.3. The commutative algebra that it needs is
-[proved in Lean](notes/grojnowski_union/affine_calculations.md#the-window-germ-theorem).
+$$ g_{\mu\nu;\lambda}=\sum_{i=0}^{2N}H_i(1,1)\alpha^i. $$
 
-[Examples for every case](notes/hook_family/examples.md#one-case-split-two-proofs) compare the two
-proofs.
+The expansion asks for more than Conjecture 3. For example, $(q-1)^2/\gamma=\alpha^2\gamma$ has a
+nonnegative coefficient, but $(q-1)^2$ is not $(q-1)H_1+(t-1)H_0$ with $H_0,H_1\in ℕ[q,t]$, since
+$t=1$ would give $H_1(q,1)=q-1$. The form of the expansion is due to GPT Astra 6.3, building on this
+collaboration.
 
-### Macdonald nonnegativity for `ν = (2, 1^k)`
+**The equivariant expansion.** A larger torus acts on the tangent cone $`\mathrm{TC}_{T}`$, so the
+coefficient has a version in more variables, the
+[equivariant Macdonald coefficient](#the-equivariant-macdonald-coefficient). For the characters
+[described in the notes](notes/hook_family/refined_equivariant.md#which-characters-are-allowed), in
+variables $x=(x_i)$, it is zero or, up to a sign and a Laurent monomial, equal to
 
-**Proved, up to five cited results.** For every $\mu$, $\lambda$ and $k\ge 0$, the
-normalized Macdonald coefficient with input $\nu=(2,1^k)$ is a polynomial in $\alpha$ and
-$\gamma$ with nonnegative integer coefficients. This is Ben Dali and D'Adderio's Conjecture
-3 for this family
-([`UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`](StanleyConj/Hook21BddTarget.lean#L77)).
-Mickler found the form of $G_{T}$ for this family, and GPT Astra 6.2 found the proof of
-nonnegativity.
+```math
+\sum_{|a|=2N}\Bigl(\prod_i(x_i-1)^{a_i}\Bigr)H_a(x),\qquad H_a\in ℕ[x].
+```
 
-With $q=1+\alpha\gamma$ and $t=1+\gamma$, for integers $a,b\ge 0$ that are not both zero,
+When $c_{T}>1$ the variables can be $q$, $s$, $u$, the lengths of the ribbons of $\lambda/\mu$ and the
+gaps between them, all independent. Here $u$ is a dilation of the cone and $t$ is $s$ times a power
+of $u$. A [companion result](notes/hook_family/scaled_dilation.md) computes the exact power of $u$
+that divides the coefficient under one such dilation.
 
-$$ \frac{q^{a}t^{b}-1}{t-1}=\frac{(1+\alpha\gamma)^{a}(1+\gamma)^{b}-1}{\gamma}\in ℕ[\alpha,\gamma]. $$
+**The proof** ([note](notes/hook_family/refined_equivariant.md)) is geometric. The approach, to find
+the coefficient as an invariant of a variety with a torus action and to prove nonnegativity by
+degenerating the variety, is Mickler's ([how the geometry was found](#how-the-geometry-was-found)).
 
-It therefore suffices to write $G_{T}$ as a sum of terms, each a monomial in $q$ and $t$ times
-$2N$ binomials $q^{a}t^{b}-1$, with nonnegative exponents throughout.
+1. If $c_{T}>0$, then $\lambda/\mu$ is a union of $p$ ribbons. When $c_{T}>1$, the tangent cone is, up
+   to free variables and linear equations, the tangent cone of an explicit variety of pairs of
+   $p\times p$ matrices $A,B$ with two further coordinates. Setting those two coordinates to zero
+   does not change the K-polynomial and leaves the equations $AB=BA=0$ with bounds on the ranks of
+   $A$ and $B$.
+2. The initial ideal of these equations is squarefree. Its simplicial complex, the
+   [circular complex](notes/hook_family/circular_complex.md), has facets described by pairs of
+   noncrossing matchings.
+3. Its faces are partitioned by one Boolean interval for each facet. Each interval contributes one
+   monomial times $p^2+1$ differences, and the linear equations contribute the other $2N-p^2-1$.
+4. For the characters $q$ and $t$ the sign and the monomial are 1, because $G_{T}$ is a polynomial
+   with value $c_{T}$ at $q=t=0$.
 
-**If $c_{T}\le 1$.** If $c_{T}=0$, then $G_{T}=0$. If $c_{T}=1$, then $G_{T}$ is a product of $2N$
-Macdonald hooks by the Macdonald form of [Conjecture 8.5](#stanleys-conjecture-85). Only this case
-uses the five cited results.
+The Lean names are relative to `SymFun.HookRibbon`.
 
-**If $c_{T}\ge 2$.** Then $\lambda/\mu$ is a vertical strip in $n=c_{T}+1$ columns, and the proof
-uses no admitted results.
+| Statement | Lean | Cited results |
+| --- | --- | --- |
+| Conjecture 8.3 | [`stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
+| Conjecture 3 | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_hook_inputs_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
+| Integral expansion | [`hook_mixedDifference_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
+| Equivariant expansion | [`Characters.refinedHookNonnegativity_holds`](StanleyConj/HookRibbonNonnegativity.lean) | 6 |
+| Independent variables, $c_{T}>1$ | [`Characters.weightedHookNonnegativity`](StanleyConj/HookRibbonNonnegativity.lean) | 1 |
 
-1. The vertical Pieri rule writes $G_{T}$ as $2N-n^2-1$ hooks times a rational function of the
-   hooks of the boxes that meet the strip
-   ([calculation](notes/hook_family/double_pieri.md)).
-2. After a product of binomials is taken out, this function is a sum over the lattice
-   $`ℤ^{2(n-1)}`$ of one monomial for each lattice point. The exponents are piecewise linear
-   in the point
-   ([path identity](notes/hook_family/hook_family_nonnegativity.md#3-an-identity-on-a-path)).
-3. The lattice is divided into cones on which the exponents are linear. Each lattice point is
-   assigned to exactly one cone, so no overlap is subtracted. Summing the geometric series on each
-   cone gives a finite sum of terms.
-4. Multiplying by the binomials cancels the denominator of each term and leaves a monomial with
-   nonnegative exponents times $n^2+1$ binomials. Each term of $G_{T}$ then has
-   $(2N-n^2-1)+(n^2+1)=2N$ binomials
-   ([`ConeSum.nonneg`](StanleyConj/Hook21BddFan.lean#L177)).
+The three results are Haiman's two theorems, through [Claim K](#the-geometry-the-union-correspondence), and
+the theorem of Gangopadhyay, Rasul and Sebastian on [nested pairs](StanleyConj/WGANested.lean). The
+equivariant expansion also uses the three results on Horn's inequalities listed for
+[Conjecture 8.5](#what-is-left-as-sorry). When $r\le 1$ or $l\le 1$ the integral expansion has
+[a separate proof](notes/hook_family/hook_inputs.md) that uses no cited results. The theorems
+concern the whole coefficient. They leave open the sign of its individual Schubert contributions.
 
-The [proof note](notes/hook_family/hook_family_nonnegativity.md) gives each step and a map of the
-Lean proof.
+#### The L family
+
+The triples with $\nu=(2,1^k)$, the hook with $r=1$ and $l=k$, form the **L family**. We proved this
+case first, and the results above generalize it. The proofs below follow an earlier strategy, closer
+to Mickler's work on [windows](#how-the-geometry-was-found): they write the coefficient as a product
+of hooks times one function of the remaining hooks, and prove that this function is nonnegative. An
+example is the **staircase triple** $\mu=(n-1,\dots,1)$, $\nu=(2,1^{n-2})$, $\lambda=(n,\dots,1)$,
+which has $c_{T}=n-1$.
+
+* **The Pieri proof** uses no cited results
+  ([Conjecture 8.3](StanleyConj/Hook21Combined.lean#L42),
+  [Conjecture 3 and the integral expansion](StanleyConj/Hook21MixedRibbon.lean)). When
+  $c_{T}\ge 2$, two applications of the vertical Pieri rule write $G_{T}$ as a product of hooks times a
+  rational function of the hooks of the boxes that meet $\lambda/\mu$. A division of a lattice into
+  disjoint cones writes this function as a sum of monomials times binomials $q^{a}t^{b}-1$, with $2N$
+  binomials in each term of $G_{T}$. Mickler found the form of $G_{T}$ for this
+  family, and GPT Astra 6.2 found the proof of nonnegativity
+  ([note](notes/hook_family/hook_family_nonnegativity.md)).
+* **The first geometric proof of Conjecture 8.3.** The Jack pairing is a product of hooks times the
+  multidegree of a matrix variety $Y_n$, up to sign. A degeneration of $Y_n$ to coordinate subspaces
+  writes the multidegree as a sum of products of hooks. This proof uses
+  [five published results](#what-is-left-as-sorry)
+  ([theorem](StanleyConj/Hook21Target.lean#L99),
+  [comparison of the two proofs](notes/hook_family/examples.md#one-case-split-two-proofs)).
 
 ### Stanley's Conjecture 8.5
 
@@ -922,7 +935,9 @@ Claim K).
   ([`UnionCorr.Zeta.coreFormula_exists`](StanleyConj/Hook21CoreGrading.lean);
   [note](notes/geometric_symmetries/equivariant_macdonald.md#6-the-core-formula)). So one
   equivariant coefficient determines $G_{T}$ for all these triples with the same $n$.
-* **Equivariant nonnegativity (open).** We conjecture that the equivariant coefficient of
+* **Hook inputs.** For every hook input the equivariant coefficient has a
+  [nonnegative expansion](#nonnegativity-for-every-hook-input) in the differences of all the variables.
+* **Products of hooks (open).** We conjecture that the equivariant coefficient of
   the staircase triple is, up to a signed monomial, a sum of products of hooks
   (`Geo.KWindowNonneg n`). Lean proves this for $n=2$ and proves that the case $n$ implies a
   hook expansion of $G_{T}$ for every triple of the L family with $n\ge 3$ strip columns.
@@ -955,8 +970,8 @@ column.
 
 | Conjecture | Lean proposition | Proved cases |
 | --- | --- | --- |
-| [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35), for all triples | [`stanley1989_conj_8_3_nonnegativity`](StanleyConj/Conjectures.lean#L75) | [`ν = (2, 1^k)`](#conjecture-83-for-ν--2-1k); $c_{T}=1$, by [Conjecture 8.5](#stanleys-conjecture-85) |
-| [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [`ν = (2, 1^k)`](#macdonald-nonnegativity-for-ν--2-1k); [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
+| [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35), for all triples | [`stanley1989_conj_8_3_nonnegativity`](StanleyConj/Conjectures.lean#L75) | [every hook input](#nonnegativity-for-every-hook-input); $c_{T}=1$, by [Conjecture 8.5](#stanleys-conjecture-85) |
+| [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [every hook input](#nonnegativity-for-every-hook-input); [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
 | [*Revisited*, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [Conditional expansions](#jack-stanley-sums) |
 | [*Hidden Structure*, Conjecture 1.7, (11)](https://arxiv.org/pdf/2605.10608v1#page=4) | [`MacStanleySums.C2.MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean#L138) | [The Petersen triple](#micklers-26-term-petersen-sum) |
 
@@ -988,8 +1003,10 @@ any change made in the Lean statement.
 
 | Result | Admitted published results |
 | --- | --- |
-| Conjecture 8.3 for $\nu=(2,1^k)$ | none |
-| Conjecture 8.5, the diagram $D_{T}$, and Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
+| Conjecture 8.3, Ben Dali–D'Adderio and the integral expansion for every hook input | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8 |
+| The equivariant expansion for every hook input | the three above, and the results of Fulton, Belkale, and Knutson, Tao and Woodward listed below for Conjecture 8.5 |
+| Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
+| Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
 | The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1; Lassalle, [arXiv:math/0703487v2](https://arxiv.org/abs/math/0703487v2), §3 |
 | Laurent integrality of shifted Jack coefficients, by interpolation | Lassalle, as above. Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |

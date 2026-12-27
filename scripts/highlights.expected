@@ -6,6 +6,10 @@ UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+SymFun.HookRibbon.stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 SymFun.jack_nonneg_of_bdd
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -22,6 +26,14 @@ UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.hook_mixedDifference_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_hook_inputs_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.Zeta.bddNonneg_hook21_of_lShaped
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -754,6 +766,30 @@ UnionCorr.evalEquivariantMacPair_physical
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.Characters.refinedHookNonnegativity_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (6): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.Characters.weightedHookNonnegativity
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (1): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds
+SymFun.HookRibbon.Scaled.scaled_expansion
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (6): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.Scaled.exact_lowest
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (6): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.Scaled.equivariant_strong
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (6): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
+SymFun.HookRibbon.Scaled.equivariant_order
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (6): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.ConeTor.restrict_macdonaldClass
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
