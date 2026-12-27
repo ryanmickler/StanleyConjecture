@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
 
       # Use the generator's own manifest, separate from the proof dependencies.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -61,7 +61,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           python3 scripts/build_docs.py .lake/doc-gen4/.lake/build/bin/doc-gen4 "$RUNNER_TEMP/site"
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site
           retention-days: 7
