@@ -15,6 +15,11 @@ The [Pieri calculation](double_pieri.md) reduces Schur multiplicities above
 one to a window. The proof for this range, including its balanced
 expansion, uses no admissions. The multiplicity-zero and one cases
 use [five cited inputs](../progress/bdd_hook21.md#proof-dependencies-and-checks).
+A [later proof](hook_inputs.md) treats every multiplicity by one
+factorization and uses no admissions. The conjecture also holds for
+[every hook input](refined_equivariant.md#the-physical-coefficient-for-every-hook),
+by a geometric proof. The proof here follows an earlier strategy, closer to
+Mickler's work on windows.
 
 ### Lean proof map
 

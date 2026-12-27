@@ -55,7 +55,7 @@ For $\nu=(2,1^k)$ and $\lambda/\mu$ a vertical strip in three columns, the matri
 the geometric proof of Conjecture 8.3 is the cone over Gr(3,6). Its multidegree, `classP 3` in
 Lean, is invariant under the $`S_6\times ℤ_2`$ substitutions of its six weight generators. In
 the factorization of the Jack pairing in that proof
-([Conjecture 8.3](../../HIGHLIGHTS.md#conjecture-83-for-ν--2-1k)), the factor $`P_C`$ is this multidegree
+([the L family](../../HIGHLIGHTS.md#the-l-family)), the factor $`P_C`$ is this multidegree
 evaluated at the weights of the triple. It therefore agrees for triples whose weights are
 related by these substitutions. Both statements are proved without `sorry`. Neither asserts
 invariance of the full Jack coefficient ([`S6WeylInvariance.lean`](../../StanleyConj/S6WeylInvariance.lean)).
