@@ -27,20 +27,17 @@ refereed).
 Status. Every theorem of this file is proved here from theorems of the library. They rest on
 `YnClassEq 3`, derived here from `detColon` (`UnionDetColon.lean`, proved with no `sorry`),
 and `jackRatio3WeylInvariance` rests also on `jackLink` (`ZetaTarget.lean`). By `#sorry_deps`
-(12 December 2026):
+(27 December 2026):
 * `classPWeylInvariance` and `pCat3WeylInvariance` reach no `sorry`.
-* `jackRatio3WeylInvariance` rests, through `jackLink`, on five results left as `sorry`:
+* `jackRatio3WeylInvariance` rests, through `jackLink`, on three results left as `sorry`:
   - `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`
     (`WGANested.lean`);
-  - `Geo.knutson_miller2005_thm_d_positivity_multidegree_prime`,
-    `Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree` (`GeoExternal.lean`);
   - `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` and
     `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`
     (`UnionJackTheorem.lean`).
 
-  The docstring of each gives its source. For the Gangopadhyay–Rasul–Sebastian, Nakajima and
-  Costello–Grojnowski results it also says which step from the source to the Lean statement is
-  ours.
+  The docstring of each gives its source and says which step from the source to the Lean
+  statement is ours.
 -/
 
 open MvPolynomial Geo

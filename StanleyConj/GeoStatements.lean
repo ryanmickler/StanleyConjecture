@@ -1,5 +1,5 @@
 import StanleyConj.GeoPolynomials
-import StanleyConj.GeoExternal
+import StanleyConj.GeoSplit
 
 /-!
 # Window nonnegativity for `ν = (2, 1^k)`: statements
@@ -16,8 +16,8 @@ The results of the geometric part, with the file where each is stated:
 * **Theorem 1** (nonnegativity, for the multidegree): `classP_nonneg` and `classN_nonneg`. This
   is the draft's Theorem `geo:thm:main` for the classes `𝒞(𝒫)`, `𝒞(𝒩)` themselves, without
   the identification of the classes with `P_C`, `W_C`. Its proof in the draft uses
-  Prop. `geo:prop:degeneration`, Lemma `geo:lem:P`, Lemma `geo:lem:dims`, and the external
-  results of `GeoExternal.lean`.
+  Prop. `geo:prop:degeneration`, Lemma `geo:lem:P`, Lemma `geo:lem:dims`, and the theorems of
+  Knutson and Miller in `GeoExternal.lean`.
 * **Theorem 2** (walls, for the `K`-polynomial): `kwall_N_lattice`, `kwall_P_lattice`
   (`GeoKWallsLattice.lean`), `kwall_P_pivot` (`GeoKWallsPivot.lean`), `kwall_N_reverse` and
   `kwall_P_reverse` (`GeoKWallsReverse.lean`), with the definitions in `GeoKWalls.lean`

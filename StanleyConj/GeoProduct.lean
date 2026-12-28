@@ -1,4 +1,4 @@
-import StanleyConj.GeoExternal
+import StanleyConj.GeoSplit
 
 /-!
 # The class of a product

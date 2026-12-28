@@ -118,7 +118,7 @@ def headlines : List (String × List Name) :=
        ``MacCongruence.mickler_2606_17822v3_thm_2_mac_lr_laurent, ``MacCongruence.mickler_2606_17822v3_prop_5_mac_output_pivot,
        ``MacCongruence.mickler_2606_17822v3_prop_7_mac_input_pivot, ``MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_lambda,
        ``MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_nu, ``MacCongruence.mickler_2606_17822v3_thm_2_pivot_congruence_mu]),
-    ("Window nonnegativity: cited results (GeoExternal) and dimension theory (GeoKrull*, GeoZeroLocus)",
+    ("Window nonnegativity: multidegrees (GeoExternal, GeoMultidegreeProofs) and dimension theory (GeoKrull*, GeoZeroLocus)",
       [``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree, ``Geo.krullDim_eq_of_hilb_eq,
        ``Geo.krullDim_extSum, ``Geo.isPrime_extSum, ``Geo.eq_of_le_of_krullDim_eq,
        ``Geo.le_krullDim_of_injective, ``Geo.krullDim_ker_le, ``Geo.krullDim_le_of_zeroLocus_subset]),
@@ -460,7 +460,6 @@ def citedAdmissions : List Name :=
    ``UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch,
    ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
    ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
-   ``Geo.knutson_miller2005_thm_d_positivity_multidegree_prime, ``Geo.knutson_miller2005_thm_i_7_1_additivity_multidegree,
    ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn]
 
 /-- Labels for statements in the dependency graph. -/

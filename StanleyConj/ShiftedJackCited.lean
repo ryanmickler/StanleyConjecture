@@ -1,12 +1,14 @@
 import StanleyConj.ShiftedJackBar
 import StanleyConj.ShiftedJackCharacters
+import StanleyConj.ShiftedJackLassalleProof
 
 /-!
-# Published inputs for the two proofs of shifted Jack integrality
+# Published results used in the two proofs of shifted Jack integrality
 
-The interpolation argument uses Lassalle and Naqvi–Sahi–Sergel. The character
-argument uses Ben Dali. All three hypotheses and the proofs using them are defined
-in the imported modules, independently of these citations.
+The interpolation argument uses the shift theorem of Lassalle, which is proved in
+`ShiftedJackLassalleProof`, and a theorem of Naqvi, Sahi and Sergel. The character argument uses
+a theorem of Ben Dali. The last two are admitted here. All three hypotheses, and the proofs using
+them, are defined in the imported modules independently of these citations.
 -/
 
 open SymFun
@@ -15,26 +17,29 @@ noncomputable section
 
 namespace ShiftedJack
 
-/-- **Cited theorem.** Lassalle's shift takes a homogeneous symmetric function to a shifted
-symmetric function with that leading term. On a power sum of type `ρ` its values are
-`α^(ℓ(ρ)−|ρ|) z_ρ Θ_ρ`, with the unscaled character `Θ_ρ` of `character`.
+/-- **Lassalle's shift theorem in finitely many variables.** Lassalle's shift takes a homogeneous
+symmetric function to a shifted symmetric function with that leading term. On a power sum of type
+`ρ` its values are `α^(ℓ(ρ)−|ρ|) z_ρ Θ_ρ`, with the unscaled character `Θ_ρ` of `character`.
 
 **Source.** M. Lassalle, *A positivity conjecture for Jack polynomials*, Math. Res. Lett. 15
 (2008), 661–681, [arXiv:math/0703487v2](https://arxiv.org/pdf/math/0703487v2#page=7),
-§2.2, p. 6, §3, unnumbered Theorem after (3.1), p. 7, and Proposition 2, (3.2), p. 8.
-Lassalle explains the theorem using (2.3) and (2.4) and omits a direct proof.
+§2.2, pp. 5–6, §3, unnumbered Theorem after (3.1), p. 7, and Proposition 2, (3.2), p. 8.
+Lassalle derives the theorem from the identities (2.3) and (2.4) for generalized binomial
+coefficients and omits a direct proof. The Lean proof is
+`ShiftedJack.LassalleProof.hasShiftPolynomial_holds`. It takes the limit `q = 1 + α ε`,
+`t = 1 + ε`, `ε → 0` of the integral shifted Macdonald functions and has no admitted inputs.
 
-On 12 December 2026 the v2 PDF and TeX were checked for the shift, the leading term,
-the binomial factor for repeated ones and the normalization of the power sums. We take
-the finite-variable restriction in rank `N ≥ d`, with `N > 0`, extending coefficients
-to `ℚ(α)` by linearity. Adding `N/α` to all of Lassalle's variables `x_i - i/α` gives
-`node` with zero-based row indices. This common translation preserves symmetry and the top
-part. Equation (3.1) gives zero below size. We require the values only for diagrams
-of length at most `N` and do not use surjectivity of the shift. -/
+**Comparison with the source.** We take the restriction to `N ≥ d` variables, with `N > 0`, and
+extend coefficients to `ℚ(α)` by linearity. Adding `N/α` to all of Lassalle's variables
+`x_i - i/α` gives `node` with zero-based row indices. This common translation preserves symmetry
+and the top part. Equation (3.1) gives the value zero below size `d`. We state the values only for
+diagrams of length at most `N`. Lassalle also states that the shift is an isomorphism onto the
+shifted symmetric functions, which is not part of this theorem. The conventions were checked
+against the v2 PDF on 12 and 27 December 2026. -/
 theorem lassalle_math_0703487v2_sec_3_shift_top_part
     {P : YoungDiagram → SymFun (RatFunc ℚ)} (hP : IsJackP jackAlpha P) :
-    HasShiftPolynomial P := by
-  sorry
+    HasShiftPolynomial P :=
+  LassalleProof.hasShiftPolynomial_holds hP
 
 /-- **Cited theorem.** The dehomogenization operator `Ξ` sends an ordinary monomial to a
 polynomial over `ℕ[r]`. On symmetric homogeneous inputs `Ψ = S Ξ S` is characterized by
