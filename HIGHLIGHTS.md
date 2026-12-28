@@ -5,6 +5,15 @@ describes how the geometry behind the proofs was found, and it outlines each pro
 names the main Lean declarations and the results they assume. The [notes](notes/README.md) give
 the full proofs, more examples and the computations.
 
+The main results are
+
+* [nonnegativity for hooks](#nonnegativity-for-every-hook-input): Stanley's Conjecture 8.3 and its
+  Macdonald form hold when one input is a hook;
+* [Stanley's Conjecture 8.5](#stanleys-conjecture-85): a Jack coefficient with Schur coefficient one
+  is a product of hooks, and an explicit rule gives the hooks;
+* [Geometric KTT](#geometric-ktt): the tangent cone that determines a coefficient is the product of
+  two smaller ones when an essential Horn inequality is an equality.
+
 **Reading the status**
 
 * **Proved**: the proof uses no `sorry` and only the standard Lean axioms (`propext`,
@@ -19,6 +28,7 @@ the full proofs, more examples and the computations.
 * [The conjectures](#the-conjectures)
 * [How the geometry was found](#how-the-geometry-was-found)
 * [The geometry: the union correspondence](#the-geometry-the-union-correspondence)
+* [Geometric KTT](#geometric-ktt)
 * [Stanley's conjectures](#stanleys-conjectures)
   * [Nonnegativity for every hook input](#nonnegativity-for-every-hook-input)
   * [Stanley's Conjecture 8.5](#stanleys-conjecture-85)
@@ -278,12 +288,6 @@ cone is a Stanley sum ([Stanley sums of chambers](#stanley-sums-of-chambers)). W
 at $I_{T}$, the cone is itself a linear subspace, and $G_{T}$ is the value of one diagram
 ([Conjecture 8.5](#stanleys-conjecture-85)).
 
-**Geometric KTT factorization (open).** We conjecture that when KTT factorization writes $c_{T}$
-as the product of the coefficients of two smaller triples, the tangent cone
-$`\mathrm{TC}_{T}`$ is linearly isomorphic to the product of their tangent cones. Lean states a
-precise form, GKTT, from our unpublished notes
-([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249)) and proves no case of it.
-
 ### The K-theoretic Grojnowski union theorem
 
 **Proved, up to two cited results.** Classes in the equivariant K-theory of the Hilbert schemes
@@ -339,6 +343,76 @@ inputs, the coordinate ring of $𝔏$ is Gorenstein, including at its singular p
 shows that the last Betti number of the resolution above is one. It uses Haiman's Theorem 1 and
 the results leading to it ([proof note](notes/grojnowski_union/gorenstein.md)). The theorem says
 nothing about the tangent cone.
+
+## Geometric KTT
+
+**Proved, up to ten cited results.** King, Tollu and Toumazet (KTT) proved that some
+Littlewood–Richardson coefficients are products of two smaller ones. Geometric KTT says that the
+tangent cones of the union correspondence factor in the same way.
+
+**The theorem.** Choose sets $I$, $J$ and $K$ of rows of $\mu$, $\nu$ and $\lambda$, with the same
+number of elements. Let $A$ be the triple of the chosen rows and $B$ the triple of the remaining
+rows. Number the rows from 0, and let $p(I)$ be the partition with parts $i_a-a$, where
+$i_0,i_1,\dots$ are the elements of $I$ in increasing order. Assume that
+
+* the chosen rows of $\mu$ and $\nu$ have the same total length as those of $\lambda$;
+* the Schur coefficient of $(p(I),p(J);p(K))$ is one.
+
+This says that an essential Horn inequality of $T$ is an equality. King, Tollu and Toumazet proved
+that then $c_{T}=c_{A}c_{B}$ if $c_{T}>0$. Geometric KTT says that $I_{T}$ lies on $𝔏$ if and only if
+$I_{A}$ and $I_{B}$ lie on their union correspondences, and that in this case there is a linear
+isomorphism of schemes
+
+$$ \mathrm{TC}_T\cong\mathrm{TC}_A\times\mathrm{TC}_B $$
+
+for every positive value of $c_{T}$
+([`UnionCorr.KTT.kttStatement_holds`](StanleyConj/GenKTTTheorem.lean)). Mickler conjectured this
+statement.
+
+**Example.** Let $T=((2,1,1),(2,1,1);(3,2,2,1))$. Choose the second row of each input and the third
+row of the output. Then $A=((1),(1);(2))$, and $B=((2,1),(2,1);(3,2,1))$ is the Petersen triple
+$T_\star$. Since $c_{A}=1$, the cone of $A$ is a linear space, of dimension 4. Thus
+
+$$ \mathrm{TC}_T\cong ℂ^4\times\mathrm{TC}_{T_\star}, $$
+
+and up to a factor of affine space the cone of $T$ is again the cone over Gr(3,6).
+
+**The refined equivariant Geometric KTT product.** The isomorphism respects the dilation of the cones
+and the horizontal scaling of the plane. The vertical scalings of the two sides differ by a
+one-parameter group of symmetries on each factor, $\gamma_A$ and $\gamma_B$. Let $u$ be the parameter
+of the dilation and put $t=su$. Write $G_T(q,s,u;\zeta)$ for the equivariant Macdonald coefficient
+with $u$ as a further variable, where $\zeta$ is an element of a torus of symmetries of the cone. Let
+$a_j$ and $b_j$ be the heights of column $j$ in the output diagrams of $A$ and $B$. Then
+
+```math
+\begin{aligned}
+G_T(q,s,u;\zeta)={}&(su)^{\Delta}\,G_A\big(q,s,u;\gamma_A((su)^{-1})\zeta_A\big)
+\\ &\cdot G_B\big(q,s,u;\gamma_B((su)^{-1})\zeta_B\big),\qquad \Delta:=\sum_j a_j b_j,
+\end{aligned}
+```
+
+where $\zeta_A$ and $\zeta_B$ are independent elements of the tori acting on the two factors, and
+$\zeta$ is the pair. The formula holds for all nonzero $q$, $s$ and $u$ in any field
+([`UnionCorr.KTT.scaledEquivariantMacdonald_factorization`](StanleyConj/GenKTTScaled.lean)). At $u=1$
+it becomes the **equivariant Geometric KTT product**, the formula for $G_T(q,t;\zeta)$
+([`UnionCorr.KTT.equivariantMacdonald_factorization`](StanleyConj/GenKTTMacdonald.lean)). If also
+$\zeta=1$, the left side is the Macdonald coefficient of $T$. The corrections remain on the right, so
+the two factors there need not be the Macdonald coefficients of $A$ and $B$. The formula does not
+assert that the coefficients are nonnegative.
+
+If $c_{A}=1$, the cone of $A$ is a linear space and $G_A$ is a signed monomial times a product of
+$2|\lambda_A|$ factors $1-q^it^j$ with integers $i$ and $j$, where $\lambda_A$ is the output of $A$.
+Up to a signed monomial, the coefficient of $T$ is then a product of such factors times the
+equivariant coefficient of $B$ at one point. This has the shape that
+[windowing](#how-the-geometry-was-found) predicts when $T$ is a window of $B$. The theorem does not
+identify the factors with hooks of $T$.
+
+**The proof** moves the chosen rows away from the remaining ones along a Hamiltonian vector field
+that preserves $𝔏$, and compares the singularity at $I_{T}$ with the one at a pair of separated
+points. This requires that the dimension of the tangent space at $I_{T}$ is the sum of the dimensions
+at $I_{A}$ and $I_{B}$. The equality follows from Schubert calculus and from the smoothness of $𝔏$ at
+triples with Schur coefficient one. The [note](notes/geometric_ktt/geometric_ktt.md) gives the proof,
+and a [second note](notes/geometric_ktt/gktt_weights.md) constructs the corrections and gives examples.
 
 ## Stanley's conjectures
 
@@ -983,9 +1057,8 @@ column.
 * **Equivariant nonnegativity of the core**
   ([`Geo.KWindowNonneg`](StanleyConj/GeoStatements.lean)) is open for $n\ge 3$
   ([above](#the-equivariant-macdonald-coefficient)).
-* **Geometric KTT factorization**
-  ([`UnionCorr.KTT.KTTStatement`](StanleyConj/GenKTT.lean#L249)) and the factorization
-  conjecture for Jack coefficients (*Revisited*, Conjecture 4.4) are open.
+* **The factorization conjecture for Jack coefficients** (*Revisited*, Conjecture 4.4) is open.
+  [Geometric KTT](#geometric-ktt) gives a product of equivariant coefficients at corrected values.
 * **Statement (W)** (`UnionCorr.StanleySmooth.StatementW`) says that at a smooth point $I_{T}$ every
   Stanley diagram in a degeneration of the tangent cone has exactly $|\lambda|$ lower hooks. Only an
   earlier route to Conjecture 8.5 uses it, and the proof above does not.
@@ -1012,9 +1085,9 @@ any change made in the Lean statement.
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Knutson and Miller, [arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3), Theorems D and 1.7.1. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
-| None: stated in [`GenKTT.lean`](StanleyConj/GenKTT.lean#L196) and used in no proof | King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4 |
+| [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
-The library has 16 admitted declarations. Thirteen are external results. The other three are the
+The library has 20 admitted declarations. Seventeen are external results. The other three are the
 theorem on [nested pairs in charts](StanleyConj/WGANested.lean) and the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean),
 whose statements in Lean use arguments from our notes.
