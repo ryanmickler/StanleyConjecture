@@ -29,8 +29,8 @@ and Theorem C, pp. 2 and 11.
 
 **Proof.** The polynomial $\Xi(x^\eta)$ is the bar monomial $`\bar x^{\eta}`$. For $\eta\neq 0$ let $m$
 be the largest entry of $\eta$ and $k$ the first index with $\eta_k=m$. Let $l$ be the number of
-$j>k$ with $\eta_j=m$ plus the number of $j < k$ with $\eta_j=m-1$. Let $\eta^*$ be $\eta$ with
-$\eta_k$ replaced by $m-1$. Let $P[\eta]$ be the set of compositions obtained from $\eta^*$ by moving
+$j>k$ with $\eta_j=m$ plus the number of $j < k$ with $\eta_j=m-1$. Let $`\eta^*`$ be $\eta$ with
+$\eta_k$ replaced by $m-1$. Let $P[\eta]$ be the set of compositions obtained from $`\eta^*`$ by moving
 $t>0$ boxes from entry $k$ to another entry $j$, where $\eta_j+t+1\le m$ if $j>k$ and
 $\eta_j+t+1 < m$ if $j < k$. We define the bar monomials by $`\bar x^{0}=1`$ and
 
