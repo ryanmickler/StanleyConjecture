@@ -19,6 +19,8 @@ import StanleyConj.TriGridDefs
 import StanleyConj.HiveLR
 import StanleyConj.HivePuzzleDefs
 import StanleyConj.HivePuzzleBijection
+import StanleyConj.HiveRigidity
+import StanleyConj.HiveFulton
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
 import StanleyConj.Macdonald
