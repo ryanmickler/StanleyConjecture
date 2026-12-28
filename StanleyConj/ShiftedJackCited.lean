@@ -1,14 +1,16 @@
 import StanleyConj.ShiftedJackBar
 import StanleyConj.ShiftedJackCharacters
 import StanleyConj.ShiftedJackLassalleProof
+import StanleyConj.ShiftedJackNSSProof
 
 /-!
 # Published results used in the two proofs of shifted Jack integrality
 
 The interpolation argument uses the shift theorem of Lassalle, which is proved in
-`ShiftedJackLassalleProof`, and a theorem of Naqvi, Sahi and Sergel. The character argument uses
-a theorem of Ben Dali. The last two are admitted here. All three hypotheses, and the proofs using
-them, are defined in the imported modules independently of these citations.
+`ShiftedJackLassalleProof`, and the bar monomial theorem of Naqvi, Sahi and Sergel, which is proved
+in `ShiftedJackNSSProof`. The character argument uses a theorem of Ben Dali, which is admitted here.
+All three hypotheses, and the proofs using them, are defined in the imported modules independently of
+these citations.
 -/
 
 open SymFun
@@ -41,25 +43,30 @@ theorem lassalle_math_0703487v2_sec_3_shift_top_part
     HasShiftPolynomial P :=
   LassalleProof.hasShiftPolynomial_holds hP
 
-/-- **Cited theorem.** The dehomogenization operator `Ξ` sends an ordinary monomial to a
-polynomial over `ℕ[r]`. On symmetric homogeneous inputs `Ψ = S Ξ S` is characterized by
-symmetry, the given top part and vanishing at the smaller positive nodes.
+/-- **The bar monomial theorem of Naqvi, Sahi and Sergel.** The dehomogenization operator `Ξ` sends
+an ordinary monomial to a polynomial over `ℕ[r]`. On symmetric homogeneous inputs `Ψ = S Ξ S` is
+characterized by symmetry, the given top part and vanishing at the smaller positive nodes.
 
-**Source.** Y. Naqvi, S. Sahi and E. Sergel, *Interpolation polynomials, bar monomials,
-and their positivity*, IMRN 2023 (8), 6809–6844, [doi:10.1093/imrn/rnac049](https://doi.org/10.1093/imrn/rnac049).
-In [arXiv:2104.08598v1](https://arxiv.org/pdf/2104.08598v1#page=8), see Definition 3.1
-and the definition of `Ψ`, p. 8, Proposition 3.5, p. 9, Definition 3.10, p. 10, and
-Theorem C, pp. 2 and 11, proved in §4.3, p. 16.
+**Source.** Y. Naqvi, S. Sahi and E. Sergel, *Interpolation polynomials, bar monomials, and their
+positivity*, IMRN 2023 (8), 6809–6844, [doi:10.1093/imrn/rnac049](https://doi.org/10.1093/imrn/rnac049).
+In [arXiv:2104.08598v1](https://arxiv.org/pdf/2104.08598v1#page=8), see Definition 3.1 and the
+definition of `Ψ`, p. 8, Proposition 3.5, p. 9, Definition 3.10, p. 10, and Theorem C, pp. 2 and 11,
+proved in §4.3, p. 16.
 
-On 12 December 2026 the v1 PDF was checked for the sign, the characterization in
-Proposition 3.5 and the proof of Theorem C by bar games. The field `ℚ(r) = ℚ(α)` has
-`r = 1/α`, and the exponent vectors have zero-based indices. We use only the implication
-from the three interpolation properties to equality with `Ψ f`. For a zero top part
-this is uniqueness on nodes of smaller size, Theorem 2.2. We omit the degree estimate
-in `r` and the explicit combinatorial formula. The conversion of the matrix coefficients
-to the positive-node convention is proved in `hasBarOperator_of_barMonomials`. -/
-theorem naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials : BarMonomialTheorem := by
-  sorry
+**Proof.** The Lean proof is `ShiftedJack.NSSProof.barMonomialTheorem_holds` and has no admitted
+result. It defines the bar monomials by the recursion (4.9) of Theorem 4.19, p. 18, and derives their
+interpolation properties from it. The source defines them with nonsymmetric Jack polynomials and
+proves (4.9).
+
+**Comparison with the source.** The v1 PDF was checked on 12 December 2026 for the sign, the
+characterization in Proposition 3.5 and the proof of Theorem C by bar games, and on 28 December 2026
+for the results used in the proof. The field `ℚ(r) = ℚ(α)` has `r = 1/α`, and the exponent vectors
+have zero-based indices. We use only the implication from the three interpolation properties to
+equality with `Ψ f`. For a zero top part this is uniqueness on nodes of smaller size, Theorem 2.2. We
+omit the degree estimate in `r` and the explicit combinatorial formula. The conversion of the matrix
+coefficients to the positive-node convention is proved in `hasBarOperator_of_barMonomials`. -/
+theorem naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials : BarMonomialTheorem :=
+  NSSProof.barMonomialTheorem_holds
 
 /-- **Cited theorem.** The structure coefficients for pointwise multiplication of
 unscaled Jack characters are integer polynomials in `b = α - 1`.

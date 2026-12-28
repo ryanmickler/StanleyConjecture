@@ -166,7 +166,7 @@ lose exactly the two Gutschwager dependencies. These include
 [shifted strong Stanley theorem](shifted_strong_stanley.md#published-inputs).
 We also checked their six and eight transitive admissions respectively
 with `#sorry_deps`. The shifted theorem adds Molev and Lassalle to the
-six ordinary inputs. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
+six ordinary inputs. Lean has since proved both results. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
 passed.
 
 ## Integration with the documentation branches

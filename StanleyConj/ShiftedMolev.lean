@@ -1,5 +1,6 @@
 import StanleyConj.ShiftedTableau
 import StanleyConj.Schur
+import StanleyConj.ShiftedMolevRule
 
 /-!
 # Multiplicity one in the double Schur rule
@@ -143,27 +144,61 @@ def doubleLR (μ ν lam : YoungDiagram) (z : ℤ → ℤ) :=
 /-- Shifted Schur multiplication in Molev's Corollary 3.3 normalization. -/
 def shiftedLR (μ ν lam : YoungDiagram) := doubleLR μ ν lam (fun k => -k)
 
-/-- **Cited theorem.** Molev's double Littlewood–Richardson rule, restricted to
-input symmetry and its ordinary degree. The sum in (2.2) is symmetric in the
-two shapes for arbitrary integer parameters. In defect zero it is the
-ordinary Schur coefficient.
+/-- **Molev's double Littlewood–Richardson rule**, restricted to input symmetry and its ordinary
+degree. The sum in (2.2) is symmetric in the two shapes for arbitrary integer parameters. In defect
+zero it is the ordinary Schur coefficient.
 
 **Source.** A. I. Molev, [*Littlewood–Richardson polynomials*](https://doi.org/10.1016/j.jalgebra.2008.02.034),
 J. Algebra 321 (2009), [arXiv:0704.0065v3](https://arxiv.org/pdf/0704.0065v3#page=7),
-Theorem 2.1, (2.2) and the paragraph following it, pp. 6–7, and Corollary 2.9, p. 13.
-The specialization to shifted Schur coefficients is Corollary 3.3, (3.4),
-pp. 16–17. Checked the v3 PDF on 12 December 2026 for the column reading
-order, boundedness, summation, symmetry and the specialization in (3.4).
-The two labels of each difference have been restored to one-based indexing.
-Each column of the reverse tableau has distinct labels. The barred labels
-are therefore recorded exactly by the changes in row lengths, and their
-increasing reading order makes the endpoint partition condition sufficient.
-The sum is empty when containment fails. Its finiteness is proved above. -/
+Theorem 2.1, (2.2) and the paragraph following it, p. 7, and Corollary 2.9, p. 13. The
+specialization to shifted Schur coefficients is Corollary 3.3, (3.4), pp. 16–17.
+
+**Proof.** The Lean proof is in `ShiftedMolevProof.lean` and `ShiftedMolevRule.lean` and has no
+admitted result. As in §2 of the paper, the coefficients of a product of double Schur polynomials
+are determined by a recurrence. The paper compares them with the tableau sum by a bijection on
+barred tableaux. We use operators on diagrams and a determinant for this step.
+
+**Comparison with the source.** The v3 PDF was checked on 12 December 2026 for the column reading
+order, boundedness, summation, symmetry and the specialization in (3.4), and on 28 December 2026 for
+the results used in the proof. The two labels of each difference have been restored to one-based
+indexing. Each column of the reverse tableau has distinct labels. The barred labels are therefore
+recorded exactly by the changes in row lengths, and their increasing reading order makes the
+endpoint partition condition sufficient. The sum is empty when containment fails. Its finiteness is
+proved above. -/
 theorem molev_0704_0065v3_thm_2_1_double_lr (μ ν lam : YoungDiagram) :
     (∀ z, doubleLR μ ν lam z = doubleLR ν μ lam z) ∧
       (μ.size + ν.size = lam.size →
         (shiftedLR μ ν lam : ℚ) = _root_.lrCoeff μ ν lam) := by
-  sorry
+  constructor
+  · intro z
+    let n := max (max μ.length ν.length) lam.length
+    have hμ : μ.length ≤ n := le_trans (le_max_left _ _) (le_max_left _ _)
+    have hν : ν.length ≤ n := le_trans (le_max_right _ _) (le_max_left _ _)
+    have hlam : lam.length ≤ n := le_max_right _ _
+    have h1 := Proof.unboundedLR_eq_sum_valid z hlam (tabs μ ν lam) (fun _ => mem_tabs)
+    have h2 := Proof.unboundedLR_eq_sum_valid z hlam (tabs ν μ lam) (fun _ => mem_tabs)
+    rw [show doubleLR μ ν lam z = Proof.unboundedLR z z n μ ν lam from h1.symm,
+      show doubleLR ν μ lam z = Proof.unboundedLR z z n ν μ lam from h2.symm]
+    exact Proof.unboundedLR_symm_int hμ hν hlam z
+  · intro hd
+    let n := max (max (max μ.length ν.length) lam.length) (μ.size + ν.size)
+    have hμ : μ.length ≤ n := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_left _ _)
+    have hν : ν.length ≤ n := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_left _ _)
+    have hlam : lam.length ≤ n := le_trans (le_max_right _ _) (le_max_left _ _)
+    have hn_deg : μ.size + ν.size ≤ n := le_max_right _ _
+    have hshift : (shiftedLR μ ν lam : ℚ) =
+        Proof.unboundedLR (fun _ => (0 : ℚ)) (fun _ => 0) n μ ν lam := by
+      rw [Proof.unboundedLR_eq_sum_valid (fun _ => (0 : ℚ)) hlam (tabs μ ν lam) (fun _ => mem_tabs)]
+      unfold shiftedLR doubleLR total wt
+      rw [Int.cast_sum]
+      refine Finset.sum_congr rfl fun T hT => ?_
+      have hloose : loose μ T = ∅ := by
+        have hb := balance (mem_tabs.mp hT)
+        exact Finset.card_eq_zero.mp (by omega)
+      simp [hloose]
+    rw [hshift]
+    exact Proof.unboundedLR_zero_eq_lrCoeff hμ hν hlam hn_deg hd
+      (fun ρ => ⟨tabs μ ν ρ, fun _ => mem_tabs⟩) (fun _ _ h => balance h)
 
 /-- The double coefficient is symmetric in the two inputs. -/
 theorem swap (μ ν lam : YoungDiagram) (z : ℤ → ℤ) :

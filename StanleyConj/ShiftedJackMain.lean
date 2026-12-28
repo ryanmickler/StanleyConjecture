@@ -10,7 +10,8 @@ constants of shifted Jack functions*, [arXiv:1912.05203v1](https://arxiv.org/pdf
 §4, (4)–(5), `pairing P μ ν lam` is their norm-cleared `g^λ_{μν}`. We prove the integer
 part of Conjecture 1. The sign of the coefficients remains open. The formal arguments
 are in `ShiftedJackInterpolation` and `ShiftedJackCharacters`. The published results used
-to discharge their hypotheses are in `ShiftedJackCited`.
+to discharge their hypotheses are in `ShiftedJackCited`. Those of the interpolation proof
+are proved in this library, and that of the character proof is admitted.
 -/
 
 open SymFun MacCongruence
@@ -25,16 +26,16 @@ local notation "α" => jackAlpha
 variable {P : YoungDiagram → SymFun K}
 
 /-- Interpolation proof. The norm-cleared coefficient is an integer Laurent polynomial
-for every triple. Uses the shift theorem of Lassalle, which is proved in
-`ShiftedJackLassalleProof`, and the bar monomial theorem of Naqvi–Sahi–Sergel, which is
-admitted. -/
+for every triple. The proof uses the shift theorem of Lassalle, proved in
+`ShiftedJackLassalleProof`, and the bar monomial theorem of Naqvi, Sahi and Sergel, proved
+in `ShiftedJackNSSProof`. It has no admitted result. -/
 theorem pairing_laurent_by_interpolation (hP : IsJackP α P) (μ ν lam : YoungDiagram) :
     pairing P μ ν lam ∈ laurent :=
   pairing_laurent_of_interpolation hP (lassalle_math_0703487v2_sec_3_shift_top_part hP)
     (hasBarOperator_of_barMonomials naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials) μ ν lam
 
-/-- Character proof of the same all-triples assertion. Uses Ben Dali's Corollary 3.6
-and the ordinary Jack power-sum lattice. -/
+/-- Character proof of the same all-triples assertion. Uses Ben Dali's Corollary 3.6, which
+is admitted, and the ordinary Jack power-sum lattice. -/
 theorem pairing_laurent_by_characters (hP : IsJackP α P) (μ ν lam : YoungDiagram) :
     pairing P μ ν lam ∈ laurent :=
   pairing_laurent_of_character_products hP
