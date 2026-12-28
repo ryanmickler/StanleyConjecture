@@ -8,7 +8,7 @@ import StanleyConj.SchurPieri
 
 This file states, for a general triple `T = (μ, ν; λ)`, the splitting statements of
 `ktt_tangent_cones_note.tex` §1 and §6: the factorization of the Littlewood–Richardson coefficient
-of King, Tollu and Toumazet, and the conjectural factorization of the tangent cone `TC_T` of the
+of King, Tollu and Toumazet, and Geometric KTT, the factorization of the tangent cone `TC_T` of the
 union correspondence into the tangent cones of the two factors of a splitting. The statements
 for `ν = (2, 1^k)` are in `KTTDefs.lean`. The tangent-cone tools (`IsLinearIso`, `prodIdeal`,
 `stab`, `tcAt`) are in `GenTangentCone.lean`.
@@ -42,9 +42,12 @@ weights `wT`.
   `SchurFacts.lean`).
 * **One-row statements**, proved in `GenKTTSchur.lean`: `LrCoeffRectOne`,
   `EssentialHornSingleton`.
-* **A proposition of `ktt_tangent_cones_note.tex`, not proved in Lean**: `SplittingOnUnion`
-  (Proposition 1.3 (i)).
-* **Conjectures**: `KTTStatement` (Statement 1.2), `FirstRowLin`, `FirstRowTC` ((6.1)),
+* **Geometric KTT** (`KTTStatement`, Statement 1.2), proved as `kttStatement_holds` in
+  `GenKTTTheorem.lean`. The form in simultaneous ambient coordinates is `GeometricKTT` in
+  `GenKTTGrading.lean`, proved as `geometricKTT_holds` in `GenKTTAmbientTheorem.lean`.
+  `GenKTTSupport.lean` proves `SplittingOnUnion` (Proposition 1.3 (i)), Statement 1.2 (a), and
+  Statement 1.2 (b) for parents of multiplicity one.
+* **Open statements**, not proved in Lean: `FirstRowLin` and `FirstRowTC` ((6.1)), and
   `FirstRowClassId` (Computation 6.2).
 -/
 
@@ -230,7 +233,7 @@ def LrCoeffRectOne : Prop :=
 def EssentialHornSingleton : Prop :=
   ∀ i j k : ℕ, IsEssentialHorn {i} {j} {k} ↔ k = i + j
 
-/-! ## A proposition of `ktt_tangent_cones_note.tex`, not proved in Lean -/
+/-! ## Proposition 1.3 (i), proved in `GenKTTSupport.lean` -/
 
 /-- **Prop. 1.3 (i), last sentence.** Let `|λ| = |μ| + |ν|` and let `(I, J, K)` be a splitting
 with factors `T'` and `T''`. If `I_{T'}` and `I_{T''}` lie in the union correspondences of `T'`
@@ -240,12 +243,17 @@ def SplittingOnUnion : Prop :=
     IsSplitting μ ν lam I J K → (fac1 μ ν lam I J K).OnU → (fac2 μ ν lam I J K).OnU →
       OnUnion μ ν lam
 
-/-! ## Conjectures -/
+/-! ## Geometric KTT and first-row statements -/
 
-/-- **Statement 1.2** (a conjecture). Let `|λ| = |μ| + |ν|` and let `(I, J, K)` be an essential
-Horn splitting with factors `T'` and `T''`. Then `I_T ∈ 𝔏` if and only if `I_{T'}` and `I_{T''}`
-lie in the union correspondences of `T'` and `T''`. In that case `ConeProdIso T T' T''` and
-`TwistedStableIso T T' T''` hold. -/
+/-- **Geometric KTT, Statement 1.2** (stable chart formulation). Let `|λ| = |μ| + |ν|` and let
+`(I, J, K)` be an essential Horn splitting with factors `T'` and `T''`. Then `I_T ∈ 𝔏` if and only
+if `I_{T'}` and `I_{T''}` lie in the union correspondences of `T'` and `T''`. In that case
+`ConeProdIso T T' T''` and `TwistedStableIso T T' T''` hold.
+
+The statement is proved as `kttStatement_holds` in `GenKTTTheorem.lean`, and the equivalence alone
+as `onUnion_iff_of_isEssentialHorn` in `GenKTTSupport.lean`. The written proof is in
+`notes/geometric_ktt/horn_separation.md`. The statement also follows from Geometric KTT in
+simultaneous ambient coordinates, by `GeometricKTT.kttStatement`. -/
 def KTTStatement : Prop :=
   ∀ (μ ν lam : YoungDiagram) (I J K : Finset ℕ), lam.size = μ.size + ν.size →
     IsSplitting μ ν lam I J K → IsEssentialHorn I J K →

@@ -59,6 +59,7 @@
   <a href="#story">How it was found</a>
   <a href="#geometry">The union correspondence</a>
   <a href="#fk">The K-theoretic Grojnowski union theorem</a>
+  <a href="#gktt">Geometric KTT</a>
   <h3>Proof guides</h3>
   <a href="#stanley-85">8.5 · The hook product</a>
   <a href="#smoothness">Why smoothness holds</a>
@@ -130,9 +131,9 @@
     factor of affine space, its tangent cone at T<sub>⋆</sub> is the cone over Gr(3, 6), and its
     tangent cones for <span class="formula">ν = (2, 1<sup>k</sup>)</span> are the matrix
     varieties.
-    We stated the geometric form of KTT factorization precisely in December.
-    This <a href="lean:UnionCorr.KTT.KTTStatement">geometric KTT factorization</a> is open, and
-    the proofs below do not use it.</p>
+    We stated the geometric form of KTT factorization precisely in December, and it is now
+    <a href="#gktt">proved in Lean</a>, up to ten cited results. The proofs of Stanley’s
+    conjectures do not use it.</p>
 </section>
 
 <section>
@@ -216,6 +217,39 @@
     factor gives <a href="lean:UnionCorr.unionJack">the Jack pairing as a signed multidegree</a>
     of TC<sub>T</sub>. Lean admits both published results in our translation, which uses
     arguments from our union note.</p>
+</section>
+
+<section>
+  <h2 id="gktt">Geometric KTT · When is the tangent cone a product?</h2>
+  <p>Choose sets I, J and K of rows of μ, ν and λ, with the same number of elements, such that
+    the rows in I and J have the same total length as the rows in K. Suppose also that the
+    Schur coefficient of (p(I), p(J); p(K)) is one, where p is defined in the
+    <a href="#story">story above</a>. Let A be the triple formed by the chosen rows and B the
+    triple formed by the remaining rows. KTT prove that c<sub>T</sub> = c<sub>A</sub>c<sub>B</sub>
+    when c<sub>T</sub> is positive.</p>
+  <p>Geometric KTT says that the tangent cones factor in the same way. The point I<sub>T</sub>
+    <a href="lean:UnionCorr.KTT.onUnion_iff_of_isEssentialHorn">lies on 𝔏</a> if and only if
+    I<sub>A</sub> and I<sub>B</sub> lie on their union correspondences, and then a linear
+    isomorphism of schemes identifies TC<sub>T</sub> with TC<sub>A</sub> × TC<sub>B</sub>. The
+    <a href="lean:UnionCorr.KTT.kttStatement_holds">Lean theorem</a> holds for every positive
+    value of c<sub>T</sub>, up to ten cited results. For example, the cone of
+    ((2, 1, 1), (2, 1, 1); (3, 2, 2, 1)) is the product of ℂ<sup>4</sup> and the cone of
+    T<sub>⋆</sub>.</p>
+  <p>The isomorphism respects the horizontal scaling of the plane and the dilation of the cones.
+    The vertical scalings of the two sides differ by a one-parameter group of symmetries on each
+    factor. With this correction the coefficient of T is a power of t times the product of those of
+    A and B, also when the coefficients have further variables for the symmetries of the cones and
+    for their dilation. We call this the
+    <a href="lean:UnionCorr.KTT.scaledEquivariantMacdonald_factorization">refined equivariant
+    Geometric KTT product</a>. The exponent of t is the sum, over the columns, of the products of the
+    heights of the column in the two output diagrams. Without the dilation it is the
+    <a href="lean:UnionCorr.KTT.equivariantMacdonald_factorization">equivariant Geometric KTT
+    product</a>.</p>
+  <p>The proof moves the chosen rows away from the others along a Hamiltonian vector field that
+    preserves 𝔏. This is possible when the tangent dimension at I<sub>T</sub> is the sum of the
+    dimensions at I<sub>A</sub> and I<sub>B</sub>. The equality follows from Schubert calculus and
+    from <a href="#smoothness">smoothness</a> at the triples with c = 1. The
+    <a href="repo:notes/geometric_ktt/geometric_ktt.md">note on Geometric KTT</a> gives the proof.</p>
 </section>
 
 <section>

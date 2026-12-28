@@ -3,10 +3,15 @@ import StanleyConj.HoneycombTwoCenter
 /-!
 # Assembling tangent vectors on separate supports
 
-This is the direction of the product construction needed by §3 of
-`notes/stanley_8_5/canonical_diagram/interval_rule.md` (6d4d077). Given two families on
-a reduced base, form the three unions on determinant opens and test
-the reduced parent equations on the dense open of disjoint graphs.
+Let two child triples have points on their union correspondences whose supports are disjoint. This
+module joins a tangent vector of each child to a tangent vector of the parent. §3 of
+`notes/stanley_8_5/canonical_diagram/interval_rule.md` uses this for children with Schur
+coefficient one (`join_tangents`), and Geometric KTT uses it for size-matched children of any
+multiplicity (`join_tangents_of_size`).
+
+In the proof the two children are extended to families over a reduced base. The three disjoint
+unions exist where certain determinants are invertible. The parent equations are checked on the
+dense open set where both children are graphs, and hold on the base because it is reduced.
 -/
 
 noncomputable section
@@ -214,9 +219,13 @@ theorem product_regular {r : R} {s : S} (hr : IsSMulRegular R r) (hs : IsSMulReg
     simpa [smul_eq_mul,e, Algebra.TensorProduct.includeRight_apply,
       Algebra.TensorProduct.includeLeft_apply] using hh
 
-/-- A reduced affine base for a pair of child tangents, with a common
-dense open where both are actual union graphs. -/
-theorem pair_base (ha : A.One) (hb : B.One) {x v : Vectors A} {y w : Vectors B}
+/-- Let the output size of each child be the sum of its input sizes, and let `x + εv` and `y + εw`
+be tangent vectors of the two union correspondences. They are specializations of families over one
+reduced ℂ-algebra `D` of finite type. An element `d` of `D` is a nonzerodivisor, and both children
+lie on their union correspondences at each complex point where `d` is nonzero. This is the common
+base used for (3) in §2 of `notes/geometric_ktt/horn_separation.md`. -/
+theorem pair_base_of_size
+    (ha : A.lam.size = A.μ.size + A.ν.size) (hb : B.lam.size = B.μ.size + B.ν.size) {x v : Vectors A} {y w : Vectors B}
     (hx : x ∈ zeroLocus ℂ (unionIdeal A.μ A.ν A.lam))
     (hy : y ∈ zeroLocus ℂ (unionIdeal B.μ B.ν B.lam))
     (hv : v ∈ tanAt (unionIdeal A.μ A.ν A.lam) x)
@@ -228,9 +237,9 @@ theorem pair_base (ha : A.One) (hb : B.One) {x v : Vectors A} {y w : Vectors B}
       ∀ p : D →ₐ[ℂ] ℂ, p d ≠ 0 → p ∘ l ∈ unionSet A.μ A.ν A.lam ∧
         p ∘ r ∈ unionSet B.μ B.ν B.lam := by
   obtain ⟨P,_,_,_,_,a,f,u,hr,h₁,h₂,h₃,hx',hv',hf⟩ :=
-    union_base (lrCoeff_eq_one_size ha).symm hx hv
+    union_base ha hx hv
   obtain ⟨Q,_,_,_,_,b,g,z,hs,k₁,k₂,k₃,hy',hw',hg⟩ :=
-    union_base (lrCoeff_eq_one_size hb).symm hy hw
+    union_base hb hy hw
   let D := P ⊗[ℂ] Q
   let : IsReduced D := product_reduced
   let : Algebra.FiniteType ℂ D := Algebra.FiniteType.trans (S := P) inferInstance inferInstance
@@ -254,9 +263,31 @@ theorem pair_base (ha : A.One) (hb : B.One) {x v : Vectors A} {y w : Vectors B}
     rw [map_mul,mul_ne_zero_iff] at hp
     exact ⟨hf (p.comp i) hp.1,hg (p.comp j) hp.2⟩
 
-/-- The two given tangent vectors determine a tangent on the reduced parent
-union whenever the three disjoint unions are in the indicated charts. -/
-theorem join_tangents (ha : A.One) (hb : B.One)
+/-- A reduced affine base for a pair of child tangents, with a common
+dense open where both are actual union graphs. -/
+theorem pair_base (ha : A.One) (hb : B.One) {x v : Vectors A} {y w : Vectors B}
+    (hx : x ∈ zeroLocus ℂ (unionIdeal A.μ A.ν A.lam))
+    (hy : y ∈ zeroLocus ℂ (unionIdeal B.μ B.ν B.lam))
+    (hv : v ∈ tanAt (unionIdeal A.μ A.ν A.lam) x)
+    (hw : w ∈ tanAt (unionIdeal B.μ B.ν B.lam) y) :
+    ∃ (D : Type) (_ : CommRing D) (_ : Algebra ℂ D) (_ : Algebra.FiniteType ℂ D)
+      (_ : IsReduced D) (d : D) (g : D →ₐ[ℂ] DualNumber ℂ) (l : Family A D) (r : Family B D),
+      IsSMulRegular D d ∧ Charts A l ∧ Charts B r ∧ g ∘ l = infinitesimal x v ∧
+      g ∘ r = infinitesimal y w ∧
+      ∀ p : D →ₐ[ℂ] ℂ, p d ≠ 0 → p ∘ l ∈ unionSet A.μ A.ν A.lam ∧
+        p ∘ r ∈ unionSet B.μ B.ν B.lam :=
+  pair_base_of_size (lrCoeff_eq_one_size ha).symm (lrCoeff_eq_one_size hb).symm
+    hx hy hv hw
+
+/-- **Joining tangents at arbitrary multiplicity.** Let `A` and `B` be triples whose output size is
+the sum of the input sizes, and let the three sizes of `T` be the sums of those of `A` and `B`. Let
+`x` and `y` be points of their unions that are compatible with `T` (`CompatibleTriple`), and let `v`
+and `w` be tangent vectors of the unions there. Then there are a point `z` of the union of `T` and a
+tangent vector `t` at `z` such that, over the dual numbers, the three ideals of `(z, t)` are the
+disjoint unions of those of `(x, v)` and `(y, w)`. This is used for (3) in §2 of
+`notes/geometric_ktt/horn_separation.md`. -/
+theorem join_tangents_of_size
+    (ha : A.lam.size = A.μ.size + A.ν.size) (hb : B.lam.size = B.μ.size + B.ν.size)
     (hm : T.μ.size = A.μ.size + B.μ.size) (hn : T.ν.size = A.ν.size + B.ν.size)
     (hl : T.lam.size = A.lam.size + B.lam.size)
     {x v : Vectors A} {y w : Vectors B}
@@ -268,7 +299,7 @@ theorem join_tangents (ha : A.One) (hb : B.One)
     ∃ z ∈ zeroLocus ℂ (unionIdeal T.μ T.ν T.lam),
       ∃ t ∈ tanAt (unionIdeal T.μ T.ν T.lam) z,
         JoinedTriple A B T (infinitesimal x v) (infinitesimal y w) (infinitesimal z t) := by
-  obtain ⟨D,_,_,_,_,d,g,l,r,hreg,hl',hr,hx',hy',hgraph⟩ := pair_base ha hb hx hy hv hw
+  obtain ⟨D,_,_,_,_,d,g,l,r,hreg,hl',hr,hx',hy',hgraph⟩ := pair_base_of_size ha hb hx hy hv hw
   have hc : CompatibleTriple A B T (residue ∘ g ∘ l) (residue ∘ g ∘ r) := by
     rw [hx',hy']
     simpa [Function.comp_def,residue,infinitesimal] using h
@@ -284,6 +315,23 @@ theorem join_tangents (ha : A.One) (hb : B.One)
   rw [hk,hx',hy'] at H
   rw [he]
   exact H
+
+/-- The two given tangent vectors determine a tangent on the reduced parent
+union whenever the three disjoint unions are in the indicated charts. -/
+theorem join_tangents (ha : A.One) (hb : B.One)
+    (hm : T.μ.size = A.μ.size + B.μ.size) (hn : T.ν.size = A.ν.size + B.ν.size)
+    (hl : T.lam.size = A.lam.size + B.lam.size)
+    {x v : Vectors A} {y w : Vectors B}
+    (hx : x ∈ zeroLocus ℂ (unionIdeal A.μ A.ν A.lam))
+    (hy : y ∈ zeroLocus ℂ (unionIdeal B.μ B.ν B.lam))
+    (hv : v ∈ tanAt (unionIdeal A.μ A.ν A.lam) x)
+    (hw : w ∈ tanAt (unionIdeal B.μ B.ν B.lam) y)
+    (h : CompatibleTriple A B T x y) :
+    ∃ z ∈ zeroLocus ℂ (unionIdeal T.μ T.ν T.lam),
+      ∃ t ∈ tanAt (unionIdeal T.μ T.ν T.lam) z,
+        JoinedTriple A B T (infinitesimal x v) (infinitesimal y w) (infinitesimal z t) :=
+  join_tangents_of_size (lrCoeff_eq_one_size ha).symm (lrCoeff_eq_one_size hb).symm
+    hm hn hl hx hy hv hw h
 
 end UnionCorr.StanleySmooth.Honeycomb
 end

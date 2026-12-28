@@ -34,6 +34,22 @@ Lean files call its K-theoretic form Statement F_K. See the
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
   from the Stacks Project.
 
+## Geometric KTT
+
+[`geometric_ktt/`](geometric_ktt/). King, Tollu and Toumazet proved that a Littlewood–Richardson
+coefficient is a product of two smaller ones when an essential Horn inequality is an equality. In
+that case the tangent cone of the union correspondence is the product of the two smaller tangent
+cones. See the [guide's section](../HIGHLIGHTS.md#geometric-ktt).
+
+- [Geometric KTT](geometric_ktt/geometric_ktt.md): the main note, with the statement, an example, the
+  refined equivariant Geometric KTT product for the Macdonald coefficient, the steps of the Lean proof
+  and the admitted results. Lean proof, with ten admitted results.
+- [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, and two examples
+  in which the cones do not factor because a hypothesis fails.
+- [The correction and the Macdonald coefficient](geometric_ktt/gktt_weights.md): the correction to
+  the vertical scaling on each factor, a procedure that computes it, and worked examples. The
+  factorization has a Lean proof. The procedure has a written proof only.
+
 ## Statement (S) and Conjecture 8.5
 
 [`stanley_8_5/`](stanley_8_5/). Conjecture 8.5 concerns the triples $(\mu,\nu;\lambda)$
