@@ -40,7 +40,22 @@ jobs:
         with:
           persist-credentials: false
 
+      # Start from the build of `main` that the CI workflow saves, with the path and key of the
+      # restore step in ci.yml. The path must match exactly: GitHub identifies a cache by its path
+      # as well as its key, and `lean-action` writes the path as `./.lake`, so its own cache is
+      # separate from CI's. This workflow saves no cache. Two caches of about 4.3 GB nearly fill
+      # the 10 GB that GitHub keeps per repository, and a third evicts one of them.
+      - name: Restore the latest build of main
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
+      # Compiles only the modules that changed since the restored build.
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          use-github-cache: "false"
 
       # Use the generator's own manifest, separate from the proof dependencies.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
