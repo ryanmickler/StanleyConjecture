@@ -15,6 +15,8 @@ import StanleyConj.Schur
 import StanleyConj.SchurComparison
 import StanleyConj.SymFunComparison
 import StanleyConj.SchurLittlewoodRichardson
+import StanleyConj.TriGridDefs
+import StanleyConj.HiveLR
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
 import StanleyConj.Macdonald
