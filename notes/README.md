@@ -29,6 +29,10 @@ Lean files call its K-theoretic form Statement F_K. See the
   proves the Stacks predicate for two positive input sizes on every chart.
   The last Betti number is one at every prime of the union.
   Lean proof using Haiman's flatness and perfect pairing.
+- [The union correspondence is a linear section of a Grassmannian](grojnowski_union/grassmannian_section.md):
+  over a fixed output point, linear equations on the Plücker coordinates of two quotients cut out the
+  points of the union correspondence. Lean proof over local algebras, using the same two results of
+  Haiman. The form for schemes has a written proof only.
 - [Affine calculations](grojnowski_union/affine_calculations.md): the lemmas on Haiman's
   charts of the Hilbert schemes used in the proof (commutative algebra, resolutions, torus
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken

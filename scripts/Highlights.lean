@@ -187,6 +187,7 @@ def highlights : List String :=
     "offUnionVanish",
     "UnionCorr.TypeOne.gorenstein_of_last_betti_one",
     "UnionCorr.Isospectral.union_isGorensteinRing",
+    "UnionCorr.Plucker.GrassmannianLinearSection_holds",
     "tangentCone_lagrangian",
     "unionDimLowerBound",
     -- Geometric symmetry groups, characters, and the three models
