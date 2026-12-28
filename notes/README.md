@@ -162,7 +162,7 @@ on windows. The theorem for every hook generalizes the result.
   Alexandersson and Mickler, Conjecture 4.1, the analogue of Conjecture 8.5 for shifted Jack
   functions. When $|\lambda| < |\mu|+|\nu|$, multiplicity one gives a unique box removable
   from all three partitions, and deleting it reduces the claim to an ordinary triple with
-  Schur coefficient one. Lean proof, with seven admitted results.
+  Schur coefficient one. Lean proof, with six admitted results.
 
 A note on the integer strengthening of Alexandersson and Féray, Proposition 2, is to be
 written. Until then, see the [progress note](progress/shifted_jack_integrality.md).

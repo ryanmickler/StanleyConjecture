@@ -126,9 +126,11 @@ One can fix the sign by parity computed from ranks, or by nonnegativity
 of the Schur coefficient using
 [the proof of JackAtOne](../../StanleyConj/StanleySumJackAtOne.lean).
 The latter specialization is proved for all triples without admissions.
-The pairing results use the two Knutson–Miller inputs for multidegrees
-and the two inputs for the union identity, the product of stratum classes
-and the translated Jack fixed-point formula.
+The pairing results use the two inputs for the union identity, the
+product of stratum classes and the translated Jack fixed-point formula.
+They also use additivity and positivity of multidegrees, which Lean
+proves in
+[GeoMultidegreeProofs.lean](../../StanleyConj/GeoMultidegreeProofs.lean).
 
 ## 2. Three applications with geometric Weyl group S₇
 

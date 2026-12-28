@@ -67,7 +67,7 @@ this gives the refined identities. For the restriction to `𝕋`, the torus of r
 `V'_n ⊕ ℂ` with positive weights for `n ≥ 3` (`UnionYnFacts.lean`), so `TC_0 Y_n` has the
 `K`-polynomial of `Y_n` for that torus (`UnionKPolyRegrade.lean`), and its multidegree for the
 grading with the total degree has the degree `n² + 1` of `[𝒫]` (`UnionKPolyAlg.lean`, from the
-cited additivity and positivity of multidegrees in `GeoExternal.lean`).
+additivity and positivity of multidegrees in `GeoExternal.lean`).
 -/
 
 open MvPolynomial Geo SymFun

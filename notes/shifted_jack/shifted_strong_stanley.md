@@ -8,9 +8,11 @@ the problem to an ordinary multiplicity-one triple. The main geometric
 step is to prescribe all hooks affected by the deletion in a single
 ordinary diagram.
 
-The proof has [seven cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
+The proof has [six cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
 The Schur classification uses only Molev. The Jack deletion identity
-uses only Lassalle. The simultaneous prescription uses the five
+uses Lassalle's theorem on the shift, which Lean proves in
+[ShiftedJackLassalleProof](../../StanleyConj/ShiftedJackLassalleProof.lean),
+and has no admitted inputs. The simultaneous prescription uses the five
 published inputs of the ordinary proof. We give the mathematical
 argument below, with links to the individual formalizations.
 
@@ -276,7 +278,17 @@ proves the degree calculation. In Lean the variables are translated by
 $N/\alpha$ to match the interpolation nodes. [ShiftedJackTop](../../StanleyConj/ShiftedJackTop.lean)
 uses Lassalle, [*A positivity conjecture for Jack polynomials*, v2,
 §3, Theorem and Proposition 2, pp. 7–8](https://arxiv.org/pdf/math/0703487v2#page=7),
-to identify the projected leading term. [ShiftedCutProjection](../../StanleyConj/ShiftedCutProjection.lean)
+to identify the projected leading term. The paper derives the theorem from
+identities for generalized binomial coefficients.
+[ShiftedJackLassalleProof](../../StanleyConj/ShiftedJackLassalleProof.lean)
+proves it from the integral shifted Macdonald functions
+$`J^\#_\mu(q,t)`$ by setting $q=1+\alpha\varepsilon$ and
+$t=1+\varepsilon$ and letting $\varepsilon\to 0$. The product with the
+function of the one-box partition gives the limits of the values, by
+induction on the number of boxes. The polynomials are determined by these
+values through a linear system whose determinant stays nonzero in the
+limit after scaling. Hence their coefficients have limits too, and the top
+part is found from Knop's theorem for the Macdonald case. [ShiftedCutProjection](../../StanleyConj/ShiftedCutProjection.lean)
 applies this to the product after the difference.
 
 For $\theta=\mu$ the new product has degree at most $n$. Taking its top

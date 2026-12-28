@@ -510,8 +510,10 @@ which has $c_{T}=n-1$.
   ([note](notes/hook_family/hook_family_nonnegativity.md)).
 * **The first geometric proof of Conjecture 8.3.** The Jack pairing is a product of hooks times the
   multidegree of a matrix variety $Y_n$, up to sign. A degeneration of $Y_n$ to coordinate subspaces
-  writes the multidegree as a sum of products of hooks. This proof uses
-  [five published results](#what-is-left-as-sorry)
+  writes the multidegree as a sum of products of hooks. Lean also proves the additivity and
+  positivity of multidegrees that this step needs, which are theorems of Knutson and Miller
+  ([file](StanleyConj/GeoMultidegreeProofs.lean)). The proof uses
+  [three published results](#what-is-left-as-sorry)
   ([theorem](StanleyConj/Hook21Target.lean#L99),
   [comparison of the two proofs](notes/hook_family/examples.md#one-case-split-two-proofs)).
 
@@ -898,11 +900,12 @@ conjecture that the coefficients are nonnegative is open. The
 [proof](StanleyConj/ShiftedJackCharacters.lean) uses Ben Dali's theorem on Jack characters
 ([arXiv:2402.14668v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14)). A
 [second proof](StanleyConj/ShiftedJackInterpolation.lean) shows that $`G^\#`$ is an integer Laurent
-polynomial from results of Lassalle and of Naqvi, Sahi and Sergel, and the
-[exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and Féray's
-rational polynomiality.
+polynomial. It uses Lassalle's shift theorem, which
+[Lean proves](StanleyConj/ShiftedJackLassalleProof.lean), and a cited theorem of Naqvi, Sahi and
+Sergel. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and
+Féray's rational polynomiality.
 
-**The shifted strong Stanley conjecture: proved, up to seven cited results.** Conjecture 4.1 of
+**The shifted strong Stanley conjecture: proved, up to six cited results.** Conjecture 4.1 of
 Alexandersson and Mickler ([arXiv:2309.13870v3, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23))
 concerns the triples for which the coefficient of the monic shifted functions at $\alpha=1$ is one.
 It says that $`G^\#`$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
@@ -1080,14 +1083,14 @@ any change made in the Lean statement.
 | The equivariant expansion for every hook input | the three above, and the results of Fulton, Belkale, and Knutson, Tao and Woodward listed below for Conjecture 8.5 |
 | Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
 | Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
-| The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1; Lassalle, [arXiv:math/0703487v2](https://arxiv.org/abs/math/0703487v2), §3 |
-| Laurent integrality of shifted Jack coefficients, by interpolation | Lassalle, as above. Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
+| The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1 |
+| Laurent integrality of shifted Jack coefficients, by interpolation | Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
-| The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Knutson and Miller, [arXiv:math/0110058v3](https://arxiv.org/abs/math/0110058v3), Theorems D and 1.7.1. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
+| The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
-The library has 20 admitted declarations. Seventeen are external results. The other three are the
+The library has 17 admitted declarations. Fourteen are external results. The other three are the
 theorem on [nested pairs in charts](StanleyConj/WGANested.lean) and the
 [product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean),
 whose statements in Lean use arguments from our notes.

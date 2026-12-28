@@ -9,8 +9,8 @@ In the notation of Alexandersson–Féray, *A positivity conjecture on the struc
 constants of shifted Jack functions*, [arXiv:1912.05203v1](https://arxiv.org/pdf/1912.05203v1#page=3),
 §4, (4)–(5), `pairing P μ ν lam` is their norm-cleared `g^λ_{μν}`. We prove the integer
 part of Conjecture 1. The sign of the coefficients remains open. The formal arguments
-are in `ShiftedJackInterpolation` and `ShiftedJackCharacters`. The published inputs used
-to discharge their hypotheses are listed in `ShiftedJackCited`.
+are in `ShiftedJackInterpolation` and `ShiftedJackCharacters`. The published results used
+to discharge their hypotheses are in `ShiftedJackCited`.
 -/
 
 open SymFun MacCongruence
@@ -25,8 +25,9 @@ local notation "α" => jackAlpha
 variable {P : YoungDiagram → SymFun K}
 
 /-- Interpolation proof. The norm-cleared coefficient is an integer Laurent polynomial
-for every triple. Uses the shift theorem of Lassalle and the bar monomial theorem of
-Naqvi–Sahi–Sergel. -/
+for every triple. Uses the shift theorem of Lassalle, which is proved in
+`ShiftedJackLassalleProof`, and the bar monomial theorem of Naqvi–Sahi–Sergel, which is
+admitted. -/
 theorem pairing_laurent_by_interpolation (hP : IsJackP α P) (μ ν lam : YoungDiagram) :
     pairing P μ ν lam ∈ laurent :=
   pairing_laurent_of_interpolation hP (lassalle_math_0703487v2_sec_3_shift_top_part hP)

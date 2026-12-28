@@ -32,11 +32,12 @@ Each group builds on the preceding commits. Import
   `ShiftedCutTransfer` and `ShiftedJackCut`. It exposes six lemmas and
   definitions from `JackWindow` and simplifies the degree arguments in
   `ShiftedJackTop` and `ShiftedJackMain`. `ShiftedJack.shiftedP_mul`
-  proves the monic expansion using Lassalle. `ShiftedJack.pairing_eq_monic`
+  proves the monic expansion using Lassalle's shift theorem. `ShiftedJack.pairing_eq_monic`
   needs no admissions. `ShiftedJack.Molev.repeated_denominator_counterexample`
   uses Molev alone. `ShiftedJack.pairing_common_corner` proves equation (1)
   for any multiplicity at defect one with the same removable box in
-  all shapes. It uses only Lassalle, as do the revised degree bound,
+  all shapes. Its only input is Lassalle's theorem, now proved in Lean. The
+  same holds for the revised degree bound,
   `ShiftedJack.shiftedJ_mul` and `ShiftedJack.pairing_eq_jackPair`.
 - `63de5bed674a3019f24bca27c475d30d4416fbe0` adds
   `ShiftedIncidence`, `ShiftedProbes`, `ShiftedCapacity`, `ShiftedAssignment`
@@ -48,18 +49,17 @@ Each group builds on the preceding commits. Import
   `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds`
   assumes an ordinary monic Jack family and shifted Schur multiplicity one.
   It gives exactly one factor per cell, with as many upper hooks as output
-  cells and as many lower hooks as input cells. It uses all seven inputs.
+  cells and as many lower hooks as input cells. It uses all six inputs below.
 - This effort also owns the proof note, `checks/shifted_schur.py`, and
   the corresponding entries in the README, catalog, highlights and project metadata.
 
 ## Published inputs
 
-All seven transitive admissions are cited results. The [ordinary proof
+Six transitive admissions remain, all cited results. The [ordinary proof
 handoff](smoothness_clifford.md#remaining-admissions) gives the source
 locations for the last five. There are no admitted local results.
 
-- `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr` is the only new admission. [Molev, v3, Theorem 2.1 and (2.2), pp. 6–7](https://arxiv.org/pdf/0704.0065v3#page=7) and [Corollary 2.9, p. 13](https://arxiv.org/pdf/0704.0065v3#page=13) give input symmetry of the double sum and its ordinary value in top degree.
-- `ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part` supplies the leading part of the shift from [Lassalle, v2, §3, Theorem and Proposition 2, pp. 7–8](https://arxiv.org/pdf/math/0703487v2#page=7).
+- `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr` is the only shifted-specific admission. [Molev, v3, Theorem 2.1 and (2.2), pp. 6–7](https://arxiv.org/pdf/0704.0065v3#page=7) and [Corollary 2.9, p. 13](https://arxiv.org/pdf/0704.0065v3#page=13) give input symmetry of the double sum and its ordinary value in top degree.
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` gives flatness of the ordered chart.
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre` gives the fibre character.
 - `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` gives the Horn criterion.
@@ -69,7 +69,11 @@ locations for the last five. There are no admitted local results.
 The [comparison with Axiom Math](enumerative_combinatorics.md) proves simultaneous
 transposition and the row-union bound. This reduces the shifted theorem's
 published inputs from ten to eight. The [proof of Stacks 00TS](hook_proof_and_00ts.md)
-reduces the count to seven.
+reduces the count to seven. Proving `ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part`
+in [ShiftedJackLassalleProof.lean](../../StanleyConj/ShiftedJackLassalleProof.lean)
+reduces the count to six. `ShiftedJack.shiftedP_mul`,
+`ShiftedJack.pairing_common_corner`, `ShiftedJack.shiftedJ_mul` and
+`ShiftedJack.pairing_eq_jackPair` now have no admissions.
 
 ## Verification and next step
 

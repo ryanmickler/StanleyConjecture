@@ -7,7 +7,7 @@ import StanleyConj.GenKTTSchur
 
 The multiplicity of the part 1 controls both multiplication by p₁
 under Lassalle's shift and its adjoint in the ordinary Jack pairing.
-The first calculation gives extra vanishing without another admission.
+The first calculation gives extra vanishing. It uses no admitted result.
 -/
 
 open SymFun MvPolynomial Finset UnionCorr.GrojProofs

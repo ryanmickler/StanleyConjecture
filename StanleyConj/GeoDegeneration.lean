@@ -24,7 +24,7 @@ Schubert polynomials*, Ann. of Math. 161 (2005), Theorems I.7.1 and D (`GeoExter
   (`degeneration_nonneg`). In the statement, `d₊`, `d₋` are upper bounds `dp`, `dm` with
   `dim Z = dp + dm`. By (a) they are then the dimensions.
 
-Proof from `exists_degeneration`, `mdeg_extSum`, the external results
+Proof from `exists_degeneration`, `mdeg_extSum`, the theorems of Knutson and Miller
 `knutson_miller2005_thm_i_7_1_additivity_multidegree` and
 `knutson_miller2005_thm_d_positivity_multidegree_prime`, and the textbook dimension theory of
 `GeoExternal.lean`. Every top-dimensional minimal prime of

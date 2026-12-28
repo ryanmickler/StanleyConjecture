@@ -20,7 +20,7 @@ below. The other statements are elementary.
 * `finsum_push`: a sum over the image of a homomorphism.
 * `D_v = Geo.dOp v` is the difference operator `(D_v f)(γ) = f(γ) - f(γ - v)`, the operator
   `1 - e^v`, `mom f k = Σ_γ f(γ) γ^k` is the `k`-th moment, and `delta0` is the function `e^0`.
-* From the cited additivity and positivity of multidegrees (`GeoExternal.lean`): for a positive
+* From additivity and positivity of multidegrees (`GeoExternal.lean`): for a positive
   grading and a homogeneous proper ideal of dimension `|σ| - c`, the multidegree is homogeneous of
   degree `c` (`mdeg_isHomogeneous_of_codim`), a nonzero multidegree homogeneous of degree `c`
   gives that dimension (`codim_of_mdeg`), and `mdeg w I = (-1)^c/c! · mom (kPoly w I) c`
@@ -229,7 +229,7 @@ theorem finsum_push {F : Type*} [Field F] (π : (G →₀ ℤ) →+ (G' →₀ �
   refine Finset.sum_congr rfl fun δ _ => Finset.sum_congr rfl fun γ hγ => ?_
   rw [(Finset.mem_filter.mp hγ).2]
 
-/-! ## Codimension and the degree of the multidegree (from the cited `GeoExternal` results) -/
+/-! ## Codimension and the degree of the multidegree (from `GeoExternal`) -/
 
 /-- In `WithBot ℕ∞`, `d + c = N` and `d + c' = N` for natural numbers `c`, `c'`, `N` give
 `c = c'`. -/

@@ -101,8 +101,8 @@ The Jack dimension criterion
 ([`FrameSums.degeneration_nonneg_of_dim_eq`](../../StanleyConj/GenStanleySumsConj.lean)) has no
 hypothesis on the shapes of the partitions. It requires a positively graded homogeneous
 prime ideal, a chamber, and that the sum of the two section dimensions equals the dimension
-of the cone. This is a multidegree result and uses the cited multidegree positivity
-theorem. The chamber `K`-polynomial includes intersection data absent from the
+of the cone. This is a multidegree result and uses the positivity theorem of Knutson
+and Miller for multidegrees, which Lean proves. The chamber `K`-polynomial includes intersection data absent from the
 top-dimensional cycle, so this argument gives no general Macdonald positivity theorem. The
 obstruction above concerns expansions in the characters of the frame torus, whose grading is
 finer than that of the torus of the triple. It does not rule out Macdonald hook identities
