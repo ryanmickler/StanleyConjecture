@@ -52,10 +52,13 @@ result.
    symmetric homogeneous `f` of degree `d`, the difference of `S Ξ S f` and `g` has degree less than
    `d` and vanishes at `barNode γ` for every `γ` with `|γ| < d`. By step 2 it is zero.
 
-**A sign in the source.** NSS (2.14) gives `∂ᵢ xᵢ = -1`, as in `demazure_X_left`, while the proof of
-Lemma 4.16, p. 17, uses the value 1. With the correct sign the exceptional terms are
-`σᵢ⁺ (A_η) = A_{sᵢη} + x̄^{η*}` in Lemma 4.14 and `σᵢ⁺ (B_η) = B_{sᵢη} - r x̄^{η*}` in Lemma 4.16.
-They cancel in `B_η + r A_η`, so Lemma 4.17 and Theorem 4.19 hold as stated.
+**A sign slip in the source.** NSS (2.14) gives `∂ᵢ x_i = -1`, as in `demazure_X_left`, but the
+proof of Lemma 4.16, p. 17, uses the value 1. Let `A_η = Σ_{γ ∈ P[η]} x̄^γ` and
+`B_η = w_η x̄^{η*}`. In the exceptional case, where `i` is the critical row and `η_i - 1 > η_{i+1}`,
+the source prints `σᵢ⁺ (A_η) = A_{sᵢη} - r x̄^{η*}` in Lemma 4.14, p. 16, and
+`σᵢ⁺ (B_η) = B_{sᵢη} + r x̄^{η*}` in Lemma 4.16. The correct formulas are
+`σᵢ⁺ (A_η) = A_{sᵢη} + x̄^{η*}`, by `glissades_swapComp`, and `σᵢ⁺ (B_η) = B_{sᵢη} - r x̄^{η*}`. The
+two terms cancel in `B_η + r A_η`, so Lemma 4.17 and Theorem 4.19 hold as stated.
 -/
 
 open SymFun MvPolynomial
@@ -1700,7 +1703,8 @@ private theorem demazure_C {i : Fin N} (hi : i.val + 1 < N) (c : K) :
   apply mul_left_cancel₀ (X_sub_X_ne_zero hi)
   rw [X_sub_X_mul_demazure, swapPoly, MvPolynomial.rename_C, sub_self, mul_zero]
 
-/-- The divided difference of `x_i` is `∂ᵢ x_i = -1`. -/
+/-- The divided difference of `x_i` is `∂ᵢ x_i = -1`. The proof of NSS Lemma 4.16, p. 17, uses the
+value 1, which is a sign slip. See the module header. -/
 private theorem demazure_X_left {i : Fin N} (hi : i.val + 1 < N) :
     demazure hi (X i) = -1 := by
   apply mul_left_cancel₀ (X_sub_X_ne_zero hi)

@@ -66,9 +66,12 @@ composition, or the variables $x_i$ and $x_{i+1}$. Set
    $\Xi f$ is symmetric. The difference of $`S\,\Xi\,S f`$ and $g$ has degree less than $d$ and vanishes
    at $\bar\gamma$ for all $|\gamma| < d$. It is zero by step 2. ∎
 
-**A sign in the source.** The operator $\partial_i$ of (2.14) satisfies $\partial_i x_i=-1$. The proof
-of Lemma 4.16, p. 17, uses the value $1$. With the correct value the exceptional terms in Lemmas 4.14
-and 4.16 change sign. They still cancel in the proof of Lemma 4.17, and Theorem 4.19 holds as stated.
+**A sign slip in the source.** The operator $\partial_i$ of (2.14) satisfies $\partial_i x_i=-1$, but
+the proof of Lemma 4.16, p. 17, uses the value $1$. The exceptional terms are printed as
+$`-r\,\bar x^{\eta^*}`$ in Lemma 4.14, p. 16, and $`+r\,\bar x^{\eta^*}`$ in Lemma 4.16. They should be
+$`+\bar x^{\eta^*}`$ and $`-r\,\bar x^{\eta^*}`$. The first is multiplied by $r$ in Lemma 4.17, where the
+two terms cancel, so Lemma 4.17, Theorem 4.19 and Theorem C hold as stated. We refer here to v1 and have
+not compared the published version.
 
 | Statement | Lean declaration |
 | --- | --- |

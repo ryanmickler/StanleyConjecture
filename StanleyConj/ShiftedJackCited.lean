@@ -58,6 +58,13 @@ result. It defines the bar monomials by the recursion (4.9) of Theorem 4.19, p. 
 interpolation properties from it. The source defines them with nonsymmetric Jack polynomials and
 proves (4.9).
 
+**A sign slip in the source.** The operator `∂ᵢ f = (sᵢ f - f) / (x_i - x_{i+1})` of (2.14)
+satisfies `∂ᵢ x_i = -1`, but the proof of Lemma 4.16, p. 17, uses the value 1. The exceptional terms
+are printed as `-r x̄^{η*}` in Lemma 4.14, p. 16, and `+r x̄^{η*}` in Lemma 4.16. They should be
+`+x̄^{η*}` and `-r x̄^{η*}`. With these values they cancel in the sum `B_η + r A_η` of Lemma 4.17,
+so that lemma, Theorem 4.19 and Theorem C hold as stated. The Lean proof uses the correct sign. We
+refer here to v1 and have not compared the published version.
+
 **Comparison with the source.** The v1 PDF was checked on 12 December 2026 for the sign, the
 characterization in Proposition 3.5 and the proof of Theorem C by bar games, and on 28 December 2026
 for the results used in the proof. The field `ℚ(r) = ℚ(α)` has `r = 1/α`, and the exponent vectors
