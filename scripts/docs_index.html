@@ -201,22 +201,23 @@
     I<sub>T</sub> lies on 𝔏 and then to compute the Macdonald coefficient from the linear tangent cone
     there.</p>
 
-  <h3>The Jack comparison · Change the basis before localizing</h3>
-  <p>The cohomological form of Grojnowski’s theorem, which we call the Grojnowski union
-    theorem (Statement F of our notes), uses another basis. For a partition d, the stratum of
-    H<sub>n</sub> indexed by d consists of the subschemes whose support points have
-    multiplicities d. Costello and Grojnowski (arXiv:math/0310189v1, Theorem 6.1.2) state that
-    the product of the classes of two stratum closures is the class for the merged partition
-    times binomial coefficients for merging equal parts. Sending the power sum p<sub>d</sub> to
-    the class of its stratum closure times the factorials of the multiplicities of the parts of
-    d absorbs these factors and
-    <a href="lean:UnionCorr.statementFPsi">identifies multiplication with convolution</a>.
-    Nakajima’s fixed-point formula (arXiv:1401.6782v1, Theorem 3.18) identifies the image of
-    each integral Jack polynomial, up to sign and an automorphism of the symmetric functions,
-    with the class of a fixed point. Localizing the product and cancelling the ambient tangent
-    factor gives <a href="lean:UnionCorr.unionJack">the Jack pairing as a signed multidegree</a>
-    of TC<sub>T</sub>. Lean admits both published results in our translation, which uses
-    arguments from our union note.</p>
+  <h3>The Jack limit · What does Claim K become as q and t tend to 1?</h3>
+  <p>Put q = 1 + αε and t = 1 + ε and let ε tend to 0. The Macdonald coefficient divided by
+    ε<sup>2N</sup> tends to the Jack pairing. The
+    <a href="lean:UnionCorr.JackFromFK.kEval_limit">lowest power of ε in a K-polynomial</a> is the
+    codimension of the scheme, and its coefficient is, up to sign, the multidegree at the weights
+    α and −1. When I<sub>T</sub> lies on 𝔏,
+    <a href="lean:UnionCorr.JackFromFK.krullDim_tangentCone_unionIdeal">the cone TC<sub>T</sub> has
+    dimension 2N</a>, so the powers of ε on the two sides of Claim K agree. Comparing their
+    coefficients gives <a href="lean:UnionCorr.unionJack">the Jack pairing as a signed
+    multidegree</a> of TC<sub>T</sub>.</p>
+  <p>This is equivalent to the cohomological form of Grojnowski’s theorem for the plane, which we
+    call the <a href="lean:UnionCorr.statementF">Grojnowski union theorem</a> (Statement F of our
+    notes). Both rest on Haiman’s two theorems. Our union note proves Statement F in another way,
+    from the product of the classes of stratum closures and Nakajima’s fixed-point formula
+    (arXiv:1401.6782v1, Theorem 3.18). Lean proves
+    <a href="lean:UnionCorr.statementF_of_GrojnowskiProduct">this deduction</a> with the two inputs
+    as hypotheses.</p>
 </section>
 
 <section>
@@ -524,8 +525,8 @@
     and in two columns, this completes the five cases for <span class="formula">ν = (2, 1<sup>k</sup>)</span>.</p>
   <p class="status">The independent <a href="lean:UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window">geometric proof</a>
     admits three published
-    results in our translation: Gangopadhyay, Rasul and Sebastian on nested charts, Costello
-    and Grojnowski on products of stratum classes, and Nakajima on the Jack fixed-point map.
+    results: the two theorems of Haiman above and, in our translation, the theorem of Gangopadhyay,
+    Rasul and Sebastian on nested charts.
     See the <a href="repo:HIGHLIGHTS.md#stanleys-conjectures">guide to Stanley’s conjectures</a>.
     Nonnegativity for general triples remains open.</p>
 </section>

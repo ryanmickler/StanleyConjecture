@@ -345,7 +345,7 @@ proof and the independent Jack proof by Schur multiplicity $c$.
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
 | $c\le 1$ | [Five cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
-| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Three published results, each with local arguments](#published-inputs-of-the-independent-jack-proof) |
+| $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Three published results, one with arguments from our notes](#published-inputs-of-the-independent-jack-proof) |
 
 The [second Jack proof](../../StanleyConj/Hook21Combined.lean) combines the
 two entries with no admissions. It uses the direct Jack calculation when
@@ -372,24 +372,23 @@ assumptions checked by Lean.
 ### Published inputs of the independent Jack proof
 
 The independent Jack proof has three admissions, all in the case $c>1$. None assumes a case of
-Conjecture 8.3. Each is a published result in a translation that uses arguments from our notes.
+Conjecture 8.3. The first is a published result in a translation that uses an argument from our
+notes. The other two are theorems of Haiman.
 
 * [Nested pairs in two charts](../../StanleyConj/WGANested.lean). Gangopadhyay, Rasul and Sebastian
   [prove irreducibility for a smooth projective surface](https://arxiv.org/pdf/2209.09003v2#page=8)
   in Theorem 3.8. The window germ note, Proposition 5.2, restricts to pairs supported in the
   affine plane. [Haiman's Proposition 2.1](https://math.berkeley.edu/~mhaiman/ftp/hilb-qtcat/discrete-math.pdf#page=6)
   gives the charts in which irreducibility becomes primeness of the vanishing ideal.
-* [Product of stratum classes](../../StanleyConj/UnionJackTheorem.lean). Costello and Grojnowski
-  [state the Fock space product](https://arxiv.org/pdf/math/0310189v1#page=18) in Theorems 6.1.1–6.1.2.
-  Mozgovoy uses its equivariant form on Nakajima monomials in the
-  [proof of Theorem 1.4](https://arxiv.org/pdf/2612.06115v1#page=8). The union note, Theorem A.2,
-  proves the binomial formula for stratum closures. Lean admits its fixed-point restrictions.
-* [Jack fixed-point formula](../../StanleyConj/UnionJackTheorem.lean).
-  Nakajima gives the monic and integral forms in [Theorem 3.18 and the discussion after
-  Corollary 3.20](https://arxiv.org/pdf/1401.6782v1#page=21). Proposition A.5 and Theorem A.6
-  of the union note identify Nakajima's map, after exchanging the coordinate weights, with the
-  library's map from symmetric functions to classes (`psiMap`) composed with the twist
-  $`p_k\mapsto\alpha\,p_k`$.
+* [Flatness of the ordered cover](../../StanleyConj/UnionProcesiFreeOpen.lean) over a chart of the
+  Hilbert scheme, from Haiman's [Theorem 1](https://arxiv.org/pdf/math/0010246v2#page=19).
+* [The Frobenius series of the monomial fibre](../../StanleyConj/UnionFKHaimanCited.lean), Haiman's
+  [Theorem 2](https://arxiv.org/pdf/math/0010246v2#page=22).
+
+The proof uses Haiman's theorems through the formula for the Jack pairing as a multidegree
+([`UnionCorr.unionJack`](../../StanleyConj/UnionJackTheorem.lean)), which is
+[the Jack limit](../grojnowski_union/k_theoretic_union_theorem.md#the-jack-limit) of the
+corresponding formula for the Macdonald coefficient.
 
 The proof also uses additivity and positivity of
 [multidegrees](../../StanleyConj/GeoExternal.lean), which are

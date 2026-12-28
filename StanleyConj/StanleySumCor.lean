@@ -1,5 +1,6 @@
 import StanleyConj.StanleySumDict
 import StanleyConj.TangentSpaceProof
+import StanleyConj.UnionJackTheorem
 
 /-!
 # Corollary 1.3 and Proposition 1.5 (ii) from Theorem 1.2

@@ -8,17 +8,13 @@ import StanleyConj.StanleySumCor
 Source: `stanley/hidden_structure_2/positivity_s85_from_smoothness_for_lean.md` (report of
 9 December 2026), §2, and `positivity_notes.md` 59.2.
 
-**No form of Claim K is used.** The inputs are the hypotheses `StanleyDegeneration` (Theorem 1.2
-(i)–(ii) of `stanley_sums_note.tex`) and `JackAtOne`, the theorems `Aux.jackPair_eq_sum` and
-`signedSum_eq_lrCoeff` of `StanleySumCor.lean`, and `GenLinearCone.lean`: at a smooth point the
-tangent cone is a linear space, so its class and the class of `V_T` are `1` at `ε₁ = ε₂ = 0`,
-`σ = 1`. Through `unionJack` the proof uses two admissions in `UnionJackTheorem.lean`
-(checked with `#sorry_deps` on 9 December 2026). The two inputs are
-`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` (the stratum
-product of the union note, Theorem A.2) and
-`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (Nakajima's theorem with
-the note's identification of his map with `Ψ ∘ ς`, Theorem A.6).
-`WGA.initialChart` reaches no `sorry`.
+**Claim K enters only through `unionJack`.** The inputs are the hypotheses `StanleyDegeneration`
+(Theorem 1.2 (i)–(ii) of `stanley_sums_note.tex`) and `JackAtOne`, the theorems
+`Aux.jackPair_eq_sum` and `signedSum_eq_lrCoeff` of `StanleySumCor.lean`, and `GenLinearCone.lean`:
+at a smooth point the tangent cone is a linear space, so its class and the class of `V_T` are `1`
+at `ε₁ = ε₂ = 0`, `σ = 1`. Through `unionJack` the proof uses two admitted results, Theorems 1 and
+2 of Haiman (`Isospectral.haiman2001_theorem_1_orderedChart_flat`,
+`haiman2001_theorem_2_monomial_fibre`). `WGA.initialChart` reaches no `sorry`.
 
 Here `Λ_A ⊂ V_T` is the coordinate subspace `{u_b = 0 (b ∈ A), l_b = 0 (b ∉ A)}` of Theorem 1.2 of
 `stanley_sums_note.tex`, `D(A) = diagOf A` is the Stanley diagram attached to the set `A` of boxes

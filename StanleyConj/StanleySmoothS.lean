@@ -38,11 +38,7 @@ uses the Horn inequalities and the fixed-point induction of
 
 **Admitted inputs.** The proof of `unionMac` in `UnionFKTheorem.lean` uses
 Haiman (2001), Theorems 1 and 2. The Jack argument through `StanleySmoothJack`
-also uses two admissions in `UnionJackTheorem.lean`. The first gives the product of stratum
-classes from the union note, Theorem A.2. The second combines Nakajima's fixed-point theorem
-with the note's identification of his map with `Ψ ∘ ς` (Proposition A.5 and Theorem A.6).
-See the docstrings of `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`
-and `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`.
+uses `unionJack`, which rests on the same two theorems.
 `WGA.initialChart` and `tangentSpaceKPoly` reach no `sorry`
 (`TangentSpaceProof.lean`).
 -/

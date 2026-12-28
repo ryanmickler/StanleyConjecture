@@ -425,6 +425,7 @@ import StanleyConj.SchurPieri
 import StanleyConj.MacStanleyC1
 import StanleyConj.UnionFKJetTorus
 import StanleyConj.UnionFKTheorem
+import StanleyConj.UnionJackFromFK
 import StanleyConj.UnionGorensteinRing
 import StanleyConj.UnionMacWeyl
 import StanleyConj.UnionMacEquivariantCone

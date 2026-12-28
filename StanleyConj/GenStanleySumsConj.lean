@@ -1,6 +1,7 @@
 import StanleyConj.GenStanleyChambers
 import StanleyConj.GeoDegeneration
 import StanleyConj.TangentSpaceProof
+import StanleyConj.UnionJackTheorem
 
 /-!
 # Conjectures on the Stanley sums of chambers

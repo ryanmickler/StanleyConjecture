@@ -2,6 +2,7 @@ import StanleyConj.GeoOrbitRank
 import StanleyConj.NatPoly
 import StanleyConj.StanleySumJackAtOne
 import StanleyConj.TangentSpaceProof
+import StanleyConj.UnionJackTheorem
 
 /-!
 # The rank criterion for Jack pairings

@@ -16,14 +16,9 @@ charts of `UnionChart.lean`. For a triple `T = (μ, ν; λ)` with `N = |λ| = |�
   (`UnionChart.lean`).
 
 * **Conjecture 1** (`UnionJack`; note eq. (2.1)): `g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`, for
-  every triple. `unionJack` (`TangentSpaceProof.lean`) uses two admissions in `UnionJackTheorem.lean`.
-  Theorem A.2 of the note gives the binomial product of stratum classes
-  (`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`).
-  Theorem A.6 (`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`)
-  combines Nakajima's fixed-point formula (arXiv:1401.6782v1, Theorem 3.18 and Corollary 3.20)
-  with the note's identification of his map with `Ψ ∘ ς` via Proposition A.5. The proof also uses
-  `[V_T] ≠ 0` (`tangentSpaceNonzero`, `TangentSpaceProof.lean`) and the Jack norm formula
-  (`jackForm_jackJ_self`, `JackLimitMain.lean`), both proved.
+  every triple. `unionJack` (`UnionJackTheorem.lean`) proves it as the limit of Conjecture 2 at
+  `q = 1 + α ε`, `t = 1 + ε` as `ε → 0` (`UnionJackFromFK.lean`), up to the two theorems of Haiman
+  that the proof of Conjecture 2 admits.
 * **Conjecture 2** (`UnionMac`; Claim K, note eq. (2.2)): for every triple with `I_T ∈ 𝔏`,
   `G_T = (-1)^N ∏_{b∈μ} q^{arm b} ∏_{b∈ν} q^{arm b} ∏_{b∈λ} t^{leg b + 1} · 𝒦(TC_T)` at `u = q`,
   `v = 1/t`. `unionMac` in `UnionFKTheorem.lean` proves this from Statement F_K via

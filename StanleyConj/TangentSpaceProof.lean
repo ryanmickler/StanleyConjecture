@@ -12,7 +12,7 @@ A proof of `TangentSpaceKPoly` (`GenTangentConeDefs.lean`), the statement of the
 `𝒦(V_T) · ∏_{v ∈ V_T} (1 − e^{v + deg}) = ∏_{coordinates} (1 − e^{wT'})`, where `𝒦(V_T)` is the
 `K`-polynomial of `tangentConeIdeal (chartIdealT μ ν λ)` for the grading `wT'`. The theorem here is
 `UnionCorr.TSProof.tangentSpaceKPoly_proved`. The theorem `tangentSpaceKPoly` at the end of this
-file is this result, and the unconditional `unionJack`,
+file is this result, and
 `union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish_of_mac_norm_formula`
 and `union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_and_off_union_vanish`
 follow from it. Their conditional forms in earlier files take
@@ -539,15 +539,6 @@ theorem tangentSpaceNonzero : TangentSpaceNonzero := by
   obtain ⟨v, hv, hv0⟩ := Multiset.mem_map.mp hz
   obtain ⟨x, -, rfl⟩ := Multiset.mem_map.mp hv
   exact TSProof.evalJack_lin_addDeg_ne_zero _ (wT_deg _ _ _ x) (wT_ne_zero _ _ _ x) hv0
-
-/-- **The Jack equality** (`union_correspondence_note.tex`, Corollary 2.3 and equation (2.1)): for
-every triple `T = (μ, ν; λ)`, `g_T = (-1)^N [TC_T]` at `ε₁ = α`, `ε₂ = -1`. Its `sorry`s are
-`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` (the stratum
-product of the union note, Theorem A.2) and
-`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds` (Nakajima's theorem with
-the note's identification of his map with `Ψ ∘ ς`, Theorem A.6).
-See `UnionJackTheorem.lean` for both sources. `WGA.initialChart` reaches no `sorry`. -/
-theorem unionJack : UnionJack := unionJack_of tangentSpaceNonzero
 
 /-- **Statement F_K is Claim K together with `OffUnionVanish`** (`union_correspondence_note.tex`,
 Prop. C.2), given

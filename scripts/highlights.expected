@@ -17,11 +17,11 @@ SymFun.jack_nonneg_of_bdd
 UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_for_nu_eq_2_1k_of_geometric_window
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.Zeta.stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_of_geometric_window
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (3): UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (3): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
@@ -491,12 +491,12 @@ UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_at_thr
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
-  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
-  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 mickler_2401_01582v3_thm_1_11_maximal_filling_jack
   kind: statement (a proposition, not a proof)
 macdonald_maximal_filling_diagram_formula
@@ -563,7 +563,7 @@ MacCongruence.mickler_2606_17822v3_lem_8_skew_sum_dual_laurent
 UnionCorr.unionJack
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (2): UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.UnionResolutionChart.torEuler_eq_fixedHomology
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
