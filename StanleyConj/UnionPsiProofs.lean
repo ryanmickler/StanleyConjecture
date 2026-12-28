@@ -6,8 +6,9 @@ import StanleyConj.UnionPsi
 This file proves Statement F for the map `Ψ` of `UnionPsi.lean` from the stratum product in
 Theorem A.2 (`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes`).
 The fixed-point version also uses the note's translation of Nakajima's theorem (Theorem A.6). With
-`TangentSpaceNonzero` these give the Jack equality `UnionJack` (`unionJack_of_GrojnowskiProduct`),
-which `UnionJackTheorem.lean` uses.
+`TangentSpaceNonzero` these give the Jack equality `UnionJack` (`unionJack_of_GrojnowskiProduct`).
+Theorems A.2 and A.6 are hypotheses here. `UnionJackFromFK.lean` proves the Jack equality and
+Statement F without them.
 
 **Sources.**
 * `union_correspondence_note.tex` (version of 7 December 2026), Appendix A, ours and unpublished:

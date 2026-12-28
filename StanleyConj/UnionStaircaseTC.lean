@@ -7,6 +7,7 @@ import StanleyConj.UnionYnFacts
 import StanleyConj.UnionStairWeights
 import StanleyConj.GenTangentCone
 import StanleyConj.TangentSpaceProof
+import StanleyConj.UnionJackTheorem
 import StanleyConj.Hook21Pieri
 
 /-!
@@ -689,10 +690,9 @@ theorem staircaseMac_of_unionMac (hG : GermStaircase) (hY : ∀ n, 3 ≤ n → Y
 `union_correspondence_note.tex` and the Jack equality: for `n ≥ 3`,
 `g_{T_n} = (-1)^N · α ∏_{k=1}^{n-2} (-k) · [𝒫]` at `ε₁ = α`, `ε₂ = -1`, with `[𝒫] = classP n`
 specialized by `stairHom n` and `N = n(n+1)/2`. Hypotheses: the staircase theorem and
-Proposition 3.1. It uses `unionJack` and `tangentSpaceNonzero` (`TangentSpaceProof.lean`). Its
-`sorry`s are those of `unionJack`:
-`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds` and
-`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`. -/
+Proposition 3.1. It uses `unionJack` (`UnionJackTheorem.lean`) and `tangentSpaceNonzero`
+(`TangentSpaceProof.lean`). Its admitted results are those of `unionJack`, Theorems 1 and 2 of
+Haiman. -/
 theorem stair_jack (hG : GermStaircase) (n : ℕ) (hn : 3 ≤ n) (hY : YnClassEq n)
     (P : YoungDiagram → SymFun (RatFunc ℚ)) (hP : IsJackP jackAlpha P) :
     jackPair jackAlpha P (stair (n - 1)) (hook21 (n - 2)) (stair n) =

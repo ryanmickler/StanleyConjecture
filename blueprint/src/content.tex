@@ -130,19 +130,18 @@ The window argument applies Axiom Math's Lean proofs of Stacks Project tags
 00MG, 00TF and 033B and the implication (1) to (4) of Tag 00TS
 (\ref{UnionCorr.WGA.stacks_00ts_lem_part_1_imp_4_smooth_principal_open_of_regular_local_holds}).
 
-The three admissions include arguments from our notes.
 \begin{itemize}
 \item The proof of Proposition~5.2 of the window germ note restricts the irreducibility
 theorem of Gangopadhyay, Rasul and Sebastian (Theorem~3.8) to the affine plane and
-Haiman's charts (Proposition~2.1), giving irreducibility of nested pairs
+Haiman's charts (Proposition~2.1), giving irreducibility of nested pairs. This step is an
+argument from our notes
 (\ref{UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds}).
-\item Costello and Grojnowski describe the Fock space product in Theorems~6.1.1 and~6.1.2.
-The union note proves the binomial product of stratum classes in Theorem~A.2.
-Lean admits the formula at fixed points
-(\ref{UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds}).
-\item The union note, Proposition~A.5 and Theorem~A.6, identifies Nakajima's map with
-$\Psi\circ\varsigma$ to translate his Theorem~3.18 and Corollary~3.20
-(\ref{UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds}).
+\item \texttt{unionJack} is the limit of Claim K (\ref{UnionCorr.unionMacAll}) at
+$q=1+\alpha\varepsilon$, $t=1+\varepsilon$ as $\varepsilon\to 0$. Claim K uses Theorem~1 of Haiman,
+arXiv:math/0010246v2, which gives the flatness of the ordered cover
+(\ref{UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat}).
+\item Claim K also uses Haiman's Theorem~2, which gives the Frobenius series of the monomial fibre
+(\ref{UnionCorr.haiman2001_theorem_2_monomial_fibre}).
 \end{itemize}
 
 \input{generated}

@@ -768,8 +768,9 @@ only. `UnionCorr.Zeta.macExtSign`,
 `UnionCorr.Zeta.kEvalP_zeta_eq_dict` and `Geo.kWindowNonneg_two`
 depend on none. `UnionCorr.unionMacAll` depends on the two Haiman
 inputs above. `UnionCorr.Zeta.jackLink` depends on the
-nested-pairs input and the Nakajima and Costello–Grojnowski inputs of
-`unionJack`. `Geo.PC_nonneg` depends on none. At that date both also
+nested-pairs input and, since `unionJack` was deduced from
+`unionMacAll` on 28 December 2026, on the two Haiman inputs.
+`Geo.PC_nonneg` depends on none. On 17 December both also
 used the two results of Knutson and Miller on multidegrees, which are
 now proved in
 [GeoMultidegreeProofs.lean](../../StanleyConj/GeoMultidegreeProofs.lean). The

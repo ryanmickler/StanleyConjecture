@@ -32,13 +32,12 @@ permutation matrices, and `trHomP`. The class is then fixed by `MonSymm.linMap_m
 Status. `classPLatticeInvariance`, `linMap_classP_of_mem_latticeGroup` and `pCatLatticeInvariance`
 are proved here, with no `sorry` in their dependencies (`#print axioms`, 9 December 2026).
 `jackRatioLatticeInvariance` is proved here from (I1) and the library's `jackLink`
-(`ZetaTarget.lean`). By `#sorry_deps` (27 December 2026) it
-rests on the three results left as `sorry` below. The docstring of each gives its source and says which
-step from the source to the Lean statement is ours.
+(`ZetaTarget.lean`). By `#sorry_deps` (28 December 2026) it rests on the three results left as
+`sorry` below. The docstring of each gives its source and says which step from the source to the
+Lean statement is ours.
 * `WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds` (`WGANested.lean`).
-* `nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds`,
-  `costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds`
-  (`UnionJackTheorem.lean`).
+* `Isospectral.haiman2001_theorem_1_orderedChart_flat` (`UnionProcesiFreeOpen.lean`) and
+  `haiman2001_theorem_2_monomial_fibre` (`UnionFKHaimanCited.lean`), through `unionJack`.
 -/
 
 open MvPolynomial Geo

@@ -36,13 +36,12 @@ from `DetColon n` (`ynClassEq_of_detColon`, `UnionYnClassDEP.lean`; `detColon`,
 `UnionDetColon.lean`, is proved with no `sorry`). `jackLink_of_two` takes `WindowGermTCw` and
 `KTT.HookModel` as hypotheses, as `ZetaCore.lean` uses it.
 
-The final theorem has three transitive admissions, each with arguments from our notes. The theorems
-of Knutson and Miller on multidegrees that it uses are proved (`GeoMultidegreeProofs.lean`).
-The window germ note, Proposition 5.2, restricts irreducibility of the nested Hilbert scheme to
-pairs in two charts (`WGANested.lean`). The union note gives the product of stratum classes and the translation of Nakajima's
-fixed-point theorem (Theorems A.2 and A.6, `UnionJackTheorem.lean`). The admission on nested
-pairs in charts enters through `WGA.windowGermTCw`. Given `WindowGermTCw` as a hypothesis, as in
-`jackLink_of_two`, two admissions remain, the two inputs to `unionJack`.
+The final theorem has three transitive admissions. One is the irreducibility of nested pairs in two
+charts (`WGANested.lean`), a published theorem on the nested Hilbert scheme with the restriction to
+charts from the window germ note, Proposition 5.2. It enters through `WGA.windowGermTCw`. The other
+two are Theorems 1 and 2 of Haiman, which enter through `unionJack`. Given `WindowGermTCw` as a
+hypothesis, as in `jackLink_of_two`, only these two remain. The theorems of Knutson and Miller on
+multidegrees that the proof uses are proved (`GeoMultidegreeProofs.lean`).
 
 The notes are in `stanley/hidden_structure_2/`: the zeta report `zeta_symmetry_report.md`, the
 window germ note `window_germ_note.tex` and the KTT note `ktt_tangent_cones_note.tex`.
@@ -71,8 +70,8 @@ theorem jackLink : JackLink :=
 vertical strip `λ/μ` of `k+2` boxes in at least three columns, the integral
 Jack pairing belongs to `ℕ[α]`. The sign counts in `Geo.classP_nonneg` give
 products of linear hooks in the window. The exterior and observer hooks
-are already nonnegative. This proof uses the three admissions with local
-arguments described above.
+are already nonnegative. The proof uses the three admitted results listed in
+the module docstring.
 `stanley1989_conj_8_3_nonnegativity_at_l_shaped_triples_holds` (`Hook21Combined`) proves the
 same statement without admissions. This proof was named `…_at_l_shaped_triples_holds` before
 the rename of the two proofs. -/

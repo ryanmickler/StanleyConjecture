@@ -53,7 +53,7 @@ Number rows from 1 and pad with zeros. The ideal of $\rho$ contains $x^{\rho_i}y
 
 $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 
-This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L145).
+This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L141).
 Off the union the Macdonald coefficient vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
 [`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)

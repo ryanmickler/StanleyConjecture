@@ -276,9 +276,13 @@ When $I_{T}$ is not on $𝔏$ the cone is empty and both sides are zero. We call
 **Claim K**. It is equivalent to
 [the K-theoretic Grojnowski union theorem](#the-k-theoretic-grojnowski-union-theorem), and Lean
 proves this equivalence without `sorry`
-([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). Lean proves the Jack formula
-independently (`UnionCorr.unionJack`), up to
-[two published results](StanleyConj/UnionJackTheorem.lean).
+([`TangentSpaceProof.lean`](StanleyConj/TangentSpaceProof.lean)). The Jack formula is the limit of
+Claim K at $q=1+\alpha\epsilon$ and $t=1+\epsilon$ as $\epsilon\to 0$. When $I_T$ lies on
+$𝔏$, the cone $`\mathrm{TC}_{T}`$ has dimension $2N$. Its multidegree is then, up to sign, the
+coefficient of the lowest power of $\epsilon$ in its K-polynomial, and Claim K compares that
+coefficient with the Jack pairing
+([`UnionCorr.unionJack`](StanleyConj/UnionJackTheorem.lean),
+[proof](notes/grojnowski_union/k_theoretic_union_theorem.md#the-jack-limit)).
 
 **Stanley diagrams.** A Stanley diagram $D$ corresponds to the coordinate subspace of $V_{T}$ on
 which, for each box, the coordinate whose weight is the hook in $[D]$ vanishes. The value $[D]$ is
@@ -335,7 +339,7 @@ gives the characters of its fibres ([Lean statement](StanleyConj/UnionFKHaimanCi
 | The union theorem | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_holds`](StanleyConj/UnionFKTheorem.lean) |
 | Claim K at every triple with $`\lvert\mu\rvert+\lvert\nu\rvert=\lvert\lambda\rvert`$ | [`UnionCorr.unionMacAll`](StanleyConj/UnionFKTheorem.lean#L60) |
 | Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](StanleyConj/UnionFKOffUnion.lean#L96) |
-| The union theorem in cohomology, for Jack polynomials. It uses the two published results of the Jack formula instead of Haiman's | [`UnionCorr.statementF`](StanleyConj/UnionJackTheorem.lean#L235) |
+| The union theorem in cohomology, for Jack polynomials, deduced from Claim K through the Jack formula | [`UnionCorr.statementF`](StanleyConj/UnionJackTheorem.lean) |
 
 **The union correspondence is Gorenstein.** In every product of Hilbert charts with nonempty
 inputs, the coordinate ring of $𝔏$ is Gorenstein, including at its singular points
@@ -1079,7 +1083,7 @@ any change made in the Lean statement.
 
 | Result | Admitted published results |
 | --- | --- |
-| Conjecture 8.3, Ben Dali–D'Adderio and the integral expansion for every hook input | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8 |
+| Conjecture 8.3, Ben Dali–D'Adderio and the integral expansion for every hook input, and the geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8 |
 | The equivariant expansion for every hook input | the three above, and the results of Fulton, Belkale, and Knutson, Tao and Woodward listed below for Conjecture 8.5 |
 | Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
 | Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
@@ -1087,13 +1091,11 @@ any change made in the Lean statement.
 | Laurent integrality of shifted Jack coefficients, by interpolation | Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
-| The geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8; Costello and Grojnowski, [arXiv:math/0310189v1](https://arxiv.org/abs/math/0310189v1), Theorem 6.1.2; Nakajima, [arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Theorem 3.18 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
-The library has 17 admitted declarations. Fourteen are external results. The other three are the
-theorem on [nested pairs in charts](StanleyConj/WGANested.lean) and the
-[product of stratum classes and the Jack fixed-point formula](StanleyConj/UnionJackTheorem.lean),
-whose statements in Lean use arguments from our notes.
+The library has 15 admitted declarations. Fourteen are external results. The other is the theorem on
+[nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
+our notes.
 
 The library declares no axioms. In Lean, `#sorry_deps c` from
 [`tools/SorryDeps.lean`](tools/SorryDeps.lean) lists the admitted declarations that `c` depends on.

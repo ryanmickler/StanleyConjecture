@@ -1,7 +1,7 @@
 import StanleyConj.UnionConjectures
 import StanleyConj.GeoStatements
 import StanleyConj.UnionExplicit
-import StanleyConj.UnionJackTheorem
+import StanleyConj.UnionGrojnowskiProofs
 import StanleyConj.GeoIdentification
 import StanleyConj.GeoKPolyFinite
 import StanleyConj.GeoInitial

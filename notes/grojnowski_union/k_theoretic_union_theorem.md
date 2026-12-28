@@ -123,17 +123,40 @@ and cites Grojnowski §3.
 
 **The Grojnowski union theorem.** For the plane, in equivariant cohomology, with the
 fixed-point classes identified with Jack polynomials, Grojnowski's product statement is
-Statement F of the union note. We call it the Grojnowski union theorem. The note proves it
-in Appendix A. In Lean it is [`UnionCorr.statementF`](../../StanleyConj/UnionJackTheorem.lean),
-proved from two admitted inputs. The first is the product formula for the classes of the
-closures of the strata of $H_n$, the loci on which the support has given multiplicities,
-stated by Costello
-and Grojnowski (arXiv:math/0310189v1, Theorem 6.1.2) and proved in Theorem A.2 of the note.
-The second is Nakajima's fixed-point formula for Jack polynomials (arXiv:1401.6782v1,
-Theorem 3.18), which Theorem A.6 of the note translates. Its consequence for Jack pairings
-is `UnionCorr.unionJack`: $`g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]`$, where
+Statement F of the union note. We call it the Grojnowski union theorem. In Lean it is
+[`UnionCorr.statementF`](../../StanleyConj/UnionJackTheorem.lean), deduced from Claim K by
+[the Jack limit](#the-jack-limit). It is equivalent to the Jack equality
+[`UnionCorr.unionJack`](../../StanleyConj/UnionJackTheorem.lean),
+$`g_{\mu\nu;\lambda}=(-1)^N[\mathrm{TC}_{T}]`$, where
 $`[\mathrm{TC}_{T}]`$ is the multidegree of the tangent cone, its equivariant cohomology class
 written in $\epsilon_1$ and $\epsilon_2$, evaluated at $(\epsilon_1,\epsilon_2)=(\alpha,-1)$.
+
+Appendix A of the note proves Statement F in another way, from two inputs. The first is the
+product formula for strata. For a partition $d$ with $d_k$ parts equal to $k$, let $`𝔑_d`$ be the
+closure of the locus in $`H_{|d|}`$ of subschemes whose support has multiplicities $d$. Theorem A.2
+of the note proves
+
+```math
+[𝔑_d]\star[𝔑_e]=\prod_k\binom{d_k+e_k}{d_k}\,[𝔑_{d+e}].
+```
+
+Costello and Grojnowski (arXiv:math/0310189v1, Theorem 6.1.2) state the corresponding Fock space
+product. The formula says that the map $\Psi$ from symmetric functions to classes given by
+$`\Psi(p_d)=\prod_k d_k!\,[𝔑_d]`$ is multiplicative. The second input is Nakajima's fixed-point
+formula for Jack polynomials (arXiv:1401.6782v1, Theorem 3.18), which Theorem A.6 of the note
+translates into a formula for $\Psi$. Neither input is proved in Lean. They are stated there, and
+Lean proves the following deductions with the inputs as hypotheses. None has an admitted input.
+
+| Statement | Lean declaration in `UnionCorr` |
+| --- | --- |
+| The product formula for strata (input) | [`costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes`](../../StanleyConj/UnionPsi.lean) |
+| The fixed-point formula for $\Psi$ (input) | [`nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi`](../../StanleyConj/UnionPsi.lean) |
+| $\Psi$ is multiplicative, from the first input | [`statementFPsi_of_GrojnowskiProduct`](../../StanleyConj/UnionPsiProofs.lean) |
+| Statement F, from both inputs | [`statementF_of_GrojnowskiProduct`](../../StanleyConj/UnionPsiProofs.lean) |
+| The Jack equality, from both inputs and $`[V_{T}]\ne 0`$ | [`unionJack_of_GrojnowskiProduct`](../../StanleyConj/UnionPsiProofs.lean) |
+
+The docstrings of the two inputs compare them with the published results.
+
 The Lean statement records classes by their restrictions to the fixed points. That the
 restriction of the class of $𝔏$ to $I_T$ is the class of $`\mathrm{TC}_{T}`$ in $V_T$ is
 property (C4) of the note. It is Anderson and Fulton, *Equivariant Cohomology in Algebraic
@@ -399,7 +422,7 @@ Jack pairing is $6\alpha^3(\alpha+1)$.
 | Pass from the theorem to the product coefficient | [`FKProofs.normK_eq_mul`](../../StanleyConj/UnionFKProofs.lean#L85) and [Proposition C.2(i) ⇒ (ii)](../../StanleyConj/UnionFKProofs.lean#L209) |
 | Pair with the output | [`FKProofs.macPair_of_basis`](../../StanleyConj/UnionFKProofs.lean#L325) |
 | Compute the signed monomial | [`eulerK_eq`](../../StanleyConj/UnionFKProofs.lean#L38), [`macMono_eq`](../../StanleyConj/UnionFKProofs.lean#L61) and [`FKProofs.coefK_mul`](../../StanleyConj/UnionFKProofs.lean#L314) |
-| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L566) |
+| Separate Claim K on the union from vanishing off it | [Proposition C.2 and the support calculation](../../StanleyConj/TangentSpaceProof.lean#L557) |
 
 The [equivalence](../../StanleyConj/UnionFKProofs.lean#L433) holds in both directions and
 has no admitted inputs. With the theorem as a hypothesis, its forward implication (`.mp`)
@@ -541,6 +564,47 @@ its derived fibre groups are zero. The same pointwise comparison then proves
 Corollary F.3. This proof uses the two inputs below through the ordered resolution and the
 Hall pairing. The vanishing of the derived fibre replaces the finite-jet calculation.
 
+## The Jack limit
+
+**Theorem.** For every matching triple $T=(\mu,\nu;\lambda)$, at
+$(\epsilon_1,\epsilon_2)=(\alpha,-1)$,
+
+```math
+g_{\mu\nu;\lambda}(\alpha)\,[V_{T}]=(-1)^N\,[\mathrm{TC}_{T}],
+```
+
+where both multidegrees are taken in the affine space of the chart coordinates at $I_{T}$. This is
+[`UnionCorr.unionJack`](../../StanleyConj/UnionJackTheorem.lean), proved as
+`UnionCorr.JackFromFK.unionJack_from_fk` in
+[`UnionJackFromFK.lean`](../../StanleyConj/UnionJackFromFK.lean). It is the limit of Claim K at
+$q=1+\alpha\varepsilon$ and $t=1+\varepsilon$ as $\varepsilon\to 0$. The first three steps of the
+proof have no admitted inputs.
+
+1. **The lowest moment.** Let $I$ be a proper homogeneous ideal of codimension $c$, with
+   K-polynomial $`\sum_\gamma K_\gamma e^{\gamma}`$. The moments
+   $`\sum_\gamma K_\gamma\gamma^{k}`$ vanish for $k$ below $c$, and the moment of degree $c$ is
+   $(-1)^c c!$ times the multidegree of $I$, which is nonzero
+   ([`Geo.MultidegreeProofs.codim_moment_and_positivity`](../../StanleyConj/GeoMultidegreeProofs.lean)).
+2. **The limit of a K-polynomial.** The character $a\epsilon_1+b\epsilon_2$ takes the value
+   $`u^{a}v^{b}=(1+\alpha\varepsilon)^{a}(1+\varepsilon)^{-b}`$. The coefficient of $\varepsilon^k$ is
+   a polynomial of degree $k$ in $a$ and $b$ with leading part $(\alpha a-b)^k/k!$. By Step 1, the
+   K-polynomial of $I$ is therefore $\varepsilon^c$ times a power series whose constant term is
+   $(-1)^c$ times the multidegree at $(\alpha,-1)$ (`UnionCorr.JackFromFK.kEval_limit`).
+3. **The dimension of the cone.** If $I_{T}$ is on $𝔏$, then $`\mathrm{TC}_{T}`$ has dimension
+   $2N$ (`UnionCorr.JackFromFK.krullDim_tangentCone_unionIdeal`). The local ring $R$ of $𝔏$ at
+   $I_{T}$ has dimension $2N$. The length of $`R/\mathfrak m^{n+1}`$ is a polynomial in $n$ of
+   degree $\dim R$ for large $n$. The length is also the sum of the Hilbert function of the tangent
+   cone in degrees at most $n$, and this sum is bounded above and below by multiples of $n^d$, where
+   $d$ is the dimension of the cone. Hence the two dimensions agree. The statement on the length is
+   Stacks Project, Tag 00KQ, proved in Lean in Axiom Math Stacks.
+4. **Comparison.** Let $c$ be the codimension of $V_{T}$ in the chart space. Then
+   $`\mathrm{TC}_{T}`$ has codimension $c+2N$. The Macdonald coefficient divided by
+   $`\varepsilon^{2N}`$ tends to the Jack pairing, and the monomial in Claim K tends to $1$. The
+   coefficients of $`\varepsilon^{c+2N}`$ on the two sides of Claim K give the theorem. If $I_{T}$ is
+   not on $𝔏$, the cone is empty and Claim K gives $G_{T}=0$, so both sides of the theorem vanish.
+
+Statement F follows from the theorem and $[V_{T}]\ne 0$ (`UnionCorr.unionJackImpliesF`).
+
 ## Published inputs
 
 These are the two published results that the theorem, the coefficient theorem, Claim K and
@@ -572,6 +636,10 @@ gives a smooth principal neighborhood of each regular closed point
 | Vanishing of the Macdonald coefficient off the correspondence | [`UnionCorr.offUnionVanish`](../../StanleyConj/UnionFKOffUnion.lean#L96) | `StanleyConj.UnionFKOffUnion` | Haiman, Theorems 1 and 2 |
 | Tor character equals the normalized cone restriction | [`UnionCorr.UnionResolutionChart.torEuler_eq_corrRestrK`](../../StanleyConj/UnionFKJetComparison.lean) | `StanleyConj.UnionFKJetComparison` | Haiman, Theorem 1 |
 | The theorem is equivalent to Claim K at every triple | [`UnionCorr.union_correspondence_k_product_eq_macdonald_j_product_iff_claim_k_at_every_triple_holds`](../../StanleyConj/UnionFKProofs.lean#L433) | `StanleyConj.UnionFKProofs` | none |
+| The tangent cone has dimension $2N$ on the correspondence | [`UnionCorr.JackFromFK.krullDim_tangentCone_unionIdeal`](../../StanleyConj/UnionJackFromFK.lean) | `StanleyConj.UnionJackFromFK` | none |
+| The limit of a K-polynomial | [`UnionCorr.JackFromFK.kEval_limit`](../../StanleyConj/UnionJackFromFK.lean) | `StanleyConj.UnionJackFromFK` | none |
+| The Jack equality at every matching triple | [`UnionCorr.unionJack`](../../StanleyConj/UnionJackTheorem.lean) | `StanleyConj.UnionJackTheorem` | Haiman, Theorems 1 and 2 |
+| The union theorem in cohomology, for Jack polynomials | [`UnionCorr.statementF`](../../StanleyConj/UnionJackTheorem.lean) | `StanleyConj.UnionJackTheorem` | Haiman, Theorems 1 and 2 |
 
 ```lean
 import StanleyConj.UnionFKTheorem
@@ -606,6 +674,11 @@ from commit `707a9712774da8c59750a129c4dd7b901c84f464`. At that commit:
   Example 2.6, Lean checked the two scalar simplifications over a field with nonzero
   denominators. The cone polynomial and the product coefficient there are taken from the
   note.
+
+The Jack limit was checked on 28 December 2026. `#sorry_deps` found no admissions below
+`krullDim_tangentCone_unionIdeal` and `kEval_limit`, and only the two Haiman admissions below
+`unionJack` and `statementF`. The three modules `UnionJackFromFK`, `UnionJackTheorem` and
+`TangentSpaceProof` passed the kernel replay.
 
 The current dependency record of each declaration is in
 [`scripts/highlights.expected`](../../scripts/highlights.expected), which CI compares with

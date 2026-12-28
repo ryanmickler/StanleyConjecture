@@ -183,9 +183,10 @@ def headlines : List (String × List Name) :=
        ``UnionCorr.graphClosure_zero_fibre_snd, ``UnionCorr.maxIdeal0,
        ``UnionCorr.finrank_quot_maxIdeal0_pow, ``UnionCorr.finrank_map_add_colength,
        ``UnionCorr.colength_span_coprime_forms]),
-    ("Union correspondence: the Jack equality g_T = (-1)^N [TC_T] (UnionJackTheorem)",
-      [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds, ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds, ``UnionCorr.tangentSpaceNonzero,
-       ``UnionCorr.statementFPsi, ``UnionCorr.statementF, ``UnionCorr.unionJack]),
+    ("Union correspondence: the Jack equality g_T = (-1)^N [TC_T] (UnionJackFromFK, UnionJackTheorem)",
+      [``UnionCorr.tangentSpaceNonzero, ``UnionCorr.JackFromFK.krullDim_tangentCone_eq_locQuot,
+       ``UnionCorr.JackFromFK.krullDim_tangentCone_unionIdeal, ``UnionCorr.JackFromFK.kEval_limit,
+       ``UnionCorr.statementF, ``UnionCorr.unionJack]),
     ("General triples: tangent cones, equivariance, the cited K-polynomial of V_T (GenTangentConeDefs, GenTangentCone, GenTangentConeClass, GenTCMaps)",
       [``UnionCorr.TangentSpaceKPoly, ``UnionCorr.tangentSpaceKPoly,
        ``UnionCorr.hilb_tangentCone_eq_of_equiv, ``UnionCorr.IsLinearIso, ``UnionCorr.tcLocal,
@@ -447,9 +448,7 @@ def provedBy : Name → Option Name
 /-- Admissions with both a published input and an argument from our notes.
 These are the `mixed` entries of `scripts/sorry_report.py`. -/
 def mixedAdmissions : List Name :=
-  [``UnionCorr.costello_grojnowski_math_0310189v1_thm_6_1_2_product_of_stratum_classes_holds,
-   ``UnionCorr.nakajima_1401_6782v1_thm_3_18_jack_fixed_point_class_via_psi_holds,
-   ``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds]
+  [``UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds]
 
 /-- Both kinds of cited admission count when listing transitive dependencies and preferring
 a proved theorem over an admission of the same proposition. -/
