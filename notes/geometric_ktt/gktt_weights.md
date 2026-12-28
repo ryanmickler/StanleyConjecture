@@ -51,8 +51,8 @@ to the scheme product $C_A\times C_B$ and taking the physical
 action to
 
 ```math
- \rho_T(q,v)\ \longmapsto\
- \big(\rho_A(q,v)\gamma_A(v),\ \rho_B(q,v)\gamma_B(v)\big).
+ \rho_T(q,v)\ \longmapsto\ \big(
+ \rho_A(q,v)\gamma_A(v),\ \rho_B(q,v)\gamma_B(v)\big).
  \tag{1}
 ```
 

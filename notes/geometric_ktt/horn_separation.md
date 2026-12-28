@@ -208,7 +208,9 @@ $m_{\rho d}$ count its rows of that length, and $a_{\rho d}^*$
 count those selected by a tight Horn inequality. Call the
 selection proportional if for a single scalar u
 
-$$ a_{\rho d}^*=u\,m_{\rho d}\quad\text{for all }\rho,d. $$
+```math
+a_{\rho d}^*=u\,m_{\rho d}\quad\text{for all }\rho,d.
+```
 
 A tight inequality without this property separates the germ into
 some proper supported row splitting, with equality of tangent
