@@ -316,8 +316,8 @@ ShiftedJack.pairing_polynomial_of_interpolation
   sorry below: none
 ShiftedJack.pairing_laurent_by_interpolation
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.pairing_laurent_by_characters
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
@@ -348,24 +348,24 @@ ShiftedJack.pairing_eq_monic
   sorry below: none
 ShiftedJack.Molev.repeated_denominator_counterexample
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.Molev.defect
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.Molev.strict
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.Molev.deletion
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.Molev.strict_iff
   kind: theorem
-  axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (1): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
 ShiftedJack.pairing_common_corner
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
@@ -377,7 +377,7 @@ ShiftedJack.Incidence.simultaneous
 ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  sorry below (6): ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr, UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+  sorry below (5): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 SymFun.CaiJing.cai_jing_1108_2007v2_thm_4_7_rectangular_pairing
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

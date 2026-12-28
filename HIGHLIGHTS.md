@@ -903,20 +903,23 @@ coefficients (`ShiftedJack.alexandersson_feray_1912_05203v1_prop_2_integer_stren
 conjecture that the coefficients are nonnegative is open. The
 [proof](StanleyConj/ShiftedJackCharacters.lean) uses Ben Dali's theorem on Jack characters
 ([arXiv:2402.14668v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14)). A
-[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows that $`G^\#`$ is an integer Laurent
-polynomial. It uses Lassalle's shift theorem, which
-[Lean proves](StanleyConj/ShiftedJackLassalleProof.lean), and a cited theorem of Naqvi, Sahi and
-Sergel. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and
-Féray's rational polynomiality.
+[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows, with no admitted result, that
+$`G^\#`$ is an integer Laurent polynomial in $\alpha$. It uses
+[Lassalle's shift theorem](StanleyConj/ShiftedJackLassalleProof.lean) and a
+[theorem of Naqvi, Sahi and Sergel](notes/shifted_jack/bar_monomials_and_molev.md#1-the-bar-monomial-theorem),
+and Lean proves both. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from
+Alexandersson and Féray's rational polynomiality.
 
-**The shifted strong Stanley conjecture: proved, up to six cited results.** Conjecture 4.1 of
+**The shifted strong Stanley conjecture: proved, up to five cited results.** Conjecture 4.1 of
 Alexandersson and Mickler ([arXiv:2309.13870v3, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23))
 concerns the triples for which the coefficient of the monic shifted functions at $\alpha=1$ is one.
 It says that $`G^\#`$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
 $|\mu|+|\nu|$ lower hooks ([Lean theorem](StanleyConj/ShiftedStrongStanley.lean)). The proof shows
-that $d$ is 0 or 1. If $d=0$, this is Conjecture 8.5. If $d=1$, the three partitions have a unique
-common removable box, and deleting it gives a triple with $c_{T}=1$. The
-[proof note](notes/shifted_jack/shifted_strong_stanley.md) gives the details.
+that $d$ is 0 or 1, using a rule of Molev for these coefficients that
+[Lean also proves](notes/shifted_jack/bar_monomials_and_molev.md#2-molevs-rule). If $d=0$, this is
+Conjecture 8.5. If $d=1$, the three partitions have a unique common removable box, and deleting it
+gives a triple with $c_{T}=1$. The [proof note](notes/shifted_jack/shifted_strong_stanley.md) gives
+the details.
 
 ### Jack and Macdonald polynomials
 
@@ -1087,13 +1090,13 @@ any change made in the Lean statement.
 | The equivariant expansion for every hook input | the three above, and the results of Fulton, Belkale, and Knutson, Tao and Woodward listed below for Conjecture 8.5 |
 | Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
 | Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
-| The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1 |
-| Laurent integrality of shifted Jack coefficients, by interpolation | Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
+| The shifted Conjecture 4.1 | the five above |
+| Laurent integrality of shifted Jack coefficients, by interpolation | none |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
-The library has 15 admitted declarations. Fourteen are external results. The other is the theorem on
+The library has 13 admitted declarations. Twelve are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
 our notes.
 
