@@ -26,12 +26,14 @@ local notation "pwt" => Finsupp.weight (fun k : ℕ+ => (k : ℕ))
 
 /-! ## `s_{(r)} = h_r` -/
 
+/-- The Jacobi–Trudi determinant for a partition with `n` rows, with the size written as `n`. -/
 theorem schur_of_length {F : Type*} [Field F] (lam : YoungDiagram) (n : ℕ) (h : lam.length = n) :
     (schur lam : SymFun F) =
       (Matrix.of fun i j : Fin n => hInt ((lam.rowLen i : ℤ) - i + j)).det := by
   subst h
   rfl
 
+/-- The one-row partition `(r)` has one row if `r > 0` and is empty if `r = 0`. -/
 theorem length_rect_one (r : ℕ) : (YoungDiagram.rect r 1).length = if r = 0 then 0 else 1 := by
   have h0 : (0, 0) ∈ YoungDiagram.rect r 1 ↔ 0 < r := by
     rw [YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.rowLen_rect]
@@ -61,6 +63,7 @@ theorem schur_rect_one {F : Type*} [Field F] (r : ℕ) :
 
 /-! ## The coefficients of `h_n` -/
 
+/-- The only power-sum monomial of weight zero is `1`. -/
 theorem eq_zero_of_pwt_eq_zero (ρ : PowType) (h : pwt ρ = 0) : ρ = 0 := by
   ext k
   by_contra hk
@@ -213,6 +216,7 @@ theorem lrCoeffRectOne : LrCoeffRectOne := by
 
 /-! ## `EssentialHornSingleton` -/
 
+/-- The diagram with the single row length `i` in its list is the one-row partition `(i)`. -/
 theorem ofRowLens_singleton (w : List ℕ) (hw : w.SortedGE) (i : ℕ) (h : w = [i]) :
     YoungDiagram.ofRowLens w hw = YoungDiagram.rect i 1 := by
   subst h
@@ -232,6 +236,7 @@ theorem ofRowLens_singleton (w : List ℕ) (hw : w.SortedGE) (i : ℕ) (h : w = 
       exact ⟨by simp, by simpa using h⟩
     · omega
 
+/-- The Horn partition of the singleton `{i}`, with zero-based row index `i`, is `(i)`. -/
 theorem hornPart_singleton (i : ℕ) : hornPart {i} = YoungDiagram.rect i 1 := by
   unfold hornPart
   apply ofRowLens_singleton

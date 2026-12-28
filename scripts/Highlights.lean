@@ -51,6 +51,13 @@ def highlights : List String :=
     "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- Geometric KTT
+    "UnionCorr.KTT.onUnion_iff_of_isEssentialHorn",
+    "UnionCorr.KTT.RowUnion.coneProdIso",
+    "UnionCorr.KTT.kttStatement_holds",
+    "UnionCorr.KTT.geometricKTT_holds",
+    "UnionCorr.KTT.equivariantMacdonald_factorization",
+    "UnionCorr.KTT.scaledEquivariantMacdonald_factorization",
     -- The power-sum presentation in characteristic zero
     "SymFun.seriesEquiv",
     "SymFun.seriesEquiv_schur",

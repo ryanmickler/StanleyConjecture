@@ -108,6 +108,30 @@ stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists
   axioms: Classical.choice, Quot.sound, propext
   assumes: macdonald_c1_diagram_value_exists
   sorry below: none
+UnionCorr.KTT.onUnion_iff_of_isEssentialHorn
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (4): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.RowUnion.coneProdIso
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.KTT.kttStatement_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (10): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group, UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori, UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections, UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence, UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.geometricKTT_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (10): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group, UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori, UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections, UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence, UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.equivariantMacdonald_factorization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (10): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group, UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori, UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections, UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence, UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.scaledEquivariantMacdonald_factorization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (10): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group, UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori, UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections, UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence, UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn, UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch, UnionCorr.haiman2001_theorem_2_monomial_fibre
 SymFun.seriesEquiv
   kind: definition
   axioms: Classical.choice, Quot.sound, propext
