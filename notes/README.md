@@ -46,7 +46,10 @@ cancel the nonballot terms after identifying the affine line with a point.
 The Petersen example, a limitation of the reflection and exact checks are
 included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
 identifies the cone K-class with the ballot Euler characteristic times
-three hook factors. Both proofs are written and await Lean formalization.
+three hook factors. The [Petersen projection](skew_flag_lr/petersen_projection.md)
+gives a direct incidence with ballot lines and computes the full cone
+degree from two complementary lifts. These proofs are written and
+await Lean formalization.
 
 ## Hives and puzzles
 

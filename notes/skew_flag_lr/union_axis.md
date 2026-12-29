@@ -46,7 +46,9 @@ Consequently,
 
 The comparison is through equivariant Euler classes and a termwise
 calculation with permutation representations. It gives no map from
-the tangent cone to the flag variety. This proof has not been formalized.
+the tangent cone to the flag variety. For the
+[Petersen triple](petersen_projection.md) a separate argument gives
+such a map on an open set. Neither proof has been formalized.
 
 ## 2. Split the diagonal Koszul factors
 

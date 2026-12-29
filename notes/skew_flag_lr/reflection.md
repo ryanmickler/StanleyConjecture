@@ -322,4 +322,6 @@ where $`H(\rho)`$ is the ordinary hook product and the product
 includes repeated inputs. The comparison computes the entire
 anti-diagonal K-class using the ordered resolution and two axis
 quotients. It uses neither Jack specialization nor the LR rule.
-A geometric map from the cone to the ballot locus remains open.
+For the [Petersen triple](petersen_projection.md) there is also
+a direct projection on an open set and a closed incidence extending
+its graph. A construction for general triples remains open.

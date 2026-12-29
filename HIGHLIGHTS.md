@@ -1048,8 +1048,11 @@ quotient of the module. The remaining fixed flags are precisely the LR
 tableaux. The [anti-diagonal union calculation](notes/skew_flag_lr/union_axis.md)
 identifies the normalized multidegree of the union tangent cone with
 the Euler characteristic of the ballot locus using the two coordinate
-axes of the ordered cover. Both written proofs are independent of
-Jack specialization and the Lean hive proofs below.
+axes of the ordered cover. For the [Petersen triple](notes/skew_flag_lr/petersen_projection.md)
+an open subset of the Grassmannian is an affine seven-space bundle
+over the ballot locus. Two complementary lifts give a direct calculation
+of the cone multidegree. These written proofs are independent of Jack
+specialization and the Lean hive proofs below.
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
 linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient
