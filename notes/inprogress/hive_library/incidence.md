@@ -1,11 +1,8 @@
 # Integral hive increments from cuts
 
 This is a written argument for the saturation step on `devin/hive-stage1`.
-The cut lemma and the earlier small flatspace criterion have Lean proofs.
-The passage from the grid to the incidence map and the argument with
-varying boundary below still require Lean proofs. The separate problem
-of producing a rational hive from the Horn inequalities remains open
-in this branch.
+All four sections have Lean proofs. The separate question of rational
+Horn sufficiency is tracked in [the progress note](progress.md).
 
 We use the triangular grid of `StanleyConj.TriGridDefs` and the zero
 extension and normalization of `Hive.HasBoundary`. The starting point
@@ -130,8 +127,20 @@ negative for large enough $m$ in this unbounded set. Hence $H$ is a
 hive. This uses no continuity assertion about the choice of corner
 and no regularity assumption on $b$.
 
-The exact missing Lean step for this argument is to encode the
-equivalence in §2 and its incidence columns, and apply §3 to the
-pattern at one regular corner. The integral quotient in §4 follows
-from the cut formula. Integrality of $h_r$ and $h_s$ alone would
-not justify division by $s-r$.
+## 5. Lean declarations
+
+- In `StanleyConj.HiveCorner`, `Hive.Grid.bounded` uses two rectangles
+  for the bounds in §1. Three vertices of each rectangle lie on the
+  boundary. `Hive.Grid.small_corner` gives the required corner.
+- In `StanleyConj.HiveGrid`, `Hive.Grid.integrate` integrates the
+  increments of a variation. In `StanleyConj.HiveGridRestore`,
+  `Hive.Grid.reconstruct` supplies the deleted diagonal. It also allows
+  opposite nonzero right-hand sides, useful for the Horn criterion.
+- In `StanleyConj.HiveGridIncidence`, `Hive.Grid.column` gives the
+  signed endpoints. In `StanleyConj.HiveGridRestore`,
+  `Hive.Grid.injective` and `Hive.Grid.whole_of_determines` apply the
+  cut argument to the grid.
+- In `StanleyConj.HiveSaturation`, `Hive.Grid.integral_hive` proves
+  §4. The cut applies to the quotient itself. The two consequences
+  are `Hive.nonempty_intHive_of_ratHive` for partitions and
+  `Hive.lrCoeff_pos_of_stretch_pos` for any positive stretch.

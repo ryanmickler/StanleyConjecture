@@ -133,7 +133,7 @@ local. The branch has no PR.
   `Hive.integral_of_injective_incidence`. These apply to any finite
   directed incidence system injective over the rationals. The
   [written argument for saturation](incidence.md) explains how to use
-  the cut lemma and vary the boundary. The grid reduction is pending.
+  the cut lemma and vary the boundary. The grid reduction is proved below.
 
 ### Checks on 28 December 2026
 
@@ -159,29 +159,7 @@ gave empty lists.
 - `Hive.farkas_inhomog` and `Hive.farkas_homog`
 - `Hive.lp_max_exists` and `Hive.lex_max_corner_exists`
 
-`tools/check_layers.sh` found no offending imports. The full library
-rebuild and strict admission report are pending. The three inherited
-modules and `HiveIncidence` still need to enter the umbrella through
-the saturation proof.
-
-### What remains
-
-1. Implement the triangle and rhombus equations of [§2](incidence.md#2-eliminate-the-shared-diagonals),
-   prove the incidence map is injective at a corner, and formalize the
-   passage from regular boundaries to arbitrary integral boundaries.
-2. Prove the other direction of the rational Horn criterion. The
-   slack identity proves that a rational hive satisfies every puzzle
-   inequality. The needed converse says that a dominant boundary of
-   the correct trace satisfying those inequalities admits a rational
-   hive. A facet proof would need to show that every facet besides the
-   chamber walls comes from a puzzle. Farkas alone does not do this.
-   Verify the precise Knutson–Tao–Woodward statement and its conventions
-   before using it. No such classification has been assumed here.
-3. The full biconditional in `SmoothHornSupport` still uses the original
-   cited admission for Fulton's Theorems 11 and 12. Replace it after the
-   two steps above. Check the original AFPublic headers for
-   `TriGridDefs.lean` at `800f2b8c` and preserve their notice before
-   any handoff. Run the full library checks before PR preparation.
+`tools/check_layers.sh` found no offending imports. The initial full library build encountered overlapping rebuilds.
 
 ### Stage 5 grid and incidence columns
 
@@ -212,3 +190,35 @@ heights. It requires no inequality away from the fixed pattern.
 The three results have only the standard axioms and no transitive
 admissions by `#print axioms` and `#sorry_deps`. The corner and
 varying-boundary proofs are next.
+
+### Saturation proved
+
+The reconstruction and cut application are at `bd3c8983`.
+`lake build StanleyConj.HiveCorner` and
+`lake build StanleyConj.HiveSaturation` passed.
+`Hive.Grid.small_corner`, `Hive.Grid.integral_hive`,
+`Hive.nonempty_intHive_of_ratHive` and `Hive.lrCoeff_pos_of_stretch_pos`
+each use only `propext`, `Classical.choice` and `Quot.sound`, with
+empty `#sorry_deps` lists. The [incidence proof](incidence.md) now
+has Lean proofs in all four sections.
+
+### Rational sufficiency next
+
+Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II.
+Puzzles determine facets of the Littlewood–Richardson cone*,
+[arXiv:math/0107011v2, Theorem 2, p. 6 and Theorem 3, p. 12](https://arxiv.org/pdf/math/0107011v2),
+give a valid inequality for each puzzle and a puzzle for each regular
+facet of BDRY(n). Theorem 3 follows from their Lemmas 3 and 4. A
+puzzle inequality can define a smaller face. Their boundary sum in
+Theorem 2 selects 0. Our proved `Hive.puzzle_horn_slack_eq` selects
+`.one` with positive bottom and left signs and a negative diagonal sign.
+
+The proposed proof avoids a facet hypothesis. Maximize the common
+lower bound of the slacks at fixed boundary. A negative optimum becomes
+a regular hive after adding a positive multiple of `quadHive`. At its
+small corner, either a zero-boundary variation increases every flat
+slack or a directed cut gives a nonempty set of puzzle rhombi, all flat.
+The former improves the optimum and the latter violates an original
+boundary inequality. This step and the unchanged biconditional in
+`SmoothHornSupport` are pending. The latter still has its original
+published admission.
