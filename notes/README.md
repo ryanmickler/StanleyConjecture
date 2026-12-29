@@ -42,9 +42,10 @@ Lean files call its K-theoretic form Statement F_K. See the
 
 [Reflection of skew-module flags](skew_flag_lr/reflection.md) gives a
 [Lean proof of the classical LR rule](skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
-from Jacobi–Trudi and Pieri on coordinate flags. The note also proves
-a class identity for the flag varieties on paper. Complementary invariant subspaces
-cancel the nonballot terms after identifying the affine line with a point.
+from Jacobi–Trudi and Pieri on coordinate flags. The cancellation is a known
+sign-reversing involution, and the note describes it by complementary
+invariant subspaces. It also gives a written proof of a class identity for the
+flag varieties, after identifying the affine line with a point.
 The Petersen example, a limitation of the reflection and exact checks are
 included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
 identifies the cone K-class with the ballot Euler characteristic times
@@ -55,7 +56,9 @@ and the direct projection are written proofs.
 
 [General flag incidence](skew_flag_lr/flag_incidence.md) constructs a
 normal cone over the flag fibre, gives a recovery criterion by minors
-and treats vertical strips and hooks. A disconnected ballot locus
+and treats vertical strips and hooks. It derives the matrix model of the
+tangent cone for two triples, where the cone is the product of the cone over
+Gr(3,6) and an affine space. A disconnected ballot locus
 precludes a single open projection in general.
 [Horizontal pushforwards](skew_flag_lr/flag_pushforward.md) give a
 written geometric proof of the LR formula for the union multidegree

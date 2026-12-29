@@ -3,7 +3,7 @@
 **Written proof.** We compute a Schur product coefficient as the compactly
 supported Euler characteristic of a constructible locus in one flag
 variety. On the other strata a reflection pairs varieties of invariant
-subspaces in complementary dimensions. The surviving torus-fixed flags
+subspaces in complementary dimensions. The remaining torus-fixed flags
 are the Littlewood–Richardson tableaux.
 
 We use the geometry of the [skew module](../inprogress/macdonald_flow_polytope/skew_module_flags.md),
@@ -11,12 +11,29 @@ We use the geometry of the [skew module](../inprogress/macdonald_flow_polytope/s
 is formalized in [MacdonaldFlowFlags.lean](../../StanleyConj/MacdonaldFlowFlags.lean).
 [Lean proves the numerical LR rule by reflection on the coordinate
 flags](#7-lean-proof-on-coordinate-flags). The class identity for the
-full varieties remains a written proof. We make
-no priority claim. For related routes see Stembridge,
-[*A Concise Proof of the Littlewood–Richardson Rule*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1n5)
-(2002, abstract, sign-reversing involution), and Vakil,
+full varieties remains a written proof.
+
+**Earlier work.** We make no priority claim. The cancellation on
+coordinate flags is known. Remmel and Shimozono (Discrete Math. 193
+(1998), 257–266), Gasharov (European J. Combin. 19 (1998), 451–453) and
+Stembridge, [*A concise proof of the Littlewood–Richardson rule*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1n5)
+(Electron. J. Combin. 9 (2002), N5), prove the rule by a sign-reversing
+involution. Stembridge (p. 1) describes that proof as essentially a
+translation of the one of Berenstein and Zelevinsky (Soviet Math. Dokl. 37
+(1988), 799–802). Tamvakis, [*The theory of Schur polynomials revisited*](https://math.umd.edu/~harryt/papers/schurrev.pdf)
+(Enseign. Math. 58 (2012), §2.6, (11)), uses the same signed sum from
+Jacobi–Trudi and Pieri. For a fixed pair of adjacent letters our
+operation on coordinate flags is Stembridge's. We choose the first
+violation in reading order. Stembridge chooses the rightmost violating
+column and then the smallest letter, so the two pairings can differ when
+several pairs violate, as they do for
+$`((2,1),(2,2,1,1);(3,3,3))`$. The papers of Remmel and Shimozono, Gasharov, and
+Berenstein and Zelevinsky are cited here through Stembridge and Tamvakis.
+The addition in this note is the description by invariant subspaces in §4.
+
+For a geometric proof by degeneration of Schubert varieties see Vakil,
 [*A geometric Littlewood–Richardson rule*](https://annals.math.princeton.edu/2006/164-2/p01)
-(2006, abstract, Schubert geometry). Neither rule is an input.
+(2006, abstract). None of these rules is an input.
 
 ## 1. The Petersen triple
 
@@ -65,8 +82,9 @@ W=D_0\supseteq D_1\supseteq\cdots\supseteq D_m=0,\qquad
 yD_{a-1}\subseteq D_a.
 ```
 
-This reverses the flag indices in the skew-module note so that
-strips are added from the inner shape. A negative part means an
+The skew-module note uses $`I_\nu/I_\lambda`$ and the opposite flag
+indices. We exchange the two inputs and reverse the indices, so that
+strips are added from the inner shape $`\mu`$. A negative part means an
 empty variety. We use complex varieties with their reduced structures.
 
 Read rows from bottom to top, each from right to left, and let $`E_p`$
@@ -111,10 +129,15 @@ Compactly supported Euler characteristic respects addition and
 products and sends the complex affine line to one. It therefore
 gives the numerical statement. The classes of affine spaces of
 different dimensions need not agree before taking the quotient.
+Conversely, the localization below shows that in this quotient
+$`[F_d]`$ and $`[B_\nu]`$ are the numbers of their coordinate flags
+times the class of a point. The identity of classes is therefore
+equivalent to the identity of these numbers. Section 4 gives a geometric
+form of the cancellation, fibre by fibre.
 
 **Localization used below.** The two-dimensional torus scales $`x,y`$.
 For a stable constructible subset of a flag variety here, its
-class equals that of its coordinate flags. More generally when
+class modulo $`𝔏-1`$ equals that of its coordinate flags. More generally when
 mapping equivariantly to another such flag variety we may restrict
 to the inverse image of the fixed flags in the target. This last
 version lets us leave one subspace variable.
@@ -165,7 +188,7 @@ Factor $`1/(1-zx_i)`$ out of each row. Each remaining column is
 the old column minus $`z^{b_{j-1}-b_j}`$ times the preceding old
 column, with the first unchanged. The determinant is unchanged.
 Divide by the Vandermonde and extract a power of $`z`$ to obtain
-Pieri, since the bounds are precisely horizontal interlacing.
+Pieri, since the bounds are the horizontal interlacing conditions.
 
 If a flag is ballot then its content is weakly decreasing.
 The numbers $`d_j-j`$ are then strictly decreasing and permute
@@ -227,11 +250,11 @@ To justify the row order for a variable $`H`$, let $`P`$ be the span
 of the single cells through $`p`$. It is $`x`$-stable, since rightward
 cells come first. Fix the dimension of $`U=H\cap P`$ by the prefix
 and localize again, now over the Grassmannian of $`U`$ in $`P`$.
-This argument can be made for **any** proposed violating position,
-even before excluding double columns. In each case the map to $`U`$
-is regular on the constant-rank stratum, and a coordinate $`U`$
-must consist of rightmost intervals by $`x`$-stability. Hence the
-row argument just given applies on every contributing fibre.
+The exclusion of double columns used only the forced letters, so it
+holds for every $`H`$ over a coordinate partial flag. On the locus with
+the given prefix the map $`H\mapsto U`$ is regular. A coordinate $`U`$
+is the span of the single cells through $`p`$ with letter $`i+1`$, and
+by $`x`$-stability it is a rightmost interval in each row.
 In particular $`U`$ contains the entire read portion of the
 offending row, because the last letter read there is $`i+1`$.
 All other letters in the prefix are already fixed by the partial
@@ -247,20 +270,21 @@ Indeed the unread cells span the second summand modulo $`U`$.
 Only the cut in the offending row can send an unread cell into
 the read portion, and its image there lies in $`U`$.
 
-Now $`H/U`$ has zero intersection with $`P/U`$. It is exactly the
+Now $`H/U`$ has zero intersection with $`P/U`$. It is the
 graph of an $`x`$-linear map from an invariant subspace $`B\subset S`$
 to $`P/U`$. Write $`h=\dim B`$. Above the variety
 $`\mathrm{Gr}^x_h(S)`$ of such subspaces the graphs form affine
-spaces of possibly varying dimensions. Stratify by the rank of
-the linear equations defining the maps on the tautological bundle.
-On each stratum we have a vector bundle. Its class equals the
-base class in our quotient by local triviality. Thus the whole
+spaces of possibly varying dimensions. The fibre over $`B`$ is the
+kernel of $`f\mapsto xf-fx`$ on $`\mathrm{Hom}(B,P/U)`$. Stratify by
+the rank of this map of vector bundles. On each stratum the kernel is a
+vector bundle and $`H\mapsto(B,f)`$ is an isomorphism onto it. Its class
+equals the base class in our quotient by local triviality. Thus the whole
 space of graphs has class $`[\mathrm{Gr}^x_h(S)]`$ there.
 
 Each unread double column contributes one of each letter. Thus
 $`h`$ counts the unread single $`i+1`$ letters, and $`\dim S-h`$
 counts the unread single $`i`$ letters. The partner dimensions
-require exactly $`\dim S-h`$ in place of $`h`$.
+require $`\dim S-h`$ in place of $`h`$.
 
 On each interval of $`S`$ put ones on the antidiagonal of the
 Gram matrix and zeros elsewhere. Take the orthogonal direct
@@ -272,8 +296,8 @@ B\longmapsto B^\perp:\quad
 ```
 
 The two classes agree in the quotient, with opposite determinant
-signs. Summing over $`U`$, partial flags and prefixes proves the
-first equality of §2. On coordinate subspaces the complement
+signs. Each prefix determines one coordinate $`U`$. Summing over
+coordinate partial flags and prefixes proves the first equality of §2. On coordinate subspaces the complement
 reverses each unread interval and switches its two letters.
 This is the rowwise Bender–Knuth operation on the free suffix.
 
@@ -281,13 +305,13 @@ This is the rowwise Bender–Knuth operation on the free suffix.
 
 For $`(4,3)/(3)`$ the four cells in reading order are $`a,b,c,d`$,
 with $`a`$ alone in the bottom row. Here $`y=0`$, $`xd=c`$,
-$`xc=b`$, and $`xa=xb=0`$. In the word of content $`(2,2)`$ take
+$`xc=b`$, and $`xa=xb=0`$. In the term with strip sizes $`(2,2)`$ take
 $`H=\mathrm{span}(b,a+c)`$. Its pivot word is 1221, with the
 first violation at position three. The read part is $`P=\mathrm{span}(a,b,c)`$
 and $`U=H`$. The partner would need to lift the line spanned by
 the image of $`d`$ modulo $`P`$. But $`x(d+P)=c+\mathrm{span}(b)`$
 does not meet $`U`$. There is no such lift for this mixed prefix.
-The second localization removes exactly this kind of obstruction
+The second localization removes this kind of obstruction
 from the Euler characteristic calculation. In particular the proof
 does not give an isomorphism between the full bad loci.
 
@@ -308,7 +332,8 @@ involution and determinant total. There were 9,284 triples,
 through output size seven, it also enumerates invariant subspaces
 over the field of two elements. All 724 nonempty graph fibres
 with coordinate prefix had the predicted dual base point and
-power-of-two size. Two had sizes different from their partners.
+power-of-two size. All but one of these fibres are single points. Two had sizes different from their partners, namely
+the exceptional fibre and its partner.
 Of 16 fibres with mixed prefix, one had no partner at that prefix.
 These are separate checks of the argument.
 
@@ -321,7 +346,7 @@ The [direct union comparison](union_axis.md) now gives
 ```
 
 where $`H(\rho)`$ is the ordinary hook product and the product
-includes repeated inputs. The comparison computes the entire
+includes repeated inputs. The written comparison computes the entire
 anti-diagonal K-class using the ordered resolution and two axis
 quotients. It uses neither Jack specialization nor the LR rule.
 For the [Petersen triple](petersen_projection.md) there is also
@@ -347,6 +372,9 @@ noncoordinate strata in §4 remains separate.
    [grids](../../StanleyConj/UnionBallotGrids.lean).
    Pad by any common bound on the three lengths. The column expansion
    of Jacobi–Trudi and one-row Pieri give the signed sum.
+   Lean takes one-row Pieri from EnumerativeCombinatorics
+   (`schurFun_mul_schurFun_indiscrete_rat`), whose proof differs from the
+   one in §3.
    `fixedEquiv` identifies a grid of successive diagram row lengths
    with the coordinate flags of `MacdonaldFlow.SkewFlag`, reversing
    the steps. Negative increments give empty fibres. For noncontainment
@@ -371,7 +399,8 @@ noncoordinate strata in §4 remains separate.
    [mate_perpendicular](../../StanleyConj/UnionBallotOrthogonal.lean)
    separately verifies that this same partner operation takes the
    orthogonal complement in the complex anti-diagonal form of each
-   unread block. The proof of cancellation uses its row formula.
+   unread block. The cancellation does not use this theorem. It uses the
+   formula `middle` for the new row lengths.
 4. [Arrays](../../StanleyConj/UnionBallotArrays.lean) and
    [tableaux](../../StanleyConj/UnionBallot.lean).
    Consecutive differences of the grid give triangular row counts,
@@ -384,6 +413,9 @@ noncoordinate strata in §4 remains separate.
 The full build and the layer check passed. The dependency audit found
 only `propext`, `Classical.choice` and `Quot.sound` in the classical
 theorem. Its proof uses neither the prior LR count nor the union
-comparison. The union-cone theorem now uses this classical theorem
-in its last step. The two Haiman inputs belong to the verification
-of the union comparison.
+comparison. The union-cone theorem
+[UnionCorr.Horizontal.restriction_eq_card](../../StanleyConj/UnionHorizontalVerification.lean)
+uses this classical theorem in its last step. Its Lean proof evaluates the
+cone by the Jack specialization of the union theorem, not by the
+comparison in [union_axis.md](union_axis.md), and it uses two admitted
+theorems of Haiman.

@@ -5,20 +5,33 @@ model there is a linear projection onto ballot lines with affine
 seven-space fibres after projectivizing and discarding the two free
 translations. We give a closed incidence extending its graph and
 compute the multidegree of the **whole** cone using two complementary
-planes over the two ballot words. The projection is equivariant for
-the physical anti-diagonal. The computation uses an auxiliary change
-of basis that need not preserve that action.
+planes over the two ballot words. The projection intertwines the
+physical anti-diagonal action with the inverse action on ballot lines. The
+computation uses an auxiliary change of basis that need not preserve that
+action.
 
 ## 1. The map
 
-Use the Plücker description and weight conventions of
-[Three corners and the Plücker cone, §6](../inprogress/macdonald_flow_polytope/ambient_theorem.md#6-three-corners-and-the-plücker-cone)
-at a36dfbd. We take this geometric model as input. In the 24-dimensional
-ambient tangent space, two coordinates vanish, two are free translations
-and the remaining twenty describe the affine cone $`C`$ over
-$`G=\mathrm{Gr}(3,V)`$ with $`V=ℂ^6`$. The two vanishing coordinates
-have weights $`1,-1`$ on the anti-diagonal. Label the six columns from
-zero, ordering cell weights as $`y^2,xy,x^2`$ in each block. The Plücker
+By [the first Plücker chart](flag_incidence.md#two-plücker-charts), the
+tangent cone is the product of a plane of translations and the affine
+cone $`C`$ over $`G=\mathrm{Gr}(3,V)`$ with $`V=ℂ^6`$. The cone
+$`C`$ spans the twenty Plücker coordinates. In the 24-dimensional ambient
+tangent space two coordinates therefore vanish. Comparing the ambient
+weights with those of the Plücker coordinates and the translations shows
+that they have weights $`1,-1`$ on the anti-diagonal. Lean proves the
+comparison with the cone after adding free variables, as
+`SymFun.HookRibbon.Nodal.union_stabilized` in
+[HookRibbonStabilized.lean](../../StanleyConj/HookRibbonStabilized.lean) at
+residual ranks $`(1,1)`$, and identifies the cone as
+`UnionCorr.S6.yPlucker` in
+[S6Plucker.lean](../../StanleyConj/S6Plucker.lean). The free variables
+cancel because the Plücker cone has no linear factor. The first theorem
+assumes the window comparison `UnionCorr.WGA.WindowGermTCwAt`, which the
+library proves from an admitted theorem of Gangopadhyay, Rasul and
+Sebastian. The derivation in the incidence note does not use that theorem.
+
+Label the six columns from zero, ordering cell weights as
+$`y^2,xy,x^2`$ in each block. The Plücker
 coordinate $`p_{ijk}`$ has weight $`w_i+w_j+w_k`$, where
 
 ```math
@@ -38,16 +51,25 @@ U=\{L\in G:(p_{015},p_{014})\ne(0,0)\},\qquad
 \pi(L)=[p_{012}:p_{015}:p_{014}].
 ```
 
-The three weights are $`3,1,-1`$, a common shift of $`2,0,-2`$.
-This proves equivariance. On the original cone ignore translations
+These Plücker coordinates are functions of weights $`3,1,-1`$, a common
+shift of $`2,0,-2`$. The coordinates of a line in the basis
+$`x^2,xy,y^2`$ have weights $`-2,0,2`$. Thus $`\pi`$ intertwines the
+anti-diagonal action on $`G`$ with the inverse action on $`B`$. This is
+not used below. On the original cone ignore translations
 and apply the same formula wherever defined.
+
+This projection is defined from the Plücker presentation. It is not the
+limiting-flag correspondence of the [general incidence](flag_incidence.md).
+For example, $`p_{012}`$ vanishes on the velocities constructed
+[there](flag_incidence.md#4-all-separate-corners-with-arbitrary-second-input),
+whatever the flag.
 
 **Bundle calculation.** Let $`E`$ be spanned by $`e_0,e_1`$ and $`F`$
 by $`e_2,e_3,e_4,e_5`$. Define a map $`f:F\to W`$ by sending $`e_2,e_5,e_4`$
 to the listed basis and $`e_3`$ to zero. On $`U`$ projection of $`L`$
 to $`E`$ is onto. The kernel is a line $`D=L\cap F`$. Wedging lifts of
 $`e_0,e_1`$ with a generator of $`D`$ proves that its image in $`W`$
-is exactly $`\pi(L)`$.
+is $`\pi(L)`$.
 
 Over a ballot line $`\ell`$, first lift it to $`D`$ by choosing a map
 $`\ell\to ℂ e_3`$. Then choose a map $`E\to F/D`$ whose graph has
@@ -59,9 +81,9 @@ in the tangent cone has fibre $`ℂ^\times\times 𝔸^9`$, including
 translations. The scalar must be removed for Euler counting.
 
 In particular the inverse images of the ballot cells 121 and 112
-are respectively $`𝔸^8`$ and $`𝔸^9`$. The section taking the zero maps
-is the plane of triples $`E\oplus\ell`$ over $`B`$, using the indicated
-splitting of $`F\to W`$.
+are respectively $`𝔸^8`$ and $`𝔸^9`$. The section with zero maps
+sends $`\ell`$ to the three-plane $`E\oplus\ell`$, where $`\ell`$ is
+lifted to $`F`$ by $`x^2,xy,y^2\mapsto e_2,e_5,e_4`$.
 
 **Boundary.** For a closed correspondence over $`B`$ retain the incidence
 
@@ -70,12 +92,14 @@ splitting of $`F\to W`$.
 D\subseteq f^{-1}(\ell).
 ```
 
-Here $`L\in G`$. Over each $`\ell`$ the choices are a projective line
+Here $`L\in G`$, and the conditions are closed in
+$`B\times ℙ(F)\times G`$. Over each $`\ell`$ the choices are a projective line
 of possible $`D`$ followed by $`\mathrm{Gr}(2,V/D)`$. This is irreducible
 and proper over $`B`$. The open graph is dense by the bundle calculation.
 For a correspondence on the affine cone impose additionally
 $`p\in\bigwedge^3 L`$ and allow arbitrary translations, including the
-case $`p=0`$. The incidence permits multiple flags over a boundary point. The Euler count of the open graph cannot by itself
+case $`p=0`$. The incidence permits multiple flags over a boundary
+point. The Euler count of the open graph cannot by itself
 compute a multidegree of the full cone.
 
 ## 2. Transverse lifts
@@ -89,8 +113,8 @@ Q=\langle e_0+e_2,e_1+e_3,e_4\rangle .
 ```
 
 They project to 121 and 112 respectively and $`V=P\oplus Q`$.
-Replacing $`e_2,e_3`$ in the displayed sums by $`t e_2,t e_3`$ keeps
-the image of $`Q`$ constant and at zero gives the zero-section lift.
+Replacing $`e_2,e_3`$ in the displayed sums by $`r e_2,r e_3`$ keeps
+the image of $`Q`$ constant and at $`r=0`$ gives the zero-section lift.
 This uses the affine freedom in the fibre. Complementarity is open,
 and the calculation below works for **any** complementary lifts.
 
@@ -136,10 +160,10 @@ the six basis vectors proves vanishing on every triple hyperplane.
 On the trace-zero space two triple forms are proportional only for
 identical or complementary triples, as seen by subtracting their
 mean from the six indicator entries. There are ten distinct linear
-factors. Homogeneity now gives a constant $`c`$ with
+factors. Homogeneity now gives a constant $`\kappa`$ with
 
 ```math
-M(0)=c\,x\prod_{j=1}^9 a_j.
+M(0)=\kappa\,x\prod_{j=1}^9 a_j.
 ```
 
 To determine it, the even part of $`M(t)`$ differs from $`M(0)`$ by
@@ -151,7 +175,7 @@ M(0)\equiv\frac{M(-x)}2+\frac{M(x)}2
 ```
 
 Cancel $`x`$ and restrict to its hyperplane. None of the nine
-remaining factors vanishes identically there. Thus $`c=1+1`$.
+remaining factors vanishes identically there. Thus $`\kappa=1+1`$.
 Geometrically the kernel of the character $`x`$ in the auxiliary
 trace-zero torus fixes exactly the two coordinate axes in the cone.
 Only the two opposite triples have weight zero on this kernel, and
@@ -162,6 +186,8 @@ scheme-theoretically. After projectivizing these two points map
 bijectively to the two physical fixed ballot lines. The symmetric
 average assigns one unit to each lift. This splitting is a choice of
 interpolation, not a claim of canonical local multiplicities.
+The projection $`\pi`$ enters only in labelling the two axes by ballot
+words. The bundle structure is not used in the multidegree calculation.
 
 At the physical weights, $`x=1`$ and the nine neighbouring weights
 in lexicographic order are

@@ -5,7 +5,11 @@ Euler characteristics of skew-module flags. The two coordinate axes
 determine the permutation character of a Koszul complex up to a scalar.
 Its invariant part determines the scalar. This uses the ordered resolution
 and Haiman's flatness results, without the modified Macdonald character
-formula, Jack specialization or the Littlewood–Richardson rule.
+formula, Jack specialization or the Littlewood–Richardson rule. The
+support argument of §3 follows Haiman's own argument in §3.9 of the paper
+cited there, restricted to the anti-diagonal. The published inputs are
+Theorem 1, Proposition 3.7.3 and Corollary 3.8.2 of that paper. Theorem 2
+is not used.
 
 ## 1. Statement
 
@@ -70,8 +74,8 @@ K_T^\vee(z)=\frac{1}{r!\,s!}\sum_{g\in S_r,\,h\in S_s}
 \qquad\text{(1)}
 ```
 
-Specifically, use the [local union comparison](../grojnowski_union/k_theoretic_union_theorem.md#how-the-theorem-is-proved)
-at commit eaa02e3. The Lean inputs in namespace `UnionCorr` are
+Specifically, use the [local union comparison](../grojnowski_union/k_theoretic_union_theorem.md#how-the-theorem-is-proved).
+The Lean inputs in namespace `UnionCorr` are
 [nonempty_unionResolutionChart](../../StanleyConj/UnionFKDerivedRestriction.lean),
 `UnionResolutionChart.torEuler_eq_fixedUnionEulerValue` and
 [UnionResolutionChart.torEuler_eq_corrRestrK](../../StanleyConj/UnionFKJetComparison.lean).
@@ -105,7 +109,7 @@ arXiv:math/0010246v2, §§3.7–3.8, Proposition 3.7.3, Theorem 1 and Corollary 
 for the finite flat ordered cover of rank $`a!`$ and flatness over the
 labelled coordinates of one axis. Exchange the axes as necessary.
 The use of Koszul complexes for dominance follows
-[§3.9, (57), (59)–(61), p. 23](https://arxiv.org/pdf/math/0010246v2#page=23).
+[§3.9, (57), (59)–(61), pp. 22–23](https://arxiv.org/pdf/math/0010246v2#page=22).
 We give the ungraded support calculation by separating the rows.
 
 Let $`P`$ be the finite free ordered algebra over the local Hilbert ring
@@ -198,8 +202,14 @@ one to $`j`$ distinct exponents in all ways. Ties give zero and the
 other exponent lists remain strictly decreasing. Hence
 
 ```math
-A_\rho(z)=c_\rho(z) S_\rho.
+A_\rho(z)=\gamma_\rho(z)\, S_\rho.
 ```
+
+This identity is known. It is the anti-diagonal case of Haiman's Theorem 2,
+which gives the character of $`R_\rho`$ by a modified Macdonald polynomial,
+combined with $`P_\rho(x;t,t)=s_\rho`$ (Macdonald, *Symmetric Functions and
+Hall Polynomials*, 2nd ed., VI (4.14)(i), p. 324). The argument here
+determines the scalar without Theorem 2.
 
 The invariant subspace of $`R_\rho`$ consists of constants. Indeed the
 ordered bundle has regular representation on the distinct-point locus
@@ -208,7 +218,7 @@ Divide the last identity by the determinant and average. Expanding
 one geometric series per permutation cycle gives
 
 ```math
-1=c_\rho(z)\,s_\rho(1,z,z^2,\ldots).
+1=\gamma_\rho(z)\,s_\rho(1,z,z^2,\ldots).
 ```
 
 To compute this specialization, pad to $`L`$ rows and put
@@ -225,7 +235,7 @@ excluding $`b_i-b_j`$ for $`j>i`$. The complementary values
 $`b_i-h_{ic}=L+c-1-\rho'_c`$ increase strictly with $`c`$ and miss
 every $`b_j`$ by considering $`j\le\rho'_c`$ and $`j>\rho'_c`$ separately.
 Counting proves the assertion. Taking the formal limit in $`z`$ gives
-$`c_\rho(z)=C_\rho(z)`$.
+$`\gamma_\rho(z)=C_\rho(z)`$.
 
 ## 5. Identify each flag term and take the lowest degree
 

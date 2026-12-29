@@ -1042,38 +1042,28 @@ of (S).
 ### Horizontal flags and the union cone
 
 **Proved in Lean.** A second [proof of the Littlewood–Richardson rule](notes/skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
-uses coordinate flags of the skew module.
+counts coordinate flags of the skew module. For all partitions $\mu,\nu,\lambda$,
 [`UnionCorr.Horizontal.Ballot.lrCoeff_eq_card_tableaux`](StanleyConj/UnionBallot.lean)
-holds for arbitrary diagrams, without admissions or the earlier tableau count. In the Jacobi–Trudi expansion the first
-ballot violation pairs two terms by orthogonal complementation on a
-quotient of the module. The remaining fixed flags are precisely the LR
-tableaux. The stronger class identity on the full varieties is a written proof.
+states that $c^\lambda_{\mu\nu}$ is the number of Littlewood–Richardson tableaux of shape
+$\lambda/\mu$ and content $\nu$. It uses no admitted result and does not use the earlier tableau count.
+The cancellation is a [known sign-reversing involution](notes/skew_flag_lr/reflection.md), described
+here by orthogonal complements of invariant subspaces.
 
-The [anti-diagonal union calculation](notes/skew_flag_lr/union_axis.md)
-identifies the normalized multidegree of the union tangent cone with
-the Euler characteristic of the ballot locus using the two coordinate
-axes of the ordered cover. For the [Petersen triple](notes/skew_flag_lr/petersen_projection.md)
-an open subset of the Grassmannian is an affine seven-space bundle
-over the ballot locus. Two complementary lifts give a direct calculation
-of the cone multidegree. The [general flag incidence](notes/skew_flag_lr/flag_incidence.md)
-recovers flags from tangent directions for separate corners. For
-$(211,211;3221)$ the ballot locus is disconnected despite the irreducible
-cone, so a single open projection cannot suffice in general.
-A second [geometric proof of the union formula](notes/skew_flag_lr/flag_pushforward.md)
-realizes a horizontal strip on the double cover of the plane.
-Composing these correspondences and forgetting the second input
-keeps contributions from directions where flag recovery fails.
-These written proofs are independent of Jack specialization and
-the Lean hive proofs below.
+For $|\lambda|=|\mu|+|\nu|$,
+[`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
+combines this count with Jack specialization. Writing $H_\rho$ for the product of the hook lengths of
+$\rho$, it states
 
-**Union proof status.** The [endpoint comparison](StanleyConj/UnionHorizontalCycles.lean)
-uses a proved dimension bound for projected collisions. The construction,
-disjoint comparison and localization of refined products remain hypotheses.
-For matching sizes, [`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
-evaluates the union cone at $(1,-1,0)$ as the tableau count times the three
-hook products and the sign $(-1)^{|λ|}$. This verification uses Jack
-specialization, the coordinate-flag proof and the union theorem's two
-cited Haiman admissions. [Proof dependencies and scope](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
+```math
+[\mathrm{TC}_T]_{V_T}(1,-1)=(-1)^{|\lambda|}H_\mu H_\nu H_\lambda\,c^\lambda_{\mu\nu}.
+```
+
+It uses the two admitted theorems of Haiman.
+
+**Written proofs.** The same formula has two direct proofs, from the
+[coordinate axes of the ordered cover](notes/skew_flag_lr/union_axis.md) and from
+[horizontal correspondences](notes/skew_flag_lr/flag_pushforward.md). In Lean the second is a deduction
+from [explicit hypotheses on refined products](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
 
 ### Hives and the Horn inequalities
 

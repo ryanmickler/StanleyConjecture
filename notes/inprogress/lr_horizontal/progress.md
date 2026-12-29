@@ -28,6 +28,19 @@ reflection of coordinate flags. [Section 7](../../skew_flag_lr/reflection.md#7-l
 records the proof and checks. The remaining work below concerns
 the separate geometric identification of the union restriction.
 
+## Corrections to the notes, 29 December 2026
+
+After a review of the pull request the notes credit the earlier proofs by
+sign-reversing involutions and the earlier results on Hilbert schemes. The
+comparison in [Pushforward, §3](../../skew_flag_lr/flag_pushforward.md#3-the-proper-pushforward-identity)
+now bounds the common support before it compares multiplicities. The
+[incidence note](../../skew_flag_lr/flag_incidence.md#the-framed-union)
+proves the smooth lifting statement and derives the two Plücker charts, which
+replaces citations of notes that are not in the repository. The Petersen
+note corrects the statement about the torus action. No Lean file changed.
+The docstrings of the horizontal modules still cite earlier commits of this
+branch.
+
 ## Verification
 
 * `lake build StanleyConj.UnionHorizontalCover StanleyConj.UnionHorizontalDiagram StanleyConj.UnionHorizontalVerification`

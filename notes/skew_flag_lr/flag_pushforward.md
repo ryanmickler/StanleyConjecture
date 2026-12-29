@@ -24,8 +24,9 @@ u_T=\frac{(-1)^n[\mathrm{TC}_T](1,-1,0)}
 ```
 
 Use the cone in the product of Hilbert tangent spaces and zero off
-the union. Reversing all weights does not change its degree-$`2n`$
-class. For a composition $`d`$ of $`k`$ write $`f_d(\mu,\lambda)`$ for
+the union. The third variable of the multidegree records the cone degree.
+Reversing all weights does not change its degree-$`2n`$
+class. A triple is *matching* if $`|\lambda|=|\mu|+|\nu|`$. For a composition $`d`$ of $`k`$ write $`f_d(\mu,\lambda)`$ for
 the number of chains of horizontal strips of successive sizes $`d_i`$
 from $`\mu`$ to $`\lambda`$. Zero parts do nothing. Negative parts or
 failure of containment give zero.
@@ -44,11 +45,27 @@ d_j(w)=\nu_{w(j)}-w(j)+j.\qquad\text{(2)}
 ```
 
 Here $`l`$ is at least the length of $`\nu`$ and $`B_\nu`$ is the
-[ballot locus in the skew flag variety](reflection.md#2-the-flag-formula).
-Its fixed flags are precisely the ballot tableaux. The last step
-uses the written reflection proof at commit 404d485. The present
+[ballot locus in the skew flag variety](reflection.md#2-the-flag-formula),
+which is empty if $`\mu\not\subseteq\lambda`$. Its fixed flags are the
+ballot tableaux. The last step uses the written reflection proof. The present
 calculation proves the union comparison independently of the
-[ordered proof](union_axis.md). We make no priority claim.
+[ordered proof](union_axis.md).
+
+**Earlier work.** We make no priority claim. For $`m=0`$ the cycles
+$`E_c`$ of §5 are the Lagrangian strata of Nakajima
+([arXiv:1401.6782v1](https://arxiv.org/abs/1401.6782v1), Propositions 2.17
+and 2.21 and Theorem 3.18) and Grojnowski
+([arXiv:alg-geom/9506020](https://arxiv.org/abs/alg-geom/9506020), Theorem 2,
+p. 7, and Proposition 3, p. 8), which correspond to monomial symmetric
+functions. At the anti-diagonal torus Vasserot
+([arXiv:math/0009127v1](https://arxiv.org/abs/math/0009127v1), Lemme 1 and
+Proposition B(i), p. 5) identifies the normalized fixed-point classes with
+Schur functions. Li, Qin and Wang
+([arXiv:math/0411255v1](https://arxiv.org/abs/math/0411255v1), Theorem 3.2,
+p. 7) prove the version for Jack functions. Equation (2) is the
+anti-diagonal case of the
+[Grojnowski union theorem](../grojnowski_union/k_theoretic_union_theorem.md).
+What is done here is a direct proof by the endpoint comparison (4).
 
 ## 2. One strip from a double cover
 
@@ -63,15 +80,20 @@ In the plane with coordinates $`x,z`$ and $`z^2=y`$, take the ideal
 $`J\oplus zI`$. This gives an isomorphism to the part of the
 $`z\mapsto-z`$ fixed Hilbert scheme of length $`2m+r`$ with even
 and odd quotient ranks $`m+r,m`$. Indeed the two inclusions are
-exactly the conditions for multiplication by $`z`$, and the
-idempotents split flat families in both directions. Hence $`P_{m,r}`$
+the conditions for multiplication by $`z`$, and the
+idempotents split flat families in both directions. This is the cover used
+by Carlsson, Gorsky and Mellit, *The A(q,t) algebra and parabolic flag
+Hilbert schemes*, [arXiv:1710.01407v1](https://arxiv.org/abs/1710.01407v1),
+§4.1, Theorem 4.1.6 and Lemmas 4.1.7–4.1.8, pp. 10–11, who refer to
+Biswas and Okounkov for the construction. Their flags contain all
+intermediate ideals. Hence $`P_{m,r}`$
 is smooth. For the finite involution one can lift eigenparameters
 of the cotangent space by averaging in the completed local ring,
 then kill the odd parameters. We use Fogarty's smoothness as stated
 in Haiman, [*Hilbert schemes, polygraphs and the Macdonald positivity
 conjecture*, v2, Proposition 3.2.2, p. 8](https://arxiv.org/pdf/math/0010246v2#page=8).
 
-At a monomial pair $`(\alpha,\beta)`$ the condition is precisely
+At a monomial pair $`(\alpha,\beta)`$ the condition is
 horizontal interlacing. The doubled diagram has successive rows
 $`\beta_1,\alpha_1,\beta_2,\alpha_2,\ldots`$. Use weights $`1,-1/2`$
 upstairs, or pass to a double cover and divide weights by two.
@@ -137,18 +159,11 @@ its relative Grassmannian impose the ideal and cycle conditions,
 which are closed.
 
 Both products have support after projection in the locus of nested
-endpoints with added cycle on the line $`y=0`$. On the open where
-this cycle is disjoint from the old support, the two products agree.
-Indeed the output splits uniquely as old and added subschemes.
-Every intermediate ideal splits in the same way with the old factor
-constant. This holds in families locally by the coprime decomposition.
-For refined products one may work étale locally in disjoint factors:
-the old factors contribute only compositions of diagonals, whose
-intersections identify the repeated factors transversely. The added
-factors give exactly $`A_d`$. The union on this open is the graph of
-disjoint union and gives the same exterior product.
+endpoints with added cycle on the line $`y=0`$. We first bound the
+dimension of this common support and then compare the two products on the
+open where the added cycle is disjoint from the old support.
 
-**Why no extra cycle occurs.** At a prescribed point a punctual
+**Dimension of the common support.** At a prescribed point a punctual
 length-$`b`$ Hilbert scheme has dimension at most $`b-1`$. To see the
 bound, choose a frame, fix a nilpotent Jordan type of multiplication
 by $`y`$ with centralizer dimension $`c`$, allow the commuting nilpotent
@@ -164,11 +179,24 @@ $`b>0`$ the two punctual endpoints and position give at most
 ```
 
 Unchanged support of length $`c`$ gives at most $`2c`$. Summing shows
-that the shared-support locus has dimension strictly below $`2m+k`$.
-By the localization sequence on the common endpoint support it
-cannot change (4). This dimension argument is made **after**
-projection. No bound on dimensions of all intermediate flag fibres
-is needed.
+that the common support has dimension at most $`2m+k`$ and that its
+shared-support locus has dimension strictly below $`2m+k`$. The
+equivariant Chow group of the common support in dimension $`2m+k`$ is
+therefore free on its irreducible components of that dimension, and no
+such component lies in the shared-support locus. Hence both sides of (4)
+are determined by their multiplicities on the disjoint open. This
+dimension argument is made **after** projection. No bound on dimensions
+of all intermediate flag fibres is needed.
+
+**Comparison on the disjoint open.** Multiplicities may be compared
+étale locally. On this open the output splits uniquely as old and added
+subschemes. Every intermediate ideal splits in the same way with the old
+factor constant. This holds in families locally by the coprime
+decomposition. Étale locally we may therefore work in disjoint factors.
+The old factors contribute only compositions of diagonals, whose
+intersections identify the repeated factors transversely. The added
+factors give $`A_d`$. The union on this open is the graph of disjoint
+union and gives the same exterior product. This proves (4).
 
 ## 4. Localization and the determinant
 
@@ -295,8 +323,8 @@ dimension at most $`s^2-s`$ by Jordan form. This proves the sharpened
 bound. Thus outside the strata above the endpoint dimension drops.
 
 Over their generic points each local flag is a chain of powers of
-$`y`$ and can consume at most one box in each step. This is exactly
-a binary matrix. To check the scheme multiplicity, separate the
+$`y`$ whose dimension drops by at most one in each step. These choices
+form a binary matrix. To check the scheme multiplicity, separate the
 support points étale locally and use the open cyclic charts with
 ideals $`(g(y),x-f(y))`$ for monic $`g`$. Intermediates stay in these
 charts near the generic chain. At each occupied step the old
@@ -313,7 +341,7 @@ zero to this dimension after pushforward. This proves (5).
 over $`o=T`$. For each component this means taking its normal cone
 along the scheme preimage of $`o`$ with its cycle multiplicities.
 The result is a cycle on the normal cone in the incidence note.
-Its proper pushforward to the union tangent cone is exactly
+Its proper pushforward to the union tangent cone is
 
 ```math
 \Gamma_{T,d}=\sum_c b_{dc}\,[\mathrm{TC}_o Z_c].\qquad\text{(6)}
@@ -362,7 +390,7 @@ vanishing of the recovery minors is not a sign-cancellation rule.
 **Exact separation of the bad directions.** Let $`J_i`$ be the ideal
 of all entries of the leading exterior matrix $`R_i^*`$ of
 [the recovery criterion](flag_incidence.md#3-when-a-direction-determines-the-flag)
-for the word $`d`$. Use zero for a missing test matrix, and put
+for the word $`d`$, and put
 $`J=\prod_i J_i`$, with empty product the unit ideal. If $`I_c`$
 is the scheme ideal of $`\mathrm{TC}_o Z_c`$ in the ambient tangent
 space, the dimension-$`D`$ push on the locus where at least one
@@ -373,7 +401,7 @@ test vanishes is
 \left([V(I_c)]_D-[V(I_c:J^\infty)]_D\right).\qquad\text{(7)}
 ```
 
-Indeed saturation retains precisely the generic local rings of
+Indeed saturation retains the generic local rings of
 components meeting the simultaneous good open. On that open the
 flag is unique. The remaining components are supported on the
 closed bad locus. This computes a cycle with generic lengths,
@@ -412,28 +440,32 @@ graph by its closure as the only cycle in the calculation.
 
 ### The two Plücker examples
 
-For the matching word $`d=\nu`$ in both examples of the
-[incidence note](flag_incidence.md), the bad part of (6) is zero
-in dimension $`D`$. We bound its support directly. The calculation
-uses the written charts at commits 98eda0f, `notes/bdd_module.md`,
-§§2–4, and b498edc, `notes/bdd_hook_germ.md`, §§2–4, (6), (9), (10),
-with inputs exchanged. These chart inputs are unnecessary for (1)–(5).
+Take the triple $`(21,21;321)`$ of the
+[Petersen note](petersen_projection.md) and the triple
+$`(211,211;3221)`$ of the
+[incidence note](flag_incidence.md#1-a-disconnected-ballot-locus-on-an-irreducible-cone).
+For the matching word $`d=\nu`$ the bad part of (6) is zero
+in dimension $`D`$ for both. We bound its support directly in
+[the two Plücker charts](flag_incidence.md#two-plücker-charts). These
+charts are not needed for (1)–(5).
 
-Work in the representation chart with the second ideal recorded,
-before quotienting changes of frame. This is legitimate for dimension
-bounds. The framed union maps smoothly to that chart and to the union,
+Work in the closure $`𝒞_k`$ of the cyclic representations with the second
+ideal recorded, before quotienting changes of frame. This is legitimate
+for dimension bounds. By
+[the framed union](flag_incidence.md#the-framed-union) the framed union
+maps smoothly to $`𝒞_k`$ and to the union,
 with relative dimensions $`2m+k`$ and $`k^2`$ respectively. A smooth
 map adds a free tangent factor by formal local coordinates. The tests
 pull back to the same tests on both sides, since a frame change
 only affects the leading exterior matrices by constant invertible
-matrices. The dimension to rule out upstairs in the representation
-chart is therefore $`D+k^2-(2m+k)=k^2`$.
+matrices. The dimension to rule out in $`𝒞_k`$ is therefore
+$`D+k^2-(2m+k)=k^2`$.
 
-Write $`A,B`$ for the residual three-by-three matrices in the Plücker
-model, with scalar pivots $`U,V`$. For a specified $`B`$ of rank
+Write $`U,A,B,V`$ for the coordinates of the Plücker cone in these
+charts, where $`A,B`$ are three-by-three matrices. For a specified $`B`$ of rank
 $`0,1,2,3`$ the fibre dimensions are bounded by $`6,4,1,1`$ respectively.
 Here are the counts. On $`V\ne0`$ the graph chart leaves only $`V`$
-free. On $`U\ne0`$ the equation is $`\mathrm{adj}(A)=\pm U B`$.
+free. On $`U\ne0`$ the equation is $`\mathrm{adj}(A)=U B`$.
 For rank one this allows three parameters in $`A`$ for fixed $`U`$
 since the two kernels are prescribed and the induced two-by-two
 isomorphism has prescribed determinant. For rank zero $`A`$ has
@@ -454,16 +486,15 @@ For $`(211,211;3221)`$ use the basis $`p,a,b,d`$ of the incidence note
 and $`Y_0 a=b`$ as the only arrow. Write $`M`$ for the derivative
 of the physical vertical operator. The chart is the Plücker cone
 times ten smooth parameters. Seven are the pivot row and column
-of the original four-by-four vertical matrix about its unit entry
-at $`(b,a)`$. The other three are the changes of plane coordinates
-in (6) of the hook chart, including the independent scalar vertical
-shift $`q`$. The horizontal arm has length one, so the
-vertical coordinate change is constant. The Schur complement
+of the four-by-four vertical matrix about its unit entry
+in row $`b`$ and column $`a`$. The other three are the changes of plane
+coordinates, including the independent scalar vertical
+shift $`q`$. The Schur complement
 linearizes to the complementary block since both off-pivot blocks
-vanish at the centre. Consequently
+vanish at the centre. With rows $`p,a,d`$ and columns $`p,b,d`$ we get
 
 ```math
-M_{\{p,b,d\},\{p,a,d\}}=B+q\,\mathrm{diag}(1,0,1).
+M_{\{p,a,d\},\{p,b,d\}}=B+q\,\mathrm{diag}(1,0,1).
 ```
 
 The two first-order tests are the differentials of the second
@@ -517,8 +548,7 @@ ballot tableaux on every tangent cone, would be stronger.
 
 The Lean namespace is `UnionCorr.Horizontal`. The geometric deduction
 and the verification by the previously formalized union identity have
-different hypotheses. The source for the geometric deduction is §§1–4
-at commit 643222a.
+different hypotheses. The source for the geometric deduction is §§1–4.
 
 * [Cover](../../StanleyConj/UnionHorizontalCover.lean).
   For a commutative ring with 2 invertible, `Cover.equivalence`
@@ -531,7 +561,8 @@ at commit 643222a.
   [horizontal composition](../../StanleyConj/UnionHorizontal.lean).
   `doubled_euler` computes the invariant product from the ordinary
   arms and legs of the interleaved diagram. `stripEuler_eq` proves
-  (3). `compose_eq` cancels the internal tangent Euler classes.
+  the product identity in (3). The scheme $`P_{m,r}`$, its smoothness,
+  its dimension and its tangent character are not formalized. `compose_eq` cancels the internal tangent Euler classes.
   `endpoint_iff` converts the localized identity into (1).
   `normalized_eq_lrCoeff_of_endpoint` uses one-row Pieri,
   Jacobi–Trudi and orthonormality to extract the coefficient.
@@ -539,7 +570,7 @@ at commit 643222a.
   [field descent](../../StanleyConj/UnionHorizontalDescent.lean).
   `forget_middle` retains two punctual factors and only the free
   position coordinates. `endpoint_closure_lt` bounds the dimension
-  of the prime quotient of the actual pair chart, assuming a lift
+  of the prime quotient of the pair chart, assuming a lift
   to an ordered triple chart with the stated lengths, shared
   support and the axis condition.
 * [Cycles](../../StanleyConj/UnionHorizontalCycles.lean).
@@ -548,7 +579,11 @@ at commit 643222a.
   two cycle representatives with a common restriction functional,
   agreement off those collisions and the two localization formulas.
   `endpoint_of_pushforward` uses the dimension bound to deduce
-  the endpoint equality. `coefficient_eq_column_sum_of_pushforward`
+  the endpoint equality. The fields of `Pushforward` are not tied to
+  geometric cycles. If the chart has a component of dimension $`2m+k`$,
+  the localized endpoint identity there conversely gives such data, with
+  both representatives equal to the same multiple of that component.
+  `coefficient_eq_column_sum_of_pushforward`
   gives the signed sum in (2) with any allowed determinant size.
 * [Paths](../../StanleyConj/UnionHorizontalPaths.lean) and
   [flags](../../StanleyConj/UnionHorizontalFlags.lean).
