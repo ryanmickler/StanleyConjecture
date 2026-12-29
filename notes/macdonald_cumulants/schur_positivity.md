@@ -31,7 +31,7 @@ by pairs of nonnegative integers, with
 ```math
 \frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
   \prod_{B\in\pi}\widetilde H_{\lambda^B}[X;q,t]=\mathrm{Frob}_{q,t}(M).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The sum is over all set partitions of $`\{1,\ldots,r\}`$, and the right side is the bigraded Frobenius
@@ -90,7 +90,7 @@ $n_{B}=|\lambda^B|$ and define an ideal of $S[x,y]$ by
 ```math
 f_{B,k}(x)=\prod_{i\in B}(x-u_i)^{\lambda^i_k},\qquad
 I_{B}=\big(\,y^kf_{B,k}(x)\;:\;k\ge 0\,\big),
-\tag{2}
+\qquad\text{(2)}
 ```
 
 where $\lambda^i_k$ is the length of row $k$ of $\lambda^i$. The polynomials $f_{B,k}$ are monic in
@@ -116,7 +116,7 @@ sets $L_{B}$ with $|L_{B}|=n_{B}$, one for each block. Put
 
 ```math
 A_\pi=\bigoplus_{(L_{B})}\;\bigotimes_{B\in\pi}P(B,L_{B}),
-\tag{3}
+\qquad\text{(3)}
 ```
 
 where the sum is over all allocations and the tensor product is over $S$. The symmetric group $S_{N}$
@@ -145,7 +145,7 @@ $\widetilde H_{\lambda^B}$. The shifts form a regular sequence of $r-1$ elements
 
 ```math
 \mathrm{Frob}_{q,t}(A_\pi)=\frac{1}{(1-q)^{r-1}}\prod_{B\in\pi}\widetilde H_{\lambda^B}[X;q,t].
-\tag{4}
+\qquad\text{(4)}
 ```
 
 All degrees are nonnegative, since the generators $x_l$, $y_l$ and $u_i$ have nonnegative degrees.
@@ -156,7 +156,7 @@ Order the set partitions by refinement, starting with the partition $0$ into one
 
 ```math
 C^k=\bigoplus_{0=\pi_0 < \pi_1 < \cdots < \pi_k}A_{\pi_k},\qquad 0\le k\le d.
-\tag{5}
+\qquad\text{(5)}
 ```
 
 The differential of a cochain $c$ has on the chain $0 < \pi_1 < \cdots < \pi_{k+1}$ the value
@@ -164,7 +164,7 @@ The differential of a cochain $c$ has on the chain $0 < \pi_1 < \cdots < \pi_{k+
 ```math
 \sum_{i=1}^{k}(-1)^{i-1}c(0,\pi_1,\ldots,\widehat{\pi_i},\ldots,\pi_{k+1})
 +(-1)^k\,\rho\big(c(0,\pi_1,\ldots,\pi_k)\big),
-\tag{6}
+\qquad\text{(6)}
 ```
 
 where $\rho$ is the refinement map from $A_{\pi_k}$ to $A_{\pi_{k+1}}$. In degree zero the
