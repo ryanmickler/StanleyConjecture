@@ -21,6 +21,7 @@ import StanleyConj.HivePuzzleDefs
 import StanleyConj.HivePuzzleBijection
 import StanleyConj.HiveRigidity
 import StanleyConj.HiveFulton
+import StanleyConj.HiveKTT
 import StanleyConj.Homogeneity
 import StanleyConj.Jack
 import StanleyConj.Macdonald

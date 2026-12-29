@@ -2,6 +2,7 @@ import StanleyConj.GenTangentCone
 import StanleyConj.StanleySumDefs
 import StanleyConj.MWPairFormProof
 import StanleyConj.SchurPieri
+import StanleyConj.HiveKTT
 
 /-!
 # Splittings of general triples and the factorization of King, Tollu and Toumazet
@@ -34,8 +35,8 @@ weights `wT`.
 
 * **Cones of triples** (`Triple`, `ConeProdIso`, `SmoothAtDim`, `TwistedStableIso`).
 * **Partitions** (`subRows`, `IsSplitting`, `hornPart`, `IsEssentialHorn`).
-* **Cited theorem** (`sorry`): `king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`
-  (King–Tollu–Toumazet).
+* **Factorization theorem, proved**: `king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`
+  (King–Tollu–Toumazet, proof via Knutson–Tao hives and rigid puzzles in `HiveKTT.lean`).
 * **Results of Macdonald's book, proved**: `macdonald1995_i_eq_5_17_schur_pieri_column_for_ktt`
   (Macdonald I (5.17) with I (3.9), proof in `SchurPieri.lean`) and
   `macdonald1995_i_eq_4_8_schur_orthonormal_for_ktt` (Macdonald I (4.8), proof in
@@ -150,58 +151,203 @@ def IsHornTriple (I J K : Finset ℕ) : Prop :=
 def IsEssentialHorn (I J K : Finset ℕ) : Prop :=
   I.card = J.card ∧ J.card = K.card ∧ lrCoeff (hornPart I) (hornPart J) (hornPart K) = 1
 
-/-! ## Cited theorems (published results) -/
+/-! ## Proved external theorems -/
 
-/-- **Cited theorem.** If the Littlewood–Richardson coefficient `c_T` is positive and an
-essential Horn inequality is an equality, then `c_T = c_{T'} c_{T''}` for the induced splitting.
+private lemma subRows_sort_eq (ρ : YoungDiagram) (A : Finset ℕ) :
+    (A.val.map ρ.rowLen).sort (· ≥ ·) = (A.sort (· ≤ ·)).map ρ.rowLen := by
+  have hperm : ((A.val.map ρ.rowLen).sort (· ≥ ·)).Perm ((A.sort (· ≤ ·)).map ρ.rowLen) := by
+    rw [← Multiset.coe_eq_coe, Multiset.sort_eq, ← Multiset.map_coe, Finset.sort_eq]
+  have h1 : ((A.val.map ρ.rowLen).sort (· ≥ ·)).Pairwise (· ≥ ·) := Multiset.pairwise_sort _ _
+  have h2 : ((A.sort (· ≤ ·)).map ρ.rowLen).Pairwise (· ≥ ·) :=
+    (A.pairwise_sort (· ≤ ·)).map ρ.rowLen (fun _ _ h => ρ.rowLen_anti _ _ h)
+  exact hperm.eq_of_pairwise (fun _ _ _ _ h1 h2 => le_antisymm h2 h1) h1 h2
 
-**Status.** Published, not a result of ours. Left as a cited `sorry`.
+private lemma rowLen_ofRowLens_nat (w : List ℕ) (hw : w.SortedGE) (i : ℕ) :
+    (YoungDiagram.ofRowLens w hw).rowLen i = w.getD i 0 := by
+  by_cases hi : i < w.length
+  · rw [List.getD_eq_getElem _ _ hi]
+    exact YoungDiagram.rowLen_ofRowLens ⟨i, hi⟩
+  · push Not at hi
+    rw [List.getD_eq_default _ _ hi]
+    by_contra hne
+    have hpos : 0 < (YoungDiagram.ofRowLens w hw).rowLen i := Nat.pos_of_ne_zero hne
+    have hmem : (i, 0) ∈ YoungDiagram.ofRowLens w hw :=
+      (YoungDiagram.ofRowLens w hw).mem_iff_lt_rowLen.mpr hpos
+    rw [YoungDiagram.mem_ofRowLens] at hmem
+    exact (not_lt_of_ge hi) hmem.1
+
+private lemma rowLen_subRows_orderEmbOfFin_local (ρ : YoungDiagram) {A : Finset ℕ} {r : ℕ}
+    (hc : A.card = r) (a : Fin r) :
+    (subRows ρ A).rowLen a.val = ρ.rowLen (A.orderEmbOfFin hc a) := by
+  rw [subRows, rowLen_ofRowLens_nat]
+  have hlen : ((A.val.map ρ.rowLen).sort (· ≥ ·)).length = r := by
+    rw [Multiset.length_sort, Multiset.card_map, ← Finset.card_def, hc]
+  have hlt : a.val < ((A.val.map ρ.rowLen).sort (· ≥ ·)).length := hlen.symm ▸ a.isLt
+  rw [List.getD_eq_getElem _ _ hlt]
+  have hsort := subRows_sort_eq ρ A
+  have hlt2 : a.val < (A.sort (· ≤ ·)).length := by rw [Finset.length_sort, hc]; exact a.isLt
+  calc ((A.val.map ρ.rowLen).sort (· ≥ ·))[a.val]'hlt
+      = ((A.sort (· ≤ ·)).map ρ.rowLen)[a.val]'(by simpa [List.length_map] using hlt2) := by
+        simp only [hsort]
+    _ = ρ.rowLen ((A.sort (· ≤ ·))[a.val]'hlt2) := List.getElem_map _
+    _ = ρ.rowLen (A.orderEmbOfFin hc a) := by
+        rw [Finset.orderEmbOfFin_apply]; rfl
+
+private lemma colLen_subRows_le_card (ρ : YoungDiagram) (A : Finset ℕ) :
+    (subRows ρ A).colLen 0 ≤ A.card := by
+  by_contra h
+  push Not at h
+  have hmem : (A.card, 0) ∈ subRows ρ A := (subRows ρ A).mem_iff_lt_colLen.mpr h
+  have hpos : 0 < (subRows ρ A).rowLen A.card := (subRows ρ A).mem_iff_lt_rowLen.mp hmem
+  rw [subRows, rowLen_ofRowLens_nat] at hpos
+  have hlen : ((A.val.map ρ.rowLen).sort (· ≥ ·)).length = A.card := by
+    rw [Multiset.length_sort, Multiset.card_map, Finset.card_def]
+  rw [List.getD_eq_default _ _ hlen.le] at hpos
+  exact lt_irrefl 0 hpos
+
+private lemma size_subRows_eq_sum (ρ : YoungDiagram) (A : Finset ℕ) :
+    (subRows ρ A).size = ∑ i ∈ A, ρ.rowLen i := by
+  rw [(subRows ρ A).size_eq_sum_range (n := A.card) (colLen_subRows_le_card ρ A)]
+  have h1 : ∑ i ∈ Finset.range A.card, (subRows ρ A).rowLen i =
+      ∑ a : Fin A.card, (subRows ρ A).rowLen a.val := (Fin.sum_univ_eq_sum_range _ _).symm
+  rw [h1]
+  have h2 : ∑ a : Fin A.card, (subRows ρ A).rowLen a.val =
+      ∑ a : Fin A.card, ρ.rowLen (A.orderEmbOfFin rfl a) :=
+    Finset.sum_congr rfl fun a _ => rowLen_subRows_orderEmbOfFin_local ρ rfl a
+  rw [h2]
+  refine Finset.sum_bij (fun a _ => A.orderEmbOfFin rfl a)
+    (fun a _ => A.orderEmbOfFin_mem rfl a)
+    (fun a₁ _ a₂ _ h => (A.orderEmbOfFin rfl).injective h)
+    (fun i hi => ?_) (fun _ _ => rfl)
+  have hr : i ∈ Set.range (A.orderEmbOfFin rfl) := by rw [Finset.range_orderEmbOfFin]; exact hi
+  obtain ⟨a, rfl⟩ := hr
+  exact ⟨a, Finset.mem_univ a, rfl⟩
+
+private lemma subRowsCompl_eq_subRows_sdiff (ρ : YoungDiagram) (A : Finset ℕ) {N : ℕ}
+    (hN : ρ.colLen 0 ≤ N) :
+    subRowsCompl ρ A = subRows ρ (Finset.range N \ A) := by
+  set S₀ := Finset.range (ρ.colLen 0) \ A
+  set S₁ := Finset.range N \ A
+  have hsub : S₀ ⊆ S₁ := Finset.sdiff_subset_sdiff (Finset.range_subset_range.mpr hN) subset_rfl
+  have hsort_app : S₁.sort (· ≤ ·) = S₀.sort (· ≤ ·) ++ (S₁ \ S₀).sort (· ≤ ·) := by
+    have hperm : (S₁.sort (· ≤ ·)).Perm (S₀.sort (· ≤ ·) ++ (S₁ \ S₀).sort (· ≤ ·)) := by
+      rw [← Multiset.coe_eq_coe, ← Multiset.coe_add, Finset.sort_eq, Finset.sort_eq, Finset.sort_eq]
+      have hdu : S₀.disjUnion (S₁ \ S₀) Finset.disjoint_sdiff = S₁ := by
+        rw [Finset.disjUnion_eq_union, Finset.union_sdiff_of_subset hsub]
+      rw [← Finset.disjUnion_val S₀ (S₁ \ S₀) Finset.disjoint_sdiff, hdu]
+    have h1 : (S₁.sort (· ≤ ·)).Pairwise (· ≤ ·) := S₁.pairwise_sort (· ≤ ·)
+    have h2 : (S₀.sort (· ≤ ·) ++ (S₁ \ S₀).sort (· ≤ ·)).Pairwise (· ≤ ·) := by
+      rw [List.pairwise_append]
+      refine ⟨S₀.pairwise_sort _, (S₁ \ S₀).pairwise_sort _, fun x hx y hy => ?_⟩
+      rw [Finset.mem_sort] at hx hy
+      have hxlt : x < ρ.colLen 0 := Finset.mem_range.mp (Finset.mem_sdiff.mp hx).1
+      have hyge : ρ.colLen 0 ≤ y := by
+        by_contra hlt; push Not at hlt
+        exact (Finset.mem_sdiff.mp hy).2
+          (Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr hlt, (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hy).1).2⟩)
+      exact hxlt.le.trans hyge
+    exact hperm.eq_of_pairwise (fun _ _ _ _ h1 h2 => le_antisymm h1 h2) h1 h2
+  refine YoungDiagram.ext (Finset.ext fun ⟨i, j⟩ => ?_)
+  change (i, j) ∈ subRowsCompl ρ A ↔ (i, j) ∈ subRows ρ S₁
+  rw [YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen]
+  suffices h : (subRows ρ S₀).rowLen i = (subRows ρ S₁).rowLen i by rw [subRowsCompl, h]
+  rw [subRows, subRows, rowLen_ofRowLens_nat, rowLen_ofRowLens_nat,
+    subRows_sort_eq, subRows_sort_eq, hsort_app, List.map_append]
+  by_cases hi : i < ((S₀.sort (· ≤ ·)).map ρ.rowLen).length
+  · rw [List.getD_eq_getElem _ _ hi,
+      List.getD_eq_getElem _ _ (hi.trans_le (by simp)),
+      List.getElem_append_left hi]
+  · push Not at hi
+    rw [List.getD_eq_default _ _ hi]
+    by_cases hi1 : i < ((S₀.sort (· ≤ ·)).map ρ.rowLen ++ ((S₁ \ S₀).sort (· ≤ ·)).map ρ.rowLen).length
+    · rw [List.getD_eq_getElem _ _ hi1, List.getElem_append_right hi, List.getElem_map]
+      symm
+      have hmem : ((S₁ \ S₀).sort (· ≤ ·))[i - ((S₀.sort (· ≤ ·)).map ρ.rowLen).length]'(by
+          simp [List.length_append, List.length_map] at hi hi1 ⊢; omega) ∈ S₁ \ S₀ :=
+        (Finset.mem_sort _).mp (List.getElem_mem _)
+      have hge : ρ.colLen 0 ≤ ((S₁ \ S₀).sort (· ≤ ·))[i - ((S₀.sort (· ≤ ·)).map ρ.rowLen).length]'(by
+          simp [List.length_append, List.length_map] at hi hi1 ⊢; omega) := by
+        by_contra hlt; push Not at hlt
+        exact (Finset.mem_sdiff.mp hmem).2
+          (Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr hlt, (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hmem).1).2⟩)
+      by_contra hne
+      exact (not_lt_of_ge hge)
+        (ρ.mem_iff_lt_colLen.mp (ρ.mem_iff_lt_rowLen.mpr (Nat.pos_of_ne_zero hne)))
+    · push Not at hi1
+      rw [List.getD_eq_default _ _ hi1]
+
+/-- **King–Tollu–Toumazet Theorem 1.4 (proved in Lean via Knutson–Tao hives and rigid puzzles).**
+If the Littlewood–Richardson coefficient `c_T` is positive and an essential Horn inequality is an
+equality, then `c_T = c_{T'} c_{T''}` for the induced splitting.
 
 **Source.** R. C. King, C. Tollu, F. Toumazet, *Factorisation of Littlewood–Richardson
 coefficients*, J. Combin. Theory Ser. A 116 (2009), 314–333, DOI 10.1016/j.jcta.2008.06.005,
 Theorem 1.4 (p. 315).
 
-**Statement as printed.** Their setting (p. 315) fixes `n`, partitions of length `≤ n` padded with
-zeros, and
-`N = {1, …, n}`. For `I = {i_1 < ⋯ < i_r} ⊆ N` they put `ps(λ)_I = λ_{i_1} + ⋯ + λ_{i_r}` (their
-(1.2)), `λ_I = (λ_{i_1}, …, λ_{i_r})` and `part(I) = (i_r, …, i_1) − (r, …, 1)`. Definition 1.2:
-`(I, J, K)` with `#I = #J = #K = r`, `0 < r < n`, is a Horn triple if
-`c^{part(K)}_{part(I) part(J)} > 0`, and essential if this number is `1`. Theorem 1.4 assumes
-partitions `λ, μ, ν` of lengths `≤ n` with `c^ν_{λμ} > 0` and `ps(ν)_K = ps(λ)_I + ps(μ)_J`
-(their (1.4)) for an essential Horn triple with `0 < r < n`. It concludes
-`c^ν_{λμ} = c^{ν_K}_{λ_I μ_J} c^{ν_K̄}_{λ_Ī μ_J̄}` (their (1.5)), the complements taken in `N`.
-Mickler arXiv:2401.01582v3, Theorem 4.1, quotes it as "[KTT09, 1.4]" with the hypothesis
-`|μ| + |ν| = |λ|` in place of `c > 0`.
-
-**Translation.** Their `(λ, μ, ν)` is `(μ, ν, lam)` here, and their `c^ν_{λμ}` is
-`lrCoeff μ ν lam`. Rows are numbered from `0` here: the row `i` here is their row `i + 1`. With
-this shift `hornPart I`, with the parts `i_a − a`, equals their `part(I)`. `_hpos` is their
-`c^ν_{λμ} > 0`, `IsSplitting` is their (1.4), and `IsEssentialHorn` is their essentiality
-together with `#I = #J = #K`. `subRows ρ A` is their `ρ_A`.
-
-**Differences.**
-* Lean keeps the positivity hypothesis `_hpos` of King, Tollu and Toumazet. The size
-  equality `_hs` follows from positivity.
-* Numbering: rows from `0` here, from `1` in the paper, as in the translation.
-* The choice of `n`: the Lean statement has no `n`. Take `n ≥ 2 + max` of all row indices in `I`,
-  `J`, `K` (numbered from `0`) and `n ≥` the lengths of `μ`, `ν`, `lam`. Then `I, J, K ⊆ N` after
-  the shift, the three lengths are `≤ n`, and `r < n`. Essentiality depends only on `part(I)`,
-  `part(J)`, `part(K)`, so it does not depend on `n`.
-* The case `r = 0`, excluded by their `0 < r`: then `I = J = K = ∅`, `IsEssentialHorn ∅ ∅ ∅` holds
-  since `c^∅_{∅∅} = 1`, the first factor is `c^∅_{∅∅} = 1`, `subRowsCompl ρ ∅ = ρ`, and the claim
-  is `c_T = c_T`.
-* Padding: their partitions have `n` parts, padded with zeros, and their complements are taken in
-  `N`. `subRowsCompl ρ A` takes the complement of `A` in `{0, …, ρ.colLen 0 − 1}`. The two differ
-  by rows of length `0` only, which change neither the partition nor the coefficient.
-
-**Check.** Checked on 9 December 2026 by reading pp. 314–315 of the journal PDF
-and the TeX source of Mickler arXiv:2401.01582v3 (lines 2455–2471). -/
+**Proof.** Delegates to `Hive.lrCoeff_eq_mul_of_essential_horn` in `StanleyConj/HiveKTT.lean`,
+which constructs an explicit bijection `IntHive (r + m) μ ν lam ≃ IntHive r μ₁ ν₁ lam₁ × IntHive m μ₀ ν₀ lam₀`
+from the unique rigid KTW puzzle for `(I, J, K)` (no gentle loops, via `HiveRigidity.lean`). -/
 theorem king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn (μ ν lam : YoungDiagram) (I J K : Finset ℕ) (_hs : lam.size = μ.size + ν.size)
     (_hpos : 0 < lrCoeff μ ν lam) (_hspl : IsSplitting μ ν lam I J K)
     (_hH : IsEssentialHorn I J K) :
     lrCoeff μ ν lam = lrCoeff (subRows μ I) (subRows ν J) (subRows lam K) *
       lrCoeff (subRowsCompl μ I) (subRowsCompl ν J) (subRowsCompl lam K) := by
-  sorry
+  set r := I.card
+  have hcI : I.card = r := rfl
+  have hcJ : J.card = r := _hH.1.symm
+  have hcK : K.card = r := (_hH.1.trans _hH.2.1).symm
+  set N := max (max (max (μ.colLen 0) (ν.colLen 0)) (lam.colLen 0))
+    (max (max (I.sup id + 1) (J.sup id + 1)) (max (K.sup id + 1) r))
+  have hN_μ : μ.colLen 0 ≤ N := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_left _ _)
+  have hN_ν : ν.colLen 0 ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_left _ _)
+  have hN_lam : lam.colLen 0 ≤ N := le_trans (le_max_right _ _) (le_max_left _ _)
+  have hN_r : r ≤ N := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)
+  have hI_N : I ⊆ Finset.range N := fun x hx => Finset.mem_range.mpr <|
+    lt_of_lt_of_le (Nat.lt_succ_of_le (Finset.le_sup (f := id) hx))
+      (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_right _ _))
+  have hJ_N : J ⊆ Finset.range N := fun x hx => Finset.mem_range.mpr <|
+    lt_of_lt_of_le (Nat.lt_succ_of_le (Finset.le_sup (f := id) hx))
+      (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_right _ _))
+  have hK_N : K ⊆ Finset.range N := fun x hx => Finset.mem_range.mpr <|
+    lt_of_lt_of_le (Nat.lt_succ_of_le (Finset.le_sup (f := id) hx))
+      (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _))
+  set m := N - r
+  have hrm : r + m = N := Nat.add_sub_cancel' hN_r
+  have hI : I ⊆ Finset.range (r + m) := hrm.symm ▸ hI_N
+  have hJ : J ⊆ Finset.range (r + m) := hrm.symm ▸ hJ_N
+  have hK : K ⊆ Finset.range (r + m) := hrm.symm ▸ hK_N
+  have hcI₀ : (Finset.range (r + m) \ I).card = m := by
+    rw [Finset.card_sdiff_of_subset hI, Finset.card_range, hcI, Nat.add_sub_cancel_left]
+  have hcJ₀ : (Finset.range (r + m) \ J).card = m := by
+    rw [Finset.card_sdiff_of_subset hJ, Finset.card_range, hcJ, Nat.add_sub_cancel_left]
+  have hcK₀ : (Finset.range (r + m) \ K).card = m := by
+    rw [Finset.card_sdiff_of_subset hK, Finset.card_range, hcK, Nat.add_sub_cancel_left]
+  have htight : ∑ q ∈ I, (μ.rowLen q : ℤ) + ∑ p ∈ J, (ν.rowLen p : ℤ) =
+      ∑ i ∈ K, (lam.rowLen i : ℤ) := by
+    have hsp : (subRows lam K).size = (subRows μ I).size + (subRows ν J).size := _hspl
+    rw [size_subRows_eq_sum, size_subRows_eq_sum, size_subRows_eq_sum] at hsp
+    exact_mod_cast hsp.symm
+  have hμ₀_eq : subRowsCompl μ I = subRows μ (Finset.range (r + m) \ I) :=
+    subRowsCompl_eq_subRows_sdiff μ I (hrm.symm ▸ hN_μ)
+  have hν₀_eq : subRowsCompl ν J = subRows ν (Finset.range (r + m) \ J) :=
+    subRowsCompl_eq_subRows_sdiff ν J (hrm.symm ▸ hN_ν)
+  have hlam₀_eq : subRowsCompl lam K = subRows lam (Finset.range (r + m) \ K) :=
+    subRowsCompl_eq_subRows_sdiff lam K (hrm.symm ▸ hN_lam)
+  exact Hive.lrCoeff_eq_mul_of_essential_horn hI hJ hK hcI hcJ hcK _hH.2.2
+    (hrm.symm ▸ hN_μ) (hrm.symm ▸ hN_ν) (hrm.symm ▸ hN_lam)
+    (hcI ▸ colLen_subRows_le_card μ I) (hcJ ▸ colLen_subRows_le_card ν J)
+    (hcK ▸ colLen_subRows_le_card lam K)
+    (by rw [hμ₀_eq]; exact (colLen_subRows_le_card _ _).trans_eq hcI₀)
+    (by rw [hν₀_eq]; exact (colLen_subRows_le_card _ _).trans_eq hcJ₀)
+    (by rw [hlam₀_eq]; exact (colLen_subRows_le_card _ _).trans_eq hcK₀)
+    (fun a => rowLen_subRows_orderEmbOfFin_local μ hcI a)
+    (fun a => rowLen_subRows_orderEmbOfFin_local ν hcJ a)
+    (fun a => rowLen_subRows_orderEmbOfFin_local lam hcK a)
+    hcI₀ hcJ₀ hcK₀
+    (fun b => by rw [hμ₀_eq]; exact rowLen_subRows_orderEmbOfFin_local μ hcI₀ b)
+    (fun b => by rw [hν₀_eq]; exact rowLen_subRows_orderEmbOfFin_local ν hcJ₀ b)
+    (fun b => by rw [hlam₀_eq]; exact rowLen_subRows_orderEmbOfFin_local lam hcK₀ b)
+    htight
 
 /-- **Macdonald I (5.17), p. 73.** The product `s_μ e_r` is the sum of the `s_λ` over the
 partitions `λ` with `λ/μ` a vertical `r`-strip. Here `e_r` is `s_{(1^r)}`, by I (3.9), p. 42,

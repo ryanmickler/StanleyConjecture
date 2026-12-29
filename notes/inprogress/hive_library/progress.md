@@ -57,16 +57,56 @@ Added two admission-free general-layer modules and wired them into `StanleyConj.
   `StanleyConj.TriGridDefs`, `StanleyConj.HiveLR`, and umbrella `StanleyConj`.
 - `lake env lean scripts/Highlights.lean | diff -u scripts/highlights.expected -`: empty diff.
 
+## Stage 2 (completed on `devin/hive-stage1`, commit `ac4c10b1`)
+
+Added KTW puzzle definitions and the puzzle–hive bijection:
+
+- **`StanleyConj/HivePuzzleDefs.lean`:** `PuzzleLabel`, `Puzzle`, `IsPuzzleOver`, `IsHornPart`,
+  `hornPart` (definitionally equal to `UnionCorr.KTT.hornPart`), the rhombus-slack Horn identity,
+  `flat_of_puzzle_tight`, and `ConvexHive`.
+- **`StanleyConj/HivePuzzleBijection.lean`:** `pi1` contraction, discrete Green theorem, `InRegion`
+  Legendre bijection, `lrCoeff_hornPart_eq_card_puzzle`, and the forward Horn inequality theorem.
+
+## Stage 3 (completed on `devin/hive-stage1`, commit `f56d186b`)
+
+Added puzzle rigidity and proved Fulton's conjecture (`knutson_tao_woodward2004_sec_6_1_stretch`):
+
+- **`StanleyConj/HiveRigidity.lean`:** gentle loops, puzzle rigidity (`Rigid`), uniqueness of rigid
+  puzzles, and absence of gentle loops for essential Horn puzzles.
+- **`StanleyConj/HiveFulton.lean`:** KTW §6.1 dual-inflation proof of Fulton's conjecture,
+  discharging `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch` in
+  `StanleyConj/SmoothHornDilation.lean`.
+
+## Stage 4 (completed on `devin/hive-stage1`)
+
+Added KTT essential-Horn factorization and proved
+`UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`:
+
+- **`StanleyConj/HiveKTT.lean`:** explicit corridor-deletion bijection
+  `Hive.intHiveEquivProdOfEssentialHorn : IntHive (r + m) μ ν lam ≃ IntHive r μ₁ ν₁ lam₁ × IntHive m μ₀ ν₀ lam₀`
+  for a tight essential Horn triple `(I, J, K)`, using the unique rigid puzzle from
+  `HiveRigidity.lean`, flat rhombus propagation across `1`- and `0`-regions, and vertex-rank
+  reindexing; deduces `Hive.lrCoeff_eq_mul_of_essential_horn`.
+- **`StanleyConj/GenKTT.lean`:** bridged `subRows` and `subRowsCompl` to `Hive.lrCoeff_eq_mul_of_essential_horn`,
+  discharging `UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn` with
+  no admissions.
+- **`StanleyConj.lean`:** wired `import StanleyConj.HiveKTT`.
+
+### Verification (Stage 4)
+
+- `lake build StanleyConj.HiveKTT StanleyConj.GenKTT`: passed with zero warnings.
+- `lake build`: passed (`11,916` jobs).
+- `tools/check_layers.sh`: passed (`family files: 225, general files: 1541, offending imports: 0`).
+- `scripts/audit.sh`: passed (`0` user-declared axioms, `0` local paths, `13` remaining `sorry` occurrences).
+- `python3 scripts/sorry_report.py --strict`: passed (`13` declarations: `12` cited, `1` published with our part, `0` ours, `0` unclassified).
+- `#print axioms` on `UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`,
+  `Hive.intHiveEquivProdOfEssentialHorn`, and `Hive.lrCoeff_eq_mul_of_essential_horn`: all depend
+  only on `[propext, Classical.choice, Quot.sound]`.
+- Direct kernel replay (`REPLAY_MODULE=... lake env lean scripts/Replay.lean`): passed for
+  `StanleyConj.HiveKTT` and `StanleyConj.GenKTT`.
+
 ## Next steps
 
-- **Stage 2 (`StanleyConj/HivePuzzles.lean`):** KTW puzzles on `TriGrid`, puzzle-to-hive bijection
-  (`#Puzzles = lrCoeff`), puzzle inflation and dual inflation, and the puzzle-to-Horn rhombus-slack
-  identity (proving the forward implication `0 < lrCoeff → Horn`).
-- **Stage 3 (`StanleyConj/HiveRigidity.lean` + `StanleyConj/HiveFulton.lean`):** puzzle rigidity
-  (uniqueness vs. gentle loops) and KTW §6.1 dual-inflation proof of
-  `knutson_tao_woodward2004_sec_6_1_stretch`.
-- **Stage 4 (`StanleyConj/HiveKTT.lean`):** KTT corridor-deletion bijection on a tight essential
-  Horn face to discharge `king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`.
 - **Stage 5 (`StanleyConj/HiveSaturation.lean` + `StanleyConj/HiveHorn.lean`):** Buch's hive proof
   of Knutson–Tao saturation and KTW rational hive-cone facet classification to discharge
-  `fulton2000_thm_11_12_horn`.
+  `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` in `StanleyConj/SmoothHornSupport.lean`.
