@@ -434,7 +434,7 @@ identify the factors with hooks of $T$.
 Geometric KTT ([`UnionCorr.KTT.GeometricKTT.lrCoeff_factorization`](StanleyConj/GenKTTNumerical.lean)).
 Let $\varepsilon_1$ and $\varepsilon_2$ be the characters of the torus of the plane and $\sigma$
 that of the dilation. If $\varepsilon_1+\varepsilon_2+2\sigma=0$, the equivariant class of
-$\mathrm{TC}_T$ is, up to sign, $c_{T}$ times an explicit product over the boxes, and the class of a
+$`\mathrm{TC}_{T}`$ is, up to sign, $c_{T}$ times an explicit product over the boxes, and the class of a
 product of cones is the product of the classes. This is not an independent proof, because our proof
 of Geometric KTT uses the numerical theorem, which is
 [proved in Lean](#hives-and-the-horn-inequalities) with no admitted result.
