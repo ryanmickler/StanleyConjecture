@@ -604,6 +604,10 @@ UnionCorr.Isospectral.union_isGorensteinRing
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.Isospectral.haiman2001_prop_3_7_4_orderedChart_pairing, UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat
+UnionCorr.Plucker.GrassmannianLinearSection_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.Isospectral.haiman2001_prop_3_7_4_orderedChart_pairing, UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat
 UnionCorr.StanleySmooth.tangentCone_lagrangian
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext

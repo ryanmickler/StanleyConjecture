@@ -348,6 +348,23 @@ shows that the last Betti number of the resolution above is one. It uses Haiman'
 the results leading to it ([proof note](notes/grojnowski_union/gorenstein.md)). The theorem says
 nothing about the tangent cone.
 
+**The union correspondence is a linear section of a Grassmannian.** Fix an output ideal $I$ of
+colength $N=a+b$ with $a,b>0$, and let $R=ℂ[x,y]/I$. A point of $𝔏$ above $I$ gives two quotient
+algebras of $R$, of dimensions $a$ and $b$, but not every two such algebras come from a point of
+$𝔏$. Take any two quotients of $R$ as a vector space, given by matrices $P$ and $Q$ with $a$ and
+$b$ rows. Let $\Gamma$ be the span of the functions
+$`d_f(U,W)=\det[\,m_fU\mid W\,]`$ for $f\in R$, where $m_f$ is multiplication by $f$ and $U$ and $W$
+are matrices with $a$ and $b$ columns. Then $\Gamma$ has dimension $\binom{N}{a}$, and
+
+```math
+(P,Q)\text{ comes from a point of }𝔏\quad\Longleftrightarrow\quad\det(PU)\,\det(QW)\in\Gamma .
+```
+
+Lean proves this for families over any local $ℂ$-algebra, including algebras with nilpotent elements
+([`UnionCorr.Plucker.GrassmannianLinearSection_holds`](StanleyConj/UnionPluckerTheorem.lean)). It
+uses the same results of Haiman as the Gorenstein theorem. The
+[note](notes/grojnowski_union/grassmannian_section.md) gives the proof and two examples.
+
 ## Geometric KTT
 
 **Proved, up to ten cited results.** King, Tollu and Toumazet (KTT) proved that some
@@ -1093,7 +1110,7 @@ any change made in the Lean statement.
 | The shifted Conjecture 4.1 | the five above |
 | Laurent integrality of shifted Jack coefficients, by interpolation | none |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
-| Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
+| Gorensteinness of the union correspondence, and the theorem that it is a linear section of a Grassmannian | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
 The library has 13 admitted declarations. Twelve are external results. The other is the theorem on

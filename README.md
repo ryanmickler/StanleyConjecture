@@ -7,10 +7,9 @@ In 1989 Stanley made two conjectures about the Littlewood–Richardson coefficie
 symmetric functions, numbered 8.3 and 8.5 in his paper. Ben Dali and D'Adderio later
 proposed a Macdonald form of Conjecture 8.3. This repository formalizes in Lean 4 our work
 on these conjectures. The [guide](HIGHLIGHTS.md) explains the proofs and how the geometry
-behind them was found. A central result about this geometry is Geometric KTT, a product
-theorem for the tangent cones that determine the coefficients. The guide also describes the
-other results proved along the way, among them the analogue of Conjecture 8.5 for shifted Jack
-functions conjectured by Alexandersson and Mickler.
+behind them was found. It also describes the other results proved along the way, among
+them the analogue of Conjecture 8.5 for shifted Jack functions conjectured by Alexandersson
+and Mickler.
 
 ## What Lean proves
 
@@ -80,28 +79,10 @@ the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$,
 Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
-**Geometric KTT.** Let $T=(\mu,\nu;\lambda)$. King, Tollu and Toumazet proved that
-$c^\lambda_{\mu\nu}$ is the product of the coefficients of two smaller triples $A$ and $B$ when an
-essential Horn inequality of $T$ is an equality. The Macdonald coefficient of $T$ is determined by a
-tangent cone $\mathrm{TC}_T$ of the
-[union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence) on Hilbert schemes of
-points of the plane. Lean proves that this cone factors in the same way,
-
-$$ \mathrm{TC}_T\cong\mathrm{TC}_A\times\mathrm{TC}_B, $$
-
-for every positive value of $c^\lambda_{\mu\nu}$, assuming ten published theorems
-(`UnionCorr.KTT.kttStatement_holds`). The isomorphism is linear and holds for the cones as schemes.
-It gives the refined equivariant Geometric KTT product, a product formula for the equivariant Macdonald
-coefficient of $T$ in which the dilation of the cone is a further variable
-(`UnionCorr.KTT.scaledEquivariantMacdonald_factorization`). The guide
-[states both results and gives an example](HIGHLIGHTS.md#geometric-ktt).
-
 The three published theorems used for hooks are two theorems of Haiman and a theorem of
 Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The five used for
 Conjecture 8.5 are the same two theorems of Haiman and theorems of Fulton, of Belkale, and of
-Knutson, Tao and Woodward. The ten used for Geometric KTT are these five, the theorem of King, Tollu
-and Toumazet, a second result of Fulton and of Belkale, and two results on algebraic groups from
-Bruns and Gubeladze. All eleven are stated in Lean and admitted with `sorry`, that is, assumed
+Knutson, Tao and Woodward. All six are stated in Lean and admitted with `sorry`, that is, assumed
 without a Lean proof. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
 with its source. Apart from these admissions the proofs use only Lean's standard axioms. The library
 declares no axioms of its own.
