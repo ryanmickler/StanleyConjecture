@@ -236,3 +236,16 @@ least one on all flat rhombi. Otherwise the reachable set starting
 at a separated plus gives a puzzle. Its rhombi form a nonempty
 subset of the marked pattern. Next apply this to the least feasible
 quadratic perturbation.
+
+### Rational Horn sufficiency proved
+
+The cut alternative is committed at `67622ee2`. The builds
+`lake build StanleyConj.HiveFeasibility` and `lake build StanleyConj.HiveHorn`
+passed. For `Hive.Grid.least_shift`, `Hive.Grid.violating_puzzle`,
+`Hive.exists_hive_of_horn` and `Hive.nonempty_ratHive_of_horn`,
+`#print axioms` listed only the standard three and `#sorry_deps` was
+empty. The [proof and source comparison](horn.md) explain how the
+negative defect gives a proper subset test. The proof uses the rational
+linear programming result and a directed cut, with no facet assumption.
+The target biconditional and umbrella imports are being integrated
+locally. The target statement up to `:= by` matches `7cf1bf54` byte for byte.
