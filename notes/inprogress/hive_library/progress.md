@@ -200,3 +200,15 @@ uses the direction after the shared diagonal in cyclic order. The theorem
 For all three, `#print axioms` gave only the three standard axioms and
 `#sorry_deps` returned empty lists. Next reconstruct the diagonal from
 the two opposite-side equations and apply the cut at a maximizing corner.
+
+At `acb498fe` the triangle and column results are committed.
+`lake build StanleyConj.HiveGridRestore` passed.
+`Hive.Grid.reconstruct` restores the two triangle equations when the
+two perimeter balances add to zero. `Hive.Grid.injective` uses this
+to rule out a kernel when the pattern determines the heights.
+`Hive.Grid.whole_of_determines` applies `Hive.integral_of_injective_incidence`
+and recovers the deleted increments and all heights for integral exterior
+heights. It requires no inequality away from the fixed pattern.
+The three results have only the standard axioms and no transitive
+admissions by `#print axioms` and `#sorry_deps`. The corner and
+varying-boundary proofs are next.
