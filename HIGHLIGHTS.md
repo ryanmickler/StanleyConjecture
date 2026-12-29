@@ -430,8 +430,16 @@ equivariant coefficient of $B$ at one point. This has the shape that
 [windowing](#how-the-geometry-was-found) predicts when $T$ is a window of $B$. The theorem does not
 identify the factors with hooks of $T$.
 
-The theorem of King, Tollu and Toumazet, which gives $c_{T}=c_{A}c_{B}$, is
-[proved in Lean](#hives-and-the-horn-inequalities) with no admitted result.
+**It contains the numerical theorem.** Lean deduces $c_{T}=c_{A}c_{B}$ from the statement of
+Geometric KTT ([`UnionCorr.KTT.GeometricKTT.lrCoeff_factorization`](StanleyConj/GenKTTNumerical.lean)).
+Let $\varepsilon_1$ and $\varepsilon_2$ be the characters of the torus of the plane and $\sigma$
+that of the dilation. If $\varepsilon_1+\varepsilon_2+2\sigma=0$, the equivariant class of
+$`\mathrm{TC}_{T}`$ is, up to sign, $c_{T}$ times an explicit product over the boxes, and the class of a
+product of cones is the product of the classes. In Lean this is not an independent proof, because our
+proof of Geometric KTT uses the numerical theorem, which is
+[proved in Lean](#hives-and-the-horn-inequalities) with no admitted result. A
+[written argument](notes/geometric_ktt/horn_separation.md#9-a-proof-without-the-numerical-theorem),
+not yet formalized, avoids this input.
 
 **The proof** moves the chosen rows away from the remaining ones along a Hamiltonian vector field
 that preserves $𝔏$, and compares the singularity at $I_{T}$ with the one at a pair of separated
@@ -655,13 +663,23 @@ computes the hook counts from the unique Littlewood–Richardson tableau of $T$.
 ### Jack Stanley sums
 
 The [general structure conjecture](#the-conjectures) says that every Jack pairing is the
-value of a Stanley sum of weight zero. **Conditional:** for every triple with
-$|\lambda|=|\mu|+|\nu|$, Lean writes the pairing as the value of a Stanley sum, assuming
-that the tangent cone degenerates to a union of coordinate subspaces of Stanley diagrams
-(`StanleyDegeneration`, in [`StanleySumCor.lean`](StanleyConj/StanleySumCor.lean)). For
-triples that contain boxes with arm and leg $(1,0)$, $(0,1)$ and $(0,0)$, it also proves
-that the sum has weight zero. Both results use the Jack formula of
-[the geometry section](#the-geometry-the-union-correspondence) and its two admitted results.
+value of a Stanley sum of weight zero. **Proved, up to cited results:** for every triple with
+$|\lambda|=|\mu|+|\nu|$ there are integers $c_{D}$ with
+
+$$ g_{\mu\nu;\lambda}=\sum_D c_{D}[D]_\alpha,\qquad \sum_D c_{D}=c_{T}, $$
+
+and $c_{D}\ge 0$ if the weight of $D$ is even, $c_{D}\le 0$ if it is odd
+([`jack_stanley_sum_with_sign_rule_exists_holds`](StanleyConj/StanleySumDegeneration.lean)). This is
+the conjecture without its condition on the weights. For triples that contain boxes with arm and
+leg $(1,0)$, $(0,1)$ and $(0,0)$, Lean also proves that the sum can be chosen with weight zero. Both
+results use the Jack formula of [the geometry section](#the-geometry-the-union-correspondence) and
+its two admitted results.
+
+**The proof** degenerates the tangent cone of the union correspondence at $I_{T}$ to a union of
+coordinate subspaces, one pair of symplectic coordinates at a time. Each subspace corresponds to a
+Stanley diagram, and the integers count the subspaces with multiplicity. This step uses no admitted
+result ([`stanleyDegeneration_holds`](StanleyConj/StanleySumDegeneration.lean)). The
+[note](notes/stanley_sums/degeneration.md) gives the proof.
 
 **Proved.** At $\alpha=1$ the integral Jack pairing equals $c_{T}$ times the product of the hook
 lengths of all boxes of $\mu$, $\nu$ and $\lambda$
@@ -1134,11 +1152,9 @@ column.
 | --- | --- | --- |
 | [Stanley, Conjecture 8.3](https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf#page=35), for all triples | [`stanley1989_conj_8_3_nonnegativity`](StanleyConj/Conjectures.lean#L75) | [every hook input](#nonnegativity-for-every-hook-input); $c_{T}=1$, by [Conjecture 8.5](#stanleys-conjecture-85) |
 | [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [every hook input](#nonnegativity-for-every-hook-input); [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
-| [*Revisited*, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [Conditional expansions](#jack-stanley-sums) |
+| [*Revisited*, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [without the weight condition](#jack-stanley-sums), and in full for triples with three small boxes |
 | [*Hidden Structure*, Conjecture 1.7, (11)](https://arxiv.org/pdf/2605.10608v1#page=4) | [`MacStanleySums.C2.MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean#L138) | [The Petersen triple](#micklers-26-term-petersen-sum) |
 
-* **Degeneration to Stanley diagrams** (`UnionCorr.StanleySum.StanleyDegeneration`) is the
-  hypothesis of the [Jack Stanley sums](#jack-stanley-sums).
 * **The flow resolution conjecture**
   ([`MacdonaldFlow.Cone.FlowResolutionConjecture`](StanleyConj/MacdonaldFlowCone.lean)) is
   described in [the flow polytope of a triple](#the-flow-polytope-of-a-triple).
@@ -1173,6 +1189,7 @@ any change made in the Lean statement.
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence, and the theorem that it is a linear section of a Grassmannian | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman and Belkale listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
+| [Jack Stanley sums](#jack-stanley-sums), and the numerical theorem of King, Tollu and Toumazet as a consequence of the statement of Geometric KTT | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 | The [Horn criterion, saturation, stretching at multiplicity one and the factorization of King, Tollu and Toumazet](#hives-and-the-horn-inequalities) | none |
 | Dołęga's Conjecture 1.2 on [Macdonald cumulants](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 

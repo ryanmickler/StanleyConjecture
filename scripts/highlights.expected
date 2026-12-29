@@ -148,6 +148,15 @@ UnionCorr.KTT.geometricKTT_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (7): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group, UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori, UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections, UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence, UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.SplitCoordinates.lrCoeff_eq_mul
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.KTT.GeometricKTT.lrCoeff_factorization
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  assumes: UnionCorr.KTT.GeometricKTT
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 UnionCorr.KTT.equivariantMacdonald_factorization
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
@@ -511,15 +520,21 @@ mickler_2401_01582v3_conj_1_5_c1_diagram_exists_of_macdonald_c1_diagram_value_ex
   axioms: Classical.choice, Quot.sound, propext
   assumes: macdonald_c1_diagram_value_exists
   sorry below: none
-UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes_of_stanley_degeneration_and_jack_at_one
+UnionCorr.StanleySum.stanleyDegeneration_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+UnionCorr.StanleySum.jack_stanley_sum_with_sign_rule_exists_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
   sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
-UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one
+UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_holds
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext, sorryAx
-  assumes: UnionCorr.StanleySum.JackAtOne, UnionCorr.StanleySum.StanleyDegeneration
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
+UnionCorr.StanleySum.mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
   sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
 mickler_2401_01582v3_thm_1_11_maximal_filling_jack
   kind: statement (a proposition, not a proof)

@@ -150,9 +150,18 @@ import StanleyConj.GenTanChar
 import StanleyConj.GenWindowGerm
 import StanleyConj.UnionFK
 import StanleyConj.UnionFKProofs
+import StanleyConj.LagrangianValuation
+import StanleyConj.LagrangianDVR
+import StanleyConj.LagrangianNull
+import StanleyConj.LagrangianRees
+import StanleyConj.LagrangianLimit
+import StanleyConj.LagrangianMultidegree
+import StanleyConj.LagrangianUnion
+import StanleyConj.LagrangianDarboux
 import StanleyConj.StanleySumDefs
 import StanleyConj.StanleySumDict
 import StanleyConj.StanleySumCor
+import StanleyConj.StanleySumDegeneration
 import StanleyConj.GenKTT
 import StanleyConj.GenKTTAction
 import StanleyConj.GenKTTAdapted
@@ -264,6 +273,7 @@ import StanleyConj.GenKTTLinearForms
 import StanleyConj.GenKTTMacdonald
 import StanleyConj.GenKTTMoveCone
 import StanleyConj.GenKTTNormalization
+import StanleyConj.GenKTTNumerical
 import StanleyConj.GenKTTOrbitForm
 import StanleyConj.GenKTTOutput
 import StanleyConj.GenKTTPathField

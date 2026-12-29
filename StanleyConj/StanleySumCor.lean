@@ -7,8 +7,9 @@ import StanleyConj.UnionJackTheorem
 
 This file proves Corollary 1.3 and Proposition 1.5 (ii) of `stanley_sums_note.tex`
 (`stanley/hidden_structure_2/`, version of 8 December 2026, ours and unpublished; the statements
-are in `StanleySumDefs.lean`). From the hypotheses `StanleyDegeneration` (Theorem 1.2 (i)–(ii)) and
-`JackAtOne`, with the Jack equality `unionJack`:
+are in `StanleySumDefs.lean`). The results assume `StanleyDegeneration` (Theorem 1.2 (i)–(ii)) and
+`JackAtOne` as hypotheses and use the Jack equality `unionJack`. `StanleySumDegeneration.lean`
+proves `StanleyDegeneration` and states the results without hypotheses.
 
 * `signedSum_eq_lrCoeff` (Theorem 1.2 (iv)): `Σ_A (-1)^{|D(A)|} c_A = c^λ_{μν}`.
 * `jack_stanley_sum_with_sign_rule_exists_of_stanley_degeneration_and_jack_at_one` (Corollary 1.3

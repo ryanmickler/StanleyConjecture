@@ -63,6 +63,8 @@ def highlights : List String :=
     "UnionCorr.KTT.RowUnion.coneProdIso",
     "UnionCorr.KTT.kttStatement_holds",
     "UnionCorr.KTT.geometricKTT_holds",
+    "UnionCorr.KTT.SplitCoordinates.lrCoeff_eq_mul",
+    "UnionCorr.KTT.GeometricKTT.lrCoeff_factorization",
     "UnionCorr.KTT.equivariantMacdonald_factorization",
     "UnionCorr.KTT.scaledEquivariantMacdonald_factorization",
     -- The power-sum presentation in characteristic zero
@@ -161,8 +163,10 @@ def highlights : List String :=
     "weight_eq_zero_of_macPair_eq_value",
     -- Mickler's statements (arXiv:2401.01582v3)
     "mickler_2401_01582v3_conj_1_5_c1_diagram_exists_of_macdonald_c1_diagram_value_exists",
-    "mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes_of_stanley_degeneration_and_jack_at_one",
-    "mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_of_stanley_degeneration_and_jack_at_one",
+    "UnionCorr.StanleySum.stanleyDegeneration_holds",
+    "UnionCorr.StanleySum.jack_stanley_sum_with_sign_rule_exists_holds",
+    "mickler_2401_01582v3_conj_1_7_general_structure_jack_without_weight_holds",
+    "mickler_2401_01582v3_conj_1_7_general_structure_jack_at_three_boxes",
     "mickler_2401_01582v3_thm_1_11_maximal_filling_jack",
     "macdonald_maximal_filling_diagram_formula",
     -- The 26-term Petersen sum and the 27-term alternate at the base triple

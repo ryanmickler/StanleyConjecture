@@ -3,9 +3,12 @@ import StanleyConj.UnionFKProofs
 /-!
 # Stanley sums from degenerations of the tangent cone: definitions and statements
 
-This file states the proof of Conjecture 1.7 ("General Structure") of R. Mickler, *The Stanley
-conjecture revisited* (arXiv:2401.01582v3), without its weight condition, with Theorem 1.2 (i)–(ii)
-and the value of the Jack coefficient at `α = 1` as hypotheses.
+This file gives the definitions and statements for the proof of Conjecture 1.7 ("General Structure")
+of R. Mickler, *The Stanley conjecture revisited* (arXiv:2401.01582v3), without its weight
+condition. The proof uses two statements, `StanleyDegeneration` (Theorem 1.2 (i)–(ii) of the note
+below) and `JackAtOne` (the value of the Jack coefficient at `α = 1`). `StanleySumCor.lean` takes
+them as hypotheses. `StanleySumDegeneration.lean` proves the first and `StanleySumJackAtOne.lean`
+the second.
 
 **Sources.**
 * `stanley_sums_note.tex` (`stanley/hidden_structure_2/`, version of 8 December 2026; Theorem 1.2
@@ -36,10 +39,10 @@ paper's evaluation `[D]` (with the hooks of `λ` in the denominator), and
 (`U_b = (a+1) ε₁ - l ε₂`, `L_b = a ε₁ - (l+1) ε₂`), `diagOf A` (the diagram `D(A)` of a set `A` of
 boxes), `kappaSpec` (the restriction to the plane `κ = β + 2σ = 0`), `ellB` (`ℓ_b`).
 
-**Hypotheses.** `StanleyDegeneration` (Theorem 1.2 (i)–(ii): `[TC_T]` is
+**The two inputs.** `StanleyDegeneration` (Theorem 1.2 (i)–(ii): `[TC_T]` is
 `Σ_A c_A Π_{b∈A} (U_b + σ) Π_{b∉A} (-L_b + σ)` with `c_A ∈ ℕ`, in the grading by `𝕋` and the
 scalings) and `JackAtOne` (paper eq. (3): at `α = 1` the Jack coefficient is `c^λ_{μν}` times the
-hook lengths).
+hook lengths). The theorems `stanleyDegeneration_holds` and `jackAtOne_holds` prove them.
 
 **Statements proved** in `StanleySumDict.lean` and `StanleySumCor.lean`: `DictValue`,
 `DictWeight`, `WeightCorrection` (Prop. 5.4), `jack_stanley_sum_with_sign_rule_exists` (Cor. 1.3
@@ -96,7 +99,7 @@ def DictWeight : Prop :=
   ∀ (μ ν lam : YoungDiagram) (A : Finset (Box μ ν lam)),
     weight (diagOf A) = (Aᶜ.card : ℤ) - lam.size
 
-/-! ## Theorem 1.2 and the value at `α = 1`, as hypotheses -/
+/-! ## Theorem 1.2 and the value at `α = 1` -/
 
 /-- **Theorem 1.2 (ii)** in the grading by `𝕋` and the scalings `σ` (the total degree), in the
 chart space: `[TC_T] = [V_T] · Σ_A c_A Π_{b∈A} (U_b + σ) Π_{b∉A} (-L_b + σ)`. -/
@@ -104,19 +107,20 @@ def DegenerationClass (μ ν lam : YoungDiagram) (c : Finset (Box μ ν lam) →
   classTC μ ν lam = classTS μ ν lam * ∑ A : Finset (Box μ ν lam), (c A : ℚ) •
     ((∏ b ∈ A, Geo.lin (addDeg (boxU b))) * ∏ b ∈ Aᶜ, Geo.lin (addDeg (-boxL b)))
 
-/-- **Theorem 1.2 (i)–(ii)** (a hypothesis): for every triple there are `c_A ∈ ℕ` with
+/-- **Theorem 1.2 (i)–(ii)** (statement): for every triple there are `c_A ∈ ℕ` with
 `DegenerationClass`, the multiplicities of the subspaces `Λ_A` in an iterated degeneration of
 `TC_T` by one-parameter subgroups of the torus of diagonal symplectic similitudes. For a torus that
 preserves the symplectic form, the statement and its proof are Maulik–Okounkov, Lemma 3.4.3, and
 Stroppel–Wehrhan, Propositions 7.4 and 7.5 with Lemmas 7.6 and 7.7 (see the module docstring).
-Here the torus `𝕋` multiplies the form by the character `β`, so (i)–(ii) are their statements in
-that case and their proofs in this one. -/
+Here the torus `𝕋` multiplies the form by the character `β`. `stanleyDegeneration_holds` in
+`StanleySumDegeneration.lean` proves the statement. -/
 def StanleyDegeneration : Prop :=
   ∀ μ ν lam : YoungDiagram, lam.size = μ.size + ν.size → ∃ c, DegenerationClass μ ν lam c
 
-/-- **The Jack coefficient at `α = 1`** (a hypothesis; paper eq. (3): the Jack functions at
+/-- **The Jack coefficient at `α = 1`** (statement; paper eq. (3): the Jack functions at
 `α = 1` are `J_λ = H_λ s_λ` and the form is Hall's): if `g_T` is a polynomial `p` in `α`, then
-`p(1) = c^λ_{μν} H_μ H_ν H_λ`, with `H` the products of the hook lengths. -/
+`p(1) = c^λ_{μν} H_μ H_ν H_λ`, with `H` the products of the hook lengths. `jackAtOne_holds` in
+`StanleySumJackAtOne.lean` proves it. -/
 def JackAtOne : Prop :=
   ∀ P : YoungDiagram → SymFun (RatFunc ℚ), IsJackP jackAlpha P → ∀ μ ν lam : YoungDiagram,
     ∀ p : Polynomial ℚ, algebraMap (Polynomial ℚ) (RatFunc ℚ) p = jackPair jackAlpha P μ ν lam →
