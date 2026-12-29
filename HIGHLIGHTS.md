@@ -1041,6 +1041,12 @@ of (S).
 
 ### Hives and the Horn inequalities
 
+A separate [written proof of the Littlewood–Richardson rule](notes/skew_flag_lr/reflection.md)
+uses flags of the skew module. In the Jacobi–Trudi expansion the first
+ballot violation pairs two terms by orthogonal complementation on a
+quotient of the module. The remaining fixed flags are precisely the LR
+tableaux. This argument is independent of the Lean hive proofs below.
+
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
 linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient
 $c^\lambda_{\mu\nu}$ is the number of integer hives whose boundary is given by $\mu$, $\nu$ and $\lambda$

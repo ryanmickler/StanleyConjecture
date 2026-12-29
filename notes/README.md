@@ -38,6 +38,14 @@ Lean files call its K-theoretic form Statement F_K. See the
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
   from the Stacks Project.
 
+## The classical Littlewood–Richardson rule
+
+[Reflection of skew-module flags](skew_flag_lr/reflection.md) gives a written
+proof from Jacobi–Trudi and Pieri. Complementary invariant subspaces
+cancel the nonballot terms after identifying the affine line with a point.
+The Petersen example, a limitation of the reflection and exact checks are
+included. The reflection is not formalized in Lean.
+
 ## Hives and puzzles
 
 [`hive_library/`](hive_library/). A Littlewood–Richardson coefficient counts the integer hives with
