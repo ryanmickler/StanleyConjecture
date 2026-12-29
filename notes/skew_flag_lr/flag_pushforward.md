@@ -550,7 +550,8 @@ at commit 643222a.
   `endpoint_of_pushforward` uses the dimension bound to deduce
   the endpoint equality. `coefficient_eq_column_sum_of_pushforward`
   gives the signed sum in (2) with any allowed determinant size.
-* [Flags](../../StanleyConj/UnionHorizontalFlags.lean).
+* [Paths](../../StanleyConj/UnionHorizontalPaths.lean) and
+  [flags](../../StanleyConj/UnionHorizontalFlags.lean).
   `chains_card_fixedFlag` reverses the steps and uses
   `MacdonaldFlow.SkewFlag.pieriEquivFixedFlag` with terminal size
   zero. `coefficient_eq_flag_sum_of_endpoint` counts coordinate
@@ -559,9 +560,9 @@ at commit 643222a.
   `cone` evaluates the multidegree of the transported scheme ideal
   of `UnionCorr.TangentCoordinates` in the product tangent space.
   `coefficient_eq_card_of_endpoint` converts to tableaux using
-  `SchurFacts.lrCoeff_eq_card_tableaux`. This last conversion reuses
-  the library's tableau theorem. The reflection of the ballot
-  locus is still a written proof.
+  `UnionCorr.Horizontal.Ballot.lrCoeff_eq_card_tableaux`.
+  This is the independent [coordinate-flag reflection](reflection.md#7-lean-proof-on-coordinate-flags).
+  The classical theorem needs no endpoint hypothesis.
 
 **Remaining geometric input.** No Lean construction of the refined
 products in (4) is supplied. Agreement of ideals on disjoint support

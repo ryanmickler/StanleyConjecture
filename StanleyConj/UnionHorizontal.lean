@@ -306,4 +306,23 @@ theorem endpoint_of_hall {R : YoungDiagram → YoungDiagram → YoungDiagram →
   have hy : (youngDiagramOf ρ).size = k := card_cells_youngDiagramOf ρ
   rw [h μ (youngDiagramOf ρ) lam (by rw [hy, hs])]
 
+/-- The column word in equation (2), with arbitrary zero padding. -/
+def columnSteps (ν : YoungDiagram) {l : ℕ} (σ : Equiv.Perm (Fin l)) : List ℤ :=
+  List.ofFn fun j => (ν.rowLen (σ j) : ℤ) - ((σ j : ℕ) : ℤ) + j
+
+/-- The signed chain formula with the precise indexing of §1, for every
+determinant size at least the length of the second diagram. -/
+theorem column_sum (μ ν lam : YoungDiagram) {l : ℕ} (hl : ν.length ≤ l) :
+    (∑ σ : Equiv.Perm (Fin l),
+      ((Equiv.Perm.sign σ : ℤ) : ℚ) * chains (columnSteps ν σ) μ lam) = lrCoeff μ ν lam := by
+  have he : (schur ν : SymFun ℚ) = ∑ σ : Equiv.Perm (Fin l),
+      ((Equiv.Perm.sign σ : ℤ) : ℚ) • word (columnSteps ν σ) := by
+    rw [← det_jtMat ν hl, Matrix.det_apply]
+    refine sum_congr rfl fun σ _ => ?_
+    rw [Units.smul_def, ← Int.cast_smul_eq_zsmul ℚ]
+    simp only [word, columnSteps, List.map_ofFn, List.prod_ofFn, Function.comp_apply]
+    rfl
+  rw [lrCoeff_eq_hallForm, he, mul_sum]
+  simp only [mul_smul_comm, hallForm_sum_smul_left, chains_eq]
+
 end UnionCorr.Horizontal

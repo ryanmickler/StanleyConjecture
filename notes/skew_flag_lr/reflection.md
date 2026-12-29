@@ -9,7 +9,9 @@ are the Littlewood–Richardson tableaux.
 We use the geometry of the [skew module](../inprogress/macdonald_flow_polytope/skew_module_flags.md),
 §§1–3 at commit 5919e07. The fixed flag correspondence for Pieri chains
 is formalized in [MacdonaldFlowFlags.lean](../../StanleyConj/MacdonaldFlowFlags.lean).
-The reflection and the locus below have no Lean formalization. We make
+[Lean proves the numerical LR rule by reflection on the coordinate
+flags](#7-lean-proof-on-coordinate-flags). The class identity for the
+full varieties remains a written proof. We make
 no priority claim. For related routes see Stembridge,
 [*A Concise Proof of the Littlewood–Richardson Rule*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1n5)
 (2002, abstract, sign-reversing involution), and Vakil,
@@ -326,3 +328,62 @@ For the [Petersen triple](petersen_projection.md) there is also
 a direct projection on an open set and a closed incidence extending
 its graph. The [general normal-cone incidence](flag_incidence.md)
 also explains why a single open projection cannot always exist.
+
+## 7. Lean proof on coordinate flags
+
+[UnionCorr.Horizontal.Ballot.lrCoeff_eq_card_tableaux](../../StanleyConj/UnionBallot.lean)
+proves the numerical rule for every triple of Young diagrams. Its right
+side is the rational cast of the cardinality of `SchurFacts.LRTableaux`,
+with skew shape obtained by removing the first input and content given
+by the second input. For mismatched sizes, homogeneity and counting the
+cells of a tableau give zero on the two sides.
+
+The proof works directly on the coordinate flags of §§2–4. There is no
+need to identify their count with a compactly supported Euler characteristic
+to obtain the classical coefficient. The result about the classes of the
+noncoordinate strata in §4 remains separate.
+
+1. [Horizontal paths](../../StanleyConj/UnionHorizontalPaths.lean) and
+   [grids](../../StanleyConj/UnionBallotGrids.lean).
+   Pad by any common bound on the three lengths. The column expansion
+   of Jacobi–Trudi and one-row Pieri give the signed sum.
+   `fixedEquiv` identifies a grid of successive diagram row lengths
+   with the coordinate flags of `MacdonaldFlow.SkewFlag`, reversing
+   the steps. Negative increments give empty fibres. For noncontainment
+   the path calculation works without assuming a skew module.
+2. [Reflection](../../StanleyConj/UnionBallotReflection.lean).
+   In a row, write the three boundaries around the forgotten stage
+   as old, middle and new. The left boundary of the single columns is
+   the maximum of old and the next row's new. The right boundary is
+   the minimum of new and the preceding row's old, or new in row zero.
+   `single` proves the first violating letter lies in this interval.
+   Keep the prefix through that letter. On each unread interval replace
+   middle by the sum of the endpoints minus middle. `exchange_prefix`
+   keeps the double columns crossing the last row of the prefix.
+   Their correction vanishes at the top by `exchange`.
+3. [Cancellation](../../StanleyConj/UnionBallotCancel.lean).
+   Choose the earliest offending row and the largest offending letter
+   in it. This is the first violation because the letters decrease
+   weakly in reading order within a row. The choice is unchanged by
+   reflection. `cancel_bad` pairs the two flags using the adjacent
+   transposition, and `good_perm` forces the identity permutation on
+   ballot flags. This proves `lrCoeff_eq_locus`.
+   [mate_perpendicular](../../StanleyConj/UnionBallotOrthogonal.lean)
+   separately verifies that this same partner operation takes the
+   orthogonal complement in the complex anti-diagonal form of each
+   unread block. The proof of cancellation uses its row formula.
+4. [Arrays](../../StanleyConj/UnionBallotArrays.lean) and
+   [tableaux](../../StanleyConj/UnionBallot.lean).
+   Consecutive differences of the grid give triangular row counts,
+   with inverse given by partial sums. The final conversion uses
+   `EnumerativeCombinatorics.lrTableauEquiv` from
+   [BZPattern.lean](https://github.com/AxiomMath/EnumerativeCombinatorics/blob/21382f1a5df31de0b713e59fd2bd0f8318cd6bfa/EnumerativeCombinatorics/YoungTableau/LittlewoodRichardson/BZPattern.lean).
+   That bijection checks the semistandard and reading-word conditions
+   without computing a Schur coefficient.
+
+The full build and the layer check passed. The dependency audit found
+only `propext`, `Classical.choice` and `Quot.sound` in the classical
+theorem. Its proof uses neither the prior LR count nor the union
+comparison. The union-cone theorem now uses this classical theorem
+in its last step. The two Haiman inputs belong to the verification
+of the union comparison.

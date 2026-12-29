@@ -40,16 +40,18 @@ Lean files call its K-theoretic form Statement F_K. See the
 
 ## The classical Littlewood–Richardson rule
 
-[Reflection of skew-module flags](skew_flag_lr/reflection.md) gives a written
-proof from Jacobi–Trudi and Pieri. Complementary invariant subspaces
+[Reflection of skew-module flags](skew_flag_lr/reflection.md) gives a
+[Lean proof of the classical LR rule](skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
+from Jacobi–Trudi and Pieri on coordinate flags. The note also proves
+a class identity for the flag varieties on paper. Complementary invariant subspaces
 cancel the nonballot terms after identifying the affine line with a point.
 The Petersen example, a limitation of the reflection and exact checks are
 included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
 identifies the cone K-class with the ballot Euler characteristic times
 three hook factors. The [Petersen projection](skew_flag_lr/petersen_projection.md)
 gives a direct incidence with ballot lines and computes the full cone
-degree from two complementary lifts. These proofs are written and
-await Lean formalization.
+degree from two complementary lifts. The ordered-axis argument
+and the direct projection are written proofs.
 
 [General flag incidence](skew_flag_lr/flag_incidence.md) constructs a
 normal cone over the flag fibre, gives a recovery criterion by minors

@@ -167,6 +167,13 @@ import StanleyConj.UnionHorizontalDimension
 import StanleyConj.UnionHorizontalDescent
 import StanleyConj.UnionHorizontal
 import StanleyConj.UnionHorizontalDiagram
+import StanleyConj.UnionHorizontalPaths
+import StanleyConj.UnionBallotReflection
+import StanleyConj.UnionBallotGrids
+import StanleyConj.UnionBallotCancel
+import StanleyConj.UnionBallotOrthogonal
+import StanleyConj.UnionBallotArrays
+import StanleyConj.UnionBallot
 import StanleyConj.UnionHorizontalCone
 import StanleyConj.UnionHorizontalCycles
 import StanleyConj.UnionHorizontalFlags

@@ -1,6 +1,6 @@
 import StanleyConj.UnionHorizontal
 import StanleyConj.UnionMacEquivariantCone
-import StanleyConj.SchurLittlewoodRichardson
+import StanleyConj.UnionBallot
 
 /-!
 # The anti-diagonal specialization of the actual union cone
@@ -9,8 +9,7 @@ Source: `notes/skew_flag_lr/flag_pushforward.md`, §§1–4 (643222a).
 The input to the geometric deduction is the localized version of (4).
 Use the transported scheme ideal of `TangentCoordinates`, so the chart
 Euler factor is removed before the anti-diagonal substitution. The last
-step uses the existing tableau theorem, independently of the cyclic
-or geometric construction of the endpoint identity.
+step uses the independent ballot reflection on coordinate flags.
 -/
 
 noncomputable section
@@ -44,11 +43,11 @@ theorem coefficient_eq_lrCoeff_of_endpoint (h : Endpoint cone)
   normalized_eq_lrCoeff_of_endpoint h μ ν lam hs
 
 /-- The horizontal localization formula for the union cone, in tableau
-coordinates. The last conversion uses `SchurFacts.lrCoeff_eq_card_tableaux`
+coordinates. The last conversion uses `Ballot.lrCoeff_eq_card_tableaux`
 (Stanley, EC2, Theorem A1.3.3 in the library's conventions). -/
 theorem coefficient_eq_card_of_endpoint (h : Endpoint cone)
     (μ ν lam : YoungDiagram) (hs : lam.size = μ.size + ν.size) :
     coefficient μ ν lam = (Nat.card (SchurFacts.LRTableaux μ ν lam) : ℚ) := by
-  rw [coefficient_eq_lrCoeff_of_endpoint h μ ν lam hs, SchurFacts.lrCoeff_eq_card_tableaux]
+  rw [coefficient_eq_lrCoeff_of_endpoint h μ ν lam hs, Ballot.lrCoeff_eq_card_tableaux]
 
 end UnionCorr.Horizontal

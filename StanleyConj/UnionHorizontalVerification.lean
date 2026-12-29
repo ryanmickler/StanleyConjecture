@@ -104,7 +104,7 @@ theorem coefficient_eq_lrCoeff (μ ν lam : YoungDiagram)
 
 /-- In any tangent presentation, evaluation of the actual union cone at
 (1,-1,0) is the signed hook product times the number of LR tableaux.
-This uses the library tableau theorem and the verified endpoint identity. -/
+This uses the coordinate-flag reflection and the verified endpoint identity. -/
 theorem restriction_eq_card {μ ν lam : YoungDiagram} (A : TangentCoordinates μ ν lam)
     (hs : lam.size = μ.size + ν.size) :
     restriction A = (-1)^lam.size * (Nat.card (SchurFacts.LRTableaux μ ν lam) : ℚ) *
