@@ -189,7 +189,7 @@ in W given by
 0=H_0\subset H_1\subset\cdots\subset H_\ell\subset W,\qquad
 \dim(H_a/H_{a-1})=d_a,\qquad
 xH_a\subset H_a,\qquad yH_a\subset H_{a-1},\qquad xW\subset H_\ell.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The condition on y applies for $a>0$. Each $H_a$ is a submodule. The
@@ -265,7 +265,7 @@ numerator is
  \prod_{i,j}\left(
  \prod_{0\le p < a_j}(1-v_{ijp}/\beta)
  \prod_{a_j\le p < s}(1-v_{ijp})\right).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Here i, j and l range over the growing columns. This is the expansion
@@ -366,7 +366,7 @@ such that $\Theta F_{a-1}\subset F_a$. Put
 ℒ_d:=
 R\Gamma\left(Y^\circ,
   K\left(R,\ d_{Y^\circ}\mathrm{tr}(X_M \Theta)\right)\right).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Here K denotes the Koszul complex on the indicated equations: the
@@ -381,7 +381,7 @@ is
 ```math
 𝒞_d|^{𝐋}_{(A_0,B_0)}
  \simeq \Lambda^\bullet𝖣_{\mathrm{hi}}\otimes ℒ_d.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 In particular the factor $ℒ_d$ does not depend on the capacity s.
@@ -441,7 +441,7 @@ R\Gamma\left(𝒵_d,
   K\left(\Theta-Y_M,\ d_{𝒵_d}\mathrm{tr}(X_M \Theta)\right)\right),
 \qquad
 P_d(z):=\sum_i z^i\mathrm{ch}\,H_i(ℬ_d).
-\tag{5}
+\qquad\text{(5)}
 ```
 
 This construction makes sense for any commuting pair whose second matrix
@@ -478,7 +478,7 @@ category
 ```math
 ℬ_d(X_M,Y_M)\simeq
  \Lambda^\bullet\overline{𝖯}\otimes ℒ_d.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 **Proof.** On the open set of matrices Θ for which the vectors
@@ -531,7 +531,7 @@ characteristics.
 ```math
 P_d(z)=(1+z)^c\prod_{w\in 𝖴}(1+zw)
  \sum_i z^i\mathrm{ch}\,H_i(ℒ_d).
-\tag{7}
+\qquad\text{(7)}
 ```
 
 For a Laurent polynomial f in z, write $[v^c]f(-1+v)$ for the
@@ -567,7 +567,7 @@ subsequent evaluation at the physical nodes.
  [T^h]D_d\big|_X
  =\frac{\gamma\,q^{-g_d}}{𝖾(𝖱)\,𝖾(𝖴)}
     [v^c]P_d(-1+v).
-\tag{8}
+\qquad\text{(8)}
 ```
 
 Expand the full input in n variables as
@@ -583,7 +583,7 @@ Then the integral Macdonald pairing is
  =\frac{B}{A}\,
  \frac{\gamma}{𝖾(𝖱)\,𝖾(𝖴)}
  [v^c]\sum_d a_{\mu d}(q,t)\,q^{-g_d}P_d(-1+v).
-\tag{9}
+\qquad\text{(9)}
 ```
 
 Here B is the following product of reversed hooks. For a cell with arm a
@@ -704,7 +704,7 @@ multisets. The summand of $\chi(ℒ_d)$ at the flag is
 
 ```math
  𝖾(𝖱)\,\frac{𝖾(\overline{𝖡})}{𝖾(𝖡)}.
-\tag{10}
+\qquad\text{(10)}
 ```
 
 Indeed the equations in (3) have these two lists of weights. The compact

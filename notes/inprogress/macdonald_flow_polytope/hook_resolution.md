@@ -205,7 +205,7 @@ ambient theorem and the trace identity $H-uH^\vee=(1-u)D_0$ give
  \\ &=L_0+\Gamma+(uD_0-\overline{M})
    +(M+\overline{M}+\beta/v+v)+\Pi .
 \end{aligned}
-\tag{1}
+\qquad\text{(1)}
 ```
 
 For a vertical strip the orbit directions are among the smooth block
@@ -304,7 +304,7 @@ and $𝒦(\cdot)$ is the Koszul complex on the listed elements.
 \\ 0&\longrightarrow [\beta v,n]\,S'/(A,b)
   \xrightarrow{\,\delta\,}Q\longrightarrow L[a]\longrightarrow0 .
 \end{aligned}
-\tag{2}
+\qquad\text{(2)}
 ```
 
 In the last term $b$ acts by zero. For the first injection, $bA=0$ in
@@ -328,7 +328,7 @@ use the free modules
    (F\otimes𝒦(b))_i
    \oplus [\beta v,n]\,𝒦(A,b)_i
    \oplus [v,1]\,𝒦(A,ab)_i ,
-\tag{3}
+\qquad\text{(3)}
 ```
 
 before adding the free variables and the equations $\Pi$ of §2. All
@@ -352,7 +352,7 @@ $U_0$ mapping to its negative. For $i\ge2$ solve
 ```math
 d_U h_i y=-h_{i-1}d_V y,\qquad
 d_i(x,y)=(d_U x+h_i y,\ d_V y).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 The right side of the first equation is a cycle by the preceding step,
@@ -378,7 +378,7 @@ with ordinary degrees included. Formula (3) gives
 ```math
 K_G(x)=(1-xv)K_L(x)
   +\big[x^n\beta v(1-xv)+xv(1-x^2\beta)\big]\Delta(x).
-\tag{5}
+\qquad\text{(5)}
 ```
 
 The terms of weight $\beta v$ in ordinary degrees $n$ and three have
@@ -406,7 +406,7 @@ that note. Its resolution has terms
 ```math
 ℛ_i=F_i\oplus[v,n-2]\, F_{i-1}
        \oplus[v,n-2]\,𝒦(A,\delta)_i .
-\tag{6}
+\qquad\text{(6)}
 ```
 
 Use the two mapping cones of §5 of that note, and lift modulo the regular
@@ -444,7 +444,7 @@ gives
 \\ &\qquad=(q-1)\prod_{i=1}^{k-2}(t^i-1)
  \big((qt^{k-1}-1)\beta^{n-1} \Sigma_h-𝟏_{h=0}(t^k-1)\big).
 \end{aligned}
-\tag{7}
+\qquad\text{(7)}
 ```
 
 The right side is the one-vertex edge formula of
@@ -644,7 +644,7 @@ contributions to Tor from
 H^i\left(ℙ,\ \bigwedge^j R_0\otimes\bigwedge^p\Theta\right),
 \qquad
 \text{homological degree }m-p+j-i .
-\tag{8}
+\qquad\text{(8)}
 ```
 
 Here $0\le j\le l$, $0\le p\le m$ and $0\le i\le d$.

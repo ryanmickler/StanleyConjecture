@@ -68,6 +68,10 @@ def compare(path, source, document):
     for line, _, tex in source:
         if re.search(r"\\operatorname\b", tex):
             errors.append(f"{path}:{line} GitHub rejects \\operatorname")
+        # GitHub turns a tag into a MathML mlabeledtr element. Chrome does not lay
+        # it out and shows the formula as a column one character wide.
+        if re.search(r"\\tag\b", tex):
+            errors.append(f"{path}:{line} Chrome cannot lay out \\tag, write \\qquad\\text{{(1)}}")
         # A tag-like sequence can reach the renderer intact and then be truncated.
         if re.search(r"<[A-Za-z]", tex):
             errors.append(f"{path}:{line} use spaces around < in inequalities")

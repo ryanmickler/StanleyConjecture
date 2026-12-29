@@ -146,7 +146,7 @@ Assume that $d_{P,Q}$ lies in $\Gamma$.
 $T_k(U,W)$ be the pair in which column $k$ is multiplied by $m_r$. Every $F\in\Gamma$ satisfies
 
 ```math
-\sum_{k=1}^{N}F\big(T_k(U,W)\big)=\mathrm{tr}(m_r)\,F(U,W). \tag{1}
+\sum_{k=1}^{N}F\big(T_k(U,W)\big)=\mathrm{tr}(m_r)\,F(U,W). \qquad\text{(1)}
 ```
 
 For $F=d_f$ this is the formula for the sum of the determinants in which one column is
@@ -176,7 +176,7 @@ L\big(f_1(1)\cdots f_N(N)\big)=c\,d_{P,Q}(U,W).
 By the definition of the alternation,
 
 ```math
-d_f(U,W)=\mathrm{alt}\big(f(1)\cdots f(a)\cdot f_1(1)\cdots f_N(N)\big). \tag{2}
+d_f(U,W)=\mathrm{alt}\big(f(1)\cdots f(a)\cdot f_1(1)\cdots f_N(N)\big). \qquad\text{(2)}
 ```
 
 So every function in $\Gamma$ gives a linear functional on $A$. Since $d_{P,Q}$ lies in $\Gamma$

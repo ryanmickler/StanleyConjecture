@@ -166,7 +166,7 @@ including the missing corner. Write $B:=1/\beta$. The signed
 window factor in [equations (5)–(6)](double_pieri.md#4-the-residue-sum-and-the-residual-unit)
 is
 
-$$ P_n^+=U^+\big((\pi^{-1}-1)\chi-(D^{-1}-1)\big),\qquad \chi:=B^{-m}\sum_{j=0}^m\prod_{i=0}^m\frac{1-BA_{ij}}{1-A_{ij}}\prod_{l\ne j}\frac{1-Bx_l/x_j}{1-x_l/x_j}. \tag{1} $$
+$$ P_n^+=U^+\big((\pi^{-1}-1)\chi-(D^{-1}-1)\big),\qquad \chi:=B^{-m}\sum_{j=0}^m\prod_{i=0}^m\frac{1-BA_{ij}}{1-A_{ij}}\prod_{l\ne j}\frac{1-Bx_l/x_j}{1-x_l/x_j}. \qquad\text{(1)} $$
 
 The residual unit of the lattice formula is already included in
 $P_n^+$. The physical Macdonald coefficient is the product of $P_n^+$ with the
@@ -176,11 +176,11 @@ together consisting of $2N-n^2-1$ reversed physical hooks.
 Put $W:=\prod_i(1-d_i)\prod_i(1-s_i)$, using each index in its
 own range, and define
 
-$$ H:=\frac{1-\tau}{W}\left(-D\chi+\frac{\pi(1-D)}{1-\pi}\right). \tag{2} $$
+$$ H:=\frac{1-\tau}{W}\left(-D\chi+\frac{\pi(1-D)}{1-\pi}\right). \qquad\text{(2)} $$
 
 Then with $c_+:=\binom{n+1}{2}-1$,
 
-$$ P_n^+=(-1)^{c_+}\prod_{z\text{ negative}}h_z\ H\prod_{z\in ℒ}(1-z). \tag{3} $$
+$$ P_n^+=(-1)^{c_+}\prod_{z\text{ negative}}h_z\ H\prod_{z\in ℒ}(1-z). \qquad\text{(3)} $$
 
 Indeed multiplying (2) by the last product gives
 $\prod_{i,j}(1-A_{ij})$ times $-D\pi$ times the bracket in
@@ -221,7 +221,7 @@ $$ l:=\max_{i\text{ even}}\sigma_i,\qquad h:=\min_{i\text{ odd}}\sigma_i,\qquad 
 
 **Path identity.** As a generating function in these variables,
 
-$$ H=\sum_{r\in ℤ^{2m}} 𝐱^r b^{T(r)}\tau^{E(r)}. \tag{4} $$
+$$ H=\sum_{r\in ℤ^{2m}} 𝐱^r b^{T(r)}\tau^{E(r)}. \qquad\text{(4)} $$
 
 Thus this series has a single monomial above each projected
 lattice point. This assertion concerns the rational function (2).
@@ -256,7 +256,7 @@ with $l\le z\le h$. Their sizes are $V+z$.
 
 We need the identities
 
-$$ l\le h\ \Longleftrightarrow\ a=c=0,\qquad T=V+l\ \text{ if }l\le h,\qquad T_{L}+T_{R}-T-T_{LR}=g. \tag{5} $$
+$$ l\le h\ \Longleftrightarrow\ a=c=0,\qquad T=V+l\ \text{ if }l\le h,\qquad T_{L}+T_{R}-T-T_{LR}=g. \qquad\text{(5)} $$
 
 An exact cover bounds $T_{L}$ by $V$, since edge 0 cannot be used
 and every other edge meets an even interior vertex. Likewise
@@ -294,7 +294,7 @@ $\beta=b\tau$ is the corresponding edge label. Denote the endpoint
 weights by $w_0,w_{2m+1}$ and write $T_{\rm full}$ for the
 independent maximum on the full path. The prefix recursion gives
 
-$$ F:=\sum_{p\in ℤ^{2m+2}} w^p\beta^{T_{\rm full}(p)}=\frac{(1-\beta)\prod_{i=1}^{2m}(1-\beta w_i)}{W\prod_{i=0}^{2m+1}(1-1/w_i)}. \tag{6} $$
+$$ F:=\sum_{p\in ℤ^{2m+2}} w^p\beta^{T_{\rm full}(p)}=\frac{(1-\beta)\prod_{i=1}^{2m}(1-\beta w_i)}{W\prod_{i=0}^{2m+1}(1-1/w_i)}. \qquad\text{(6)} $$
 
 In fact, given incoming $f_{i-1}$, a zero outgoing value allows
 $p_i=f_{i-1}-j$ for $j\ge0$. A positive outgoing value forces
@@ -312,7 +312,7 @@ rational identities by summing on this open range.
 
 Take the constant term in $z$ on that circle,
 
-$$ J:=[z^0]\frac{(1-\beta w_0)(1-\beta w_{2m+1})}{(1-\beta)^2} F=\frac{1}{W}\left(\frac{D}{1-\beta}-D\chi\right). \tag{7} $$
+$$ J:=[z^0]\frac{(1-\beta w_0)(1-\beta w_{2m+1})}{(1-\beta)^2} F=\frac{1}{W}\left(\frac{D}{1-\beta}-D\chi\right). \qquad\text{(7)} $$
 
 To verify the second equality, multiply the integrand before
 taking the constant term by $W$. The function is
@@ -502,7 +502,7 @@ These four alternatives correspond to including neither endpoint,
 just the left, just the right, or both. The coefficient of
 $𝐱^r$ in $J$ is the sum over integer $\delta$ of
 
-$$ \frac{\tau^{-\delta}}{(1-\beta)^2}\left(\beta^{M_{00}}-\beta^{1+M_{10}}-\beta^{1+M_{01}}+\beta^{2+M_{11}}\right). \tag{8} $$
+$$ \frac{\tau^{-\delta}}{(1-\beta)^2}\left(\beta^{M_{00}}-\beta^{1+M_{10}}-\beta^{1+M_{01}}+\beta^{2+M_{11}}\right). \qquad\text{(8)} $$
 
 By (5), $f=a+c-T-g$. There are three possibilities.
 
@@ -528,7 +528,7 @@ and multiplication by $D$ requires every even edge to occur.
 Their parameter therefore satisfies $l+1\le z\le h$, and their
 sizes are $T+1,\ldots,T+g$. Subtract this term from (7). We get
 
-$$ [𝐱^r]\frac{-D\chi}{W}=\frac{b^T\tau^e}{1-\tau}. \tag{9} $$
+$$ [𝐱^r]\frac{-D\chi}{W}=\frac{b^T\tau^e}{1-\tau}. \qquad\text{(9)} $$
 
 Finally $(1-D)/W$ counts exact covers with at least one even
 edge absent. Their parameter must be $l$. Multiplication by
@@ -785,7 +785,7 @@ sign $(-1)^{c_+}$. Each negative label outside $F$ uses its
 prefactor $h_z$ to give $h_z-1$. Let $F_+$ and $F_-$ be the
 positive and negative labels of $F$, respectively. We obtain
 
-$$ P_n^+=\sum_{F}\sum_{r_0\in\Pi_{F}} M(F,r_0)\prod_{z\notin F}(h_z-1),\qquad M(F,r_0):=\prod_{z\in F_+}h_z^{\lambda_z}\prod_{z\in F_-}h_z^{1-\lambda_z}. \tag{10} $$
+$$ P_n^+=\sum_{F}\sum_{r_0\in\Pi_{F}} M(F,r_0)\prod_{z\notin F}(h_z-1),\qquad M(F,r_0):=\prod_{z\in F_+}h_z^{\lambda_z}\prod_{z\in F_-}h_z^{1-\lambda_z}. \qquad\text{(10)} $$
 
 Every exponent in the indicated sum of hook exponent vectors
 is nonnegative. It is integral in $q,t,l_i,w_i$ because the same
