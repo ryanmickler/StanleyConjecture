@@ -222,3 +222,17 @@ The former improves the optimum and the latter violates an original
 boundary inequality. This step and the unchanged biconditional in
 `SmoothHornSupport` are pending. The latter still has its original
 published admission.
+
+### The separating puzzle
+
+Saturation is committed at `b38798a6`.
+`lake build StanleyConj.HiveCut` and `lake build StanleyConj.HiveCutPuzzle`
+passed. `Hive.Grid.variation_or_cut` and `Hive.Grid.Cut.exists_puzzle`
+have only the three standard axioms and no transitive admissions.
+The transfer relation permits a free edge in either direction and
+a marked pair from minus to plus. If every plus also reaches its
+minus, summing the witnesses and reconstructing gives slack at
+least one on all flat rhombi. Otherwise the reachable set starting
+at a separated plus gives a puzzle. Its rhombi form a nonempty
+subset of the marked pattern. Next apply this to the least feasible
+quadratic perturbation.
