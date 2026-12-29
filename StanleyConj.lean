@@ -177,6 +177,8 @@ import StanleyConj.UnionBallot
 import StanleyConj.ComplexEuler
 import StanleyConj.UnionBallotEuler
 import StanleyConj.UnionBallotEquations
+import StanleyConj.CompactSupportEuler
+import StanleyConj.UnionBallotComparison
 import StanleyConj.UnionHorizontalCone
 import StanleyConj.UnionHorizontalCycles
 import StanleyConj.UnionHorizontalFlags

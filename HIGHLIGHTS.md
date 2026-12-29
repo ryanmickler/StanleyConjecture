@@ -1054,7 +1054,9 @@ proves that the Euler integral of the full complex ballot locus equals
 the number of its torus-fixed flags. Lean integrates the polynomial
 charts one complex coordinate at a time. The [comparison with compactly
 supported cohomology](notes/skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
-uses constructible pushforward and is given on paper.
+is proved in [UnionBallotComparison](StanleyConj/UnionBallotComparison.lean)
+using two admitted results from Joyce. Lean computes the cohomological
+value on each pivot chart using rational singular cochains.
 
 For $|\lambda|=|\mu|+|\nu|$,
 [`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
@@ -1224,9 +1226,10 @@ any change made in the Lean statement.
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman and Belkale listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 | [Jack Stanley sums](#jack-stanley-sums), and the numerical theorem of King, Tollu and Toumazet as a consequence of the statement of Geometric KTT | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 | The [Horn criterion, saturation, stretching at multiplicity one and the factorization of King, Tollu and Toumazet](#hives-and-the-horn-inequalities) | none |
+| Comparison of the ballot Euler integral with compactly supported cohomology | Joyce, [arXiv:math/0403305v7](https://arxiv.org/pdf/math/0403305v7#page=6), Proposition 3.6(i),(v) and Theorem 3.8 |
 | Dołęga's Conjecture 1.2 on [Macdonald cumulants](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 
-The library has 10 admitted declarations. Nine are external results. The other is the theorem on
+The library has 12 admitted declarations. Eleven are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
 our notes.
 

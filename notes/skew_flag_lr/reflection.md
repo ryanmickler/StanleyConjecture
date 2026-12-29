@@ -475,15 +475,49 @@ Definition 3.5 uses compactly supported cohomology. Proposition 3.6
 gives additivity and the value on affine space. Definition 3.7,
 equations (2) and (3), gives integration of constructible functions
 and pushforward. Theorem 3.8 says that these pushforwards preserve
-constructibility and compose. Apply it to successive coordinate
-projections of the complex affine space of a chart, starting with
-its algebraic indicator extended by zero. A constructible subset of
-the complex line is finite or cofinite, so every one-dimensional
-pushforward uses exactly the line formula. Composition computes the
-pushforward to a point. Finite additivity gives the comparison for
-the entire locus. Lean does not prove this general pushforward theorem
-or construct cohomology groups. Its line formula is totalized outside
-the constructible case. No comparison theorem is postulated in Lean.
+constructibility and compose. Lean uses two cited admissions in
+[UnionBallotComparison](../../StanleyConj/UnionBallotComparison.lean).
+`ComplexEuler.joyce_0403305v7_prop_3_6_line` gives additivity for
+a finite closed subset and its complement in the complex line, whose
+Euler characteristic is one. `ComplexEuler.joyce_0403305v7_thm_3_8_coordinate`
+gives constructibility of the fibre weights and composition for a
+coordinate projection from an affine algebraic set to the line followed
+by the map to a point. Both statements use the analytic topology.
+The second input uses the characterization of constructible subsets
+of a line as finite or cofinite.
+
+[CompactSupportEuler](../../StanleyConj/CompactSupportEuler.lean) defines
+a rational singular cochain by its values on continuous simplices.
+It must vanish on every simplex disjoint from a single compact set
+depending on the cochain. See Hatcher,
+[Algebraic Topology (2002), §3.3, p. 243](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=252).
+Lean constructs the alternating coboundary and proves it squares to
+zero. `CompactSupportEuler.euler` sums the signed dimensions of cycles
+modulo boundaries. We only use it on spaces of finite cohomological type.
+No general finiteness theorem is formalized. On a finite discrete space
+all simplices are constant. The differentials alternate between zero
+and the identity in these coordinates, giving `CompactSupportEuler.euler_finite`.
+
+`ComplexEuler.weighted_line` groups the deviations by level.
+The generic level contributes its weight times one minus the number
+of exceptional points, and every other level contributes its weight
+times its cardinality. Fix the coordinates outside the remaining list
+to obtain an affine algebraic slice. Its fibre at the next coordinate
+is the slice for the shorter list. The terminal slice is empty or a
+point. This proves `ComplexEuler.chi_eq_euler_of_pushforward` for any
+complete order without repetitions, with both inputs explicit.
+`ComplexEuler.chi_eq_euler` applies the cited results.
+
+In the namespace `UnionCorr.Horizontal.Ballot`,
+`compactSupportChi` sums the cohomological values over the finite
+pivot stratification, following Joyce’s Definition 3.7.
+`chiC_eq_compactSupportChi` applies the comparison to the polynomial
+charts. Thus `compactSupportChi_eq_card_fixed` counts the fixed flags
+for every stage bound, and `lrCoeff_eq_compactSupportChi` identifies
+the value with the Schur coefficient when the bound covers the lengths
+of the outer diagram and content. These three results use both cited
+admissions. There is no separate comparison to the cohomology of a
+glued flag scheme in Lean.
 
 ### Localization
 
