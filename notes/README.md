@@ -55,6 +55,10 @@ await Lean formalization.
 normal cone over the flag fibre, gives a recovery criterion by minors
 and treats vertical strips and hooks. A disconnected ballot locus
 precludes a single open projection in general.
+[Horizontal pushforwards](skew_flag_lr/flag_pushforward.md) give a
+written geometric proof of the LR formula for the union multidegree
+using the double cover of the plane, endpoint cycles and localization.
+The note computes the normal-cone correction in three examples.
 
 ## Hives and puzzles
 

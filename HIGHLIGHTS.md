@@ -1055,8 +1055,12 @@ of the cone multidegree. The [general flag incidence](notes/skew_flag_lr/flag_in
 recovers flags from tangent directions for separate corners. For
 $(211,211;3221)$ the ballot locus is disconnected despite the irreducible
 cone, so a single open projection cannot suffice in general.
-These written proofs are independent of Jack
-specialization and the Lean hive proofs below.
+A second [geometric proof of the union formula](notes/skew_flag_lr/flag_pushforward.md)
+realizes a horizontal strip on the double cover of the plane.
+Composing these correspondences and forgetting the second input
+keeps contributions from directions where flag recovery fails.
+These written proofs are independent of Jack specialization and
+the Lean hive proofs below.
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
 linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient

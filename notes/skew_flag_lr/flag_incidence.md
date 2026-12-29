@@ -366,7 +366,8 @@ These tests check the combinatorics, not formal smoothness or the
 normal-cone argument. The new results are written proofs without Lean
 formalizations.
 
-The remaining problem is to compute the normalized class of the
-whole cone directly from the incidence, with control of the part
-where the minors vanish. Disconnectedness in §1 shows why a single
-open projection cannot be the general solution.
+The [horizontal pushforward proof](flag_pushforward.md) computes
+the normalized class by forgetting the second input before localization.
+It separates the bad part of the expected-dimensional normal cycle
+by saturation. Disconnectedness in §1 shows why a single open
+projection cannot be the general solution.
