@@ -881,3 +881,17 @@ MacdonaldFlow.macPair_eq_flowPairing
   kind: theorem
   axioms: Classical.choice, Quot.sound, propext
   sorry below: none
+Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity
+  kind: statement (a proposition, not a proof)
+Dolega.Moving.disjointComparisonAll_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext
+  sorry below: none
+Dolega.Moving.endpointGradings_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (1): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat
+Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds
+  kind: theorem
+  axioms: Classical.choice, Quot.sound, propext, sorryAx
+  sorry below (2): UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat, UnionCorr.haiman2001_theorem_2_monomial_fibre
