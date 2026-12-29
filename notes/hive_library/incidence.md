@@ -1,8 +1,10 @@
 # Integral hive increments from cuts
 
-A rational hive with integral boundary admits an integer hive on the same
-boundary. All four steps below have Lean proofs. The [rational Horn
-argument](horn.md) uses the same incidence equations.
+If a rational hive has an integral boundary, there is an integer hive with
+the same boundary. For partitions this is the saturation theorem of Knutson
+and Tao. The Lean proof follows the four steps below and uses no admitted
+result. The [main note](hives_and_puzzles.md) gives the definitions. The
+[rational Horn argument](horn.md) uses the same incidence equations.
 
 We use the triangular grid of `StanleyConj.TriGridDefs` and the zero
 extension and normalization of `Hive.HasBoundary`. The starting point
@@ -101,7 +103,7 @@ equals its value at the head of $e$. Summing over $S$ gives
 $$x_e = \sum_{v \in S} y_v.$$
 
 This is `Hive.exists_cut_of_injective_incidence` in
-`StanleyConj.HiveIncidence` at `a2a4a5c0`.
+[`HiveIncidence.lean`](../../StanleyConj/HiveIncidence.lean).
 By `Hive.integral_of_injective_incidence`, any rational solution
 with integral right-hand side has integral coordinates. The restored
 diagonals and the normalized heights are then integral as well.

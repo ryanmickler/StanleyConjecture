@@ -294,7 +294,7 @@ standard, so its leading coefficient is $u$.
   prove the lift in [§3](interval_rule.md#3-why-a-sum-gives-intersections-of-flags)
   and the inclusion after [specialization to the monomial point](../../../StanleyConj/HoneycombLimit.lean).
   This completes the split rule. Both product identities use the
-  [five existing published inputs](../../progress/arm_leg_counts.md#transitive-admissions)
+  [three published inputs](../../progress/arm_leg_counts.md#transitive-admissions)
   of the smoothness argument. There are no new admissions.
 
 ## Calculation

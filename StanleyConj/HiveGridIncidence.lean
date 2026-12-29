@@ -4,8 +4,8 @@ import StanleyConj.HiveIncidence
 /-!
 # The incidence matrix after deleting flat diagonals
 
-In §§2–3 of `notes/inprogress/hive_library/incidence.md` (7cf1bf54) a
-matched pair has one equation per pair of opposite sides. We give
+In §§2–3 of `notes/hive_library/incidence.md` a matched pair
+has one equation per pair of opposite sides. We give
 the two equations separate nodes. The difference at the first node
 is the rhombus slack and the difference at the second is its negative.
 -/

@@ -3,7 +3,7 @@ import StanleyConj.HiveLR
 import Mathlib.Tactic
 
 /-!
-# Flatspaces of Knutson–Tao hives and Buch's Proposition 1
+# Flatspaces of Knutson–Tao hives
 
 This module formalizes the flatspace geometry of rational Knutson–Tao hives on `TriGrid.Tri n`,
 following Anders Buch's exposition of Knutson–Tao saturation:
@@ -21,8 +21,9 @@ following Anders Buch's exposition of Knutson–Tao saturation:
 * `Hive.SmallFlatspaces`: every unit triangle of `Tri n` belongs to at most one flat rhombus.
 * `Hive.hive_le_affine_up`, `Hive.hive_le_affine_down`: global concavity of hives relative to any
   unit triangle's affine plane.
-* `Hive.smallFlatspaces_of_no_increasable` (Buch Proposition 1): any rational hive with regular
-  boundary and no increasable subset has `SmallFlatspaces`.
+
+Buch's Proposition 1, that a rational hive with regular boundary and no increasable subset has
+`SmallFlatspaces`, is `Hive.smallFlatspaces_of_no_increasable` in `StanleyConj/HiveBuchProp1.lean`.
 -/
 
 noncomputable section
@@ -137,7 +138,7 @@ theorem hasBoundary_quadHive (n : ℕ) :
 /-! ### Regular boundaries, increasable subsets, and small flatspaces -/
 
 /-- A height function `h : Vtx → ℚ` has a regular boundary on `Tri n` if its increments along each
-of the three boundary edges are strictly decreasing (Buch `arXiv:math/9810180`, §1). -/
+of the three boundary edges are strictly decreasing (Buch `arXiv:math/9810180`, §2, p. 5). -/
 def IsRegularBdry (n : ℕ) (h : Vtx → ℚ) : Prop :=
   (∀ i : ℤ, 0 < i → i < n → h (0, i + 1) - h (0, i) < h (0, i) - h (0, i - 1)) ∧
   (∀ j : ℤ, 0 < j → j < n → h (j + 1, n) - h (j, n) < h (j, n) - h (j - 1, n)) ∧

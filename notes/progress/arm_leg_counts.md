@@ -294,21 +294,19 @@ and the Schur expansion of the change of scalar product.
 ## Transitive admissions
 
 The product and geometric comparison theorems use the [smoothness and product theorem](smoothness_clifford.md).
-The five published inputs below are inherited. This work adds no admissions.
+The three published inputs below are inherited. This work adds no admissions.
 
 - [Haiman v2, Theorem 1 and §5.1](https://arxiv.org/pdf/math/0010246v2#page=57) gives flatness on the ordered chart.
   The admitted declaration is `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`.
 - [Haiman v2, Theorem 2 and §3.9, (53), (55)–(56)](https://arxiv.org/pdf/math/0010246v2#page=22) gives the monomial fibre character.
   The admitted declaration is `UnionCorr.haiman2001_theorem_2_monomial_fibre`.
-- [Fulton v3, (10), Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) characterizes Schur positivity by the Horn inequalities.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`.
 - [Belkale v1, Definition 2.4, (2.2) and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) gives the sections, the incidence test and diagonal evaluations. The matrix formulation uses [Fulton v3, (21)–(23) and Proposition 3](https://arxiv.org/pdf/math/9908012v3#page=16) for the Schur multiplicity.
   The admitted declaration is `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`.
-- [Knutson, Tao and Woodward v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) proves preservation of multiplicity one under positive stretching.
-  The admitted declaration is `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`.
 
 The [classical LR proofs](enumerative_combinatorics.md) now supply
 Gutschwager's conjugation identity and row-union bound without admissions.
+The [hive and puzzle proofs](../hive_library/hives_and_puzzles.md) supply the Horn
+criterion and the theorem that stretching preserves multiplicity one.
 
 ## Earlier canonical count verification and current scope
 

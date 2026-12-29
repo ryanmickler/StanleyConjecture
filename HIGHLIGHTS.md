@@ -12,7 +12,9 @@ The main results are
 * [Stanley's Conjecture 8.5](#stanleys-conjecture-85): a Jack coefficient with Schur coefficient one
   is a product of hooks, and an explicit rule gives the hooks;
 * [Geometric KTT](#geometric-ktt): the tangent cone that determines a coefficient is the product of
-  two smaller ones when an essential Horn inequality is an equality.
+  two smaller ones when an essential Horn inequality is an equality;
+* [Dołęga's conjecture on Macdonald cumulants](#schur-positivity-of-macdonald-cumulants): their Schur
+  coefficients are polynomials in $q$ and $t$ with nonnegative integer coefficients.
 
 **Reading the status**
 
@@ -348,6 +350,23 @@ shows that the last Betti number of the resolution above is one. It uses Haiman'
 the results leading to it ([proof note](notes/grojnowski_union/gorenstein.md)). The theorem says
 nothing about the tangent cone.
 
+**The union correspondence is a linear section of a Grassmannian.** Fix an output ideal $I$ of
+colength $N=a+b$ with $a,b>0$, and let $R=ℂ[x,y]/I$. A point of $𝔏$ above $I$ gives two quotient
+algebras of $R$, of dimensions $a$ and $b$, but not every two such algebras come from a point of
+$𝔏$. Take any two quotients of $R$ as a vector space, given by matrices $P$ and $Q$ with $a$ and
+$b$ rows. Let $\Gamma$ be the span of the functions
+$`d_f(U,W)=\det[\,m_fU\mid W\,]`$ for $f\in R$, where $m_f$ is multiplication by $f$ and $U$ and $W$
+are matrices with $a$ and $b$ columns. Then $\Gamma$ has dimension $\binom{N}{a}$, and
+
+```math
+(P,Q)\text{ comes from a point of }𝔏\quad\Longleftrightarrow\quad\det(PU)\,\det(QW)\in\Gamma .
+```
+
+Lean proves this for families over any local $ℂ$-algebra, including algebras with nilpotent elements
+([`UnionCorr.Plucker.GrassmannianLinearSection_holds`](StanleyConj/UnionPluckerTheorem.lean)). It
+uses the same results of Haiman as the Gorenstein theorem. The
+[note](notes/grojnowski_union/grassmannian_section.md) gives the proof and two examples.
+
 ## Geometric KTT
 
 **Proved, up to seven cited results.** King, Tollu and Toumazet (KTT) proved that some
@@ -411,9 +430,8 @@ equivariant coefficient of $B$ at one point. This has the shape that
 [windowing](#how-the-geometry-was-found) predicts when $T$ is a window of $B$. The theorem does not
 identify the factors with hooks of $T$.
 
-Lean proves the [Littlewood–Richardson factorization](StanleyConj/GenKTT.lean) itself
-without admissions by [splitting an integer hive](StanleyConj/HiveKTT.lean) along the
-unique puzzle of the essential Horn triple.
+The theorem of King, Tollu and Toumazet, which gives $c_{T}=c_{A}c_{B}$, is
+[proved in Lean](#hives-and-the-horn-inequalities) with no admitted result.
 
 **The proof** moves the chosen rows away from the remaining ones along a Hamiltonian vector field
 that preserves $𝔏$, and compares the singularity at $I_{T}$ with the one at a pair of separated
@@ -584,15 +602,14 @@ coordinate, not only over monomial points. The
 [proof note](notes/stanley_8_5/smoothness_and_8_5.md) gives the details and a
 [guide to the Lean proof](notes/stanley_8_5/smoothness_and_8_5.md#reading-the-lean-proof).
 
-The three admissions are the two theorems of Haiman behind Claim K and Belkale's
-result on flag sections. Lean proves the other two steps in the table by
-[hives and puzzles](notes/hive_library/horn.md).
+Besides the two theorems of Haiman behind Claim K, the proof uses three published results. Lean
+[proves two of them](#hives-and-the-horn-inequalities) and admits the one of Belkale.
 
-| Published result | Use |
-| --- | --- |
-| [Fulton, v3, Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) | The [Horn criterion](StanleyConj/SmoothHornSupport.lean) for $c_{T}>0$ |
-| [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) that detect transversality |
-| [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) the three partitions by the same factor preserves $c_{T}=1$ |
+| Published result | Use | In Lean |
+| --- | --- | --- |
+| [Fulton, v3, Theorems 11–12 and (18)](https://arxiv.org/pdf/math/9908012v3#page=14) | The [Horn criterion](StanleyConj/SmoothHornSupport.lean) for $c_{T}>0$ | proved |
+| [Belkale, v1, Definition 2.4 and §3.5](https://arxiv.org/pdf/math/0511664v1#page=6) | The [flag sections](StanleyConj/SmoothHornSections.lean) that detect transversality | admitted |
+| [Knutson, Tao and Woodward, v2, §6.1](https://arxiv.org/pdf/math/0107011v2#page=26) | [Stretching](StanleyConj/SmoothHornDilation.lean) the three partitions by the same factor preserves $c_{T}=1$ | proved |
 
 ### The canonical Stanley diagram
 
@@ -909,20 +926,23 @@ coefficients (`ShiftedJack.alexandersson_feray_1912_05203v1_prop_2_integer_stren
 conjecture that the coefficients are nonnegative is open. The
 [proof](StanleyConj/ShiftedJackCharacters.lean) uses Ben Dali's theorem on Jack characters
 ([arXiv:2402.14668v2, Corollary 3.6](https://arxiv.org/pdf/2402.14668v2#page=14)). A
-[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows that $`G^\#`$ is an integer Laurent
-polynomial. It uses Lassalle's shift theorem, which
-[Lean proves](StanleyConj/ShiftedJackLassalleProof.lean), and a cited theorem of Naqvi, Sahi and
-Sergel. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and
-Féray's rational polynomiality.
+[second proof](StanleyConj/ShiftedJackInterpolation.lean) shows, with no admitted result, that
+$`G^\#`$ is an integer Laurent polynomial in $\alpha$. It uses
+[Lassalle's shift theorem](StanleyConj/ShiftedJackLassalleProof.lean) and a
+[theorem of Naqvi, Sahi and Sergel](notes/shifted_jack/bar_monomials_and_molev.md#1-the-bar-monomial-theorem),
+and Lean proves both. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from
+Alexandersson and Féray's rational polynomiality.
 
-**The shifted strong Stanley conjecture: proved, up to four cited results.** Conjecture 4.1 of
+**The shifted strong Stanley conjecture: proved, up to three cited results.** Conjecture 4.1 of
 Alexandersson and Mickler ([arXiv:2309.13870v3, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23))
 concerns the triples for which the coefficient of the monic shifted functions at $\alpha=1$ is one.
 It says that $`G^\#`$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
 $|\mu|+|\nu|$ lower hooks ([Lean theorem](StanleyConj/ShiftedStrongStanley.lean)). The proof shows
-that $d$ is 0 or 1. If $d=0$, this is Conjecture 8.5. If $d=1$, the three partitions have a unique
-common removable box, and deleting it gives a triple with $c_{T}=1$. The
-[proof note](notes/shifted_jack/shifted_strong_stanley.md) gives the details.
+that $d$ is 0 or 1, using a rule of Molev for these coefficients that
+[Lean also proves](notes/shifted_jack/bar_monomials_and_molev.md#2-molevs-rule). If $d=0$, this is
+Conjecture 8.5. If $d=1$, the three partitions have a unique common removable box, and deleting it
+gives a triple with $c_{T}=1$. The [proof note](notes/shifted_jack/shifted_strong_stanley.md) gives
+the details.
 
 ### Jack and Macdonald polynomials
 
@@ -960,6 +980,34 @@ duality (Corollary 3.5).
   weight $-1$ whose value is the Jack pairing $8\alpha^4(\alpha+1)(\alpha+2)$ of $((2),(2);(2,2))$.
   This triple also has diagrams of weight zero with that value, as Conjecture 8.5 requires.
 
+### Schur positivity of Macdonald cumulants
+
+**Proved, up to cited results.** For partitions $\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be
+the rowwise sum of the $\lambda^i$ with $i\in B$. Write $\widetilde H_\lambda$ for the modified
+Macdonald functions. Dołęga
+([arXiv:1707.02656v2](https://arxiv.org/pdf/1707.02656v2#page=4), Conjecture 1.2, p. 4) conjectured that
+the Schur coefficients of
+
+```math
+\frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\widetilde H_{\lambda^B}
+```
+
+lie in $ℕ[q,t]$, where $\pi$ runs over the set partitions of the indices. For two partitions the sum is
+$\widetilde H_{\mu+\nu}-\widetilde H_\mu\widetilde H_\nu$, and two single boxes give $s_{11}$.
+
+A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives a proof by way of LLT
+polynomials. Our [note](notes/macdonald_cumulants/schur_positivity.md) proves it geometrically. Move the
+diagram of each $\lambda^i$ horizontally by a parameter $u_i$, with $u_1=0$. For each set partition the
+isospectral Hilbert schemes of the blocks give an algebra over $ℂ[u_2,\ldots,u_r]$. These algebras form
+the complex of Hu's preprint, which is exact below its last degree. Its last cohomology is a
+bigraded representation of the symmetric group, and the sum above is its character.
+
+Lean proves the conjecture for every $r$, following the note
+([`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`](StanleyConj/DolegaEndpointsFinal.lean)).
+The proof uses Haiman's theorems on the flatness of the isospectral Hilbert schemes and on their fibres
+at monomial ideals. The theorem does not imply Ben Dali and D'Adderio's conjecture, which concerns the
+basis of Macdonald polynomials.
+
 ### Classical Littlewood–Richardson coefficients
 
 **Proved.** The library writes symmetric functions as polynomials in the power sums, and
@@ -972,6 +1020,33 @@ symmetric functions and their Hall scalar products. Lean then proves
 [the symmetry under transposing all three partitions](StanleyConj/SchurLittlewoodRichardson.lean#L55)
 and the [inequality of Gutschwager](StanleyConj/SmoothHornInduction.lean) used in the proof
 of (S).
+
+### Hives and the Horn inequalities
+
+**Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
+linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient
+$c^\lambda_{\mu\nu}$ is the number of integer hives whose boundary is given by $\mu$, $\nu$ and $\lambda$
+([`Hive.lrCoeff_eq_card_intHive`](StanleyConj/HiveLR.lean)). From this count, and from the puzzles of
+Knutson, Tao and Woodward, Lean proves four published theorems.
+
+* **The Horn criterion** ([Fulton, v3](https://arxiv.org/pdf/math/9908012v3#page=14), Theorems 11 and
+  12). If $|\lambda|=|\mu|+|\nu|$, then $c^\lambda_{\mu\nu}>0$ if and only if the Horn inequalities hold
+  ([`fulton2000_thm_11_12_horn`](StanleyConj/SmoothHornSupport.lean)).
+* **Saturation** (Knutson and Tao). If the coefficient of $p\mu$, $p\nu$, $p\lambda$ is positive for some
+  $p\ge 1$, then $c^\lambda_{\mu\nu}>0$
+  ([`Hive.lrCoeff_pos_of_stretch_pos`](StanleyConj/HiveSaturation.lean)).
+* **Fulton's conjecture** ([Knutson, Tao and Woodward, v2](https://arxiv.org/pdf/math/0107011v2#page=26),
+  §6.1). If $c^\lambda_{\mu\nu}=1$, then the coefficient of $p\mu$, $p\nu$, $p\lambda$ is 1 for every
+  $p\ge 1$ ([`knutson_tao_woodward2004_sec_6_1_stretch`](StanleyConj/SmoothHornDilation.lean)).
+* **Factorization** ([King, Tollu and Toumazet](https://doi.org/10.1016/j.jcta.2008.06.005), Theorem
+  1.4). If $c^\lambda_{\mu\nu}>0$ and an essential Horn inequality is an equality, then
+  $c^\lambda_{\mu\nu}$ is the product of the coefficients of the two smaller triples
+  ([`king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`](StanleyConj/GenKTT.lean)).
+
+The proof of [Conjecture 8.5](#stanleys-conjecture-85) uses the Horn criterion and Fulton's conjecture.
+[Geometric KTT](#geometric-ktt) uses these and the factorization. The
+[note on hives and puzzles](notes/hive_library/hives_and_puzzles.md) gives the definitions and the
+proofs.
 
 ## Geometric symmetries
 
@@ -1092,14 +1167,16 @@ any change made in the Lean statement.
 | Conjecture 8.3, Ben Dali–D'Adderio and the integral expansion for every hook input, and the geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8 |
 | The equivariant expansion for every hook input | the three above and the result of Belkale listed below for Conjecture 8.5 |
 | Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
-| Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. |
-| The shifted Conjecture 4.1 | the three for Conjecture 8.5 and Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1 |
-| Laurent integrality of shifted Jack coefficients, by interpolation | Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
+| Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5 |
+| The shifted Conjecture 4.1 | the three above |
+| Laurent integrality of shifted Jack coefficients, by interpolation | none |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
-| Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
-| [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the three results listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
+| Gorensteinness of the union correspondence, and the theorem that it is a linear section of a Grassmannian | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
+| [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman and Belkale listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
+| The [Horn criterion, saturation, stretching at multiplicity one and the factorization of King, Tollu and Toumazet](#hives-and-the-horn-inequalities) | none |
+| Dołęga's Conjecture 1.2 on [Macdonald cumulants](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 
-The library has 12 admitted declarations. Eleven are external results. The other is the theorem on
+The library has 10 admitted declarations. Nine are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
 our notes.
 

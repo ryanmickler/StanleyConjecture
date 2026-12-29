@@ -13,7 +13,7 @@ Littlewood–Richardson coefficient. This includes
   (`mixedDifference_hook_of_card_components_le_four`);
 * every `ν, λ` when `r ≤ 1` or `l ≤ 1` (`mixedDifference_hook_of_arm_or_leg_le_one`), in
   particular the whole L family `(2, 1^k)` (`mixedDifference_L_family`, `bdd_L_family`), where the
-  earlier proof used the five cited inputs of Conjecture 8.5 at Littlewood–Richardson coefficient
+  earlier proof uses the three cited inputs of Conjecture 8.5 at Littlewood–Richardson coefficient
   one.
 
 The number of components minus one is `a + b`, where `a + l + 1` is the number of rows and

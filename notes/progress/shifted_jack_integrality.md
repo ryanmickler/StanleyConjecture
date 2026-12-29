@@ -21,7 +21,7 @@ normalization of [Alexandersson–Féray, v1, §4, (4)–(5)](https://arxiv.org/
 | --- | --- | --- |
 | `SymFun.jackJ_powerSumCoeff_integral` | Every ordinary Jack power-sum coefficient is an integer polynomial. | None |
 | `ShiftedJack.pairing_of_expansion` | Any finite product expansion gives the same norm-cleared coefficient. | None |
-| `ShiftedJack.pairing_laurent_by_interpolation` | Every triple, including empty inputs | Naqvi–Sahi–Sergel |
+| `ShiftedJack.pairing_laurent_by_interpolation` | Every triple, including empty inputs | None |
 | `ShiftedJack.pairing_laurent_by_characters` | Every triple, including empty inputs | Ben Dali |
 | `ShiftedJack.shiftedJ_mul` and `ShiftedJack.shiftedJ_mul_by_characters` | The actual finite product expansion, independently by each method | None (`shiftedJ_mul`); Ben Dali (`shiftedJ_mul_by_characters`) |
 | `ShiftedJack.pairing_eq_jackPair` | Top degree gives the ordinary pairing. | None |
@@ -38,21 +38,26 @@ as an explicit hypothesis.
 
 ## Admissions and checks
 
-Two direct admissions remain in [ShiftedJackCited.lean](../../StanleyConj/ShiftedJackCited.lean).
-Both are external published results.
+One direct admission remains in [ShiftedJackCited.lean](../../StanleyConj/ShiftedJackCited.lean).
+It is an external published result.
 
-* `ShiftedJack.naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials` gives
-  the monomial coefficients and symmetric interpolation characterization.
 * `ShiftedJack.ben_dali_2402_14668v2_cor_3_6_character_integrality` gives
   integer character products and the size bound.
 
-The third result in that file,
-`ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part`, gives the
-finite-variable shift with prescribed leading term. It was admitted until
-27 December 2026 and is now proved in
-[ShiftedJackLassalleProof.lean](../../StanleyConj/ShiftedJackLassalleProof.lean).
-The [proof note](../shifted_jack/shifted_strong_stanley.md) outlines the
-argument.
+The two inputs of the interpolation proof in that file were admitted at first
+and are now proved. `ShiftedJack.pairing_laurent_by_interpolation` therefore
+has no admissions.
+
+* `ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part` gives the
+  finite-variable shift with prescribed leading term. It was admitted until
+  27 December 2026. The proof is in
+  [ShiftedJackLassalleProof.lean](../../StanleyConj/ShiftedJackLassalleProof.lean),
+  and the [proof note](../shifted_jack/shifted_strong_stanley.md) outlines it.
+* `ShiftedJack.naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials` gives the
+  monomial coefficients of the operator `Ξ` and its characterization on
+  symmetric polynomials. It was admitted until 28 December 2026. The proof is in
+  [ShiftedJackNSSProof.lean](../../StanleyConj/ShiftedJackNSSProof.lean), with
+  an [outline](../shifted_jack/bar_monomials_and_molev.md#1-the-bar-monomial-theorem).
 
 The implication proofs `ShiftedJack.pairing_laurent_of_interpolation` and
 `ShiftedJack.pairing_laurent_of_character_products` take those inputs in
@@ -77,6 +82,5 @@ The larger research note and exploratory checks are excluded from this PR.
 ## Next step
 
 The general positivity assertion of Alexandersson–Féray is still open.
-The two results still admitted in `ShiftedJackCited.lean` concern the
-coefficient ring of the bar operator (Naqvi–Sahi–Sergel) and the integer
-structure coefficients of unscaled characters (Ben Dali).
+The one result still admitted in `ShiftedJackCited.lean`, due to Ben Dali,
+concerns the integer structure coefficients of unscaled characters.

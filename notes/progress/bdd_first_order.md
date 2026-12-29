@@ -37,7 +37,8 @@ snapshot. `scripts/audit.sh`, `tools/check_layers.sh` and
 `#print axioms` and `#sorry_deps` confirmed the table and the
 existing [proof status](../hook_family/examples.md#proof-status-and-reading-order).
 The higher-multiplicity BDD theorem uses no admissions. The full
-hook proof uses [five external inputs](bdd_hook21.md#proof-dependencies-and-checks).
+hook proof used five external inputs, of which
+[three remain](bdd_hook21.md#proof-dependencies-and-checks).
 The independent Jack theorem uses [five admissions, two external
 results and three with local arguments](../hook_family/examples.md#published-inputs-of-the-independent-jack-proof).
 No hypotheses, admissions or imports changed.

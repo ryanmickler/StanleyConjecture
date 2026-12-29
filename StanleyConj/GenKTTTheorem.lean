@@ -118,7 +118,7 @@ the proof adds none. The isomorphism in (c) need not be the one in (b). The
 Littlewood–Richardson coefficients of `T`, `A` and `B` may be larger than one, and `A` or `B`
 may be empty.
 
-The proof depends on ten published results that are admitted in Lean. The section "The cited
+The proof depends on seven published results that are admitted in Lean. The section "The cited
 results" of `notes/geometric_ktt/geometric_ktt.md` lists them. -/
 theorem kttStatement_holds : KTTStatement :=
   kttStatement_iff_twisted.mpr kttTwistedEquivariance_holds

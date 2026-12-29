@@ -5,7 +5,7 @@ import StanleyConj.HiveFarkas
 /-!
 # Maximizing corners in a rational hive fiber
 
-Sections 1 and 3 of `notes/inprogress/hive_library/incidence.md` at 7cf1bf54.
+This is the corner argument in §§1 and 3 of `notes/hive_library/incidence.md`.
 Two axis-aligned rectangles bound each interior height by boundary values.
 Maximize total height and break ties lexicographically, then perturb the
 corner in both directions to prove that the flat equations determine it.

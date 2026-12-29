@@ -8,13 +8,16 @@ the problem to an ordinary multiplicity-one triple. The main geometric
 step is to prescribe all hooks affected by the deletion in a single
 ordinary diagram.
 
-The proof has [six cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
-The Schur classification uses only Molev. The Jack deletion identity
-uses Lassalle's theorem on the shift, which Lean proves in
-[ShiftedJackLassalleProof](../../StanleyConj/ShiftedJackLassalleProof.lean),
-and has no admitted inputs. The simultaneous prescription uses the five
-published inputs of the ordinary proof. We give the mathematical
-argument below, with links to the individual formalizations.
+The proof has [three cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
+They are those of the ordinary proof, and only the simultaneous
+prescription of hooks uses them. The Schur classification uses Molev's
+double Littlewood–Richardson rule. The Jack deletion identity uses
+Lassalle's theorem on the shift. Lean proves both,
+[Molev's rule](bar_monomials_and_molev.md#2-molevs-rule) in
+[ShiftedMolevRule](../../StanleyConj/ShiftedMolevRule.lean) and Lassalle's
+theorem in [ShiftedJackLassalleProof](../../StanleyConj/ShiftedJackLassalleProof.lean).
+We give the mathematical argument below, with links to the individual
+formalizations.
 
 ## 1. Normalization
 
@@ -219,7 +222,12 @@ C(T)=[s_\gamma]\,s_\eta s_\beta.
 ```
 
 [ShiftedTableau](../../StanleyConj/ShiftedTableau.lean) proves the bar moves.
-[ShiftedMolev](../../StanleyConj/ShiftedMolev.lean) proves finiteness,
+[ShiftedMolevProof](../../StanleyConj/ShiftedMolevProof.lean) and
+[ShiftedMolevRule](../../StanleyConj/ShiftedMolevRule.lean) prove the two
+consequences of Molev's rule used here, the symmetry in the two inputs and
+the value in top degree. The
+[outline of this proof](bar_monomials_and_molev.md#2-molevs-rule) is in a
+separate note. [ShiftedMolev](../../StanleyConj/ShiftedMolev.lean) proves finiteness,
 positivity of each specialized factor and uniqueness of the corner.
 [ShiftedSchurCut](../../StanleyConj/ShiftedSchurCut.lean) proves the bijection
 and the equivalence in §1. Lean uses zero-based labels and coordinates.
@@ -234,7 +242,7 @@ upper hooks in row $i$ and the lower hooks in column $j$, always omitting
 $b$. Define $B(\sigma)$ by exchanging upper and lower. We claim
 
 ```math
-G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \tag{1}
+G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \qquad\text{(1)}
 ```
 
 The identity has no multiplicity hypothesis. If $\nu$ is not
@@ -404,7 +412,7 @@ give $n_{L}=\dim W_u$. The [canonical counts theorem](../../StanleyConj/SmoothAr
 allows **any** assignment with those counts. Here and throughout
 we count the hooks in the integral pairing. This includes the flip
 of the output state in the library's diagram convention. The ordinary
-results and their five published inputs are listed in the
+results and their three published inputs are listed in the
 [smoothness handoff](../progress/smoothness_clifford.md#remaining-admissions).
 
 **Incidence at first order.** Write $I_\sigma$ for the monomial ideal

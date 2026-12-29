@@ -138,7 +138,7 @@ $V_T$, as explained in
 This gives
 
 ```math
-G_{T}=(-1)^N q^{a(\mu)+a(\nu)}t^{b(\lambda)} K_{V_{T}}(\mathrm{TC}_{T}). \tag{1}
+G_{T}=(-1)^N q^{a(\mu)+a(\nu)}t^{b(\lambda)} K_{V_{T}}(\mathrm{TC}_{T}). \qquad\text{(1)}
 ```
 
 Lean proves (1) as
@@ -195,7 +195,7 @@ $\mu$, combined with the coefficients of that expansion as in
 **cleared flow numerator**, is
 
 ```math
-𝒩_s(T):=\sum_{F\in𝒫_{n,R,s}\cap ℤ^{ℰ}} W_\mu(F)\,Z^{r(F)} X^{c(F)}, \tag{2}
+𝒩_s(T):=\sum_{F\in𝒫_{n,R,s}\cap ℤ^{ℰ}} W_\mu(F)\,Z^{r(F)} X^{c(F)}, \qquad\text{(2)}
 ```
 
 with $Z$ and $X$ evaluated at the physical nodes. Each lattice point
@@ -206,7 +206,7 @@ Lean, $𝒩_s(T)$ is
 **The combinatorial formula.** The second formula for the pairing is
 
 ```math
-G_{T}=(B/A)\,C_{h,s}\,𝒩_s(T). \tag{3}
+G_{T}=(B/A)\,C_{h,s}\,𝒩_s(T). \qquad\text{(3)}
 ```
 
 It is (3)–(4) in §2 of the triple kernel note, combined with the flow
@@ -226,7 +226,7 @@ $\mathrm{TC}_T$ is a closed embedding. The image has codimension
 $k+n^2s$ in $𝒱_s$, and
 
 ```math
-𝒩_s(T)=q^{a(\mu)}t^{\tau(k)} K_{𝒱_s}(\mathrm{TC}_{T}). \tag{4}
+𝒩_s(T)=q^{a(\mu)}t^{\tau(k)} K_{𝒱_s}(\mathrm{TC}_{T}). \qquad\text{(4)}
 ```
 
 The hypothesis $c^\lambda_{\mu\nu}>0$ is used to work at a point of
@@ -302,7 +302,7 @@ exactly $m_{ijp}$. Writing $qH$ for $H$ with all weights multiplied
 by $q$, it follows that
 
 ```math
-D_s=q H_s\oplus J_s,\qquad J_s:=\bigoplus_{i,j}\bigoplus_{f_{ij}\le p < s}ℂ_{m_{ijp}}. \tag{5}
+D_s=q H_s\oplus J_s,\qquad J_s:=\bigoplus_{i,j}\bigoplus_{f_{ij}\le p < s}ℂ_{m_{ijp}}. \qquad\text{(5)}
 ```
 
 The sites in $J_s$, the levels $p$ with $f_{ij}\le p < s$, have no
@@ -395,7 +395,7 @@ sequence $0\to I\to qH\to Q\to 0$, this gives the representation in
 (4),
 
 ```math
-𝒱_s:=L_0\oplus T_\mu\oplus(D_s/I)\oplus uH^*. \tag{6}
+𝒱_s:=L_0\oplus T_\mu\oplus(D_s/I)\oplus uH^*. \qquad\text{(6)}
 ```
 
 The construction depends on choices of complements, but the
@@ -409,7 +409,7 @@ on the cone multiplies the K-polynomial by its factor $1-w$. Writing
 $K^-:=K_{V^-}(\mathrm{TC}_{T})$, we obtain
 
 ```math
-K_{V_{T}}(\mathrm{TC}_{T})=𝖾(C)\,𝖾(P_s)\,K^-,\qquad K_{𝒱_s}(\mathrm{TC}_{T})=𝖾(J_s)\,𝖾(\beta I^*)\,K^-. \tag{7}
+K_{V_{T}}(\mathrm{TC}_{T})=𝖾(C)\,𝖾(P_s)\,K^-,\qquad K_{𝒱_s}(\mathrm{TC}_{T})=𝖾(J_s)\,𝖾(\beta I^*)\,K^-. \qquad\text{(7)}
 ```
 
 All four Euler factors are nonzero.
@@ -430,7 +430,7 @@ The factor that converts the cleared numerator into the pairing is
 determined by
 
 ```math
-\frac BA C_{h,s}=(-1)^N q^{a(\nu)}t^{b(\lambda)-\tau(k)}\frac{𝖾(C)\,𝖾(P_s)}{𝖾(J_s)\,𝖾(\beta I^*)}. \tag{8}
+\frac BA C_{h,s}=(-1)^N q^{a(\nu)}t^{b(\lambda)-\tau(k)}\frac{𝖾(C)\,𝖾(P_s)}{𝖾(J_s)\,𝖾(\beta I^*)}. \qquad\text{(8)}
 ```
 
 By §3 the right side is nonzero, so $(B/A)C_{h,s}\neq0$. Equations
@@ -466,7 +466,7 @@ $C_{h,s}$ is the Euler factor of $T_0-T_0/\beta-D_s$. So, apart from
 its signed monomial, the left side of (8) has virtual character
 
 ```math
-ℬ-𝒜+T_0-T_0/\beta-D_s. \tag{9}
+ℬ-𝒜+T_0-T_0/\beta-D_s. \qquad\text{(9)}
 ```
 
 In (9) the common levels of $T_0$ and $D_s$ cancel. If a weight
@@ -488,7 +488,7 @@ $P_s=q(H-H_s)$, $J_s=D_s-qH_s$ and $I=H-E$, the virtual character of
 the Euler quotient in (8) is
 
 ```math
-C+P_s-J_s-\beta I^*=M+qH-\beta H^*-D_s. \tag{10}
+C+P_s-J_s-\beta I^*=M+qH-\beta H^*-D_s. \qquad\text{(10)}
 ```
 
 **Comparing (9) and (10).** Let $M^\circ$ be $M$ with every weight
@@ -539,7 +539,7 @@ $[b-a]=u^{-a}([b]-[a])$ and $(1-u^b)[a]=(1-u^a)[b]$. Consequently (9)
 minus (10) is
 
 ```math
-M^\circ-M+\sum_{i < j}(R_{ij}-R_{ij}^*). \tag{11}
+M^\circ-M+\sum_{i < j}(R_{ij}-R_{ij}^*). \qquad\text{(11)}
 ```
 
 **Recovering the unit.** Let $R$ be a virtual character with no
@@ -641,7 +641,7 @@ is zero as well and the original ambient space $V_T$ can be kept. The
 formula (4) becomes
 
 ```math
-𝒩_1(T)=qt^6 K_{V_{T}}(\mathrm{TC}_{T}). \tag{12}
+𝒩_1(T)=qt^6 K_{V_{T}}(\mathrm{TC}_{T}). \qquad\text{(12)}
 ```
 
 **The geometric side.** The right side can be computed independently.
@@ -741,7 +741,7 @@ chart because ideals of distinct points are dense.
 By (7) the resulting test of (4) is
 
 ```math
-𝒩_2(T)=q^2t^{10}\,𝖾(T_\mu)(1-\beta)(1-\beta u)(1-u)(1-u^2). \tag{13}
+𝒩_2(T)=q^2t^{10}\,𝖾(T_\mu)(1-\beta)(1-\beta u)(1-u)(1-u^2). \qquad\text{(13)}
 ```
 
 The checker enumerates 194,878 forward points over 65 margins. For

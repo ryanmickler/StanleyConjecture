@@ -4,7 +4,7 @@ import StanleyConj.HivePuzzleDefs
 /-!
 # Signed increments on the triangular grid
 
-We use §2 of `notes/inprogress/hive_library/incidence.md` at 7cf1bf54.
+We use §2 of `notes/hive_library/incidence.md`.
 Index every edge by its unique upward triangle and its direction, in the
 order vertical, diagonal, horizontal. Reverse the diagonal increment so
 that the three increments sum to zero on each triangle.

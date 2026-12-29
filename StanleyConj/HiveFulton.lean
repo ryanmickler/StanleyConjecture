@@ -1,19 +1,19 @@
 import StanleyConj.HiveRigidity
 
 /-!
-# KTW Theorem 7 (Breathing Gentle Loops) and Fulton's Conjecture (§6.1)
+# Gentle loops, scaling and Fulton's conjecture
 
-This module completes Stage 3 of the Knutson–Tao hive & puzzle library:
+This module proves that stretching three partitions by the same factor preserves
+Littlewood–Richardson multiplicity one. The proof has three parts:
 
 1. **KTW Theorem 7 (`Hive.Puzzle.no_gentle_loop_of_rigid`):**
    Every puzzle `P` with a gentle loop is non-rigid (`∃ Q : Puzzle n I J K, Q ≠ P`).
    Following Allen Knutson, Terence Tao, and Christopher Woodward,
    *The honeycomb model of `GL_n(ℂ)` tensor products II: Puzzles determine facets of the
-   Littlewood–Richardson cone*, `arXiv:math/0107011v2` (§4.2, Lemmas 6–7 & Theorem 7, pp. 15–18),
+   Littlewood–Richardson cone*, `arXiv:math/0107011v2` (§4.2, Lemmas 6–7 and Theorem 7, pp. 18–21),
    we extract a minimal-length gentle cycle `γ`, prove that `γ` is simple and chordless
-   (via an elementary, topology-free local star analysis over the 29 valid 6-edge puzzle stars),
-   and explicitly breathe `γ` along its normal lines to produce a distinct puzzle `P' ≠ P`
-   with the same boundary.
+   (by a finite check over the 29 valid 6-edge puzzle stars), and breathe `γ` along its normal
+   lines to produce a puzzle `P' ≠ P` with the same boundary.
 
    Combined with `Hive.Puzzle.rigid_of_no_gentle_loop` (KTW Theorem 6, in
    `StanleyConj/HiveRigidity.lean`), this establishes the full rigidity characterization:
@@ -23,7 +23,7 @@ This module completes Stage 3 of the Knutson–Tao hive & puzzle library:
    For a convex hive `g : ConvexHive k α β γ` and `p ≥ 1`, scaling `g` to `p • g` corresponds
    to KTW's dual `p`-inflation on `P = puzzleOfConvexHive g` (`arXiv:math/0107011v2`, §5 Lemma 8
    and §6.1, p. 26). Every vertex `(q, r')` of `P_p = puzzleOfConvexHive (p • g)` with
-   `¬ (p ∣ r'.1 ∧ p ∣ r'.2)` can only sit on a straight `.zero`-edge of `P_p`, while at every
+   `¬ (p ∣ r'.1 ∧ p ∣ r'.2)` can only lie on a straight `.zero`-edge of `P_p`, while at every
    multiple-of-`p` vertex `q + p • r`, the 6-edge star of `P_p` coincides with that of `P` at
    `q + r`. Thus any gentle loop in `P_p` projects to a gentle loop in `P`.
 
@@ -102,6 +102,8 @@ private lemma validStar_cross_gentle_dec :
       IsGentleTurn ki₁ ko₂ ∨ IsGentleTurn ki₂ ko₁ := by
   decide
 
+/-- If two gentle paths pass through the same vertex, then the first incoming edge and the second
+outgoing edge form a gentle turn, or the second incoming edge and the first outgoing edge do. -/
 lemma local_cross_gentle {e : ZMod 6 → PuzzleLabel} (hv : LocalValidEdges e)
     {ki₁ ko₁ ki₂ ko₂ : ZMod 6}
     (hi₁ : LocalIn e (ki₁ + 3)) (ho₁ : LocalOut e ko₁) (hg₁ : IsGentleTurn ki₁ ko₁)
@@ -110,9 +112,9 @@ lemma local_cross_gentle {e : ZMod 6 → PuzzleLabel} (hv : LocalValidEdges e)
   obtain ⟨idx, rfl⟩ := exists_validStar hv
   exact validStar_cross_gentle_dec idx ki₁ ko₁ ⟨hi₁, hg₁, ho₁⟩ ki₂ ko₂ ⟨hi₂, hg₂, ho₂⟩
 
-/-- **Topology-free chordless lemma (KTW Theorem 7, step 2):**
+/-- **Local form of the chordless lemma (step 2 of the proof of KTW Theorem 7):**
 If two adjacent valid stars `eu` (at `u`) and `ev` (at `v = u + u d`) share a valid pair of
-adjacent sectors along `d`, carry gentle pairs `(ki_u, ko_u)` and `(ki_v, ko_v)` with
+adjacent sectors along `d`, have gentle turns `(ki_u, ko_u)` and `(ki_v, ko_v)` with
 `ko_u, ki_v ∈ {d + 2, d + 3, d + 4}`, and admit neither the shortcut `v → u` nor `u → v`,
 then `(ki_u, ko_v) ∈ {(d + 4, d + 2), (d + 2, d + 4)}` (which forces `u - u ki_u = v + u ko_v`). -/
 private lemma validStar_chord_cases_dec :
@@ -131,6 +133,7 @@ private lemma validStar_chord_cases_dec :
       (ki_u = d + 4 ∧ ko_v = d + 2) ∨ (ki_u = d + 2 ∧ ko_v = d + 4) := by
   decide
 
+/-- The previous finite check restated for arbitrary valid stars `eu` and `ev`. -/
 lemma local_chord_cases {eu ev : ZMod 6 → PuzzleLabel}
     (hvu : LocalValidEdges eu) (hvv : LocalValidEdges ev)
     {d ki_u ko_u ki_v ko_v : ZMod 6}
@@ -150,7 +153,7 @@ lemma local_chord_cases {eu ev : ZMod 6 → PuzzleLabel}
     ko_u hko_u ho_u ki_u hg_u hi_u ki_v hki_v hi_v ko_v hg_v ho_v hno1 hno2
 
 /-- The unique `.one`-labeled half-direction of the normal line at a vertex with star `e`
-and gentle turn `(ki, ko)` (KTW §4.2, p. 15). -/
+and gentle turn `(ki, ko)` (KTW §4.2, p. 18). -/
 def normalDir (e : ZMod 6 → PuzzleLabel) (ki ko : ZMod 6) : ZMod 6 :=
   if ko + 4 ≠ ki + 3 ∧ e (ko + 4) = .one ∧ e (ko + 1) = .zero then ko + 4 else ko + 5
 
@@ -176,6 +179,7 @@ private lemma validStar_normalDir_spec_dec :
       kn ≠ ko ∧ kn ≠ ki + 3 ∧ kn + 3 ≠ ko ∧ kn + 3 ≠ ki + 3 := by
   decide
 
+/-- The previous finite check restated for an arbitrary valid star `e`. -/
 lemma local_normalDir_spec {e : ZMod 6 → PuzzleLabel} (hv : LocalValidEdges e)
     {ki ko : ZMod 6}
     (hi : LocalIn e (ki + 3)) (ho : LocalOut e ko) (hg : IsGentleTurn ki ko) :
@@ -198,6 +202,7 @@ private lemma validStar_breathe_one_vtx_dec :
         (breatheRadial kn ki ko (k + 1)) := by
   decide
 
+/-- The previous finite check restated for an arbitrary valid star `e` and outer label `ob`. -/
 lemma local_breathe_one_vtx {e : ZMod 6 → PuzzleLabel} (hv : LocalValidEdges e)
     {ki ko k : ZMod 6} {ob : PuzzleLabel}
     (hi : LocalIn e (ki + 3)) (ho : LocalOut e ko) (hg : IsGentleTurn ki ko)
@@ -232,6 +237,7 @@ private lemma validStar_breathe_two_vtx_dec :
         (breatheCycleEdge kn_u d) := by
   decide
 
+/-- The previous finite check restated for arbitrary valid stars `eu` and `ev`. -/
 lemma local_breathe_two_vtx {eu ev : ZMod 6 → PuzzleLabel}
     (hvu : LocalValidEdges eu) (hvv : LocalValidEdges ev)
     {d ki_u ko_v : ZMod 6}
@@ -411,6 +417,7 @@ def next (γ : GentleCycle P L) (i : Fin L) : Fin L :=
 def prev (γ : GentleCycle P L) (i : Fin L) : Fin L :=
   ⟨(i.val + L - 1) % L, Nat.mod_lt _ γ.pos⟩
 
+/-- The successor of the predecessor of `i` is `i`. -/
 lemma next_prev (γ : GentleCycle P L) (i : Fin L) : γ.next (γ.prev i) = i := by
   ext; simp only [next, prev]
   have hi := i.isLt
@@ -424,6 +431,7 @@ lemma next_prev (γ : GentleCycle P L) (i : Fin L) : γ.next (γ.prev i) = i := 
   · simp [h0]
   · exact Nat.mod_eq_of_lt hi
 
+/-- The predecessor of the successor of `i` is `i`. -/
 lemma prev_next (γ : GentleCycle P L) (i : Fin L) : γ.prev (γ.next i) = i := by
   ext; simp only [next, prev]
   have hi := i.isLt
@@ -434,27 +442,33 @@ lemma prev_next (γ : GentleCycle P L) (i : Fin L) : γ.prev (γ.next i) = i := 
     have heq : i.val + 1 + L - 1 = i.val + L := by omega
     rw [heq, Nat.add_mod_right, Nat.mod_eq_of_lt hi]
 
+/-- The next vertex is one step from `γ.v i` in the direction `γ.d i`. -/
 lemma v_next (γ : GentleCycle P L) (i : Fin L) :
     γ.v (γ.next i) = γ.v i + u (γ.d i) := (γ.step i).2.2.1
 
+/-- Every edge of a gentle cycle is an oriented region edge. -/
 lemma isRegEdge (γ : GentleCycle P L) (i : Fin L) :
     P.IsRegEdge (γ.v i) (γ.d i) := (γ.step i).1
 
+/-- Consecutive edges of a gentle cycle form a gentle turn. -/
 lemma isGentleTurn (γ : GentleCycle P L) (i : Fin L) :
     IsGentleTurn (γ.d (γ.prev i)) (γ.d i) := by
   have h : IsGentleTurn (γ.d (γ.prev i)) (γ.d (γ.next (γ.prev i))) := (γ.step (γ.prev i)).2.2.2
   rwa [γ.next_prev] at h
 
+/-- One step from the previous vertex in its direction leads to `γ.v i`. -/
 lemma v_prev_add (γ : GentleCycle P L) (i : Fin L) :
     γ.v (γ.prev i) + u (γ.d (γ.prev i)) = γ.v i := by
   have h := γ.v_next (γ.prev i)
   rw [γ.next_prev] at h
   exact h.symm
 
+/-- The previous vertex is the neighbour of `γ.v i` in the reversed incoming direction. -/
 lemma v_prev_eq (γ : GentleCycle P L) (i : Fin L) :
     γ.v (γ.prev i) = γ.v i + u (γ.d (γ.prev i) + 3) := by
   rw [← γ.v_prev_add i, add_u_add_u_three]
 
+/-- Every vertex of a gentle cycle is an interior vertex of `Tri n`. -/
 lemma mem_inner (γ : GentleCycle P L) (i : Fin L) : γ.v i ∈ TriGrid.Inner n := by
   have ho : RhombIn n (γ.v i) (γ.d i) := (γ.isRegEdge i).1
   have hpr : RhombIn n (γ.v (γ.prev i)) (γ.d (γ.prev i)) := (γ.isRegEdge (γ.prev i)).1
@@ -463,14 +477,17 @@ lemma mem_inner (γ : GentleCycle P L) (i : Fin L) : γ.v i ∈ TriGrid.Inner n 
     rwa [γ.v_prev_add i] at this
   exact inner_of_rhombIn_gentle hi ho (γ.isGentleTurn i)
 
+/-- The six labels around a vertex of a gentle cycle form a valid star. -/
 lemma localValidEdges (γ : GentleCycle P L) (i : Fin L) :
     LocalValidEdges (P.edgeDir (γ.v i)) :=
   localValidEdges_of_localValid (P.localValid_of_inner (γ.mem_inner i))
 
+/-- The direction `γ.d i` is locally outgoing at `γ.v i`. -/
 lemma localOut (γ : GentleCycle P L) (i : Fin L) :
     LocalOut (P.edgeDir (γ.v i)) (γ.d i) :=
   (P.localOut_iff_isRegEdge (γ.mem_inner i) (γ.d i)).mpr (γ.isRegEdge i)
 
+/-- The reversed previous direction is locally incoming at `γ.v i`. -/
 lemma localIn (γ : GentleCycle P L) (i : Fin L) :
     LocalIn (P.edgeDir (γ.v i)) (γ.d (γ.prev i) + 3) := by
   rw [P.localIn_iff_isRegEdge_rev (γ.mem_inner i)]
@@ -597,9 +614,11 @@ theorem hasGentleLoop (γ : GentleCycle P L) : P.HasGentleLoop := by
 def arcLen (_γ : GentleCycle P L) (i j : Fin L) : ℕ :=
   (j.val + L - i.val) % L
 
+/-- The arc length is less than the length of the cycle. -/
 lemma arcLen_lt (γ : GentleCycle P L) (i j : Fin L) : γ.arcLen i j < L :=
   Nat.mod_lt _ γ.pos
 
+/-- The arc length is zero if and only if the endpoints agree. -/
 lemma arcLen_eq_zero_iff (γ : GentleCycle P L) (i j : Fin L) :
     γ.arcLen i j = 0 ↔ i = j := by
   constructor
@@ -613,6 +632,7 @@ lemma arcLen_eq_zero_iff (γ : GentleCycle P L) (i j : Fin L) :
     · rw [Nat.mod_eq_of_lt (by omega)] at h; omega
   · rintro rfl; simp [arcLen]
 
+/-- The two arcs between distinct indices have total length `L`. -/
 lemma arcLen_add_symm (γ : GentleCycle P L) {i j : Fin L} (hne : i ≠ j) :
     γ.arcLen i j + γ.arcLen j i = L := by
   have hi := i.isLt; have hj := j.isLt
@@ -624,6 +644,7 @@ lemma arcLen_add_symm (γ : GentleCycle P L) {i j : Fin L} (hne : i ≠ j) :
   · have h2 : i.val + L - j.val = (i.val - j.val) + L := by omega
     rw [h2, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]; omega
 
+/-- The arc from an index to its successor has length one. -/
 lemma arcLen_next_eq_one (γ : GentleCycle P L) (i : Fin L) :
     γ.arcLen i (γ.next i) = 1 := by
   have hL : 2 ≤ L := γ.two_le_len
@@ -640,6 +661,7 @@ lemma arcLen_next_eq_one (γ : GentleCycle P L) (i : Fin L) :
     have : i.val + 1 + L - i.val = 1 + L := by omega
     rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
 
+/-- The arc length is one if and only if `j` is the successor of `i`. -/
 lemma arcLen_eq_one_iff (γ : GentleCycle P L) (i j : Fin L) :
     γ.arcLen i j = 1 ↔ j = γ.next i := by
   constructor
@@ -658,6 +680,7 @@ lemma arcLen_eq_one_iff (γ : GentleCycle P L) (i j : Fin L) :
       rw [h1, Nat.mod_self, h2]
   · rintro rfl; exact γ.arcLen_next_eq_one i
 
+/-- Advancing `i` by the arc length from `i` to `j` gives `j`, modulo `L`. -/
 lemma add_arcLen_mod (γ : GentleCycle P L) (i j : Fin L) :
     (i.val + γ.arcLen i j) % L = j.val := by
   have hi := i.isLt; have hj := j.isLt
@@ -674,6 +697,7 @@ lemma add_arcLen_mod (γ : GentleCycle P L) (i j : Fin L) :
     have h2 : i.val + (j.val + L - i.val) = j.val + L := by omega
     rw [h2, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
 
+/-- Moving the start of a nontrivial arc one step forward shortens it by one. -/
 lemma arcLen_next_left (γ : GentleCycle P L) {i j : Fin L} (hne : i ≠ j) :
     γ.arcLen (γ.next i) j + 1 = γ.arcLen i j := by
   have hi := i.isLt; have hj := j.isLt
@@ -694,6 +718,7 @@ lemma arcLen_next_left (γ : GentleCycle P L) {i j : Fin L} (hne : i ≠ j) :
         Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]; omega
     · rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]; omega
 
+/-- Moving the end of a nontrivial arc one step back shortens it by one. -/
 lemma arcLen_prev_right (γ : GentleCycle P L) {i j : Fin L} (hne : i ≠ j) :
     γ.arcLen i (γ.prev j) + 1 = γ.arcLen i j := by
   have hi := i.isLt; have hj := j.isLt
@@ -990,7 +1015,7 @@ theorem chordless_of_min (γ : GentleCycle P L)
       have hd4 : (d + 1 : ZMod 6) + 3 = d + 4 := by ring
       rw [add_assoc, hu, hd4]
     rw [h1, h2] at h; exact h
-  -- Step E: Apply `local_chord_cases` → forces `γ.v (γ.prev i) = γ.v (γ.next j)`, contradiction!
+  -- Step E: Apply `local_chord_cases` → forces `γ.v (γ.prev i) = γ.v (γ.next j)`, contradiction.
   have hcases := local_chord_cases (γ.localValidEdges i) (γ.localValidEdges j)
     hsh hs1 hs2
     (γ.localIn i) (γ.localOut i) (γ.isGentleTurn i)
@@ -1064,7 +1089,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
     have hn1 : ¬ ∃ i, γ.v i = p := fun ⟨i, hi⟩ => h1 i hi
     have hn2 : ¬ ∃ j, γ.v j = p + u k := fun ⟨j, hj⟩ => h2 j hj
     simp only [newDir, hn1, hn2, dite_false]
-  -- Crucial symmetry: `newDir (p + u k) (k + 3) = newDir p k` for ALL `(p, k)`!
+  -- Symmetry: `newDir (p + u k) (k + 3) = newDir p k` for all `(p, k)`.
   have hnew_rev : ∀ (p : Vtx) (k : ZMod 6), newDir (p + u k) (k + 3) = newDir p k := by
     intro p k
     have hpp : p + u k + u (k + 3) = p := add_u_add_u_three p k
@@ -1294,7 +1319,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
         (by have := γ.localIn j; rwa [γ.prev_next] at this)
         (γ.localOut j) (by have := γ.isGentleTurn j; rwa [γ.prev_next] at this)
       simpa only [kn, d, j, γ.prev_next] using hres.2
-    -- Now case-split on which of the 3 vertices `{p, p + u k, p + u (k + 1)}` lie on `γ`!
+    -- Now case-split on which of the 3 vertices `{p, p + u k, p + u (k + 1)}` lie on `γ`.
     by_cases h1 : ∃ i, γ.v i = p
     · obtain ⟨i, rfl⟩ := h1
       by_cases h2 : ∃ j, γ.v j = γ.v i + u k
@@ -1309,7 +1334,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
               have := congrArg (· - γ.v j) (by rw [← add_assoc]; exact hj : γ.v j = γ.v j + (u (γ.d j) + u k))
               simpa using this.symm
             exact u_add_eq_zero_iff.mp hu
-          -- Rotate so `γ.v j` is the apex (sector `γ.d j - 1` at `γ.v j`)!
+          -- Rotate so `γ.v j` is the apex (sector `γ.d j - 1` at `γ.v j`).
           apply hrot1 (γ.v j) k
           have hm : k + 2 = γ.d j - 1 := by
             rw [hkd]; exact (by decide : ∀ x : ZMod 6, x + 3 + 2 = x - 1) (γ.d j)
@@ -1411,7 +1436,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
               rw [hmid, hk5]
             rw [he3, he1, he2, hm]; exact htwo_bwd l
         · push Not at h3
-          -- Only `p + u k = γ.v j` is on `γ`: rotate to apex `γ.v j` with direction `k + 2`!
+          -- Only `p + u k = γ.v j` is on `γ`: rotate to apex `γ.v j` with direction `k + 2`.
           apply hrot1 p k
           have hp_eq : p = γ.v j + u (k + 3) := by rw [hj, add_u_add_u_three]
           have hno_a : ∀ l, γ.v l ≠ γ.v j + u (k + 2) := fun l hl => by
@@ -1432,7 +1457,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
       · push Not at h2
         by_cases h3 : ∃ l, γ.v l = p + u (k + 1)
         · obtain ⟨l, hl⟩ := h3
-          -- Only `p + u (k + 1) = γ.v l` is on `γ`: rotate to apex `γ.v l` with direction `k + 4`!
+          -- Only `p + u (k + 1) = γ.v l` is on `γ`: rotate to apex `γ.v l` with direction `k + 4`.
           apply hrot2 p k
           have hp_eq : p = γ.v l + u (k + 4) := by
             rw [hl, add_assoc]
@@ -1459,7 +1484,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
           rw [hnew_off h1 h2, hnew_off h2 (by rw [hmid]; exact h3), hnew_off h1 h3]
           have := P.validSector hp hpk hpk1
           simpa [Puzzle.outerDir] using this
-  -- Build the breathed puzzle `Q`!
+  -- Build the breathed puzzle `Q`.
   let Q : Puzzle n I J K := {
     edge := fun p d => if EdgeIn n p d then newDir p (dirZMod d) else .zero
     off_tri := fun p d h => by simp [h]
@@ -1524,7 +1549,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
       simp only [he, ite_true, dirZMod, hnew_off h1 h2]
       exact P.diag_bdry i hi
   }
-  -- Finally, prove `Q ≠ P` by checking the normal-line edge at `i₀ = ⟨0, γ.pos⟩`!
+  -- Finally, prove `Q ≠ P` by checking the normal-line edge at `i₀ = ⟨0, γ.pos⟩`.
   refine ⟨Q, ?_⟩
   intro hQP
   let i₀ : Fin L := ⟨0, γ.pos⟩
@@ -1576,7 +1601,7 @@ theorem exists_ne_of_chordless (γ : GentleCycle P L)
 
 end GentleCycle
 
-/-- **KTW Theorem 7 (`arXiv:math/0107011v2`, §4.2, p. 17):**
+/-- **KTW Theorem 7 (`arXiv:math/0107011v2`, §4.2, p. 19):**
 Every rigid puzzle has no gentle loops. -/
 theorem Puzzle.no_gentle_loop_of_rigid {n : ℕ} {I J K : Finset ℕ}
     {P : Puzzle n I J K} (hrig : P.IsRigid) : ¬ P.HasGentleLoop := by
@@ -1589,7 +1614,7 @@ theorem Puzzle.no_gentle_loop_of_rigid {n : ℕ} {I J K : Finset ℕ}
   obtain ⟨Q, hne⟩ := γ.exists_ne_of_chordless (γ.injective_of_min hmin) (γ.chordless_of_min hmin)
   exact hne (hrig Q)
 
-/-- **KTW Theorems 6 & 7 (`arXiv:math/0107011v2`, §4, pp. 14–18):**
+/-- **KTW Theorems 6 and 7 (`arXiv:math/0107011v2`, §4, pp. 17 and 19):**
 A puzzle `P : Puzzle n I J K` with `#I = #J = #K = k` is rigid if and only if
 it has no gentle loops. -/
 theorem Puzzle.isRigid_iff_no_gentle_loop {n k : ℕ} {I J K : Finset ℕ}
@@ -1694,10 +1719,10 @@ private lemma w0Dir_zero (k : ZMod 6) : w0Dir k .zero = u k := by
 private lemma w0Dir_one (k : ZMod 6) : w0Dir k .one = 0 := by
   simp [w0Dir, w1Dir_one]
 
-/-- Every valid star with at least two non-opposite `.one` edges (in particular, any non-straight
-or `.one`-edge `IsRegEdge` star!) is ruled out at a non-multiple-of-`p` vertex.
-More directly: if `¬ (∃ k₁ k₂, k₁ ≠ k₂ ∧ k₁ ≠ k₂ + 3 ∧ e k₁ = .one ∧ e k₂ = .one)` and
-`(ki, ko)` is a gentle turn at `e`, then `ko = ki` and `e ko = .zero`! -/
+/-- If any two `.one` edges of a valid star are equal or opposite, then every gentle turn
+`(ki, ko)` at the star goes straight along a `.zero` edge, that is, `ko = ki` and the label of `ko`
+is `.zero`. In the scaled puzzle this applies at each vertex whose `pi0` is not divisible
+by `p`. -/
 private lemma validStar_no_two_ones_straight_dec :
     ∀ (idx : Fin 29) (ki ko : ZMod 6),
       LocalIn (validStar idx) (ki + 3) → LocalOut (validStar idx) ko → IsGentleTurn ki ko →
@@ -1706,6 +1731,7 @@ private lemma validStar_no_two_ones_straight_dec :
       ko = ki ∧ validStar idx ko = .zero := by
   decide
 
+/-- The previous finite check restated for an arbitrary valid star `e`. -/
 lemma local_no_two_ones_straight {e : ZMod 6 → PuzzleLabel} (hv : LocalValidEdges e)
     {ki ko : ZMod 6}
     (hi : LocalIn e (ki + 3)) (ho : LocalOut e ko) (hg : IsGentleTurn ki ko)
@@ -1739,7 +1765,7 @@ private lemma w1Dir_injective :
   decide
 
 /-- At a vertex `v = q + r` of `P = puzzleOfConvexHive g`, the scaled puzzle
-`P_p = puzzleOfConvexHive (g.scale p)` has the exact same 6-edge star at `Φ v = q + p • r`
+`P_p = puzzleOfConvexHive (g.scale p)` has the same 6-edge star at `Φ v = q + p • r`
 for every direction `k` staying inside `Tri (k + m)`. -/
 theorem edgeDir_scale_eq {k m p : ℕ} (hp : 0 < p)
     {I J K I' J' K' : Finset ℕ}
@@ -1772,12 +1798,12 @@ theorem edgeDir_scale_eq {k m p : ℕ} (hp : 0 < p)
     have hconv := convexHiveOfPuzzle_puzzleOfConvexHive hI hJ hK hcI hcJ hcK g
     have hpi := convexHiveOfPuzzle_inRegion hI hJ hK hcI hcJ hcK P hvu
     rw [hconv, hq1, hr1] at hpi; exact hpi
-  -- Also check `InRegion k m g.1 (q + w1Dir dir l) r`!
+  -- Also check `InRegion k m g.1 (q + w1Dir dir l) r`.
   have hin_mid : InRegion k m g.1 (q + w1Dir dir l) r := by
     cases hl : l
     · rw [w1Dir_zero, add_zero]; exact hin
     · rw [hl] at hin1; rw [w0Dir_one, add_zero] at hin1; exact hin1
-    · -- `l = .ten`: `v + u (dir + 1)` lies in `Tri (k + m)` and has `pi1 = q + u (dir + 1)`, `pi0 = r`!
+    · -- `l = .ten`: `v + u (dir + 1)` lies in `Tri (k + m)` and has `pi1 = q + u (dir + 1)`, `pi0 = r`.
       have hrin : RhombIn (k + m) v dir := by
         rcases direction_cases dir with rfl | rfl | rfl | rfl | rfl | rfl
         · exact P.rhombIn_of_ten (d := 0) (by simpa [Puzzle.edgeDir, l] using hl)
@@ -1815,7 +1841,7 @@ theorem edgeDir_scale_eq {k m p : ℕ} (hp : 0 < p)
       have hpi := convexHiveOfPuzzle_inRegion hI hJ hK hcI hcJ hcK P hrin.2.2.1
       rw [hconv, hpi1_n, hpi0_n] at hpi
       rwa [w1Dir_ten]
-  -- Now lift both endpoints to `Pp`!
+  -- Now lift both endpoints to `Pp`.
   set rp : Vtx := ((p : ℤ) * r.1, (p : ℤ) * r.2)
   have hvp_in : q + rp ∈ Tri (k + p * m) := by
     rcases hin.1 with ⟨h1, h2, h3⟩
@@ -1889,7 +1915,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
   have hconv := convexHiveOfPuzzle_puzzleOfConvexHive hI hJ hK hcI hcJ hcK g
   have hconv_p := convexHiveOfPuzzle_puzzleOfConvexHive hI' hJ' hK' hcI' hcJ' hcK' gp
   -- Step 1: At any `i : Fin L` where `¬ ((p : ℤ) ∣ (pi0 Pp (γ.v i)).1 ∧ (p : ℤ) ∣ (pi0 Pp (γ.v i)).2)`,
-  -- the cycle MUST go straight along a `.zero` edge!
+  -- the cycle goes straight along a `.zero` edge.
   have hstraight_nonmul : ∀ i : Fin L,
       ¬ ((p : ℤ) ∣ (pi0 Pp (γ.v i)).1 ∧ (p : ℤ) ∣ (pi0 Pp (γ.v i)).2) →
       γ.d i = γ.d (γ.prev i) ∧ Pp.edgeDir (γ.v i) (γ.d i) = .zero := by
@@ -1926,8 +1952,9 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
       exact hndvd (dvd_both_of_legendrePair_nonparallel hpar.1 hpar.2 (hdvd k₁ he1) (hdvd k₂ he2))
     exact local_no_two_ones_straight (γ.localValidEdges i) (γ.localIn i) (γ.localOut i)
       (γ.isGentleTurn i) h1
-  -- Step 2: There EXISTS an index `i₀ : Fin L` where `(p : ℤ)` divides both coords of `pi0 Pp (γ.v i₀)`!
-  -- (Otherwise `γ.d` is constant around the whole cycle, impossible since `L * u d ≠ 0`!)
+  -- Step 2: There is an index `i₀ : Fin L` where `(p : ℤ)` divides both coordinates of
+  -- `pi0 Pp (γ.v i₀)`. Otherwise `γ.d` is constant around the cycle, which contradicts
+  -- `L * u d ≠ 0`.
   have hex_mul : ∃ i : Fin L, (p : ℤ) ∣ (pi0 Pp (γ.v i)).1 ∧ (p : ℤ) ∣ (pi0 Pp (γ.v i)).2 := by
     by_contra hall
     push Not at hall
@@ -1974,7 +2001,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
   -- let `q = pi1 Pp (γ.v i)` and `v_P = q + r ∈ Tri (k + m)`.
   -- Prove `v_P ∈ TriGrid.Inner (k + m)`, `P.IsRegEdge v_P (γ.d i)`, and advance along `γ`
   -- by `1` step (if `.one`) or `p` steps (if `.zero`) to reach another multiple-of-`p` index `j`
-  -- with `P.GentleStep (v_P, γ.d i) (v_P', γ.d j)`!
+  -- with `P.GentleStep (v_P, γ.d i) (v_P', γ.d j)`.
   let isMul : Fin L → Prop := fun i =>
     (p : ℤ) ∣ (pi0 Pp (γ.v i)).1 ∧ (p : ℤ) ∣ (pi0 Pp (γ.v i)).2
   let projV : Fin L → Vtx := fun i =>
@@ -2071,7 +2098,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
     · by_contra hle
       have h0 : (pi1 Pp (γ.v i)).2 = k ∧ b = m := by omega
       push_cast at hi3; nlinarith
-  -- Star equality at every `isMul` vertex!
+  -- Star equality at every `isMul` vertex.
   have hproj_star : ∀ (i : Fin L), isMul i → ∀ dir : ZMod 6,
       P.edgeDir (projV i) dir = Pp.edgeDir (γ.v i) dir := by
     intro i hi dir
@@ -2096,7 +2123,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
     rw [hv_eq] at heq
     exact heq.symm
   -- Step 4: Every `isMul` vertex `i` advances (in 1 step if `.one`, or `p` steps if `.zero`)
-  -- to another `isMul` vertex `j` with `P.GentleStep (projV i, γ.d i) (projV j, γ.d j)`!
+  -- to another `isMul` vertex `j` with `P.GentleStep (projV i, γ.d i) (projV j, γ.d j)`.
   have hadvance : ∀ i : Fin L, isMul i →
       ∃ j : Fin L, isMul j ∧ P.GentleStep (projV i, γ.d i) (projV j, γ.d j) := by
     intro i hi
@@ -2108,7 +2135,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
     have hne_ten : Pp.edgeDir (γ.v i) (γ.d i) ≠ .ten :=
       Pp.edgeDir_ne_ten_of_isRegEdge (γ.isRegEdge i)
     cases hlab : Pp.edgeDir (γ.v i) (γ.d i)
-    · -- `.zero` edge: advance `p` steps along `γ`!
+    · -- `.zero` edge: advance `p` steps along `γ`.
       have hwalk : ∀ t : ℕ, 1 ≤ t → t ≤ p →
           let idx : Fin L := ⟨(i.val + t) % L, Nat.mod_lt _ γ.pos⟩
           γ.v idx = γ.v i + ((t : ℤ) * (u (γ.d i)).1, (t : ℤ) * (u (γ.d i)).2) ∧
@@ -2216,7 +2243,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
       have hturn : IsGentleTurn (γ.d i) (γ.d j) := by
         have := γ.isGentleTurn j; rwa [hw.2.2.2.1] at this
       exact ⟨j, hj_mul, hreg_p, hreg_j, hproj_step, hturn⟩
-    · -- `.one` edge: advance `1` step along `γ`!
+    · -- `.one` edge: advance `1` step along `γ`.
       set j := γ.next i
       have hvn := γ.v_next i
       have hvi := inner_subset_tri (γ.mem_inner i)
@@ -2239,7 +2266,7 @@ theorem no_gentle_loop_scale {k m p : ℕ} (hp : 0 < p)
       exact ⟨j, hj_mul, hreg_p, hreg_j, hproj_step, hturn⟩
     · exact absurd hlab hne_ten
   -- Step 5: Starting from `i₀`, iterate `hadvance` in the finite type `Fin L` → pigeonhole gives
-  -- a gentle loop in `P`, contradicting `hno`!
+  -- a gentle loop in `P`, contradicting `hno`.
   classical
   obtain ⟨i₀, hi₀⟩ := hex_mul
   let stepFn : {i : Fin L // isMul i} → {i : Fin L // isMul i} :=
@@ -2293,6 +2320,7 @@ fitting inside a `k × m` rectangle (`ρ.length ≤ k` and `∀ i, ρ.rowLen i �
 def hornSet (k : ℕ) (ρ : YoungDiagram) : Finset ℕ :=
   (Finset.range k).image (fun t => t + ρ.rowLen (k - 1 - t))
 
+/-- The enumeration `t ↦ t + ρ_{k-1-t}` of `hornSet k ρ` is strictly increasing. -/
 lemma hornSet_strictMono (k : ℕ) (ρ : YoungDiagram) :
     StrictMonoOn (fun t => t + ρ.rowLen (k - 1 - t)) (Finset.range k : Set ℕ) := by
   intro a ha b hb hab
@@ -2301,6 +2329,7 @@ lemma hornSet_strictMono (k : ℕ) (ρ : YoungDiagram) :
     ρ.rowLen_anti (k - 1 - b) (k - 1 - a) (by omega)
   dsimp only; omega
 
+/-- If every part of `ρ` is at most `m`, then `hornSet k ρ` is a subset of `range (k + m)`. -/
 lemma hornSet_subset_range {k m : ℕ} {ρ : YoungDiagram} (hm : ∀ i, ρ.rowLen i ≤ m) :
     hornSet k ρ ⊆ range (k + m) := by
   intro x hx
@@ -2309,6 +2338,7 @@ lemma hornSet_subset_range {k m : ℕ} {ρ : YoungDiagram} (hm : ∀ i, ρ.rowLe
   have := hm (k - 1 - t)
   omega
 
+/-- The set `hornSet k ρ` has `k` elements. -/
 lemma hornSet_card (k : ℕ) (ρ : YoungDiagram) : (hornSet k ρ).card = k := by
   rw [hornSet, Finset.card_image_of_injOn (hornSet_strictMono k ρ).injOn, Finset.card_range]
 
@@ -2316,7 +2346,7 @@ lemma hornSet_card (k : ℕ) (ρ : YoungDiagram) : (hornSet k ρ).card = k := by
 theorem hornPart_hornSet {k : ℕ} {ρ : YoungDiagram} (hlen : ρ.length ≤ k) :
     hornPart (hornSet k ρ) = ρ := by
   have hc := hornSet_card k ρ
-  -- Characterize `orderEmbOfFin` of `hornSet k ρ`!
+  -- The increasing enumeration of `hornSet k ρ` is `t ↦ t + ρ_{k-1-t}`.
   let f : Fin k ↪o ℕ :=
     OrderEmbedding.ofStrictMono (fun t : Fin k => t.val + ρ.rowLen (k - 1 - t.val)) (by
       intro a b hab
@@ -2444,11 +2474,11 @@ theorem lrCoeff_stretch_eq_one {p : ℕ} (hp : 0 < p) {μ ν lam μ' ν' lam' : 
     rwa [hP_eq]
   have hno_Pp := no_gentle_loop_scale hp hI hJ hK hcI hcJ hcK hI' hJ' hK' hcI' hcJ' hcK'
     hα hβ hγ g hno_g
-  -- 4. By KTW Theorem 6, `Pp` is rigid!
+  -- 4. By KTW Theorem 6, `Pp` is rigid.
   let Pp := puzzleOfConvexHive hI' hJ' hK' hcI' hcJ' hcK' (g.scale p hα hβ hγ)
   have hPp_rig : Pp.IsRigid :=
     Pp.rigid_of_no_gentle_loop hI' hJ' hK' hcI' hcJ' hcK' hno_Pp
-  -- 5. By the Stage 2 puzzle-hive bijection, `lrCoeff μ' ν' lam' = 1`!
+  -- 5. By the puzzle–hive bijection, `lrCoeff μ' ν' lam' = 1`.
   rw [← hpI', ← hpJ', ← hpK']
   exact (lrCoeff_hornPart_eq_one_iff_unique_puzzle hI' hJ' hK' hcI' hcJ' hcK').mpr ⟨⟨⟨Pp⟩, hPp_rig⟩⟩
 

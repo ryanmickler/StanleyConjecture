@@ -3,7 +3,7 @@ import StanleyConj.HiveGridIncidence
 /-!
 # Restoration of marked diagonals
 
-Sections 2–3 of `notes/inprogress/hive_library/incidence.md` at 7cf1bf54.
+This is the reconstruction in §§2–3 of `notes/hive_library/incidence.md`.
 The reconstruction allows a nonzero slack on each marked pair, provided
 the two opposite-side equations have opposite right-hand sides.
 -/

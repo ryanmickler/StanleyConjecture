@@ -70,7 +70,7 @@ each weight, and $M_μ:=q^{a(μ)}t^{k(k+1)/2}$ with a the sum of arms.
 Then
 
 ```math
-𝖾(P_s)\,𝒩(w)=M_μ\,𝖾(J_s)\,𝖾(U)\,K_{\rm sl}(w). \tag{1}
+𝖾(P_s)\,𝒩(w)=M_μ\,𝖾(J_s)\,𝖾(U)\,K_{\rm sl}(w). \qquad\text{(1)}
 ```
 
 The component torus fixes the two multiplication matrices under
@@ -108,7 +108,7 @@ vector. Newton polytopes below use component exponents over $ℚ(q,t)$.
 Sums over distinct components are ordered Minkowski sums. Then
 
 ```math
-\mathrm{Newt}_w\,𝒩=\sum_{A\ne B}s n_A n_B[0,e_A-e_B]. \tag{2}
+\mathrm{Newt}_w\,𝒩=\sum_{A\ne B}s n_A n_B[0,e_A-e_B]. \qquad\text{(2)}
 ```
 
 The table description gives containment. To prove equality, keep q
@@ -120,7 +120,7 @@ $`H_ρ:=\prod_{b\in ρ}(1-q^{\mathrm{hook}(b)})`$. Then
 ```math
 [ε^d]𝒩=(-1)^k c^λ_{μν} H_μ
 \prod_{\substack{\mathrm{internal}\\D=0}}(j-i-1_{p\ge h_j})
-\prod_{\mathrm{other\ sites}}(1-q^D w_{A(i)}/w_{A(j)}). \tag{3}
+\prod_{\mathrm{other\ sites}}(1-q^D w_{A(i)}/w_{A(j)}). \qquad\text{(3)}
 ```
 
 Here $`1_{p\ge h_j}`$ is an indicator. Both products use levels below
@@ -183,7 +183,7 @@ With the convention of (1) we obtain
 
 ```math
 \mathrm{Newt}_w K_{\rm sl}=
-\sum_{A\ne B}\dim\mathrm{Hom}_{ℂ[x,y]}(W_B,W_A)[0,e_A-e_B]. \tag{4}
+\sum_{A\ne B}\dim\mathrm{Hom}_{ℂ[x,y]}(W_B,W_A)[0,e_A-e_B]. \qquad\text{(4)}
 ```
 
 Indeed let $`f_{AB}:=\sum_{i\in A,j\in B}\min(h_i,h_j)`$.

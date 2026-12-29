@@ -125,7 +125,7 @@ times the derivative of the potential with respect to $\sigma$. Then
 ```math
 p_\pm=X\pm rY,\qquad
 C:=\delta f-\mathrm{tr}(\bar A\,\delta B)+\bar U\,\delta V,
-\qquad c=-C/r^3. \tag{1}
+\qquad c=-C/r^3. \qquad\text{(1)}
 ```
 
 The potential equals $\delta f/(2r)$. Differentiating it with respect to
@@ -179,7 +179,7 @@ ring $S:=ℂ[X,Y,\sigma,c]$ in 42 variables the ideal of $\mathrm{TC}_0G$ is
 \left(
   Q_i(X),\quad dQ_i(X)[Y],\quad cX_j,\quad
   \sigma c-\omega(X,Y)
-\right)_{1\le i\le35,\ 1\le j\le20}. \tag{2}
+\right)_{1\le i\le35,\ 1\le j\le20}. \qquad\text{(2)}
 ```
 
 **Necessity.** Averaging the two equations $Q_i(p_\pm)=0$ gives
@@ -220,7 +220,7 @@ $\xi_+-\xi_-=X/r$ and $\omega(\xi_+,\xi_-)=rc/2$. The pairs on
 complementary subspaces are dense, so the whole graph satisfies
 
 ```math
-cX=\tfrac{2}{3}K_Y^*\cdot Y. \tag{3}
+cX=\tfrac{2}{3}K_Y^*\cdot Y. \qquad\text{(3)}
 ```
 
 Its lowest terms give the products $cX_j$. These equations hold on the
@@ -259,7 +259,7 @@ $\sigma$ of degree one adjoined.
 **Adding c.** As a vector space the graph ring is the direct sum
 
 ```math
-ℂ[G]=ℬ\ \oplus\ c\,ℂ[Y,c]. \tag{4}
+ℂ[G]=ℬ\ \oplus\ c\,ℂ[Y,c]. \qquad\text{(4)}
 ```
 
 The two summands span: use (3) and $\sigma c=\omega(X,Y)$ to eliminate a
@@ -284,7 +284,7 @@ tangent cone is
 ```math
 \mathrm{HS}_{\mathrm{TC}_0G}(x)
  =\frac{h(x)^2}{(1-x)^{21}}+\frac{x}{(1-x)^{21}}
- =\frac{h(x)^2+x}{(1-x)^{21}}. \tag{5}
+ =\frac{h(x)^2+x}{(1-x)^{21}}. \qquad\text{(5)}
 ```
 
 The second term adds one to the multiplicity, which is
@@ -558,7 +558,7 @@ homology is
 
 ```math
 d_{\min}=\mathrm{pr}\,\partial
-   \Big(\sum_{j\ge0}(-\theta\partial)^j\Big)\,\mathrm{in}. \tag{6}
+   \Big(\sum_{j\ge0}(-\theta\partial)^j\Big)\,\mathrm{in}. \qquad\text{(6)}
 ```
 
 Before $\partial$ is added, the block from the sources to the targets of
@@ -676,7 +676,7 @@ two copies of every positive step of $F$. Its maps are
 d_1^{\mathrm{pair}}=(d_1\quad\dot d_1),\qquad
 d_i^{\mathrm{pair}}=
   \begin{pmatrix}d_i&\dot d_i\\0&d_i\end{pmatrix}
-   \quad(i\ge2),\qquad \dot d_i:=\partial_Y d_i(X). \tag{7}
+   \quad(i\ge2),\qquad \dot d_i:=\partial_Y d_i(X). \qquad\text{(7)}
 ```
 
 Here $\dot d_i$ is the derivative of the matrix $d_i(X)$ in the direction
@@ -710,7 +710,7 @@ the scaling factors $1+r\epsilon$ and $1-r\epsilon$ in this grading. On
 ```math
 X_j\longmapsto X_j,\qquad
 Y_j\longmapsto\epsilon w_jX_j,\qquad
-\sigma\longmapsto0,\qquad c\longmapsto0. \tag{8}
+\sigma\longmapsto0,\qquad c\longmapsto0. \qquad\text{(8)}
 ```
 
 The linear part of the difference of $f$ is the differential pairing, so

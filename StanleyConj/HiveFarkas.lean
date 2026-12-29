@@ -15,10 +15,9 @@ This module provides self-contained rational Fourier–Motzkin elimination over 
 * `Hive.farkas_homog`: homogeneous Farkas' lemma (conic hull characterization of dual cones).
 * `Hive.lp_max_exists`: exact attainment of the maximum of any linear functional on a nonempty
   bounded rational polytope over `ℚ`.
-* `Hive.lex_max_exists`: sequential (lexicographic) maximization of a finite list of linear
-  functionals on a nonempty bounded rational polytope, yielding an extreme point (corner) that
-  also maximizes a prescribed primary objective (used for Buch's saturation proof and the
-  KTW facet classification in Stages 5a–5b).
+* `Hive.lex_max_corner_exists`: lexicographic maximization on a nonempty bounded rational
+  polytope. It gives an extreme point (corner) that also maximizes a prescribed linear
+  functional. `StanleyConj/HiveCorner.lean` uses it to choose the hive in Buch's saturation proof.
 -/
 
 noncomputable section

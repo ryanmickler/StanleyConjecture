@@ -1023,7 +1023,7 @@ not justified.
    `bdd_circular_positroids.md`, Theorem 1, on the unpushed branch
    `codex/stanley-83` (commit `f15562b`), gives a written proof of the
    positivity in Conjecture 3 when either input is a hook. For the input
-   $(2,1^k)$ Lean proves Conjecture 3, with five cited inputs in the cases
+   $(2,1^k)$ Lean proves Conjecture 3, with three cited inputs in the cases
    of Littlewood–Richardson coefficient zero and one
    ([hook family theorem](../../hook_family/hook_family_nonnegativity.md)).
    The first family with capacity two is $(2,2,1^k)$. For a proposed

@@ -44,11 +44,11 @@ theorem IndexPartition.positions {s : Fin k → ℕ} {α : YoungDiagram}
   rw [h.2.2.2 i, rows]
   omega
 
-/-- For partitions of length at most a positive rank
+/-- **Horn's criterion.** For partitions of length at most a positive rank
 and of matching sizes, the Littlewood–Richardson coefficient is positive
 exactly when all the Horn subset inequalities hold.
 
-William Fulton, *Eigenvalues, invariant factors, highest weights,
+**Source.** William Fulton, *Eigenvalues, invariant factors, highest weights,
 and Schubert calculus*, Bull. Amer. Math. Soc. 37 (2000), 209–249,
 [arXiv:math/9908012v3](https://arxiv.org/pdf/math/9908012v3), equation (10)
 on p. 5, Theorem 11 on p. 14, equation (18) and Theorem 12 on p. 15.
@@ -64,7 +64,7 @@ is the trace hypothesis. `lrCoeff` uses the Schur inner product over the
 rationals, so the integer multiplicities are read in ℚ. The summands
 subtract one from the positions to access the zero-based rows.
 
-We prove the combined criterion directly. Necessity uses the puzzle
+**Proof.** We prove the combined criterion directly. Necessity uses the puzzle
 slack identity. For sufficiency, a least positive quadratic shift of an
 infeasible boundary gives a separating puzzle, contradicting the proper
 subset tests. Hive saturation then gives an integer hive. -/

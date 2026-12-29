@@ -36,7 +36,7 @@ weights `wT`.
 * **Cones of triples** (`Triple`, `ConeProdIso`, `SmoothAtDim`, `TwistedStableIso`).
 * **Partitions** (`subRows`, `IsSplitting`, `hornPart`, `IsEssentialHorn`).
 * **Factorization theorem, proved**: `king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn`
-  (King–Tollu–Toumazet, proof via Knutson–Tao hives and rigid puzzles in `HiveKTT.lean`).
+  (King–Tollu–Toumazet, by a bijection of integer hives in `HiveKTT.lean`).
 * **Results of Macdonald's book, proved**: `macdonald1995_i_eq_5_17_schur_pieri_column_for_ktt`
   (Macdonald I (5.17) with I (3.9), proof in `SchurPieri.lean`) and
   `macdonald1995_i_eq_4_8_schur_orthonormal_for_ktt` (Macdonald I (4.8), proof in
@@ -151,7 +151,7 @@ def IsHornTriple (I J K : Finset ℕ) : Prop :=
 def IsEssentialHorn (I J K : Finset ℕ) : Prop :=
   I.card = J.card ∧ J.card = K.card ∧ lrCoeff (hornPart I) (hornPart J) (hornPart K) = 1
 
-/-! ## Proved external theorems -/
+/-! ## Results from the literature, proved -/
 
 private lemma subRows_sort_eq (ρ : YoungDiagram) (A : Finset ℕ) :
     (A.val.map ρ.rowLen).sort (· ≥ ·) = (A.sort (· ≤ ·)).map ρ.rowLen := by
@@ -276,17 +276,60 @@ private lemma subRowsCompl_eq_subRows_sdiff (ρ : YoungDiagram) (A : Finset ℕ)
     · push Not at hi1
       rw [List.getD_eq_default _ _ hi1]
 
-/-- **King–Tollu–Toumazet Theorem 1.4 (proved in Lean via Knutson–Tao hives and rigid puzzles).**
-If the Littlewood–Richardson coefficient `c_T` is positive and an essential Horn inequality is an
-equality, then `c_T = c_{T'} c_{T''}` for the induced splitting.
+/-- **The factorization theorem of King, Tollu and Toumazet.** If the Littlewood–Richardson
+coefficient `c_T` is positive and an essential Horn inequality is an equality, then
+`c_T = c_{T'} c_{T''}` for the induced splitting.
 
 **Source.** R. C. King, C. Tollu, F. Toumazet, *Factorisation of Littlewood–Richardson
 coefficients*, J. Combin. Theory Ser. A 116 (2009), 314–333, DOI 10.1016/j.jcta.2008.06.005,
 Theorem 1.4 (p. 315).
 
-**Proof.** Delegates to `Hive.lrCoeff_eq_mul_of_essential_horn` in `StanleyConj/HiveKTT.lean`,
-which constructs an explicit bijection `IntHive (r + m) μ ν lam ≃ IntHive r μ₁ ν₁ lam₁ × IntHive m μ₀ ν₀ lam₀`
-from the unique rigid KTW puzzle for `(I, J, K)` (no gentle loops, via `HiveRigidity.lean`). -/
+**Statement as printed.** Their setting (p. 315) fixes `n`, partitions of length `≤ n` padded with
+zeros, and
+`N = {1, …, n}`. For `I = {i_1 < ⋯ < i_r} ⊆ N` they put `ps(λ)_I = λ_{i_1} + ⋯ + λ_{i_r}` (their
+(1.2)), `λ_I = (λ_{i_1}, …, λ_{i_r})` and `part(I) = (i_r, …, i_1) − (r, …, 1)`. Definition 1.2:
+`(I, J, K)` with `#I = #J = #K = r`, `0 < r < n`, is a Horn triple if
+`c^{part(K)}_{part(I) part(J)} > 0`, and essential if this number is `1`. Theorem 1.4 assumes
+partitions `λ, μ, ν` of lengths `≤ n` with `c^ν_{λμ} > 0` and `ps(ν)_K = ps(λ)_I + ps(μ)_J`
+(their (1.4)) for an essential Horn triple with `0 < r < n`. It concludes
+`c^ν_{λμ} = c^{ν_K}_{λ_I μ_J} c^{ν_K̄}_{λ_Ī μ_J̄}` (their (1.5)), the complements taken in `N`.
+Mickler arXiv:2401.01582v3, Theorem 4.1, quotes it as "[KTT09, 1.4]" with the hypothesis
+`|μ| + |ν| = |λ|` in place of `c > 0`.
+
+**Translation.** Their `(λ, μ, ν)` is `(μ, ν, lam)` here, and their `c^ν_{λμ}` is
+`lrCoeff μ ν lam`. Rows are numbered from `0` here: the row `i` here is their row `i + 1`. With
+this shift `hornPart I`, with the parts `i_a − a`, equals their `part(I)`. `_hpos` is their
+`c^ν_{λμ} > 0`, `IsSplitting` is their (1.4), and `IsEssentialHorn` is their essentiality
+together with `#I = #J = #K`. `subRows ρ A` is their `ρ_A`.
+
+**Differences.**
+* The statement keeps the positivity hypothesis `_hpos` of King, Tollu and Toumazet, and the size
+  equality `_hs`, which follows from positivity. The proof uses neither.
+* Numbering: rows from `0` here, from `1` in the paper, as in the translation.
+* The choice of `n`: the Lean statement has no `n`. Take `n ≥ 2 + max` of all row indices in `I`,
+  `J`, `K` (numbered from `0`) and `n ≥` the lengths of `μ`, `ν`, `lam`. Then `I, J, K ⊆ N` after
+  the shift, the three lengths are `≤ n`, and `r < n`. Essentiality depends only on `part(I)`,
+  `part(J)`, `part(K)`, so it does not depend on `n`.
+* The case `r = 0`, excluded by their `0 < r`: then `I = J = K = ∅`, `IsEssentialHorn ∅ ∅ ∅` holds
+  since `c^∅_{∅∅} = 1`, the first factor is `c^∅_{∅∅} = 1`, `subRowsCompl ρ ∅ = ρ`, and the claim
+  is `c_T = c_T`.
+* Padding: their partitions have `n` parts, padded with zeros, and their complements are taken in
+  `N`. `subRowsCompl ρ A` takes the complement of `A` in `{0, …, ρ.colLen 0 − 1}`. The two differ
+  by rows of length `0` only, which change neither the partition nor the coefficient.
+
+**Check.** Checked on 9 December 2026 by reading pp. 314–315 of the journal PDF
+and the TeX source of Mickler arXiv:2401.01582v3 (lines 2455–2471).
+
+**Proof.** This is `Hive.lrCoeff_eq_mul_of_essential_horn` in `StanleyConj/HiveKTT.lean`, applied
+with a common rank `r + m` at least the three lengths and every index in `I`, `J`, `K`. An
+essential triple has a unique puzzle, and by a theorem of Knutson, Tao and Woodward that puzzle
+has no gentle loops. It gives a bijection from the integer hives of `T` to the pairs of integer
+hives of `T'` and `T''`.
+
+M. Roth, *Reduction rules for Littlewood–Richardson coefficients*,
+[arXiv:1004.5133v1](https://arxiv.org/abs/1004.5133v1), §1, says that King, Tollu and Toumazet
+prove the theorem with puzzles, and that Derksen and Weyman prove it independently with quivers.
+We have not compared the proof here with theirs. -/
 theorem king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn (μ ν lam : YoungDiagram) (I J K : Finset ℕ) (_hs : lam.size = μ.size + ν.size)
     (_hpos : 0 < lrCoeff μ ν lam) (_hspl : IsSplitting μ ν lam I J K)
     (_hH : IsEssentialHorn I J K) :

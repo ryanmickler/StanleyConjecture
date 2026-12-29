@@ -194,6 +194,7 @@ def highlights : List String :=
     "offUnionVanish",
     "UnionCorr.TypeOne.gorenstein_of_last_betti_one",
     "UnionCorr.Isospectral.union_isGorensteinRing",
+    "UnionCorr.Plucker.GrassmannianLinearSection_holds",
     "tangentCone_lagrangian",
     "unionDimLowerBound",
     -- Geometric symmetry groups, characters, and the three models
@@ -264,7 +265,12 @@ def highlights : List String :=
     "macPair_cyclotomic_wall_of_restrictions",
     "no_macExpansion_of_three_exponents",
     -- The flow polytope of a triple
-    "MacdonaldFlow.macPair_eq_flowPairing" ]
+    "MacdonaldFlow.macPair_eq_flowPairing",
+    -- Macdonald cumulants
+    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity",
+    "Dolega.Moving.disjointComparisonAll_holds",
+    "Dolega.Moving.endpointGradings_holds",
+    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds" ]
 
 def inProject (env : Environment) (modules : Array Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with

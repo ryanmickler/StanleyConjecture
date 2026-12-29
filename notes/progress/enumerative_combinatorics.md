@@ -166,7 +166,7 @@ lose exactly the two Gutschwager dependencies. These include
 [shifted strong Stanley theorem](shifted_strong_stanley.md#published-inputs).
 We also checked their six and eight transitive admissions respectively
 with `#sorry_deps`. The shifted theorem adds Molev and Lassalle to the
-six ordinary inputs. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
+six ordinary inputs. Lean has since proved both results. `lake env leanchecker -v StanleyConj.ShiftedStrongStanley`
 passed.
 
 ## Integration with the documentation branches
@@ -277,7 +277,10 @@ The [five remaining inputs](smoothness_clifford.md#remaining-admissions)
 are Haiman’s two theorems, Fulton’s Horn criterion,
 Belkale’s flag sections and Knutson–Tao–Woodward’s stretching theorem.
 The linked list gives their full names and sources. All are external.
-They occur in (S), both forms of 8.5, the canonical diagram and the
+Lean has since
+[proved the Horn criterion and the stretching theorem](../hive_library/hives_and_puzzles.md),
+and the linked list names the three that remain.
+The five occurred in (S), both forms of 8.5, the canonical diagram and the
 [Ben Dali–D’Adderio hook proof](bdd_hook21.md#proof-dependencies-and-checks).
 The [proof of 00TS](hook_proof_and_00ts.md) leaves five admissions in the
 independent Jack proof. The combined proof of the same result has none. There are

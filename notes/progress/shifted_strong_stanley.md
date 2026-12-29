@@ -25,7 +25,9 @@ Each group builds on the preceding commits. Import
   size bound, unique common corner and simple difference.
   `ShiftedJack.Molev.deletion` and `ShiftedJack.Molev.strict_iff`
   give the defect-one deletion identity and positive-defect classification.
-  Those four theorems use Molev alone.
+  Those four theorems use `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr`,
+  which was admitted until 28 December 2026 and is now proved in
+  `ShiftedMolevProof` and `ShiftedMolevRule`.
 - `8e8a1b578136945bceaf4d5769140aee57e83264` adds
   `ShiftedNormalization`, `ShiftedOneBox`, `ShiftedDifference`,
   `ShiftedCutProjection`, `ShiftedDerivative`, `ShiftedCutPieri`,
@@ -34,7 +36,7 @@ Each group builds on the preceding commits. Import
   `ShiftedJackTop` and `ShiftedJackMain`. `ShiftedJack.shiftedP_mul`
   proves the monic expansion using Lassalle's shift theorem. `ShiftedJack.pairing_eq_monic`
   needs no admissions. `ShiftedJack.Molev.repeated_denominator_counterexample`
-  uses Molev alone. `ShiftedJack.pairing_common_corner` proves equation (1)
+  also uses only that theorem. `ShiftedJack.pairing_common_corner` proves equation (1)
   for any multiplicity at defect one with the same removable box in
   all shapes. Its only input is Lassalle's theorem, now proved in Lean. The
   same holds for the revised degree bound,
@@ -49,31 +51,37 @@ Each group builds on the preceding commits. Import
   `ShiftedJack.alexandersson_mickler_2309_13870v3_conj_4_1_shifted_strong_stanley_holds`
   assumes an ordinary monic Jack family and shifted Schur multiplicity one.
   It gives exactly one factor per cell, with as many upper hooks as output
-  cells and as many lower hooks as input cells. It uses all six inputs below.
+  cells and as many lower hooks as input cells. It uses the three inputs below.
 - This effort also owns the proof note, `checks/shifted_schur.py`, and
   the corresponding entries in the README, catalog, highlights and project metadata.
 
 ## Published inputs
 
-Six transitive admissions remain, all cited results. The [ordinary proof
-handoff](smoothness_clifford.md#remaining-admissions) gives the source
-locations for the last five. There are no admitted local results.
+Three transitive admissions remain. They are the cited results of the proof of
+ordinary Stanley 8.5, and the [ordinary proof
+handoff](smoothness_clifford.md#remaining-admissions) gives their source
+locations. There are no admitted local results.
 
-- `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr` is the only shifted-specific admission. [Molev, v3, Theorem 2.1 and (2.2), pp. 6–7](https://arxiv.org/pdf/0704.0065v3#page=7) and [Corollary 2.9, p. 13](https://arxiv.org/pdf/0704.0065v3#page=13) give input symmetry of the double sum and its ordinary value in top degree.
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` gives flatness of the ordered chart.
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre` gives the fibre character.
-- `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` gives the Horn criterion.
 - `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections` supplies sections and incidence evaluations.
-- `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch` gives positive stretching at multiplicity one.
 
 The [comparison with Axiom Math](enumerative_combinatorics.md) proves simultaneous
 transposition and the row-union bound. This reduces the shifted theorem's
 published inputs from ten to eight. The [proof of Stacks 00TS](hook_proof_and_00ts.md)
 reduces the count to seven. Proving `ShiftedJack.lassalle_math_0703487v2_sec_3_shift_top_part`
 in [ShiftedJackLassalleProof.lean](../../StanleyConj/ShiftedJackLassalleProof.lean)
-reduces the count to six. `ShiftedJack.shiftedP_mul`,
-`ShiftedJack.pairing_common_corner`, `ShiftedJack.shiftedJ_mul` and
-`ShiftedJack.pairing_eq_jackPair` now have no admissions.
+reduces the count to six. Proving `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr`
+in [ShiftedMolevProof.lean](../../StanleyConj/ShiftedMolevProof.lean) and
+[ShiftedMolevRule.lean](../../StanleyConj/ShiftedMolevRule.lean) reduces the
+count to five. The [outline](../shifted_jack/bar_monomials_and_molev.md#2-molevs-rule)
+of that proof is in a separate note. The [hive and puzzle proofs](../hive_library/hives_and_puzzles.md)
+of the Horn criterion and the stretching theorem reduce the count to three. The following results now have no
+admissions: `ShiftedJack.shiftedP_mul`, `ShiftedJack.pairing_common_corner`,
+`ShiftedJack.shiftedJ_mul`, `ShiftedJack.pairing_eq_jackPair`,
+`ShiftedJack.Molev.defect`, `ShiftedJack.Molev.strict`,
+`ShiftedJack.Molev.deletion`, `ShiftedJack.Molev.strict_iff` and
+`ShiftedJack.Molev.repeated_denominator_counterexample`.
 
 ## Verification and next step
 

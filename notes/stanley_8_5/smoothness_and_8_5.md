@@ -9,7 +9,7 @@ The norm-cleared Jack pairing has one hook per box of the three diagrams,
 with $|\lambda|$ upper and $|\lambda|$ lower hooks. A single diagram of weight
 zero gives the Jack pairing and the Macdonald coefficient. The [five Lean proofs](../../StanleyConj/SmoothHornFinal.lean)
 use the [published inputs listed in Highlights](../../HIGHLIGHTS.md#stanleys-conjecture-85).
-Three enter through Statement $F_{K}$ ([proof](../../StanleyConj/UnionFKTheorem.lean)).
+Two of the three enter through Statement $F_{K}$ ([proof](../../StanleyConj/UnionFKTheorem.lean)).
 
 ## Reading the Lean proof
 
@@ -56,14 +56,14 @@ $$ c(T)>0\quad\Longrightarrow\quad p_{T}\in X. $$
 This is [`onUnion_of_lrCoeff`](../../StanleyConj/StanleySmoothS.lean#L141).
 Off the union the Macdonald coefficient vanishes, whereas at $q=t=0$ it
 has value $c(T)$. In the other direction, §1 proves
-[`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L125)
+[`positive_of_onUnion`](../../StanleyConj/SmoothHornSupport.lean#L128)
 using the Horn criterion.
 
 For a $k$-subset $`I=\{i_1 < \cdots < i_k\}`$ of $`\{1,\ldots,n\}`$ put $\pi(I)=(i_k-k,\ldots,i_1-1)$. Write $\rho(I)=\sum_{i\in I}\rho_i$. A Horn inequality here is
 
 $$ \lambda(K)\le\mu(I)+\nu(J),\qquad c^{\pi(K)}_{\pi(I),\pi(J)}>0,\quad 1\le k < n. $$
 
-We use [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (10), Theorems 11–12, (18) and Theorem 17, pp. 5, 14–15, 32](https://arxiv.org/pdf/math/9908012v3#page=14). For partitions of length at most $n$ satisfying the size equality, these inequalities characterize positivity of the Littlewood–Richardson coefficient and equivalently existence of Hermitian matrices with spectra $\mu,\nu,\lambda$ such that the first two sum to the third. The involution on symmetric functions gives simultaneous conjugation invariance. [Gutschwager, v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records this known symmetry without proof. We also use [Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II*, v2, §6.1, p. 26](https://arxiv.org/pdf/math/0107011v2#page=26). They prove Fulton's conjecture that stretching every part by the same positive integer preserves multiplicity one. By transposing, repeating every row the same number of times also preserves multiplicity one.
+We use [Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, v3, (10), Theorems 11–12, (18) and Theorem 17, pp. 5, 14–15, 32](https://arxiv.org/pdf/math/9908012v3#page=14). For partitions of length at most $n$ satisfying the size equality, these inequalities characterize positivity of the Littlewood–Richardson coefficient and equivalently existence of Hermitian matrices with spectra $\mu,\nu,\lambda$ such that the first two sum to the third. The involution on symmetric functions gives simultaneous conjugation invariance. [Gutschwager, v3, §2, p. 3](https://arxiv.org/pdf/0904.4778v3#page=3) records this known symmetry without proof. We also use [Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II*, v2, §6.1, p. 26](https://arxiv.org/pdf/math/0107011v2#page=26). They prove Fulton's conjecture that stretching every part by the same positive integer preserves multiplicity one. By transposing, repeating every row the same number of times also preserves multiplicity one. Lean proves the Horn criterion and the stretching theorem ([hives and puzzles](../hive_library/hives_and_puzzles.md)).
 
 ## 1. A polynomial identity giving all Horn equations
 

@@ -455,11 +455,8 @@ a proved theorem over an admission of the same proposition. -/
 def citedAdmissions : List Name :=
   mixedAdmissions ++
   [``UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat,
-   ``UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn,
-   ``UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch,
    ``UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections,
-   ``UnionCorr.haiman2001_theorem_2_monomial_fibre,
-   ``UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn]
+   ``UnionCorr.haiman2001_theorem_2_monomial_fibre]
 
 /-- Labels for statements in the dependency graph. -/
 def statementLabel : Name → Option String

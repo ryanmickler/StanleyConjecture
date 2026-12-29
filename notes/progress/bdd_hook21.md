@@ -10,7 +10,7 @@ on p. 18 set $q=1+\alpha\gamma$ and $t=1+\gamma$. Each integral form
 is divided by $(1-t)^{|\rho|}$. The general-triple investigation on
 `codex/stanley-83` is paused.
 
-**Proved in Lean up to five cited results.** Import
+**Proved in Lean up to three cited results.** Import
 [`StanleyConj.Hook21BddTarget`](../../StanleyConj/Hook21BddTarget.lean)
 for `UnionCorr.Zeta.bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_nu_eq_2_1k_holds`.
 The [input exchange](../../StanleyConj/Hook21BddTarget.lean#L83) is
@@ -128,24 +128,24 @@ Two additional Lean examples unfolded the result to the explicit
 The Schur count, direct Pieri calculation, normalized products, path
 identities, rational expansion, balance lemma and L-shaped theorem use only
 `propext`, `Classical.choice` and `Quot.sound`. The geometric small-multiplicity
-argument and both orders of the full Macdonald hook theorem depend on five
+argument and both orders of the full Macdonald hook theorem depend on three
 [external results](../../HIGHLIGHTS.md#stanleys-conjecture-85). The strict report
 classifies each as cited.
 
 - `UnionCorr.haiman2001_theorem_2_monomial_fibre`
 - `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
-- `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`
 - `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`
-- `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`
 
 The [classical LR integration](enumerative_combinatorics.md) proves both
-Gutschwager statements used in the original verification above.
+Gutschwager statements used in the original verification above. The
+[hive and puzzle proofs](../hive_library/hives_and_puzzles.md) replace two further
+inputs, the Horn criterion and the stretching theorem.
 
 ## Handoff
 
 The hook proof has no remaining local hypotheses. [PR #20](https://github.com/ryanmickler/StanleyConjecture/pull/20)
 includes the two headline results from #22. The README and results catalog
-distinguish the five cited BDD inputs from the eight admissions of the
+distinguished the five cited BDD inputs at that time from the eight admissions of the
 earlier Jack proof. The highlight checks include the expansion, higher
 multiplicities and the full BDD theorem. The next step is review and CI.
 Arbitrary non-hook inputs are outside this effort.

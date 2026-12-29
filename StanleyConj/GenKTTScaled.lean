@@ -284,7 +284,7 @@ the weights of `A` lie in the first copy and those of `B` in the second
 (`SplitCoordinates.independent`).
 
 The Littlewood–Richardson coefficient of `T` may be any positive number. The proof depends on the
-ten published results listed in the section "The cited results" of
+seven published results listed in the section "The cited results" of
 `notes/geometric_ktt/geometric_ktt.md`, which are admitted in Lean. -/
 theorem scaledEquivariantMacdonald_factorization {I J K : Finset ℕ}
     (hs : lam.size = μ.size + ν.size) (hspl : IsSplitting μ ν lam I J K)

@@ -29,7 +29,7 @@ figures are unchanged.
   divisibility in the normalized parameters and integrality enter different
   results. It distinguishes these results from the open nonnegativity claims.
 
-The five cited inputs for 8.5, five admissions for the independent Jack proof
+The three cited inputs for 8.5, three admissions for the independent Jack proof
 and none for the combined hook proof agree
 with [the checked report](../../scripts/highlights.expected).
 The [highlights](../../HIGHLIGHTS.md) give their provenance.

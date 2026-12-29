@@ -82,7 +82,7 @@ weights. Because of the corrections, the two factors in 3 need not be the Macdon
 coefficients of `A` and `B`. The theorem does not assert that the tori acting on the two cones
 are maximal.
 
-The proof depends on the ten published results listed in the section "The cited results" of
+The proof depends on the seven published results listed in the section "The cited results" of
 `notes/geometric_ktt/geometric_ktt.md`, which are admitted in Lean. -/
 theorem equivariantMacdonald_factorization (hs : lam.size = μ.size + ν.size)
     (hspl : IsSplitting μ ν lam I J K) (hH : IsEssentialHorn I J K)

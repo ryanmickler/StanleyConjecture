@@ -20,7 +20,7 @@ denominator. This gives a triple `C` such that `U`, `A` and `B` are repetitions 
 The proof that `C` has multiplicity one uses the bound (6) and requires the restriction
 hypotheses of §4.
 
-The stretching and Horn inputs use the translations in `SmoothHornDilation.lean`
+The proof uses two published theorems, which are proved in `SmoothHornDilation.lean`
 and `SmoothHornSupport.lean`. Knutson, Tao and Woodward, *The honeycomb model of
 GL(n) tensor products II*, [arXiv:math/0107011v2](https://arxiv.org/pdf/math/0107011v2),
 §6.1, p. 26, prove preservation of multiplicity one under positive stretching.

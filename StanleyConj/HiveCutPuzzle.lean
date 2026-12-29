@@ -59,7 +59,7 @@ theorem local_const {a : Fin 3 → PuzzleLabel} {A : Prop} (ha : ∀ i, a i = bi
   by_cases h : A <;> simp [Local,ValidUp,ValidDown,ha,bit,h]
 
 /-- The two possible constant pairs and the single allowed separated
-pair give precisely the required cyclic order. -/
+pair give the required cyclic order. -/
 theorem local_pair {a : Fin 3 → PuzzleLabel} {A B : Prop} (h : B → A)
     (ht : a t = middle A B) (hu : a (t+1) = bit A) (hv : a (t+2) = bit B) : Local a := by
   rcases (show t = 0 ∨ t = 1 ∨ t = 2 by omega) with rfl|rfl|rfl

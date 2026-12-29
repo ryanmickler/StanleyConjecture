@@ -192,7 +192,7 @@ fibre of $𝒞_w$ at the origin.
 satisfies
 
 ```math
-N_{n,s}[w]=\Delta\,ℋ_n[w]=\frac{\beta^e\delta}{(-\beta)^m}\,K(𝒞_w). \tag{1}
+N_{n,s}[w]=\Delta\,ℋ_n[w]=\frac{\beta^e\delta}{(-\beta)^m}\,K(𝒞_w). \qquad\text{(1)}
 ```
 
 Moreover, fix a feasible set of occupied direct slots (a direct mask)
@@ -217,7 +217,7 @@ Euler characteristic of the forms by projecting the bundle to $Y$. At
 a fixed flag the factors are
 
 ```math
-\prod_{\text{steps}}\prod_{j\in I,\,k\notin I}\Omega(Y_k/Y_j)\quad\cdot\quad\prod_{i,j}\prod_{p < a_j}\Omega(v_{ijp}). \tag{2}
+\prod_{\text{steps}}\prod_{j\in I,\,k\notin I}\Omega(Y_k/Y_j)\quad\cdot\quad\prod_{i,j}\prod_{p < a_j}\Omega(v_{ijp}). \qquad\text{(2)}
 ```
 
 The denominators of the first product are the cotangent factors for
@@ -288,7 +288,7 @@ redundant linear combinations of them, and they cut out the zero
 section. Their homology sheaves in degree $i$ on $Y$ are
 
 ```math
-\bigwedge^p(\Omega_Y\oplus𝖥)\otimes\bigwedge^i𝖪. \tag{3}
+\bigwedge^p(\Omega_Y\oplus𝖥)\otimes\bigwedge^i𝖪. \qquad\text{(3)}
 ```
 
 The kernel of the evaluation map gives the redundant generators, and
@@ -302,7 +302,7 @@ $d_j$ denotes a charge, not a size in the word. In every cohomological
 degree the charge is at most
 
 ```math
-s\sum_{i,j}\max(0,c_i+d_j). \tag{4}
+s\sum_{i,j}\max(0,c_i+d_j). \qquad\text{(4)}
 ```
 
 First perturb the charges by small rational amounts so that the
@@ -624,7 +624,7 @@ exactly those coefficients, independently for each entry. The
 conormal bundle at $(A_0,0)$ has normal character
 
 ```math
-D_s-O+\overline O \tag{5}
+D_s-O+\overline O \qquad\text{(5)}
 ```
 
 in the space of pairs of matrices. The equations on $A$ remove the
@@ -644,7 +644,7 @@ tangent cone of the union correspondence is linear, with normal
 character
 
 ```math
-N_s=P_\mu+D_s-O+\overline O. \tag{6}
+N_s=P_\mu+D_s-O+\overline O. \qquad\text{(6)}
 ```
 
 In particular its minimal resolution is a Koszul complex with these
@@ -677,7 +677,7 @@ the total monomial is exactly $C_\mu$. Evaluating the free complex at
 the fixed point of §5 now gives
 
 ```math
-𝒩_s(T)=C_\mu\,𝖾(P_\mu+D_s-O+\overline O). \tag{7}
+𝒩_s(T)=C_\mu\,𝖾(P_\mu+D_s-O+\overline O). \qquad\text{(7)}
 ```
 
 By the [ambient theorem](ambient_theorem.md), §§1–4, comparing its
@@ -713,7 +713,7 @@ actual normal directions. Accordingly the prediction (6) gives, in
 $V_T$,
 
 ```math
-N':=C+P_s+P_\mu+D_s-O+\overline O-J_s-\overline I=C+P_\mu+qH-O+\overline{O-I}. \tag{8}
+N':=C+P_s+P_\mu+D_s-O+\overline O-J_s-\overline I=C+P_\mu+qH-O+\overline{O-I}. \qquad\text{(8)}
 ```
 
 By Proposition 4 of `bdd_module.md` and the splitting in §3 of the
@@ -759,7 +759,7 @@ other has image in the required space. In the original ambient space,
 (8) becomes the direct sum
 
 ```math
-N=C+P_\mu+(qH/U)+\overline{U/I}. \tag{9}
+N=C+P_\mu+(qH/U)+\overline{U/I}. \qquad\text{(9)}
 ```
 
 Indeed the chain map from chain $i$ to chain $j$ at level $p$ sends the

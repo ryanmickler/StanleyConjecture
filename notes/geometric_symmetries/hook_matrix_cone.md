@@ -499,7 +499,7 @@ diagram match those of a diagram of the triple, box by box, modulo the hook that
 the wall. The derivation assumes
 [Mickler's pivot congruences](../../HIGHLIGHTS.md#pivot-congruences) and the Macdonald
 form of Conjecture 8.5 for the pivoted triple. Lean now proves the pivot congruences, and
-the Macdonald form of Conjecture 8.5 up to its five cited results. The manuscript constructs
+the Macdonald form of Conjecture 8.5 up to its three cited results. The manuscript constructs
 a lattice factor in the variables $`x_{ij}=\eta M_{ij}/(1-M_{ij})`$, with $\eta=1-t/q$, and
 checks by computer that it has the required wall factorization at every lattice wall for
 n = 3, …, 6. The December version proves this (`wall_factorization_2.tex`, Theorem 5.1,

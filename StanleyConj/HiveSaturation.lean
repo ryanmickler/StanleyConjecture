@@ -3,7 +3,7 @@ import StanleyConj.HiveCorner
 /-!
 # Saturation by varying the boundary
 
-This is §4 of `notes/inprogress/hive_library/incidence.md` at 7cf1bf54.
+This is §4 of `notes/hive_library/incidence.md`.
 For a rational hive with integral boundary, choose small determining
 patterns at the regular boundaries of `m • g + quadHive n`. A pattern
 occurs infinitely often. Its equations force affine dependence on `m`.

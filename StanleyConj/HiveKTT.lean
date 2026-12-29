@@ -1,7 +1,7 @@
 import StanleyConj.HiveFulton
 
 /-!
-# King–Tollu–Toumazet Essential-Horn Factorization via Rigid KTW Puzzles
+# The King–Tollu–Toumazet factorization at an essential Horn equality
 
 This module proves the Littlewood–Richardson factorization theorem of King, Tollu, and
 Toumazet (JCTA 116, 2009, Theorem 1.4) on tight essential Horn faces, using the puzzle–hive
@@ -18,15 +18,15 @@ we construct an explicit bijection
 where `(μ₁, ν₁, lam₁)` and `(μ₀, ν₀, lam₀)` are the restricted and complementary row
 partitions for `(I, J, K)`.
 
-* **Forward composition (`compose`):** Given `(h₁, h₀)`, set
+* **Forward composition (`composeHive`):** Given `(h₁, h₀)`, set
   `h(v) = h₁(pi1 P v) + h₀(pi0 P v)` on `Tri n`. Non-regular rhombi are nonnegative by
   `h₁.isHive`, `h₀.isHive`, and 1D line concavity; regular rhombi ending on `∂ Tri n` are
   nonnegative by monotonicity of `μ, ν, lam`; at every interior vertex `w ∈ Inner n`, each
-  incoming regular edge satisfies an exact `validStar` identity expressing its slack as the
-  sum of its gentle outgoing regular edge slacks plus either `0` or a single unit-rhombus
-  slack of `h₁` or `h₀`. Absence of gentle loops (`¬ P.HasGentleLoop`) then forces all
-  rhombus slacks of `h` to be nonnegative.
-* **Inverse extraction (`extract`):** Given a tight hive `h ∈ IntHive n μ ν lam`, every
+  incoming regular edge satisfies an identity, checked on the 29 valid stars, expressing its
+  slack as the sum of the slacks of its gentle outgoing regular edges, or as one of them plus a
+  single unit-rhombus slack of `h₁` or `h₀`. Absence of gentle loops (`¬ P.HasGentleLoop`) then
+  forces all rhombus slacks of `h` to be nonnegative.
+* **Inverse extraction (`extractHive`):** Given a tight hive `h ∈ IntHive n μ ν lam`, every
   `.ten`-rhombus of `P` is flat in `h` (`flat_of_puzzle_tight`). Using the Legendre region
   `InRegion` of `g = convexHiveOfPuzzle P` and a 3-variable hive exchange lemma, `h` splits
   uniquely as `h(v) = h₁(pi1 P v) + h₀(pi0 P v)` with `h₁(0, 0) = h₀(0, 0) = 0`, and
@@ -709,7 +709,7 @@ private def checkBdryBBool : Bool :=
 private lemma checkBdryBBool_true : checkBdryBBool = true := by decide
 
 /-- Local `w1Dir` / `w0Dir` computation on a rhombus whose diagonal has label `.ten`:
-both the `h₁` and `h₀` contributions vanish identically! -/
+both the `h₁` and `h₀` contributions vanish identically. -/
 lemma slack_composeFn_ten {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     (h₁ h₀ : Vtx → ℤ) {p : Vtx} {k : ZMod 6} (hr : RhombIn n p k)
     (hten : P.edgeDir p k = .ten) :
@@ -798,7 +798,7 @@ lemma slack_composeFn_same_triType {r m : ℕ} {I J K : Finset ℕ}
     have hrh : RhombIn r (pi1 P p) k := ⟨hp1, hpk1, hp11, hpm1⟩
     have := hh₁ (pi1 P p) k hrh
     simp only [slack] at this; linarith
-  · -- Both `.rhombTri` with `P.edgeDir p k ≠ .ten`: reduces to 1D concavity of `h₁` or `h₀`!
+  · -- Both `.rhombTri` with `P.edgeDir p k ≠ .ten`: reduces to 1D concavity of `h₁` or `h₀`.
     have hR : triTypeOfPair (P.edgeDir p k) (P.edgeDir p (k + 1)) = .rhombTri := ht
     have hL : triTypeOfPair (P.edgeDir p (k - 1)) (P.edgeDir p k) = .rhombTri := by
       have := hsame.trans ht
@@ -879,7 +879,7 @@ lemma slack_composeFn_boundary_reg {r m : ℕ} {I J K : Finset ℕ}
   -- Helper: split into the three boundary sides of `Tri (r + m)`:
   -- (1) Left (`wx = 0`), (2) Diagonal (`wx = wy`), (3) Bottom (`wy = r + m`).
   rcases hb with hleft | hdiag | hbot
-  · -- LEFT BOUNDARY: `wx = 0`, `0 < wy < r + m`, and `d ∈ {1, 2}`!
+  · -- Left boundary: `wx = 0`, `0 < wy < r + m`, and `d ∈ {1, 2}`.
     have hwx : wx = 0 := by omega
     subst hwx
     have hd_cases : (d = 1 ∨ d = 2) ∧ 0 < wy ∧ wy < ((r + m : ℕ) : ℤ) := by
@@ -993,7 +993,7 @@ lemma slack_composeFn_boundary_reg {r m : ℕ} {I J K : Finset ℕ}
     rw [hkey.2.2, h1_diff, h0_diff]
     have hanti : ν.rowLen t ≤ ν.rowLen (t - 1) := ν.rowLen_anti (t - 1) t (by omega)
     omega
-  · -- DIAGONAL BOUNDARY: `wx = wy`, `0 < wx < r + m`, and `d ∈ {5, 0}`!
+  · -- Diagonal boundary: `wx = wy`, `0 < wx < r + m`, and `d ∈ {5, 0}`.
     have hxy : wx = wy := by omega
     subst hxy
     have hd_cases : (d = 5 ∨ d = 0) ∧ 0 < wx ∧ wx < ((r + m : ℕ) : ℤ) := by
@@ -1112,7 +1112,7 @@ lemma slack_composeFn_boundary_reg {r m : ℕ} {I J K : Finset ℕ}
     rw [hkey.2.2, h0_diff, h1_diff]
     have hanti : lam.rowLen t ≤ lam.rowLen (t - 1) := lam.rowLen_anti (t - 1) t (by omega)
     omega
-  · -- BOTTOM BOUNDARY: `wy = r + m`, `0 < wx < r + m`, and `d ∈ {3, 4}`!
+  · -- Bottom boundary: `wy = r + m`, `0 < wx < r + m`, and `d ∈ {3, 4}`.
     have hwy : wy = ((r + m : ℕ) : ℤ) := by omega
     subst hwy
     have hd_cases : (d = 3 ∨ d = 4) ∧ 0 < wx ∧ wx < ((r + m : ℕ) : ℤ) := by
@@ -1254,13 +1254,8 @@ lemma slack_composeFn_boundary_reg {r m : ℕ} {I J K : Finset ℕ}
     have hanti : μ.rowLen t ≤ μ.rowLen (t - 1) := μ.rowLen_anti (t - 1) t (by omega)
     omega
 
-/-- Local finite-star identity at an interior vertex: for every valid star `e` and every
-incoming regular direction `k`, one of three cases holds:
-(1) a single gentle outgoing direction `k'` exists and `s_in - s_out(k') = slack h₀ (0, 0) c`
-    (with all four shifted vertices of that `h₀`-rhombus realized among `w0Dir` of the star);
-(2) a single gentle outgoing direction `k'` exists and `s_in - s_out(k') = slack h₁ (0, 0) c`
-    (with all four shifted vertices realized among `w1Dir` of the star);
-(3) two gentle outgoing directions `k₁, k₂` exist and `s_in = s_out(k₁) + s_out(k₂)`. -/
+/-- The coefficient of the vertex `v` in the slack of the composed height function in direction `d`
+at a star `e`. The coefficient is read in `h₁` when `which` is true and in `h₀` when it is false. -/
 private def starSlackCoeff (e : ZMod 6 → PuzzleLabel) (d : ZMod 6) (which : Bool) (v : Vtx) : ℤ :=
   let step : ZMod 6 → Vtx := fun z => if which then w1Dir z (e z) else w0Dir z (e z)
   (if (0, 0) = v then 1 else 0) +
@@ -1268,15 +1263,25 @@ private def starSlackCoeff (e : ZMod 6 → PuzzleLabel) (d : ZMod 6) (which : Bo
   (if step (d + 1) = v then 1 else 0) -
   (if step (d - 1) = v then 1 else 0)
 
+/-- The coefficient of the vertex `v` in the slack at the rhombus based at `(0, 0)` with
+direction `c`. -/
 private def rhombCoeff (c : ZMod 6) (v : Vtx) : ℤ :=
   (if (0, 0) = v then 1 else 0) +
   (if u c = v then 1 else 0) -
   (if u (c + 1) = v then 1 else 0) -
   (if u (c - 1) = v then 1 else 0)
 
+/-- A vertex and its six neighbours, relative to the vertex. -/
 private def starBox : List Vtx :=
   [(0, 0), u 0, u 1, u 2, u 3, u 4, u 5]
 
+/-- Local slack identity at an interior vertex. Write `s_in` for the slack of an incoming regular
+edge with direction `k` and `s_out(k')` for the slack of an outgoing one. One of three cases holds:
+(1) for a gentle outgoing direction `k'`, `s_in - s_out(k')` is the slack of `h₀` at a rhombus
+    whose vertices are the images of the star under `w0Dir`;
+(2) for a gentle outgoing direction `k'`, `s_in - s_out(k')` is the slack of `h₁` at a rhombus
+    whose vertices are the images of the star under `w1Dir`;
+(3) for two gentle outgoing directions `k₁, k₂`, `s_in = s_out(k₁) + s_out(k₂)`. -/
 private def validStar_slack_prop (e : ZMod 6 → PuzzleLabel) (k : ZMod 6) : Prop :=
   (∃ k' : ZMod 6, IsGentleTurn k k' ∧ LocalOut e k' ∧
     ∃ which : Bool, ∃ c : ZMod 6,
@@ -1294,6 +1299,7 @@ private def validStar_slack_prop (e : ZMod 6 → PuzzleLabel) (k : ZMod 6) : Pro
 private instance (e : ZMod 6 → PuzzleLabel) (k : ZMod 6) : Decidable (validStar_slack_prop e k) := by
   unfold validStar_slack_prop; infer_instance
 
+/-- The local slack identity holds at each of the 29 valid stars and each incoming direction. -/
 private lemma validStar_slack_dec :
     ∀ (idx : Fin 29) (k : ZMod 6),
       LocalIn (validStar idx) (k + 3) → validStar_slack_prop (validStar idx) k := by
@@ -1880,8 +1886,8 @@ lemma exists_inRegion_of_s {r m : ℕ} {g : Vtx → ℤ} {s : Vtx} (hs : s ∈ T
   have hq : q ∈ Tri r := mem_triFinset.mp hq_mem
   exact ⟨q, hq, hq, hs, fun q' hq' => hq_min q' (mem_triFinset.mpr hq')⟩
 
-/-- If `q` and `q + u k` both satisfy `InRegion` at `s`, then `pi1 P (q + s) = q` and
-`pi0 P (q + s) = s` for `g = convexHiveOfPuzzle P`. -/
+/-- If `(q, s)` belongs to the Legendre region of `convexHiveOfPuzzle P`, then `q + s` lies in
+`Tri (r + m)`, `pi1 P (q + s) = q` and `pi0 P (q + s) = s`. -/
 lemma pi1_pi0_of_inRegion {r m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (r + m)) (hJ : J ⊆ range (r + m)) (hK : K ⊆ range (r + m))
     (hcI : I.card = r) (hcJ : J.card = r) (hcK : K.card = r)
@@ -1926,7 +1932,7 @@ lemma edge_inc_eq_of_flat {r m : ℕ} {I J K : Finset ℕ}
     linarith
   have hls : legendrePair s₁ (u (dirZMod d)) = legendrePair s₂ (u (dirZMod d)) := by
     rw [hleg_eq s₁ h1a h1b, hleg_eq s₂ h2a h2b]
-  -- Convexity of `InRegion` in `s`: any convex combination along the line stays in `InRegion`!
+  -- Convexity of `InRegion` in `s`: any convex combination along the line stays in `InRegion`.
   have hlin_in : ∀ {x a b : Vtx} {t N : ℕ}, t ≤ N →
       InRegion r m g.1 x a → InRegion r m g.1 x b →
       b = a + ((N : ℤ) * (u (dirZMod d + 1)).1, (N : ℤ) * (u (dirZMod d + 1)).2) →
@@ -2211,7 +2217,7 @@ private lemma extractH1Fn_step {r m : ℕ} {I J K : Finset ℕ}
         dh1_eq_of_inRegion hI hJ hK hcI hcJ hcK P hflat 1 hdd.1 hdd.2.2]
     have h20' : v + u 2 + u 0 = v + u 1 := h20
     simp only [dirZMod, h20']; ring
-  -- Horizontal step (`d = 2`): immediate from `sum_range_succ`!
+  -- Horizontal step (`d = 2`): immediate from `sum_range_succ`.
   have hstep2 : ∀ v : Vtx, EdgeIn r v 2 →
       extractH1Fn hI hJ hK hcI hcJ hcK P h (v + u 2) -
         extractH1Fn hI hJ hK hcI hcJ hcK P h v =
@@ -2226,7 +2232,7 @@ private lemma extractH1Fn_step {r m : ℕ} {I J K : Finset ℕ}
     simp only [extractH1Fn, hv1, hv2', ite_true, u_two, Prod.mk_add_mk, add_zero, hto,
       sum_range_succ, hcast]
     ring
-  -- Vertical step (`d = 0`): by induction on `q.1.toNat` using `hup` + `hdown`!
+  -- Vertical step (`d = 0`): by induction on `q.1.toNat` using `hup` + `hdown`.
   have hstep0 : ∀ (a b : ℕ), a ≤ b → b + 1 ≤ r →
       extractH1Fn hI hJ hK hcI hcJ hcK P h (((a : ℤ), (b : ℤ)) + u 0) -
         extractH1Fn hI hJ hK hcI hcJ hcK P h ((a : ℤ), (b : ℤ)) =
@@ -2330,7 +2336,7 @@ private lemma extractH1Fn_step_inRegion {r m : ℕ} {I J K : Finset ℕ}
     linarith
 
 /-- Extracted `h₀` on `Tri m`: `h (q + s) - h₁ q` for any `q` with `InRegion r m g.1 q s`
-(independent of `q` by `convexHive_min_connected`!). -/
+(independent of `q` by `convexHive_min_connected`). -/
 private def extractH0Fn {r m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (r + m)) (hJ : J ⊆ range (r + m)) (hK : K ⊆ range (r + m))
     (hcI : I.card = r) (hcJ : J.card = r) (hcK : K.card = r)
@@ -2390,7 +2396,7 @@ private lemma extract_compose_eq {r m : ℕ} {I J K : Finset ℕ}
   · simp only [composeFn, hv, ite_false]
     exact (hoff v hv).symm
 
-/-- `extractH1Fn` is a valid integer hive on `Tri r` (by strip telescoping along `u (k + 1)`!). -/
+/-- `extractH1Fn` is a valid integer hive on `Tri r` (by strip telescoping along `u (k + 1)`). -/
 private lemma isIntHive_extractH1Fn {r m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (r + m)) (hJ : J ⊆ range (r + m)) (hK : K ⊆ range (r + m))
     (hcI : I.card = r) (hcJ : J.card = r) (hcK : K.card = r)
@@ -2433,7 +2439,7 @@ private lemma isIntHive_extractH1Fn {r m : ℕ} {I J K : Finset ℕ}
     rw [hsl_eq]
     refine sum_nonneg fun j hj => ?_
     have hjle : j ≤ d := Nat.lt_succ_iff.mp (mem_range.mp hj)
-    -- All four vertices of the `j`-th rhombus lie in `Tri (r + m)`!
+    -- All four vertices of the `j`-th rhombus lie in `Tri (r + m)`.
     have hsj : sL + ((j : ℤ) * (u (k + 1)).1, (j : ℤ) * (u (k + 1)).2) ∈ Tri m := by
       have := cone_point_mem_tri hLq.2.1 hRq.2.1 (d := k + 1) (a := d) (c := 0)
         (by simpa using hs_eq) hjle (le_refl 0)
@@ -2548,7 +2554,7 @@ private lemma isIntHive_extractH1Fn {r m : ℕ} {I J K : Finset ℕ}
     ext <;> (simp only [Prod.fst_add, Prod.snd_add, hu3x, hu3y, slack,
       show (2 : ZMod 6) + 1 = 3 by decide, show (2 : ZMod 6) - 1 = 1 by decide]; omega)
 
-/-- `extractH0Fn` is a valid integer hive on `Tri m` (by strip telescoping along `u (k - 1)`!). -/
+/-- `extractH0Fn` is a valid integer hive on `Tri m` (by strip telescoping along `u (k - 1)`). -/
 private lemma isIntHive_extractH0Fn {r m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (r + m)) (hJ : J ⊆ range (r + m)) (hK : K ⊆ range (r + m))
     (hcI : I.card = r) (hcJ : J.card = r) (hcK : K.card = r)
@@ -2645,7 +2651,7 @@ private lemma isIntHive_extractH0Fn {r m : ℕ} {I J K : Finset ℕ}
         rw [this]; exact hv_tri _ _ hqjm hRk.2.1
     exact hh _ k ⟨hp0, hpk, hp1, hpm⟩
   -- For any `s, k` and `qR, qL` in `InRegion` on the two triangles of `(s, k)`:
-  -- `legendrePair (u k) qR = legendrePair (u k) qL` and `legendrePair (u (k + 1)) qL ≤ legendrePair (u (k + 1)) qR`!
+  -- `legendrePair (u k) qR = legendrePair (u k) qL` and `legendrePair (u (k + 1)) qL ≤ legendrePair (u (k + 1)) qR`.
   have hrel : ∀ (s : Vtx) (k : ZMod 6) (qR qL : Vtx),
       InRegion r m g.1 qR s → InRegion r m g.1 qR (s + u k) → InRegion r m g.1 qR (s + u (k + 1)) →
       InRegion r m g.1 qL s → InRegion r m g.1 qL (s + u k) → InRegion r m g.1 qL (s + u (k - 1)) →
@@ -2853,8 +2859,8 @@ private lemma hasBoundary_extractH1Fn {r m : ℕ} {I J K : Finset ℕ}
       have hprev := ih (by omega)
       rw [sum_range_succ]; linarith
 
-/-- Boundary values of `extractH0Fn` match `(μ₀, ν₀, lam₀)` (immediate from
-`h = h₁ ∘ pi1 + h₀ ∘ pi0` and `hasBoundary_extractH1Fn`!). -/
+/-- Boundary values of `extractH0Fn` match `(μ₀, ν₀, lam₀)`, by `h = h₁ ∘ pi1 + h₀ ∘ pi0` and
+`hasBoundary_extractH1Fn`. -/
 private lemma hasBoundary_extractH0Fn {r m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (r + m)) (hJ : J ⊆ range (r + m)) (hK : K ⊆ range (r + m))
     (hcI : I.card = r) (hcJ : J.card = r) (hcK : K.card = r)
@@ -3038,7 +3044,7 @@ def intHiveEquivProdOfEssentialHorn {r m : ℕ} {I J K : Finset ℕ}
       have hdh : ∀ q (d : Fin 3), EdgeIn r q d →
           dh1 hI hJ hK hcI hcJ hcK P hc.1 q d = h₁.1 (q + u (dirZMod d)) - h₁.1 q := by
         intro q d hed
-        -- Pick an `s` with both `q` and `q + u (dirZMod d)` in `InRegion`!
+        -- Pick an `s` with both `q` and `q + u (dirZMod d)` in `InRegion`.
         have hex : ∃ s : Vtx, InRegion r m g.1 q s ∧ InRegion r m g.1 (q + u (dirZMod d)) s := by
           match d with
           | ⟨0, _⟩ =>

@@ -8,9 +8,10 @@ sizes and positive smaller Littlewood–Richardson coefficients hold.
 The Lean theorem is
 `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` in
 [`SmoothHornSupport.lean`](../../StanleyConj/SmoothHornSupport.lean).
-The [saturation argument](incidence.md) and the rational argument below
-have Lean proofs without admissions. The [verification record](progress.md)
-includes the stretching and factorization theorems proved in the same library.
+The proof uses no admitted result. The [main note](hives_and_puzzles.md)
+defines hives and puzzles and states the related theorems. The
+[saturation argument](incidence.md) gives an integer hive from the rational
+hive found below.
 
 ## Conventions and scope
 

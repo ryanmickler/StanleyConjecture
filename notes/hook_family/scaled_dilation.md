@@ -10,7 +10,7 @@ is the mixed difference expansion of the Macdonald coefficient.
 
 **Status.** Theorems 1, 2 and 3 below are proved in Lean for every hook,
 every second input and every output. They use
-[six admitted published results](#admitted-inputs), of which three suffice
+[four admitted published results](#admitted-inputs), of which three suffice
 when the Littlewood–Richardson coefficient is greater than one. The two
 [extensions](#two-extensions-without-a-lean-proof) near the end have
 written proofs only. All statements concern the total coefficient. They
@@ -55,7 +55,7 @@ After removing it, the coefficient has an expansion
 u^{-m_{T}}F_{T}(q,s,u)
   =\sum_{i+j+k=2N}(q-1)^i(s-1)^j(u-1)^k H_{i,j,k}(q,s,u),
 \qquad H_{i,j,k}\in ℕ[q,s,u].
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Moreover $F_{T}(0,0,u)=c u^{m_{T}}$.
@@ -129,7 +129,7 @@ the numerator of the multigraded Hilbert series of $Z_{a,b}$. Define
 G^{\mathrm{sat}}_{T}
  :=(-1)^N q^{C_{T}}t^{D_{T}}\prod_{e\in E}(1-\chi_e)\, K(Z_{a,b}),
 \quad C_{T}:=n(\mu')+n(\nu'),\quad D_{T}:=N+n(\lambda).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 **Multiplicity one.** Let $c=1$. The union tangent cone of $T$ is then a
@@ -243,7 +243,7 @@ of (2), the contribution of $F$ is
 \varepsilon q^{A_{F}}s^{B_{F}}u^{B_{F}+|D(F)|+L}
   \prod_{e\notin F}(v_e-1),
 \qquad \varepsilon:=(-1)^{N+L}.
-\tag{3}
+\qquad\text{(3)}
 ```
 
 **The exponents are nonnegative.** Set $u=1$. Suppose the smallest
@@ -260,7 +260,7 @@ is $c$. Evaluating (3) there gives
 
 ```math
 0 < c=G_{T}(0,0)=\varepsilon\,\#\{F:A_{F}=B_{F}=0\}.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 Hence $\varepsilon=1$. All exponents in (3) are now nonnegative,
@@ -360,7 +360,7 @@ roles of $Q$ and $S$ are exchanged.
 Q^{R_{F}}S^{T_{F}} z^{d_{F}}
  :=\prod_{e\in D(F)}\chi_e
    \prod_{\substack{e\in O_-(F)\\e\text{ a matrix site}}}\chi_e.
-\tag{5}
+\qquad\text{(5)}
 ```
 
 The integers $R_{F},T_{F}$ and the vector $d_{F}$ depend on $F$ and not on
@@ -368,7 +368,7 @@ the diagram. They may be negative. Replacing $(Q,S)$ by $(uq,t/u)$ with
 $z$ fixed multiplies every matrix character by $u$. Comparing powers of
 $u$ gives
 
-$$ R_{F}-T_{F}=|D(F)|+H-b. \tag{6} $$
+$$ R_{F}-T_{F}=|D(F)|+H-b. \qquad\text{(6)} $$
 
 **All profiles occur.** At $u=1$ write $z_j=q^{x_j}t^{y_j}$. For a span,
 $x_j$ and $y_j$ are the width and the height of the ribbon, each minus
@@ -398,7 +398,7 @@ J(y):=\mathop{\mathrm{arg\,min}}_{F}(T_{F}+y\cdot d_{F}).
 By (4), applied to the triple with profile $x,y$, both minima of
 $A_{F}$ and $B_{F}$ are zero and
 
-$$ |I(x)\cap J(y)|=c\qquad\text{for every }x,y. \tag{7} $$
+$$ |I(x)\cap J(y)|=c\qquad\text{for every }x,y. \qquad\text{(7)} $$
 
 **One facet minimizes everything.** Choose a nonnegative integer vector
 $w$ such that at $x=w$ and at $y=w$ facets with distinct vectors $d_{F}$
@@ -444,7 +444,7 @@ T_{\star}=-\binom{p+1}3-H+\binom{b+1}2,\qquad R_{\star}-T_{\star}=H+ab.
 With (6) we get the size of the lower endpoint for each of the $c$
 minimizing facets,
 
-$$ |D(F_{\star})|=(a+1)b. \tag{8} $$
+$$ |D(F_{\star})|=(a+1)b. \qquad\text{(8)} $$
 
 For the example with $p=3$ and $a=b=1$ this reads $R_{\star}=-2$,
 $T_{\star}=-9$ and $|D(F_{\star})|=2$.
@@ -461,7 +461,7 @@ $u$ in (3) is
 ```math
 B_{F}+|D(F)|+N
  =N+(a+1)b+\Delta R_{F}+y\cdot\Delta d_{F}\ \ge\ m_{T}.
-\tag{9}
+\qquad\text{(9)}
 ```
 
 A facet can have $|D(F)|$ smaller than $(a+1)b$. By (9) the additional
@@ -488,7 +488,7 @@ monomial are the entries of $d_{\star}$,
 ```math
 (d_{\star})_{L_i}=-(a+1)-i(p-1-i)\quad(0\le i < p),\qquad
 (d_{\star})_{W_{k-1}}=-k(p-k)\quad(1\le k < p).
-\tag{10}
+\qquad\text{(10)}
 ```
 
 **Proof of (10).** Start from the staircase and change one horizontal
@@ -519,7 +519,7 @@ and (9) give the **interval formula**
 u^{-m_{T}}\zeta^{-d_{\star}}G^{\mathrm{sat}}_{T}(q,su,u,\zeta)
  =\sum_{F} q^{A_{F}}s^{B_{F}}u^{P_{F}}\zeta^{\Delta d_{F}}
           \prod_{e\notin F}(v_e-1).
-\tag{11}
+\qquad\text{(11)}
 ```
 
 Each monomial on the right has nonnegative exponents, and each $v_e$ is an
@@ -542,7 +542,7 @@ $J^d$. For every triple with a hook input and $c>0$,
   2N & c=1,
 \\ 2N-(p^2+1) & c>1 .
 \end{cases}
-\tag{12}
+\qquad\text{(12)}
 ```
 
 **Lower bound.** The factors $v_e-1$ of the linear equations lie in $J$
@@ -618,10 +618,10 @@ scaled proof adds none.
 
 | Part of the proof | Admitted inputs |
 | --- | --- |
-| Theorems 1–3 for all hooks | all six below |
+| Theorems 1–3 for all hooks | all four below |
 | The case $c>1$: `Partition.normalized_formula`, `Diagram.generic_order`, equation (10) | Haiman's flatness and fibre theorems, and the irreducibility of nested pairs of Gangopadhyay, Rasul and Sebastian with our translation to charts |
 | The case $c=1$ with a linear presentation supplied: `smooth_strong` | Haiman's two theorems |
-| Existence of the linear presentation: `exists_linear` | Haiman's two theorems and the Horn inputs of Fulton, of Belkale and of Knutson, Tao and Woodward |
+| Existence of the linear presentation: `exists_linear` | Haiman's two theorems and Belkale's result on invariant sections |
 | The count $L=N$: `Diagram.lower_eq` | none |
 
 ### Where each step is in Lean

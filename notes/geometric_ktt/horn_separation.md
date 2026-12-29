@@ -68,7 +68,7 @@ with both scalings of the plane. The empty case is described below.
 **Hamiltonian separation theorem.** Assume the selected rows
 give a tight Horn inequality with $h>0$, that $c_T>0$ and that
 
-$$ c_T=c_A c_B. \tag{1} $$
+$$ c_T=c_A c_B. \qquad\text{(1)} $$
 
 Then a local Hamiltonian preserving the union takes its monomial
 point along the family (2) below. In particular there is an
@@ -119,7 +119,7 @@ two factors. The path in the three Hilbert charts has ideals
 ```math
  I_\rho(s):=\bigoplus_{j\ge1}
  x^{j-1}(y-s)^{a_{\rho j}}\,y^{b_{\rho j}}ℂ[y].
- \tag{2}
+ \qquad\text{(2)}
 ```
 
 Call the triple of ideals $P_s$. This is the path of the KTT
@@ -136,7 +136,7 @@ specialize to the monomial triple. Thus T is supported.
 Write $e(U)$ for the dimension of the Zariski tangent space of the
 union at a supported triple U. Upper semicontinuity gives
 
-$$ e(T)\ge e(A)+e(B). \tag{3} $$
+$$ e(T)\ge e(A)+e(B). \qquad\text{(3)} $$
 
 **Lemma.** Equality in (3) is necessary and sufficient for a local
 holomorphic Hamiltonian preserving the union to have $P_s$ as its
@@ -234,7 +234,7 @@ sum. In particular there is a union equation f with
  df(\delta\xi)=-\sum_{\rho,j}\sigma_\rho
       a_{\rho j}\,\delta\xi_{\rho j},\qquad
  (\sigma_\mu,\sigma_\nu,\sigma_\lambda)=(1,1,-1).
- \tag{4}
+ \qquad\text{(4)}
 ```
 
 Here $a_{\rho j}$ counts rows reaching column j among those
@@ -283,7 +283,7 @@ triple as long as a nonproportional tight inequality exists at
 its output rank. The output size strictly decreases in each child.
 This gives a list of supported triples $U_i$ with
 
-$$ T=\bigsqcup_i U_i,\qquad e(T)=\sum_i e(U_i), \tag{5} $$
+$$ T=\bigsqcup_i U_i,\qquad e(T)=\sum_i e(U_i), \qquad\text{(5)} $$
 
 where the union symbol denotes multiset union of rows on each
 side. Every tight inequality in any remaining triple selects
@@ -300,7 +300,7 @@ common summand includes the same number of slots on all sides,
 padding the inputs by zeros as necessary. Then
 
 ```math
- c_A c_B-c_T\ \ge\ \binom{c_C}{2}. \tag{6}
+ c_A c_B-c_T\ \ge\ \binom{c_C}{2}. \qquad\text{(6)}
 ```
 
 In particular (1) implies $c_C=1$. This is the step where ordinary
@@ -362,7 +362,7 @@ In particular, if the determinant is nonzero and a subspace S
 has jump sets $P_j$ in the three flags, then
 
 ```math
- \sum_{j=1}^3\sum_{i\in P_j}d^j_i\le w\dim S. \tag{7}
+ \sum_{j=1}^3\sum_{i\in P_j}d^j_i\le w\dim S. \qquad\text{(7)}
 ```
 
 The jump set records where intersection with S increases as one
@@ -404,7 +404,7 @@ Restriction to interleaved direct sums of flags of B and A gives
 ```math
  H_T\longrightarrow H_B\otimes H_A,\qquad
  \Theta_T(-,G)\longmapsto
- \pm\Theta_B(-,G)\otimes\Theta_A(-,G). \tag{8}
+ \pm\Theta_B(-,G)\otimes\Theta_A(-,G). \qquad\text{(8)}
 ```
 
 Here flags are evaluated on ordered bases, with fixed volume
@@ -457,7 +457,7 @@ equation
 ```math
  \sum_d m_{\mu d}\delta\mu_d+
  \sum_d m_{\nu d}\delta\nu_d-
- \sum_d m_{\lambda d}\delta\lambda_d=0. \tag{9}
+ \sum_d m_{\lambda d}\delta\lambda_d=0. \qquad\text{(9)}
 ```
 
 Here the subscripts d label the length classes in this triple.

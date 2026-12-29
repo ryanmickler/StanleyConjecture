@@ -28,17 +28,18 @@ between `Tri (n - k)` and `Tri k`:
    `v ∈ Tri n` follows from three 1-step transition lemmas (`inRegion_step_zero`,
    `inRegion_step_one`, `inRegion_step_two`), which simultaneously construct the inverse map
    `puzzleOfConvexHive : ConvexHive k α β γ → Puzzle n I J K`.
-3. **Puzzle `1`-contraction (`pi1`, `pi0`, `G`):** On a puzzle `P : Puzzle n I J K`, the edge
+3. **Puzzle `1`-contraction (`pi1`, `pi0`, `pot`):** On a puzzle `P : Puzzle n I J K`, the edge
    vectors `w1 d l` (`0` on `.zero`, `u d` on `.one`, `u (d + 1)` on `.ten`) form a closed
    `Vtx`-valued `1`-form on `Tri n`, integrating to `pi1 P : Vtx → Vtx` with complement
-   `pi0 P v = v - pi1 P v`. The scalar `1`-form `η P p d = L (pi0 P p) (w1 d (P.edge p d))` is
-   likewise closed and integrates to `G P : Vtx → ℤ`. Coordinate monotonicity of `pi1` implies
-   surjectivity onto `Tri k`, connectedness of fibers by `.zero`-edges (so `G P` descends to
-   `g : Tri k → ℤ`), the six local subdifferential inequalities at `(pi1 P v, pi0 P v)`, and
-   hence `IsConvexHive k g` and `InRegion k m g (pi1 P v) (pi0 P v)`.
+   `pi0 P v = v - pi1 P v`. The scalar `1`-form `L (pi0 P p) (w1 d (P.edge p d))` is likewise
+   closed and integrates to the potential `pot P : Vtx → ℤ`. The inequality `pot_legendre_ineq`
+   shows that `pot P` depends only on `pi1 P`. Every edge of `Tri k` lifts to a `.one`-edge of `P`,
+   so `pi1 P` is surjective onto `Tri k` and `pot P` descends to a function `g` on `Tri k`. The same
+   inequality gives `IsConvexHive k g` and `InRegion k m g (pi1 P v) (pi0 P v)`.
 4. **Equivalence and corollaries:** Combining the two maps with `intHiveEquivConvexHive` and
    `Hive.lrCoeff_eq_card_intHive` yields `puzzleEquivConvexHive`,
-   `lrCoeff_hornPart_eq_card_puzzle`, and the forward Horn theorem `horn_of_lrCoeff_pos`.
+   `lrCoeff_hornPart_eq_card_puzzle`, and the forward Horn theorem
+   `horn_inequality_of_lrCoeff_pos`.
 
 ## Alignment with `AFPublic`
 
@@ -52,7 +53,7 @@ All triangular-grid operations (`Vtx`, `u`, `Tri`, `RhombIn`, `slack`, `slack_ad
 
 * A. Knutson, T. Tao, and C. Woodward, *The honeycomb model of `GL_n(ℂ)` tensor products II:
   Puzzles determine facets of the Littlewood–Richardson cone*, J. Amer. Math. Soc. 17 (2004),
-  19–48, `arXiv:math/0107011v2`, Theorem 1 and §2.
+  19–48, `arXiv:math/0107011v2`, Theorem 1 (§1.2, p. 3) and Theorem 2 (§2, p. 6).
 * W. Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*, Bull. Amer.
   Math. Soc. 37 (2000), 209–249, `arXiv:math/9908012v3`, Theorem 11.
 -/
@@ -97,22 +98,27 @@ theorem legendrePair_sub_left (r₁ r₂ q : Vtx) :
 theorem legendrePair_zero_right (r : Vtx) : legendrePair r (0, 0) = 0 := by
   simp [legendrePair]
 
-/-- Evaluation of `legendrePair r` on the six canonical `TriGrid.u` vectors. -/
+/-- `L(r, u 0) = r.2 - r.1`. The next five lemmas evaluate `L(r, ·)` on `u 1, …, u 5`. -/
 theorem legendrePair_u_zero (r : Vtx) : legendrePair r (u 0) = r.2 - r.1 := by
   simp [legendrePair, u_zero]
 
+/-- `L(r, u 1) = r.2`. -/
 theorem legendrePair_u_one (r : Vtx) : legendrePair r (u 1) = r.2 := by
   simp [legendrePair, u_one]
 
+/-- `L(r, u 2) = r.1`. -/
 theorem legendrePair_u_two (r : Vtx) : legendrePair r (u 2) = r.1 := by
   simp [legendrePair, u_two]
 
+/-- `L(r, u 3) = -(r.2 - r.1)`. -/
 theorem legendrePair_u_three (r : Vtx) : legendrePair r (u 3) = -(r.2 - r.1) := by
   simp [legendrePair, u_three]
 
+/-- `L(r, u 4) = -r.2`. -/
 theorem legendrePair_u_four (r : Vtx) : legendrePair r (u 4) = -r.2 := by
   simp only [legendrePair, u_four]; ring
 
+/-- `L(r, u 5) = -r.1`. -/
 theorem legendrePair_u_five (r : Vtx) : legendrePair r (u 5) = -r.1 := by
   simp [legendrePair, u_five]
 
@@ -1609,8 +1615,7 @@ def puzzleOfConvexHive {k m : ℕ} {I J K : Finset ℕ}
           rw [hr5] at h4; linarith
         have heq1 : g.1 (q + u 1) - g.1 q = r.2 := le_antisymm hle hge
         have hstep1 : InRegion k m g.1 (q + u 1) r := by
-          -- Directly verify `InRegion` at `(q + u 1, r)` via `inRegion_step_one` Subcase A,
-          -- or use `inRegion_iff_local` / `inRegion_of_six`? Even simpler: check `qSplit`!
+          -- Verify the six local inequalities at `(q + u 1, r)`.
           have hnext1 : q + r + u 1 ∈ Tri (k + m) := by
             simp only [r]; rw [add_sub_cancel]; exact he1.2
           have hloc := ((inRegion_iff_local g.2.1).mp hqr).2.2
@@ -3038,7 +3043,7 @@ private theorem sum_hornPart_filter {S : Finset ℕ} {k : ℕ} (hS : S.card = k)
         by_contra hgt
         have hlt_i : i < S.orderEmbOfFin hS ⟨s, hs_lt⟩ := by omega
         -- Since `i ∈ S`, `i = S.orderEmbOfFin hS j` for some `j < s`, contradicting `j < s`
-        -- (`S.orderEmbOfFin hS ⟨s - 1, _⟩ < i`!).
+        -- (`S.orderEmbOfFin hS ⟨s - 1, _⟩ < i`).
         obtain ⟨j, hj⟩ : ∃ j : Fin k, S.orderEmbOfFin hS j = i := by
           have hmem : i ∈ Set.range (S.orderEmbOfFin hS) := by
             rw [Finset.range_orderEmbOfFin]; exact hi
@@ -3469,7 +3474,8 @@ convex integer hives with reversed `hornPart` boundaries are in bijection with K
 
 **Source.** Allen Knutson, Terence Tao, and Christopher Woodward, *The honeycomb model of
 `GL_n(ℂ)` tensor products II: Puzzles determine facets of the Littlewood–Richardson cone*,
-J. Amer. Math. Soc. 17 (2004), 19–48, `arXiv:math/0107011v2`, §2, Theorem 1. -/
+J. Amer. Math. Soc. 17 (2004), 19–48, `arXiv:math/0107011v2`, §1.2, Theorem 1, p. 3 (proved in
+§5, p. 23). The proof here uses the discrete Legendre pairing instead. -/
 noncomputable def convexHiveEquivPuzzle {k m : ℕ} {I J K : Finset ℕ}
     (hI : I ⊆ range (k + m)) (hJ : J ⊆ range (k + m)) (hK : K ⊆ range (k + m))
     (hcI : I.card = k) (hcJ : J.card = k) (hcK : K.card = k) :
@@ -3562,7 +3568,8 @@ of common cardinality `k` with `0 < lrCoeff (hornPart I) (hornPart J) (hornPart 
 
 **Source.** William Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert
 calculus*, Bull. Amer. Math. Soc. 37 (2000), 209–249, Theorems 11–12 (necessity direction),
-proved via KTW puzzles (Knutson–Tao–Woodward 2004, `arXiv:math/0107011v2`, §2–§3). -/
+proved via KTW puzzles (Knutson–Tao–Woodward 2004, `arXiv:math/0107011v2`, §2, Theorem 2,
+p. 6). -/
 theorem horn_inequality_of_lrCoeff_pos {n k : ℕ} {μ ν lam : YoungDiagram}
     (hμ : μ.length ≤ n) (hν : ν.length ≤ n) (hlam : lam.length ≤ n)
     (hpos : 0 < lrCoeff μ ν lam)

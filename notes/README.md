@@ -29,6 +29,10 @@ Lean files call its K-theoretic form Statement F_K. See the
   proves the Stacks predicate for two positive input sizes on every chart.
   The last Betti number is one at every prime of the union.
   Lean proof using Haiman's flatness and perfect pairing.
+- [The union correspondence is a linear section of a Grassmannian](grojnowski_union/grassmannian_section.md):
+  over a fixed output point, linear equations on the Plücker coordinates of two quotients cut out the
+  points of the union correspondence. Lean proof over local algebras, using the same two results of
+  Haiman. The form for schemes has a written proof only.
 - [Affine calculations](grojnowski_union/affine_calculations.md): the lemmas on Haiman's
   charts of the Hilbert schemes used in the proof (commutative algebra, resolutions, torus
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
@@ -36,10 +40,18 @@ Lean files call its K-theoretic form Statement F_K. See the
 
 ## Hives and puzzles
 
-[`hive_library/`](hive_library/). The [Horn criterion](hive_library/horn.md)
-and [saturation](hive_library/incidence.md) have Lean proofs without admissions.
-The [verification record](hive_library/progress.md) also covers stretching at
-multiplicity one and King–Tollu–Toumazet factorization at an essential Horn equality.
+[`hive_library/`](hive_library/). A Littlewood–Richardson coefficient counts the integer hives with
+a given boundary. The notes prove four published theorems on these coefficients with hives and
+puzzles. See the [guide's section](../HIGHLIGHTS.md#hives-and-the-horn-inequalities). All four have
+Lean proofs with no admitted results.
+
+- [Hives and puzzles](hive_library/hives_and_puzzles.md): the main note, with the definitions, the
+  four statements, the proof that stretching preserves multiplicity one, the factorization of King,
+  Tollu and Toumazet, and a map of the Lean files.
+- [Saturation](hive_library/incidence.md): a rational hive with integral boundary can be replaced by
+  an integer hive.
+- [The Horn criterion](hive_library/horn.md): a coefficient is positive exactly when the Horn
+  inequalities hold.
 
 ## Geometric KTT
 
@@ -128,7 +140,7 @@ $\nu=(1+r,1^l)$ and all $\mu,\lambda$:
 - [Refined equivariant nonnegativity](hook_family/refined_equivariant.md): the main note. It proves
   the expansion of the equivariant coefficient from the geometry of the tangent cone, and
   [deduces](hook_family/refined_equivariant.md#the-physical-coefficient-for-every-hook) the integral
-  expansion of the Macdonald coefficient and both conjectures. Lean proof, with six admitted
+  expansion of the Macdonald coefficient and both conjectures. Lean proof, with four admitted
   results for the equivariant theorem and three for the other results.
 - [The circular complex](hook_family/circular_complex.md): the simplicial complex used in the main
   note, with two small examples, and an outline of the combinatorial part of its proof. It also
@@ -160,6 +172,17 @@ on windows. The theorem for every hook generalizes the result.
   [`check_bdd_hook_comparison.py`](../scripts/check_bdd_hook_comparison.py). It ends with a
   table of the Lean modules whose names begin with `Hook21` and the proof each belongs to.
 
+## Macdonald cumulants
+
+[`macdonald_cumulants/`](macdonald_cumulants/). See the
+[guide's section](../HIGHLIGHTS.md#schur-positivity-of-macdonald-cumulants).
+
+- [Schur positivity of Macdonald cumulants](macdonald_cumulants/schur_positivity.md): Dołęga,
+  Conjecture 1.2, for any number of partitions. A complex built from Haiman's isospectral Hilbert
+  schemes gives a bigraded representation of the symmetric group whose character is the cumulant.
+  Proved in Lean, up to two admitted results of Haiman. The [exact check](macdonald_cumulants/check_cumulants.py) of small
+  cases uses Sage.
+
 ## Shifted Jack functions
 
 [`shifted_jack/`](shifted_jack/). See the
@@ -169,7 +192,11 @@ on windows. The theorem for every hook generalizes the result.
   Alexandersson and Mickler, Conjecture 4.1, the analogue of Conjecture 8.5 for shifted Jack
   functions. When $|\lambda| < |\mu|+|\nu|$, multiplicity one gives a unique box removable
   from all three partitions, and deleting it reduces the claim to an ordinary triple with
-  Schur coefficient one. Lean proof, with six admitted results.
+  Schur coefficient one. Lean proof, with three admitted results.
+- [Bar monomials and Molev's rule](shifted_jack/bar_monomials_and_molev.md): the theorem of
+  Naqvi, Sahi and Sergel used in the interpolation proof of integrality, and the part of Molev's
+  double Littlewood–Richardson rule used for the shifted strong Stanley conjecture. Lean proofs,
+  with no admitted results.
 
 A note on the integer strengthening of Alexandersson and Féray, Proposition 2, is to be
 written. Until then, see the [progress note](progress/shifted_jack_integrality.md).

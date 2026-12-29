@@ -26,15 +26,25 @@ theorem gutschwager2011_sec_2_conjugation (μ ν lam : YoungDiagram) :
     lrCoeff μ.transpose ν.transpose lam.transpose = lrCoeff μ ν lam :=
   SchurFacts.lrCoeff_transpose μ ν lam
 
-/-- Fulton's conjecture: every positive integral horizontal stretch of a
+/-- **Fulton's conjecture.** Every positive integral horizontal stretch of a
 Littlewood–Richardson triple of multiplicity one has multiplicity one.
 
-Proved in `Hive.lrCoeff_stretch_eq_one` (`StanleyConj/HiveFulton.lean`)
-following Allen Knutson, Terence Tao and Christopher Woodward,
+**Source.** Allen Knutson, Terence Tao and Christopher Woodward,
 *The honeycomb model of GL(n) tensor products II: Puzzles determine facets
 of the Littlewood-Richardson cone*, [arXiv:math/0107011v2](https://arxiv.org/pdf/math/0107011v2),
-§4–§6.1 (pp. 12–27), via puzzle rigidity (absence of gentle loops) and
-scaling of convex hives. -/
+§6.1, p. 26, the statement and proof of Fulton's conjecture. Use the polynomial
+weights `μ, ν, lam` padded to any common positive rank at least their lengths.
+Their stretched weights have parts given by `rowLen_stretch`. Tensor product
+multiplicities are the Schur coefficients by the character identity in William
+Fulton, *Eigenvalues, invariant factors, highest weights, and Schubert calculus*,
+[arXiv:math/9908012v3](https://arxiv.org/pdf/math/9908012v3), §6.2, p. 22,
+immediately before Proposition 3. Checked both passages in the versioned PDFs on
+11 December 2026. The project takes these integer coefficients in ℚ.
+
+**Proof.** This is `Hive.lrCoeff_stretch_eq_one` in `StanleyConj/HiveFulton.lean`.
+It follows §§4–6.1 of the first source: a puzzle is the only one with its boundary
+if and only if it has no gentle loops, and scaling the corresponding convex hive
+creates no gentle loops. -/
 theorem knutson_tao_woodward2004_sec_6_1_stretch (hp : 0 < p)
     (hc : lrCoeff μ ν lam = 1) :
     lrCoeff (stretch p μ) (stretch p ν) (stretch p lam) = 1 :=

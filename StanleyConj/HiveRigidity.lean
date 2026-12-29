@@ -22,7 +22,7 @@ All geometric definitions use the `TriGrid` (`Vtx`, `u : ZMod 6 → Vtx`, `slack
   satisfying the hexagon identity at every interior vertex integrates to a height function
   `w : Vtx → ℤ`.
 * `Hive.Puzzle.exists_witness_hive`: a puzzle with no gentle loops admits an integer hive
-  `w : Vtx → ℤ` whose flat rhombi are precisely its `.ten` edges.
+  `w : Vtx → ℤ` whose flat rhombi are those with diagonal label `.ten`.
 * `Hive.Puzzle.rigid_of_no_gentle_loop` (KTW Theorem 6): a puzzle with no gentle loop is
   rigid (`∀ Q : Puzzle n I J K, Q = P`).
 -/
@@ -417,7 +417,7 @@ lemma Puzzle.not_isRegEdge_rev {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J 
   · rw [h1] at h0'; cases h0'
   · exact hne (h1.trans h1'.symm)
 
-/-- A region edge never carries label `.ten`. -/
+/-- The label of a region edge is not `.ten`. -/
 lemma Puzzle.edgeDir_ne_ten_of_isRegEdge {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {p : Vtx} {k : ZMod 6} (h : P.IsRegEdge p k) :
     P.edgeDir p k ≠ .ten := by
@@ -448,7 +448,7 @@ region edges. -/
 def Puzzle.HasGentleLoop {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K) : Prop :=
   ∃ e : Vtx × ZMod 6, Relation.TransGen P.GentleStep e e
 
-/-- A puzzle `P : Puzzle n I J K` is rigid (KTW §1.2) if it is the unique puzzle with
+/-- A puzzle `P : Puzzle n I J K` is rigid (KTW §1.3, p. 4) if it is the unique puzzle with
 boundary `(I, J, K)`. -/
 def Puzzle.IsRigid {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K) : Prop :=
   ∀ Q : Puzzle n I J K, Q = P
@@ -458,6 +458,7 @@ def Puzzle.regEdgeFinset {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K) :
     Finset (Vtx × ZMod 6) :=
   (triFinset n ×ˢ (Finset.univ : Finset (ZMod 6))).filter (fun e => P.IsRegEdge e.1 e.2)
 
+/-- Membership in `regEdgeFinset` is the predicate `IsRegEdge`. -/
 lemma Puzzle.mem_regEdgeFinset {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {e : Vtx × ZMod 6} :
     e ∈ P.regEdgeFinset ↔ P.IsRegEdge e.1 e.2 := by
@@ -503,12 +504,16 @@ lemma Puzzle.localValid_of_inner {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I 
   P.validSector (inner_subset_tri hp) (add_u_mem_tri_of_inner hp k)
     (add_u_mem_tri_of_inner hp (k + 1))
 
+/-- At an interior vertex `p`, the direction `k` is locally outgoing if and only if `(p, k)` is an
+oriented region edge. -/
 lemma Puzzle.localOut_iff_isRegEdge {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {p : Vtx} (hp : p ∈ TriGrid.Inner n) (k : ZMod 6) :
     LocalOut (P.edgeDir p) k ↔ P.IsRegEdge p k := by
   have hr : RhombIn n p k := rhombIn_of_inner hp k
   simp [LocalOut, localTriType, Puzzle.IsRegEdge, Puzzle.triType, hr]
 
+/-- At an interior vertex `p`, the direction `k` is locally incoming if and only if the reversed
+edge `(p + u k, k + 3)`, which ends at `p`, is an oriented region edge. -/
 lemma Puzzle.localIn_iff_isRegEdge_rev {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {p : Vtx} (hp : p ∈ TriGrid.Inner n) (k : ZMod 6) :
     LocalIn (P.edgeDir p) k ↔ P.IsRegEdge (p + u k) (k + 3) := by
@@ -531,18 +536,26 @@ lemma Puzzle.localIn_iff_isRegEdge_rev {n : ℕ} {I J K : Finset ℕ} (P : Puzzl
 `vtxDet (u 0) (u 2) = +1`. -/
 def vtxDet (a b : Vtx) : ℤ := a.2 * b.1 - a.1 * b.2
 
+/-- The `1`-contraction of an upward puzzle triangle has signed area one if all three labels are
+`.one`, and zero otherwise. -/
 lemma vtxDet_w1_validUp {eL eB eD : PuzzleLabel} (h : ValidUp eL eB eD) :
     vtxDet (w1 0 eL) (w1 2 eB) = if eL = .one ∧ eB = .one ∧ eD = .one then 1 else 0 := by
   revert h; cases eL <;> cases eB <;> cases eD <;> decide
 
+/-- The `1`-contraction of a downward puzzle triangle has signed area one if all three labels are
+`.one`, and zero otherwise. -/
 lemma vtxDet_w1_validDown {eT eR eD : PuzzleLabel} (h : ValidDown eT eR eD) :
     vtxDet (w1 0 eR) (w1 2 eT) = if eT = .one ∧ eR = .one ∧ eD = .one then 1 else 0 := by
   revert h; cases eT <;> cases eR <;> cases eD <;> decide
 
+/-- The `0`-contraction of an upward puzzle triangle has signed area one if all three labels are
+`.zero`, and zero otherwise. -/
 lemma vtxDet_w0_validUp {eL eB eD : PuzzleLabel} (h : ValidUp eL eB eD) :
     vtxDet (w0 0 eL) (w0 2 eB) = if eL = .zero ∧ eB = .zero ∧ eD = .zero then 1 else 0 := by
   revert h; cases eL <;> cases eB <;> cases eD <;> decide
 
+/-- The `0`-contraction of a downward puzzle triangle has signed area one if all three labels are
+`.zero`, and zero otherwise. -/
 lemma vtxDet_w0_validDown {eT eR eD : PuzzleLabel} (h : ValidDown eT eR eD) :
     vtxDet (w0 0 eR) (w0 2 eT) = if eT = .zero ∧ eR = .zero ∧ eD = .zero then 1 else 0 := by
   revert h; cases eT <;> cases eR <;> cases eD <;> decide
@@ -1409,6 +1422,8 @@ def gStrict (v : Vtx) : ℤ := -(v.1 * v.1 + v.2 * v.2 - v.1 * v.2)
 def Puzzle.hPert {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K) (v : Vtx) : ℤ :=
   gStrict (pi1 P v) + gStrict (pi0 P v)
 
+/-- At a rhombus whose diagonal has label `.ten`, or whose two triangles have the same type, the
+slack of `hPert` depends only on the labels of the three edges leaving `p`. -/
 lemma Puzzle.slack_hPert_eq {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {p : Vtx} {k : ZMod 6} (hr : RhombIn n p k)
     (hnonreg : P.edgeDir p k = .ten ∨ P.triType p (k - 1) = P.triType p k) :
@@ -1460,6 +1475,8 @@ lemma Puzzle.slack_hPert_eq {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
   rw [← hw1_add] at h1; rw [← hw0_add] at h0
   linarith
 
+/-- The slack of `hPert` vanishes at every rhombus with diagonal label `.ten`, and is positive at
+every other rhombus whose two triangles have the same type. -/
 lemma Puzzle.slack_hPert_spec {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     {p : Vtx} {k : ZMod 6} (hr : RhombIn n p k) :
     (P.edgeDir p k = .ten → slack P.hPert p k = 0) ∧
@@ -1564,11 +1581,13 @@ def labelOfFin3 : Fin 3 → PuzzleLabel
   | ⟨1, _⟩ => .one
   | ⟨2, _⟩ => .ten
 
+/-- The inverse encoding of `labelOfFin3`. -/
 def fin3OfLabel : PuzzleLabel → Fin 3
   | .zero => 0
   | .one => 1
   | .ten => 2
 
+/-- Decoding the code of a label returns the label. -/
 lemma labelOfFin3_fin3OfLabel (l : PuzzleLabel) : labelOfFin3 (fin3OfLabel l) = l := by
   cases l <;> rfl
 
@@ -1579,10 +1598,12 @@ def LocalValidEdges (e : ZMod 6 → PuzzleLabel) : Prop :=
 instance (e : ZMod 6 → PuzzleLabel) : Decidable (LocalValidEdges e) := by
   unfold LocalValidEdges; infer_instance
 
+/-- A valid configuration of inner and outer labels has locally valid inner edges. -/
 lemma localValidEdges_of_localValid {e o : ZMod 6 → PuzzleLabel} (hv : LocalValid e o) :
     LocalValidEdges e := fun k =>
   ⟨fin3OfLabel (o k), by rw [labelOfFin3_fin3OfLabel]; exact hv k⟩
 
+/-- The six labels around a vertex with codes `a0, …, a5`, for finite checks by `decide`. -/
 def mkEdgeVec (a0 a1 a2 a3 a4 a5 : Fin 3) : ZMod 6 → PuzzleLabel :=
   ![labelOfFin3 a0, labelOfFin3 a1, labelOfFin3 a2,
     labelOfFin3 a3, labelOfFin3 a4, labelOfFin3 a5]
@@ -1698,8 +1719,8 @@ private lemma exists_bound_slack (n : ℕ) (f : Vtx → ℤ) :
     omega
 
 /-- Witness hive for a puzzle without gentle loops (KTW Proposition 3 & Theorem 6):
-there exists `w : Vtx → ℤ` with `IsIntHive n w` whose flat rhombi are *precisely* the `.ten`
-edges of `P`. -/
+there exists `w : Vtx → ℤ` with `IsIntHive n w` whose flat rhombi are those with diagonal label
+`.ten` in `P`. -/
 theorem Puzzle.exists_witness_hive {n : ℕ} {I J K : Finset ℕ} (P : Puzzle n I J K)
     (hno : ¬ P.HasGentleLoop) :
     ∃ w : Vtx → ℤ, IsIntHive n w ∧

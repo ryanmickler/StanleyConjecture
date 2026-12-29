@@ -78,11 +78,11 @@ The zero-extension condition `off_tri` matches `SkewGT.hiveHeight` in
 `AFPublic/Shared/SymmetricFunctions/LittlewoodRichardson/HiveChart.lean` (commit `800f2b8c`). -/
 structure HasBoundary {R : Type*} [AddCommMonoid R] (n : ℕ) (lam mu nu : ℕ → R)
     (h : Vtx → R) : Prop where
-  /-- Left edge `(0, i)` carries the prefix sums of `nu`. -/
+  /-- Left edge: `h (0, i)` is the sum of the first `i` entries of `nu`. -/
   left : ∀ i ≤ n, h (0, (i : ℤ)) = ∑ p ∈ range i, nu p
-  /-- Diagonal `(i, i)` carries the prefix sums of `lam`. -/
+  /-- Diagonal: `h (i, i)` is the sum of the first `i` entries of `lam`. -/
   diag : ∀ i ≤ n, h ((i : ℤ), (i : ℤ)) = ∑ p ∈ range i, lam p
-  /-- Bottom edge `(j, n)` carries the total of `nu` plus the prefix sums of `mu`. -/
+  /-- Bottom edge: `h (j, n)` is the total of `nu` plus the sum of the first `j` entries of `mu`. -/
   bottom : ∀ j ≤ n, h ((j : ℤ), (n : ℤ)) = (∑ p ∈ range n, nu p) + ∑ q ∈ range j, mu q
   /-- Height vanishes outside `Tri n`. -/
   off_tri : ∀ v, v ∉ Tri n → h v = 0

@@ -52,9 +52,11 @@ theorem rotVtx_iter3 (n : ℕ) (v : Vtx) : rotVtx n (rotVtx n (rotVtx n v)) = v 
 /-- Inverse of `rotVtx n` is `rotVtx n ∘ rotVtx n`. -/
 def rotVtxInv (n : ℕ) (v : Vtx) : Vtx := rotVtx n (rotVtx n v)
 
+/-- `rotVtxInv n` is a right inverse of `rotVtx n`. -/
 theorem rotVtx_rotVtxInv (n : ℕ) (v : Vtx) : rotVtx n (rotVtxInv n v) = v :=
   rotVtx_iter3 n v
 
+/-- `rotVtxInv n` is a left inverse of `rotVtx n`. -/
 theorem rotVtxInv_rotVtx (n : ℕ) (v : Vtx) : rotVtxInv n (rotVtx n v) = v :=
   rotVtx_iter3 n v
 
@@ -217,7 +219,7 @@ private theorem zero_segment_u0 {n : ℕ} {f : Vtx → ℚ} (hf : IsHive n f)
       · exact hlt
     -- Let d = f(x, y₁ + k) - f(x, y₁ + k - 1).
     -- Telescope on [0, k]: f(x, y₁ + k) - f(x, y₁) ≥ k * d, so d < 0.
-    -- Telescope on [k, L]: f(x, y₁ + L) - f(x, y₁ + k) ≤ (L - k) * d, so d > 0. Contradiction!
+    -- Telescope on [k, L]: f(x, y₁ + L) - f(x, y₁ + k) ≤ (L - k) * d, so d > 0, a contradiction.
     let d : ℚ := f (x, y₁ + k) - f (x, y₁ + k - 1)
     have hleft : ∀ r : ℕ, r ≤ k →
         (r : ℚ) * d ≤ f (x, y₁ + r) - f (x, y₁) := by
@@ -266,14 +268,13 @@ private theorem zero_segment_u2 {n : ℕ} {f : Vtx → ℚ} (hf : IsHive n f)
     (hx1 : 0 ≤ x₁) (hx : x₁ ≤ x₂) (hxy : x₂ ≤ y) (hyn : y ≤ n)
     (h1 : f (x₁, y) = 0) (h2 : f (x₂, y) = 0) :
     ∀ x : ℤ, x₁ ≤ x → x ≤ x₂ → f (x, y) = 0 := by
-  -- Reduce to `zero_segment_u0` via `rotVtx`!
-  -- `rotVtx n (x, y) = (y - x, n - x)`; wait, `rotVtxInv` sends `(0, y)` to `(y, n)`!
-  -- Even simpler: direct rotation `rotVtx` maps `u 0` to `u 2`, so `f ∘ rotVtx` has `u 0` along `u 2`!
+  -- The rotation `rotVtx` maps direction `u 0` to `u 2`, so `zero_segment_u0` applies to
+  -- `f ∘ rotVtx`.
   let g := f ∘ rotVtx n
   have hg : IsHive n g := isHive_comp_rotVtx hf
   have hgle : ∀ v ∈ Tri n, g v ≤ 0 := fun v hv => hle _ (rotVtx_mem_tri hv)
-  -- `rotVtx n (n - y, n - x) = (y - x, y)`? Wait: `rotVtx n (j', i') = (i' - j', n - j')`.
-  -- We want `i' - j' = x` and `n - j' = y`, i.e., `j' = n - y`, `i' = n - y + x`!
+  -- Since `rotVtx n (j', i') = (i' - j', n - j')`, the point `(x, y)` is the image of
+  -- `j' = n - y`, `i' = n - y + x`.
   have hseg := zero_segment_u0 hg hgle (x := (n : ℤ) - y)
     (y₁ := (n : ℤ) - y + x₁) (y₂ := (n : ℤ) - y + x₂)
     (by omega) (by omega) (by omega) (by omega)
@@ -291,7 +292,7 @@ private theorem zero_segment_u1 {n : ℕ} {f : Vtx → ℚ} (hf : IsHive n f)
     (h1 : f (x₁, x₁ + d) = 0) (h2 : f (x₂, x₂ + d) = 0) :
     ∀ x : ℤ, x₁ ≤ x → x ≤ x₂ → f (x, x + d) = 0 := by
   -- `rotVtx n (j', i') = (i' - j', n - j')`: we want `i' - j' = x` and `n - j' = x + d`,
-  -- i.e. `j' = n - d - x`, `i' = n - d` (horizontal `u 2` segment!).
+  -- i.e. `j' = n - d - x`, `i' = n - d` (a horizontal `u 2` segment).
   let g := f ∘ rotVtx n
   have hg : IsHive n g := isHive_comp_rotVtx hf
   have hgle : ∀ v ∈ Tri n, g v ≤ 0 := fun v hv => hle _ (rotVtx_mem_tri hv)
@@ -355,25 +356,42 @@ theorem int_subset_verts : H.int ⊆ H.verts := fun _ hv =>
 `la` (left vertical, `-u0`), `lb` (top horizontal, `+u2`), `lc` (top-right diagonal, `+u1`),
 `ld` (right vertical, `+u0`), `le` (bottom horizontal, `-u2`), `lf` (bottom-left diagonal, `-u1`). -/
 def la : ℤ := H.x₀ + H.d₁ - H.y₀
+/-- The length of the side `v.2 = y₀`. -/
 def lb : ℤ := H.y₀ - H.d₀ - H.x₀
+/-- The length of the side `v.2 - v.1 = d₀`. -/
 def lc : ℤ := H.x₁ - (H.y₀ - H.d₀)
+/-- The length of the side `v.1 = x₁`. -/
 def ld : ℤ := H.y₁ - (H.x₁ + H.d₀)
+/-- The length of the side `v.2 = y₁`. -/
 def le : ℤ := H.x₁ - (H.y₁ - H.d₁)
+/-- The length of the side `v.2 - v.1 = d₁`. -/
 def lf : ℤ := (H.y₁ - H.d₁) - H.x₀
 
+/-- The side length `la` is nonnegative. -/
 theorem la_nonneg : 0 ≤ H.la := by dsimp [la]; linarith [H.hV6]
+/-- The side length `lb` is nonnegative. -/
 theorem lb_nonneg : 0 ≤ H.lb := by dsimp [lb]; linarith [H.hV1]
+/-- The side length `lc` is nonnegative. -/
 theorem lc_nonneg : 0 ≤ H.lc := by dsimp [lc]; linarith [H.hV2]
+/-- The side length `ld` is nonnegative. -/
 theorem ld_nonneg : 0 ≤ H.ld := by dsimp [ld]; linarith [H.hV3]
+/-- The side length `le` is nonnegative. -/
 theorem le_nonneg : 0 ≤ H.le := by dsimp [le]; linarith [H.hV2, H.hV3, H.hV4, H.hV5, H.hV6]
+/-- The side length `lf` is nonnegative. -/
 theorem lf_nonneg : 0 ≤ H.lf := by dsimp [lf]; linarith [H.hV5]
 
+/-- The left and right sides span the same range of the coordinate `v.2`. -/
 theorem perim_y : H.la + H.lf = H.lc + H.ld := by dsimp [la, lf, lc, ld]; ring
+/-- The top and bottom sides span the same range of the coordinate `v.1`. -/
 theorem perim_x : H.lb + H.lc = H.le + H.lf := by dsimp [lb, lc, le, lf]; ring
+/-- The two chains of sides from `d₀` to `d₁` span the same range of `v.2 - v.1`. -/
 theorem perim_d : H.la + H.lb = H.ld + H.le := by dsimp [la, lb, ld, le]; ring
 
+/-- The range of `v.2` has length `la + lf`. -/
 theorem perim_y_eq : H.y₁ - H.y₀ = H.la + H.lf := by dsimp [la, lf]; ring
+/-- The range of `v.1` has length `lb + lc`. -/
 theorem perim_x_eq : H.x₁ - H.x₀ = H.lb + H.lc := by dsimp [lb, lc]; ring
+/-- The range of `v.2 - v.1` has length `la + lb`. -/
 theorem perim_d_eq : H.d₁ - H.d₀ = H.la + H.lb := by dsimp [la, lb]; ring
 
 /-- Non-degeneracy: `H` contains at least one unit triangle (equivalently `x₀ < x₁`, `y₀ < y₁`,
@@ -394,7 +412,7 @@ theorem exists_unitTri_of_mem {H : FlatHex n} (hnd : H.Nondeg) {v : Vtx} (hv : v
   have hV1 := H.hV1; have hV2 := H.hV2; have hV3 := H.hV3
   have hV4 := H.hV4; have hV5 := H.hV5; have hV6 := H.hV6
   have hx0' := H.hx₀; have hd0' := H.hd₀; have hy1' := H.hy₁
-  -- Try the 6 unit triangles incident to `(j, i)`!
+  -- Try the 6 unit triangles incident to `(j, i)`.
   by_cases c1 : j < H.x₁ ∧ i < H.y₁ ∧ H.d₀ ≤ i - j ∧ i - j < H.d₁
   · left; exact ⟨j, i, by omega, by omega, by omega,
       ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩,
@@ -920,6 +938,8 @@ theorem flatspace_eq_of_mem_int {n : ℕ} {h : Vtx → ℚ} {H₁ H₂ : FlatHex
 
 /-! ### Regular boundary forbids boundary flatspace sides of length ≥ 2 (Buch Property 4) -/
 
+/-- Over a regular boundary, the side of a flatspace on the left edge of `Tri n` has length at
+most one. -/
 theorem la_le_one_of_x0_eq_zero {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h)
     {H : FlatHex n} (hH : IsFlatspace n h H) (hx0 : H.x₀ = 0) : H.la ≤ 1 := by
   by_contra hgt; push Not at hgt
@@ -942,6 +962,8 @@ theorem la_le_one_of_x0_eq_zero {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry 
   rw [es1, es2] at hreg
   dsimp at e1 e2 e3; push_cast at e1 e2 e3; linarith
 
+/-- Over a regular boundary, the side of a flatspace on the bottom edge of `Tri n` has length at
+most one. -/
 theorem le_le_one_of_y1_eq_n {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h)
     {H : FlatHex n} (hH : IsFlatspace n h H) (hy1 : H.y₁ = n) : H.le ≤ 1 := by
   by_contra hgt; push Not at hgt
@@ -968,6 +990,8 @@ theorem le_le_one_of_y1_eq_n {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h
   rw [es1, es2] at hreg
   dsimp at e1 e2 e3; push_cast at e1 e2 e3; linarith
 
+/-- Over a regular boundary, the side of a flatspace on the diagonal edge of `Tri n` has length at
+most one. -/
 theorem lc_le_one_of_d0_eq_zero {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h)
     {H : FlatHex n} (hH : IsFlatspace n h H) (hd0 : H.d₀ = 0) : H.lc ≤ 1 := by
   by_contra hgt; push Not at hgt
@@ -1016,13 +1040,10 @@ private theorem slack_indFn_nonneg_of_three {U : Set Vtx} {p : Vtx} {k : ZMod 6}
   · rw [← slack_swap]; exact h012 (p + u 4) 1 (Or.inr (Or.inl rfl)) (Or.inr ⟨rfl, rfl⟩)
   · rw [← slack_swap]; exact h012 (p + u 5) 2 (Or.inr (Or.inr rfl)) (Or.inr ⟨rfl, rfl⟩)
 
-/-- Master local rhombus slack lemma: for ANY `H : FlatHex n` and a subset `V ⊆ H.verts` defined
-by optional strictness flags `(sx0, sx1, sy0, sy1, sd0, sd1)` on the 6 inequalities of `H`,
-`0 ≤ slack (indFn V) p k` holds for EVERY rhombus inside `H.verts`, provided no pair of active
-strict boundaries meets at a sharp corner! Specifically, we state the 8 clean instances we use:
-(1) all 6 strict with all 6 sides ≥ 1,
-(2–4) single-coordinate slabs `y₀ < i < y₁`, `d₀ < i-j < d₁`, `x₀ < j < x₁`,
-(5–8) 5-of-6 strict (dropping `x₀ < j`, `j < x₁`, `i - j < d₁`, or `d₀ < i - j`). -/
+/-- Suppose that `U` meets the hexagon `H` in the slab `y₀ < v.2 < y₁`. Then the indicator of `U`
+has nonnegative slack on every rhombus with its four vertices in `H`. The next two lemmas treat the
+slabs in the coordinates `v.2 - v.1` and `v.1`, and `slack_hex_subset` treats the subsets of `H`
+given by at least five of the six strict inequalities. -/
 private theorem slack_slab_y {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     (hU : ∀ v ∈ H.verts, v ∈ U ↔ H.y₀ < v.2 ∧ v.2 < H.y₁)
     {p : Vtx} {k : ZMod 6}
@@ -1063,6 +1084,7 @@ private theorem slack_slab_y {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     simp only [hU _ m0, hU _ m1, hU _ m2, hU _ m3, hi, and_self, ite_true]
     split_ifs <;> norm_num
 
+/-- The same statement for the slab `d₀ < v.2 - v.1 < d₁`. -/
 private theorem slack_slab_d {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     (hU : ∀ v ∈ H.verts, v ∈ U ↔ H.d₀ < v.2 - v.1 ∧ v.2 - v.1 < H.d₁)
     {p : Vtx} {k : ZMod 6}
@@ -1107,6 +1129,7 @@ private theorem slack_slab_d {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     simp only [hU _ m0, hU _ m1, hU _ m2, hU _ m3, show i + 1 - (j + 1) = i - j by omega,
       show i - 1 - j = i - (j + 1) by omega]; linarith
 
+/-- The same statement for the slab `x₀ < v.1 < x₁`. -/
 private theorem slack_slab_x {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     (hU : ∀ v ∈ H.verts, v ∈ U ↔ H.x₀ < v.1 ∧ v.1 < H.x₁)
     {p : Vtx} {k : ZMod 6}
@@ -1162,8 +1185,10 @@ private theorem ite_slack_nonneg {P0 P1 P2 P3 : Prop} [Decidable P0] [Decidable 
   · exact False.elim (h2 h2' h3' h0 h1)
   · exact False.elim (h3 h2' h3' h0 h1)
 
-/-- Helper: general 6-side strictness check parameterized by which of the 6 strict bounds are
-enforced! Setting `sx0 = false` drops `x₀ < v.1` (allowing open side `a`); etc. -/
+/-- Suppose that `U` meets `H` in the vertices with `y₀ < v.2 < y₁` that satisfy the further strict
+inequalities selected by the four flags; for example `sx0 = true` imposes `x₀ < v.1`. Then the
+indicator of `U` has nonnegative slack on every rhombus with its four vertices in `H`. The
+hypotheses `ha`–`hf` say that a side between two imposed inequalities has positive length. -/
 private theorem slack_hex_subset {n : ℕ} {H : FlatHex n} {U : Set Vtx}
     (sx0 sx1 sd0 sd1 : Bool)
     (hU : ∀ v ∈ H.verts, v ∈ U ↔
@@ -1336,11 +1361,13 @@ def Valid (n : ℕ) {m : ℤ} : MarkedSide m → Prop
   | .vert x y => 0 < x ∧ x ≤ y ∧ y + m ≤ n
   | .diag d x => 0 < d ∧ 0 ≤ x ∧ x + m + d ≤ n
 
+/-- A marked side of length at least two has an open vertex. -/
 theorem openVerts_nonempty {m : ℤ} (hm : 2 ≤ m) (S : MarkedSide m) : S.openVerts.Nonempty := by
   cases S with
   | vert x y => exact ⟨(x, y + 1), rfl, by omega, by omega⟩
   | diag d x => exact ⟨(x + 1, x + 1 + d), by dsimp; omega, by omega, by omega⟩
 
+/-- The open vertices of a valid marked side are interior vertices of `Tri n`. -/
 theorem openVerts_subset_inner {n : ℕ} {m : ℤ} (_hm : 2 ≤ m) {S : MarkedSide m}
     (hS : S.Valid n) : S.openVerts ⊆ Inner n := by
   cases S with
@@ -1354,6 +1381,7 @@ theorem openVerts_subset_inner {n : ℕ} {m : ℤ} (_hm : 2 ≤ m) {S : MarkedSi
     dsimp at hd h1 h2
     exact ⟨by omega, by omega, by omega⟩
 
+/-- The function `phiMid2` is bounded on valid marked sides, so the chains below are finite. -/
 theorem phiMid2_bounds {n : ℕ} {m : ℤ} (hm : 2 ≤ m) {S : MarkedSide m} (hS : S.Valid n) :
     -2 * (n : ℤ) ≤ S.phiMid2 ∧ S.phiMid2 ≤ 2 * (n : ℤ) := by
   cases S with
@@ -1362,20 +1390,20 @@ theorem phiMid2_bounds {n : ℕ} {m : ℤ} (hm : 2 ≤ m) {S : MarkedSide m} (hS
   | diag d x =>
     rcases hS with ⟨hd, hx, hxn⟩; dsimp [phiMid2]; omega
 
-/-- Predicate: `S` is a LEFT side (`a` or `f`) of `H` of length `m`. -/
+/-- The marked side `S` is a left side (`a` or `f`) of `H` of length `m`. -/
 def IsLeftOf {n : ℕ} {m : ℤ} (S : MarkedSide m) (H : FlatHex n) : Prop :=
   match S with
   | .vert x y => H.x₀ = x ∧ H.y₀ = y ∧ H.la = m
   | .diag d x => H.d₁ = d ∧ H.x₀ = x ∧ H.lf = m
 
-/-- Predicate: `S` is a RIGHT side (`d` or `c`) of `H` of length `m`. -/
+/-- The marked side `S` is a right side (`d` or `c`) of `H` of length `m`. -/
 def IsRightOf {n : ℕ} {m : ℤ} (S : MarkedSide m) (H : FlatHex n) : Prop :=
   match S with
   | .vert x y => H.x₁ = x ∧ H.x₁ + H.d₀ = y ∧ H.ld = m
   | .diag d x => H.d₀ = d ∧ H.y₀ - H.d₀ = x ∧ H.lc = m
 
-/-- Key monotonicity: for ANY non-degenerate `FlatHex`, every left side has strictly smaller
-`phiMid2` than every right side! -/
+/-- In a non-degenerate `FlatHex`, the value of `phiMid2` at a left side is less than its value at a
+right side. This makes the chain of flatspaces below strictly monotone. -/
 theorem phiMid2_lt_of_left_right {n : ℕ} {m : ℤ} (_hm : 2 ≤ m) {H : FlatHex n} (hnd : H.Nondeg)
     {SL SR : MarkedSide m} (hL : SL.IsLeftOf H) (hR : SR.IsRightOf H) :
     SL.phiMid2 < SR.phiMid2 := by
@@ -1491,21 +1519,19 @@ end MarkedSide
 def FlatHex.maxSide {n : ℕ} (H : FlatHex n) : ℤ :=
   max H.la (max H.lb (max H.lc (max H.ld (max H.le H.lf))))
 
-/-- Helper: given a valid marked side `S` of maximal length `m ≥ 2` on the right of a flatspace,
-the unit triangles immediately to the RIGHT of `S` all lie in a SINGLE flatspace `HR` with
-`S.IsLeftOf HR`! -/
+/-- Let `S` be a valid marked side of length `m ≥ 2` on the right of a flatspace, where no flatspace
+has a side longer than `m`. Then the unit triangles to the right of `S` that have an edge on `S` lie
+in a single flatspace `HR`, and `S` is a left side of `HR`. -/
 private theorem exists_right_flatspace {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
     {S : MarkedSide m} (hSv : S.Valid n)
     {HL : FlatHex n} (hHL : IsFlatspace n h HL) (hSR : S.IsRightOf HL) :
     ∃ HR : FlatHex n, IsFlatspace n h HR ∧ S.IsLeftOf HR := by
-  -- Every unit edge of `S` is a side of a flatspace on the RIGHT of `S`, and since `h` is affine
-  -- along `S` (which lies in `HL`), the flatspace `HR` of the first right triangle contains ALL
-  -- vertices of `S`! Wait: let's prove that!
-  -- Because `HR` contains the edge `e_0` of `S`, `h - A_{HR} = 0` on `e_0`, and `h` is affine along
-  -- `S` (since `S ⊆ HL`), so `h - A_{HR}` is AFFINE along `S` and `0` on 2 consecutive points of `S`!
-  -- Hence `h - A_{HR} = 0` on the ENTIRE segment `S`!
+  -- Let `HR` be the flatspace of the first unit triangle to the right of `S`, with affine function
+  -- `A_R`. It contains an edge of `S`, so `h - A_R` vanishes at two consecutive points of `S`.
+  -- The height `h` is affine along `S`, because `S` lies in `HL`. Hence `h - A_R` is affine along
+  -- `S` and vanishes on all of `S`.
   cases S with
   | vert x y =>
     rcases hSv with ⟨hx, hxy, hyn⟩
@@ -1623,8 +1649,8 @@ private theorem exists_right_flatspace {n : ℕ} {h : Vtx → ℚ} (hh : IsHive 
     dsimp [FlatHex.lf] at hlf_le
     refine ⟨HR, hHR', hd1R, by omega, by dsimp [FlatHex.lf]; omega⟩
 
-/-- Symmetric helper: given a valid marked side `S` of maximal length `m ≥ 2` on the left of a
-flatspace `HR`, there exists a flatspace `HL` immediately to the LEFT of `S` with `S.IsRightOf HL`. -/
+/-- The reflected statement: if `S` is a left side of a flatspace, then the unit triangles to the
+left of `S` lie in a single flatspace `HL`, and `S` is a right side of `HL`. -/
 private theorem exists_left_flatspace {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
@@ -1734,9 +1760,10 @@ private theorem exists_left_flatspace {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n
     dsimp [FlatHex.lc] at hlc_le
     refine ⟨HL, hHL', hd0L, by omega, by dsimp [FlatHex.lc]; omega⟩
 
-/-- Classification of a non-hexagonal flatspace `H` of max side `≤ m` entered from the LEFT across
-`SL`: either it continues to a valid right marked side `SR` (triangle or parallelogram), or it
-stops (trapezoid or pentagon, with only sharp corners at the endpoints of `SL`)! -/
+/-- Classification of a non-hexagonal flatspace `H` with sides of length at most `m` that is entered
+from the left across `SL`. Either it has a valid marked side `SR` on the right (a triangle or a
+parallelogram), or the chain stops at `H` (a trapezoid or a pentagon, whose sharp corners are at the
+endpoints of `SL`). -/
 private theorem classify_right_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
@@ -1808,7 +1835,7 @@ private theorem classify_right_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularB
         rcases hv with ⟨a1, a2, a3, a4, a5, a6⟩
         dsimp [FlatHex.int, MarkedSide.openVerts, SR, FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf] at *
         omega
-    · -- Stopping case (trapezoid or pentagon): `lc > 0, ld > 0, le > 0`, `sx0 = false`!
+    · -- Stopping case (trapezoid or pentagon): `lc > 0, ld > 0, le > 0`, `sx0 = false`.
       right
       intro U hU p k h0 h1 h2 h3
       have hpos : 0 < H.la ∧ 0 < H.lc ∧ 0 < H.ld ∧ 0 < H.le := by omega
@@ -1869,7 +1896,7 @@ private theorem classify_right_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularB
         rcases hv with ⟨a1, a2, a3, a4, a5, a6⟩
         dsimp [FlatHex.int, MarkedSide.openVerts, SR, FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf] at *
         omega
-    · -- Stopping case across `f`: `lb > 0, lc > 0, ld > 0, lf > 0`, `sd1 = false`!
+    · -- Stopping case across `f`: `lb > 0, lc > 0, ld > 0, lf > 0`, `sd1 = false`.
       right
       intro U hU p k h0 h1 h2 h3
       have hpos : 0 < H.lb ∧ 0 < H.lc ∧ 0 < H.ld ∧ 0 < H.lf := by omega
@@ -1890,8 +1917,8 @@ private theorem classify_right_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularB
         · left; exact ⟨hb1, hb2, b3, b4, hb5, hd⟩
         · right; exact ⟨by omega, by omega, by omega⟩
 
-/-- Symmetric classification when entered from the RIGHT across `SR`: either it continues LEFT
-to a valid marked side `SL`, or it stops! -/
+/-- The reflected classification for a flatspace entered from the right across `SR`: either it has a
+valid marked side `SL` on the left, or the chain stops. -/
 private theorem classify_left_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBdry n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
@@ -1952,7 +1979,7 @@ private theorem classify_left_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBd
         intro ⟨j, i⟩ hv; rw [hU _ hv]; rcases hv with ⟨a1, a2, a3, a4, a5, a6⟩
         dsimp [FlatHex.int, MarkedSide.openVerts, SL, FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf] at *
         omega
-    · -- Stopping case on the right side `d`: `la > 0, lb > 0, ld > 0, lf > 0`, `sx1 = false`!
+    · -- Stopping case on the right side `d`: `la > 0, lb > 0, ld > 0, lf > 0`, `sx1 = false`.
       right
       intro U hU p k h0 h1 h2 h3
       have hpos : 0 < H.la ∧ 0 < H.lb ∧ 0 < H.ld ∧ 0 < H.lf := by omega
@@ -2003,7 +2030,7 @@ private theorem classify_left_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBd
         intro ⟨j, i⟩ hv; rw [hU _ hv]; rcases hv with ⟨a1, a2, a3, a4, a5, a6⟩
         dsimp [FlatHex.int, MarkedSide.openVerts, SL, FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf] at *
         omega
-    · -- Stopping case on the right side `c`: `la > 0, lc > 0, le > 0, lf > 0`, `sd0 = false`!
+    · -- Stopping case on the right side `c`: `la > 0, lc > 0, le > 0, lf > 0`, `sd0 = false`.
       right
       intro U hU p k h0 h1 h2 h3
       have hpos : 0 < H.la ∧ 0 < H.lc ∧ 0 < H.le ∧ 0 < H.lf := by omega
@@ -2022,8 +2049,9 @@ private theorem classify_left_step {n : ℕ} {h : Vtx → ℚ} (hr : IsRegularBd
         · left; exact ⟨hb1, hb2, b3, b4, hd, hb6⟩
         · right; exact ⟨by omega, by omega, by omega⟩
 
-/-- A right-going chain starting from a valid marked side `S₀` (entered from the left): a nonempty
-list of `(F, maybeNextSide)` pairs ending at a stopping flatspace! -/
+/-- The chain of flatspaces to the right of a valid marked side `S₀`. The list `Fs` of flatspaces is
+nonempty, consecutive flatspaces share the marked sides in the list `Ss`, and the last flatspace is
+one at which the chain stops. -/
 private theorem build_right_chain {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h) (hr : IsRegularBdry n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
@@ -2151,7 +2179,7 @@ private theorem build_right_chain {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h) 
       exact ⟨fun h => by rcases h with a | b | ⟨f, _⟩; exacts [Or.inl a, Or.inr b, f.elim],
              fun h => by rcases h with a | b; exacts [Or.inl a, Or.inr (Or.inl b)]⟩
 
-/-- Symmetric left-going chain starting from a valid marked side `S₀` (entered from the right). -/
+/-- The reflected chain of flatspaces to the left of a valid marked side `S₀`. -/
 private theorem build_left_chain {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h) (hr : IsRegularBdry n h)
     {m : ℤ} (hm : 2 ≤ m)
     (hmax : ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ m)
@@ -2279,8 +2307,8 @@ private theorem build_left_chain {n : ℕ} {h : Vtx → ℚ} (hh : IsHive n h) (
       exact ⟨fun h => by rcases h with a | b | ⟨f, _⟩; exacts [Or.inl a, Or.inr b, f.elim],
              fun h => by rcases h with a | b; exacts [Or.inl a, Or.inr (Or.inl b)]⟩
 
-/-- Combining a left chain and a right chain from a valid max-length marked side `S₀` yields an
-increasable subset `U`! -/
+/-- The interiors of the flatspaces in the left and right chains of a marked side `S₀` of maximal
+length, together with the open vertices of the marked sides, form an increasable subset. -/
 private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     (hh : IsHive n h) (hr : IsRegularBdry n h)
     {m : ℤ} (hm : 2 ≤ m)
@@ -2291,7 +2319,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     (hhas : (∃ HL, IsFlatspace n h HL ∧ S₀.IsRightOf HL) ∨
             (∃ HR, IsFlatspace n h HR ∧ S₀.IsLeftOf HR)) :
     ∃ U : Set Vtx, IsIncreasable n h U := by
-  -- Ensure we have BOTH `HL` on the left of `S₀` and `HR` on the right of `S₀`!
+  -- There is a flatspace `HL` on the left of `S₀` and a flatspace `HR` on the right.
   have hboth : (∃ HL, IsFlatspace n h HL ∧ S₀.IsRightOf HL) ∧
                (∃ HR, IsFlatspace n h HR ∧ S₀.IsLeftOf HR) := by
     rcases hhas with ⟨HL, hHL, hSR⟩ | ⟨HR, hHR, hSL⟩
@@ -2302,7 +2330,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     build_right_chain hh hr hm hmax hnohex (4 * n + 1) S₀ hSv (by omega) hboth.1
   obtain ⟨FsL, SsL, hlenL, hFsL, hSsL, hphiL, hadjL, hfirstL, hlocalL⟩ :=
     build_left_chain hh hr hm hmax hnohex (4 * n + 1) S₀ hSv (by omega) hboth.2
-  -- Stitch left chain (reversed) + `S₀` + right chain into a single indexed chain!
+  -- Join the reversed left chain, `S₀` and the right chain into a single indexed chain.
   let allF : List (FlatHex n) := FsL.reverse ++ FsR
   let allS : List (MarkedSide m) := SsL.reverse ++ (S₀ :: SsR)
   have hlen_all : allF.length = allS.length + 1 := by
@@ -2319,7 +2347,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
       · exact hSv
       · exact hSsR S h3
   -- Adjacency along the stitched chain `allF`, `allS`:
-  -- For every `i < allS.length`: `allS[i]` is RightOf `allF[i]` and LeftOf `allF[i+1]`!
+  -- For every `i < allS.length`: `allS[i]` is a right side of `allF[i]` and a left side of `allF[i+1]`.
   have hadj_all : ∀ i (hi : i < allS.length),
       allS[i].IsRightOf (allF[i]'(by omega)) ∧
       allS[i].IsLeftOf (allF[i + 1]'(by omega)) := by
@@ -2371,7 +2399,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
           simpa [← e0] using this
         rw [hcons]
         exact ⟨by convert hpair.1 using 2, by convert hpair.2 using 2⟩
-  -- Strictly increasing `phiMid2` along `allS`!
+  -- The function `phiMid2` is strictly increasing along `allS`.
   have hphi_mono : ∀ i j (hi : i < allS.length) (hj : j < allS.length),
       i < j → allS[i].phiMid2 < allS[j].phiMid2 := by
     have hstep : ∀ i (hi : i + 1 < allS.length), allS[i].phiMid2 < allS[i + 1].phiMid2 := fun i hi => by
@@ -2386,7 +2414,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     | zero => exact hstep i hj
     | succ d ih =>
       exact lt_trans (ih (by omega) (by omega)) (hstep (i + 1 + d) hj)
-  -- Therefore all flatspaces in `allF` are pairwise distinct!
+  -- Therefore all flatspaces in `allF` are pairwise distinct.
   have hallF_nodup : ∀ i j (hi : i < allF.length) (hj : j < allF.length),
       allF[i] = allF[j] → i = j := by
     intro i j hi hj heq
@@ -2403,7 +2431,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     by_cases heq' : i = j - 1
     · subst heq'; omega
     · have hlt' := hphi_mono i (j - 1) (by omega) (by omega) (by omega); omega
-  -- Define `U` as the union of all flatspace interiors and all marked-side open interiors!
+  -- Define `U` as the union of all flatspace interiors and all marked-side open interiors.
   let U : Set Vtx :=
     {v | (∃ F ∈ allF, v ∈ F.int) ∨ (∃ S ∈ allS, v ∈ S.openVerts)}
   refine ⟨U, ?_, ?_, ?_⟩
@@ -2417,7 +2445,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
     obtain ⟨F, hF, m0, m1, m2, m3⟩ := exists_flatspace_of_flat hh hflat
     by_cases hmem : F ∈ allF
     · obtain ⟨idx, hidx, hF_eq⟩ := List.getElem_of_mem hmem
-      -- Characterize `U ∩ F.verts` using pairwise distinctness of `allF`!
+      -- Characterize `U ∩ F.verts` using pairwise distinctness of `allF`.
       have hchar : ∀ v ∈ F.verts, v ∈ U ↔
           v ∈ F.int ∨
           (∃ h1 : 0 < idx, v ∈ (allS[idx - 1]'(by omega)).openVerts) ∨
@@ -2441,7 +2469,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
           · exact Or.inl ⟨F, hmem, hI⟩
           · exact Or.inr ⟨allS[idx - 1]'(by omega), List.getElem_mem _, hS1⟩
           · exact Or.inr ⟨allS[idx]'h2, List.getElem_mem _, hS2⟩
-      -- Dispatch to `hlocalL` (if `idx < FsL.length`) or `hlocalR` (if `FsL.length ≤ idx`)!
+      -- Dispatch to `hlocalL` (if `idx < FsL.length`) or `hlocalR` (if `FsL.length ≤ idx`).
       by_cases hside : idx < FsL.length
       · have hLF : FsL.reverse.length = FsL.length := List.length_reverse
         have hLS : SsL.reverse.length = SsL.length := List.length_reverse
@@ -2453,7 +2481,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
         rw [← hF_is] at hloc
         apply hloc _ p k m0 m1 m2 m3
         intro v hv; rw [hchar v hv]
-        -- Match the left/right marked sides in `FsL` (reversed)!
+        -- Match the left/right marked sides in `FsL` (reversed).
         by_cases htop : idx = FsL.length - 1
         · have ez : FsL.length - 1 - idx = 0 := by omega
           simp only [ez, ↓reduceDIte]
@@ -2524,7 +2552,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
               · exact Or.inl a
               · exact Or.inr (Or.inr ⟨hidx_lt, by rwa [eR]⟩)
               · exact Or.inr (Or.inl ⟨hp, by rwa [eL]⟩)
-      · -- Right half (`FsL.length ≤ idx`): dispatch to `hlocalR`!
+      · -- Right half (`FsL.length ≤ idx`): dispatch to `hlocalR`.
         have hLF : FsL.reverse.length = FsL.length := List.length_reverse
         have hLS : SsL.reverse.length = SsL.length := List.length_reverse
         have hF_is : F = FsR[idx - FsL.length]'(by
@@ -2609,7 +2637,7 @@ private theorem exists_increasable_of_markedSide {n : ℕ} {h : Vtx → ℚ}
               · exact Or.inl a
               · exact Or.inr (Or.inl ⟨hpos, by rwa [eL]⟩)
               · exact False.elim (hlast hk)
-    · -- `F ∉ allF`: NO vertex of `F` lies in `U`, so `slack (indFn U) p k = 0`!
+    · -- `F ∉ allF`: no vertex of `F` lies in `U`, so `slack (indFn U) p k = 0`.
       have hnotin : ∀ v ∈ F.verts, v ∉ U := by
         rintro v hv (⟨F', hF'm, hv'⟩ | ⟨S, hSm, hv'⟩)
         · have hEq := flatspace_eq_of_mem_int (hallF_fs F' hF'm) hF hv' hv
@@ -2660,13 +2688,13 @@ private theorem exists_max_flatspace {n : ℕ} {h : Vtx → ℚ}
   omega
 
 /-- No flatspace of a hive with regular boundary and no increasable subsets can have a side of
-length ≥ 2! -/
+length ≥ 2. -/
 private theorem maxSide_le_one_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
     (hh : IsHive n h) (hr : IsRegularBdry n h)
     (hno : ∀ U : Set Vtx, ¬ IsIncreasable n h U) :
     ∀ F : FlatHex n, IsFlatspace n h F → F.maxSide ≤ 1 := by
-  -- Helper: if ANY flatspace of `g` (which has `IsHive`, `IsRegularBdry`, no increasable) has
-  -- a non-horizontal maximal side (`la = m ∨ ld = m ∨ lc = m ∨ lf = m`), contradiction!
+  -- First case: no flatspace of a hive `g` with regular boundary and no increasable subset has a
+  -- non-horizontal maximal side (`la = m ∨ ld = m ∨ lc = m ∨ lf = m`).
   have hno_nonhoriz : ∀ (g : Vtx → ℚ), IsHive n g → IsRegularBdry n g →
       (∀ U : Set Vtx, ¬ IsIncreasable n g U) →
       ∀ (m : ℤ) (H : FlatHex n), 2 ≤ m → IsFlatspace n g H →
@@ -2707,26 +2735,20 @@ private theorem maxSide_le_one_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
       obtain ⟨U, hU⟩ := exists_increasable_of_markedSide hg hgr hm hmax hnohex hSv
         (Or.inr ⟨H, hH, rfl, rfl, hlf⟩)
       exact hgno U hU
-  -- Now prove by contradiction: if any flatspace has `maxSide ≥ 2`, take a maximal one `H`!
+  -- Suppose that some flatspace has `maxSide ≥ 2`, and take `H` with `maxSide` maximal.
   by_contra hbad; push Not at hbad
   obtain ⟨F₀, hF₀, hgt⟩ := hbad
   obtain ⟨m, H, hm, hH, hHm, hmax⟩ := exists_max_flatspace ⟨F₀, hF₀, by omega⟩
-  -- If `la, ld, lc, lf` hits `m`, done! Otherwise `lb = m` or `le = m`, so rotate by `rotVtx n`!
+  -- If one of `la, ld, lc, lf` equals `m`, the first case applies. Otherwise `lb = m` or `le = m`,
+  -- and we rotate by `rotVtx n`.
   by_cases hnh : H.la = m ∨ H.ld = m ∨ H.lc = m ∨ H.lf = m
   · exact hno_nonhoriz h hh hr hno m H hm hH hmax hnh
-  · -- Horizontal side `lb = m` or `le = m`! Rotate `h` by `rotVtx n`: `g := h ∘ rotVtx n`!
-    -- Under `rotVtx n (j, i) = (i - j, n - j)`:
-    --   `v.1' = i - j = d`, `v.2' = n - j = n - x`, `v.2' - v.1' = n - i = n - y`!
-    -- So a flatspace `H` of `h` maps to a flatspace `H'` of `g` with:
-    --   `x₀' = n - y₁`, `x₁' = n - y₀`? Wait: `g(w) = h(rotVtx n w)`!
-    --   `w ∈ H'.verts ↔ rotVtx n w ∈ H.verts`!
-    --   `rotVtx n (j', i') = (i' - j', n - j') ∈ H.verts` iff:
-    --     `x₀ ≤ i' - j' ≤ x₁`, `y₀ ≤ n - j' ≤ y₁`, `d₀ ≤ (n - j') - (i' - j') = n - i' ≤ d₁`!
-    --   That is: `n - y₁ ≤ j' ≤ n - y₀`, `n - d₁ ≤ i' ≤ n - d₀`, `x₀ ≤ i' - j' ≤ x₁`!
-    --   Check side lengths of `H'`:
-    --     `la' = (n - y₁) + x₁ - (n - d₁) = x₁ - (y₁ - d₁) = H.le`!
-    --     `ld' = (n - d₀) - ((n - y₀) + x₀) = y₀ - d₀ - x₀ = H.lb`!
-    --   SO `H.lb = m ∨ H.le = m` BECOMES `H'.ld = m ∨ H'.la = m` (VERTICAL)!!
+  · -- The horizontal side `lb` or `le` has length `m`. Set `g := h ∘ rotVtx n`. A flatspace `H` of
+    -- `h` gives a flatspace `H'` of `g` with `w ∈ H'.verts ↔ rotVtx n w ∈ H.verts`. Since
+    -- `rotVtx n (j', i') = (i' - j', n - j')`, the inequalities for `H'` are
+    -- `n - y₁ ≤ j' ≤ n - y₀`, `n - d₁ ≤ i' ≤ n - d₀` and `x₀ ≤ i' - j' ≤ x₁`.
+    -- Its side lengths include `H'.la = H.le` and `H'.ld = H.lb`, so the maximal side of `H'` is
+    -- vertical and the first case applies to `g`.
     let g := h ∘ rotVtx n
     have hg : IsHive n g := isHive_comp_rotVtx hh
     have hgr : IsRegularBdry n g := isRegularBdry_comp_rotVtx hr
@@ -2767,10 +2789,10 @@ private theorem maxSide_le_one_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
       refine ⟨K', hK'_fs, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
         (dsimp [K', FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf]; ring)
     -- Also every flatspace `F'` of `g` pulls back via `rotVtxInv` (= `rotVtx ∘ rotVtx`) to a flatspace of `h`,
-    -- preserving `maxSide`!
+    -- preserving `maxSide`.
     have hmax_g : ∀ F' : FlatHex n, IsFlatspace n g F' → F'.maxSide ≤ m := by
       intro F' hF'
-      -- Rotate `F'` twice via `rotVtx` to get a flatspace of `g ∘ rotVtx ∘ rotVtx = h`!
+      -- Rotate `F'` twice via `rotVtx` to get a flatspace of `g ∘ rotVtx ∘ rotVtx = h`.
       have hrot_back : ∀ (kfn : Vtx → ℚ) (K : FlatHex n), IsFlatspace n kfn K →
           ∃ K' : FlatHex n, IsFlatspace n (kfn ∘ rotVtx n) K' ∧ K'.maxSide = K.maxSide := by
         intro kfn K ⟨⟨hxn, hyn, hdn⟩, c, a, b, hle, hiff⟩
@@ -2827,13 +2849,13 @@ theorem smallFlatspaces_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
       ¬ (0 < F.la ∧ 0 < F.lb ∧ 0 < F.lc ∧ 0 < F.ld ∧ 0 < F.le ∧ 0 < F.lf) :=
     fun F hF ⟨a, b, c, d, e, f⟩ => hno F.int (isIncreasable_int_of_hex hh hF a b c d e f)
   constructor
-  · -- Upward unit triangle `Δ(j, i)` cannot belong to 2 flat rhombi!
+  · -- Upward unit triangle `Δ(j, i)` cannot belong to 2 flat rhombi.
     intro j i hj0 hji hin
     by_contra hgt; push Not at hgt
     obtain ⟨H, hH, ha, hb, hc⟩ := exists_flatspace_up hh hj0 hji hin
     have hms := hle1 H hH
     have hnh := hnohex H hH
-    -- Helper: if `Flat n h p k` shares `Δ(j, i)`, its 4th vertex lies in `H.verts`!
+    -- Helper: if `Flat n h p k` shares `Δ(j, i)`, its 4th vertex lies in `H.verts`.
     have hflat_in : ∀ {p k}, Flat n h p k →
         (j, i) ∈ ({p, p + u k, p + u (k + 1), p + u (k - 1)} : Set Vtx) →
         (j, i + 1) ∈ ({p, p + u k, p + u (k + 1), p + u (k - 1)} : Set Vtx) →
@@ -2860,7 +2882,7 @@ theorem smallFlatspaces_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
         (Or.inr (Or.inl (add_u2 j (i + 1)).symm))).2.2.2
       have e : (j, i + 1) + u (2 - 1) = (j + 1, i + 2) := by rw [add_u2m]; ext <;> omega
       exact e ▸ h4
-    -- Check the 3 pairs of flat rhombi: each forces `maxSide ≥ 2` or all 6 sides ≥ 1!
+    -- Check the 3 pairs of flat rhombi: each forces `maxSide ≥ 2` or all 6 sides ≥ 1.
     have hnn_a := H.la_nonneg; have hnn_b := H.lb_nonneg; have hnn_c := H.lc_nonneg
     have hnn_d := H.ld_nonneg; have hnn_e := H.le_nonneg; have hnn_f := H.lf_nonneg
     dsimp [FlatHex.maxSide, FlatHex.la, FlatHex.lb, FlatHex.lc, FlatHex.ld, FlatHex.le, FlatHex.lf] at *
@@ -2882,7 +2904,7 @@ theorem smallFlatspaces_of_no_increasable {n : ℕ} {h : Vtx → ℚ}
     · have v1 := h1_mem f1; have v2 := h2_mem f2
       rcases v1 with ⟨p1, p2, p3, p4, p5, p6⟩; rcases v2 with ⟨q1, q2, q3, q4, q5, q6⟩
       dsimp at *; omega
-  · -- Downward unit triangle `∇(j, i)` cannot belong to 2 flat rhombi!
+  · -- Downward unit triangle `∇(j, i)` cannot belong to 2 flat rhombi.
     intro j i hj0 hji hin
     by_contra hgt; push Not at hgt
     obtain ⟨H, hH, ha, hb, hc⟩ := exists_flatspace_down hh hj0 hji hin

@@ -652,8 +652,8 @@ theorem flat_of_puzzle_tight {R : Type*} [AddCommGroup R] [LinearOrder R] [IsOrd
 /-- The Grassmannian partition `p(I)` attached to a finite set `I ⊆ ℕ` of zero-based row indices:
 for `I = {a_0 < a_1 < … < a_{k-1}}`, its parts in weakly decreasing order are
 `a_{k-1} - (k - 1) ≥ … ≥ a_1 - 1 ≥ a_0 - 0`.
-Uses the exact same definition as `UnionCorr.KTT.hornPart` in `StanleyConj/GenKTT.lean` so the two
-are definitionally equal. -/
+This is the definition of `UnionCorr.KTT.hornPart` in `StanleyConj/GenKTT.lean`, so the two are
+definitionally equal. -/
 def hornPart (I : Finset ℕ) : YoungDiagram :=
   YoungDiagram.ofRowLens
     ((((I.sort (· ≤ ·)).mapIdx fun a i => i - a : List ℕ) : Multiset ℕ).sort (· ≥ ·))

@@ -7,10 +7,9 @@ In 1989 Stanley made two conjectures about the Littlewood–Richardson coefficie
 symmetric functions, numbered 8.3 and 8.5 in his paper. Ben Dali and D'Adderio later
 proposed a Macdonald form of Conjecture 8.3. This repository formalizes in Lean 4 our work
 on these conjectures. The [guide](HIGHLIGHTS.md) explains the proofs and how the geometry
-behind them was found. A central result about this geometry is Geometric KTT, a product
-theorem for the tangent cones that determine the coefficients. The guide also describes the
-other results proved along the way, among them the analogue of Conjecture 8.5 for shifted Jack
-functions conjectured by Alexandersson and Mickler.
+behind them was found. It also describes the other results proved along the way, among
+them the analogue of Conjecture 8.5 for shifted Jack functions conjectured by Alexandersson
+and Mickler.
 
 ## What Lean proves
 
@@ -80,32 +79,37 @@ the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$,
 Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
-**Geometric KTT.** Let $T=(\mu,\nu;\lambda)$. King, Tollu and Toumazet proved that
-$c^\lambda_{\mu\nu}$ is the product of the coefficients of two smaller triples $A$ and $B$ when an
-essential Horn inequality of $T$ is an equality. The Macdonald coefficient of $T$ is determined by a
-tangent cone $\mathrm{TC}_T$ of the
-[union correspondence](HIGHLIGHTS.md#the-geometry-the-union-correspondence) on Hilbert schemes of
-points of the plane. Lean proves that this cone factors in the same way,
-
-$$ \mathrm{TC}_T\cong\mathrm{TC}_A\times\mathrm{TC}_B, $$
-
-for every positive value of $c^\lambda_{\mu\nu}$, assuming seven published theorems
-(`UnionCorr.KTT.kttStatement_holds`). The isomorphism is linear and holds for the cones as schemes.
-It gives the refined equivariant Geometric KTT product, a product formula for the equivariant Macdonald
-coefficient of $T$ in which the dilation of the cone is a further variable
-(`UnionCorr.KTT.scaledEquivariantMacdonald_factorization`). The guide
-[states both results and gives an example](HIGHLIGHTS.md#geometric-ktt).
-
 The three published theorems used for hooks are two theorems of Haiman and a theorem of
-Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. Conjecture 8.5 uses
-the same two theorems of Haiman and a theorem of Belkale. Geometric KTT uses those three, a result
-of Fulton, another result of Belkale, and two results on algebraic groups from Bruns and Gubeladze.
-Lean proves the Horn criterion, stretching at multiplicity one and the King–Tollu–Toumazet
-factorization by [hives and puzzles](notes/hive_library/horn.md). The proofs for hook
-inputs, Conjecture 8.5 and Geometric KTT together use eight published inputs admitted
-with `sorry`. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
+Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The three used for
+Conjecture 8.5 are the same two theorems of Haiman and a theorem of Belkale. All four are stated in
+Lean and admitted with `sorry`, that is, assumed without a Lean proof. The guide
+[lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
 with its source. Apart from these admissions the proofs use only Lean's standard axioms. The library
 declares no axioms of its own.
+
+## Dołęga's conjecture on Macdonald cumulants
+
+Let $\widetilde H_\lambda$ be the modified Macdonald functions. For partitions
+$\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be the partition whose rows are
+the sums of the rows of the $\lambda^i$ with $i\in B$. **Dołęga's Conjecture 1.2** (*Macdonald
+cumulants, G-inversion polynomials and G-parking functions*,
+[arXiv:1707.02656v2, p. 4](https://arxiv.org/pdf/1707.02656v2#page=4)) says that the Schur coefficients
+of the Macdonald cumulant
+
+```math
+\frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\widetilde H_{\lambda^B}
+```
+
+are polynomials in $q$ and $t$ with nonnegative integer coefficients. The sum is over all set
+partitions $\pi$ of the indices, and the case $r=1$ is Haiman's theorem.
+
+A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives a proof for every $r$. Our
+[note](notes/macdonald_cumulants/schur_positivity.md) gives a geometric proof, which uses the complex of
+that preprint. It constructs, from Haiman's isospectral Hilbert schemes, a bigraded representation of
+the symmetric group whose character is the cumulant.
+
+**Lean proves the conjecture for every $r$**, assuming the same two theorems of Haiman as above
+(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`). The proof follows the note.
 
 ## Building
 
@@ -149,7 +153,8 @@ Arun Ram for helpful conversations over the years.
 The library builds on two public Lean libraries of Axiom Math:
 [Stacks](https://github.com/AxiomMath/Stacks), a formalization of the Stacks Project, and
 [EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics). We thank
-Axiom Math for making them available.
+Axiom Math for making them available. The definitions of hives on the triangular grid are adapted
+from Per Alexandersson's [AFPublic](https://github.com/PerAlexandersson/AFPublic).
 
 ## AI use
 
@@ -177,6 +182,8 @@ December 2026.
 * The geometric approach to the coefficients is Mickler's idea. The proof for every hook input
   follows it and was found together with AI. GPT Astra 6.3 found the form of the expansion and the
   partition of the circular complex into intervals.
+* The geometric proof of Dołęga's conjecture was found with AI. It uses the complex of the preprint
+  contributed by Hu.
 
 ## Citing
 
