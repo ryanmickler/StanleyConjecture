@@ -235,8 +235,7 @@ For each nonnegative composition $`d`$ in that expansion we have
 ```math
 \begin{aligned}
 \frac1{r!\,s!}\sum_{g,h} S_\mu(g)M^d(h)S_\lambda(g\sqcup h)
-&=\left\langle s_\mu\prod_j h_{d_j},s_\lambda\right\rangle\\
-&=\chi_c(F_d).
+&=\left\langle s_\mu\prod_j h_{d_j},s_\lambda\right\rangle\\ &=\chi_c(F_d).
 \end{aligned}
 ```
 

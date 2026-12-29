@@ -397,8 +397,7 @@ The two axis components and generic flag degrees are
 ```math
 \begin{array}{c|c|c}
 c\text{ (partition)} & \text{equations} & b_{dc}\\ \hline
-(1,1)&a=b=0&2\\
-(2)&4c+e^2=0,\quad 2a+be=0&1 .
+(1,1)&a=b=0&2\\ (2)&4c+e^2=0,\quad 2a+be=0&1 .
 \end{array}
 ```
 

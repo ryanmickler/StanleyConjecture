@@ -48,8 +48,7 @@ are two and three, so $`YD=ℂ b=L`$. Echelon coordinates give exactly
 ```math
 \begin{array}{c|c|c}
  &D&L\\ \hline
-1123&\langle b,d+u p\rangle &\langle d+u p+v b\rangle\\
-1231&\langle b,a+u p\rangle &\langle b\rangle .
+1123&\langle b,d+u p\rangle &\langle d+u p+v b\rangle\\ 1231&\langle b,a+u p\rangle &\langle b\rangle .
 \end{array}
 ```
 
