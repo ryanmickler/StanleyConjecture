@@ -249,3 +249,20 @@ negative defect gives a proper subset test. The proof uses the rational
 linear programming result and a directed cut, with no facet assumption.
 The target biconditional and umbrella imports are being integrated
 locally. The target statement up to `:= by` matches `7cf1bf54` byte for byte.
+
+### Horn criterion proved
+
+The rational argument is at `97bbed13`. The unchanged Horn declaration
+in `StanleyConj.SmoothHornSupport` now has a proof in both directions.
+The new modules are in the umbrella. All files are in the assigned worktree.
+No remote operation is planned.
+
+`lake build StanleyConj.SmoothHornSupport StanleyConj.SmoothHornDilation StanleyConj.GenKTT`
+passed (10,001 jobs). The statement was compared byte for byte with
+`7cf1bf54` through the start of the proof. With these imports,
+`#print axioms` and `#sorry_deps` gave the standard three axioms and
+empty admission lists for all three target declarations listed above,
+as well as `Hive.nonempty_intHive_of_ratHive`,
+`Hive.lrCoeff_pos_of_stretch_pos` and `Hive.exists_hive_of_horn`.
+The full build, strict inventory, layer checks, snapshot and replay
+remain to be checked after the targeted builds.
