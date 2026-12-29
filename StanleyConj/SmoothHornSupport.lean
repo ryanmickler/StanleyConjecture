@@ -1,3 +1,4 @@
+import StanleyConj.HiveHornIndex
 import StanleyConj.SmoothHornDensity
 import StanleyConj.UnionFibreIncidence
 import StanleyConj.Monomial
@@ -25,13 +26,6 @@ theorem rows_strictAnti (k : ℕ) (α : YoungDiagram) : StrictAnti (rows k α) :
   have := α.rowLen_anti i j hlt.le
   unfold rows
   omega
-
-/-- Fulton's index partition for a subset of size `k`, expressed using
-its decreasing list of one-based positions. The equality is equation (10)
-with the staircase moved to the other side. -/
-def IndexPartition (n : ℕ) (s : Fin k → ℕ) (α : YoungDiagram) : Prop :=
-  StrictAnti s ∧ (∀ i, 1 ≤ s i ∧ s i ≤ n) ∧ α.length ≤ k ∧
-    ∀ i, s i = α.rowLen i + (k - i.val)
 
 /-- The one-based list attached to a bounded index partition satisfies
 Fulton's indexing conditions. -/

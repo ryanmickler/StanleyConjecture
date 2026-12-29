@@ -1471,8 +1471,10 @@ private theorem card_filter_lt_succ (S : Finset ℕ) (t : ℕ) :
       · rintro ⟨ha, hlt⟩; exact ⟨ha, by omega⟩
     rw [heq]; simp [ht]
 
-/-- Helper: `t.val ≤ S.orderEmbOfFin hS t`. -/
-private theorem orderEmbOfFin_ge_val {S : Finset ℕ} {k : ℕ} (hS : S.card = k) (t : Fin k) :
+/-- In the increasing enumeration of a finite subset of the natural numbers, each
+entry is at least its zero-based position. This justifies subtracting the
+staircase when recovering the index partition from a puzzle boundary. -/
+theorem orderEmbOfFin_ge_val {S : Finset ℕ} {k : ℕ} (hS : S.card = k) (t : Fin k) :
     t.val ≤ S.orderEmbOfFin hS t := by
   rcases t with ⟨n, hn⟩
   induction n with
