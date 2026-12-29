@@ -6,7 +6,7 @@ import Mathlib.Order.Monotone.Basic
 /-!
 # Reflection on coordinate flags
 
-Source: `notes/skew_flag_lr/reflection.md`, §§3–4 (2ef7c244).
+Source: `notes/skew_flag_lr/reflection.md`, §§3–4 (29 December 2026).
 At two consecutive strips the intermediate row boundary lies in an
 interval. Its two ends account for the double columns forced by vertical
 multiplication. Complement the unread single columns in reversed order,

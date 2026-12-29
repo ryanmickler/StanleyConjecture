@@ -4,7 +4,7 @@ import StanleyConj.UnionCycleStratumCharts
 /-!
 # Dimension drop at shared support in the horizontal comparison
 
-Source: `notes/skew_flag_lr/flag_pushforward.md`, §3, commit 643222a.
+Source: `notes/skew_flag_lr/flag_pushforward.md`, §3 (29 December 2026).
 Modify the parameter chart of `UnionCycleStratumCharts` by forgetting
 the second punctual factor and retaining the vertical support coordinate
 only at positions carrying no added multiplicity. The resulting parameter
@@ -28,7 +28,7 @@ The two punctual factors belong to the old and output schemes. -/
 abbrev Chart (μ ρ : Fin n → YoungDiagram) (b : Fin n → ℕ) :=
   MvPolynomial (Positions b) ℂ ⊗[ℂ] (punctualProductChart μ ⊗[ℂ] punctualProductChart ρ)
 
-/-- The parameter deficit counts the shared support positions exactly
+/-- The parameter deficit is the number of shared support positions
 when every position occurs in the output. -/
 theorem parameter_count (a b : Fin n → ℕ) (hp : ∀ i, 0 < a i + b i) :
     Fintype.card (Positions b) + ((∑ i, (a i - 1)) + ∑ i, (a i + b i - 1)) +

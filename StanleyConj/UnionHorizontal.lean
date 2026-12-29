@@ -4,7 +4,8 @@ import EnumerativeCombinatorics.SymmetricFunction.Schur.Pieri
 /-!
 # The horizontal correspondence in fixed-point coordinates
 
-Written source: `notes/skew_flag_lr/flag_pushforward.md`, §§2–4, commit 643222a.
+Written source: `notes/skew_flag_lr/flag_pushforward.md`, §§2–4
+(29 December 2026).
 Use the localized model of `UnionGrojnowski`, at plane weights (1,-1).
 The fixed-point datum of the double cover has interleaved rows of the output
 and input. We compute the invariant tangent Euler product, then compose the
@@ -61,7 +62,8 @@ def stripEuler (μ ν : YoungDiagram) : ℚ :=
     (ν.colLen c.2 + μ.colLen c.2 - (2*c.1+2))
 
 /-- Each old cell gives one pair of opposite signs. New cells contribute
-a positive hook. This is equation (3) of the endpoint proof. -/
+a positive hook. This is the product identity in equation (3) of the endpoint
+proof. The correspondence scheme and its tangent character are not formalized. -/
 theorem stripEuler_eq {μ ν : YoungDiagram} (h : IsHorizontalStrip μ ν) :
     stripEuler μ ν = (-1)^μ.size * hooks μ * hooks ν := by
   let f (c : ℕ × ℕ) := invariant (ν.arm c)
@@ -197,7 +199,7 @@ theorem steps_sum (ν : YoungDiagram) (σ : Equiv.Perm (Fin ν.length)) :
     Equiv.sum_comp σ (fun i => ((i : ℕ) : ℤ)), sub_add_cancel, ← Nat.cast_sum, h]
 
 /-- The endpoint comparison in the localized model, equation (4) of §3.
-R is the actual restriction in the product tangent space, before dividing
+R is the restriction in the product tangent space, before dividing
 by the second Euler class. This formulation does not assume the LR rule. -/
 def Endpoint (R : YoungDiagram → YoungDiagram → YoungDiagram → ℚ) : Prop :=
   ∀ (μ lam : YoungDiagram) (k : ℕ), lam.size = μ.size + k →
@@ -310,7 +312,7 @@ theorem endpoint_of_hall {R : YoungDiagram → YoungDiagram → YoungDiagram →
 def columnSteps (ν : YoungDiagram) {l : ℕ} (σ : Equiv.Perm (Fin l)) : List ℤ :=
   List.ofFn fun j => (ν.rowLen (σ j) : ℤ) - ((σ j : ℕ) : ℤ) + j
 
-/-- The signed chain formula with the precise indexing of §1, for every
+/-- The signed chain formula with the indexing of §1, for every
 determinant size at least the length of the second diagram. -/
 theorem column_sum (μ ν lam : YoungDiagram) {l : ℕ} (hl : ν.length ≤ l) :
     (∑ σ : Equiv.Perm (Fin l),

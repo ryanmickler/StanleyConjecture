@@ -37,9 +37,9 @@ now bounds the common support before it compares multiplicities. The
 [incidence note](../../skew_flag_lr/flag_incidence.md#the-framed-union)
 proves the smooth lifting statement and derives the two Plücker charts, which
 replaces citations of notes that are not in the repository. The Petersen
-note corrects the statement about the torus action. No Lean file changed.
-The docstrings of the horizontal modules still cite earlier commits of this
-branch.
+note corrects the statement about the torus action. The docstrings of the
+sixteen modules cite the notes by date, credit the known cancellation and
+state what `Pushforward` assumes. No Lean statement or proof changed.
 
 ## Verification
 

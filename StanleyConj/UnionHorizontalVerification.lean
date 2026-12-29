@@ -5,8 +5,8 @@ import StanleyConj.UnionJackTheorem
 /-!
 # Checking the horizontal endpoint identity against the existing union theorem
 
-Source: `notes/skew_flag_lr/flag_pushforward.md` (643222a), §§1–4.
-This module verifies the localized comparison on all actual union cones
+Source: `notes/skew_flag_lr/flag_pushforward.md` (29 December 2026), §§1–4.
+This module verifies the localized comparison on all union cones
 by a second route, using the library union theorem and specialization.
 It is not a construction of refined intersection products in Chow groups.
 The separate implication `coefficient_eq_lrCoeff_of_endpoint` requires
@@ -91,7 +91,7 @@ theorem endpoint_of_unionJack (h : UnionJack) (hj : StanleySum.JackAtOne) :
     (hooks_ne μ) (hooks_ne ν)) (hooks_ne lam))]
   exact hv
 
-/-- The horizontal endpoint comparison for the actual union restriction.
+/-- The horizontal endpoint comparison for the union restriction.
 The proof here passes through `unionJack`, with its two Haiman inputs. -/
 theorem endpoint : Endpoint cone :=
   endpoint_of_unionJack unionJack StanleySum.jackAtOne_holds
@@ -102,7 +102,7 @@ theorem coefficient_eq_lrCoeff (μ ν lam : YoungDiagram)
     (hs : lam.size = μ.size + ν.size) : coefficient μ ν lam = lrCoeff μ ν lam :=
   coefficient_eq_lrCoeff_of_endpoint endpoint μ ν lam hs
 
-/-- In any tangent presentation, evaluation of the actual union cone at
+/-- In any tangent presentation, evaluation of the union cone at
 (1,-1,0) is the signed hook product times the number of LR tableaux.
 This uses the coordinate-flag reflection and the verified endpoint identity. -/
 theorem restriction_eq_card {μ ν lam : YoungDiagram} (A : TangentCoordinates μ ν lam)

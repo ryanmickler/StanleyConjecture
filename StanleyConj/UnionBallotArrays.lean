@@ -5,7 +5,7 @@ import StanleyConj.UnionBallotCancel
 # Ballot flags and triangular arrays
 
 Translate the fixed points in §2 of `notes/skew_flag_lr/reflection.md`
-(2ef7c244) to the row counts of EnumerativeCombinatorics, BZPattern.lean
+(29 December 2026) to the row counts of EnumerativeCombinatorics, BZPattern.lean
 at 21382f1a5df31de0b713e59fd2bd0f8318cd6bfa. Only the elementary array
 conditions are used here.
 -/
@@ -136,7 +136,7 @@ theorem build_good (h : IsLRArray n lam.rowLen ν.rowLen μ.rowLen a) :
   · rw [sum_eq_zero (fun t ht => h.support t (j+1) (.inr (by have := mem_range.mp ht; omega)))]
     exact sum_nonneg fun t _ => h.nonneg t j
 
-/-- The ballot fixed flags of the skew module are exactly the LR arrays. -/
+/-- The ballot fixed flags of the skew module correspond to the LR arrays. -/
 def arrayEquiv (ν : YoungDiagram) (hm : μ.length ≤ n) (hl : lam.length ≤ n) :
     Locus μ ν lam n ≃ {a // IsLRArray n lam.rowLen ν.rowLen μ.rowLen a} where
   toFun x := ⟨diff x.val,toArray x⟩

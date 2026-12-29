@@ -4,7 +4,7 @@ import StanleyConj.MacdonaldFlowFlags
 /-!
 # The localized horizontal sum counts coordinate flags
 
-Section 4 of `notes/skew_flag_lr/flag_pushforward.md` (643222a) reads
+Section 4 of `notes/skew_flag_lr/flag_pushforward.md` (29 December 2026) reads
 horizontal chains upwards. The skew-module flags of `MacdonaldFlowFlags`
 remove cells starting at the output. Reverse the indices, with terminal
 vertical strip of size zero, to identify the two finite sets.

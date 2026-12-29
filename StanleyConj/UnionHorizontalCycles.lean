@@ -4,7 +4,7 @@ import StanleyConj.UnionHorizontalCone
 /-!
 # Top cycles on a pair of Hilbert charts
 
-Section 3 of `notes/skew_flag_lr/flag_pushforward.md` (643222a).
+Section 3 of `notes/skew_flag_lr/flag_pushforward.md` (29 December 2026).
 A cycle is given by its rational multiplicities at prime ideals of the
 specified dimension. The shared-support correction vanishes on these
 charts. The construction of refined products, their comparison on the
@@ -62,7 +62,13 @@ theorem cycle_ext {P Q : Cycle α γ}
 
 /-- Data needed from refined intersection and fixed-point localization at
 one endpoint chart. The cycles are representatives chosen to agree off
-shared support. No such choice is assumed by the dimension theorem. -/
+shared support. No such choice is assumed by the dimension theorem.
+
+The fields are not tied to geometric cycles. The functional and the two
+families of cycles are arbitrary, subject to the stated identities. If the
+chart has a component of the expected dimension, the localized endpoint
+identity there conversely gives such data, with both families equal to the
+same multiples of that component. -/
 structure Pushforward (α γ : YoungDiagram) (k : ℕ) where
   /-- Restriction at the fixed point of the endpoint chart. -/
   loc : Cycle α γ →ₗ[ℚ] ℚ
@@ -80,8 +86,8 @@ structure Pushforward (α γ : YoungDiagram) (k : ℕ) where
     ∑ ρ : k.Partition, cone α (youngDiagramOf ρ) γ * compose d ⊥ (youngDiagramOf ρ) /
       euler (youngDiagramOf ρ)
 
-/-- Derive the endpoint identity from the chart comparisons, using
-the strict dimension bound after forgetting the middle ideal. -/
+/-- Derive the endpoint identity from `Pushforward` data at every
+size-matched pair, using the strict dimension bound after forgetting the middle ideal. -/
 theorem endpoint_of_pushforward
     (H : ∀ (α γ : YoungDiagram) (k : ℕ), γ.size = α.size + k → Nonempty (Pushforward α γ k)) :
     Endpoint cone := by
@@ -89,7 +95,7 @@ theorem endpoint_of_pushforward
   obtain ⟨P⟩ := H α γ k hk
   rw [← P.flags_loc d hd, ← P.union_loc d hd, cycle_ext (P.away d hd)]
 
-/-- Equation (2) for the actual normalized union cone from the refined
+/-- Equation (2) for the normalized union cone from the refined
 product inputs. This route uses neither the Jack theorem nor a tableau
 count to evaluate the cone. -/
 theorem coefficient_eq_column_sum_of_pushforward

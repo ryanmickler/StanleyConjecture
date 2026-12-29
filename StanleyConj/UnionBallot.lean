@@ -5,12 +5,16 @@ import StanleyConj.Homogeneity
 /-!
 # Classical Littlewood–Richardson by reflection of coordinate flags
 
-Our fixed-point proof of the numerical rule, following
-`notes/skew_flag_lr/reflection.md` (2ef7c244), §§2–4.
+A fixed-point proof of the numerical rule, following
+`notes/skew_flag_lr/reflection.md` (29 December 2026), §§2–4.
+The cancellation by a sign-reversing involution is known. See Stembridge,
+A concise proof of the Littlewood–Richardson rule, Electron. J. Combin. 9
+(2002), N5, and the earlier proofs cited in the note. The note describes
+the involution by orthogonal complements of invariant subspaces.
 The coordinate flags in the skew module give the horizontal-strip
 determinant. At the first ballot violation, orthogonal complementation
-on the unread single columns reverses the sign. The surviving row
-multiplicities give exactly the tableaux, using the array bijection
+on the unread single columns reverses the sign. The remaining row
+multiplicities give the tableaux, using the array bijection
 `EnumerativeCombinatorics.lrTableauEquiv` in BZPattern.lean (21382f1a).
 This proof uses neither the library LR count nor a union specialization.
 It works on fixed flags and makes no assertion in a Grothendieck ring.
@@ -27,7 +31,7 @@ theorem content_rows (ν : YoungDiagram) : partitionPart (contentPartition ν) =
   funext j
   rw [← rowLen_youngDiagramOf,contentPartition,youngDiagramOf_partitionEquivYoungDiagram_symm]
 
-/-- A tableau of the specified type has exactly the required skew size,
+/-- A tableau of the specified type has the required skew size,
 whether or not its word is ballot. -/
 theorem tableau_size {μ ν lam : YoungDiagram} (T : SkewSemistandardYoungTableau lam μ)
     (h : ∀ j, T.content j = partitionPart (contentPartition ν) j) :
@@ -46,7 +50,7 @@ theorem tableau_size {μ ν lam : YoungDiagram} (T : SkewSemistandardYoungTablea
   rw [add_comm,← ht]
   exact card_sdiff_add_card_eq_card (cells_subset_iff.mpr T.inner_le)
 
-/-- Fixed flags in the ballot locus correspond to the actual LR tableaux.
+/-- Fixed flags in the ballot locus correspond to the LR tableaux.
 The external input here converts arrays to fillings and checks the reading
 word. It does not compute any Schur coefficient. -/
 def tableauEquiv {μ ν lam : YoungDiagram} {n : ℕ}
@@ -67,9 +71,9 @@ def tableauEquiv {μ ν lam : YoungDiagram} {n : ℕ}
   exact (arrayEquiv ν hm hl).trans he'
 
 /-- Classical Littlewood–Richardson rule for arbitrary diagrams, including
-empty shapes, noncontainment and mismatched sizes. Our proof of Stanley,
+empty shapes, noncontainment and mismatched sizes. This proof of Stanley,
 Enumerative Combinatorics II (1999), Theorem A1.3.3, p. 432, uses the
-coordinate-flag reflection in §§2–4 of the skew flag note (2ef7c244). -/
+coordinate-flag reflection in §§2–4 of the skew flag note, by a known cancellation. -/
 theorem lrCoeff_eq_card_tableaux (μ ν lam : YoungDiagram) :
     lrCoeff μ ν lam = (Nat.card (LRTableaux μ ν lam) : ℚ) := by
   by_cases hs : μ.size + ν.size = lam.size

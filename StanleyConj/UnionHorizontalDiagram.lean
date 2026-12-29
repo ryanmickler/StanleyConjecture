@@ -3,8 +3,8 @@ import StanleyConj.UnionHorizontal
 /-!
 # Monomial points on the double cover
 
-Section 2 of `notes/skew_flag_lr/flag_pushforward.md`, 643222a. Build the
-actual Young diagram upstairs, and compute its invariant tangent product
+Section 2 of `notes/skew_flag_lr/flag_pushforward.md` (29 December 2026).
+Build the Young diagram upstairs, and compute its invariant tangent product
 from its ordinary arms and legs.
 -/
 
@@ -83,7 +83,8 @@ theorem doubled_rows (h : IsHorizontalStrip μ ν) (i : ℕ) :
   have := ho ((doubled h).rowLen (2*i+1))
   omega
 
-/-- Equation (3) computed directly from the cells upstairs. -/
+/-- The product identity in equation (3), computed directly from the cells
+upstairs. -/
 theorem doubled_euler (h : IsHorizontalStrip μ ν) :
     (∏ c ∈ (doubled h).cells, invariant ((doubled h).arm c) ((doubled h).leg c)) =
       (-1)^μ.size * hooks μ * hooks ν := by

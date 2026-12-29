@@ -3,7 +3,7 @@ import StanleyConj.UnionBallotCancel
 /-!
 # Orthogonal complementation on the unread Jordan blocks
 
-Section 4 of `notes/skew_flag_lr/reflection.md` (2ef7c244).
+Section 4 of `notes/skew_flag_lr/reflection.md` (29 December 2026).
 Identify the operation on each block of a paired coordinate flag with
 orthogonal complementation in the space of unread single columns.
 Use integral column numbers in the original diagram and extend vectors
@@ -88,7 +88,7 @@ Subsequent rows contribute their entire single-column interval. -/
 def unreadEnd (A : Grid) (r i p : ℕ) : ℤ :=
   if p = r then A p (i+1) + excess A r i - 1 else hi A i p
 
-/-- The sign-reversing partner in the determinant actually takes the
+/-- The sign-reversing partner in the determinant takes the
 orthogonal complement on every unread block. The intermediate boundary
 is the first column labelled i+1 on the single-column interval. -/
 theorem mate_perpendicular {μ ν lam : YoungDiagram} {n r i : ℕ} {t s : Term μ ν lam n}

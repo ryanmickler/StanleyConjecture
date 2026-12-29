@@ -4,7 +4,7 @@ import StanleyConj.UnionBallotReflection
 /-!
 # Coordinate flags as interlacing grids
 
-Sections 2–3 of `notes/skew_flag_lr/reflection.md` (2ef7c244).
+Sections 2–3 of `notes/skew_flag_lr/reflection.md` (29 December 2026).
 The row lengths at the successive stages determine the coordinate flag.
 Use the same padding bound for the rows and the letters.
 -/
@@ -48,7 +48,7 @@ def Fits.shape (h : Fits μ lam n A) (j : ℕ) : YoungDiagram :=
   ofAntitone (fun p : Fin n => (A p j).toNat)
     (fun _ _ hp => Int.toNat_le_toNat (h.anti j (Fin.le_def.mp hp)))
 
-/-- The recovered diagram has exactly the prescribed rows. -/
+/-- The recovered diagram has the prescribed rows. -/
 theorem Fits.rows (h : Fits μ lam n A) (j p : ℕ) :
     ((h.shape j).rowLen p : ℤ) = A p j := by
   unfold shape

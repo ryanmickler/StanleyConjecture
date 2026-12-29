@@ -5,7 +5,8 @@ import Mathlib.RingTheory.Ideal.Basic
 /-!
 # The horizontal incidence as ideals on the double cover
 
-Algebraic part of §2 of `notes/skew_flag_lr/flag_pushforward.md` (643222a).
+Algebraic part of §2 of `notes/skew_flag_lr/flag_pushforward.md`
+(29 December 2026).
 Work over a commutative ring R with an element y, in particular a polynomial
 ring in two variables over an affine base. In the quadratic extension z² = y,
 the invariant ideal J + zI records the two inclusions yI ≤ J ≤ I.

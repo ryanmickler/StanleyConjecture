@@ -4,9 +4,11 @@ import Mathlib.Order.Preorder.Finite
 /-!
 # Cancellation of nonballot coordinate flags
 
-Sections 3–4 of `notes/skew_flag_lr/reflection.md` (2ef7c244).
+Sections 3–4 of `notes/skew_flag_lr/reflection.md` (29 December 2026).
 The first violation determines a unique reflection of the coordinate
-flag and a transposition of the Jacobi–Trudi permutation.
+flag and a transposition of the Jacobi–Trudi permutation. This is a known
+cancellation, with a different choice of the first violation. The note gives
+the references.
 -/
 
 noncomputable section
@@ -78,7 +80,7 @@ theorem fits_reflect (h : Fits μ lam n A) (f : First A n r i) :
 def transposition (f : First A n r i) : Perm (Fin n) :=
   swap ⟨i,Nat.lt_of_succ_lt f.letter⟩ ⟨i+1,f.letter⟩
 
-/-- The exchange of the two unread dimensions is precisely the change
+/-- The exchange of the two unread dimensions is the change
 of strip sizes dictated by the partner permutation. -/
 theorem mass_partner (h : Fits μ lam n A) (f : First A n r i)
     (σ : Perm (Fin n)) (hd : ∀ j : Fin n, mass A j n = dims ν σ j) (j : Fin n) :
@@ -206,7 +208,7 @@ theorem cancel_bad [Fintype (Term μ ν lam n)] :
 abbrev Locus (μ ν lam : YoungDiagram) (n : ℕ) :=
   {A : Grid // Fits μ lam n A ∧ Good n A ∧ ∀ i : Fin n, mass A i n = ν.rowLen i}
 
-/-- Identify the surviving terms with the ballot locus. -/
+/-- Identify the remaining terms with the ballot locus. -/
 def survivors (μ ν lam : YoungDiagram) (n : ℕ) :
     {t : Term μ ν lam n // Good n t.2.val} ≃ Locus μ ν lam n where
   toFun t := ⟨t.val.2.val,t.val.2.prop.1,t.prop,fun i => by

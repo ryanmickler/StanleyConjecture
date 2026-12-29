@@ -3,9 +3,9 @@ import StanleyConj.UnionMacEquivariantCone
 import StanleyConj.UnionBallot
 
 /-!
-# The anti-diagonal specialization of the actual union cone
+# The anti-diagonal specialization of the union cone
 
-Source: `notes/skew_flag_lr/flag_pushforward.md`, §§1–4 (643222a).
+Source: `notes/skew_flag_lr/flag_pushforward.md`, §§1–4 (29 December 2026).
 The input to the geometric deduction is the localized version of (4).
 Use the transported scheme ideal of `TangentCoordinates`, so the chart
 Euler factor is removed before the anti-diagonal substitution. The last
@@ -35,7 +35,7 @@ def cone (μ ν lam : YoungDiagram) : ℚ :=
 /-- The normalized geometric coefficient of §1 in the ambient tangent space. -/
 def coefficient (μ ν lam : YoungDiagram) : ℚ := normalize cone μ ν lam
 
-/-- For the actual tangent cone, the localized endpoint identity implies
+/-- For the union tangent cone, the localized endpoint identity implies
 the Schur product formula. No Jack comparison is used in this direction. -/
 theorem coefficient_eq_lrCoeff_of_endpoint (h : Endpoint cone)
     (μ ν lam : YoungDiagram) (hs : lam.size = μ.size + ν.size) :

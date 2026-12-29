@@ -4,8 +4,8 @@ import StanleyConj.UnionCycleStratumDimension
 /-!
 # Field descent for the endpoint dimension bound
 
-Section 3 of `notes/skew_flag_lr/flag_pushforward.md`, commit 643222a.
-Use the actual chart families of `UnionCycleStratumFamilies`. Forgetting
+Section 3 of `notes/skew_flag_lr/flag_pushforward.md` (29 December 2026).
+Use the chart families of `UnionCycleStratumFamilies`. Forgetting
 the middle ideal also forgets its punctual parameters, and vertical
 coordinates on the added support are zero. Field descent then bounds
 the closure of the endpoint point, rather than just a parameter count.
