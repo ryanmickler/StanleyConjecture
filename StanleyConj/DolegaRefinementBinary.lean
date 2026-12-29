@@ -15,8 +15,8 @@ the intersection of two comaximal ideals, the equations of its ordered cover hol
 the two smaller ordered covers. On an open set of the labelled coordinates that contains this
 product, the two ideals are equal. The equalities are of ideals, without taking radicals. This is
 the case of two blocks of the comparison in §3 of `notes/macdonald_cumulants/schur_positivity.md`.
-It is a step towards a Lean proof of `Dolega.Moving.DisjointComparisonAll`, and the main theorem
-does not depend on it.
+`StanleyConj.DolegaComparisonSplit` applies it repeatedly to prove the comparison for any number of
+inputs.
 -/
 
 open MvPolynomial Algebra.TensorProduct UnionCorr UnionCorr.Isospectral

@@ -261,7 +261,8 @@ def highlights : List String :=
     "MacdonaldFlow.macPair_eq_flowPairing",
     -- Macdonald cumulants
     "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity",
-    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_moving_charts" ]
+    "Dolega.Moving.disjointComparisonAll_holds",
+    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings" ]
 
 def inProject (env : Environment) (modules : Array Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with

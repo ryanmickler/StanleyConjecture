@@ -12,8 +12,8 @@ representation is the last cohomology of a complex built from Haiman's isospectr
   uses the same complex with different modules.
   [Section 8](#8-relation-to-the-preprint-contributed-by-hu) compares the two.
 - Sections 1–6 give a written proof, which uses two theorems of Haiman.
-- The Lean proof is conditional. It deduces the conjecture from two explicit hypotheses, which
-  [Section 7](#7-the-lean-proof) states. Both are proved in Section 3 of this note, and neither has a
+- The Lean proof is conditional. It deduces the conjecture from one explicit hypothesis, which
+  [Section 7](#7-the-lean-proof) states. The hypothesis is proved in Section 3 of this note and has no
   Lean proof yet.
 
 ## 1. Statement and conventions
@@ -255,28 +255,31 @@ which is (1). The degrees of $M$ are nonnegative, since $M$ is a quotient of $C^
 
 The conjecture is the proposition
 [`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity`](../../StanleyConj/DolegaPositivity.lean).
-The main theorem deduces it from two hypotheses:
+The main theorem deduces it from one hypothesis, for every number of partitions and all shapes
+([`DolegaComparison.lean`](../../StanleyConj/DolegaComparison.lean)):
 
 ```lean
-theorem Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_moving_charts
-    {φ : QQt →+* ℂ} (hd : Moving.DisjointComparisonAll) (hg : Moving.EndpointGradings φ) :
+theorem Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings
+    {φ : QQt →+* ℂ} (hg : Moving.EndpointGradings φ) :
     dolega_1707_02656v2_conj_1_2_macdonald_positivity
 ```
 
-It is proved in [`DolegaGeometric.lean`](../../StanleyConj/DolegaGeometric.lean) for every
-number of partitions and all shapes. The two hypotheses are defined in the same file.
+The hypothesis `Dolega.Moving.EndpointGradings φ` is the graded form of (4). It is defined in
+[`DolegaGeometric.lean`](../../StanleyConj/DolegaGeometric.lean). It asks for the bigraded
+representations of $S_{N}$ on the fibres at the origin, with the traces given by (3). For each Schur
+function it also asks for projections of the algebras $A_\pi$ onto the corresponding multiplicity
+spaces in each bidegree. These must commute with the refinement maps and have the Hilbert series that
+(4) predicts. The parameters $q$ and $t$ are evaluated through one embedding `φ` of $ℚ(q,t)$ in $ℂ$.
 
-- **`Dolega.Moving.DisjointComparisonAll`** is the decomposition over pairwise different shifts in
-  Section 3. Every prime of the ordered cover for an allocation lies on the component of some
-  distribution of the labels among the inputs. At every prime of such a component, the ideals of the
-  cover and of the component are equal in the local ring. The written proof is the repeated use of
-  Lemma 3.3.1. Lean has the comparison for two blocks on the open set where they are disjoint
-  ([`DolegaRefinementBinary.lean`](../../StanleyConj/DolegaRefinementBinary.lean)).
-- **`Dolega.Moving.EndpointGradings φ`** is the graded form of (4). It asks for the bigraded
-  representations of $S_{N}$ on the fibres at the origin, with the traces given by (3). For each Schur
-  function it also asks for projections of the algebras $A_\pi$ onto the corresponding multiplicity
-  spaces in each bidegree. These must commute with the refinement maps and have the Hilbert series that
-  (4) predicts. The parameters $q$ and $t$ are evaluated through one embedding `φ` of $ℚ(q,t)$ in $ℂ$.
+**The decomposition over different shifts.** The proof of the main theorem uses the decomposition in
+Section 3 in the following form, `Dolega.Moving.DisjointComparisonAll`. Over pairwise different shifts,
+every prime of the ordered cover for an allocation lies on the component of some distribution of the
+labels among the inputs. At every prime of such a component, the ideals of the cover and of the
+component are equal in the local ring. Lean proves this with no admitted result
+(`Dolega.Moving.disjointComparisonAll_holds`). At a given prime, choose for each label an input whose
+plane scheme contains its point. Haiman's Lemma 3.3.1, applied to one input at a time, splits the
+equations of each block into the equations of its inputs. The degree of a characteristic polynomial
+then shows that every input receives as many labels as it has boxes.
 
 The theorem also depends on two results of Haiman that the library admits with `sorry`,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` (Theorem 1) and
@@ -289,6 +292,7 @@ All the other steps are proved in Lean.
 | The ideals (2) form a free family of rank $n_{B}$ | [`Dolega.Rows.finite_free_flat`, `finrank_planeQuotient`](../../StanleyConj/DolegaRowsBasis.lean) |
 | Splitting (2) for groups with different shifts | [`Dolega.Rows.localizedCRT`](../../StanleyConj/DolegaRowsCRT.lean) |
 | The algebras (3) are finite and flat | [`Dolega.Refinement.chartProduct_finite_flat`](../../StanleyConj/DolegaRefinementHaiman.lean) |
+| The decomposition over different shifts | [`Dolega.Moving.disjointComparisonAll_holds`](../../StanleyConj/DolegaComparison.lean) |
 | The refinement maps compose strictly | [`Dolega.Refinement.refinement_comp`](../../StanleyConj/DolegaRefinement.lean) |
 | The local isomorphisms of Section 3 | [`Dolega.Refinement.chartRefinement_localized_bijective`](../../StanleyConj/DolegaRefinementHaiman.lean) |
 | The character of the fibre at the origin | [`Dolega.frobenius_allocationTrace`](../../StanleyConj/DolegaAllocations.lean) |
@@ -296,8 +300,6 @@ All the other steps are proved in Lean.
 | Exactness and finiteness of $M$ | [`Dolega.Exact.partition_exact_and_finite_top_of_separation`](../../StanleyConj/DolegaExactDiagram.lean) |
 | The alternating count of chains | [`Dolega.alternating_chain_count`](../../StanleyConj/DolegaMobius.lean) |
 | The Schur coefficient as a count of dimensions | [`Dolega.kostka_eq_top`](../../StanleyConj/DolegaPositivity.lean) |
-
-The local isomorphisms and the refinement maps are constructed from the first hypothesis.
 
 The Lean proof differs from the written one in two places. In Lean the partition with one block is the
 greatest element, since Mathlib orders partitions with the finer ones below. The exactness proof in

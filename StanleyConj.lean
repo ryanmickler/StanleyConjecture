@@ -1003,6 +1003,10 @@ import StanleyConj.DolegaAllocations
 import StanleyConj.DolegaAssembly
 import StanleyConj.DolegaChains
 import StanleyConj.DolegaChainsSeries
+import StanleyConj.DolegaComparison
+import StanleyConj.DolegaComparisonBase
+import StanleyConj.DolegaComparisonSplit
+import StanleyConj.DolegaComparisonTensor
 import StanleyConj.DolegaComplex
 import StanleyConj.DolegaComplexHomotopy
 import StanleyConj.DolegaDiagram

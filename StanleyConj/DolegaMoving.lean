@@ -11,10 +11,11 @@ This file applies the general construction to the ideals (2) of
 `notes/macdonald_cumulants/schur_positivity.md` and obtains the endpoint algebras (3), over the
 polynomial ring in the d shifts of d + 1 inputs. The first input is not shifted.
 
-One hypothesis remains, `Dolega.Moving.DisjointCharts`. It describes the ordered covers over the
-open set where all shifts are different. The relations over the whole base follow from it, because
-the covers are flat. Given graded projections on the endpoint algebras as well,
-`Dolega.Moving.relativeResolution` constructs the resolution (5).
+The file has one hypothesis, `Dolega.Moving.DisjointCharts`, proved in
+`StanleyConj.DolegaComparison`. It describes the ordered covers over the open set where all shifts
+are different. The relations over the whole base follow from it, because the covers are flat. Given
+graded projections on the endpoint algebras as well, `Dolega.Moving.relativeResolution` constructs
+the resolution (5).
 -/
 
 namespace Dolega.Moving
@@ -64,8 +65,8 @@ theorem zero_not_mem_denominators : (0 : Base d) ∉ denominators d := by
     (G := fun i => ({i} : Finset (Fin (d+1)))) (fun i j hij => by simpa using hij)) hn
 
 /-- The comparison of the ordered covers over the open set of pairwise different shifts, for the
-shapes `lam` and every set partition. This is a hypothesis, not proved in Lean. See
-`Dolega.Moving.DisjointComparisonAll`. -/
+shapes `lam` and every set partition. It is a hypothesis in this file and is proved in
+`StanleyConj.DolegaComparison`. -/
 def DisjointCharts : Prop :=
   ∀ π, DisjointComparison (denominators d) (coordinate (chartBlocks (reference lam)))
     (chartIdeals (families lam π))
