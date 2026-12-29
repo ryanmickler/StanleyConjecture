@@ -1039,6 +1039,32 @@ symmetric functions and their Hall scalar products. Lean then proves
 and the [inequality of Gutschwager](StanleyConj/SmoothHornInduction.lean) used in the proof
 of (S).
 
+### Horizontal flags and the union cone
+
+**Proved in Lean.** A second [proof of the Littlewood–Richardson rule](notes/skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
+counts coordinate flags of the skew module. For all partitions $\mu,\nu,\lambda$,
+[`UnionCorr.Horizontal.Ballot.lrCoeff_eq_card_tableaux`](StanleyConj/UnionBallot.lean)
+states that $c^\lambda_{\mu\nu}$ is the number of Littlewood–Richardson tableaux of shape
+$\lambda/\mu$ and content $\nu$. It uses no admitted result and does not use the earlier tableau count.
+The cancellation is a [known sign-reversing involution](notes/skew_flag_lr/reflection.md), described
+here by orthogonal complements of invariant subspaces.
+
+For $|\lambda|=|\mu|+|\nu|$,
+[`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
+combines this count with Jack specialization. Writing $H_\rho$ for the product of the hook lengths of
+$\rho$, it states
+
+```math
+[\mathrm{TC}_T]_{V_T}(1,-1)=(-1)^{|\lambda|}H_\mu H_\nu H_\lambda\,c^\lambda_{\mu\nu}.
+```
+
+It uses the two admitted theorems of Haiman.
+
+**Written proofs.** The same formula has two direct proofs, from the
+[coordinate axes of the ordered cover](notes/skew_flag_lr/union_axis.md) and from
+[horizontal correspondences](notes/skew_flag_lr/flag_pushforward.md). In Lean the second is a deduction
+from [explicit hypotheses on refined products](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
+
 ### Hives and the Horn inequalities
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one

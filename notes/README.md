@@ -38,6 +38,36 @@ Lean files call its K-theoretic form Statement F_K. See the
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
   from the Stacks Project.
 
+## The classical Littlewood–Richardson rule
+
+[Reflection of skew-module flags](skew_flag_lr/reflection.md) gives a
+[Lean proof of the classical LR rule](skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
+from Jacobi–Trudi and Pieri on coordinate flags. The cancellation is a known
+sign-reversing involution, and the note describes it by complementary
+invariant subspaces. It also gives a written proof of a class identity for the
+flag varieties, after identifying the affine line with a point.
+The Petersen example, a limitation of the reflection and exact checks are
+included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
+identifies the cone K-class with the ballot Euler characteristic times
+three hook factors. The [Petersen projection](skew_flag_lr/petersen_projection.md)
+gives a direct incidence with ballot lines and computes the full cone
+degree from two complementary lifts. The ordered-axis argument
+and the direct projection are written proofs.
+
+[General flag incidence](skew_flag_lr/flag_incidence.md) constructs a
+normal cone over the flag fibre, gives a recovery criterion by minors
+and treats vertical strips and hooks. It derives the matrix model of the
+tangent cone for two triples, where the cone is the product of the cone over
+Gr(3,6) and an affine space. A disconnected ballot locus
+precludes a single open projection in general.
+[Horizontal pushforwards](skew_flag_lr/flag_pushforward.md) give a
+written geometric proof of the LR formula for the union multidegree
+using the double cover of the plane, endpoint cycles and localization.
+The note computes the normal-cone correction in three examples.
+[Lean proof status](skew_flag_lr/flag_pushforward.md#8-lean-proof-status)
+separates the geometric inputs from the proved dimension bound,
+coordinate flag count and verification through the existing union theorem.
+
 ## Hives and puzzles
 
 [`hive_library/`](hive_library/). A Littlewood–Richardson coefficient counts the integer hives with
