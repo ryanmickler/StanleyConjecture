@@ -28,6 +28,20 @@ reflection of coordinate flags. [Section 7](../../skew_flag_lr/reflection.md#7-l
 records the proof and checks. The remaining work below concerns
 the separate geometric identification of the union restriction.
 
+## Euler integral of the ballot locus
+
+`StanleyConj/ComplexEuler.lean`, `StanleyConj/UnionBallotEuler.lean` and
+`StanleyConj/UnionBallotEquations.lean` integrate the polynomial charts of
+the ballot locus one coordinate at a time.
+`UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed` says that the integral is the
+number of torus-fixed flags. It uses no admission.
+
+`StanleyConj/CompactSupportEuler.lean` and `StanleyConj/UnionBallotComparison.lean`
+compare the integral with compactly supported singular cohomology.
+`UnionCorr.Horizontal.Ballot.chiC_eq_compactSupportChi` uses two cited admissions
+from Joyce. [Section 8](../../skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
+proves on paper that the charts cover the flags of the note. This is not in Lean.
+
 ## Corrections to the notes, 29 December 2026
 
 After a review of the pull request the notes credit the earlier proofs by

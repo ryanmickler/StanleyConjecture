@@ -45,7 +45,8 @@ Lean files call its K-theoretic form Statement F_K. See the
 from Jacobi–Trudi and Pieri on coordinate flags. The cancellation is a known
 sign-reversing involution, and the note describes it by complementary
 invariant subspaces. [Euler integration on the full ballot charts](skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
-proves localization in Lean by integrating each complex coordinate.
+proves in Lean that each polynomial chart of the ballot locus has Euler
+integral one, so that the integral counts the torus-fixed flags.
 The comparison with compactly supported singular cohomology uses two
 cited admissions from Joyce.
 The note also gives a written proof of a class identity for the

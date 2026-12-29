@@ -431,13 +431,14 @@ ballot charts with the cardinality of their torus-fixed flags.
 [UnionCorr.Horizontal.Ballot.lrCoeff_eq_chiC](../../StanleyConj/UnionBallotEuler.lean)
 then identifies the integral with the Schur coefficient when the padding
 bounds the lengths of the output and content diagrams. The comparison
-with cohomology below is a written argument. The motivic cancellation
+with cohomology below is proved in Lean from two cited results of Joyce.
+That the charts cover the locus is a written argument. The motivic cancellation
 of §4 is a separate result.
 
 ### The space in Lean
 
 For the skew module and content of §2 take a common padding bound.
-`FullLocus` is the disjoint union over the existing ballot pivot grids
+`FullLocus` is the disjoint union over the ballot pivot grids
 of the sets `chart A`. A grid prescribes the pivots at each stage by
 the cells still outside the intermediate diagram. The grid conditions
 are the semistandard and ballot conditions on that word. Each stage
@@ -453,20 +454,43 @@ from the pivot coordinates. `chart_ext` proves uniqueness for a given
 grid. [chart_equations](../../StanleyConj/UnionBallotEquations.lean)
 exhibits each chart as the common zeros of a finite family of complex
 polynomials. It suffices to test the three linear conditions on the
-pivot rows. We use these charts as the model of the locus. The comparison
-with a separately constructed flag scheme by Gaussian elimination is
-not part of the Lean proof.
+pivot rows. Lean takes the disjoint union of these charts as the
+definition of the locus. The comparison with the flags of §2 is the
+following written argument.
+
+**The charts cover the ballot locus.** Take a flag in $`B_\nu`$. The pivot
+of a nonzero vector is its last nonzero coordinate in the reading order of
+§2. The right shift and the up shift preserve this order on the cells that
+they keep in the skew diagram. Suppose that a stage contains a vector
+with a given pivot.
+
+* If the cell to the right of the pivot is in the skew diagram, the right
+  shift of the vector lies in the same stage and has that cell as its pivot.
+* If the cell above the pivot is in the skew diagram, the up shift of the
+  vector lies in the next stage and has that cell as its pivot.
+
+The stages decrease, so the pivots of a stage are closed under moving right
+and up inside the skew diagram. The cells that are not pivots, together
+with $`\mu`$, therefore form a Young diagram. From one stage to the next this
+diagram grows by a horizontal strip, because the cell above a pivot of one
+stage is a pivot of the next. The row lengths of these diagrams form a grid,
+and the prefix condition of §2 is its ballot condition. For the given
+pivots each stage has a unique reduced echelon basis, which is its matrix.
+Hence every flag in $`B_\nu`$ lies in one chart and in no other. Conversely
+every point of a chart is a flag in $`B_\nu`$. A common padding bound adds
+only zero stages at the end.
 
 ### Compact supports and line integration
 
 [ComplexEuler.line](../../StanleyConj/ComplexEuler.lean) integrates a
 constructible integer function on the complex line by taking its
 generic value and adding the sum of the deviations from this value.
-Indeed it is constant outside a finite set, and a complex line and a
-point both have compactly supported Euler characteristic one.
+Such a function is constant outside a finite set, and a complex line and
+a point both have compactly supported Euler characteristic one.
 `chiC` integrates each chart indicator in all the matrix coordinates
-by this rule and sums the results over the finite pivot stratification.
-The definition does not refer to fixed points.
+by this rule and sums the results over the ballot grids. By
+`fixedChartEquiv` the same grids index the torus-fixed flags. The content
+of `chiC_eq_card_fixed` is therefore that each chart has integral one.
 
 For the comparison with compactly supported cohomology, see Dominic
 Joyce, [Constructible functions on Artin stacks, arXiv:math/0403305v7,
@@ -524,7 +548,7 @@ glued flag scheme in Lean.
 Rescaling the row and column variables acts on each graph entry by
 the ratio of the two cell characters. Distinct cells differ in at
 least one exponent, so every ratio attains all nonzero complex
-scalars. `scale_mem` checks that this is the action on actual graph
+scalars. `scale_mem` checks that this is the action on the graph
 subspaces. `scale_move` and `scale_chart_iff` prove invariance of
 the full equations. `fixedSpaces_iff` and `fixedChartEquiv` identify
 the flags whose stage spaces are preserved under every scaling with
@@ -535,7 +559,9 @@ one coordinate therefore leaves an invariant function on the remaining
 coordinates. Along a coordinate axis the integrand is constant off zero,
 so its integral is its value at zero. Induction gives
 [ComplexEuler.integral_eq_origin](../../StanleyConj/ComplexEuler.lean)
-for every order. The argument does not require the torus to act
+for every order. Lean states it for an arbitrary list of coordinates. The
+value is the Euler integral when the list contains each coordinate once, as
+it does in `chiC`. The argument does not require the torus to act
 independently on different coordinates. Each full chart contains
 its origin by interlacing and contributes one by `chi_chart`.
 The same calculation on the nonfixed part gives zero by `chi_nonfixed`.

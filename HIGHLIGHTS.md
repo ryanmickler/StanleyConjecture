@@ -1049,15 +1049,6 @@ $\lambda/\mu$ and content $\nu$. It uses no admitted result and does not use the
 The cancellation is a [known sign-reversing involution](notes/skew_flag_lr/reflection.md), described
 here by orthogonal complements of invariant subspaces.
 
-[UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed](StanleyConj/UnionBallotEuler.lean)
-proves that the Euler integral of the full complex ballot locus equals
-the number of its torus-fixed flags. Lean integrates the polynomial
-charts one complex coordinate at a time. The [comparison with compactly
-supported cohomology](notes/skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
-is proved in [UnionBallotComparison](StanleyConj/UnionBallotComparison.lean)
-using two admitted results from Joyce. Lean computes the cohomological
-value on each pivot chart using rational singular cochains.
-
 For $|\lambda|=|\mu|+|\nu|$,
 [`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
 combines this count with Jack specialization. Writing $H_\rho$ for the product of the hook lengths of
@@ -1069,7 +1060,17 @@ $\rho$, it states
 
 It uses the two admitted theorems of Haiman.
 
-**Written proofs.** The same formula has two direct proofs, from the
+The ballot locus consists of the flags of submodules of the skew module whose pivots satisfy the
+ballot condition. Lean describes it by polynomial charts, one for each ballot filling, and proves that
+each chart has Euler integral one
+([`UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed`](StanleyConj/UnionBallotEuler.lean)). The integral
+is therefore the number of torus-fixed flags. Lean also proves, from two admitted results of Joyce, that
+the integral is the compactly supported Euler characteristic of the charts
+([`UnionCorr.Horizontal.Ballot.chiC_eq_compactSupportChi`](StanleyConj/UnionBallotComparison.lean)). The
+[note](notes/skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus) proves on
+paper that the charts cover the locus.
+
+**Written proofs.** The formula for the cone has two direct proofs, from the
 [coordinate axes of the ordered cover](notes/skew_flag_lr/union_axis.md) and from
 [horizontal correspondences](notes/skew_flag_lr/flag_pushforward.md). In Lean the second is a deduction
 from [explicit hypotheses on refined products](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
