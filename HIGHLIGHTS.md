@@ -1049,6 +1049,13 @@ $\lambda/\mu$ and content $\nu$. It uses no admitted result and does not use the
 The cancellation is a [known sign-reversing involution](notes/skew_flag_lr/reflection.md), described
 here by orthogonal complements of invariant subspaces.
 
+[UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed](StanleyConj/UnionBallotEuler.lean)
+proves that the Euler integral of the full complex ballot locus equals
+the number of its torus-fixed flags. Lean integrates the polynomial
+charts one complex coordinate at a time. The [comparison with compactly
+supported cohomology](notes/skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
+uses constructible pushforward and is given on paper.
+
 For $|\lambda|=|\mu|+|\nu|$,
 [`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
 combines this count with Jack specialization. Writing $H_\rho$ for the product of the hook lengths of
