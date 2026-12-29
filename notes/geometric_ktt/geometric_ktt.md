@@ -97,6 +97,50 @@ dilation variables. In general these are defined differently, in
 weights on the matrix entries and in [its companion](../hook_family/scaled_dilation.md) after cutting
 the germ by two further equations. The product above does not apply to them directly.
 
+## Geometric KTT implies the numerical theorem
+
+The theorem of King, Tollu and Toumazet follows from Geometric KTT. In Lean,
+[`GeometricKTT.lrCoeff_factorization`](../../StanleyConj/GenKTTNumerical.lean) assumes the
+statement of Geometric KTT and concludes
+
+$$ c_T=c_A c_B $$
+
+at every essential Horn equality, also when $c_T=0$. More generally, let T, A and B be any three
+triples with $|\lambda|=|\mu|+|\nu|$ for each. If they have simultaneous coordinates as in the ambient
+form of the theorem, then $c_T=c_A c_B$
+([`SplitCoordinates.lrCoeff_eq_mul`](../../StanleyConj/GenKTTNumerical.lean)). This version has no
+Horn condition.
+
+**The argument.** Let $\varepsilon_1$ and $\varepsilon_2$ be the characters of the horizontal and
+the vertical scaling and $\sigma$ the character of the dilations. The equivariant class of
+$\mathrm{TC}_T$ in the ambient tangent space is a polynomial in these three. Put
+$\varepsilon_1=2$, $\varepsilon_2=0$ and $\sigma=-1$. Then
+$\varepsilon_1+\varepsilon_2+2\sigma=0$, and the class of the cone has the value
+
+$$ (-1)^{|\lambda|}c_T\Pi_T,\qquad \Pi_T:=\prod_b(2a(b)+1), $$
+
+where b runs over the boxes of μ, ν and λ, and a(b) is the arm of b in its partition. This follows from
+the [theorem on Stanley sums](../stanley_sums/degeneration.md#consequences). The value depends only on
+the horizontal weights and the dilation, because $\varepsilon_2=0$. Geometric KTT says that these
+agree for T and for A and B together. The class of a product of cones is the product of the classes,
+so
+
+$$ c_T\Pi_T=c_A c_B\Pi_A\Pi_B. $$
+
+The signs agree because $|\lambda|$ is the sum of the output sizes of A and B. It remains to compare
+the products. The horizontal weights of the ambient space of T are $a(b)+1$ and $-a(b)$ for the boxes
+b. If h is one of them, then $2h-1$ is $2a(b)+1$ or its negative. The product of the numbers $2h-1$
+over all coordinates is therefore $\Pi_T^2$ up to sign. The coordinates of T are those of A and B
+together, so $\Pi_T=\Pi_A\Pi_B$ and $c_T=c_A c_B$.
+
+**Example.** In the example above, $\Pi_T=3\cdot 3\cdot 135=1215$, $\Pi_A=3$ and
+$\Pi_B=3\cdot 3\cdot 45=405$. Both sides of the identity are 2430, with $c_T=c_B=2$ and $c_A=1$.
+
+**What this shows.** The argument uses Theorems 1 and 2 of Haiman and no other admitted result. It
+does not use hives or the Lean proof of the numerical theorem. However, our proof of Geometric KTT
+uses the numerical theorem in steps 1 and 3 below. So this section shows that the geometric
+statement contains the numerical one. It is not an independent proof of the numerical theorem.
+
 ## Outline of the proof
 
 Call a triple U supported if $I_U$ lies on the union correspondence, and write $e(U)$ for the
@@ -152,6 +196,8 @@ length of a partition have length zero.
 | Horizontal linear identification of the cones at the origin and disjoint point | `coneTransport_of_essential` | Every supported essential split |
 | Linear product and twisted chart actions | `SplitCoordinates.coneProdIso` and `SplitCoordinates.twistedStableIso` | Given simultaneous coordinates and, for the twist, support of both children |
 | Statement 1.2 | `kttStatement_holds` | All essential splits, parts (a)–(c) |
+| $c_T=c_A c_B$ from the product of the cones | `SplitCoordinates.lrCoeff_eq_mul` | Any three triples of matching sizes with simultaneous coordinates |
+| Geometric KTT implies the numerical theorem | `GeometricKTT.lrCoeff_factorization` | All essential splits, with the statement of Geometric KTT as hypothesis |
 | Equivariant Geometric KTT product | `equivariantMacdonald_factorization` | Every supported essential split, with the Macdonald coefficient as a special case |
 | Refined equivariant Geometric KTT product | `scaledEquivariantMacdonald_factorization` | Every supported essential split, nonzero q, s and u in any field |
 
@@ -658,6 +704,7 @@ theorems, as reported by `#sorry_deps` from [`tools/SorryDeps.lean`](../../tools
 | The product of the cones, given equality in (3) | `RowUnion.coneProdIso`, `RowUnion.horizontalProduct` | none |
 | The coefficient, given simultaneous coordinates | `SplitCoordinates.equivariantMacPair_split`, `SplitCoordinates.eval_independent`, `SplitCoordinates.scaled_split`, `SplitCoordinates.scaled_independent`, `scaledEquivariantMacdonald_one` | none |
 | Comparison with the Macdonald coefficient | `SplitCoordinates.macPair_split`, `scaledEquivariantMacdonald_physical` | Haiman, Theorems 1 and 2, through Claim K |
+| $c_T=c_A c_B$, given simultaneous coordinates or the statement of Geometric KTT | `SplitCoordinates.lrCoeff_eq_mul`, `GeometricKTT.lrCoeff_factorization` | Haiman, Theorems 1 and 2 |
 | The vertical scaling and ambient coordinates, given equality in (3) | `RowUnion.product_and_twist`, `RowUnion.splitCoordinates` | the two results from Bruns and Gubeladze |
 | Support of a row union | `splittingOnUnion` | both theorems of Haiman |
 | Support at an essential split | `onUnion_iff_of_isEssentialHorn` | both theorems of Haiman |

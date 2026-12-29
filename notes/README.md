@@ -62,7 +62,8 @@ cones. See the [guide's section](../HIGHLIGHTS.md#geometric-ktt).
 
 - [Geometric KTT](geometric_ktt/geometric_ktt.md): the main note, with the statement, an example, the
   refined equivariant Geometric KTT product for the Macdonald coefficient, the steps of the Lean proof
-  and the admitted results. Lean proof, with seven admitted results.
+  and the admitted results. It also deduces the theorem of King, Tollu and Toumazet from the
+  geometric statement. Lean proof, with seven admitted results.
 - [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, and two examples
   in which the cones do not factor because a hypothesis fails.
 - [The correction and the Macdonald coefficient](geometric_ktt/gktt_weights.md): the correction to
@@ -121,11 +122,16 @@ See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 Notes on the Pieri case, Matveev–Wei and maximal filling are to be written in
 `stanley_8_5/cases/`.
 
-## Stanley sums at the Petersen triple
+## Stanley sums
 
-[`stanley_sums/`](stanley_sums/). See the
-[guide's section](../HIGHLIGHTS.md#micklers-26-term-petersen-sum).
+[`stanley_sums/`](stanley_sums/). A Stanley sum writes a Jack pairing as an integer combination of
+products of hooks. See the guide's sections on [Jack Stanley sums](../HIGHLIGHTS.md#jack-stanley-sums)
+and on [the Petersen sum](../HIGHLIGHTS.md#micklers-26-term-petersen-sum).
 
+- [Stanley sums from the tangent cone](stanley_sums/degeneration.md): the class of the tangent cone is
+  a sum over hook choices with nonnegative integer coefficients, and so every Jack pairing is a
+  Stanley sum. Lean proof. The theorem on the class uses no admitted result, and the consequences use
+  Theorems 1 and 2 of Haiman.
 - [The Petersen triple](stanley_sums/petersen_triple.md): Mickler's 26-term Stanley sum for
   ((2,1),(2,1);(3,2,1)), its two seven-parameter families of windows, and a pivot congruence.
   Lean proof of the sum and of the congruence, with no admitted results. The conjecture for
