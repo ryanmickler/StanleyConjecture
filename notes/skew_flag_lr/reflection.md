@@ -310,12 +310,7 @@ power-of-two size. Two had sizes different from their partners.
 Of 16 fibres with mixed prefix, one had no partner at that prefix.
 These are separate checks of the argument.
 
-To connect the result to the union, take
-[UnionCorr.unionJack](../../StanleyConj/UnionJackTheorem.lean)
-and specialize at $`\alpha=1`$. Use the Jack-to-Schur specialization
-in [StanleySumJackAtOne.lean](../../StanleyConj/StanleySumJackAtOne.lean)
-**before** its final rewrite by `lrCoeff_eq_hallForm`.
-Schur orthonormality gives
+The [direct union comparison](union_axis.md) now gives
 
 ```math
 \frac{(-1)^{|\lambda|}[\mathrm{TC}_T](1,-1,0)}
@@ -324,10 +319,7 @@ Schur orthonormality gives
 ```
 
 where $`H(\rho)`$ is the ordinary hook product and the product
-includes repeated inputs. The union comparison uses the two
-Haiman theorems listed in `UnionJackTheorem.lean`. The proof
-of the rule in §§1–4 does not need this comparison, the Jack
-formula, hives or the LR theorem. It takes place on the flag
-side of the geometric picture. A correspondence from the tangent
-cone or its Lagrangian degeneration to the ballot locus that proves
-this comparison directly remains open.
+includes repeated inputs. The comparison computes the entire
+anti-diagonal K-class using the ordered resolution and two axis
+quotients. It uses neither Jack specialization nor the LR rule.
+A geometric map from the cone to the ballot locus remains open.

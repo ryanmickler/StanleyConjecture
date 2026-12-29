@@ -1045,7 +1045,11 @@ A separate [written proof of the Littlewood–Richardson rule](notes/skew_flag_l
 uses flags of the skew module. In the Jacobi–Trudi expansion the first
 ballot violation pairs two terms by orthogonal complementation on a
 quotient of the module. The remaining fixed flags are precisely the LR
-tableaux. This argument is independent of the Lean hive proofs below.
+tableaux. The [anti-diagonal union calculation](notes/skew_flag_lr/union_axis.md)
+identifies the normalized multidegree of the union tangent cone with
+the Euler characteristic of the ballot locus using the two coordinate
+axes of the ordered cover. Both written proofs are independent of
+Jack specialization and the Lean hive proofs below.
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
 linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient

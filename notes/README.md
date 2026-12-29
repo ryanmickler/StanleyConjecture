@@ -44,7 +44,9 @@ Lean files call its K-theoretic form Statement F_K. See the
 proof from Jacobi–Trudi and Pieri. Complementary invariant subspaces
 cancel the nonballot terms after identifying the affine line with a point.
 The Petersen example, a limitation of the reflection and exact checks are
-included. The reflection is not formalized in Lean.
+included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
+identifies the cone K-class with the ballot Euler characteristic times
+three hook factors. Both proofs are written and await Lean formalization.
 
 ## Hives and puzzles
 
