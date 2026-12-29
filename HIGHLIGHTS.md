@@ -1051,7 +1051,11 @@ the Euler characteristic of the ballot locus using the two coordinate
 axes of the ordered cover. For the [Petersen triple](notes/skew_flag_lr/petersen_projection.md)
 an open subset of the Grassmannian is an affine seven-space bundle
 over the ballot locus. Two complementary lifts give a direct calculation
-of the cone multidegree. These written proofs are independent of Jack
+of the cone multidegree. The [general flag incidence](notes/skew_flag_lr/flag_incidence.md)
+recovers flags from tangent directions for separate corners. For
+$(211,211;3221)$ the ballot locus is disconnected despite the irreducible
+cone, so a single open projection cannot suffice in general.
+These written proofs are independent of Jack
 specialization and the Lean hive proofs below.
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one

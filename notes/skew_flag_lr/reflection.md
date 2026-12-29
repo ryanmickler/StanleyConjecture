@@ -324,4 +324,5 @@ anti-diagonal K-class using the ordered resolution and two axis
 quotients. It uses neither Jack specialization nor the LR rule.
 For the [Petersen triple](petersen_projection.md) there is also
 a direct projection on an open set and a closed incidence extending
-its graph. A construction for general triples remains open.
+its graph. The [general normal-cone incidence](flag_incidence.md)
+also explains why a single open projection cannot always exist.

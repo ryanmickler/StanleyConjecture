@@ -51,6 +51,11 @@ gives a direct incidence with ballot lines and computes the full cone
 degree from two complementary lifts. These proofs are written and
 await Lean formalization.
 
+[General flag incidence](skew_flag_lr/flag_incidence.md) constructs a
+normal cone over the flag fibre, gives a recovery criterion by minors
+and treats vertical strips and hooks. A disconnected ballot locus
+precludes a single open projection in general.
+
 ## Hives and puzzles
 
 [`hive_library/`](hive_library/). A Littlewood–Richardson coefficient counts the integer hives with

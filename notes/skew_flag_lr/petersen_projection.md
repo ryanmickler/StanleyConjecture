@@ -182,8 +182,9 @@ The ordinary hook products are $`3,3,45`$. Thus
 
 This argument uses neither the ordered-cover comparison nor the LR
 rule. The affine bundle and the complementary lifts depend on the
-Plücker presentation. We have no general construction for other
-cones and no Lean proof of this correspondence.
+Plücker presentation. The [general incidence](flag_incidence.md)
+shows that one open projection need not exist for other triples.
+This correspondence has no Lean proof.
 
 ## 4. Exact checks
 
