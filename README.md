@@ -87,6 +87,32 @@ without a Lean proof. The guide [lists every admitted result](HIGHLIGHTS.md#what
 with its source. Apart from these admissions the proofs use only Lean's standard axioms. The library
 declares no axioms of its own.
 
+## Dołęga's conjecture on Macdonald cumulants
+
+Let $\widetilde H_\lambda$ be the modified Macdonald functions. For partitions
+$\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be the partition whose rows are
+the sums of the rows of the $\lambda^i$ with $i\in B$. **Dołęga's Conjecture 1.2** (*Macdonald
+cumulants, G-inversion polynomials and G-parking functions*,
+[arXiv:1707.02656v2, p. 4](https://arxiv.org/pdf/1707.02656v2#page=4)) says that the Schur coefficients
+of the Macdonald cumulant
+
+```math
+\frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\widetilde H_{\lambda^B}
+```
+
+are polynomials in $q$ and $t$ with nonnegative integer coefficients. The sum is over all set
+partitions $\pi$ of the indices, and the case $r=1$ is Haiman's theorem.
+
+A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives a proof for every $r$. Our
+[note](notes/macdonald_cumulants/schur_positivity.md) gives a geometric proof, which uses the complex of
+that preprint. It constructs, from Haiman's isospectral Hilbert schemes, a bigraded representation of
+the symmetric group whose character is the cumulant.
+
+**The Lean proof is not complete.** Lean deduces the conjecture, for every $r$, from two explicit
+hypotheses about these schemes
+(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_moving_charts`). The note proves both
+hypotheses, and Lean does not yet. The deduction also assumes the same two theorems of Haiman as above.
+
 ## Building
 
 Install Lean 4 with
@@ -157,6 +183,8 @@ December 2026.
 * The geometric approach to the coefficients is Mickler's idea. The proof for every hook input
   follows it and was found together with AI. GPT Astra 6.3 found the form of the expansion and the
   partition of the circular complex into intervals.
+* The geometric proof of Dołęga's conjecture was found with AI. It uses the complex of the preprint
+  contributed by Hu.
 
 ## Citing
 

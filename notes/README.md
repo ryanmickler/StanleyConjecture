@@ -157,6 +157,18 @@ on windows. The theorem for every hook generalizes the result.
   [`check_bdd_hook_comparison.py`](../scripts/check_bdd_hook_comparison.py). It ends with a
   table of the Lean modules whose names begin with `Hook21` and the proof each belongs to.
 
+## Macdonald cumulants
+
+[`macdonald_cumulants/`](macdonald_cumulants/). See the
+[guide's section](../HIGHLIGHTS.md#schur-positivity-of-macdonald-cumulants).
+
+- [Schur positivity of Macdonald cumulants](macdonald_cumulants/schur_positivity.md): Dołęga,
+  Conjecture 1.2, for any number of partitions. A complex built from Haiman's isospectral Hilbert
+  schemes gives a bigraded representation of the symmetric group whose character is the cumulant.
+  Written proof. The Lean proof is conditional on two explicit hypotheses, proved in the note, and uses
+  two admitted results of Haiman. The [exact check](macdonald_cumulants/check_cumulants.py) of small
+  cases uses Sage.
+
 ## Shifted Jack functions
 
 [`shifted_jack/`](shifted_jack/). See the

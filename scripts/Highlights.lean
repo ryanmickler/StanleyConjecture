@@ -258,7 +258,10 @@ def highlights : List String :=
     "macPair_cyclotomic_wall_of_restrictions",
     "no_macExpansion_of_three_exponents",
     -- The flow polytope of a triple
-    "MacdonaldFlow.macPair_eq_flowPairing" ]
+    "MacdonaldFlow.macPair_eq_flowPairing",
+    -- Macdonald cumulants
+    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity",
+    "Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_moving_charts" ]
 
 def inProject (env : Environment) (modules : Array Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
@@ -280,11 +283,15 @@ def isStatement (env : Environment) (c : Name) : Bool :=
     | some (.defnInfo ci) => (match ci.type with | .sort .zero => true | _ => false)
     | _ => false
 
+/-- Statements with a parameter that the snapshot lists as hypotheses. Most predicates with
+parameters say what a variable is, so they are not listed automatically. -/
+def parametrizedStatements : List Name := [``Dolega.Moving.EndpointGradings]
+
 /-- The statements of the library that a declaration takes as hypotheses. -/
 partial def assumed (env : Environment) : Expr → Array Name
   | .forallE _ d b _ =>
       (match d.getAppFn with
-        | .const c _ => if isStatement env c then #[c] else #[]
+        | .const c _ => if isStatement env c || parametrizedStatements.contains c then #[c] else #[]
         | _ => #[]) ++ assumed env b
   | _ => #[]
 
