@@ -59,6 +59,9 @@ precludes a single open projection in general.
 written geometric proof of the LR formula for the union multidegree
 using the double cover of the plane, endpoint cycles and localization.
 The note computes the normal-cone correction in three examples.
+[Lean proof status](skew_flag_lr/flag_pushforward.md#8-lean-proof-status)
+separates the geometric inputs from the proved dimension bound,
+coordinate flag count and verification through the existing union theorem.
 
 ## Hives and puzzles
 

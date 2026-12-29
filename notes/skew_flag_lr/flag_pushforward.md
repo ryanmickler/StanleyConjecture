@@ -34,19 +34,19 @@ failure of containment give zero.
 
 ```math
 f_d(\mu,\lambda)=\sum_{\rho\vdash k} u_{(\mu,\rho;\lambda)}
-                       f_d(\varnothing,\rho),\tag{1}
+                       f_d(\varnothing,\rho),\qquad\text{(1)}
 ```
 
 ```math
 u_T=\sum_{w\in S_l}\mathrm{sgn}(w)\,f_{d(w)}(\mu,\lambda)
     =\chi_c(B_\nu)=[s_\lambda]\,s_\mu s_\nu,\qquad
-d_j(w)=\nu_{w(j)}-w(j)+j.\tag{2}
+d_j(w)=\nu_{w(j)}-w(j)+j.\qquad\text{(2)}
 ```
 
 Here $`l`$ is at least the length of $`\nu`$ and $`B_\nu`$ is the
 [ballot locus in the skew flag variety](reflection.md#2-the-flag-formula).
 Its fixed flags are precisely the ballot tableaux. The last step
-uses the written reflection proof at commit 4e173ef. The present
+uses the written reflection proof at commit 404d485. The present
 calculation proves the union comparison independently of the
 [ordered proof](union_axis.md). We make no priority claim.
 
@@ -97,7 +97,7 @@ cases there are $`h`$ negative factors. Consequently
 
 ```math
 e(TP_{m,r})_{(\alpha,\beta)}=(-1)^m H_\alpha H_\beta,\qquad
-e(TS_m)_\alpha=(-1)^m H_\alpha^2.\tag{3}
+e(TS_m)_\alpha=(-1)^m H_\alpha^2.\qquad\text{(3)}
 ```
 
 The dimension is everywhere $`2m+r`$. Indeed every component contains
@@ -117,7 +117,7 @@ are $`2m+k`$ and $`k`$. Empty words give diagonals. Use the support of
 each refined product before pushing. The identity of cycles in Chow is
 
 ```math
-P_d(m)=(p_{13})_*\big([Z_{m,k}]\cdot p_2^* A_d\big).\tag{4}
+P_d(m)=(p_{13})_*\big([Z_{m,k}]\cdot p_2^* A_d\big).\qquad\text{(4)}
 ```
 
 The projections are proper on the indicated supports. Intermediate
@@ -274,7 +274,7 @@ endpoint stratum. Then
 
 ```math
 p_*[H_d]_{\rm main}=\sum_c b_{dc}[Z_c],\qquad
-P_d(m)=\sum_c b_{dc}[E_c].\tag{5}
+P_d(m)=\sum_c b_{dc}[E_c].\qquad\text{(5)}
 ```
 
 Here are details justifying multiplicities and completeness.
@@ -316,7 +316,7 @@ The result is a cycle on the normal cone in the incidence note.
 Its proper pushforward to the union tangent cone is exactly
 
 ```math
-\Gamma_{T,d}=\sum_c b_{dc}\,[\mathrm{TC}_o Z_c].\tag{6}
+\Gamma_{T,d}=\sum_c b_{dc}\,[\mathrm{TC}_o Z_c].\qquad\text{(6)}
 ```
 
 For a direct justification take the deformation to the point on
@@ -370,7 +370,7 @@ test vanishes is
 
 ```math
 \Gamma^{\rm bad}_{T,d}=\sum_c b_{dc}
-\left([V(I_c)]_D-[V(I_c:J^\infty)]_D\right).\tag{7}
+\left([V(I_c)]_D-[V(I_c:J^\infty)]_D\right).\qquad\text{(7)}
 ```
 
 Indeed saturation retains precisely the generic local rings of
@@ -512,5 +512,80 @@ that a constructible ballot restriction admits proper pushforward.
 It proves the geometric LR formula via the endpoint cycles.
 A formula for the separate bad contribution without local ideals
 in arbitrary size, or a direct positive cycle indexed by individual
-ballot tableaux on every tangent cone, would be stronger. There
-is no Lean formalization of this proof.
+ballot tableaux on every tangent cone, would be stronger.
+
+## 8. Lean proof status
+
+The Lean namespace is `UnionCorr.Horizontal`. The geometric deduction
+and the verification by the previously formalized union identity have
+different hypotheses. The source for the geometric deduction is §§1–4
+at commit 643222a.
+
+* [Cover](../../StanleyConj/UnionHorizontalCover.lean).
+  For a commutative ring with 2 invertible, `Cover.equivalence`
+  identifies the ideal conditions with involution-stable ideals on
+  the double cover. `Cover.quotientEquiv` splits the quotient as a
+  module. For comaximal ideals, `Cover.removeOld` identifies the
+  intervals of intermediate ideals and `Cover.removeOld_step`
+  preserves and reflects the horizontal condition.
+* [Diagram](../../StanleyConj/UnionHorizontalDiagram.lean) and
+  [horizontal composition](../../StanleyConj/UnionHorizontal.lean).
+  `doubled_euler` computes the invariant product from the ordinary
+  arms and legs of the interleaved diagram. `stripEuler_eq` proves
+  (3). `compose_eq` cancels the internal tangent Euler classes.
+  `endpoint_iff` converts the localized identity into (1).
+  `normalized_eq_lrCoeff_of_endpoint` uses one-row Pieri,
+  Jacobi–Trudi and orthonormality to extract the coefficient.
+* [Dimension](../../StanleyConj/UnionHorizontalDimension.lean) and
+  [field descent](../../StanleyConj/UnionHorizontalDescent.lean).
+  `forget_middle` retains two punctual factors and only the free
+  position coordinates. `endpoint_closure_lt` bounds the dimension
+  of the prime quotient of the actual pair chart, assuming a lift
+  to an ordered triple chart with the stated lengths, shared
+  support and the axis condition.
+* [Cycles](../../StanleyConj/UnionHorizontalCycles.lean).
+  `cycle_ext` proves that an expected-dimensional cycle supported
+  on such projected collisions vanishes. `Pushforward` specifies
+  two cycle representatives with a common restriction functional,
+  agreement off those collisions and the two localization formulas.
+  `endpoint_of_pushforward` uses the dimension bound to deduce
+  the endpoint equality. `coefficient_eq_column_sum_of_pushforward`
+  gives the signed sum in (2) with any allowed determinant size.
+* [Flags](../../StanleyConj/UnionHorizontalFlags.lean).
+  `chains_card_fixedFlag` reverses the steps and uses
+  `MacdonaldFlow.SkewFlag.pieriEquivFixedFlag` with terminal size
+  zero. `coefficient_eq_flag_sum_of_endpoint` counts coordinate
+  flags for a contained pair, assigning zero to negative increments.
+* [Cone](../../StanleyConj/UnionHorizontalCone.lean).
+  `cone` evaluates the multidegree of the transported scheme ideal
+  of `UnionCorr.TangentCoordinates` in the product tangent space.
+  `coefficient_eq_card_of_endpoint` converts to tableaux using
+  `SchurFacts.lrCoeff_eq_card_tableaux`. This last conversion reuses
+  the library's tableau theorem. The reflection of the ballot
+  locus is still a written proof.
+
+**Remaining geometric input.** No Lean construction of the refined
+products in (4) is supplied. Agreement of ideals on disjoint support
+does not by itself prove agreement of refined classes. One must
+justify proper pushforward, comparison on the disjoint open, coverage
+of the exceptional support by the stated charts and the fixed-point
+formulas. The chart interface asks for compatible representatives
+before taking rational equivalence. It does not implement equivariant
+Chow groups. The localized endpoint identity alone is equivalent to
+the normalized Schur identity, by `endpoint_of_hall` and the forward
+deduction.
+
+**Verification on the union correspondence.** In
+[Verification](../../StanleyConj/UnionHorizontalVerification.lean),
+`restriction_eq_cone` cancels the ambient chart factor before
+specialization. `endpoint_of_unionJack` verifies the localized
+comparison from `UnionCorr.UnionJack` and `StanleySum.JackAtOne`.
+The resulting `endpoint`, `coefficient_eq_lrCoeff`,
+`coefficient_eq_flag_sum` and `restriction_eq_card` use the
+existing union theorem. The last formula holds in every tangent
+presentation for matching sizes, even off the union. This verification
+passes through Jack specialization and does not establish the
+independent geometric argument. Its transitive admissions are the
+two cited Haiman inputs
+`UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
+and `UnionCorr.haiman2001_theorem_2_monomial_fibre`.

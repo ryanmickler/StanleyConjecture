@@ -162,6 +162,15 @@ import StanleyConj.StanleySumDefs
 import StanleyConj.StanleySumDict
 import StanleyConj.StanleySumCor
 import StanleyConj.StanleySumDegeneration
+import StanleyConj.UnionHorizontalCover
+import StanleyConj.UnionHorizontalDimension
+import StanleyConj.UnionHorizontalDescent
+import StanleyConj.UnionHorizontal
+import StanleyConj.UnionHorizontalDiagram
+import StanleyConj.UnionHorizontalCone
+import StanleyConj.UnionHorizontalCycles
+import StanleyConj.UnionHorizontalFlags
+import StanleyConj.UnionHorizontalVerification
 import StanleyConj.GenKTT
 import StanleyConj.GenKTTAction
 import StanleyConj.GenKTTAdapted

@@ -67,7 +67,7 @@ inputs the ordered resolution gives
 ```math
 K_T^\vee(z)=\frac{1}{r!\,s!}\sum_{g\in S_r,\,h\in S_s}
  A_\mu(z^{-1})(g)\,A_\nu(z^{-1})(h)\,A_\lambda(z)(g\sqcup h).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Specifically, use the [local union comparison](../grojnowski_union/k_theoretic_union_theorem.md#how-the-theorem-is-proved)
@@ -216,7 +216,7 @@ $`b_i=\rho_i+L-i`$. The ratio of alternants at the first $`L`$ powers
 starting at one is the Vandermonde quotient
 
 ```math
-z^{n(\rho)}\prod_{i<j}\frac{1-z^{b_i-b_j}}{1-z^{j-i}}
+z^{n(\rho)}\prod_{i < j}\frac{1-z^{b_i-b_j}}{1-z^{j-i}}
 =z^{n(\rho)}\prod_{(i,c)\in\rho}\frac{1-z^{L+c-i}}{1-z^{h_{ic}}}.
 ```
 

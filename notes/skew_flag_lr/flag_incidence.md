@@ -13,7 +13,7 @@ section, so its Euler identity alone gives no new
 proof of the multidegree formula.
 
 Throughout use the conventions of [Reflection, §2](reflection.md#2-the-flag-formula)
-at 4dd9da7, over ℂ and with compactly supported Euler characteristic.
+at a688aa7, over ℂ and with compactly supported Euler characteristic.
 Write $`T=(\mu,\nu;\lambda)`$, $`k=|\nu|=|\lambda|-|\mu|`$,
 $`W=I_\mu/I_\lambda`$ and $`X,Y`$ for multiplication by $`x,y`$.
 The projective flag space $`F_\nu`$ consists of decreasing flags
@@ -168,7 +168,7 @@ Set $`d_i=\dim D_i`$. In a local frame near $`o`$ take the matrix
 of the exterior power
 
 ```math
-R_i=\bigwedge^{d_i}(Y^i:𝒲\to 𝒲),\qquad 1\le i<m .
+R_i=\bigwedge^{d_i}(Y^i:𝒲\to 𝒲),\qquad 1\le i < m .
 ```
 
 Use the least order of its entries in the maximal ideal, allowing

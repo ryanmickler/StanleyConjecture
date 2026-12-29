@@ -1039,7 +1039,7 @@ symmetric functions and their Hall scalar products. Lean then proves
 and the [inequality of Gutschwager](StanleyConj/SmoothHornInduction.lean) used in the proof
 of (S).
 
-### Hives and the Horn inequalities
+### Horizontal flags and the union cone
 
 A separate [written proof of the Littlewood–Richardson rule](notes/skew_flag_lr/reflection.md)
 uses flags of the skew module. In the Jacobi–Trudi expansion the first
@@ -1061,6 +1061,19 @@ Composing these correspondences and forgetting the second input
 keeps contributions from directions where flag recovery fails.
 These written proofs are independent of Jack specialization and
 the Lean hive proofs below.
+
+**Lean proof status.** For a skew diagram, the [signed count of coordinate
+flags](StanleyConj/UnionHorizontalFlags.lean) equals the Schur coefficient
+by Pieri and Jacobi–Trudi. The [endpoint comparison](StanleyConj/UnionHorizontalCycles.lean)
+uses a proved dimension bound for projected collisions. The construction,
+disjoint comparison and localization of refined products remain hypotheses.
+For matching sizes, [`UnionCorr.Horizontal.restriction_eq_card`](StanleyConj/UnionHorizontalVerification.lean)
+evaluates the union cone at $(1,-1,0)$ as the tableau count times the three
+hook products and the sign $(-1)^{|λ|}$. This verification uses Jack
+specialization, the existing tableau theorem and the union theorem's two
+cited Haiman admissions. [Proof dependencies and scope](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
+
+### Hives and the Horn inequalities
 
 **Proved.** Knutson and Tao's hives are functions on a triangular grid of size $n$ that satisfy one
 linear inequality on each unit rhombus. For partitions of length at most $n$, the coefficient
