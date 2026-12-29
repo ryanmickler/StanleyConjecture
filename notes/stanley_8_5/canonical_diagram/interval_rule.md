@@ -236,7 +236,7 @@ $B^A_{-1}=V_0$. This proves nesting in all cases.
 
 **Two summands.** If $A+B$ is a horizontal sum on our support, then
 
-$$ \boxed{F^{A+B}_k=\sum_{u+v=k}\left(F^A_u\cap F^B_v\right).} \tag{1} $$
+$$ \boxed{F^{A+B}_k=\sum_{u+v=k}\left(F^A_u\cap F^B_v\right).} \qquad\text{(1)} $$
 
 Here $u,v$ denote integers. Take a vector $z$ in one intersection.
 Separate the two triples at abscissas 0 and $\tau\ne0$. In a fixed

@@ -242,7 +242,7 @@ upper hooks in row $i$ and the lower hooks in column $j$, always omitting
 $b$. Define $B(\sigma)$ by exchanging upper and lower. We claim
 
 ```math
-G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \tag{1}
+G^\#(T)=\alpha\,\frac{A(\mu)A(\nu)B(\lambda)}{A(\eta)A(\beta)B(\gamma)}\,g_{\eta\beta;\gamma}. \qquad\text{(1)}
 ```
 
 The identity has no multiplicity hypothesis. If $\nu$ is not

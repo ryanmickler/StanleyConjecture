@@ -15,7 +15,7 @@ In this guide $k\ge 2$ denotes the **size** of the hook.
 We write $\xi=(2,1^{k-2})$, call the other input $\nu$, and assume
 $N=|\nu|+k=|\lambda|$. Let $J$ denote the integral Macdonald form.
 
-$$ G_{\xi\nu;\lambda}:=\langle J_\xi J_\nu,J_\lambda\rangle_{q,t}. \tag{1} $$
+$$ G_{\xi\nu;\lambda}:=\langle J_\xi J_\nu,J_\lambda\rangle_{q,t}. \qquad\text{(1)} $$
 
 In Lean and the fan argument, the other input is `μ`, the hook
 is the second input `hook21 k`, and its size is `k + 2`. Thus each
@@ -48,7 +48,7 @@ physical hook, writing $L=q^a t^{l+1}-1$ and $U=q^{a+1}t^l-1$
 at arm $a$ and leg $l$. There are $2N$ signs. With $P$ monic,
 vertical Pieri gives
 
-$$ P_\xi=e_1e_{k-1}-\frac{(t^k-1)(q-1)}{(qt^{k-1}-1)(t-1)}e_k. \tag{2} $$
+$$ P_\xi=e_1e_{k-1}-\frac{(t^k-1)(q-1)}{(qt^{k-1}-1)(t-1)}e_k. \qquad\text{(2)} $$
 
 Indeed $P_{(1^{k-1})}=e_{k-1}$. Adding one cell yields $\xi$
 with weight one or a full column with weight the ratio of $L/U$
@@ -78,7 +78,7 @@ $$ (qt^{k-1}-1)(t-1)\prod_{r=1}^{k-2}(t^r-1). $$
 
 Consequently the full Macdonald coefficient equals
 
-$$ D\cdot (q-1)\prod_{r=1}^{k-2}(t^r-1)\left((qt^{k-1}-1)\frac{t-1}{q-1} Z-(t^k-1)\right). \tag{3} $$
+$$ D\cdot (q-1)\prod_{r=1}^{k-2}(t^r-1)\left((qt^{k-1}-1)\frac{t-1}{q-1} Z-(t^k-1)\right). \qquad\text{(3)} $$
 
 ## 3. The lattice and the physical hooks
 
@@ -134,7 +134,7 @@ replaced by lower hooks of the same legs in $\lambda$. The corner of $\lambda$ t
 Equivalently the two lists of values agree by the following
 product split.
 
-$$ F^+\cdot 𝒪^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad 𝒪^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \tag{4} $$
+$$ F^+\cdot 𝒪^+=\frac{D}{U^+}(q-1)\prod_{r=1}^{k-2}(t^r-1),\qquad 𝒪^+=(q-1)(t-1)\prod_{i=1}^{n-3}(t^{h_0+i}-1). \qquad\text{(4)} $$
 
 The observer factor $𝒪^+$ uses the two corner observers
 and the first-column boxes of legs $h_0-1+i$ for $1\le i\le n-3$.
@@ -157,7 +157,7 @@ normalized sign and the count.
 Put $\omega(z):=(1-Bz)/(1-z)$. It satisfies
 $\omega(z)\omega(1/(Bz))=B$. The physical ratio $Z$ satisfies
 
-$$ \frac{t-1}{q-1}Z=B^{-(n-1)}𝔤_n,\qquad 𝔤_n:=\sum_j\prod_i\omega(M_{ij})\prod_{i\ne j}\omega(x_i/x_j). \tag{5} $$
+$$ \frac{t-1}{q-1}Z=B^{-(n-1)}𝔤_n,\qquad 𝔤_n:=\sum_j\prod_i\omega(M_{ij})\prod_{i\ne j}\omega(x_i/x_j). \qquad\text{(5)} $$
 
 This is the term-by-term computation in Mickler's
 `wall_factorization_2.tex`, `thm:family` in the conventions above.
@@ -185,7 +185,7 @@ $M_{00}=qt^{k-1}$ and $BM_{00}=t^k$.
 
 For $n\ge2$ define the signed polynomial to be tested by
 
-$$ P_n^+:=U^+\left((p-1)B^{-(n-1)}𝔤_n-(d-1)\right). \tag{6} $$
+$$ P_n^+:=U^+\left((p-1)B^{-(n-1)}𝔤_n-(d-1)\right). \qquad\text{(6)} $$
 
 Thus $G_{\xi\nu;\lambda}=F^+𝒪^+ P_n^+$ by (3)–(5).
 Here $P_n^+=(-1)^{n^2+1}P^{\rm Mac}$ in the window draft. In the

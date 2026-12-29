@@ -66,7 +66,7 @@ with the grading above, the coefficient is
 ```math
 K_T(q,t,ζ)=E_T(q,t,ζ)
 \sum_{x\in 𝒫_{n,R,s}\cap ℤ^{ℰ}}
- W_μ(x;q,t)\,𝒦_T(x,ζ). \tag{1}
+ W_μ(x;q,t)\,𝒦_T(x,ζ). \qquad\text{(1)}
 ```
 
 The kernel is the monomial in (2), the endpoint is the explicit
@@ -112,7 +112,7 @@ The **kernel** is
 ```math
 𝒦_T(x,ζ):=\prod_i Z_i(ζ)^{r_i(x)}
              \prod_j X_j(ζ)^{c_j(x)}
- =𝒦_T(x,1)\prod_A ζ_A^{\sum_{i\in A}(r_i(x)-c_i(x))}. \tag{2}
+ =𝒦_T(x,1)\prod_A ζ_A^{\sum_{i\in A}(r_i(x)-c_i(x))}. \qquad\text{(2)}
 ```
 
 Here $`i\in A`$ means $A(i)=A$. Equivalently put
@@ -166,7 +166,7 @@ In particular the last term uses the untwisted centralizer. The
 
 ```math
 E_T(q,t,ζ):=(-1)^N q^{a(ν)}t^{b(λ)-τ(k)}
- \frac{𝖾(C)\,𝖾(P_s(ζ))}{𝖾(J_s(ζ))\,𝖾(U(ζ))}. \tag{3}
+ \frac{𝖾(C)\,𝖾(P_s(ζ))}{𝖾(J_s(ζ))\,𝖾(U(ζ))}. \qquad\text{(3)}
 ```
 
 The displayed characters are actual representations by the chain-map
@@ -193,7 +193,7 @@ corresponding product of cones. The smooth coordinates are free,
 and the nested normals vanish. Thus
 
 ```math
-K_{V_T}(\mathrm{TC}_T;ζ)=𝖾(C)\,K_{\rm sl}(ζ). \tag{4}
+K_{V_T}(\mathrm{TC}_T;ζ)=𝖾(C)\,K_{\rm sl}(ζ). \qquad\text{(4)}
 ```
 
 For the extra action use the construction of §6, Theorem 8 of the
@@ -210,7 +210,7 @@ at `32f6611`, §§1–4, (4) and (7), gives
 
 ```math
 𝖾(P_s(1))\,𝒩_T(1)
- =M_μ\,𝖾(J_s(1))\,𝖾(U(1))\,K_{\rm sl}(1). \tag{5}
+ =M_μ\,𝖾(J_s(1))\,𝖾(U(1))\,K_{\rm sl}(1). \qquad\text{(5)}
 ```
 
 Indeed the vertical chain maps from i to j send the generator to
@@ -257,7 +257,7 @@ a time. Hence
 
 ```math
 𝖾(P_s(ζ))\,𝒩_T(ζ)
- =M_μ\,𝖾(J_s(ζ))\,𝖾(U(ζ))\,K_{\rm sl}(ζ). \tag{6}
+ =M_μ\,𝖾(J_s(ζ))\,𝖾(U(ζ))\,K_{\rm sl}(ζ). \qquad\text{(6)}
 ```
 
 For one component this already follows from (5). Finally multiply

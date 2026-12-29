@@ -120,7 +120,7 @@ of $L$ over $S$ with the following generators for each such lattice
 point. The generator with label $p$ has weight
 
 ```math
-\frac{\beta^{m-p}}{D} Z^r X^c. \tag{1}
+\frac{\beta^{m-p}}{D} Z^r X^c. \qquad\text{(1)}
 ```
 
 | Intermediate flow | Range of $p$ | Multiplicity | Homological degree |
@@ -132,7 +132,7 @@ Let $Y$ be the Koszul resolution on all entries of $A$ and on
 $\det B$. Then $R$ has a free resolution with terms
 
 ```math
-F_i\oplus v F_{i-1}\oplus v Y_i, \tag{2}
+F_i\oplus v F_{i-1}\oplus v Y_i, \qquad\text{(2)}
 ```
 
 where $v$ denotes a twist by that character. The last summand is
@@ -165,7 +165,7 @@ direct edges. Section 4 proves that the terms outside the bound form
 acyclic complexes after reduction to the origin. Thus
 
 ```math
-K_L=-\frac{\beta^m}{D}\Delta S_{n,1},\qquad K_R=(1-v)K_L+v(1-\beta v)\Delta. \tag{3}
+K_L=-\frac{\beta^m}{D}\Delta S_{n,1},\qquad K_R=(1-v)K_L+v(1-\beta v)\Delta. \qquad\text{(3)}
 ```
 
 The second term of $K_R$ comes from setting $A$ equal to zero on the
@@ -191,7 +191,7 @@ These products are first cleared in independent nodes, and the values
 of $D$ and $v$ are inserted afterwards. Equation (3) gives
 
 ```math
-𝒩_1(T)=-\frac{B_{k-2}(q-1)}{\beta v^2}K_R=qt^{k(k+1)/2}(1-q)\prod_{j=1}^{k-2}(1-u^j)K_R. \tag{4}
+𝒩_1(T)=-\frac{B_{k-2}(q-1)}{\beta v^2}K_R=qt^{k(k+1)/2}(1-q)\prod_{j=1}^{k-2}(1-u^j)K_R. \qquad\text{(4)}
 ```
 
 After the factor $1-v$ is expanded and the labels are summed, (4) holds
@@ -202,7 +202,7 @@ By [the ambient theorem, (4) and (6)–(7)](ambient_theorem.md), the
 K-polynomials of the actual tangent cone are
 
 ```math
-K_{𝒱_1}(\mathrm{TC}_{T})=(1-q)\prod_{j=1}^{k-2}(1-u^j)K_R,\qquad K_{V_{T}}(\mathrm{TC}_{T})=𝖾(C)\,𝖾(P_1)\,K_{𝒱_1}(\mathrm{TC}_{T}). \tag{5}
+K_{𝒱_1}(\mathrm{TC}_{T})=(1-q)\prod_{j=1}^{k-2}(1-u^j)K_R,\qquad K_{V_{T}}(\mathrm{TC}_{T})=𝖾(C)\,𝖾(P_1)\,K_{𝒱_1}(\mathrm{TC}_{T}). \qquad\text{(5)}
 ```
 
 Here $C$ is the space of normal directions of the nested pair, $P_1$ is
@@ -254,7 +254,7 @@ The term of the Koszul complex of these equations in homological degree
 $l$ is
 
 ```math
-\beta^l\bigwedge^l T_E=\frac{\beta^l}{D}\Omega_E^{m-l}. \tag{6}
+\beta^l\bigwedge^l T_E=\frac{\beta^l}{D}\Omega_E^{m-l}. \qquad\text{(6)}
 ```
 
 A coordinate of weight $w$ gives a derivative of weight $\beta/w$,
@@ -333,14 +333,14 @@ homology computing $\mathrm{Tor}^S(L,ℂ)$ is therefore obtained from the
 derived sections of
 
 ```math
-\Omega_E^p\otimes\mathrm{Koszul}(y_ix_j)_{i,j}, \tag{7}
+\Omega_E^p\otimes\mathrm{Koszul}(y_ix_j)_{i,j}, \qquad\text{(7)}
 ```
 
 with the shift and twist in (6). First omit that shift and twist. We
 prove that all weights of this homology satisfy
 
 ```math
-r(I)-c(J)\le |I|\,(n-|J|)\qquad (I,J\subseteq\{1,\ldots,n\}), \tag{8}
+r(I)-c(J)\le |I|\,(n-|J|)\qquad (I,J\subseteq\{1,\ldots,n\}), \qquad\text{(8)}
 ```
 
 where $r(I)$ and $c(J)$ denote the sums of the entries of $r$ over $I$
@@ -363,7 +363,7 @@ them. Eliminating those multiples gives the homology sheaves of (7) in
 degree $l$ on the zero section,
 
 ```math
-\bigwedge^p\big(\Omega_{ℙ^{n-1}}\oplus(𝒪(1)\otimes𝖷)\big)\otimes\bigwedge^l(K\otimes𝖷). \tag{9}
+\bigwedge^p\big(\Omega_{ℙ^{n-1}}\oplus(𝒪(1)\otimes𝖷)\big)\otimes\bigwedge^l(K\otimes𝖷). \qquad\text{(9)}
 ```
 
 The redundant generators glue to the kernel $K$ tensored with $𝖷$,
@@ -432,7 +432,7 @@ grading in $A$ and because the determinant hypersurface is reduced.
 Hence there are exact sequences
 
 ```math
-0\longrightarrow J\longrightarrow L\longrightarrow S/(A,\det B)\longrightarrow0,\qquad 0\longrightarrow vJ\xrightarrow{\xi}L\longrightarrow R\longrightarrow0. \tag{10}
+0\longrightarrow J\longrightarrow L\longrightarrow S/(A,\det B)\longrightarrow0,\qquad 0\longrightarrow vJ\xrightarrow{\xi}L\longrightarrow R\longrightarrow0. \qquad\text{(10)}
 ```
 
 Lift the first quotient map to a chain map $F\to Y$ and take its
@@ -448,7 +448,7 @@ $\overline Y_i:=Y_i\otimes_Sℂ$. The long exact sequences of (10) show
 that $\mathrm{Tor}^S_i(R,ℂ)$ is a subquotient of
 
 ```math
-H_i\oplus v H_{i-1}\oplus v\overline Y_i. \tag{11}
+H_i\oplus v H_{i-1}\oplus v\overline Y_i. \qquad\text{(11)}
 ```
 
 This holds as representations of the product of the two general
@@ -484,7 +484,7 @@ translations, with two further linear equations of weights $q$ and $u$
 in the ambient space. In this case $C=P_1=0$ in (5), and
 
 ```math
-𝒩_1(T)=qt^6 K_{V_{T}}(\mathrm{TC}_{T})=qt^6(1-q)(1-u)K_R. \tag{12}
+𝒩_1(T)=qt^6 K_{V_{T}}(\mathrm{TC}_{T})=qt^6(1-q)(1-u)K_R. \qquad\text{(12)}
 ```
 
 **Lifting the resolution.** Let $G$ be the Plücker ring, a quotient of
@@ -576,7 +576,7 @@ Its ordinary degree is $d:=2b+|r|$, where $|r|$ is the signed sum of
 the entries. Put $j:=-b$. The six Plücker exponents are
 
 ```math
-(j+d-c_1,j+d-c_2,j+d-c_3,\ r_1-j,r_2-j,r_3-j). \tag{13}
+(j+d-c_1,j+d-c_2,j+d-c_3,\ r_1-j,r_2-j,r_3-j). \qquad\text{(13)}
 ```
 
 Their sum is $3d$. Indeed the first Plücker coordinate has weight
@@ -609,7 +609,7 @@ the permutation bounds are applied. If $T_i$ is the character of (11)
 in degree $i$, take
 
 ```math
-[\beta^b Z^0 X^0]\,T_i\prod_{a < l}(1-Z_l/Z_a)(1-X_l/X_a). \tag{14}
+[\beta^b Z^0 X^0]\,T_i\prod_{a < l}(1-Z_l/Z_a)(1-X_l/X_a). \qquad\text{(14)}
 ```
 
 This is the multiplicity of the representation that is trivial on both

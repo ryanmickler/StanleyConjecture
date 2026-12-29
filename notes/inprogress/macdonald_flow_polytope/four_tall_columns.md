@@ -124,7 +124,7 @@ scalar c is defined by
 
 ```math
  c:=-\frac{\delta f-2r\,A:D+2r\,U\kappa}{r^3},
- \qquad \sigma c=2A:D-4U\kappa-2hV.                       \tag{1}
+ \qquad \sigma c=2A:D-4U\kappa-2hV. \qquad\text{(1)}
 ```
 
 This is the normalization of (1) in the three-column construction. It
@@ -188,13 +188,13 @@ The following 52 cubics form a basis of $J_3$ modulo $S_1J_2$, by the
 computation of §4. For each pair I, L of two-element subsets take
 
 ```math
- 4\kappa[I,L]E+c[I,L]^*B=0,                               \tag{2}
+ 4\kappa[I,L]E+c[I,L]^*B=0, \qquad\text{(2)}
 ```
 
 and for each pair I, L of three-element subsets take
 
 ```math
- 4[I,L]E+cU[I,L]^*B=0.                                    \tag{3}
+ 4[I,L]E+cU[I,L]^*B=0. \qquad\text{(3)}
 ```
 
 For example, the first two rows and columns in (2) give
