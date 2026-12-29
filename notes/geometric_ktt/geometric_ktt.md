@@ -1,6 +1,6 @@
 # Geometric KTT
 
-**Lean proof, with ten cited published results** ([listed below](#the-cited-results)).
+**Lean proof, with seven cited published results** ([listed below](#the-cited-results)).
 King, Tollu and Toumazet (KTT) proved that a Littlewood–Richardson coefficient is a product of two
 smaller ones when an essential Horn inequality is an equality. Geometric KTT is the corresponding
 statement for the tangent cones of the union correspondence. R. Mickler stated it as Statement 1.2
@@ -648,7 +648,7 @@ the evaluation above.
 
 The table lists the cited results on which each theorem depends, directly or through other
 theorems, as reported by `#sorry_deps` from [`tools/SorryDeps.lean`](../../tools/SorryDeps.lean) on
-27 December 2026. Apart from these results the proofs use only the standard axioms `propext`,
+29 December 2026. Apart from these results the proofs use only the standard axioms `propext`,
 `Classical.choice` and `Quot.sound`. The [next section](#the-cited-results) gives the sources.
 
 | Step | Theorems | Cited results |
@@ -659,20 +659,20 @@ theorems, as reported by `#sorry_deps` from [`tools/SorryDeps.lean`](../../tools
 | The coefficient, given simultaneous coordinates | `SplitCoordinates.equivariantMacPair_split`, `SplitCoordinates.eval_independent`, `SplitCoordinates.scaled_split`, `SplitCoordinates.scaled_independent`, `scaledEquivariantMacdonald_one` | none |
 | Comparison with the Macdonald coefficient | `SplitCoordinates.macPair_split`, `scaledEquivariantMacdonald_physical` | Haiman, Theorems 1 and 2, through Claim K |
 | The vertical scaling and ambient coordinates, given equality in (3) | `RowUnion.product_and_twist`, `RowUnion.splitCoordinates` | the two results from Bruns and Gubeladze |
-| Support of a row union | `splittingOnUnion` | both theorems of Haiman and Fulton, Theorems 11–12 |
-| Support at an essential split | `onUnion_iff_of_isEssentialHorn` | the previous three and King, Tollu and Toumazet |
-| Division of the rows between A and B | `flagAllocation_holds` | both results each of Haiman, Fulton and Belkale |
-| Equality in (3), and the product of the cones, at an essential split | `tangentDim_split_of_essential`, `jetTransport_of_essential`, `coneTransport_of_essential`, `coneProdIso_of_essential` | the previous six, King, Tollu and Toumazet, and Knutson, Tao and Woodward |
-| Coordinates at a positive Horn index with $c_T=c_A c_B$ | `splitCoordinates_of_factorization` | all ten except King, Tollu and Toumazet |
-| The main theorems | `kttStatement_holds`, `geometricKTT_holds`, `equivariantMacdonald_factorization`, `scaledEquivariantMacdonald_factorization` | all ten |
+| Support of a row union | `splittingOnUnion` | both theorems of Haiman |
+| Support at an essential split | `onUnion_iff_of_isEssentialHorn` | both theorems of Haiman |
+| Division of the rows between A and B | `flagAllocation_holds` | both results each of Haiman and Belkale, and Fulton, (20)–(23) and Proposition 3 |
+| Equality in (3), and the product of the cones, at an essential split | `tangentDim_split_of_essential`, `jetTransport_of_essential`, `coneTransport_of_essential`, `coneProdIso_of_essential` | the same five |
+| Coordinates at a positive Horn index with $c_T=c_A c_B$ | `splitCoordinates_of_factorization` | all seven |
+| The main theorems | `kttStatement_holds`, `geometricKTT_holds`, `equivariantMacdonald_factorization`, `scaledEquivariantMacdonald_factorization` | all seven |
 
 None of our own results is admitted.
 
 ## The cited results
 
-Lean admits these ten published results. Each docstring gives the source statement and explains
-the translation. The first six are also used elsewhere in the library or were already stated in it.
-The last four are new with this proof. They were compared with the cited passages on 27 December
+Lean admits these seven published results. Each docstring gives the source statement and explains
+the translation. The first three are also used in the proof of [Conjecture 8.5](../stanley_8_5/smoothness_and_8_5.md).
+The last four are used only here. They were compared with the cited passages on 27 December
 2026. For Bruns and Gubeladze the preliminary version of 21 August 2008 was used, and its page
 numbers were not compared with the published book.
 
@@ -680,10 +680,7 @@ numbers were not compared with the published book.
 | --- | --- |
 | [Haiman, Theorem 1](../../StanleyConj/UnionProcesiFreeOpen.lean) | `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` |
 | [Haiman, Theorem 2](../../StanleyConj/UnionFKHaimanCited.lean) | `UnionCorr.haiman2001_theorem_2_monomial_fibre` |
-| [Fulton, Theorems 11–12](../../StanleyConj/SmoothHornSupport.lean) | `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` |
-| [King, Tollu and Toumazet, Theorem 1.4](../../StanleyConj/GenKTT.lean) | `UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn` |
 | [Belkale, Section 3.5](../../StanleyConj/SmoothHornSections.lean) | `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections` |
-| [Knutson, Tao and Woodward, Section 6.1](../../StanleyConj/SmoothHornDilation.lean) | `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch` |
 | [Fulton, (20)–(23) and Proposition 3](../../StanleyConj/GenKTTSchubert.lean) | `UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence` |
 | [Belkale, Section 3.5, determinant values](../../StanleyConj/GenKTTSectionBound.lean) | `UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections` |
 | [Bruns and Gubeladze, Proposition 5.1](../../StanleyConj/GenKTTTori.lean) | `UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group` |

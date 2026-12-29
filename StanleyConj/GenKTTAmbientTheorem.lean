@@ -111,7 +111,7 @@ group preserves the cone of that factor (`gamma_left_homogeneous` and `gamma_rig
 in `GenKTTAction`). The Littlewood–Richardson coefficients of the triples may be larger than
 one, and `A` or `B` may be empty.
 
-The proof depends on the ten published results listed in the section "The cited results" of
+The proof depends on the seven published results listed in the section "The cited results" of
 `notes/geometric_ktt/geometric_ktt.md`, which are admitted in Lean. -/
 theorem geometricKTT_holds : GeometricKTT := by
   intro μ ν lam I J K hs hspl hH hon

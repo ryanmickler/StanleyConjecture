@@ -58,7 +58,8 @@ six entries were added with no admissions. The geometric hook proof now has
 [Statement (S), 8.5 and the diagram](smoothness_clifford.md#remaining-admissions)
 also use Fulton, Belkale and Knutson–Tao–Woodward. The full Macdonald hook
 proof uses those five inputs. The shifted result adds Molev and Lassalle.
-Lean has since proved both results.
+Lean has since proved these two, and the results of Fulton and of
+Knutson, Tao and Woodward.
 
 `scripts/audit.sh` and `tools/check_layers.sh` passed.
 `python3 scripts/sorry_report.py --strict` on the saved full build log

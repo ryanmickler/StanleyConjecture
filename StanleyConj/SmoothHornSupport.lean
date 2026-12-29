@@ -1,3 +1,4 @@
+import StanleyConj.HiveHorn
 import StanleyConj.SmoothHornDensity
 import StanleyConj.UnionFibreIncidence
 import StanleyConj.Monomial
@@ -6,8 +7,8 @@ import StanleyConj.Monomial
 # Schur support of the monomial union points
 
 In §1 of `notes/stanley_8_5/smoothness_and_8_5.md` (11 December 2026) the Horn inequalities
-give the reverse support implication. The only literature input here is the
-Horn criterion. The incidence and inequality arguments are independent of
+give the reverse support implication. The Horn criterion follows here from the
+hive and puzzle proofs. The incidence and inequality arguments are independent of
 the K-theoretic product theorem.
 -/
 
@@ -26,13 +27,6 @@ theorem rows_strictAnti (k : ℕ) (α : YoungDiagram) : StrictAnti (rows k α) :
   unfold rows
   omega
 
-/-- Fulton's index partition for a subset of size `k`, expressed using
-its decreasing list of one-based positions. The equality is equation (10)
-with the staircase moved to the other side. -/
-def IndexPartition (n : ℕ) (s : Fin k → ℕ) (α : YoungDiagram) : Prop :=
-  StrictAnti s ∧ (∀ i, 1 ≤ s i ∧ s i ≤ n) ∧ α.length ≤ k ∧
-    ∀ i, s i = α.rowLen i + (k - i.val)
-
 /-- The one-based list attached to a bounded index partition satisfies
 Fulton's indexing conditions. -/
 theorem indexPartition_rows (α : YoungDiagram) (ha : α.length ≤ k)
@@ -50,7 +44,7 @@ theorem IndexPartition.positions {s : Fin k → ℕ} {α : YoungDiagram}
   rw [h.2.2.2 i, rows]
   omega
 
-/-- **Cited theorem.** For partitions of length at most a positive rank
+/-- **Horn's criterion.** For partitions of length at most a positive rank
 and of matching sizes, the Littlewood–Richardson coefficient is positive
 exactly when all the Horn subset inequalities hold.
 
@@ -68,7 +62,12 @@ Each subset is listed in decreasing order, with entries still one-based.
 three source partitions are `μ, ν, lam` with zeros appended. Size equality
 is the trace hypothesis. `lrCoeff` uses the Schur inner product over the
 rationals, so the integer multiplicities are read in ℚ. The summands
-subtract one from the positions to access the zero-based rows. -/
+subtract one from the positions to access the zero-based rows.
+
+**Proof.** We prove the combined criterion directly. Necessity uses the puzzle
+slack identity. For sufficiency, a least positive quadratic shift of an
+infeasible boundary gives a separating puzzle, contradicting the proper
+subset tests. Hive saturation then gives an integer hive. -/
 theorem fulton2000_thm_11_12_horn (hn : 0 < n)
     (hm : μ.length ≤ n) (hv : ν.length ≤ n) (hl : lam.length ≤ n)
     (hs : lam.size = μ.size + ν.size) :
@@ -78,7 +77,11 @@ theorem fulton2000_thm_11_12_horn (hn : 0 < n)
           0 < lrCoeff α β γ →
             (∑ i, lam.rowLen (K i - 1)) ≤ (∑ i, μ.rowLen (I i - 1)) +
               (∑ i, ν.rowLen (J i - 1)) := by
-  sorry
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+  refine ⟨horn_inequalities_of_lrCoeff_pos hm hv hl, fun h => ?_⟩
+  exact (Hive.lrCoeff_pos_iff_nonempty_intHive hm hv hl).mpr
+    (Hive.nonempty_intHive_of_ratHive
+      (Hive.nonempty_ratHive_of_horn hm hv hl hs (horn_inequalities_iff_finset.mp h)))
 
 /-- The Horn criterion in the indexing of the chart argument. All and only
 the positive-rank proper subsets are tested. -/

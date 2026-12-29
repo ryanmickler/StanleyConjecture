@@ -18,7 +18,7 @@ Here we need every coefficient. See `notes/hook_family/examples.md`.
 Our proof splits by Schur multiplicity.
 
 * At multiplicity zero or one, `BddSmallMultiplicity` gives vanishing
-  or one Stanley diagram. This part uses the five cited inputs of Conjecture 8.5.
+  or one Stanley diagram. This part uses the three cited inputs of Conjecture 8.5.
 * At higher multiplicity, the skew shape is a vertical strip in `n ≥ 3`
   columns. Double Pieri gives a window with `n²+1` factors to normalize.
   A disjoint partition counts each lattice point once, including points

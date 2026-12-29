@@ -68,7 +68,7 @@ g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in
 
 where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
 $2|\lambda|$ factors are upper hooks. Lean proves this for all $\mu$, $\nu$ and $\lambda$ with
-$c^\lambda_{\mu\nu}=1$, assuming five published theorems
+$c^\lambda_{\mu\nu}=1$, assuming three published theorems
 (`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`).
 
 The proof is constructive. The
@@ -98,13 +98,12 @@ nonnegative integer coefficients. Lean proves this for every $r$, assuming two p
 and Haiman's isospectral Hilbert schemes.
 
 The three published theorems used for hooks are two theorems of Haiman and a theorem of
-Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The five used for
-Conjecture 8.5 are the same two theorems of Haiman and theorems of Fulton, of Belkale, and of
-Knutson, Tao and Woodward. Dołęga's conjecture uses only the two theorems of Haiman. All six
-theorems are stated in Lean and admitted with `sorry`, that is, assumed without a Lean proof. The
-guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart from
-these admissions the proofs use only Lean's standard axioms. The library declares no axioms of its
-own.
+Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The three used for
+Conjecture 8.5 are the same two theorems of Haiman and a theorem of Belkale. Dołęga's conjecture uses
+only the two theorems of Haiman. All four theorems are stated in Lean and admitted with `sorry`, that
+is, assumed without a Lean proof. The guide
+[lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart from these
+admissions the proofs use only Lean's standard axioms. The library declares no axioms of its own.
 
 ## Building
 
@@ -148,7 +147,8 @@ Arun Ram for helpful conversations over the years.
 The library builds on two public Lean libraries of Axiom Math:
 [Stacks](https://github.com/AxiomMath/Stacks), a formalization of the Stacks Project, and
 [EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics). We thank
-Axiom Math for making them available.
+Axiom Math for making them available. The definitions of hives on the triangular grid are adapted
+from Per Alexandersson's [AFPublic](https://github.com/PerAlexandersson/AFPublic).
 
 ## AI use
 

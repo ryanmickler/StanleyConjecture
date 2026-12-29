@@ -162,7 +162,7 @@ other steps are those of the source.
 * The classification of the shifted Schur coefficients equal to one (`ShiftedJack.Molev.defect`,
   `ShiftedJack.Molev.strict`, `ShiftedJack.Molev.deletion` and `ShiftedJack.Molev.strict_iff`) has no
   admitted input.
-* The shifted strong Stanley conjecture depends on five cited results, the same as
+* The shifted strong Stanley conjecture depends on three cited results, the same as
   [Conjecture 8.5](../stanley_8_5/smoothness_and_8_5.md).
 
 We checked these dependencies with `#sorry_deps` from

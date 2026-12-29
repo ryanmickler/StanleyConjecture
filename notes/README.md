@@ -38,6 +38,21 @@ Lean files call its K-theoretic form Statement F_K. See the
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
   from the Stacks Project.
 
+## Hives and puzzles
+
+[`hive_library/`](hive_library/). A Littlewood–Richardson coefficient counts the integer hives with
+a given boundary. The notes prove four published theorems on these coefficients with hives and
+puzzles. See the [guide's section](../HIGHLIGHTS.md#hives-and-the-horn-inequalities). All four have
+Lean proofs with no admitted results.
+
+- [Hives and puzzles](hive_library/hives_and_puzzles.md): the main note, with the definitions, the
+  four statements, the proof that stretching preserves multiplicity one, the factorization of King,
+  Tollu and Toumazet, and a map of the Lean files.
+- [Saturation](hive_library/incidence.md): a rational hive with integral boundary can be replaced by
+  an integer hive.
+- [The Horn criterion](hive_library/horn.md): a coefficient is positive exactly when the Horn
+  inequalities hold.
+
 ## Geometric KTT
 
 [`geometric_ktt/`](geometric_ktt/). King, Tollu and Toumazet proved that a Littlewood–Richardson
@@ -47,7 +62,7 @@ cones. See the [guide's section](../HIGHLIGHTS.md#geometric-ktt).
 
 - [Geometric KTT](geometric_ktt/geometric_ktt.md): the main note, with the statement, an example, the
   refined equivariant Geometric KTT product for the Macdonald coefficient, the steps of the Lean proof
-  and the admitted results. Lean proof, with ten admitted results.
+  and the admitted results. Lean proof, with seven admitted results.
 - [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, and two examples
   in which the cones do not factor because a hypothesis fails.
 - [The correction and the Macdonald coefficient](geometric_ktt/gktt_weights.md): the correction to
@@ -63,7 +78,7 @@ Jack pairing is then a product of one upper or lower hook for each box. See the
 
 - [Statement (S) and Conjecture 8.5](stanley_8_5/smoothness_and_8_5.md): the proof that the
   union correspondence is smooth at the torus-fixed point of the triple when the Schur
-  coefficient is one, and the deduction of 8.5. Lean proof, with five admitted results.
+  coefficient is one, and the deduction of 8.5. Lean proof, with three admitted results.
 
 ### The canonical Stanley diagram
 
@@ -75,7 +90,7 @@ Macdonald coefficient. The rule is computed from the rigid Knutson–Tao honeyco
 See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 
 - [The canonical Stanley diagram](stanley_8_5/canonical_diagram/canonical_diagram.md): the
-  honeycomb rule and its proof. Lean proof, with the five admitted results of 8.5.
+  honeycomb rule and its proof. Lean proof, with the three admitted results of 8.5.
 - [Proof guide](stanley_8_5/canonical_diagram/proof_guide.md): a guide to the Lean proof.
   *To be merged.*
 - [Examples](stanley_8_5/canonical_diagram/examples.md): five worked examples, checked by
@@ -125,7 +140,7 @@ $\nu=(1+r,1^l)$ and all $\mu,\lambda$:
 - [Refined equivariant nonnegativity](hook_family/refined_equivariant.md): the main note. It proves
   the expansion of the equivariant coefficient from the geometry of the tangent cone, and
   [deduces](hook_family/refined_equivariant.md#the-physical-coefficient-for-every-hook) the integral
-  expansion of the Macdonald coefficient and both conjectures. Lean proof, with six admitted
+  expansion of the Macdonald coefficient and both conjectures. Lean proof, with four admitted
   results for the equivariant theorem and three for the other results.
 - [The circular complex](hook_family/circular_complex.md): the simplicial complex used in the main
   note, with two small examples, and an outline of the combinatorial part of its proof. It also
@@ -177,7 +192,7 @@ on windows. The theorem for every hook generalizes the result.
   Alexandersson and Mickler, Conjecture 4.1, the analogue of Conjecture 8.5 for shifted Jack
   functions. When $|\lambda| < |\mu|+|\nu|$, multiplicity one gives a unique box removable
   from all three partitions, and deleting it reduces the claim to an ordinary triple with
-  Schur coefficient one. Lean proof, with five admitted results.
+  Schur coefficient one. Lean proof, with three admitted results.
 - [Bar monomials and Molev's rule](shifted_jack/bar_monomials_and_molev.md): the theorem of
   Naqvi, Sahi and Sergel used in the interpolation proof of integrality, and the part of Molev's
   double Littlewood–Richardson rule used for the shifted strong Stanley conjecture. Lean proofs,

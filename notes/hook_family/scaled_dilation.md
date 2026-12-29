@@ -10,7 +10,7 @@ is the mixed difference expansion of the Macdonald coefficient.
 
 **Status.** Theorems 1, 2 and 3 below are proved in Lean for every hook,
 every second input and every output. They use
-[six admitted published results](#admitted-inputs), of which three suffice
+[four admitted published results](#admitted-inputs), of which three suffice
 when the Littlewood–Richardson coefficient is greater than one. The two
 [extensions](#two-extensions-without-a-lean-proof) near the end have
 written proofs only. All statements concern the total coefficient. They
@@ -618,10 +618,10 @@ scaled proof adds none.
 
 | Part of the proof | Admitted inputs |
 | --- | --- |
-| Theorems 1–3 for all hooks | all six below |
+| Theorems 1–3 for all hooks | all four below |
 | The case $c>1$: `Partition.normalized_formula`, `Diagram.generic_order`, equation (10) | Haiman's flatness and fibre theorems, and the irreducibility of nested pairs of Gangopadhyay, Rasul and Sebastian with our translation to charts |
 | The case $c=1$ with a linear presentation supplied: `smooth_strong` | Haiman's two theorems |
-| Existence of the linear presentation: `exists_linear` | Haiman's two theorems and the Horn inputs of Fulton, of Belkale and of Knutson, Tao and Woodward |
+| Existence of the linear presentation: `exists_linear` | Haiman's two theorems and Belkale's result on invariant sections |
 | The count $L=N$: `Diagram.lower_eq` | none |
 
 ### Where each step is in Lean

@@ -8,7 +8,7 @@ the problem to an ordinary multiplicity-one triple. The main geometric
 step is to prescribe all hooks affected by the deletion in a single
 ordinary diagram.
 
-The proof has [five cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
+The proof has [three cited inputs](../progress/shifted_strong_stanley.md#published-inputs).
 They are those of the ordinary proof, and only the simultaneous
 prescription of hooks uses them. The Schur classification uses Molev's
 double Littlewood–Richardson rule. The Jack deletion identity uses
@@ -412,7 +412,7 @@ give $n_{L}=\dim W_u$. The [canonical counts theorem](../../StanleyConj/SmoothAr
 allows **any** assignment with those counts. Here and throughout
 we count the hooks in the integral pairing. This includes the flip
 of the output state in the library's diagram convention. The ordinary
-results and their five published inputs are listed in the
+results and their three published inputs are listed in the
 [smoothness handoff](../progress/smoothness_clifford.md#remaining-admissions).
 
 **Incidence at first order.** Write $I_\sigma$ for the monomial ideal

@@ -344,7 +344,7 @@ proof and the independent Jack proof by Schur multiplicity $c$.
 
 | Schur multiplicity | Macdonald | Independent Jack |
 | --- | --- | --- |
-| $c\le 1$ | [Five cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
+| $c\le 1$ | [Three cited results](../progress/bdd_hook21.md#proof-dependencies-and-checks) in the geometric argument | No admissions |
 | $c>1$ | [No admissions](../../StanleyConj/Hook21BddTarget.lean#L60) | [Three published results, one with arguments from our notes](#published-inputs-of-the-independent-jack-proof) |
 
 The [second Jack proof](../../StanleyConj/Hook21Combined.lean) combines the

@@ -652,18 +652,16 @@ Import `StanleyConj.HookRibbonPhysical` or the library umbrella
 
 The four circular results, the ordering and the removal of the normalization
 use no admissions. The weighted theorem uses only the nested-pair input.
-The refined theorem uses all six inputs below, including the three for
-Schur support and smoothness. **The physical expansion, Conjecture 3 and
+The refined theorem uses all four inputs below. Belkale's result enters
+through the smoothness of the union correspondence at multiplicity one. **The physical expansion, Conjecture 3 and
 Conjecture 8.3 for hook inputs each use three inputs.** The window
 comparison uses nested pairs, and Claim K uses the two Haiman theorems. The direct argument at rank zero
-and the Schubert vanishing proof avoid the three Horn inputs.
+and the Schubert vanishing proof avoid Belkale's result.
 
 | Admitted input | Use in the proof |
 | --- | --- |
 | [Gangopadhyay, Rasul and Sebastian, arXiv 2209.09003v2, Theorem 3.8](../../StanleyConj/WGANested.lean) | Irreducibility of nested pairs, including our translation to charts. |
-| [Fulton, 2000, Theorems 11–12](../../StanleyConj/SmoothHornSupport.lean) | Horn inequalities and Schur support. |
 | [Belkale, arXiv math/0511664v1, §3.5](../../StanleyConj/SmoothHornSections.lean) | Sections on the flag varieties. |
-| [Knutson, Tao and Woodward, arXiv math/0107011v2, §6.1](../../StanleyConj/SmoothHornDilation.lean) | Stretching a multiplicity-one triple. |
 | [Haiman, 2001, Theorem 1 and §5.1](../../StanleyConj/UnionProcesiFreeOpen.lean) | Flatness on the ordered chart. |
 | [Haiman, 2001, Theorem 2](../../StanleyConj/UnionFKHaimanCited.lean) | Character of a monomial fibre. |
 
