@@ -11,8 +11,9 @@ Here `𝔏` is the union correspondence, `I_T` its torus-fixed point at the trip
 `c^λ_{μν} = 1`) implies Stanley's Conjecture 8.5 needs that, at a smooth point of `𝔏`, the normal
 weights of the tangent space are one weight `U_b` or `-L_b` for each box `b` of `μ`, `ν`, `λ`.
 This follows from the tangent space being a `𝕋`-stable Lagrangian subspace of the tangent space
-`V_T` of the chart, for the form `sympT = ω_μ + ω_ν - ω_λ`. The hypothesis `StanleyDegeneration`
-(Theorem 1.2 of `stanley_sums_note.tex`) gives the same weights by another route.
+`V_T` of the chart, for the form `sympT = ω_μ + ω_ν - ω_λ`. The statement `StanleyDegeneration`
+(Theorem 1.2 of `stanley_sums_note.tex`) gives the same weights by another route. It is proved in
+`StanleySumDegeneration.lean`.
 
 **Sources.** The weights are those found in Section 2 of `stanley85_from_smoothness_note.tex`
 (note of 9 December 2026). That note uses that `𝔏` is Lagrangian, which is Lemma 2.2 (ii) of
