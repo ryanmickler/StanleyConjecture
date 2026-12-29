@@ -65,8 +65,9 @@ theorem joyce_0403305v7_thm_3_8_coordinate [Fintype I] :
     CoordinatePushforward I := by
   sorry
 
-/-- Summing the exceptional values by level gives precisely the generic
-value plus the sum of deviations used in the coordinate integral. -/
+/-- The integral of `f` with respect to the compactly supported Euler
+characteristic, computed from the level sets of `f`, equals `line f`, the
+generic value plus the sum of the deviations. -/
 theorem weighted_line (hL : LineAdditivity) (f : ℂ → ℤ) (r : Finset ℤ)
     (hr : ∀ z, f z ∈ r)
     (hc : ∀ b ∈ r, {z | f z = b}.Finite ∨ {z | f z = b}ᶜ.Finite) :

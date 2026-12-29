@@ -1,11 +1,13 @@
 import StanleyConj.UnionBallotEuler
 
 /-!
-# Polynomial equations for the full ballot charts
+# Polynomial equations for the ballot charts
 
-The domain integrated in `UnionBallotEuler` is algebraic in each pivot
-chart. Test nesting and operator incidence on reduced rows, then use the
-graph equations. See §2 of `notes/skew_flag_lr/reflection.md` at 5983936a.
+Each chart integrated in `UnionBallotEuler` is the set of common zeros of
+finitely many complex polynomials. It suffices to test nesting and the two shift
+conditions on the rows of the reduced echelon matrices, and each test is a
+polynomial equation in the entries. See Section 8 of
+`notes/skew_flag_lr/reflection.md` (29 December 2026).
 -/
 
 noncomputable section
@@ -20,7 +22,7 @@ variable {I : Type}
 def Regular (f : (I → ℂ) → ℂ) : Prop :=
   ∃ p : MvPolynomial I ℂ, ∀ c, eval c p = f c
 
-/-- An affine chart specified by finitely many simultaneous polynomial equations. -/
+/-- The set `S` is the set of common zeros of finitely many polynomials. -/
 def Equations (S : Set (I → ℂ)) : Prop :=
   ∃ E : Finset (MvPolynomial I ℂ), ∀ c, c ∈ S ↔ ∀ p ∈ E, eval c p = 0
 
@@ -132,8 +134,9 @@ theorem move_zero (v : BoxIndex μ lam → ℂ) : move (0,0) v = v := by
   change move 0 v q = _
   simp [move]
 
-/-- Operator incidence on every vector is equivalent to testing all pivot
-rows. The off-chart entries must already be zero. -/
+/-- A shift sends stage `j` into stage `k` if and only if it sends the pivot
+rows of stage `j` into stage `k`. The hypothesis is that the entries outside the
+free slots are zero. -/
 theorem test_rows {A : Locus μ ν lam n} {c : Slot μ lam n → ℂ}
     (hc : ∀ s, ¬ FreeSlot A s → c s = 0) (d : ℕ × ℕ) (j k : Fin (n+1)) :
     (∀ v ∈ space A c j, move d v ∈ space A c k) ↔
@@ -147,8 +150,8 @@ theorem test_rows {A : Locus μ ν lam n} {c : Slot μ lam n → ℂ}
   rw [map_smul]
   exact Submodule.smul_mem _ _ (h p (mem_filter.mp hp).2)
 
-/-- The row tests give a finite system, including all noncoordinate
-incidences. -/
+/-- The conditions on the pivot rows form a finite system of polynomial
+equations. -/
 theorem row_equations (A : Locus μ ν lam n) (d : ℕ × ℕ) (j k : Fin (n+1)) :
     Equations {c | ∀ p, Pivot A j p → move d (graphRow c j p) ∈ space A c k} := by
   apply equations_all
@@ -162,8 +165,8 @@ theorem row_equations (A : Locus μ ν lam n) (d : ℕ × ℕ) (j k : Fin (n+1))
   apply equations_eq (moved_regular _ _ _ _)
   exact regular_sum fun r => (moved_regular _ _ _ r).mul (entry_regular _ r _)
 
-/-- Every chart in the full ballot Euler integral is cut out in complex
-affine space by finitely many polynomial equations. -/
+/-- Every chart of the ballot locus is the set of common zeros of finitely many
+polynomials in its matrix entries. -/
 theorem chart_equations (A : Locus μ ν lam n) : Equations (chart A) := by
   let test (c : Slot μ lam n → ℂ) (d : ℕ × ℕ) (j k : Fin (n+1)) :=
     ∀ p, Pivot A j p → move d (graphRow c j p) ∈ space A c k

@@ -5,18 +5,24 @@ import Mathlib.Order.Filter.Cofinite
 /-!
 # Complex Euler integration in affine coordinates
 
-Use the constructible-function convention for compactly supported Euler
-characteristic. On the complex line a constructible function is constant
-off a finite set. Its integral is that constant plus the sum of deviations.
-In affine coordinates integrate successively, in the given order.
+We integrate constructible functions with respect to the compactly supported
+Euler characteristic. On the complex line a constructible function is constant
+outside a finite set. Its integral is that constant plus the sum of the
+deviations from it. On an affine space we integrate one coordinate at a time,
+in a given order.
 
 For the comparison with topological Euler characteristic over ℂ see
 Dominic Joyce, *Constructible functions on Artin stacks*, arXiv:math/0403305v7,
 Definitions 3.5 and 3.7, Proposition 3.6, equations (2)–(3), and Theorem 3.8, pp. 6–7.
-We use the iterated integral as a definition. This file does not prove
-the general comparison theorem or functoriality for arbitrary morphisms.
-The localization proof works even for total extensions of the line
-integral, using only change of variables and the punctured-line calculation.
+We use the iterated integral as a definition. The module
+`UnionBallotComparison` proves, from two cited results of Joyce, that for an
+affine algebraic set it agrees with the compactly supported Euler
+characteristic when the order contains each coordinate once. The library does
+not prove independence of the order for every constructible function, or
+functoriality for arbitrary morphisms. `line` is defined for every integer
+function. The localization proof uses only the change of variables `line_comp`
+and the calculation `line_off_zero` on the punctured line, so it needs no
+constructibility hypothesis.
 -/
 
 noncomputable section
@@ -24,13 +30,15 @@ namespace ComplexEuler
 open Filter
 open scoped Classical
 
-/-- Generic value in the cofinite filter. The choice outside the domain
-of functions with a generic value is immaterial for localization. -/
+/-- The value that `f` takes outside a finite set. If there is no such value,
+the definition gives an arbitrary integer, which the localization proof does
+not use. -/
 def generic (f : ℂ → ℤ) : ℤ :=
   Classical.epsilon fun c => ∀ᶠ z in cofinite, f z = c
 
-/-- The complex-line Euler integral, totalized on arbitrary functions.
-On a constructible function the deviation sum has finite support. -/
+/-- The Euler integral on the complex line: the generic value plus the sum of
+the deviations from it. For a constructible function the sum is finite. The
+definition applies to every function. -/
 def line (f : ℂ → ℤ) : ℤ :=
   generic f + ∑ᶠ z, (f z - generic f)
 
@@ -70,7 +78,10 @@ variable {I T : Type} [DecidableEq I]
 def push (i : I) (f : (I → ℂ) → ℤ) (x : I → ℂ) : ℤ :=
   line fun z => f (Function.update x i z)
 
-/-- Euler integration of the indicator in the specified coordinate order. -/
+/-- Integrate the indicator function of `S` in the coordinates of the list
+`order`, one after another, and evaluate the result at the origin. For a
+constructible set `S` this is the Euler integral of `S` when the list contains
+each coordinate once. A coordinate that is not in the list is set to zero. -/
 def chi (order : List I) (S : Set (I → ℂ)) : ℤ :=
   (order.foldl (fun f i => push i f) (fun v => if v ∈ S then 1 else 0)) 0
 
@@ -95,9 +106,11 @@ theorem push_invariant (w : T → I → ℂˣ) {f : (I → ℂ) → ℤ}
   · subst j; simp [scale]
   · simp [scale, h]
 
-/-- Each weight attaining all units suffices for Euler localization:
-after integrating the first coordinate the remaining function is invariant,
-and on the first axis its restriction is constant off zero. -/
+/-- Localization at the origin. Suppose that every weight takes all unit
+values and that `f` is invariant under the rescaling. Then integrating `f` in
+any list of coordinates gives its value at the origin. After the first
+integration the function is still invariant, and on each coordinate axis an
+invariant function is constant away from zero. -/
 theorem integral_eq_origin (w : T → I → ℂˣ)
     (hw : ∀ i u, ∃ t, w t i = u) (order : List I)
     (f : (I → ℂ) → ℤ) (hf : ∀ t x, f (scale w t x) = f x) :
@@ -118,8 +131,10 @@ theorem integral_eq_origin (w : T → I → ℂˣ)
     · subst j; simp [scale, ht]
     · simp [scale, h]
 
-/-- Euler characteristic of a diagonally invariant chart containing the
-origin, for any order of integration. -/
+/-- If `S` contains the origin and is invariant under a diagonal rescaling whose
+weights take all unit values, then `chi order S = 1` for every list `order`. If
+the list contains each coordinate once and `S` is constructible, this is the
+Euler integral of `S`. -/
 theorem chi_eq_one (w : T → I → ℂˣ) (hw : ∀ i u, ∃ t, w t i = u)
     (order : List I) (S : Set (I → ℂ)) (h0 : 0 ∈ S)
     (hs : ∀ t x, scale w t x ∈ S ↔ x ∈ S) : chi order S = 1 := by

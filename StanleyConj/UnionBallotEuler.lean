@@ -2,13 +2,23 @@ import StanleyConj.ComplexEuler
 import StanleyConj.UnionBallot
 
 /-!
-# Euler localization on the full complex ballot locus
+# Euler localization on the complex ballot locus
 
-We use reduced Grassmannian charts for each stage, over the ballot pivot
-grids of `UnionBallotCancel`. All complex graph coefficients are variables.
-The equations impose nesting, horizontal stability and vertical lowering.
-Compare §§1–2 of `notes/skew_flag_lr/reflection.md` at 5983936a.
-The integral is the affine-coordinate Euler integral of `ComplexEuler`.
+The ballot locus consists of the flags of submodules of the skew module whose
+pivots satisfy the ballot condition. We define it here as a disjoint union of
+charts, one for each ballot pivot grid of `UnionBallotCancel`. The coordinates
+of a chart are the entries of a reduced echelon matrix for each stage. The
+equations say that the stages are nested, that the right shift preserves each
+stage and that the up shift sends each stage into the next. `chart_ext` proves
+that a flag determines its coordinates in a given chart. Section 8 of
+`notes/skew_flag_lr/reflection.md` (29 December 2026) proves on paper that the
+charts cover the ballot locus. This is not proved in Lean.
+
+`chi_chart` proves that each chart has Euler integral one, for the iterated
+integral of `ComplexEuler`. The ballot grids also index the torus-fixed flags
+(`fixedChartEquiv`), so the integral of the locus is the number of these flags
+(`chiC_eq_card_fixed`) and equals the Littlewood–Richardson coefficient
+(`lrCoeff_eq_chiC`).
 -/
 
 noncomputable section
@@ -86,8 +96,8 @@ def FreeSlot (A : Locus μ ν lam n) (s : Slot μ lam n) : Prop :=
 def entry (c : Slot μ lam n → ℂ) (j : Fin (n+1)) (p q : BoxIndex μ lam) :=
   if h : p ≠ q then c (j,⟨(p,q),h⟩) else 0
 
-/-- The genuine complex subspace at a stage, given as a graph over
-the free pivot coordinates. -/
+/-- The complex subspace at stage `j`: the graph over the pivot coordinates
+with entries `c`. -/
 def space (A : Locus μ ν lam n) (c : Slot μ lam n → ℂ) (j : Fin (n+1)) :
     Submodule ℂ (BoxIndex μ lam → ℂ) where
   carrier := {v | ∀ q, ¬ Pivot A j q → v q = ∑ p, v p * entry c j p q}
@@ -104,15 +114,19 @@ given by d. Images outside the skew diagram are discarded. -/
 def move (d : ℕ × ℕ) (v : BoxIndex μ lam → ℂ) (q : BoxIndex μ lam) : ℂ :=
   ∑ p, if (p : BoxIndex μ lam).val + d = q.val then v p else 0
 
-/-- Full ballot chart. The pivot index imposes content and the ballot
-condition. The remaining equations are tested on all complex vectors. -/
+/-- The chart of the ballot grid `A`. The grid fixes the pivots, hence the
+content and the ballot condition. The equations say that the entries outside the
+free slots vanish, that the stages are nested, that the right shift preserves
+each stage and that the up shift sends each stage into the next. They are
+imposed on all complex vectors. -/
 def chart (A : Locus μ ν lam n) : Set (Slot μ lam n → ℂ) :=
   {c | (∀ s, ¬ FreeSlot A s → c s = 0) ∧
     (∀ j : Fin n, space A c j.succ ≤ space A c j.castSucc) ∧
     (∀ j v, v ∈ space A c j → move (0,1) v ∈ space A c j) ∧
     (∀ (j : Fin n) v, v ∈ space A c j.castSucc → move (1,0) v ∈ space A c j.succ)}
 
-/-- At the origin of a chart the stage is exactly its pivot span. -/
+/-- At the origin of a chart each stage is the span of its pivot basis
+vectors. -/
 theorem mem_space_zero (A : Locus μ ν lam n) (j : Fin (n+1)) (v : BoxIndex μ lam → ℂ) :
     v ∈ space A 0 j ↔ ∀ q, ¬ Pivot A j q → v q = 0 := by
   change (∀ q, ¬ Pivot A j q → v q = ∑ p, v p * entry 0 j p q) ↔ _
@@ -235,13 +249,17 @@ theorem scale_chart_iff (A : Locus μ ν lam n) (t : Torus) (c : Slot μ lam n �
     simp [ComplexEuler.scale,hi]
   exact he ▸ scale_chart A t⁻¹ hc
 
-/-- Each full complex chart has compactly supported Euler integral one.
-No smoothness, affine paving or restriction to coordinate flags is required. -/
+/-- `ComplexEuler.chi order (chart A) = 1` for every list `order` of coordinates.
+For a list that contains each coordinate once, such as the list in `chiC`, this
+says that the chart has Euler integral one. The proof needs no smoothness
+hypothesis and no affine paving. -/
 theorem chi_chart (A : Locus μ ν lam n) (order : List (Slot μ lam n)) :
     ComplexEuler.chi order (chart A) = 1 :=
   ComplexEuler.chi_eq_one ratio ratio_onto order _ (zero_mem_chart A) (scale_chart_iff A)
 
-/-- The full complex ballot locus as a disjoint union of graph charts. -/
+/-- The complex ballot locus, defined as the disjoint union of the charts over
+the ballot grids. Section 8 of `notes/skew_flag_lr/reflection.md` proves on paper
+that every flag of the ballot locus lies in one of these charts. -/
 abbrev FullLocus (μ ν lam : YoungDiagram) (n : ℕ) :=
   Σ A : Locus μ ν lam n, ↥(chart A)
 
@@ -327,8 +345,8 @@ theorem chart_ext {A : Locus μ ν lam n} {c d : Slot μ lam n → ℂ}
     · simp
   · rw [hc.1 s hs,hd.1 s hs]
 
-/-- A flag is fixed precisely when scaling any vector preserves membership
-in each of its complex subspaces. -/
+/-- A flag is torus-fixed if every row and column scaling preserves
+membership in each of its subspaces. -/
 def FixedSpaces (A : Locus μ ν lam n) (c : Slot μ lam n → ℂ) : Prop :=
   ∀ (t : Torus) j v, ComplexEuler.scale wt t v ∈ space A c j ↔ v ∈ space A c j
 
@@ -350,8 +368,8 @@ theorem fixedSpaces_iff {A : Locus μ ν lam n} {c : Slot μ lam n → ℂ} (hc 
 abbrev TorusFixed (μ ν lam : YoungDiagram) (n : ℕ) :=
   {x : FullLocus μ ν lam n // FixedSpaces x.1 x.2.val}
 
-/-- The only fixed graph in each chart is the coordinate subspace at
-every stage. -/
+/-- Each chart contains one torus-fixed flag, the coordinate flag at its
+origin. The ballot grids therefore index the torus-fixed flags. -/
 def fixedChartEquiv (μ ν lam : YoungDiagram) (n : ℕ) :
     TorusFixed μ ν lam n ≃ Locus μ ν lam n where
   toFun x := x.val.1
@@ -369,8 +387,9 @@ def fixedChartEquiv (μ ν lam : YoungDiagram) (n : ℕ) :
     rfl
   right_inv _ := rfl
 
-/-- In each chart the nonfixed complex flags have Euler integral zero.
-The locus retains all incidence equations and removes only fixed flags. -/
+/-- The set of flags in a chart that are not torus-fixed has integral zero, for
+every list `order` of coordinates. As in `chi_chart`, this is the Euler integral
+when the list contains each coordinate once. -/
 theorem chi_nonfixed (A : Locus μ ν lam n) (order : List (Slot μ lam n)) :
     ComplexEuler.chi order {c ∈ chart A | ¬ FixedSpaces A c} = 0 := by
   have h0 : FixedSpaces A 0 :=
@@ -405,23 +424,25 @@ theorem chi_nonfixed (A : Locus μ ν lam n) (order : List (Slot μ lam n)) :
 instance locusFinite : Finite (Locus μ ν lam n) :=
   Finite.of_injective (survivors μ ν lam n).symm (survivors μ ν lam n).symm.injective
 
-/-- Integrate the indicators in all complex coefficients, then add over
-the finite ballot pivot stratification. -/
+/-- The Euler integral of the ballot locus: the sum over the ballot grids of the
+integrals of the charts. The list `univ.toList` contains each coordinate once. -/
 def chiC (μ ν lam : YoungDiagram) (n : ℕ) : ℤ :=
   ∑ᶠ A : Locus μ ν lam n, ComplexEuler.chi univ.toList (chart A)
 
-/-- Compactly supported Euler characteristic by successive complex line
-integration equals the number of torus fixed points in the full ballot
-locus. The comparison with compactly supported cohomology is external to
-this coordinate definition. -/
+/-- The Euler integral of the ballot locus is the number of its torus-fixed
+flags. Both sides are indexed by the ballot grids, so the statement says that
+each chart has integral one (`chi_chart`). `chiC_eq_compactSupportChi` in
+`UnionBallotComparison` compares the integral with compactly supported
+cohomology. -/
 theorem chiC_eq_card_fixed (μ ν lam : YoungDiagram) (n : ℕ) :
     chiC μ ν lam n = (Nat.card (TorusFixed μ ν lam n) : ℤ) := by
   let := Fintype.ofFinite (Locus μ ν lam n)
   rw [Nat.card_congr (fixedChartEquiv μ ν lam n), Nat.card_eq_fintype_card]
   simp [chiC, finsum_eq_sum_of_fintype, chi_chart]
 
-/-- The existing Schur coefficient theorem now computes the Euler integral
-over the full graph charts, with the same padding hypotheses. -/
+/-- The Euler integral of the ballot locus is the Littlewood–Richardson
+coefficient, when `n` bounds the number of rows of `lam` and `ν`. The proof
+combines `chiC_eq_card_fixed` with `lrCoeff_eq_locus`. -/
 theorem lrCoeff_eq_chiC (μ ν lam : YoungDiagram) (hl : lam.length ≤ n) (hv : ν.length ≤ n) :
     lrCoeff μ ν lam = (chiC μ ν lam n : ℚ) := by
   rw [chiC_eq_card_fixed, Nat.card_congr (fixedChartEquiv μ ν lam n),
