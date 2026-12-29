@@ -182,3 +182,21 @@ the saturation proof.
    two steps above. Check the original AFPublic headers for
    `TriGridDefs.lean` at `800f2b8c` and preserve their notice before
    any handoff. Run the full library checks before PR preparation.
+
+### Stage 5 grid and incidence columns
+
+The AFPublic header in `TriGridDefs.lean` at `0865613b` matches lines 1–5
+of both upstream triangular grid files, checked at the full commit above.
+The targeted rebuild of `HiveBuchProp1`, `HiveHornIndex` and `HiveIncidence`
+passed. An overlapping baseline full build reported missing object files.
+Run the final build and strict report sequentially.
+
+`lake build StanleyConj.HiveGrid` and
+`lake build StanleyConj.HiveGridIncidence` passed. In `Hive.Grid`,
+`integrate` constructs a variation with zero boundary from a closed
+edge assignment with zero exterior increments. The identity `grad_slack`
+uses the direction after the shared diagonal in cyclic order. The theorem
+`column` gives the two signed endpoints for every retained interior edge.
+For all three, `#print axioms` gave only the three standard axioms and
+`#sorry_deps` returned empty lists. Next reconstruct the diagonal from
+the two opposite-side equations and apply the cut at a maximizing corner.
