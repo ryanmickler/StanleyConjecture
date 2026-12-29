@@ -7,8 +7,8 @@ import StanleyConj.UnionOrderedChartTorus
 The plane torus acts on the family (2) of `notes/macdonald_cumulants/schur_positivity.md` if the
 shifts are given the weight of the horizontal coordinate. This file proves that every chart
 coordinate of the family is homogeneous of the weight prescribed on the chart, so the classifying
-map commutes with the two torus actions. This is a step towards a Lean proof of
-`Dolega.Moving.EndpointGradings`, and the main theorem does not depend on it.
+map commutes with the two torus actions. `StanleyConj.DolegaEndpointsRows` uses it to construct the
+scaling of the ordered covers.
 -/
 
 noncomputable section

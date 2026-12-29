@@ -16,8 +16,8 @@ has cells. The choice is therefore given by a permutation of the labels, and P c
 the corresponding component. The same splitting shows that the two ideals are equal in the local
 ring at P.
 
-With this, Dołęga's conjecture follows from the remaining hypothesis
-`Dolega.Moving.EndpointGradings`.
+With this, Dołęga's conjecture follows from `Dolega.Moving.EndpointGradings`, which is proved in
+`StanleyConj.DolegaEndpointsFinal`.
 -/
 
 open MvPolynomial Dolega.Refinement
@@ -128,9 +128,8 @@ open SymFun
 
 /-- Dołęga, *Macdonald cumulants, G-inversion polynomials and G-parking functions*,
 arXiv:1707.02656v2, Conjecture 1.2, p. 4, follows from `Moving.EndpointGradings` at one embedding of
-ℚ(q,t) in ℂ. This hypothesis has a written proof in `notes/macdonald_cumulants/schur_positivity.md`
-and no Lean proof yet. The conclusion holds for every positive number of partitions. The proof also
-uses Haiman's Theorems 1 and 2, which the library admits. https://arxiv.org/pdf/1707.02656v2#page=4
+ℚ(q,t) in ℂ. This statement is proved for every embedding in `StanleyConj.DolegaEndpointsFinal`. The
+conclusion holds for every positive number of partitions. https://arxiv.org/pdf/1707.02656v2#page=4
 -/
 theorem dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings
     {φ : QQt →+* ℂ} (hg : Moving.EndpointGradings φ) :

@@ -15,10 +15,9 @@ The theorem in this file deduces the conjecture, for every number of partitions,
 statements.
 
 * `Dolega.Moving.DisjointComparisonAll` describes the ordered covers when all shifts are different.
-  It is proved in `StanleyConj.DolegaComparison`, which also states the theorem with the other
-  hypothesis only.
-* `Dolega.Moving.EndpointGradings` gives the bigraded characters of the endpoint algebras. It has a
-  written proof in the note and no Lean proof yet.
+  It is proved in `StanleyConj.DolegaComparison`.
+* `Dolega.Moving.EndpointGradings` gives the bigraded characters of the endpoint algebras. It is
+  proved in `StanleyConj.DolegaEndpointsFinal`, which also proves the conjecture.
 
 Neither statement concerns the differential or the cohomology of the complex. The theorem also uses
 two results of Haiman that the library admits, the flatness of the ordered covers and the characters
@@ -26,8 +25,8 @@ of the fibres at monomial ideals.
 
 For Macdonald functions defined by the formula of Haglund, Haiman and Loehr, the Lean project
 accompanying *Schur positivity of LLT and Macdonald cumulants*, Hexagon 2612.09825v1, contributed by
-A. Hu, https://github.com/AxelHu/lean-formalizations, states a proof of the same positivity without
-such hypotheses, by a different method.
+A. Hu, https://github.com/AxelHu/lean-formalizations, states a proof of the same positivity by a
+different method.
 -/
 
 namespace Dolega
@@ -46,9 +45,9 @@ equal in the local ring. The case of two blocks follows from Haiman's Lemma 3.3.
 def Moving.DisjointComparisonAll : Prop :=
   ∀ (d : ℕ) (lam : Fin (d+1) → YoungDiagram), Moving.DisjointCharts lam
 
-/-- The second of the two statements about ordered covers, and the remaining hypothesis of the main
-theorem. It has a written proof in §3 of `notes/macdonald_cumulants/schur_positivity.md` and no Lean
-proof yet.
+/-- The second of the two statements about ordered covers. It is proved in
+`StanleyConj.DolegaEndpointsFinal`. The written proof is in §3 of
+`notes/macdonald_cumulants/schur_positivity.md`.
 
 For every tuple of shapes it asks for representations `A π` of the symmetric group on the labels,
 graded by nonnegative bidegrees, whose trace at (q,t) is the trace on the fibre at the origin. For
@@ -89,9 +88,8 @@ theorem haimanLargeFibre_of_cited (φ : QQt →+* ℂ) : HaimanLargeFibre φ := 
 
 /-- Dołęga, *Macdonald cumulants, G-inversion polynomials and G-parking functions*,
 arXiv:1707.02656v2, Conjecture 1.2, p. 4, follows from `Moving.DisjointComparisonAll` and
-`Moving.EndpointGradings` at one embedding of ℚ(q,t) in ℂ. The first is proved in
-`StanleyConj.DolegaComparison`. The second has a written proof in
-`notes/macdonald_cumulants/schur_positivity.md` and no Lean proof yet. The conclusion holds for
+`Moving.EndpointGradings` at one embedding of ℚ(q,t) in ℂ. They are proved in
+`StanleyConj.DolegaComparison` and `StanleyConj.DolegaEndpointsFinal`. The conclusion holds for
 every positive number of partitions. https://arxiv.org/pdf/1707.02656v2#page=4 -/
 theorem dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_moving_charts
     {φ : QQt →+* ℂ} (hd : Moving.DisjointComparisonAll) (hg : Moving.EndpointGradings φ) :

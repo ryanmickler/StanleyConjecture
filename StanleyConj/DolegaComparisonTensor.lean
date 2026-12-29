@@ -1,4 +1,5 @@
 import StanleyConj.DolegaComparisonSplit
+import StanleyConj.DolegaEndpointsBaseChange
 
 /-!
 # The ideals of allocations and components at a prime
@@ -25,48 +26,11 @@ variable {S B L : Type} [CommRing S] [Finite B] {b : L → B} (F : Blocks S b)
 def inclusion (S : Type) [CommRing S] (b : L → B) (i : B) :
     Plane S {l // b l = i} →ₐ[S] Plane S L := rename fun w => (w.1.val, w.2)
 
-set_option maxHeartbeats 500000 in
 /-- The ideal of the tensor product is the sum of the ideals of its factors, each written in the
 variables of its own block. -/
-theorem tensor_eq : tensorIdeal F = ⨆ i, (F i).map (inclusion S b i).toRingHom := by
+theorem tensor_eq : tensorIdeal F = ⨆ i, (F i).map (inclusion S b i).toRingHom :=
   let := Fintype.ofFinite B
-  let J := ⨆ i, (F i).map (inclusion S b i).toRingHom
-  apply le_antisymm
-  · let A := fun i => Plane S {l // b l = i} ⧸ F i
-    let g : ∀ i, A i →ₐ[S] Plane S L ⧸ J := fun i =>
-      Ideal.Quotient.liftₐ (F i) ((Ideal.Quotient.mkₐ S J).comp (inclusion S b i)) (by
-        intro x hx
-        exact Ideal.Quotient.eq_zero_iff_mem.mpr
-          ((le_iSup (fun k => (F k).map (inclusion S b k).toRingHom) i)
-            (Ideal.mem_map_of_mem _ hx)))
-    let m := (MultilinearMap.mkPiAlgebra S B (Plane S L ⧸ J)).compLinearMap
-      (fun i => (g i).toLinearMap)
-    let t : Tensor F →ₐ[S] Plane S L ⧸ J := liftAlgHom m
-      (by simp [m]) (by intro x y; simp [m, Finset.prod_mul_distrib])
-    have hs (i : B) (x : A i) : t (singleAlgHom (R := S) (A := A) i x) = g i x := by
-      change PiTensorProduct.lift m (tprod S (Pi.mulSingle i x)) = _
-      rw [PiTensorProduct.lift.tprod]
-      change (∏ j, g j (Pi.mulSingle i x j)) = _
-      rw [Finset.prod_eq_single i]
-      · rw [Pi.mulSingle_eq_same]
-      · intro j _ hj
-        rw [Pi.mulSingle_eq_of_ne hj, map_one]
-      · simp
-    have he : t.comp (aeval (coordinate F)) = Ideal.Quotient.mkₐ S J := by
-      apply MvPolynomial.algHom_ext
-      intro v
-      rw [AlgHom.comp_apply, aeval_X, coordinate, hs]
-      change Ideal.Quotient.mk J (rename _ (X _)) = _
-      rw [rename_X]
-      rfl
-    intro x hx
-    apply (Ideal.Quotient.eq_zero_iff_mem (I := J)).mp
-    change Ideal.Quotient.mkₐ S J x = 0
-    rw [← he, AlgHom.comp_apply, show aeval (R := S) (coordinate F) x = 0 from hx, map_zero]
-  · refine iSup_le fun i => Ideal.map_le_iff_le_comap.mpr ?_
-    intro x hx
-    change aeval (R := S) (coordinate F) (rename (fun w => (w.1.val, w.2)) x) = 0
-    rw [coordinate_rename, Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
+  Endpoints.tensorIdeal_eq F
 
 omit [Finite B] in
 /-- The ideal of the component g is obtained from the ideal of the tensor product by the inverse

@@ -108,10 +108,8 @@ A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives 
 that preprint. It constructs, from Haiman's isospectral Hilbert schemes, a bigraded representation of
 the symmetric group whose character is the cumulant.
 
-**The Lean proof is not complete.** Lean deduces the conjecture, for every $r$, from one explicit
-hypothesis, a statement about the bigraded characters of these schemes
-(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings`). The note proves the
-hypothesis, and Lean does not yet. The deduction also assumes the same two theorems of Haiman as above.
+**Lean proves the conjecture for every $r$**, assuming the same two theorems of Haiman as above
+(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`). The proof follows the note.
 
 ## Building
 

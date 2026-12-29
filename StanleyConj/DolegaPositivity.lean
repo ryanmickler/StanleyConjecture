@@ -94,7 +94,7 @@ def kostka (μ : YoungDiagram) : QQt := hallForm (cumulant P shapes) (schur μ)
 arXiv:1707.02656v2, Conjecture 1.2, p. 4, https://arxiv.org/pdf/1707.02656v2#page=4. Every Schur
 coefficient of the normalized cumulant of one or more partitions is a polynomial in q and t with
 nonnegative integer coefficients. The family P is the monic Macdonald family at (q,t⁻¹), as in
-Haiman's definition of H̃. -/
+Haiman's definition of H̃. The proof is in `StanleyConj.DolegaEndpointsFinal`. -/
 def dolega_1707_02656v2_conj_1_2_macdonald_positivity : Prop :=
   ∀ P : YoungDiagram → SymFun QQt, IsMacdonaldP macQ macT⁻¹ P →
     ∀ (r : ℕ), 0 < r → ∀ (shapes : Fin r → YoungDiagram) (μ : YoungDiagram),

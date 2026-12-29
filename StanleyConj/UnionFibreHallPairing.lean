@@ -19,7 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- For a multiset of positive cycle lengths the denominator `z_ρ` of
 Macdonald I §2 is the product of the lengths and the factorials of
 their multiplicities, here indexed by natural-valued lengths. -/
-private theorem zee_toFinsupp_parts (s : Multiset ℕ+) :
+theorem zee_toFinsupp_parts (s : Multiset ℕ+) :
     PowType.zee (Multiset.toFinsupp s) =
       (s.map (fun k : ℕ+ => (k : ℕ))).prod *
         ∏ n ∈ (s.map (fun k : ℕ+ => (k : ℕ))).toFinset, ((s.map (fun k : ℕ+ => (k : ℕ))).count n).factorial := by
@@ -44,7 +44,7 @@ open Classical in
 /-- The centralizer order in the Frobenius formula includes the full symmetric
 group on the fixed labels. In terms of the nontrivial cycle type this gives
 the factor `(n - |support|)!` in the class-size theorem. -/
-private theorem permutationPowerType_zee [Fintype ι] (g : Equiv.Perm ι) :
+theorem permutationPowerType_zee [Fintype ι] (g : Equiv.Perm ι) :
     (permutationPowerType g).zee = (Fintype.card ι - g.cycleType.sum).factorial *
       g.cycleType.prod * ∏ n ∈ g.cycleType.toFinset, (g.cycleType.count n).factorial := by
   classical

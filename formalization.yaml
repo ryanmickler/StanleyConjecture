@@ -19,7 +19,9 @@ project:
     rational polynomiality in the Ben Dali–D'Adderio parameters. Nonnegativity for general triples
     remains open in both settings. The library also proves the Macdonald results of
     arXiv:2606.17822v3. For shifted Schur multiplicity one the monic shifted strong
-    Stanley conjecture follows from five cited results. See HIGHLIGHTS.md.
+    Stanley conjecture follows from five cited results. Dołęga's Conjecture 1.2 on the Schur
+    positivity of Macdonald cumulants is proved up to two published theorems of Haiman.
+    See HIGHLIGHTS.md.
   authors:
     - "Ryan Mickler"
   responsible_maintainers:
@@ -64,6 +66,12 @@ sources:
     id: "arXiv:2309.13870v3"
     type: "article"
     location: "Theorems 1.6 and 1.7, Corollaries 2.8 and 3.6, and Conjecture 4.1"
+    relationship: "formalizes"
+  - title: "Macdonald cumulants, G-inversion polynomials and G-parking functions"
+    authors: ["Maciej Dołęga"]
+    id: "arXiv:1707.02656v2"
+    type: "article"
+    location: "Conjecture 1.2, p. 4"
     relationship: "formalizes"
   - title: "Mickler - Unpublished notes 2026"
     authors: ["Ryan Mickler"]

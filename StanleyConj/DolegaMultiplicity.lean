@@ -8,7 +8,8 @@ The bigraded pieces of the fibre at the origin in §3 of
 `notes/macdonald_cumulants/schur_positivity.md` are representations of the symmetric group. This
 file computes a Schur coefficient of their Frobenius characteristic as the dimension of a space of
 equivariant maps from the representation with that Schur character. The existence of a
-representation with a given Schur character is a hypothesis in this file.
+representation with a given Schur character is a hypothesis in this file. It is proved in
+`StanleyConj.DolegaEndpointsSchur`.
 -/
 
 namespace Dolega

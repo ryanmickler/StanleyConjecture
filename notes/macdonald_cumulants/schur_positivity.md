@@ -12,9 +12,8 @@ representation is the last cohomology of a complex built from Haiman's isospectr
   uses the same complex with different modules.
   [Section 8](#8-relation-to-the-preprint-contributed-by-hu) compares the two.
 - Sections 1–6 give a written proof, which uses two theorems of Haiman.
-- The Lean proof is conditional. It deduces the conjecture from one explicit hypothesis, which
-  [Section 7](#7-the-lean-proof) states. The hypothesis is proved in Section 3 of this note and has no
-  Lean proof yet.
+- Lean proves the conjecture for every number of partitions, assuming the same two theorems
+  ([Section 7](#7-the-lean-proof)).
 
 ## 1. Statement and conventions
 
@@ -255,37 +254,43 @@ which is (1). The degrees of $M$ are nonnegative, since $M$ is a quotient of $C^
 
 The conjecture is the proposition
 [`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity`](../../StanleyConj/DolegaPositivity.lean).
-The main theorem deduces it from one hypothesis, for every number of partitions and all shapes
-([`DolegaComparison.lean`](../../StanleyConj/DolegaComparison.lean)):
+Lean proves it for every number of partitions and all shapes
+([`DolegaEndpointsFinal.lean`](../../StanleyConj/DolegaEndpointsFinal.lean)):
 
 ```lean
-theorem Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings
-    {φ : QQt →+* ℂ} (hg : Moving.EndpointGradings φ) :
+theorem Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds :
     dolega_1707_02656v2_conj_1_2_macdonald_positivity
 ```
 
-The hypothesis `Dolega.Moving.EndpointGradings φ` is the graded form of (4). It is defined in
-[`DolegaGeometric.lean`](../../StanleyConj/DolegaGeometric.lean). It asks for the bigraded
-representations of $S_{N}$ on the fibres at the origin, with the traces given by (3). For each Schur
-function it also asks for projections of the algebras $A_\pi$ onto the corresponding multiplicity
-spaces in each bidegree. These must commute with the refinement maps and have the Hilbert series that
-(4) predicts. The parameters $q$ and $t$ are evaluated through one embedding `φ` of $ℚ(q,t)$ in $ℂ$.
-
-**The decomposition over different shifts.** The proof of the main theorem uses the decomposition in
-Section 3 in the following form, `Dolega.Moving.DisjointComparisonAll`. Over pairwise different shifts,
-every prime of the ordered cover for an allocation lies on the component of some distribution of the
-labels among the inputs. At every prime of such a component, the ideals of the cover and of the
-component are equal in the local ring. Lean proves this with no admitted result
-(`Dolega.Moving.disjointComparisonAll_holds`). At a given prime, choose for each label an input whose
-plane scheme contains its point. Haiman's Lemma 3.3.1, applied to one input at a time, splits the
-equations of each block into the equations of its inputs. The degree of a characteristic polynomial
-then shows that every input receives as many labels as it has boxes.
-
-The theorem also depends on two results of Haiman that the library admits with `sorry`,
+The theorem depends on two results of Haiman that the library admits with `sorry`,
 `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat` (Theorem 1) and
 `UnionCorr.haiman2001_theorem_2_monomial_fibre` (Theorem 2). It adds no admitted result to the library.
 
-All the other steps are proved in Lean.
+The proof first deduces the conjecture from two statements about the algebras (3), which are defined in
+[`DolegaGeometric.lean`](../../StanleyConj/DolegaGeometric.lean).
+
+**The decomposition over different shifts**, `Dolega.Moving.DisjointComparisonAll`. Over pairwise
+different shifts, every prime of the ordered cover for an allocation lies on the component of some
+distribution of the labels among the inputs. At every prime of such a component, the ideals of the cover
+and of the component are equal in the local ring. The proof uses no admitted result. At a given prime,
+choose for each label an input whose plane scheme contains its point. Haiman's Lemma 3.3.1, applied to
+one input at a time, splits the equations of each block into the equations of its inputs. The degree of
+a characteristic polynomial then shows that every input receives as many labels as it has boxes.
+
+**The bigraded characters**, `Dolega.Moving.EndpointGradings`, the graded form of (4). It asks for the
+bigraded representations of $S_{N}$ on the fibres at the origin, and for projections of the algebras
+$A_\pi$ onto the multiplicity spaces of each Schur function in each bidegree. The projections must commute
+with the refinement maps, and the multiplicity spaces must have the Hilbert series that (4) predicts. The
+proof has three parts.
+
+- The scaling by $(q,t)$ acts on the ordered cover of each input, hence on every $A_\pi$. For one
+  embedding of $ℚ(q,t)$ in $ℂ$, its eigenspaces are the bigraded pieces.
+- The trace of the scaling and a permutation on the fibre at the origin is a sum over the allocations
+  that the permutation fixes. Each contributes the product of the characters of Haiman's fibres.
+- Every Schur function is the character of a representation generated by one vector. The Jacobi–Trudi
+  determinant writes it as a difference of characters of permutation representations, and its Hall
+  product with itself is one. An element of the group algebra then projects every representation onto
+  the multiplicity space.
 
 | Step | Lean declaration |
 | --- | --- |
@@ -293,9 +298,14 @@ All the other steps are proved in Lean.
 | Splitting (2) for groups with different shifts | [`Dolega.Rows.localizedCRT`](../../StanleyConj/DolegaRowsCRT.lean) |
 | The algebras (3) are finite and flat | [`Dolega.Refinement.chartProduct_finite_flat`](../../StanleyConj/DolegaRefinementHaiman.lean) |
 | The decomposition over different shifts | [`Dolega.Moving.disjointComparisonAll_holds`](../../StanleyConj/DolegaComparison.lean) |
+| The scaling and the permutations act on all algebras (3) | [`Dolega.Moving.endpointActions`](../../StanleyConj/DolegaEndpoints.lean), [`Dolega.Moving.referenceScaling_nonempty`](../../StanleyConj/DolegaEndpointsRows.lean) |
+| The Hilbert series of a flat family over the shifts | [`Dolega.Endpoints.Horizontal.hasNumerator`](../../StanleyConj/DolegaEndpointsHilbert.lean) |
+| The traces on the fibres at the origin | [`Dolega.Moving.originComparison_holds`](../../StanleyConj/DolegaEndpointsComparison.lean) |
+| The representations for the Schur functions | [`Dolega.Moving.schurGenerators_holds`](../../StanleyConj/DolegaEndpointsSchur.lean) |
+| The graded form of (4) | [`Dolega.Moving.endpointGradings_holds`](../../StanleyConj/DolegaEndpointsFinal.lean) |
 | The refinement maps compose strictly | [`Dolega.Refinement.refinement_comp`](../../StanleyConj/DolegaRefinement.lean) |
 | The local isomorphisms of Section 3 | [`Dolega.Refinement.chartRefinement_localized_bijective`](../../StanleyConj/DolegaRefinementHaiman.lean) |
-| The character of the fibre at the origin | [`Dolega.frobenius_allocationTrace`](../../StanleyConj/DolegaAllocations.lean) |
+| The Frobenius characteristic of these traces | [`Dolega.frobenius_allocationTrace`](../../StanleyConj/DolegaAllocations.lean) |
 | The contraction of Section 4 | [`Dolega.Complex.Cut.prism`](../../StanleyConj/DolegaComplex.lean), [`Dolega.Exact.contractsOffOrigin_of_localizedCuts`](../../StanleyConj/DolegaExactDiagram.lean) |
 | Exactness and finiteness of $M$ | [`Dolega.Exact.partition_exact_and_finite_top_of_separation`](../../StanleyConj/DolegaExactDiagram.lean) |
 | The alternating count of chains | [`Dolega.alternating_chain_count`](../../StanleyConj/DolegaMobius.lean) |

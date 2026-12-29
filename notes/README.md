@@ -165,8 +165,7 @@ on windows. The theorem for every hook generalizes the result.
 - [Schur positivity of Macdonald cumulants](macdonald_cumulants/schur_positivity.md): Dołęga,
   Conjecture 1.2, for any number of partitions. A complex built from Haiman's isospectral Hilbert
   schemes gives a bigraded representation of the symmetric group whose character is the cumulant.
-  Written proof. The Lean proof is conditional on one explicit hypothesis, proved in the note, and uses
-  two admitted results of Haiman. The [exact check](macdonald_cumulants/check_cumulants.py) of small
+  Proved in Lean, up to two admitted results of Haiman. The [exact check](macdonald_cumulants/check_cumulants.py) of small
   cases uses Sage.
 
 ## Shifted Jack functions

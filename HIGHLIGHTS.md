@@ -12,7 +12,9 @@ The main results are
 * [Stanley's Conjecture 8.5](#stanleys-conjecture-85): a Jack coefficient with Schur coefficient one
   is a product of hooks, and an explicit rule gives the hooks;
 * [Geometric KTT](#geometric-ktt): the tangent cone that determines a coefficient is the product of
-  two smaller ones when an essential Horn inequality is an equality.
+  two smaller ones when an essential Horn inequality is an equality;
+* [Dołęga's conjecture on Macdonald cumulants](#schur-positivity-of-macdonald-cumulants): their Schur
+  coefficients are polynomials in $q$ and $t$ with nonnegative integer coefficients.
 
 **Reading the status**
 
@@ -976,7 +978,7 @@ duality (Corollary 3.5).
 
 ### Schur positivity of Macdonald cumulants
 
-**Conditional.** For partitions $\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be
+**Proved, up to cited results.** For partitions $\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be
 the rowwise sum of the $\lambda^i$ with $i\in B$. Write $\widetilde H_\lambda$ for the modified
 Macdonald functions. Dołęga
 ([arXiv:1707.02656v2](https://arxiv.org/pdf/1707.02656v2#page=4), Conjecture 1.2, p. 4) conjectured that
@@ -996,11 +998,11 @@ isospectral Hilbert schemes of the blocks give an algebra over $ℂ[u_2,\ldots,u
 the complex of Hu's preprint, which is exact below its last degree. Its last cohomology is a
 bigraded representation of the symmetric group, and the sum above is its character.
 
-Lean proves that the conjecture, for every $r$, follows from one hypothesis,
-`Dolega.Moving.EndpointGradings`, which gives the bigraded characters of the algebras
-([`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_of_endpoint_gradings`](StanleyConj/DolegaComparison.lean)).
-The hypothesis has a written proof in the note and no Lean proof yet. The theorem does not imply Ben
-Dali and D'Adderio's conjecture, which concerns the basis of Macdonald polynomials.
+Lean proves the conjecture for every $r$, following the note
+([`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`](StanleyConj/DolegaEndpointsFinal.lean)).
+The proof uses Haiman's theorems on the flatness of the isospectral Hilbert schemes and on their fibres
+at monomial ideals. The theorem does not imply Ben Dali and D'Adderio's conjecture, which concerns the
+basis of Macdonald polynomials.
 
 ### Classical Littlewood–Richardson coefficients
 
@@ -1103,7 +1105,6 @@ column.
 | [Ben Dali and D'Adderio, §5.2.2, Conjecture 3](https://arxiv.org/html/2404.03904v2#S5.SS2) | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity`](StanleyConj/Conjectures.lean#L126) | [every hook input](#nonnegativity-for-every-hook-input); [polynomiality over `ℚ`](#polynomiality-for-all-triples) |
 | [*Revisited*, Conjecture 1.7](https://arxiv.org/abs/2401.01582v3), Jack case | [`mickler_2401_01582v3_conj_1_7_general_structure_jack`](StanleyConj/Conjectures.lean#L136) | [Conditional expansions](#jack-stanley-sums) |
 | [*Hidden Structure*, Conjecture 1.7, (11)](https://arxiv.org/pdf/2605.10608v1#page=4) | [`MacStanleySums.C2.MicklerPetersenWindowConjecture`](StanleyConj/S6MicklerWindows.lean#L138) | [The Petersen triple](#micklers-26-term-petersen-sum) |
-| [Dołęga, Conjecture 1.2](https://arxiv.org/pdf/1707.02656v2#page=4), on Macdonald cumulants | [`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity`](StanleyConj/DolegaPositivity.lean) | [Conditional on one hypothesis](#schur-positivity-of-macdonald-cumulants). A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives a proof |
 
 * **Degeneration to Stanley diagrams** (`UnionCorr.StanleySum.StanleyDegeneration`) is the
   hypothesis of the [Jack Stanley sums](#jack-stanley-sums).
@@ -1141,7 +1142,7 @@ any change made in the Lean statement.
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence, and the theorem that it is a linear section of a Grassmannian | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
-| Dołęga's Conjecture 1.2 from its [remaining hypothesis](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
+| Dołęga's Conjecture 1.2 on [Macdonald cumulants](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 
 The library has 13 admitted declarations. Twelve are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
