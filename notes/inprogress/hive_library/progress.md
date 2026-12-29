@@ -105,8 +105,80 @@ Added KTT essential-Horn factorization and proved
 - Direct kernel replay (`REPLAY_MODULE=... lake env lean scripts/Replay.lean`): passed for
   `StanleyConj.HiveKTT` and `StanleyConj.GenKTT`.
 
-## Next steps
+## Stage 5 in progress on `devin/hive-stage1`
 
-- **Stage 5 (`StanleyConj/HiveSaturation.lean` + `StanleyConj/HiveHorn.lean`):** Buch's hive proof
-  of Knutson–Tao saturation and KTW rational hive-cone facet classification to discharge
-  `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` in `StanleyConj/SmoothHornSupport.lean`.
+Codex took over the existing hive worktree from Devin on 28 December 2026.
+The goal is to prove `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`
+in `StanleyConj.SmoothHornSupport` with its statement unchanged. Work is
+local. The branch has no PR.
+
+### Completed and checked
+
+- At `38b9a1fa`, Devin's `StanleyConj.HiveFlatspaces`,
+  `StanleyConj.HiveBuchProp1` and `StanleyConj.HiveFarkas` are preserved
+  as received. They prove the regular-boundary perturbation, the small
+  flatspace criterion, rational Farkas lemmas and existence of a maximizing
+  corner for a nonempty bounded rational system.
+- At `1a48b645`, `StanleyConj.HiveHornIndex` defines the unchanged
+  `UnionCorr.StanleySmooth.Horn.IndexPartition`. In that namespace,
+  `IndexPartition.exists_finset` and `exists_indexPartition_of_finset`
+  preserve the selected row sums in both directions.
+  `horn_inequalities_iff_finset` compares the complete families of tests.
+  `horn_inequalities_of_lrCoeff_pos` proves necessity in the convention
+  of Fulton's equation (10), using `Hive.horn_inequality_of_lrCoeff_pos`.
+  `StanleyConj.HivePuzzleBijection` now exposes `Hive.orderEmbOfFin_ge_val`.
+  `StanleyConj.SmoothHornSupport` imports the new file.
+- At `a2a4a5c0`, `StanleyConj.HiveIncidence` proves
+  `Hive.exists_cut_of_injective_incidence` and
+  `Hive.integral_of_injective_incidence`. These apply to any finite
+  directed incidence system injective over the rationals. The
+  [written argument for saturation](incidence.md) explains how to use
+  the cut lemma and vary the boundary. The grid reduction is pending.
+
+### Checks on 28 December 2026
+
+All three targeted builds passed.
+
+```sh
+lake build StanleyConj.HiveBuchProp1 StanleyConj.HiveFarkas
+lake build StanleyConj.HiveHornIndex StanleyConj.SmoothHornSupport
+lake build StanleyConj.HiveIncidence
+```
+
+Direct kernel replay with `REPLAY_MODULE=StanleyConj.M lake env lean -j1 scripts/Replay.lean`
+passed with `M` set to each of `HiveFlatspaces`, `HiveBuchProp1`,
+`HiveFarkas`, `HivePuzzleBijection`, `HiveHornIndex`, `SmoothHornSupport`
+and `HiveIncidence`. For the four new index theorems, the exposed
+enumeration lemma, both incidence theorems and the six inherited results
+below, `#print axioms` gave only `propext`, `Classical.choice` and
+`Quot.sound`. The command `#sorry_deps` from `tools/SorryDeps.lean`
+gave empty lists.
+
+- `Hive.smallFlatspaces_of_no_increasable`
+- `Hive.isRegularBdry_add_smul_quadHive`
+- `Hive.farkas_inhomog` and `Hive.farkas_homog`
+- `Hive.lp_max_exists` and `Hive.lex_max_corner_exists`
+
+`tools/check_layers.sh` found no offending imports. The full library
+rebuild and strict admission report are pending. The three inherited
+modules and `HiveIncidence` still need to enter the umbrella through
+the saturation proof.
+
+### What remains
+
+1. Implement the triangle and rhombus equations of [§2](incidence.md#2-eliminate-the-shared-diagonals),
+   prove the incidence map is injective at a corner, and formalize the
+   passage from regular boundaries to arbitrary integral boundaries.
+2. Prove the other direction of the rational Horn criterion. The
+   slack identity proves that a rational hive satisfies every puzzle
+   inequality. The needed converse says that a dominant boundary of
+   the correct trace satisfying those inequalities admits a rational
+   hive. A facet proof would need to show that every facet besides the
+   chamber walls comes from a puzzle. Farkas alone does not do this.
+   Verify the precise Knutson–Tao–Woodward statement and its conventions
+   before using it. No such classification has been assumed here.
+3. The full biconditional in `SmoothHornSupport` still uses the original
+   cited admission for Fulton's Theorems 11 and 12. Replace it after the
+   two steps above. Check the original AFPublic headers for
+   `TriGridDefs.lean` at `800f2b8c` and preserve their notice before
+   any handoff. Run the full library checks before PR preparation.
