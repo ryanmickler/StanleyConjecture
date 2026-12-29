@@ -79,37 +79,32 @@ the Macdonald upper hook $1-q^{a+1}t^{\ell}$ and lower hook $1-q^{a}t^{\ell+1}$,
 Macdonald coefficient $\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$
 (`UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula`).
 
+**Dołęga's Conjecture 1.2** (*Macdonald cumulants, G-inversion polynomials and G-parking
+functions*, [arXiv:1707.02656v2, p. 4](https://arxiv.org/pdf/1707.02656v2#page=4)). Let
+$\widetilde H_\lambda$ be the modified Macdonald functions. For partitions
+$\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be the partition whose rows
+are the sums of the rows of the $\lambda^i$ with $i\in B$. The conjecture says that the Schur
+coefficients of the Macdonald cumulant
+
+```math
+\frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\widetilde H_{\lambda^B},
+```
+
+where $\pi$ runs over the set partitions of the indices, are polynomials in $q$ and $t$ with
+nonnegative integer coefficients. Lean proves this for every $r$, assuming two published theorems
+(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`). A
+[preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) also gives a proof. Our
+[geometric proof](notes/macdonald_cumulants/schur_positivity.md) uses the complex of that preprint
+and Haiman's isospectral Hilbert schemes.
+
 The three published theorems used for hooks are two theorems of Haiman and a theorem of
 Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The five used for
 Conjecture 8.5 are the same two theorems of Haiman and theorems of Fulton, of Belkale, and of
-Knutson, Tao and Woodward. All six are stated in Lean and admitted with `sorry`, that is, assumed
-without a Lean proof. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
-with its source. Apart from these admissions the proofs use only Lean's standard axioms. The library
-declares no axioms of its own.
-
-## Dołęga's conjecture on Macdonald cumulants
-
-Let $\widetilde H_\lambda$ be the modified Macdonald functions. For partitions
-$\lambda^1,\ldots,\lambda^r$ and a set $B$ of indices, let $\lambda^B$ be the partition whose rows are
-the sums of the rows of the $\lambda^i$ with $i\in B$. **Dołęga's Conjecture 1.2** (*Macdonald
-cumulants, G-inversion polynomials and G-parking functions*,
-[arXiv:1707.02656v2, p. 4](https://arxiv.org/pdf/1707.02656v2#page=4)) says that the Schur coefficients
-of the Macdonald cumulant
-
-```math
-\frac{1}{(q-1)^{r-1}}\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\widetilde H_{\lambda^B}
-```
-
-are polynomials in $q$ and $t$ with nonnegative integer coefficients. The sum is over all set
-partitions $\pi$ of the indices, and the case $r=1$ is Haiman's theorem.
-
-A [preprint contributed by Axel Hu](https://hexagonmath.org/2612.09825v1) gives a proof for every $r$. Our
-[note](notes/macdonald_cumulants/schur_positivity.md) gives a geometric proof, which uses the complex of
-that preprint. It constructs, from Haiman's isospectral Hilbert schemes, a bigraded representation of
-the symmetric group whose character is the cumulant.
-
-**Lean proves the conjecture for every $r$**, assuming the same two theorems of Haiman as above
-(`Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds`). The proof follows the note.
+Knutson, Tao and Woodward. Dołęga's conjecture uses only the two theorems of Haiman. All six
+theorems are stated in Lean and admitted with `sorry`, that is, assumed without a Lean proof. The
+guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry) with its source. Apart from
+these admissions the proofs use only Lean's standard axioms. The library declares no axioms of its
+own.
 
 ## Building
 
