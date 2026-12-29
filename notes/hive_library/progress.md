@@ -1,9 +1,10 @@
-# Knutson–Tao hive and puzzle library — progress
+# Knutson–Tao hive and puzzle library — verification record
 
-## Objective
+## Results
 
-Build a general-layer Lean 4 library for Knutson–Tao hives and puzzles to discharge the three
-remaining combinatorial admissions in `StanleyConj`:
+The Lean hive and puzzle library proves the following three theorems without admissions.
+The [Horn proof](horn.md) and [incidence argument](incidence.md) give the mathematical
+details for saturation and the Horn inequalities.
 
 1. `UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch`
    (`StanleyConj/SmoothHornDilation.lean`) — Fulton's conjecture.
@@ -105,12 +106,10 @@ Added KTT essential-Horn factorization and proved
 - Direct kernel replay (`REPLAY_MODULE=... lake env lean scripts/Replay.lean`): passed for
   `StanleyConj.HiveKTT` and `StanleyConj.GenKTT`.
 
-## Stage 5 in progress on `devin/hive-stage1`
+## Stage 5 on `devin/hive-stage1`
 
 Codex took over the existing hive worktree from Devin on 28 December 2026.
-The goal is to prove `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn`
-in `StanleyConj.SmoothHornSupport` with its statement unchanged. Work is
-local. The branch has no PR.
+The work is local on `devin/hive-stage1`. The Horn statement is unchanged.
 
 ### Completed and checked
 
@@ -127,7 +126,7 @@ local. The branch has no PR.
   `horn_inequalities_of_lrCoeff_pos` proves necessity in the convention
   of Fulton's equation (10), using `Hive.horn_inequality_of_lrCoeff_pos`.
   `StanleyConj.HivePuzzleBijection` now exposes `Hive.orderEmbOfFin_ge_val`.
-  `StanleyConj.SmoothHornSupport` imports the new file.
+  `StanleyConj.SmoothHornSupport` imports it through `StanleyConj.HiveHorn`.
 - At `a2a4a5c0`, `StanleyConj.HiveIncidence` proves
   `Hive.exists_cut_of_injective_incidence` and
   `Hive.integral_of_injective_incidence`. These apply to any finite
@@ -164,10 +163,13 @@ gave empty lists.
 ### Stage 5 grid and incidence columns
 
 The AFPublic header in `TriGridDefs.lean` at `0865613b` matches lines 1–5
-of both upstream triangular grid files, checked at the full commit above.
+of the upstream
+[Defs](https://github.com/PerAlexandersson/AFPublic/blob/800f2b8c52c648518e0e57128f889b6c8516ffdf/AFPublic/Shared/Combinatorics/TriangularGrid/Defs.lean#L1-L5)
+and [Basic](https://github.com/PerAlexandersson/AFPublic/blob/800f2b8c52c648518e0e57128f889b6c8516ffdf/AFPublic/Shared/Combinatorics/TriangularGrid/Basic.lean#L1-L5)
+files at that commit.
 The targeted rebuild of `HiveBuchProp1`, `HiveHornIndex` and `HiveIncidence`
 passed. An overlapping baseline full build reported missing object files.
-Run the final build and strict report sequentially.
+The final build and strict report ran sequentially.
 
 `lake build StanleyConj.HiveGrid` and
 `lake build StanleyConj.HiveGridIncidence` passed. In `Hive.Grid`,
@@ -176,8 +178,7 @@ edge assignment with zero exterior increments. The identity `grad_slack`
 uses the direction after the shared diagonal in cyclic order. The theorem
 `column` gives the two signed endpoints for every retained interior edge.
 For all three, `#print axioms` gave only the three standard axioms and
-`#sorry_deps` returned empty lists. Next reconstruct the diagonal from
-the two opposite-side equations and apply the cut at a maximizing corner.
+`#sorry_deps` returned empty lists.
 
 At `acb498fe` the triangle and column results are committed.
 `lake build StanleyConj.HiveGridRestore` passed.
@@ -188,8 +189,7 @@ to rule out a kernel when the pattern determines the heights.
 and recovers the deleted increments and all heights for integral exterior
 heights. It requires no inequality away from the fixed pattern.
 The three results have only the standard axioms and no transitive
-admissions by `#print axioms` and `#sorry_deps`. The corner and
-varying-boundary proofs are next.
+admissions by `#print axioms` and `#sorry_deps`.
 
 ### Saturation proved
 
@@ -202,27 +202,6 @@ each use only `propext`, `Classical.choice` and `Quot.sound`, with
 empty `#sorry_deps` lists. The [incidence proof](incidence.md) now
 has Lean proofs in all four sections.
 
-### Rational sufficiency next
-
-Knutson, Tao and Woodward, *The honeycomb model of GL(n) tensor products II.
-Puzzles determine facets of the Littlewood–Richardson cone*,
-[arXiv:math/0107011v2, Theorem 2, p. 6 and Theorem 3, p. 12](https://arxiv.org/pdf/math/0107011v2),
-give a valid inequality for each puzzle and a puzzle for each regular
-facet of BDRY(n). Theorem 3 follows from their Lemmas 3 and 4. A
-puzzle inequality can define a smaller face. Their boundary sum in
-Theorem 2 selects 0. Our proved `Hive.puzzle_horn_slack_eq` selects
-`.one` with positive bottom and left signs and a negative diagonal sign.
-
-The proposed proof avoids a facet hypothesis. Maximize the common
-lower bound of the slacks at fixed boundary. A negative optimum becomes
-a regular hive after adding a positive multiple of `quadHive`. At its
-small corner, either a zero-boundary variation increases every flat
-slack or a directed cut gives a nonempty set of puzzle rhombi, all flat.
-The former improves the optimum and the latter violates an original
-boundary inequality. This step and the unchanged biconditional in
-`SmoothHornSupport` are pending. The latter still has its original
-published admission.
-
 ### The separating puzzle
 
 Saturation is committed at `b38798a6`.
@@ -234,8 +213,7 @@ a marked pair from minus to plus. If every plus also reaches its
 minus, summing the witnesses and reconstructing gives slack at
 least one on all flat rhombi. Otherwise the reachable set starting
 at a separated plus gives a puzzle. Its rhombi form a nonempty
-subset of the marked pattern. Next apply this to the least feasible
-quadratic perturbation.
+subset of the marked pattern.
 
 ### Rational Horn sufficiency proved
 
@@ -247,15 +225,12 @@ passed. For `Hive.Grid.least_shift`, `Hive.Grid.violating_puzzle`,
 empty. The [proof and source comparison](horn.md) explain how the
 negative defect gives a proper subset test. The proof uses the rational
 linear programming result and a directed cut, with no facet assumption.
-The target biconditional and umbrella imports are being integrated
-locally. The target statement up to `:= by` matches `7cf1bf54` byte for byte.
 
 ### Horn criterion proved
 
 The rational argument is at `97bbed13`. The unchanged Horn declaration
 in `StanleyConj.SmoothHornSupport` now has a proof in both directions.
-The new modules are in the umbrella. All files are in the assigned worktree.
-No remote operation is planned.
+The umbrella imports the new modules.
 
 `lake build StanleyConj.SmoothHornSupport StanleyConj.SmoothHornDilation StanleyConj.GenKTT`
 passed (10,001 jobs). The statement was compared byte for byte with
@@ -264,5 +239,53 @@ passed (10,001 jobs). The statement was compared byte for byte with
 empty admission lists for all three target declarations listed above,
 as well as `Hive.nonempty_intHive_of_ratHive`,
 `Hive.lrCoeff_pos_of_stretch_pos` and `Hive.exists_hive_of_horn`.
-The full build, strict inventory, layer checks, snapshot and replay
-remain to be checked after the targeted builds.
+
+### Final checks on 28 December 2026
+
+The integrated Lean commit on `devin/hive-stage1` is
+`5005ad498924553134b62a98d9f3981e177f90c1`. There are no open
+lemmas or remaining admissions for the three targets. The verification
+used the pinned toolchain with `~/.elan/bin` on the path and
+`LEAN_NUM_THREADS=2`. No branch was pushed and no PR was opened.
+
+- After the targeted rebuilds finished, `lake build` passed all 11,930
+  jobs. All eight modules affected by the earlier missing object files
+  compiled. The strict report ran after that build finished.
+- `python3 scripts/sorry_report.py --strict` found 12 admitted declarations
+  across the entire library. Eleven are external and one includes our
+  translation. None occurs in the dependency closure of any of the
+  three target theorems.
+- `scripts/audit.sh` found no user-declared axioms or absolute local
+  paths. `tools/check_layers.sh` found zero offending imports across
+  225 family and 1,555 general modules.
+- `lake env lean scripts/Highlights.lean` matched
+  `scripts/highlights.expected` exactly. Six new checks cover saturation,
+  rational Horn sufficiency and the three target theorems. The lists of
+  admitted inputs shortened for 23 downstream results.
+- Direct replay with `REPLAY_MODULE=M lake env lean -j1 scripts/Replay.lean`
+  passed all 25 modules. The values of `M` were `StanleyConj.TriGridDefs`,
+  all 20 `StanleyConj.Hive*` modules, `StanleyConj.SmoothHornSupport`,
+  `StanleyConj.SmoothHornDilation`, `StanleyConj.GenKTT` and `StanleyConj`.
+- With the umbrella imported, repeating `#print axioms` and
+  `#sorry_deps` from `tools/SorryDeps.lean` for the six declarations
+  above returned only `propext`, `Classical.choice` and `Quot.sound`
+  and no admitted inputs.
+
+The [guide](../../HIGHLIGHTS.md#what-is-left-as-sorry) gives the sources
+of the remaining admissions. For this revision the strict report lists
+the following eleven cited theorems.
+
+- `UnionCorr.KTT.fulton_9908012v3_eq_23_schubert_incidence`
+- `UnionCorr.KTT.belkale_0511664v1_sec_3_5_determinant_sections`
+- `UnionCorr.KTT.Tori.bruns_gubeladze_2009_prop_5_1_generated_group`
+- `UnionCorr.KTT.Tori.bruns_gubeladze_2009_thm_5_2_conjugate_tori`
+- `ShiftedJack.naqvi_sahi_sergel_2104_08598v1_thm_c_bar_monomials`
+- `ShiftedJack.ben_dali_2402_14668v2_cor_3_6_character_integrality`
+- `ShiftedJack.Molev.molev_0704_0065v3_thm_2_1_double_lr`
+- `UnionCorr.StanleySmooth.Horn.Flags.belkale_0511664v1_sec_3_5_sections`
+- `UnionCorr.haiman2001_theorem_2_monomial_fibre`
+- `UnionCorr.Isospectral.haiman2001_prop_3_7_4_orderedChart_pairing`
+- `UnionCorr.Isospectral.haiman2001_theorem_1_orderedChart_flat`
+
+The published theorem with our chart translation is
+`UnionCorr.WGA.gangopadhyay_rasul_sebastian_2209_09003v2_thm_3_8_nested_pairs_in_charts_irreducible_holds`.

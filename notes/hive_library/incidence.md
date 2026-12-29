@@ -1,8 +1,8 @@
 # Integral hive increments from cuts
 
-This is a written argument for the saturation step on `devin/hive-stage1`.
-All four sections have Lean proofs. The separate question of rational
-Horn sufficiency is tracked in [the progress note](progress.md).
+A rational hive with integral boundary admits an integer hive on the same
+boundary. All four steps below have Lean proofs. The [rational Horn
+argument](horn.md) uses the same incidence equations.
 
 We use the triangular grid of `StanleyConj.TriGridDefs` and the zero
 extension and normalization of `Hive.HasBoundary`. The starting point

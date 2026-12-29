@@ -1,13 +1,13 @@
 # Hive saturation and Horn inequalities
 
-For partitions $μ, ν, λ$ of length at most a positive rank $n$, suppose
-$|λ| = |μ| + |ν|$. The Littlewood–Richardson coefficient is positive
+For partitions $\mu, \nu, \lambda$ of length at most a positive rank $n$, suppose
+$|\lambda| = |\mu| + |\nu|$. The Littlewood–Richardson coefficient is positive
 exactly when the Horn inequalities indexed by positive proper subset
 sizes and positive smaller Littlewood–Richardson coefficients hold.
 
 The Lean theorem is
 `UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn` in
-[`SmoothHornSupport.lean`](../../../StanleyConj/SmoothHornSupport.lean).
+[`SmoothHornSupport.lean`](../../StanleyConj/SmoothHornSupport.lean).
 The [saturation argument](incidence.md) and the rational argument below
 have Lean proofs without admissions. The [verification record](progress.md)
 includes the stretching and factorization theorems proved in the same library.
@@ -16,13 +16,13 @@ includes the stretching and factorization theorems proved in the same library.
 
 William Fulton, *Eigenvalues, invariant factors, highest weights, and
 Schubert calculus*, [arXiv:math/9908012v3, (10), p. 5](https://arxiv.org/pdf/math/9908012v3#page=5),
-associates to increasing positions $i_1 < ⋯ < i_k$ the differences
-$i_j-j$ in reverse order. His [Theorems 11 and 12, pp. 14–15](https://arxiv.org/pdf/math/9908012v3#page=14)
+associates to increasing positions $i_1 < \cdots < i_k$ the differences
+$i_j-j$ in reverse order. Fulton’s [Theorems 11 and 12, pp. 14–15](https://arxiv.org/pdf/math/9908012v3#page=14)
 give positivity with recursive index sets and identify them with the
 nonvanishing tests in (18). We prove their combined criterion directly.
 The library uses one-based decreasing lists in `IndexPartition`. The
 equivalence `horn_inequalities_iff_finset` in
-[`HiveHornIndex.lean`](../../../StanleyConj/HiveHornIndex.lean) subtracts
+[`HiveHornIndex.lean`](../../StanleyConj/HiveHornIndex.lean) subtracts
 one to pass to finite sets of zero-based row indices. Necessity is
 `horn_inequalities_of_lrCoeff_pos`, by the puzzle identity.
 
@@ -34,9 +34,8 @@ sum the constant coordinates at boundary edges labeled 0. Their
 assigns a puzzle to each regular facet of BDRY(n) via Lemmas 3 and 4.
 A puzzle inequality can be redundant. Our argument for sufficiency
 uses neither facet classification nor a genericity assumption. In our
-orientation `Hive.puzzle_horn_slack_eq` sums the labels `.one`.
+orientation `Hive.puzzle_horn_slack_eq` sums the increments on edges labeled `.one`.
 The bottom and left terms enter positively and the diagonal negatively.
-The next three sections give our deduction on this grid.
 
 ## The least feasible shift
 
@@ -53,14 +52,14 @@ A sufficiently large shift works because there are only finitely many
 slacks. Any feasible nonpositive shift would give a hive on the original
 boundary by adding $(-t)q$. The rational linear program thus has an
 attained minimum $t > 0$. The proof in
-[`HiveFeasibility.lean`](../../../StanleyConj/HiveFeasibility.lean),
+[`HiveFeasibility.lean`](../../StanleyConj/HiveFeasibility.lean),
 `Hive.Grid.least_shift`, uses `Hive.lp_max_exists` with objective $-t$.
 
 Choose a small corner $f$ on this regular boundary by
 `Hive.Grid.small_corner`. Suppose a zero-boundary variation $u$ has
 slack at least one on every flat rhombus of $f$. Then $u-q$ has
-nonnegative slack there. Finiteness gives a positive rational $ε$
-for which $f+ε(u-q)$ is a hive. Its shift is $t-ε$, contradicting
+nonnegative slack there. Finiteness gives a positive rational $\varepsilon$
+for which $f+\varepsilon(u-q)$ is a hive. Its shift is $t-\varepsilon$, contradicting
 minimality. This proves `Hive.Grid.no_strict`.
 
 ## A separating cut
@@ -86,7 +85,7 @@ If each plus node reaches its minus node too, adding one such witness
 per pair gives an allowed balance with every plus value at least one.
 Restoring the deleted diagonals and integrating gives exactly the
 variation excluded above. This is `Hive.Grid.variation_or_cut` in
-[`HiveCut.lean`](../../../StanleyConj/HiveCut.lean).
+[`HiveCut.lean`](../../StanleyConj/HiveCut.lean).
 
 Consequently some plus node cannot reach its minus node. Label all
 nodes reachable from that plus node by 1 and all others by 0. The
@@ -94,7 +93,7 @@ labels agree across retained edges. A pair with different labels has
 plus label 1 and minus label 0. Give it an internal 10-edge. A pair
 with equal labels gives two monochromatic triangles. These are the
 rules `ValidUp` and `ValidDown` on the grid.
-[`HiveCutPuzzle.lean`](../../../StanleyConj/HiveCutPuzzle.lean),
+[`HiveCutPuzzle.lean`](../../StanleyConj/HiveCutPuzzle.lean),
 `Hive.Grid.Cut.exists_puzzle`, produces a puzzle with at least one
 rhombus, every rhombus flat at $f$.
 
@@ -116,8 +115,7 @@ coefficient for the three index partitions, so this test is among the
 assumed Horn inequalities.
 
 This proves `Hive.exists_hive_of_horn` in
-[`HiveHorn.lean`](../../../StanleyConj/HiveHorn.lean). For partition
+[`HiveHorn.lean`](../../StanleyConj/HiveHorn.lean). For partition
 sequences `Hive.nonempty_ratHive_of_horn` gives a rational hive,
 `Hive.nonempty_intHive_of_ratHive` gives an integer hive, and
 `Hive.lrCoeff_pos_iff_nonempty_intHive` gives positivity.
-

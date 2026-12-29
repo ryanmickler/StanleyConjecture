@@ -35,8 +35,8 @@
     which does not specify the hooks.</li>
 </ul>
 <p>All three proofs assume two theorems of Haiman. The first two also assume the theorem of
-  Gangopadhyay, Rasul and Sebastian on nested pairs, translated to charts. The last assumes one theorem
-  each of Fulton, Belkale, and Knutson, Tao and Woodward. Lean states these theorems and admits them
+  Gangopadhyay, Rasul and Sebastian on nested pairs, translated to charts. The last also assumes a theorem
+  of Belkale on invariant sections. Lean states these theorems and admits them
   without proof. The <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">guide</a> lists every
   admitted result and how the library uses it.</p>
 <p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
@@ -132,7 +132,7 @@
     tangent cones for <span class="formula">ν = (2, 1<sup>k</sup>)</span> are the matrix
     varieties.
     We stated the geometric form of KTT factorization precisely in December, and it is now
-    <a href="#gktt">proved in Lean</a>, up to ten cited results. The proofs of Stanley’s
+    <a href="#gktt">proved in Lean</a>, up to seven cited results. The proofs of Stanley’s
     conjectures do not use it.</p>
 </section>
 
@@ -233,7 +233,7 @@
     I<sub>A</sub> and I<sub>B</sub> lie on their union correspondences, and then a linear
     isomorphism of schemes identifies TC<sub>T</sub> with TC<sub>A</sub> × TC<sub>B</sub>. The
     <a href="lean:UnionCorr.KTT.kttStatement_holds">Lean theorem</a> holds for every positive
-    value of c<sub>T</sub>, up to ten cited results. For example, the cone of
+    value of c<sub>T</sub>, up to seven cited results. For example, the cone of
     ((2, 1, 1), (2, 1, 1); (3, 2, 2, 1)) is the product of ℂ<sup>4</sup> and the cone of
     T<sub>⋆</sub>.</p>
   <p>The isomorphism respects the horizontal scaling of the plane and the dilation of the cones.
@@ -398,8 +398,10 @@
     so a fixed scan gives <a href="lean:UnionCorr.StanleySmooth.Honeycomb.Cuts.diagram_eq">the same diagram</a>.
     <a href="../stanley_honeycomb_explorer.html">Follow the rank calculation</a>.</p>
   <p class="status">The proof admits two theorems of Haiman, which enter
-    the K-theoretic Grojnowski union theorem, and published results of Fulton on Horn
-    inequalities, Belkale on invariant sections, and Knutson, Tao and Woodward on stretching. See the
+    the K-theoretic Grojnowski union theorem, and Belkale's result on invariant sections.
+    Lean proves the <a href="lean:UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn">Horn criterion</a>
+    and <a href="lean:UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch">stretching
+    at multiplicity one</a> by hives and puzzles. See the
     <a href="repo:HIGHLIGHTS.md#stanleys-conjecture-85">guide to Conjecture 8.5</a>.</p>
 </section>
 

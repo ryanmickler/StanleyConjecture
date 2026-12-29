@@ -51,6 +51,13 @@ def highlights : List String :=
     "UnionCorr.StanleySmooth.mickler_2401_01582v3_conj_1_5_c1_diagram_exists_holds",
     "stanley1989_conj_8_5_c1_hook_product_of_smoothness",
     "stanley1989_conj_8_5_c1_hook_product_of_macdonald_c1_diagram_value_exists",
+    -- Hives, saturation, Horn inequalities and essential factorization
+    "Hive.nonempty_intHive_of_ratHive",
+    "Hive.lrCoeff_pos_of_stretch_pos",
+    "Hive.exists_hive_of_horn",
+    "UnionCorr.StanleySmooth.Horn.fulton2000_thm_11_12_horn",
+    "UnionCorr.StanleySmooth.Horn.knutson_tao_woodward2004_sec_6_1_stretch",
+    "UnionCorr.KTT.king_tollu_toumazet2009_thm_1_4_lr_factorization_essential_horn",
     -- Geometric KTT
     "UnionCorr.KTT.onUnion_iff_of_isEssentialHorn",
     "UnionCorr.KTT.RowUnion.coneProdIso",

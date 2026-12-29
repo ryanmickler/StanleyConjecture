@@ -69,7 +69,7 @@ g_{\mu\nu;\lambda}=\prod_{b\in\mu}h_\mu(b)\,\prod_{b\in\nu}h_\nu(b)\,\prod_{b\in
 
 where each factor is the upper or the lower hook of its box, and $|\lambda|$ of the
 $2|\lambda|$ factors are upper hooks. Lean proves this for all $\mu$, $\nu$ and $\lambda$ with
-$c^\lambda_{\mu\nu}=1$, assuming five published theorems
+$c^\lambda_{\mu\nu}=1$, assuming three published theorems
 (`UnionCorr.StanleySmooth.stanley1989_conj_8_5_c1_hook_product_holds`).
 
 The proof is constructive. The
@@ -89,7 +89,7 @@ points of the plane. Lean proves that this cone factors in the same way,
 
 $$ \mathrm{TC}_T\cong\mathrm{TC}_A\times\mathrm{TC}_B, $$
 
-for every positive value of $c^\lambda_{\mu\nu}$, assuming ten published theorems
+for every positive value of $c^\lambda_{\mu\nu}$, assuming seven published theorems
 (`UnionCorr.KTT.kttStatement_holds`). The isomorphism is linear and holds for the cones as schemes.
 It gives the refined equivariant Geometric KTT product, a product formula for the equivariant Macdonald
 coefficient of $T$ in which the dilation of the cone is a further variable
@@ -97,12 +97,13 @@ coefficient of $T$ in which the dilation of the cone is a further variable
 [states both results and gives an example](HIGHLIGHTS.md#geometric-ktt).
 
 The three published theorems used for hooks are two theorems of Haiman and a theorem of
-Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. The five used for
-Conjecture 8.5 are the same two theorems of Haiman and theorems of Fulton, of Belkale, and of
-Knutson, Tao and Woodward. The ten used for Geometric KTT are these five, the theorem of King, Tollu
-and Toumazet, a second result of Fulton and of Belkale, and two results on algebraic groups from
-Bruns and Gubeladze. All eleven are stated in Lean and admitted with `sorry`, that is, assumed
-without a Lean proof. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
+Gangopadhyay, Rasul and Sebastian, which we use in a form translated to charts. Conjecture 8.5 uses
+the same two theorems of Haiman and a theorem of Belkale. Geometric KTT uses those three, a result
+of Fulton, another result of Belkale, and two results on algebraic groups from Bruns and Gubeladze.
+Lean proves the Horn criterion, stretching at multiplicity one and the King–Tollu–Toumazet
+factorization by [hives and puzzles](notes/hive_library/horn.md). The proofs for hook
+inputs, Conjecture 8.5 and Geometric KTT together use eight published inputs admitted
+with `sorry`. The guide [lists every admitted result](HIGHLIGHTS.md#what-is-left-as-sorry)
 with its source. Apart from these admissions the proofs use only Lean's standard axioms. The library
 declares no axioms of its own.
 

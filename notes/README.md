@@ -34,6 +34,13 @@ Lean files call its K-theoretic form Statement F_K. See the
   characters and finite jets), the chart lemmas that other proofs use, and the lemmas taken
   from the Stacks Project.
 
+## Hives and puzzles
+
+[`hive_library/`](hive_library/). The [Horn criterion](hive_library/horn.md)
+and [saturation](hive_library/incidence.md) have Lean proofs without admissions.
+The [verification record](hive_library/progress.md) also covers stretching at
+multiplicity one and King–Tollu–Toumazet factorization at an essential Horn equality.
+
 ## Geometric KTT
 
 [`geometric_ktt/`](geometric_ktt/). King, Tollu and Toumazet proved that a Littlewood–Richardson
@@ -43,7 +50,7 @@ cones. See the [guide's section](../HIGHLIGHTS.md#geometric-ktt).
 
 - [Geometric KTT](geometric_ktt/geometric_ktt.md): the main note, with the statement, an example, the
   refined equivariant Geometric KTT product for the Macdonald coefficient, the steps of the Lean proof
-  and the admitted results. Lean proof, with ten admitted results.
+  and the admitted results. Lean proof, with seven admitted results.
 - [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, and two examples
   in which the cones do not factor because a hypothesis fails.
 - [The correction and the Macdonald coefficient](geometric_ktt/gktt_weights.md): the correction to
@@ -59,7 +66,7 @@ Jack pairing is then a product of one upper or lower hook for each box. See the
 
 - [Statement (S) and Conjecture 8.5](stanley_8_5/smoothness_and_8_5.md): the proof that the
   union correspondence is smooth at the torus-fixed point of the triple when the Schur
-  coefficient is one, and the deduction of 8.5. Lean proof, with five admitted results.
+  coefficient is one, and the deduction of 8.5. Lean proof, with three admitted results.
 
 ### The canonical Stanley diagram
 
@@ -71,7 +78,7 @@ Macdonald coefficient. The rule is computed from the rigid Knutson–Tao honeyco
 See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 
 - [The canonical Stanley diagram](stanley_8_5/canonical_diagram/canonical_diagram.md): the
-  honeycomb rule and its proof. Lean proof, with the five admitted results of 8.5.
+  honeycomb rule and its proof. Lean proof, with the three admitted results of 8.5.
 - [Proof guide](stanley_8_5/canonical_diagram/proof_guide.md): a guide to the Lean proof.
   *To be merged.*
 - [Examples](stanley_8_5/canonical_diagram/examples.md): five worked examples, checked by

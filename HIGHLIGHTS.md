@@ -350,7 +350,7 @@ nothing about the tangent cone.
 
 ## Geometric KTT
 
-**Proved, up to ten cited results.** King, Tollu and Toumazet (KTT) proved that some
+**Proved, up to seven cited results.** King, Tollu and Toumazet (KTT) proved that some
 Littlewood–Richardson coefficients are products of two smaller ones. Geometric KTT says that the
 tangent cones of the union correspondence factor in the same way.
 
@@ -410,6 +410,10 @@ Up to a signed monomial, the coefficient of $T$ is then a product of such factor
 equivariant coefficient of $B$ at one point. This has the shape that
 [windowing](#how-the-geometry-was-found) predicts when $T$ is a window of $B$. The theorem does not
 identify the factors with hooks of $T$.
+
+Lean proves the [Littlewood–Richardson factorization](StanleyConj/GenKTT.lean) itself
+without admissions by [splitting an integer hive](StanleyConj/HiveKTT.lean) along the
+unique puzzle of the essential Horn triple.
 
 **The proof** moves the chosen rows away from the remaining ones along a Hamiltonian vector field
 that preserves $𝔏$, and compares the singularity at $I_{T}$ with the one at a pair of separated
@@ -484,12 +488,12 @@ The Lean names are relative to `SymFun.HookRibbon`.
 | Conjecture 8.3 | [`stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
 | Conjecture 3 | [`bendali_daddario_2404_03904v2_conj_3_nonnegativity_for_hook_inputs_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
 | Integral expansion | [`hook_mixedDifference_holds`](StanleyConj/HookRibbonPhysical.lean) | 3 |
-| Equivariant expansion | [`Characters.refinedHookNonnegativity_holds`](StanleyConj/HookRibbonNonnegativity.lean) | 6 |
+| Equivariant expansion | [`Characters.refinedHookNonnegativity_holds`](StanleyConj/HookRibbonNonnegativity.lean) | 4 |
 | Independent variables, $c_{T}>1$ | [`Characters.weightedHookNonnegativity`](StanleyConj/HookRibbonNonnegativity.lean) | 1 |
 
 The three results are Haiman's two theorems, through [Claim K](#the-geometry-the-union-correspondence), and
 the theorem of Gangopadhyay, Rasul and Sebastian on [nested pairs](StanleyConj/WGANested.lean). The
-equivariant expansion also uses the three results on Horn's inequalities listed for
+equivariant expansion also uses the result of Belkale listed for
 [Conjecture 8.5](#what-is-left-as-sorry). When $r\le 1$ or $l\le 1$ the integral expansion has
 [a separate proof](notes/hook_family/hook_inputs.md) that uses no cited results. The theorems
 concern the whole coefficient. They leave open the sign of its individual Schubert contributions.
@@ -523,7 +527,7 @@ which has $c_{T}=n-1$.
 
 ### Stanley's Conjecture 8.5
 
-**Proved, up to five cited results.** If $c_{T}=1$, then the integral Jack pairing
+**Proved, up to three cited results.** If $c_{T}=1$, then the integral Jack pairing
 $g_{\mu\nu;\lambda}$ is a product of $2|\lambda|$ hooks, one for each box of $\mu$, $\nu$ and
 $\lambda$, of which $|\lambda|$ are upper and $|\lambda|$ are lower. The same hook choices, with
 Macdonald hooks, give the Macdonald coefficient $G_{T}$.
@@ -580,7 +584,9 @@ coordinate, not only over monomial points. The
 [proof note](notes/stanley_8_5/smoothness_and_8_5.md) gives the details and a
 [guide to the Lean proof](notes/stanley_8_5/smoothness_and_8_5.md#reading-the-lean-proof).
 
-Besides the two theorems of Haiman behind Claim K, the proof uses three published results.
+The three admissions are the two theorems of Haiman behind Claim K and Belkale's
+result on flag sections. Lean proves the other two steps in the table by
+[hives and puzzles](notes/hive_library/horn.md).
 
 | Published result | Use |
 | --- | --- |
@@ -590,7 +596,7 @@ Besides the two theorems of Haiman behind Claim K, the proof uses three publishe
 
 ### The canonical Stanley diagram
 
-**Proved, up to the five cited results of Conjecture 8.5.** Let $c_{T}=1$. The **honeycomb rule**
+**Proved, up to the three cited results of Conjecture 8.5.** Let $c_{T}=1$. The **honeycomb rule**
 defines a Stanley diagram $D_{T}$ of weight zero from the three partitions, and
 
 $$ \langle J_\mu J_\nu,J_\lambda\rangle_\alpha=[D_{T}]_\alpha,\qquad \langle J_\mu J_\nu,J_\lambda\rangle_{q,t}=[D_{T}]_{q,t} $$
@@ -909,7 +915,7 @@ polynomial. It uses Lassalle's shift theorem, which
 Sergel. The [exponent bound](StanleyConj/ShiftedJackBound.lean) then follows from Alexandersson and
 Féray's rational polynomiality.
 
-**The shifted strong Stanley conjecture: proved, up to six cited results.** Conjecture 4.1 of
+**The shifted strong Stanley conjecture: proved, up to four cited results.** Conjecture 4.1 of
 Alexandersson and Mickler ([arXiv:2309.13870v3, p. 23](https://arxiv.org/pdf/2309.13870v3#page=23))
 concerns the triples for which the coefficient of the monic shifted functions at $\alpha=1$ is one.
 It says that $`G^\#`$ is then a product of hooks, one for each box, with $|\lambda|$ upper hooks and
@@ -1084,16 +1090,16 @@ any change made in the Lean statement.
 | Result | Admitted published results |
 | --- | --- |
 | Conjecture 8.3, Ben Dali–D'Adderio and the integral expansion for every hook input, and the geometric proof of Conjecture 8.3 for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. With our translation: Gangopadhyay, Rasul and Sebastian, [arXiv:2209.09003v2](https://arxiv.org/abs/2209.09003v2), Theorem 3.8 |
-| The equivariant expansion for every hook input | the three above, and the results of Fulton, Belkale, and Knutson, Tao and Woodward listed below for Conjecture 8.5 |
+| The equivariant expansion for every hook input | the three above and the result of Belkale listed below for Conjecture 8.5 |
 | Conjecture 8.3 and Ben Dali–D'Adderio for the L family, $\nu=(2,1^k)$ | none |
-| Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), Theorems 11 and 12. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Knutson, Tao and Woodward, [arXiv:math/0107011v2](https://arxiv.org/abs/math/0107011v2), §6.1 |
-| The shifted Conjecture 4.1 | the five above; Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1 |
+| Conjecture 8.5, the diagram $D_{T}$, and the first proof of Ben Dali–D'Adderio for $\nu=(2,1^k)$ | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2. Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. |
+| The shifted Conjecture 4.1 | the three for Conjecture 8.5 and Molev, [arXiv:0704.0065v3](https://arxiv.org/abs/0704.0065v3), Theorem 2.1 |
 | Laurent integrality of shifted Jack coefficients, by interpolation | Naqvi, Sahi and Sergel, [arXiv:2104.08598v1](https://arxiv.org/abs/2104.08598v1), Theorem C |
 | Laurent integrality of shifted Jack coefficients, by characters, and the integer form of Alexandersson and Féray's Proposition 2 | Ben Dali, [arXiv:2402.14668v2](https://arxiv.org/abs/2402.14668v2), Corollary 3.6 |
 | Gorensteinness of the union correspondence | Haiman, [arXiv:math/0010246v2](https://arxiv.org/pdf/math/0010246v2#page=19), Proposition 3.7.2, (38)–(39), p. 17, Proposition 3.7.3, pp. 17–18, proof of Proposition 3.7.4, (44)–(45), and Theorem 1, p. 19 |
-| [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman, Fulton, Belkale, and Knutson, Tao and Woodward listed above for Conjecture 8.5. King, Tollu and Toumazet, J. Combin. Theory Ser. A 116 (2009), Theorem 1.4. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
+| [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the three results listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 
-The library has 15 admitted declarations. Fourteen are external results. The other is the theorem on
+The library has 12 admitted declarations. Eleven are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
 our notes.
 
