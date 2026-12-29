@@ -721,19 +721,23 @@ comparison.
 We use the notation of Section 4 and regard F as a triple of n by n
 matrices whose columns are the ordered bases, and G as a triple of w
 by w matrices. Then $\Theta_T$ is a polynomial in the entries of F and
-G. A **plane for F** is an $\ell$-dimensional subspace S whose jump sets in
-the three flags are $P_1,P_2,P_3$. Let $F_S$ be a triple of ordered bases of
-S given by jump vectors, and let $F^S$ be the bases of the quotient by S
-given by the other columns. The calculation which shows that (8) is
-injective gives
+G. For a triple F of invertible matrices, a **plane for F** is an
+$\ell$-dimensional subspace S whose jump sets in the three flags are
+exactly $P_1,P_2,P_3$. Choose a basis of S. Let $F_S$ be a triple of ordered
+bases of S given by jump vectors, written in this basis, and let $F^S$
+be the bases of the quotient by S given by the other columns. Another
+choice of the basis or of the jump vectors multiplies
+$\Theta_B(F_S,\cdot)$ by a nonzero constant, by the first observation in
+Section 4. The calculation which shows that (8) is injective gives
 
 ```math
  \Theta_T(F,G)=a\,\Theta_B(F_S,G)\,\Theta_A(F^S,G),\qquad a\ne0,
  \qquad\text{(10)}
 ```
 
-where a depends on F and the choices but not on G. This uses tightness
-and the existence of S. It does not use that A and B are supported.
+where a depends on F and the choices but not on G. This holds for every
+F which has a plane S, since the calculation uses only tightness and the
+jump sets of S. It does not use that A and B are supported.
 
 **Proof of (a).** Generic flags have a plane, because $h>0$. The left
 side of (10) is nonzero for generic F and G, because $c_T>0$. So
@@ -753,8 +757,11 @@ $R_j$,
 ```
 
 where b runs over the diagonal blocks and $d^j_b$ is the entry of the list
-on the block. Indeed the equations imposed on a column are imposed on
-all earlier columns and on all columns of the same block.
+on the block. Indeed the substitution $M\mapsto Mg$ on $\mathrm{Hom}(V,Q)$ has
+determinant $\det(g)^w$. The q-th covector of $G^j$ tests the columns with
+$d^j_i\ge q$, which form an initial union of blocks. For each q the
+matrix $p_j$ therefore contributes the product of $\det(p_{j,b})$ over
+these blocks, and the product over q gives the exponents $d^j_b$.
 
 **Lemma 1.** There are polynomials $\Phi_A$ and $\Phi_B$ in F and G with
 $\Theta_T=\Phi_A\Phi_B$ and the following property. Let F be a triple of
@@ -766,11 +773,14 @@ $\Theta_B(F_S,\cdot)$.
 for F. The group $GL_n$ acts transitively on the subspaces S. For fixed S
 the condition on each matrix of F describes one orbit of the product
 of the stabilizer of S and the upper triangular group, which is
-connected. So Z is irreducible. By Kleiman's transversality theorem the
-closed Schubert intersection for a generic F has exactly h points, all
-with the prescribed jump sets. Since $h=1$, a generic F has exactly one
-plane S(F). The projection from Z to the triples F is dominant and
-injective over a dense open set. In characteristic zero it is
+connected. So Z is irreducible. By Kleiman's transversality theorem
+([*The transversality of a general
+translate*](https://www.numdam.org/item/CM_1974__28_3_287_0/),
+Compositio Math. 28 (1974), 287–297) the closed Schubert intersection
+for a generic F has exactly h points, all with the prescribed jump
+sets. Since $h=1$, a generic F has exactly one plane S(F). The
+projection from Z to the triples F is dominant and injective over a
+dense open set. In characteristic zero it is
 therefore birational, and S(F) is a rational function of F.
 
 Choose a basis of S(F) and jump vectors with coordinates in the field
@@ -782,12 +792,14 @@ G, have no common factor. By Gauss's lemma $\Phi_B$ divides $\Theta_T$ in the
 polynomial ring ℂ[F, G]. Put $\Phi_A:=\Theta_T/\Phi_B$.
 
 The property holds for F in a dense open set $M_1$, on which S(F) is the
-only plane, the chosen vectors are regular and the rational function
-used to define $\Phi_B$ is regular and nonzero. Let $Z'$ be the open
-subset of Z on which $\Theta_T(F,\cdot)$ is not zero. On $Z'$ the polynomials
+only plane, the chosen vectors are regular and still form a basis of
+S(F) and jump vectors, and the rational function used to define $\Phi_B$
+is regular and nonzero. Let $Z'$ be the open subset of Z on which
+$\Theta_T(F,\cdot)$ is not zero. On $Z'$ the polynomials
 $\Phi_B(F,\cdot)$ and $\Theta_B(F_S,\cdot)$ in G are not zero, and jump
 vectors can be chosen regular locally, because the jump sets are
-constant on Z. So both polynomials define morphisms from $Z'$ to the
+constant on Z. Other choices change $\Theta_B(F_S,\cdot)$ only by a nonzero
+constant. So both polynomials define morphisms from $Z'$ to the
 projective space of polynomials in G of bounded degree. The two
 morphisms agree where F lies in $M_1$. This is a nonempty open subset of
 the irreducible variety $Z'$, because $M_1$ and the set of F with
@@ -806,28 +818,30 @@ another character.
 
 **Proof.** The group of all (g, p) is connected, and by (11) it preserves
 $\Theta_T$ up to scalars. So it permutes the finitely many irreducible
-factors of $\Theta_T$, taken up to scalars. A connected group acts
-trivially on a finite set. Hence it preserves every divisor of $\Theta_T$
-up to scalars. ∎
+factors of $\Theta_T$, taken up to scalars. The action on polynomials of
+bounded degree is algebraic, so the stabilizer of each factor is a
+closed subgroup of finite index. In a connected group it is the whole
+group. Hence the group preserves every divisor of $\Theta_T$ up to
+scalars. ∎
 
 ### A common summand has multiplicity one
 
 **Proof of (b).** Let r be the rank of C, and choose positions for the
 rows of C in B and in A. For triples x and $x'$ of r by r matrices,
-interleave x with fixed generic bases b for $B_0$, and $x'$ with fixed
-generic bases a for $A_0$. Interleaving the results as in (8) gives a
+interleave x with fixed generic bases $v_B$ for $B_0$, and $x'$ with fixed
+generic bases $v_A$ for $A_0$. Interleaving the results as in (8) gives a
 triple $F(x,x')$, which is split along S, the span of the vectors for
 B. By the second observation in Section 4, for generic x and $x'$,
 
 ```math
- \Theta_T(F(x,x'),G)=\pm\,\Theta_C(x,G)\,\Theta_{B_0}(b,G)\,
- \Theta_C(x',G)\,\Theta_{A_0}(a,G)
+ \Theta_T(F(x,x'),G)=\pm\,\Theta_C(x,G)\,\Theta_{B_0}(v_B,G)\,
+ \Theta_C(x',G)\,\Theta_{A_0}(v_A,G)
 ```
 
 is a nonzero polynomial in G. Lemma 1 with the plane S shows that
 $\Phi_B(F(x,x'),\cdot)$ is a nonzero multiple of
 
-$$ \Theta_C(x,\cdot)\Theta_{B_0}(b,\cdot). \qquad\text{(12)} $$
+$$ \Theta_C(x,\cdot)\Theta_{B_0}(v_B,\cdot). \qquad\text{(12)} $$
 
 In flag j the i-th columns of x and $x'$ stand at two positions of T with
 the same entry of $d^j$, namely the i-th entry of the list of C. Let $p_j$ be
@@ -838,12 +852,14 @@ space. Then
 $$ F(x',x)=gF(x,x')p. $$
 
 By Lemma 2 the polynomials $\Phi_B(F(x,x'),\cdot)$ and
-$\Phi_B(F(x',x),\cdot)$ are proportional. By (12) for both, after division
-by $\Theta_{B_0}(b,\cdot)$, the polynomials $\Theta_C(x,\cdot)$ and
-$\Theta_C(x',\cdot)$ are proportional for generic x and $x'$. The functions
-$\Theta_C(x,\cdot)$, for all x, span a space of the same dimension as the
-functions $\Theta_C(\cdot,G)$, for all G. By Section 4 this dimension is
-$c_C$. So $c_C\le1$, and $c_C=1$ since C is supported. ∎
+$\Phi_B(F(x',x),\cdot)$ are proportional. Use (12), and (12) with x and $x'$
+exchanged, and divide by $\Theta_{B_0}(v_B,\cdot)$. So $\Theta_C(x,\cdot)$ and
+$\Theta_C(x',\cdot)$ are proportional for generic x and $x'$. Fix one generic
+$x'$. Then $\Theta_C(x,\cdot)$ lies on one line for x in a dense set, and
+hence for all x. The functions $\Theta_C(x,\cdot)$, for all x, span a space
+of the same dimension as the functions $\Theta_C(\cdot,G)$, for all G. By
+Section 4 this dimension is $c_C$. So $c_C\le1$, and $c_C=1$ since C is
+supported. ∎
 
 ### The product formula
 
@@ -851,11 +867,18 @@ $c_C$. So $c_C\le1$, and $c_C=1$ since C is supported. ∎
 
 $$ f_{G,G'}(F):=\Phi_A(F,G)\Phi_B(F,G'). $$
 
-By Lemma 2 it satisfies the transformation law of $\Theta_T$ in (11), so it
-lies in the invariant space $H_T$ of Section 4. Let F be interleaved from
-generic bases $y_B$ and $y_A$. By Lemma 1 and (8) there is a nonzero u,
-independent of G and $G'$, such that $\Phi_B(F,\cdot)=u\Theta_B(y_B,\cdot)$ and
-$\Phi_A(F,\cdot)=\pm u^{-1}\Theta_A(y_A,\cdot)$. So the restriction (8) takes
+By Lemma 2 it satisfies the transformation law of $\Theta_T$ in (11),
+because the product of the characters of $\Phi_A$ and $\Phi_B$ is the
+character of $\Theta_T$. A polynomial in F which satisfies (11) for all g
+and all upper triangular p is an invariant section as in Section 4.
+The determinants span the space of these sections, so $f_{G,G'}$ lies in
+$H_T$.
+
+Let F be interleaved from generic bases $y_B$ and $y_A$. By Lemma 1 there is
+a nonzero u with $\Phi_B(F,\cdot)=u\Theta_B(y_B,\cdot)$. It can depend on
+$y_B$ and $y_A$ but not on G. Dividing the product formula in (8) by
+$\Phi_B$ gives $\Phi_A(F,\cdot)=\pm u^{-1}\Theta_A(y_A,\cdot)$. In $f_{G,G'}$ the
+factors u and $u^{-1}$ cancel. So the restriction (8) takes
 
 $$ f_{G,G'}\longmapsto\pm\Theta_B(\cdot,G')\otimes\Theta_A(\cdot,G). $$
 
@@ -871,10 +894,11 @@ For $h=1$ replace the two uses of (1). Section 2 needs A and B to be
 supported, which is part of (a). In Section 5, when a triple $U_i$ is
 divided by a proper fraction, C is a common summand of A and B with
 supported remainders, and (b) gives $c_C=1$. The rest of the proof is
-unchanged. It still uses the Horn criterion and Fulton's
-multiplicity-one theorem, which Lean proves with hives and puzzles.
-Parts (a)–(c) use neither. They use the results of Belkale and
-Fulton quoted in Section 4.
+unchanged. It still uses the support theorem, the Horn criterion,
+Fulton's multiplicity-one theorem and smoothness at multiplicity one.
+The Lean proofs of these four theorems do not depend on the numerical
+theorem. Parts (a)–(c) use none of the four. They use Kleiman's theorem
+and the results of Belkale and Fulton quoted in Section 4.
 
 The hypothesis $h=1$ cannot be weakened to $h>0$ in (b) or (c). In the
 example at the beginning of Section 7 one has $h=2$, $A=B$, $c_A=2$ and
@@ -882,7 +906,8 @@ $c_T=3$. There $C=A$ is a common summand with empty remainders.
 
 ### Relation to the literature
 
-Part (c) has three earlier proofs that we know of.
+Part (c) was proved earlier in the following papers. The remark below
+concerns one step of the second proof.
 
 * King, Tollu and Toumazet, Theorem 1.4, cited in Section 1.
 * Derksen and Weyman, [*The combinatorics of quiver
@@ -896,42 +921,66 @@ Part (c) has three earlier proofs that we know of.
   birational. Corollary 3.1.7, p. 14, gives the inequality of (a) for
   every nonzero index.
 
-The passages of Derksen and Weyman and of Roth were read on
-29 December 2026. We did not find part (b) or the factorization in
-Lemma 1 there. We have not made a wider search.
+According to its abstract, Ressayre, [*Reductions for branching
+coefficients*](https://arxiv.org/abs/1102.0196v2), arXiv:1102.0196v2,
+gives a reduction rule for every regular face of the cone of a branching
+problem and generalizes results of Brion, Derksen–Weyman and Roth. We
+have not read this paper.
 
-**Remark on the proof of Derksen and Weyman.** In their notation
-$α\circ β$ is the number of α-dimensional subrepresentations of a general
-representation of dimension $α+β$. The proof of Theorem 7.14 takes the
-σ-stable decompositions of dimension vectors $β_1$ and $β_2$ with
-$β_1\circ β_2=1$. It states on p. 1124 that their stable summands $γ_i$ and
-$δ_j$ form disjoint sets, because $γ_i\circ δ_j=1$ for all i and j. This
-can fail when equal rows of T are divided between A and B. Take $T=((1,1,0),(0,0,0);(1,1,0))$ and the
-quiver with arms $x_1\to x_2\to c$, $y_1\to y_2\to c$ and
-$z_1\to z_2\to c$. The sum $β_1+β_2$ is 1, 2, 3 along each arm. Let $β_1$ be
-1 at $x_1$, $x_2$ and c and 0 at the other vertices. Then
-$β_1\circ β_2=1$. The weight σ is 1 at $x_2$ and $z_1$, −1 at c and 0 at the
-other vertices. Let κ be the dimension vector which is 1 at $x_2$
-and c, and let $κ'$ be 1 at $z_1$, $z_2$ and c. Both are σ-stable. Write
-$ε_v$ for the simple dimension vector at a vertex v. The σ-stable
-decompositions are
+The passages of Derksen and Weyman and of Roth were read on
+29 December 2026. We did not find the factorization in Lemma 1 there,
+or part (b) for an arbitrary common summand C. For a summand C which is
+stable in the sense of the following remark, (b) follows from a result
+in the article of Derksen and Weyman cited there. We have not made a
+wider search.
+
+**Remark on the proof of Derksen and Weyman.** For dimension vectors α
+and β they write $α\circ β$ for the dimension of the space of
+semi-invariants of weight $⟨α,\cdot⟩$ on the representations of
+dimension β (Definition 2.5). It is 0 if $⟨α,β⟩\ne 0$. If it is not 0,
+it is the number of α-dimensional subrepresentations of a general
+representation of dimension $α+β$ (Theorem 2.10). The proof of
+Theorem 7.14 takes the σ-stable decompositions of dimension vectors
+$β_1$ and $β_2$ with $β_1\circ β_2=1$. It states on p. 1124 that their
+stable summands $γ_i$ and $δ_j$ form disjoint sets, because
+$γ_i\circ δ_j=1$ for all i and j. Both statements can fail when equal
+rows of T are divided between A and B.
+
+For example, take $T=((1,1,0),(0,0,0);(1,1,0))$ and select rows
+2, 3 of μ, rows 1, 2 of ν and rows 2, 3 of λ. Then $h=1$,
+$A=((1,0),(0,0);(1,0))$ and $B=((1),(0);(1))$. The quiver has arms
+$x_1\to x_2\to c$, $y_1\to y_2\to c$ and $z_1\to z_2\to c$, and
+$β_1+β_2$ is 1, 2, 3 along each arm. The vector $β_1$, which belongs
+to B, is 1 at $x_1$, $x_2$ and c and 0 at the other vertices. The
+weight σ is 1 at $x_2$ and $z_1$, −1 at c and 0 at the other vertices.
+Let κ be the dimension vector which is 1 at $x_2$ and c, and let $κ'$
+be 1 at $z_1$, $z_2$ and c. Both are σ-stable. Write $ε_v$ for the
+simple dimension vector at a vertex v. The σ-stable decompositions, in
+which the coefficient 2 means a summand that occurs twice, are
 
 ```math
- β_1=κ+ε_{x_1},\qquad
- β_2=κ+κ'+ε_{y_1}+2ε_{y_2}+ε_{z_2}.
+ β_1=κ\dotplus ε_{x_1},\qquad
+ β_2=κ\dotplus κ'\dotplus ε_{y_1}\dotplus 2\cdot ε_{y_2}\dotplus ε_{z_2}.
 ```
 
-So κ occurs in both. Since the Euler form gives $⟨κ,κ⟩=1$ and not 0,
-$κ\circ κ=0$. The arXiv version (math/0608288v2, p. 47) has
-the same sentence.
+So κ occurs in both. Since $⟨κ,κ⟩=1$, $κ\circ κ=0$. The arXiv version
+(math/0608288v2, p. 47) has the same sentence.
 
-The theorem itself holds, by the other two proofs and by (c). Part (b)
-also completes the argument at this step. Let γ be a stable summand
-which occurs in both decompositions. If γ is nonzero at c, it gives a
-common summand C of A and B as in (b), and its space of
-semi-invariants of weight σ has dimension $c_C=1$. Otherwise γ is
-simple at a vertex of weight zero, and this space consists of the
-constants. In both cases all symmetric powers of the space have
-dimension one. So Theorem 3.16 of the article, which describes the
-semi-invariants by symmetric powers, gives the same product as for
-disjoint sets. This deduction is ours.
+The theorem itself holds, by the other two proofs and by (c). The
+published article also contains what is needed at this step. The Claim
+in the proof of Theorem 5.1, pp. 1101–1102, concerns the σ-stable
+decompositions of the members of a Schur sequence. It says that an
+imaginary stable summand occurs in only one of them. There σ lies in the
+relative interior of a face, but the proof of the Claim does not use
+this, so it applies to $β_1$ and $β_2$. Hence a stable summand γ which occurs in both
+decompositions is a real Schur root, and the representations of
+dimension γ have a dense orbit (Lemma 2.15). So the space of their
+semi-invariants of weight σ has dimension at most one, as in the proof
+of Lemma 4.2. It is not zero, because γ is σ-semistable. Therefore all
+its symmetric powers have dimension one. Theorem 3.16, which describes
+the semi-invariants by symmetric powers, then gives the same product as
+for disjoint sets. We did not find the Claim in the arXiv version.
+
+When γ corresponds to a common summand C as in (b),
+the dimension of this space is $c_C$, and (b) gives another proof that
+it is one.
