@@ -435,9 +435,11 @@ Geometric KTT ([`UnionCorr.KTT.GeometricKTT.lrCoeff_factorization`](StanleyConj/
 Let $\varepsilon_1$ and $\varepsilon_2$ be the characters of the torus of the plane and $\sigma$
 that of the dilation. If $\varepsilon_1+\varepsilon_2+2\sigma=0$, the equivariant class of
 $`\mathrm{TC}_{T}`$ is, up to sign, $c_{T}$ times an explicit product over the boxes, and the class of a
-product of cones is the product of the classes. This is not an independent proof, because our proof
-of Geometric KTT uses the numerical theorem, which is
-[proved in Lean](#hives-and-the-horn-inequalities) with no admitted result.
+product of cones is the product of the classes. In Lean this is not an independent proof, because our
+proof of Geometric KTT uses the numerical theorem, which is
+[proved in Lean](#hives-and-the-horn-inequalities) with no admitted result. A
+[written argument](notes/geometric_ktt/horn_separation.md#9-a-proof-without-the-numerical-theorem),
+not yet formalized, avoids this input.
 
 **The proof** moves the chosen rows away from the remaining ones along a Hamiltonian vector field
 that preserves $𝔏$, and compares the singularity at $I_{T}$ with the one at a pair of separated

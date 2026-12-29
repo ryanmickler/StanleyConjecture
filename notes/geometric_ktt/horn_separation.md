@@ -8,7 +8,8 @@ torus action of the plane. The proof moves the selected rows away
 from the others by a Hamiltonian flow that preserves the correspondence.
 It therefore identifies the analytic germs and not only the cones.
 Section 7 gives a tight Horn inequality of index coefficient two for
-which separation fails.
+which separation fails. Section 9 gives an argument which does not use
+the theorem of King, Tollu and Toumazet as an input.
 
 The source statement is in *The factorization of King, Tollu and
 Toumazet and the tangent cones of the union correspondence*,
@@ -85,7 +86,8 @@ For $h=1$, (1) is the factorization of King, Tollu and Toumazet,
 [*Factorisation of Littlewood–Richardson coefficients*](https://doi.org/10.1016/j.jcta.2008.06.005),
 JCTA 116 (2009), Definition 1.2 and Theorem 1.4, p. 315.
 The statement and its padding convention were compared with
-pp. 314–315 of the article. For $c_T=0$, both factors
+pp. 314–315 of the article. Section 9 replaces this input for $h=1$ by
+a direct argument. For $c_T=0$, both factors
 cannot be supported, since supported row sums are supported by
 Proposition 1.3 of the same note, or the specialization in Section 2.
 This is the empty case of Statement 1.2.
@@ -688,5 +690,248 @@ the rational numbers, from the linearized equations of the union in a monomial c
 The Sage scripts use a criterion for membership in the union from separate work in
 progress and are not in this repository. The proof in Sections 2–6 does not use these
 calculations. It uses the scheme-theoretic union, the Horn equations, the determinant
-sections, ordinary factorization, and smoothness at multiplicity one, which Lean proves as
+sections, the factorization (1), and smoothness at multiplicity one, which Lean proves as
 `UnionCorr.StanleySmooth.statementS_holds`.
+
+## 9. A proof without the numerical theorem
+
+**Written proof, 29 December 2026, not formalized in Lean.** For
+$h=1$ Sections 1–5 use the theorem of King, Tollu and Toumazet as an
+input. By (1) the triples A and B are supported, and in Section 5
+a common summand C has $c_C=1$. This section proves both facts
+directly with the determinants of Section 4. The Lean proof of
+Geometric KTT uses the numerical theorem, which Lean proves with no
+admitted result.
+
+**Proposition.** Let $c_T>0$ and let a tight Horn inequality of index
+$h>0$ select A and B as in Section 1.
+
+* **(a)** The coefficients $c_A$ and $c_B$ are positive, and
+  $c_T\le c_A c_B$.
+* **(b)** Let $h=1$, $A=C\sqcup A_0$ and $B=C\sqcup B_0$, with C and the
+  two remainders supported as in Section 4. Then $c_C=1$.
+* **(c)** If $h=1$, then $c_T=c_A c_B$.
+
+Geometric KTT needs only the support of A and B and part (b). Part (c)
+is the theorem of King, Tollu and Toumazet, proved here for
+comparison.
+
+### Support and the inequality
+
+We use the notation of Section 4 and regard F as a triple of n by n
+matrices whose columns are the ordered bases, and G as a triple of w
+by w matrices. Then $\Theta_T$ is a polynomial in the entries of F and
+G. A **plane for F** is an $\ell$-dimensional subspace S whose jump sets in
+the three flags are $P_1,P_2,P_3$. Let $F_S$ be a triple of ordered bases of
+S given by jump vectors, and let $F^S$ be the bases of the quotient by S
+given by the other columns. The calculation which shows that (8) is
+injective gives
+
+```math
+ \Theta_T(F,G)=a\,\Theta_B(F_S,G)\,\Theta_A(F^S,G),\qquad a\ne0,
+ \qquad\text{(10)}
+```
+
+where a depends on F and the choices but not on G. This uses tightness
+and the existence of S. It does not use that A and B are supported.
+
+**Proof of (a).** Generic flags have a plane, because $h>0$. The left
+side of (10) is nonzero for generic F and G, because $c_T>0$. So
+$\Theta_A$ and $\Theta_B$ are not zero, and $c_A$ and $c_B$ are positive.
+Injectivity of (8) gives the inequality. ∎
+
+### The factorization at index one
+
+Let $h=1$. For $j=1,2,3$ let $R_j$ be the group of invertible block upper
+triangular n by n matrices whose diagonal blocks correspond to the
+groups of equal entries of the list $d^j$ of T. For g in $GL_n$ and $p_j$ in
+$R_j$,
+
+```math
+ \Theta_T(gFp,G)=\det(g)^w\,\prod_{j,b}\det(p_{j,b})^{d^j_b}\,\Theta_T(F,G),
+ \qquad\text{(11)}
+```
+
+where b runs over the diagonal blocks and $d^j_b$ is the entry of the list
+on the block. Indeed the equations imposed on a column are imposed on
+all earlier columns and on all columns of the same block.
+
+**Lemma 1.** There are polynomials $\Phi_A$ and $\Phi_B$ in F and G with
+$\Theta_T=\Phi_A\Phi_B$ and the following property. Let F be a triple of
+invertible matrices for which $\Theta_T(F,\cdot)$ is not zero, and let S be a
+plane for F. Then $\Phi_B(F,\cdot)$ is a nonzero multiple of
+$\Theta_B(F_S,\cdot)$.
+
+**Proof.** Let Z be the variety of pairs (S, F) for which S is a plane
+for F. The group $GL_n$ acts transitively on the subspaces S. For fixed S
+the condition on each matrix of F describes one orbit of the product
+of the stabilizer of S and the upper triangular group, which is
+connected. So Z is irreducible. By Kleiman's transversality theorem the
+closed Schubert intersection for a generic F has exactly h points, all
+with the prescribed jump sets. Since $h=1$, a generic F has exactly one
+plane S(F). The projection from Z to the triples F is dominant and
+injective over a dense open set. In characteristic zero it is
+therefore birational, and S(F) is a rational function of F.
+
+Choose a basis of S(F) and jump vectors with coordinates in the field
+ℂ(F) of rational functions in the entries of F. Then (10) is an identity
+in the polynomial ring over ℂ(F) in the entries of G. Multiply
+$\Theta_B(F_{S(F)},G)$ by a rational function of F so that it becomes a
+polynomial $\Phi_B$ in F and G whose coefficients, as a polynomial in
+G, have no common factor. By Gauss's lemma $\Phi_B$ divides $\Theta_T$ in the
+polynomial ring ℂ[F, G]. Put $\Phi_A:=\Theta_T/\Phi_B$.
+
+The property holds for F in a dense open set $M_1$, on which S(F) is the
+only plane, the chosen vectors are regular and the rational function
+used to define $\Phi_B$ is regular and nonzero. Let $Z'$ be the open
+subset of Z on which $\Theta_T(F,\cdot)$ is not zero. On $Z'$ the polynomials
+$\Phi_B(F,\cdot)$ and $\Theta_B(F_S,\cdot)$ in G are not zero, and jump
+vectors can be chosen regular locally, because the jump sets are
+constant on Z. So both polynomials define morphisms from $Z'$ to the
+projective space of polynomials in G of bounded degree. The two
+morphisms agree where F lies in $M_1$. This is a nonempty open subset of
+the irreducible variety $Z'$, because $M_1$ and the set of F with
+$\Theta_T(F,\cdot)$ not zero are both dense and open. So they agree
+on $Z'$. ∎
+
+The last step matters below. The lemma is applied to flags which are
+split along S. These are special and may have further planes.
+
+**Lemma 2.** For g in $GL_n$ and $p_j$ in $R_j$,
+
+$$ \Phi_B(gFp,G)=\chi(g,p)\Phi_B(F,G), $$
+
+where χ does not depend on F or G. The same holds for $\Phi_A$ with
+another character.
+
+**Proof.** The group of all (g, p) is connected, and by (11) it preserves
+$\Theta_T$ up to scalars. So it permutes the finitely many irreducible
+factors of $\Theta_T$, taken up to scalars. A connected group acts
+trivially on a finite set. Hence it preserves every divisor of $\Theta_T$
+up to scalars. ∎
+
+### A common summand has multiplicity one
+
+**Proof of (b).** Let r be the rank of C, and choose positions for the
+rows of C in B and in A. For triples x and $x'$ of r by r matrices,
+interleave x with fixed generic bases b for $B_0$, and $x'$ with fixed
+generic bases a for $A_0$. Interleaving the results as in (8) gives a
+triple $F(x,x')$, which is split along S, the span of the vectors for
+B. By the second observation in Section 4, for generic x and $x'$,
+
+```math
+ \Theta_T(F(x,x'),G)=\pm\,\Theta_C(x,G)\,\Theta_{B_0}(b,G)\,
+ \Theta_C(x',G)\,\Theta_{A_0}(a,G)
+```
+
+is a nonzero polynomial in G. Lemma 1 with the plane S shows that
+$\Phi_B(F(x,x'),\cdot)$ is a nonzero multiple of
+
+$$ \Theta_C(x,\cdot)\Theta_{B_0}(b,\cdot). \qquad\text{(12)} $$
+
+In flag j the i-th columns of x and $x'$ stand at two positions of T with
+the same entry of $d^j$, namely the i-th entry of the list of C. Let $p_j$ be
+the permutation matrix that exchanges these positions for every i.
+It lies in $R_j$. Let g exchange the two copies of the r-dimensional
+space. Then
+
+$$ F(x',x)=gF(x,x')p. $$
+
+By Lemma 2 the polynomials $\Phi_B(F(x,x'),\cdot)$ and
+$\Phi_B(F(x',x),\cdot)$ are proportional. By (12) for both, after division
+by $\Theta_{B_0}(b,\cdot)$, the polynomials $\Theta_C(x,\cdot)$ and
+$\Theta_C(x',\cdot)$ are proportional for generic x and $x'$. The functions
+$\Theta_C(x,\cdot)$, for all x, span a space of the same dimension as the
+functions $\Theta_C(\cdot,G)$, for all G. By Section 4 this dimension is
+$c_C$. So $c_C\le1$, and $c_C=1$ since C is supported. ∎
+
+### The product formula
+
+**Proof of (c).** For G and $G'$ consider the polynomial in F
+
+$$ f_{G,G'}(F):=\Phi_A(F,G)\Phi_B(F,G'). $$
+
+By Lemma 2 it satisfies the transformation law of $\Theta_T$ in (11), so it
+lies in the invariant space $H_T$ of Section 4. Let F be interleaved from
+generic bases $y_B$ and $y_A$. By Lemma 1 and (8) there is a nonzero u,
+independent of G and $G'$, such that $\Phi_B(F,\cdot)=u\Theta_B(y_B,\cdot)$ and
+$\Phi_A(F,\cdot)=\pm u^{-1}\Theta_A(y_A,\cdot)$. So the restriction (8) takes
+
+$$ f_{G,G'}\longmapsto\pm\Theta_B(\cdot,G')\otimes\Theta_A(\cdot,G). $$
+
+Since G and $G'$ are independent, these elements span the tensor product
+$H_B\otimes H_A$. So (8) is onto, and (a) gives $c_T=c_A c_B$. ∎
+
+In (8) both factors use the same G. The polynomials $\Phi_A$ and $\Phi_B$ make
+it possible to use two different ones.
+
+### Consequences for Geometric KTT
+
+For $h=1$ replace the two uses of (1). Section 2 needs A and B to be
+supported, which is part of (a). In Section 5, when a triple $U_i$ is
+divided by a proper fraction, C is a common summand of A and B with
+supported remainders, and (b) gives $c_C=1$. The rest of the proof is
+unchanged. It still uses the Horn criterion and Fulton's
+multiplicity-one theorem, which Lean proves with hives and puzzles.
+Parts (a)–(c) use neither. They use the results of Belkale and
+Fulton quoted in Section 4.
+
+The hypothesis $h=1$ cannot be weakened to $h>0$ in (b) or (c). In the
+example at the beginning of Section 7 one has $h=2$, $A=B$, $c_A=2$ and
+$c_T=3$. There $C=A$ is a common summand with empty remainders.
+
+### Relation to the literature
+
+Part (c) has three earlier proofs that we know of.
+
+* King, Tollu and Toumazet, Theorem 1.4, cited in Section 1.
+* Derksen and Weyman, [*The combinatorics of quiver
+  representations*](https://doi.org/10.5802/aif.2636), Ann. Inst.
+  Fourier 61 (2011), Theorem 7.14, pp. 1123–1124, with semi-invariants
+  of quivers.
+* Roth, [*Reduction rules for Littlewood–Richardson
+  coefficients*](https://arxiv.org/abs/1004.5133v1),
+  arXiv:1004.5133v1, Theorem 3.1.1, pp. 10–14, for all semisimple
+  groups. Step 1 of that proof also uses that a map of degree one is
+  birational. Corollary 3.1.7, p. 14, gives the inequality of (a) for
+  every nonzero index.
+
+The passages of Derksen and Weyman and of Roth were read on
+29 December 2026. We did not find part (b) or the factorization in
+Lemma 1 there. We have not made a wider search.
+
+**Remark on the proof of Derksen and Weyman.** In their notation
+$α\circ β$ is the number of α-dimensional subrepresentations of a general
+representation of dimension $α+β$. The proof of Theorem 7.14 takes the
+σ-stable decompositions of dimension vectors $β_1$ and $β_2$ with
+$β_1\circ β_2=1$. It states on p. 1124 that their stable summands $γ_i$ and
+$δ_j$ form disjoint sets, because $γ_i\circ δ_j=1$ for all i and j. This
+can fail when equal rows of T are divided between A and B. Take $T=((1,1,0),(0,0,0);(1,1,0))$ and the
+quiver with arms $x_1\to x_2\to c$, $y_1\to y_2\to c$ and
+$z_1\to z_2\to c$. The sum $β_1+β_2$ is 1, 2, 3 along each arm. Let $β_1$ be
+1 at $x_1$, $x_2$ and c and 0 at the other vertices. Then
+$β_1\circ β_2=1$. The weight σ is 1 at $x_2$ and $z_1$, −1 at c and 0 at the
+other vertices. Let κ be the dimension vector which is 1 at $x_2$
+and c, and let $κ'$ be 1 at $z_1$, $z_2$ and c. Both are σ-stable. Write
+$ε_v$ for the simple dimension vector at a vertex v. The σ-stable
+decompositions are
+
+```math
+ β_1=κ+ε_{x_1},\qquad
+ β_2=κ+κ'+ε_{y_1}+2ε_{y_2}+ε_{z_2}.
+```
+
+So κ occurs in both. Since the Euler form gives $⟨κ,κ⟩=1$ and not 0,
+$κ\circ κ=0$. The arXiv version (math/0608288v2, p. 47) has
+the same sentence.
+
+The theorem itself holds, by the other two proofs and by (c). Part (b)
+also completes the argument at this step. Let γ be a stable summand
+which occurs in both decompositions. If γ is nonzero at c, it gives a
+common summand C of A and B as in (b), and its space of
+semi-invariants of weight σ has dimension $c_C=1$. Otherwise γ is
+simple at a vertex of weight zero, and this space consists of the
+constants. In both cases all symmetric powers of the space have
+dimension one. So Theorem 3.16 of the article, which describes the
+semi-invariants by symmetric powers, gives the same product as for
+disjoint sets. This deduction is ours.

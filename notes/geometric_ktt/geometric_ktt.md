@@ -8,8 +8,8 @@ of an unpublished note of 8 December 2026 (`ktt_tangent_cones_note.tex`, pp. 1â€
 
 This is the main note. Two supporting notes give the written arguments:
 
-- [Hamiltonian separation](horn_separation.md): the proof, and two examples that show why its
-  hypotheses are needed.
+- [Hamiltonian separation](horn_separation.md): the proof, two examples that show why its
+  hypotheses are needed, and an argument that does not use the theorem of King, Tollu and Toumazet.
 - [The correction and the Macdonald coefficient](gktt_weights.md): the correction to the vertical
   scaling, the formula for the coefficient, and worked examples.
 
@@ -138,8 +138,10 @@ $\Pi_B=3\cdot 3\cdot 45=405$. Both sides of the identity are 2430, with $c_T=c_B
 
 **What this shows.** The argument uses Theorems 1 and 2 of Haiman and no other admitted result. It
 does not use hives or the Lean proof of the numerical theorem. However, our proof of Geometric KTT
-uses the numerical theorem in steps 1 and 3 below. So this section shows that the geometric
-statement contains the numerical one. It is not an independent proof of the numerical theorem.
+in Lean uses the numerical theorem in steps 1 and 3 below. So this section shows that the geometric
+statement contains the numerical one. In Lean it is not an independent proof of the numerical theorem.
+The [supporting note](horn_separation.md#9-a-proof-without-the-numerical-theorem) gives a written
+argument for steps 1 and 3 that does not use the numerical theorem. It is not formalized.
 
 ## Outline of the proof
 

@@ -64,8 +64,9 @@ cones. See the [guide's section](../HIGHLIGHTS.md#geometric-ktt).
   refined equivariant Geometric KTT product for the Macdonald coefficient, the steps of the Lean proof
   and the admitted results. It also deduces the theorem of King, Tollu and Toumazet from the
   geometric statement. Lean proof, with seven admitted results.
-- [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, and two examples
-  in which the cones do not factor because a hypothesis fails.
+- [Hamiltonian separation](geometric_ktt/horn_separation.md): the written proof, two examples in
+  which the cones do not factor because a hypothesis fails, and a written argument that does not use
+  the theorem of King, Tollu and Toumazet.
 - [The correction and the Macdonald coefficient](geometric_ktt/gktt_weights.md): the correction to
   the vertical scaling on each factor, a procedure that computes it, and worked examples. The
   factorization has a Lean proof. The procedure has a written proof only.
