@@ -1060,7 +1060,17 @@ $\rho$, it states
 
 It uses the two admitted theorems of Haiman.
 
-**Written proofs.** The same formula has two direct proofs, from the
+The ballot locus consists of the flags of submodules of the skew module whose pivots satisfy the
+ballot condition. Lean describes it by polynomial charts, one for each ballot filling, and proves that
+each chart has Euler integral one
+([`UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed`](StanleyConj/UnionBallotEuler.lean)). The integral
+is therefore the number of torus-fixed flags. Lean also proves, from two admitted results of Joyce, that
+the integral is the compactly supported Euler characteristic of the charts
+([`UnionCorr.Horizontal.Ballot.chiC_eq_compactSupportChi`](StanleyConj/UnionBallotComparison.lean)). The
+[note](notes/skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus) proves on
+paper that the charts cover the locus.
+
+**Written proofs.** The formula for the cone has two direct proofs, from the
 [coordinate axes of the ordered cover](notes/skew_flag_lr/union_axis.md) and from
 [horizontal correspondences](notes/skew_flag_lr/flag_pushforward.md). In Lean the second is a deduction
 from [explicit hypotheses on refined products](notes/skew_flag_lr/flag_pushforward.md#8-lean-proof-status).
@@ -1217,9 +1227,10 @@ any change made in the Lean statement.
 | [Geometric KTT](#geometric-ktt) and the formula for the coefficient | the results of Haiman and Belkale listed above for Conjecture 8.5. Fulton, [arXiv:math/9908012v3](https://arxiv.org/abs/math/9908012v3), (20)–(23) and Proposition 3. A second statement from Belkale, [arXiv:math/0511664v1](https://arxiv.org/abs/math/0511664v1), §3.5. Bruns and Gubeladze, *Polytopes, Rings, and K-Theory* (2009), Proposition 5.1 and Theorems 5.2–5.3 |
 | [Jack Stanley sums](#jack-stanley-sums), and the numerical theorem of King, Tollu and Toumazet as a consequence of the statement of Geometric KTT | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 | The [Horn criterion, saturation, stretching at multiplicity one and the factorization of King, Tollu and Toumazet](#hives-and-the-horn-inequalities) | none |
+| Comparison of the ballot Euler integral with compactly supported cohomology | Joyce, [arXiv:math/0403305v7](https://arxiv.org/pdf/math/0403305v7#page=6), Proposition 3.6(i),(v) and Theorem 3.8 |
 | Dołęga's Conjecture 1.2 on [Macdonald cumulants](#schur-positivity-of-macdonald-cumulants) | Haiman, [arXiv:math/0010246v2](https://arxiv.org/abs/math/0010246v2), Theorems 1 and 2 |
 
-The library has 10 admitted declarations. Nine are external results. The other is the theorem on
+The library has 12 admitted declarations. Eleven are external results. The other is the theorem on
 [nested pairs in charts](StanleyConj/WGANested.lean), whose statement in Lean uses an argument from
 our notes.
 

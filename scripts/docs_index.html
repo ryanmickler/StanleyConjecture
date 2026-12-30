@@ -16,7 +16,7 @@
   q = 1 + αγ and t = 1 + γ. The lowest term, the coefficient of γ<sup>2N</sup>, gives the
   <a href="lean:SymFun.jackPair">integral Jack pairing</a>. For a box with arm a and
   leg ℓ, the Jack upper hook is (a + 1)α + ℓ and the Jack lower hook is aα + ℓ + 1.</p>
-<p>Lean proves three results.</p>
+<p>Lean proves four results. The first three are about G<sub>T</sub>.</p>
 <ul>
   <li><a href="lean:SymFun.HookRibbon.stanley1989_conj_8_3_nonnegativity_for_hook_inputs_holds">Stanley’s
     Conjecture 8.3 for every hook <span class="formula">ν = (1 + r, 1<sup>ℓ</sup>)</span></a>. For all μ, λ and
@@ -33,14 +33,23 @@
     <a href="lean:UnionCorr.StanleySmooth.Honeycomb.honeycomb_formula">honeycomb rule</a>
     determines the hook of each box from μ, ν and λ alone. This is stronger than the conjecture,
     which does not specify the hooks.</li>
+  <li><a href="lean:Dolega.dolega_1707_02656v2_conj_1_2_macdonald_positivity_holds">Dołęga’s
+    Conjecture 1.2</a> (<em>Macdonald cumulants, G-inversion polynomials and G-parking functions</em>,
+    arXiv:1707.02656v2, p. 4). Let H̃<sub>λ</sub> be the modified Macdonald functions. For partitions
+    λ<sup>1</sup>, …, λ<sup>r</sup> and a set B of indices, let λ<sup>B</sup> be the partition whose
+    rows are the sums of the rows of the λ<sup>i</sup> with i ∈ B. The Schur coefficients of
+    <p class="guide-formula">(q − 1)<sup>1−r</sup> Σ<sub>π</sub> (−1)<sup>|π|−1</sup> (|π| − 1)! Π<sub>B∈π</sub> H̃<sub>λ<sup>B</sup></sub>,</p>
+    where π runs over the set partitions of the indices, are polynomials in q and t with
+    nonnegative integer coefficients. A <a href="https://hexagonmath.org/2612.09825v1">preprint
+    contributed by Axel Hu</a> also gives a proof.</li>
 </ul>
-<p>All three proofs assume two theorems of Haiman. The first two also assume the theorem of
-  Gangopadhyay, Rasul and Sebastian on nested pairs, translated to charts. The last also assumes a theorem
+<p>All four proofs assume two theorems of Haiman. The first two also assume the theorem of
+  Gangopadhyay, Rasul and Sebastian on nested pairs, translated to charts. The third also assumes a theorem
   of Belkale on invariant sections. Lean states these theorems and admits them
   without proof. The <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">guide</a> lists every
   admitted result and how the library uses it.</p>
-<p>The proofs use one geometric object, the union correspondence of Hilbert schemes of points
-  in the plane. <a href="#story">How it was found</a> describes the computations with windows,
+<p>The proofs of the first three results use one geometric object, the union correspondence of
+  Hilbert schemes of points in the plane. <a href="#story">How it was found</a> describes the computations with windows,
   symmetries and factorization that led to it. The
   <a href="#fk">K-theoretic Grojnowski union theorem</a> turns each Macdonald coefficient into an invariant
   of a tangent cone of the correspondence. The proofs then divide according to c.
@@ -53,6 +62,8 @@
   <a href="#shifted">shifted Jack products</a>, the input and output sizes may differ. Deleting a
   box that is removable from all three partitions reduces the case of multiplicity one to the
   ordinary problem.</p>
+<p>The <a href="repo:notes/macdonald_cumulants/schur_positivity.md">geometric proof of Dołęga’s
+  conjecture</a> uses the complex of Hu’s preprint and Haiman’s isospectral Hilbert schemes.</p>
 
 <nav class="internal_nav guide-nav" aria-label="Story, proof guides and references">
   <h3>The geometry</h3>
@@ -72,6 +83,7 @@
   <a href="#shifted">Shifted products</a>
   <a href="#shifted-corner">Common-corner deletion</a>
   <a href="#examples">Related reductions</a>
+  <a href="repo:notes/macdonald_cumulants/schur_positivity.md">Dołęga’s conjecture</a>
   <h3>Reference</h3>
   <a href="repo:HIGHLIGHTS.md">The guide</a>
   <a href="repo:HIGHLIGHTS.md#what-is-left-as-sorry">Admitted results</a>

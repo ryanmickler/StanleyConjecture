@@ -10,7 +10,9 @@ We use the geometry of the [skew module](../inprogress/macdonald_flow_polytope/s
 §§1–3 at commit 5919e07. The fixed flag correspondence for Pieri chains
 is formalized in [MacdonaldFlowFlags.lean](../../StanleyConj/MacdonaldFlowFlags.lean).
 [Lean proves the numerical LR rule by reflection on the coordinate
-flags](#7-lean-proof-on-coordinate-flags). The class identity for the
+flags](#7-lean-proof-on-coordinate-flags) and
+[localization of the Euler integral on the full complex charts](#8-euler-integration-on-the-full-complex-ballot-locus).
+The class identity for the
 full varieties remains a written proof.
 
 **Earlier work.** We make no priority claim. The cancellation on
@@ -419,3 +421,153 @@ uses this classical theorem in its last step. Its Lean proof evaluates the
 cone by the Jack specialization of the union theorem, not by the
 comparison in [union_axis.md](union_axis.md), and it uses two admitted
 theorems of Haiman.
+
+## 8. Euler integration on the full complex ballot locus
+
+**Proved in Lean in reduced coordinates.**
+[UnionCorr.Horizontal.Ballot.chiC_eq_card_fixed](../../StanleyConj/UnionBallotEuler.lean)
+identifies the compactly supported Euler integral of the full complex
+ballot charts with the cardinality of their torus-fixed flags.
+[UnionCorr.Horizontal.Ballot.lrCoeff_eq_chiC](../../StanleyConj/UnionBallotEuler.lean)
+then identifies the integral with the Schur coefficient when the padding
+bounds the lengths of the output and content diagrams. The comparison
+with cohomology below is proved in Lean from two cited results of Joyce.
+That the charts cover the locus is a written argument. The motivic cancellation
+of §4 is a separate result.
+
+### The space in Lean
+
+For the skew module and content of §2 take a common padding bound.
+`FullLocus` is the disjoint union over the ballot pivot grids
+of the sets `chart A`. A grid prescribes the pivots at each stage by
+the cells still outside the intermediate diagram. The grid conditions
+are the semistandard and ballot conditions on that word. Each stage
+has its own complex matrix in reduced form. An entry goes from a pivot
+to an earlier nonpivot in French reading order. All other entries are
+zero. The resulting graph is the complex submodule `space A c j` of
+the ambient vector space. The conditions are nesting, invariance under
+the right shift and lowering by the up shift. These conditions are
+imposed on all vectors, including noncoordinate ones.
+
+`graphRow_mem` and `graphRow_sum` verify membership and reconstruction
+from the pivot coordinates. `chart_ext` proves uniqueness for a given
+grid. [chart_equations](../../StanleyConj/UnionBallotEquations.lean)
+exhibits each chart as the common zeros of a finite family of complex
+polynomials. It suffices to test the three linear conditions on the
+pivot rows. Lean takes the disjoint union of these charts as the
+definition of the locus. The comparison with the flags of §2 is the
+following written argument.
+
+**The charts cover the ballot locus.** Take a flag in $`B_\nu`$. The pivot
+of a nonzero vector is its last nonzero coordinate in the reading order of
+§2. The right shift and the up shift preserve this order on the cells that
+they keep in the skew diagram. Suppose that a stage contains a vector
+with a given pivot.
+
+* If the cell to the right of the pivot is in the skew diagram, the right
+  shift of the vector lies in the same stage and has that cell as its pivot.
+* If the cell above the pivot is in the skew diagram, the up shift of the
+  vector lies in the next stage and has that cell as its pivot.
+
+The stages decrease, so the pivots of a stage are closed under moving right
+and up inside the skew diagram. The cells that are not pivots, together
+with $`\mu`$, therefore form a Young diagram. From one stage to the next this
+diagram grows by a horizontal strip, because the cell above a pivot of one
+stage is a pivot of the next. The row lengths of these diagrams form a grid,
+and the prefix condition of §2 is its ballot condition. For the given
+pivots each stage has a unique reduced echelon basis, which is its matrix.
+Hence every flag in $`B_\nu`$ lies in one chart and in no other. Conversely
+every point of a chart is a flag in $`B_\nu`$. A common padding bound adds
+only zero stages at the end.
+
+### Compact supports and line integration
+
+[ComplexEuler.line](../../StanleyConj/ComplexEuler.lean) integrates a
+constructible integer function on the complex line by taking its
+generic value and adding the sum of the deviations from this value.
+Such a function is constant outside a finite set, and a complex line and
+a point both have compactly supported Euler characteristic one.
+`chiC` integrates each chart indicator in all the matrix coordinates
+by this rule and sums the results over the ballot grids. By
+`fixedChartEquiv` the same grids index the torus-fixed flags. The content
+of `chiC_eq_card_fixed` is therefore that each chart has integral one.
+
+For the comparison with compactly supported cohomology, see Dominic
+Joyce, [Constructible functions on Artin stacks, arXiv:math/0403305v7,
+§3.2, pp. 6–7](https://arxiv.org/pdf/math/0403305v7#page=6).
+Definition 3.5 uses compactly supported cohomology. Proposition 3.6
+gives additivity and the value on affine space. Definition 3.7,
+equations (2) and (3), gives integration of constructible functions
+and pushforward. Theorem 3.8 says that these pushforwards preserve
+constructibility and compose. Lean uses two cited admissions in
+[UnionBallotComparison](../../StanleyConj/UnionBallotComparison.lean).
+`ComplexEuler.joyce_0403305v7_prop_3_6_line` gives additivity for
+a finite closed subset and its complement in the complex line, whose
+Euler characteristic is one. `ComplexEuler.joyce_0403305v7_thm_3_8_coordinate`
+gives constructibility of the fibre weights and composition for a
+coordinate projection from an affine algebraic set to the line followed
+by the map to a point. Both statements use the analytic topology.
+The second input uses the characterization of constructible subsets
+of a line as finite or cofinite.
+
+[CompactSupportEuler](../../StanleyConj/CompactSupportEuler.lean) defines
+a rational singular cochain by its values on continuous simplices.
+It must vanish on every simplex disjoint from a single compact set
+depending on the cochain. See Hatcher,
+[Algebraic Topology (2002), §3.3, p. 243](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=252).
+Lean constructs the alternating coboundary and proves it squares to
+zero. `CompactSupportEuler.euler` sums the signed dimensions of cycles
+modulo boundaries. We only use it on spaces of finite cohomological type.
+No general finiteness theorem is formalized. On a finite discrete space
+all simplices are constant. The differentials alternate between zero
+and the identity in these coordinates, giving `CompactSupportEuler.euler_finite`.
+
+`ComplexEuler.weighted_line` groups the deviations by level.
+The generic level contributes its weight times one minus the number
+of exceptional points, and every other level contributes its weight
+times its cardinality. Fix the coordinates outside the remaining list
+to obtain an affine algebraic slice. Its fibre at the next coordinate
+is the slice for the shorter list. The terminal slice is empty or a
+point. This proves `ComplexEuler.chi_eq_euler_of_pushforward` for any
+complete order without repetitions, with both inputs explicit.
+`ComplexEuler.chi_eq_euler` applies the cited results.
+
+In the namespace `UnionCorr.Horizontal.Ballot`,
+`compactSupportChi` sums the cohomological values over the finite
+pivot stratification, following Joyce’s Definition 3.7.
+`chiC_eq_compactSupportChi` applies the comparison to the polynomial
+charts. Thus `compactSupportChi_eq_card_fixed` counts the fixed flags
+for every stage bound, and `lrCoeff_eq_compactSupportChi` identifies
+the value with the Schur coefficient when the bound covers the lengths
+of the outer diagram and content. These three results use both cited
+admissions. There is no separate comparison to the cohomology of a
+glued flag scheme in Lean.
+
+### Localization
+
+Rescaling the row and column variables acts on each graph entry by
+the ratio of the two cell characters. Distinct cells differ in at
+least one exponent, so every ratio attains all nonzero complex
+scalars. `scale_mem` checks that this is the action on the graph
+subspaces. `scale_move` and `scale_chart_iff` prove invariance of
+the full equations. `fixedSpaces_iff` and `fixedChartEquiv` identify
+the flags whose stage spaces are preserved under every scaling with
+the coordinate ballot grids.
+
+The line integral is invariant under bijective reindexing. Integrating
+one coordinate therefore leaves an invariant function on the remaining
+coordinates. Along a coordinate axis the integrand is constant off zero,
+so its integral is its value at zero. Induction gives
+[ComplexEuler.integral_eq_origin](../../StanleyConj/ComplexEuler.lean)
+for every order. Lean states it for an arbitrary list of coordinates. The
+value is the Euler integral when the list contains each coordinate once, as
+it does in `chiC`. The argument does not require the torus to act
+independently on different coordinates. Each full chart contains
+its origin by interlacing and contributes one by `chi_chart`.
+The same calculation on the nonfixed part gives zero by `chi_nonfixed`.
+This proof uses neither the union comparison nor the class calculation.
+
+The Lean dependency audit (`#print axioms` and `#sorry_deps`) for
+`chart_equations`, `fixedChartEquiv`, `chi_nonfixed`, `chiC_eq_card_fixed`
+and `lrCoeff_eq_chiC` found only `propext`, `Classical.choice` and
+`Quot.sound`, with no transitive admissions.

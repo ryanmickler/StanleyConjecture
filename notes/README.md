@@ -44,7 +44,12 @@ Lean files call its K-theoretic form Statement F_K. See the
 [Lean proof of the classical LR rule](skew_flag_lr/reflection.md#7-lean-proof-on-coordinate-flags)
 from Jacobi–Trudi and Pieri on coordinate flags. The cancellation is a known
 sign-reversing involution, and the note describes it by complementary
-invariant subspaces. It also gives a written proof of a class identity for the
+invariant subspaces. [Euler integration on the full ballot charts](skew_flag_lr/reflection.md#8-euler-integration-on-the-full-complex-ballot-locus)
+proves in Lean that each polynomial chart of the ballot locus has Euler
+integral one, so that the integral counts the torus-fixed flags.
+The comparison with compactly supported singular cohomology uses two
+cited admissions from Joyce.
+The note also gives a written proof of a class identity for the
 flag varieties, after identifying the affine line with a point.
 The Petersen example, a limitation of the reflection and exact checks are
 included. [The anti-diagonal union calculation](skew_flag_lr/union_axis.md)
