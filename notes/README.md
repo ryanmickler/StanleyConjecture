@@ -128,6 +128,7 @@ See the [guide's section](../HIGHLIGHTS.md#the-canonical-stanley-diagram).
 
 - [The canonical Stanley diagram](stanley_8_5/canonical_diagram/canonical_diagram.md): the
   honeycomb rule and its proof. Lean proof, with the three admitted results of 8.5.
+  The last section states the product formula announced by Safonkin in arXiv:2612.37640v1.
 - [Proof guide](stanley_8_5/canonical_diagram/proof_guide.md): a guide to the Lean proof.
   *To be merged.*
 - [Examples](stanley_8_5/canonical_diagram/examples.md): five worked examples, checked by

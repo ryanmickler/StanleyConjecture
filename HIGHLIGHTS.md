@@ -655,6 +655,14 @@ number of lower hooks as that of $D_{T}$
 [count formula](notes/stanley_8_5/canonical_diagram/arm_leg_counts.md) gives these numbers from the
 three partitions.
 
+**Safonkin's formula.** Nikita Safonkin (*Remarks on Stanley's conjecture for Macdonald
+polynomials*, [arXiv:2612.37640v1, Theorem 4, p. 4](https://arxiv.org/pdf/2612.37640v1#page=4),
+22 December 2026) announces a product formula for the Macdonald coefficient of every triple with
+$c_{T}=1$. The paper cites this repository and says that its results were obtained independently.
+Its hook choice is symmetric in $\mu$ and $\nu$. Version 1 does not include the proof. The
+[note on the canonical diagram](notes/stanley_8_5/canonical_diagram/canonical_diagram.md#safonkins-product-formula)
+states the formula in terms of Stanley diagrams.
+
 **Computing it.** [`stanley_honeycomb_pair.py`](scripts/stanley_honeycomb_pair.py) computes the
 diagram by the honeycomb rule, and [`stanley_tableau_hooks.py`](scripts/stanley_tableau_hooks.py)
 computes the hook counts from the unique Littlewood–Richardson tableau of $T$. An
