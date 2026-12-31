@@ -324,3 +324,51 @@ after flipping the output states back. The counts agreed with the
 [interpolation calculation](tableau_splits.md) throughout.
 The comparison is an exact computational check. The status of the
 general Lean argument is given [above](#lean-proof-status).
+
+## Safonkin's product formula
+
+Nikita Safonkin, *Remarks on Stanley's conjecture for Macdonald polynomials*,
+[arXiv:2612.37640v1, Theorem 4, p. 4](https://arxiv.org/pdf/2612.37640v1#page=4)
+(22 December 2026), announces a product formula for every triple with Schur
+coefficient one. The paper cites this repository and says that its results
+were obtained independently. Version 1 does not include the proof.
+
+The paper uses English notation and writes $\lambda,\mu,\nu$ for our $\mu,\nu,\lambda$.
+We state the theorem in our notation. Let $P_\rho$ be the monic Macdonald
+functions, and let $f_{T}$ be the coefficient of $P_\lambda$ in $P_\mu P_\nu$. For a box
+$s$ of $\rho$ with arm $a$ and leg $\ell$, put
+
+$$ b_\rho(s)=\frac{1-q^{a}t^{\ell+1}}{1-q^{a+1}t^{\ell}}. $$
+
+This is the lower Macdonald hook of $s$ divided by the upper one. Definition 1
+of the paper selects a set of boxes in each partition. We write $A_\mu$, $A_\nu$
+and $A_\lambda$ for the sets that the paper calls $\tau(\mu,\nu;\lambda)$,
+$\tau(\nu,\mu;\lambda)$ and $\Sigma(\mu,\nu;\lambda)$. Theorem 4 states that
+
+```math
+f_{T}=\frac{\prod_{s\in A_\lambda}b_\lambda(s)}{\prod_{s\in A_\mu}b_\mu(s)\,\prod_{s\in A_\nu}b_\nu(s)},\qquad |A_\lambda|=|A_\mu|+|A_\nu|.
+```
+
+By Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995),
+VI (8.3), p. 352, the integral form $J_\rho$ is $P_\rho$ times the lower hooks of
+$\rho$. It is also the dual function $Q_\rho$ times the upper hooks. Hence
+$\langle J_\mu J_\nu,J_\lambda\rangle_{q,t}$ is $f_{T}$ times the lower hooks of $\mu$ and $\nu$
+and the upper hooks of $\lambda$. Theorem 4 therefore says that the Stanley
+diagram with U on the three selected sets and L on all other boxes has
+weight zero and that its value is the Macdonald coefficient.
+
+By [`honeycomb_common_iff`](../../../StanleyConj/HoneycombProduct.lean#L149),
+a diagram has weight zero and gives both the Jack pairing and the Macdonald
+coefficient exactly when, for every arm and leg, it has the same number of
+effective lower hooks as $D_T$. The Jack pairing is a limit of the Macdonald
+coefficient, so Theorem 4 holds for a triple exactly when the diagram of the
+paper has these numbers.
+
+Both rules read the boxes in a fixed order and test whether each box is
+linearly independent of the boxes read before it. Here the test is over the
+rationals, in the quotient $E_T/H_T$. In the paper it is modulo 2, on integers
+defined by signed sums over matchings of the boxes
+([Definition 1 and the text before it, pp. 2–3](https://arxiv.org/pdf/2612.37640v1#page=3)).
+The paper's order treats the two inputs symmetrically, while the order used
+here reads $\mu$ before $\nu$. We have not proved that the two rules give the
+same numbers of lower hooks.
